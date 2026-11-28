@@ -205,3 +205,56 @@ class TestMalawi(CommonCountryTests, TestCase):
             ("2025-12-25", "Christmas Day"),
             ("2025-12-26", "Boxing Day"),
         )
+
+    def test_l10n_default(self):
+        self.assertLocalizedHolidays(
+            ("2025-01-01", "New Year's Day"),
+            ("2025-01-15", "John Chilembwe Day"),
+            ("2025-03-03", "Martyrs Day"),
+            ("2025-04-18", "Good Friday"),
+            ("2025-04-21", "Easter Monday"),
+            ("2025-05-01", "Labour Day"),
+            ("2025-05-14", "Kamuzu Day"),
+            ("2025-07-06", "Independence Day"),
+            ("2025-07-07", "Independence Day (observed)"),
+            ("2025-09-16", "General Election Day"),
+            ("2025-10-15", "Mother's Day"),
+            ("2025-12-25", "Christmas Day"),
+            ("2025-12-26", "Boxing Day"),
+        )
+
+    def test_l10n_en_us(self):
+        self.assertLocalizedHolidays(
+            "en_US",
+            ("2025-01-01", "New Year's Day"),
+            ("2025-01-15", "John Chilembwe Day"),
+            ("2025-03-03", "Martyrs Day"),
+            ("2025-04-18", "Good Friday"),
+            ("2025-04-21", "Easter Monday"),
+            ("2025-05-01", "Labor Day"),
+            ("2025-05-14", "Kamuzu Day"),
+            ("2025-07-06", "Independence Day"),
+            ("2025-07-07", "Independence Day (observed)"),
+            ("2025-09-16", "General Election Day"),
+            ("2025-10-15", "Mother's Day"),
+            ("2025-12-25", "Christmas Day"),
+            ("2025-12-26", "Boxing Day"),
+        )
+
+    def test_l10n_ur_pk(self):
+        self.assertLocalizedHolidays(
+            "ur_PK",
+            ("2025-01-01", "نئے سال کا دن"),
+            ("2025-01-15", "جان چلیمبوے کا دن"),
+            ("2025-03-03", "شہداء کا دن"),
+            ("2025-04-18", "گڈ فرائیڈے"),
+            ("2025-04-21", "ایسٹر پیر"),
+            ("2025-05-01", "یوم مزدور"),
+            ("2025-05-14", "کاموزو کا دن"),
+            ("2025-07-06", "یوم آزادی"),
+            ("2025-07-07", "یوم آزادی (منایا گیا)"),
+            ("2025-09-16", "عام انتخابات کا دن"),
+            ("2025-10-15", "ماں کا دن"),
+            ("2025-12-25", "کرسمس کا دن"),
+            ("2025-12-26", "باکسنگ ڈے"),
+        )
