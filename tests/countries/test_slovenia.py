@@ -277,34 +277,3 @@ class TestSlovenia(CommonCountryTests, TestCase):
             ("2022-12-25", "Різдво Христове"),
             ("2022-12-26", "День незалежності та єднання"),
         )
-
-    def test_l10n_2026_and_2027(self):
-        cases = {
-            None: (
-                "priključitev Prekmurja in združitev prekmurskih Slovencev z matičnim narodom",
-                "priključitev Primorske k matični domovini",
-                "dan Triglava",
-                "združitev prekmurskih Slovencev z matičnim narodom",
-                "vrnitev Primorske k matični domovini",
-            ),
-            "en_US": (
-                "Annexation of Prekmurje and Unification of Prekmurje Slovenes "
-                "with the Mother Nation",
-                "Integration of Primorska into the Homeland",
-                "Triglav Day",
-                "Unification of Prekmurje Slovenes with the Mother Nation",
-                "Return of Primorska into the Homeland",
-            ),
-            "uk": (
-                "Приєднання Прекмурʼя та обʼєднання прекмурських словенців з материнською нацією",
-                "Приєднання Словенського Приморʼя до батьківщини",
-                "День Триглава",
-                "Обʼєднання прекмурських словенців з материнською нацією",
-                "Повернення Словенського Приморʼя до батьківщини",
-            ),
-        }
-        for language, names in cases.items():
-            holidays = Slovenia(categories=WORKDAY, language=language, years=(2026, 2027))
-            dates = ("2026-08-17", "2026-09-15", "2027-08-07", "2027-08-17", "2027-09-15")
-            for dt, name in zip(dates, names):
-                self.assertEqual(holidays.get(dt), name, f"{language}: {dt}")

@@ -25,9 +25,9 @@ class Slovenia(HolidayBase, ChristianHolidays, InternationalHolidays, StaticHoli
         * <https://sl.wikipedia.org/wiki/Državni_prazniki_v_Sloveniji>
         * <https://web.archive.org/web/20250429081020/https://www.uradni-list.si/glasilo-uradni-list-rs/vsebina/1991-01-1091/zakon-o-praznikih-in-dela-prostih-dnevih-v-republiki-sloveniji>
         * <https://web.archive.org/web/20250414154423/https://www.gov.si/teme/drzavni-prazniki-in-dela-prosti-dnevi>
-        * <https://pisrs.si/pregledPredpisa?id=ZAKO865>
-        * [ZPDPD-H](https://www.sta.si/3516270/dz-sprejel-novelo-zakona-o-praznikih-in-dela-prostih-dnevih)
-        * [ZPDPD-I](https://www.ds-rs.si/en/node/3871)
+        * [Act on Holidays and Non-Working Days in the Republic of Slovenia (ZPDPD)](https://web.archive.org/web/20261128143239/https://pisrs.si/pregledPredpisa?id=ZAKO865)
+        * [ZPDPD-H](https://web.archive.org/web/20261128145003/https://pisrs.si/pregledPredpisa?sop=2026-01-0459)
+        * [ZPDPD-I](https://web.archive.org/web/20261128145028/https://pisrs.si/pregledPredpisa?sop=2026-01-2227)
     """
 
     country = "SI"

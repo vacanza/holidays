@@ -92,8 +92,7 @@ msgstr "День Приможа Трубара"
 msgid "dan Triglava"
 msgstr "День Триглава"
 
-#. Annexation of Prekmurje and Unification of Prekmurje Slovenes
-#. with the Mother Nation.
+#. Annexation of Prekmurje and Unification of Prekmurje Slovenes with the Mother Nation.
 msgid "priključitev Prekmurja in združitev prekmurskih Slovencev z matičnim narodom"
 msgstr "Приєднання Прекмурʼя та обʼєднання прекмурських словенців з материнською нацією"
 
