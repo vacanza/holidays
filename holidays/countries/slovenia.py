@@ -132,6 +132,10 @@ class Slovenia(HolidayBase, ChristianHolidays, InternationalHolidays, StaticHoli
             # Sovereignty Day.
             self._add_holiday_oct_25(tr("dan suverenosti"))
 
+        if self._year >= 2025:
+            # Science Day.
+            self._add_holiday_nov_10(tr("dan znanosti"))
+
         if self._year >= 2005:
             # Rudolf Maister Day.
             self._add_holiday_nov_23(tr("dan Rudolfa Maistra"))

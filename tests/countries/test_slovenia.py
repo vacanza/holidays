@@ -193,6 +193,14 @@ class TestSlovenia(CommonCountryTests, TestCase):
         )
         self.assertNoWorkdayHolidayName(name, range(self.start_year, 2015))
 
+    def test_science_day(self):
+        name = "dan znanosti"
+        self.assertNoHolidayName(name)
+        self.assertWorkdayHolidayName(
+            name, (f"{year}-11-10" for year in range(2025, self.end_year))
+        )
+        self.assertNoWorkdayHolidayName(name, range(self.start_year, 2025))
+
     def test_rudolf_maister_day(self):
         name = "dan Rudolfa Maistra"
         self.assertNoHolidayName(name)

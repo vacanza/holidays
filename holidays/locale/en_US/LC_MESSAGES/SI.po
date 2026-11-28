@@ -116,6 +116,10 @@ msgstr "Slovenian Sport's Day"
 msgid "dan suverenosti"
 msgstr "Sovereignty Day"
 
+#. Science Day.
+msgid "dan znanosti"
+msgstr "Science Day"
+
 #. Rudolf Maister Day.
 msgid "dan Rudolfa Maistra"
 msgstr "Rudolf Maister Day"
