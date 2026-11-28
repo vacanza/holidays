@@ -12,6 +12,7 @@
 
 from unittest import TestCase
 
+from holidays.constants import DE_FACTO, PUBLIC
 from holidays.countries.sweden import Sweden
 from tests.common import CommonCountryTests, SundayHolidays
 
@@ -170,16 +171,26 @@ class TestSweden(CommonCountryTests, SundayHolidays, TestCase):
     def test_sundays_no_duplicate_on_named_holidays(self):
         # Sundays that already hold a named holiday must not also get "Söndag".
         holidays = Sweden(years=(2022, 2023, 2027), include_sundays=True)
-        self.assertHolidayName("Juldagen", holidays, "2022-12-25")
-        self.assertNoHolidayName("Söndag", holidays, "2022-12-25")
-        self.assertHolidayName("Nyårsdagen", holidays, "2023-01-01")
-        self.assertNoHolidayName("Söndag", holidays, "2023-01-01")
-        self.assertHolidayName("Påskdagen", holidays, "2027-03-28")
-        self.assertNoHolidayName("Söndag", holidays, "2027-03-28")
-        self.assertHolidayName("Pingstdagen", holidays, "2027-05-16")
-        self.assertNoHolidayName("Söndag", holidays, "2027-05-16")
+        for name, dt in (
+            ("Juldagen", "2022-12-25"),
+            ("Nyårsdagen", "2023-01-01"),
+            ("Påskdagen", "2027-03-28"),
+            ("Pingstdagen", "2027-05-16"),
+        ):
+            self.assertHolidayName(name, holidays, dt)
+            self.assertNoHolidayName("Söndag", holidays, dt)
+
         # A plain Sunday still gets "Söndag".
         self.assertHolidayName("Söndag", holidays, "2027-01-03")
+
+        # Sundays in DE_FACTO keep the de facto name alone too.
+        holidays = Sweden(years=2023, categories=(PUBLIC, DE_FACTO), include_sundays=True)
+        for name, dt in (
+            ("Julafton", "2023-12-24"),
+            ("Nyårsafton", "2023-12-31"),
+        ):
+            self.assertHolidayName(name, holidays, dt)
+            self.assertNoHolidayName("Söndag", holidays, dt)
 
     def test_twelfth_night(self):
         name = "Trettondagsafton (från kl. 14.00)"
