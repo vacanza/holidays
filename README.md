@@ -1042,7 +1042,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Lesotho</td>
 <td>LS</td>
 <td></td>
-<td></td>
+<td><strong>en_LS</strong>, en_US, ur_PK</td>
 <td></td>
 </tr>
 <tr>
