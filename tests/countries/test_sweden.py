@@ -192,6 +192,12 @@ class TestSweden(CommonCountryTests, SundayHolidays, TestCase):
             self.assertHolidayName(name, holidays, dt)
             self.assertNoHolidayName("Söndag", holidays, dt)
 
+        # Sundays are not added when PUBLIC is not selected.
+        holidays = Sweden(years=2023, categories=DE_FACTO, include_sundays=True)
+        self.assertEqual(3, len(holidays))
+        self.assertHolidayName("Julafton", holidays, "2023-12-24")
+        self.assertNoHolidayName("Söndag", holidays, "2023-01-08")
+
     def test_twelfth_night(self):
         name = "Trettondagsafton (från kl. 14.00)"
         self.assertNoHolidayName(name)

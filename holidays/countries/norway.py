@@ -11,6 +11,7 @@
 #  License: MIT (see LICENSE file)
 
 from holidays.calendars.gregorian import _get_all_sundays
+from holidays.constants import PUBLIC
 from holidays.groups import ChristianHolidays, InternationalHolidays
 from holidays.helpers import tr
 from holidays.holiday_base import HolidayBase
@@ -98,7 +99,11 @@ class Norway(HolidayBase, ChristianHolidays, InternationalHolidays):
         super()._populate(year)
         # Add Sundays after all selected categories are populated,
         # so a Sunday that already holds a named holiday keeps it alone.
-        if self.include_sundays and self.start_year <= year <= self.end_year:
+        if (
+            self.include_sundays
+            and PUBLIC in self.categories
+            and self.start_year <= year <= self.end_year
+        ):
             for dt in _get_all_sundays(year):
                 if dt not in self:
                     self._add_holiday(tr("Søndag"), dt)

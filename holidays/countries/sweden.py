@@ -88,7 +88,11 @@ class Sweden(HolidayBase, ChristianHolidays, InternationalHolidays):
         super()._populate(year)
         # Add Sundays after all selected categories are populated,
         # so a Sunday that already holds a named holiday keeps it alone.
-        if self.include_sundays and self.start_year <= year <= self.end_year:
+        if (
+            self.include_sundays
+            and PUBLIC in self.categories
+            and self.start_year <= year <= self.end_year
+        ):
             for dt in _get_all_sundays(year):
                 if dt not in self:
                     self._add_holiday(tr("Söndag"), dt)
