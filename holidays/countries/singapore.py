@@ -46,7 +46,7 @@ class Singapore(
         * [Wikipedia](https://en.wikipedia.org/wiki/Public_holidays_in_Singapore)
         * [Holidays Act 1998](https://web.archive.org/web/20250405061431/https://sso.agc.gov.sg/Act/HA1998)
         * [Ministry of Manpower](https://web.archive.org/web/20260618052239/https://mom.gov.sg/employment-practices/public-holidays)
-        * [Change of Date for Deepavali in Year 2003](https://www.nas.gov.sg/archivesonline/data/pdfdoc/2003041101.htm)
+        * [Diwali 2003 update](https://web.archive.org/web/20261128195844/https://www.nas.gov.sg/archivesonline/data/pdfdoc/2003041101.htm)
 
     Limitations:
         * Prior to 1969: holidays are estimated.
