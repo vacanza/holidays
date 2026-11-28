@@ -170,6 +170,8 @@ class KuwaitStaticHolidays:
             * <https://web.archive.org/web/20240711190131/https://gulfnews.com/world/gulf/kuwait/kuwait-announces-9-day-holiday-for-eid-al-adha-1.80628033>
         * 2022:
             * <https://web.archive.org/web/20211220161910/https://www.kuna.net.kw/ArticleDetails.aspx?id=3018370>
+            * <https://web.archive.org/web/20251208191719/https://www.arabtimesonline.com/news/9-days-national-holidays-from-feb-25-till-mar-25/>
+            * <https://web.archive.org/web/20220302154013/https://gulfnews.com/world/gulf/kuwait/kuwait-9-day-holiday-declared-for-public-sector-1.1643660212269>
             * <https://web.archive.org/web/20260719215818/https://www.thenationalnews.com/gulf-news/2022/04/15/kuwait-gives-week-long-eid-holiday-for-government-employees>
             * <https://web.archive.org/web/20250722050014/https://www.thenationalnews.com/gulf-news/2022/06/14/eid-al-adha-2022-kuwait-announces-a-nine-day-holiday>
         * 2023:
@@ -219,6 +221,10 @@ class KuwaitStaticHolidays:
         ),
         2022: (
             (JAN, 2, new_years_day),
+            (FEB, 27, national_day),
+            (MAR, 1, national_day),
+            (MAR, 2, national_day),
+            (MAR, 3, national_day),
             (MAY, 1, eid_al_fitr_holiday),
             (MAY, 5, eid_al_fitr_holiday),
             (JUL, 12, eid_al_adha_holiday),
