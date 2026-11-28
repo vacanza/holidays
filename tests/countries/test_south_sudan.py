@@ -158,16 +158,16 @@ class TestSouthSudan(CommonCountryTests, TestCase):
         self.assertIslamicIslamicNoEstimatedHolidayName(
             name,
             "2020-08-01",
-            "2021-07-19",
-            "2022-07-10",
-            "2023-06-29",
-            "2024-06-17",
-            "2025-06-07",
             "2020-08-02",
+            "2021-07-19",
             "2021-07-20",
+            "2022-07-10",
             "2022-07-11",
+            "2023-06-29",
             "2023-06-30",
+            "2024-06-17",
             "2024-06-18",
+            "2025-06-07",
             "2025-06-08",
         )
         self.assertIslamicIslamicNoEstimatedHolidayName(name, self.full_range)
