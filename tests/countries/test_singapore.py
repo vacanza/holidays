@@ -233,6 +233,8 @@ class TestSingapore(CommonCountryTests, TestCase):
         )
         self.assertHolidayName(f"{name} (observed)", obs_dts)
         self.assertNoNonObservedHoliday(obs_dts)
+        self.assertNoHolidayName(name, "2009-11-15")
+        self.assertNoHolidayName(f"{name} (observed)", "2009-11-16")
 
     def test_christmas_day(self):
         name = "Christmas Day"
