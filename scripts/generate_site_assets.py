@@ -461,10 +461,10 @@ def generate_html_index(manifest: dict[str, dict], output_dir: Path = OUTPUT_DIR
                         base = quote(f"{entity_type}/{code}/{filename}")
                         links = []
                         if has_ics:
-                            links.append(f'<a href="{base}.ics">ICS</a>')
+                            links.append(f'<a href="{base}.ics" download>ICS</a>')
                             links.append(f'<a href="{WEBCAL_BASE}{base}.ics">Webcal</a>')
                         if has_json:
-                            links.append(f'<a href="{base}.json">JSON</a>')
+                            links.append(f'<a href="{base}.json" download>JSON</a>')
 
                         lines.append(
                             f"<tr>\n{entity_cells}{subdiv_cell}{language_cell}"
