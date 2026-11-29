@@ -61,6 +61,7 @@ class India(
         * <https://web.archive.org/web/20231008063930/https://vahan.parivahan.gov.in/vahan4dashboard/>
         * <https://web.archive.org/web/20250803044148/https://doptcirculars.nic.in/Default.aspx?URL=dFaVfDsok83H>
         * <https://web.archive.org/web/20201027122146/https://doptcirculars.nic.in/Default.aspx?URL=dFaVfDsok83HARCH%20>
+        * <https://web.archive.org/web/20261129164506/https://utilities.cept.gov.in/dop/pdfbind.ashx?id=15435>
         * <https://web.archive.org/web/20220517110319/https://www.referencer.in/HolidayList.aspx>
         * <https://web.archive.org/web/20260618194243/https://www.scribd.com/document/921146658/Govt-Holiday-List-07>
         * <https://web.archive.org/web/20260620201925/https://www.sci.gov.in/calendar>
@@ -2268,20 +2269,20 @@ class IND(India):
 
 
 class IndiaIslamicHolidays(_CustomIslamicHolidays):
-    ALI_BIRTHDAY_DATES_CONFIRMED_YEARS = (2001, 2026)
+    ALI_BIRTHDAY_DATES_CONFIRMED_YEARS = (2001, 2027)
     ALI_BIRTHDAY_DATES = {
         2003: (SEP, 10),
         2018: (APR, 1),
         2024: (JAN, 25),
     }
 
-    ASHURA_DATES_CONFIRMED_YEARS = (2001, 2026)
+    ASHURA_DATES_CONFIRMED_YEARS = (2001, 2027)
     ASHURA_DATES = {
         2006: (FEB, 9),
         2008: (JAN, 19),
     }
 
-    EID_AL_ADHA_DATES_CONFIRMED_YEARS = (2001, 2026)
+    EID_AL_ADHA_DATES_CONFIRMED_YEARS = (2001, 2027)
     EID_AL_ADHA_DATES = {
         2005: (JAN, 21),
         2014: (OCT, 6),
@@ -2289,13 +2290,13 @@ class IndiaIslamicHolidays(_CustomIslamicHolidays):
         2026: (MAY, 27),
     }
 
-    EID_AL_FITR_DATES_CONFIRMED_YEARS = (2001, 2026)
+    EID_AL_FITR_DATES_CONFIRMED_YEARS = (2001, 2027)
     EID_AL_FITR_DATES = {
         2006: (OCT, 25),
         2016: (JUL, 6),
     }
 
-    JUMUATUL_WIDA_DATES_CONFIRMED_YEARS = (2001, 2026)
+    JUMUATUL_WIDA_DATES_CONFIRMED_YEARS = (2001, 2027)
     JUMUATUL_WIDA_DATES = {
         2009: (SEP, 18),
         2010: (SEP, 10),
@@ -2305,7 +2306,7 @@ class IndiaIslamicHolidays(_CustomIslamicHolidays):
         2026: (MAR, 20),
     }
 
-    MAWLID_DATES_CONFIRMED_YEARS = (2001, 2026)
+    MAWLID_DATES_CONFIRMED_YEARS = (2001, 2027)
     MAWLID_DATES = {
         2016: (DEC, 13),
         2017: (DEC, 2),
