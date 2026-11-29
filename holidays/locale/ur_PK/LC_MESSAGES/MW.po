@@ -17,7 +17,7 @@ msgstr ""
 "Project-Id-Version: Holidays 0.110\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2026-11-29 02:00+0500\n"
-"PO-Revision-Date: 2026-11-29 02:00+0500\n"
+"PO-Revision-Date: 2026-11-29 21:46+0500\n"
 "Last-Translator: Syed Ahmer Shah <syedahmershahofficial@gmail.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: ur_PK\n"
@@ -40,7 +40,7 @@ msgstr "نئے سال کا دن"
 msgid "John Chilembwe Day"
 msgstr "جان چلیمبوے کا دن"
 
-#. Martyrs Day.
+#. Martyrs' Day.
 msgid "Martyrs Day"
 msgstr "شہداء کا دن"
 

@@ -49,7 +49,7 @@ class Malawi(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, Stat
         # John Chilembwe Day.
         self._add_observed(self._add_holiday_jan_15(tr("John Chilembwe Day")))
 
-        # Martyrs Day.
+        # Martyrs' Day.
         self._add_observed(self._add_holiday_mar_3(tr("Martyrs Day")))
 
         # Good Friday.
