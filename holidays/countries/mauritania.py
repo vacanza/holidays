@@ -28,7 +28,7 @@ class Mauritania(HolidayBase, InternationalHolidays, IslamicHolidays):
     default_language = "ar"
     # %s (estimated).
     estimated_label = tr("%s (تقديري)")
-    supported_languages = ("ar", "en_US")
+    supported_languages = ("ar", "en_US", "fr")
     weekend = {FRI, SAT}
 
     def __init__(self, *args, islamic_show_estimated: bool = True, **kwargs):

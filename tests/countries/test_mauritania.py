@@ -80,3 +80,18 @@ class TestMauritania(CommonCountryTests, TestCase):
             ("2024-09-15", "Prophet's Birthday (estimated)"),
             ("2024-11-28", "Independence Day"),
         )
+
+    def test_l10n_fr(self):
+        self.assertLocalizedHolidays(
+            "fr",
+            ("2024-01-01", "Jour de l'an"),
+            ("2024-04-10", "Aïd el-Fitr (estimé)"),
+            ("2024-04-11", "Aïd el-Fitr (estimé)"),
+            ("2024-05-01", "Fête du Travail"),
+            ("2024-05-25", "Journée de l'Afrique"),
+            ("2024-06-16", "Aïd el-Adha (estimé)"),
+            ("2024-06-17", "Aïd el-Adha (estimé)"),
+            ("2024-07-07", "Nouvel an hégirien (estimé)"),
+            ("2024-09-15", "Mawlid (estimé)"),
+            ("2024-11-28", "Fête de l'Indépendance"),
+        )
