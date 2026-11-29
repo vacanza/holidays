@@ -218,6 +218,7 @@ class TestSingapore(CommonCountryTests, TestCase):
         self.assertHolidayName(
             name,
             "2003-10-24",
+            "2009-10-17",
             "2020-11-14",
             "2021-11-04",
             "2022-10-24",
@@ -226,7 +227,6 @@ class TestSingapore(CommonCountryTests, TestCase):
             "2025-10-20",
         )
         obs_dts = (
-            "2009-11-16",
             "2019-10-28",
             "2023-11-13",
             "2026-11-09",
