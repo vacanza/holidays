@@ -241,6 +241,7 @@ class TestIndonesia(CommonCountryTests, TestCase):
             "2022-03-03",
         )
         self.assertHolidayName(name, range(1983, self.end_year))
+        self.assertHolidayName(name, Indonesia(years=range(2051, 2101)), range(2051, 2101))
         self.assertNoHolidayName(name, range(self.start_year, 1983))
 
     def test_good_friday(self):
