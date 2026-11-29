@@ -664,7 +664,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Eswatini</td>
 <td>SZ</td>
 <td></td>
-<td></td>
+<td><strong>en_SZ</strong>, en_US, ur_PK</td>
 <td></td>
 </tr>
 <tr>
