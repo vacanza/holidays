@@ -133,6 +133,18 @@ class TestMexico(CommonCountryTests, TestCase):
             ("2022-12-25", "Christmas Day"),
         )
 
+    def test_l10n_hi(self):
+        self.assertLocalizedHolidays(
+            "hi",
+            ("2022-01-01", "नव वर्ष दिवस"),
+            ("2022-02-07", "संविधान दिवस"),
+            ("2022-03-21", "बेनिटो हुआरेज़ जयंती"),
+            ("2022-05-01", "श्रमिक दिवस"),
+            ("2022-09-16", "स्वतंत्रता दिवस"),
+            ("2022-11-21", "क्रांति दिवस"),
+            ("2022-12-25", "क्रिसमस दिवस"),
+        )
+        
     def test_l10n_uk(self):
         self.assertLocalizedHolidays(
             "uk",

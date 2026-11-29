@@ -1,0 +1,60 @@
+#  holidays
+#  --------
+#  A fast, efficient Python library for generating country, province and state
+#  specific sets of holidays on the fly. It aims to make determining whether a
+#  specific date is a holiday as fast and flexible as possible.
+#
+#  Authors: Vacanza Team and individual contributors (see CONTRIBUTORS file)
+#           dr-prodigy <dr.prodigy.github@gmail.com> (c) 2017-2023
+#           ryanss <ryanssdev@icloud.com> (c) 2014-2017
+#  Website: https://github.com/vacanza/holidays
+#  License: MIT (see LICENSE file)
+#
+# Mexico holidays hi localization.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Holidays 0.110\n"
+"Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
+"POT-Creation-Date: 2026-11-29 14:27+0530\n"
+"PO-Revision-Date: 2026-11-29 15:24+0530\n"
+"Last-Translator: Shriyut Mahalle <285210233+ShriyutMahalle-Dev@users.noreply.github.com>\n"
+"Language-Team: Holidays Localization Team\n"
+"Language: hi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Lingva 5.0.7\n"
+"X-Source-Language: es\n"
+
+#. New Year's Day.
+msgid "Año Nuevo"
+msgstr "नव वर्ष दिवस"
+
+#. Constitution Day.
+msgid "Día de la Constitución"
+msgstr "संविधान दिवस"
+
+#. Benito Juárez's birthday.
+msgid "Natalicio de Benito Juárez"
+msgstr "बेनिटो हुआरेज़ जयंती"
+
+#. Labor Day.
+msgid "Día del Trabajo"
+msgstr "श्रमिक दिवस"
+
+#. Independence Day.
+msgid "Día de la Independencia"
+msgstr "स्वतंत्रता दिवस"
+
+#. Revolution Day.
+msgid "Día de la Revolución"
+msgstr "क्रांति दिवस"
+
+#. Change of Federal Government.
+msgid "Transmisión del Poder Ejecutivo Federal"
+msgstr "संघीय कार्यपालिका का हस्तांतरण"
+
+#. Christmas Day.
+msgid "Navidad"
+msgstr "क्रिसमस दिवस"
