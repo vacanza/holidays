@@ -16,7 +16,14 @@ from holidays.holiday_base import HolidayBase
 
 
 class Tunisia(HolidayBase, InternationalHolidays, IslamicHolidays):
-    """Tunisia holidays."""
+    """Tunisia holidays.
+
+    References:
+        * <https://en.wikipedia.org/wiki/Public_holidays_in_Tunisia>
+        * <https://fr.wikipedia.org/wiki/Fêtes_et_jours_fériés_en_Tunisie>
+        * [Décret n° 2011-317 du 26 mars 2011](https://web.archive.org/web/20260819122819/https://lake.jort.tn/journal-officiel/fr/2011/021.pdf)
+        * [Décret Présidentiel n° 2021-223 du 7 décembre 2021](https://web.archive.org/web/20260819140049/https://lake.jort.tn/journal-officiel/fr/2021/113.pdf)
+    """
 
     country = "TN"
     default_language = "ar"
