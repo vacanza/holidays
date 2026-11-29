@@ -42,7 +42,7 @@ msgstr "John Chilembwe Day"
 
 #. Martyrs' Day.
 msgid "Martyrs Day"
-msgstr "Martyrs Day"
+msgstr "Martyrs' Day"
 
 #. Good Friday.
 msgid "Good Friday"
