@@ -90,19 +90,15 @@ class TestGenerateSiteAssets(TestCase):
             country_dir = output_dir / "countries" / "XX&YY"
             country_dir.mkdir(parents=True)
             (country_dir / "ALL_en_public.ics").write_text(
-                "BEGIN:VCALENDAR\nEND:VCALENDAR\n",
-                encoding="utf-8",
+                "BEGIN:VCALENDAR\nEND:VCALENDAR\n", encoding="utf-8"
             )
 
             generate_html_index(manifest, output_dir)
             document = (output_dir / "index.html").read_text(encoding="utf-8")
 
-        self.assertIn(
-            'href="countries/XX&amp;YY/ALL_en_public.ics"',
-            document,
-        )
+        self.assertIn('href="countries/XX%26YY/ALL_en_public.ics"', document)
         self.assertIn(
             "webcal://vacanza.github.io/holidays/downloads/ics/"
-            "countries/XX&amp;YY/ALL_en_public.ics",
+            "countries/XX%26YY/ALL_en_public.ics",
             document,
         )

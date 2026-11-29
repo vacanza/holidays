@@ -16,9 +16,12 @@ import html
 import json
 import shutil
 import sys
+import unicodedata
 from concurrent.futures import ProcessPoolExecutor
+from functools import cache
 from pathlib import Path
 from time import perf_counter
+from urllib.parse import quote
 
 sys.path.insert(0, str(Path.cwd()))  # Make holidays visible.
 
@@ -36,6 +39,7 @@ DEFAULT_YEAR_START = 2015
 DEFAULT_YEAR_END = 2035
 
 OUTPUT_DIR = Path("site/downloads/ics")
+WEBCAL_BASE = "webcal://vacanza.github.io/holidays/downloads/ics/"
 
 HTML_INDEX_HEADER = """<!DOCTYPE html>
 <html lang="en">
@@ -44,15 +48,16 @@ HTML_INDEX_HEADER = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Holiday Calendar Downloads</title>
 <style>
-body { font-family: system-ui, sans-serif; margin: 2rem auto;
-       padding: 0 1rem; max-width: 1400px; color: #222; }
+body { font-family: system-ui, sans-serif; margin: 2rem auto; padding: 0 1rem; max-width: 1400px;
+        color: #222; }
 table { border-collapse: collapse; width: 100%; }
 th, td { border: 1px solid #ddd; padding: .65rem; text-align: left; }
 th { background: #f3f3f3; }
 tbody tr:nth-child(even) { background: #fafafa; }
 a { margin-right: .35rem; }
 input { padding: .6rem; margin: 1rem 0; max-width: 100%; width: 24rem; }
-button { font: inherit; border: 0; background: none; cursor: pointer; }
+th button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
+            cursor: pointer; }
 </style>
 </head>
 <body>
@@ -62,101 +67,75 @@ or use Webcal to subscribe in a compatible calendar application.</p>
 <div id="controls"></div>
 <table id="calendars">
 <thead><tr>
-<th>Country / Market</th><th>Type</th><th>Subdivision</th>
-<th>Language</th><th>Category</th><th>Available formats</th>
+<th>Country / Market</th>
+<th>Type</th>
+<th>Subdivision</th>
+<th>Language</th>
+<th>Category</th>
+<th>Available formats</th>
 </tr></thead>
 <tbody>
 """
 
-HTML_INDEX_FOOTER = """
-</tbody>
+HTML_INDEX_FOOTER = """</tbody>
 </table>
 <script>
 const table = document.getElementById("calendars");
 const body = table.tBodies[0];
-const controls = document.getElementById("controls");
+const columns = [...table.tHead.rows[0].cells].slice(0, -1);
+const labels = columns.map((th) => th.textContent);
+
+const items = Array.from(body.rows, (row) => {
+    const keys = Array.from(columns, (_, i) => row.cells[i].textContent);
+    return { row, keys, text: keys.join(" ").toLowerCase() };
+});
+
 const search = document.createElement("input");
 search.type = "search";
 search.placeholder = "Search countries, languages, or categories";
 search.setAttribute("aria-label", "Search holiday calendars");
-controls.appendChild(search);
+document.getElementById("controls").appendChild(search);
 
 search.addEventListener("input", () => {
-    const query = search.value.toLocaleLowerCase();
-    for (const row of body.rows) {
-        row.hidden = !row.textContent.toLocaleLowerCase().includes(query);
+    const query = search.value.toLowerCase();
+    for (const { row, text } of items) {
+        row.hidden = !text.includes(query);
     }
 });
 
-let sortColumn = 0;
-let sortAscending = true;
+const collator = new Intl.Collator("en", { numeric: true, sensitivity: "base" });
+let sortColumn = -1;
+let ascending = true;
 
-for (const [index, heading] of [...table.tHead.rows[0].cells].entries()) {
-    if (index === 5) continue;
-
-    const label = heading.textContent.trim();
+const buttons = columns.map((th, index) => {
     const button = document.createElement("button");
-    button.dataset.label = label;
-    button.setAttribute("aria-label", "Sort by " + label);
-
-    const updateButton = () => {
-        if (sortColumn === index) {
-            button.textContent = label + (sortAscending ? " ↑" : " ↓");
-            button.setAttribute(
-                "aria-label",
-                "Sort by " + label + ", currently " +
-                    (sortAscending ? "ascending" : "descending")
-            );
-            heading.setAttribute(
-                "aria-sort",
-                sortAscending ? "ascending" : "descending"
-            );
-        } else {
-            button.textContent = label + " ↕";
-            button.setAttribute("aria-label", "Sort by " + label);
-            heading.setAttribute("aria-sort", "none");
-        }
-    };
-
-    updateButton();
-    heading.replaceChildren(button);
-
+    th.replaceChildren(button);
     button.addEventListener("click", () => {
-        if (sortColumn === index) {
-            sortAscending = !sortAscending;
-        } else {
-            sortColumn = index;
-            sortAscending = true;
-        }
+        ascending = sortColumn === index ? !ascending : true;
+        sortColumn = index;
+        const sign = ascending ? 1 : -1;
+        items.sort((a, b) => sign * collator.compare(a.keys[index], b.keys[index]));
 
-        for (const otherHeading of table.tHead.rows[0].cells) {
-            const otherButton = otherHeading.querySelector("button");
-            if (!otherButton) continue;
+        const fragment = document.createDocumentFragment();
+        for (const { row } of items) fragment.appendChild(row);
+        body.appendChild(fragment);
 
-            if (otherHeading === heading) {
-                updateButton();
-                continue;
-            }
-
-            const otherLabel = otherButton.dataset.label;
-            otherButton.textContent = otherLabel + " ↕";
-            otherButton.setAttribute("aria-label", "Sort by " + otherLabel);
-            otherHeading.setAttribute("aria-sort", "none");
-        }
-
-
-        const rows = [...body.rows];
-        rows.sort((a, b) => {
-            const result = a.cells[index].textContent.localeCompare(
-                b.cells[index].textContent,
-                undefined,
-                { numeric: true, sensitivity: "base" }
+        const direction = ascending ? "ascending" : "descending";
+        columns.forEach((header, i) => {
+            const active = i === sortColumn;
+            buttons[i].textContent = labels[i] + (active ? (ascending ? " ↑" : " ↓") : " ↕");
+            buttons[i].setAttribute(
+                "aria-label",
+                "Sort by " + labels[i] + (active ? ", currently " + direction : "")
             );
-            return sortAscending ? result : -result;
+            header.setAttribute("aria-sort", active ? direction : "none");
         });
-        body.append(...rows);
     });
-}
+    button.textContent = labels[index] + " ↕";
+    button.setAttribute("aria-label", "Sort by " + labels[index]);
+    th.setAttribute("aria-sort", "none");
+    return button;
+});
 </script>
 </body>
 </html>
@@ -432,64 +411,70 @@ def process_entity(args) -> tuple[str, str, dict]:
     return entity_type, code, manifest_entry
 
 
+@cache
+def _sort_key(text: str) -> str:
+    """Return casefolded ASCII-only text, so "Åland" sorts among "A"."""
+    return unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode("ascii").casefold()
+
+
 def generate_html_index(manifest: dict[str, dict], output_dir: Path = OUTPUT_DIR) -> None:
     """Generate a static HTML index for available calendar artifacts."""
-    rows = []
-
-    for entity_type, entities in manifest.items():
-        for code, metadata in entities.items():
-            entity_name = metadata["name"]
-            subdivisions = [("ALL", "Nationwide"), *metadata["subdivisions"].items()]
-
-            for subdiv_code, subdiv_name in subdivisions:
-                for language, language_name in metadata["languages"].items():
-                    for category in metadata["categories"]:
-                        filename = f"{subdiv_code}_{language}_{category}"
-                        relative_path = (Path(entity_type) / code / filename).as_posix()
-                        ics_path = output_dir / f"{relative_path}.ics"
-                        json_path = output_dir / f"{relative_path}.json"
-
-                        if not ics_path.is_file() and not json_path.is_file():
-                            continue
-
-                        links = []
-                        if ics_path.is_file():
-                            href = html.escape(f"{relative_path}.ics", quote=True)
-                            webcal = html.escape(
-                                f"webcal://vacanza.github.io/holidays/"
-                                f"downloads/ics/{relative_path}.ics",
-                                quote=True,
-                            )
-                            links.append(f'<a href="{href}" download>ICS</a>')
-                            links.append(f'<a href="{webcal}">Webcal</a>')
-
-                        if json_path.is_file():
-                            href = html.escape(f"{relative_path}.json", quote=True)
-                            links.append(f'<a href="{href}" download>JSON</a>')
-
-                        rows.append(
-                            (
-                                entity_name.casefold(),
-                                subdiv_name.casefold(),
-                                language_name.casefold(),
-                                category.casefold(),
-                                f"""<tr>
-<td>{html.escape(entity_name)} ({html.escape(code)})</td>
-<td>{html.escape(entity_type)}</td>
-<td>{html.escape(subdiv_name)}</td>
-<td>{html.escape(language_name)} ({html.escape(language)})</td>
-<td>{html.escape(category)}</td>
-<td>{" | ".join(links)}</td>
-</tr>""",
-                            )
-                        )
-
-    rows.sort(key=lambda row: row[:4])
-
-    document = HTML_INDEX_HEADER + "\n".join(row[4] for row in rows) + HTML_INDEX_FOOTER
+    entities = sorted(
+        (
+            (entity_type, code, metadata)
+            for entity_type, group in manifest.items()
+            for code, metadata in group.items()
+        ),
+        key=lambda x: (_sort_key(x[2]["name"]), x[1]),
+    )
 
     index_path = output_dir / "index.html"
-    index_path.write_text(document, encoding="utf-8", newline="\n")
+    with index_path.open("w", encoding="utf-8", newline="\n") as f:
+        f.write(HTML_INDEX_HEADER)
+
+        for entity_type, code, metadata in entities:
+            existing = {p.name for p in (output_dir / entity_type / code).iterdir()}
+            entity_cells = (
+                f"<td>{html.escape(metadata['name'])} ({html.escape(code)})</td>\n"
+                f"<td>{entity_type}</td>\n"
+            )
+            subdivisions = {
+                "ALL": "Nationwide",
+                **dict(sorted(metadata["subdivisions"].items(), key=lambda x: _sort_key(x[1]))),
+            }
+            languages = sorted(metadata["languages"].items(), key=lambda x: _sort_key(x[1]))
+
+            lines = []
+            for subdiv_code, subdiv_name in subdivisions.items():
+                subdiv_cell = f"<td>{html.escape(subdiv_name)}</td>\n"
+                for language, language_name in languages:
+                    language_cell = (
+                        f"<td>{html.escape(language_name)} ({html.escape(language)})</td>\n"
+                    )
+                    for category in metadata["categories"]:
+                        filename = f"{subdiv_code}_{language}_{category}"
+                        has_ics = f"{filename}.ics" in existing
+                        has_json = f"{filename}.json" in existing
+                        if not (has_ics or has_json):
+                            continue
+
+                        base = quote(f"{entity_type}/{code}/{filename}")
+                        links = []
+                        if has_ics:
+                            links.append(f'<a href="{base}.ics">ICS</a>')
+                            links.append(f'<a href="{WEBCAL_BASE}{base}.ics">Webcal</a>')
+                        if has_json:
+                            links.append(f'<a href="{base}.json">JSON</a>')
+
+                        lines.append(
+                            f"<tr>\n{entity_cells}{subdiv_cell}{language_cell}"
+                            f"<td>{html.escape(category)}</td>\n"
+                            f"<td>{' | '.join(links)}</td>\n</tr>\n"
+                        )
+            f.writelines(lines)
+
+        f.write(HTML_INDEX_FOOTER)
+
     print(f"Wrote HTML index to {index_path}")
 
 
@@ -514,17 +499,16 @@ def main() -> None:
                 etype, code, meta = result
                 manifest[etype][code] = meta
 
+    generate_html_index(manifest)
+
     po_time_end = perf_counter()
     print(f"[TIMER] Total generating runtime: {po_time_end - po_time_start:.2f} seconds")
 
     manifest_path = OUTPUT_DIR / "index.json"
-
     print(f"Writing manifest to {manifest_path}...")
     manifest_path.write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8", newline="\n"
     )
-    generate_html_index(manifest)
-
     print("Done.")
 
 
