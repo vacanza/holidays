@@ -377,7 +377,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Botswana</td>
 <td>BW</td>
 <td></td>
-<td></td>
+<td><strong>en_BW</strong>, en_US, ur_PK</td>
 <td></td>
 </tr>
 <tr>
@@ -454,7 +454,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Cameroon</td>
 <td>CM</td>
 <td></td>
-<td></td>
+<td>en_CM, en_US, <strong>fr</strong></td>
 <td></td>
 </tr>
 <tr>
@@ -573,7 +573,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Cyprus</td>
 <td>CY</td>
 <td></td>
-<td><strong>el</strong>, en_CY, en_US, uk</td>
+<td><strong>el</strong>, en_CY, en_US, tr, uk</td>
 <td>BANK, OPTIONAL</td>
 </tr>
 <tr>
@@ -643,7 +643,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Equatorial Guinea</td>
 <td>GQ</td>
 <td>Provinces: AN (Annobón, Annobon), BN (Bioko Norte, North Bioko), BS (Bioko Sur, South Bioko), CS (Centro Sur, South Center), DJ (Djibloho), KN (Kié-Ntem, Kie-Ntem), LI (Litoral, Coast), WN (Wele-Nzas)</td>
-<td>en_US, <strong>es</strong></td>
+<td>en_US, <strong>es</strong>, fr, pt_GQ</td>
 <td></td>
 </tr>
 <tr>
@@ -762,7 +762,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Ghana</td>
 <td>GH</td>
 <td></td>
-<td></td>
+<td><strong>en_GH</strong>, en_US, ur_PK</td>
 <td></td>
 </tr>
 <tr>
@@ -972,14 +972,14 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Jordan</td>
 <td>JO</td>
 <td></td>
-<td><strong>ar</strong>, en_US</td>
+<td><strong>ar</strong>, en_US, hi</td>
 <td></td>
 </tr>
 <tr>
 <td>Kazakhstan</td>
 <td>KZ</td>
 <td></td>
-<td>en_US, <strong>kk</strong>, uk</td>
+<td>en_US, <strong>kk</strong>, ru_KZ, uk</td>
 <td></td>
 </tr>
 <tr>
@@ -1007,7 +1007,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Kuwait</td>
 <td>KW</td>
 <td></td>
-<td><strong>ar</strong>, en_US, ur_PK</td>
+<td><strong>ar</strong>, en_US, hi, ur_PK</td>
 <td></td>
 </tr>
 <tr>
@@ -1091,7 +1091,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Madagascar</td>
 <td>MG</td>
 <td></td>
-<td>en_US, <strong>mg</strong>, uk</td>
+<td>en_US, fr, <strong>mg</strong>, uk</td>
 <td></td>
 </tr>
 <tr>
@@ -1273,7 +1273,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>New Zealand</td>
 <td>NZ</td>
 <td>Regions and Special Island Authorities: AUK (Auckland, Tāmaki-Makaurau, AU), BOP (Bay of Plenty, Toi Moana, BP), CAN (Canterbury, Waitaha, CA), CIT (Chatham Islands Territory, Chatham Islands, Wharekauri, CI), GIS (Gisborne, Te Tairāwhiti, GI), HKB (Hawke's Bay, Te Matau-a-Māui, HB), MBH (Marlborough, MA), MWT (Manawatū Whanganui, Manawatū-Whanganui, MW), NSN (Nelson, Whakatū, NE), NTL (Northland, Te Taitokerau, NO), OTA (Otago, Ō Tākou, OT), STL (Southland, Te Taiao Tonga, SO), TAS (Tasman, Te tai o Aorere, TS), TKI (Taranaki, TK), WGN (Greater Wellington, Te Pane Matua Taiao, Wellington, Te Whanganui-a-Tara, WG), WKO (Waikato, WK), WTC (West Coast, Te Tai o Poutini, WC); subregions: South Canterbury</td>
-<td></td>
+<td><strong>en_NZ</strong>, en_US, ur_PK</td>
 <td></td>
 </tr>
 <tr>
@@ -1434,7 +1434,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Qatar</td>
 <td>QA</td>
 <td></td>
-<td><strong>ar_QA</strong>, en_US, ur_PK</td>
+<td><strong>ar_QA</strong>, en_US, hi, ur_PK</td>
 <td>BANK</td>
 </tr>
 <tr>
@@ -1560,7 +1560,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Seychelles</td>
 <td>SC</td>
 <td></td>
-<td><strong>en_SC</strong>, en_US</td>
+<td><strong>en_SC</strong>, en_US, fr</td>
 <td></td>
 </tr>
 <tr>
@@ -1616,7 +1616,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>South Africa</td>
 <td>ZA</td>
 <td></td>
-<td></td>
+<td>en_US, <strong>en_ZA</strong>, ur_PK</td>
 <td></td>
 </tr>
 <tr>
@@ -1798,7 +1798,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Uganda</td>
 <td>UG</td>
 <td></td>
-<td></td>
+<td><strong>en_UG</strong>, en_US, ur_PK</td>
 <td></td>
 </tr>
 <tr>
@@ -1910,14 +1910,14 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Zambia</td>
 <td>ZM</td>
 <td></td>
-<td></td>
+<td>en_US, <strong>en_ZM</strong>, ur_PK</td>
 <td></td>
 </tr>
 <tr>
 <td>Zimbabwe</td>
 <td>ZW</td>
 <td></td>
-<td></td>
+<td>en_US, <strong>en_ZW</strong>, ur_PK</td>
 <td></td>
 </tr>
 </tbody>
@@ -1958,7 +1958,7 @@ code when available. The following financial markets are available:
 <td>Bolsa de Valores de Colombia</td>
 <td>XBOG</td>
 <td>Bolsa de Valores de Colombia (BVC) holidays</td>
-<td>en_US, <strong>es</strong></td>
+<td>en_US, <strong>es</strong>, uk</td>
 <td>HALF_DAY</td>
 </tr>
 <tr>
@@ -1986,7 +1986,7 @@ code when available. The following financial markets are available:
 <td>Bombay Stock Exchange</td>
 <td>XBOM</td>
 <td>Bombay Stock Exchange (BSE) market holidays</td>
-<td>bn, <strong>en_IN</strong>, en_US, gu, hi, kn, ml, mr, pa, te</td>
+<td>bn, <strong>en_IN</strong>, en_US, gu, hi, kn, ml, mr, pa, ta, te</td>
 <td></td>
 </tr>
 <tr>
@@ -2001,6 +2001,13 @@ code when available. The following financial markets are available:
 <td>BVMF</td>
 <td>Brazil Stock Exchange and Over-the-Counter Market holidays (same as ANBIMA holidays)</td>
 <td>en_US, <strong>pt_BR</strong>, uk</td>
+<td></td>
+</tr>
+<tr>
+<td>Budapest Stock Exchange</td>
+<td>XBUD</td>
+<td>Budapest Stock Exchange (BÉT) holidays</td>
+<td>en_US, <strong>hu</strong>, uk</td>
 <td></td>
 </tr>
 <tr>
@@ -2021,7 +2028,7 @@ code when available. The following financial markets are available:
 <td>Euronext</td>
 <td>ENX</td>
 <td>Euronext (Amsterdam, Athens, Brussels, Dublin, Lisbon, Milan, Oslo and Paris) market holidays</td>
-<td><strong>en_GB</strong>, en_US, fr, it, nl, no, pt_PT</td>
+<td>el, <strong>en_GB</strong>, en_US, fr, it, nl, no, pt_PT, uk</td>
 <td>HALF_DAY</td>
 </tr>
 <tr>
@@ -2070,7 +2077,7 @@ code when available. The following financial markets are available:
 <td>Johannesburg Stock Exchange</td>
 <td>XJSE</td>
 <td>Johannesburg Stock Exchange (JSE) market holidays</td>
-<td></td>
+<td>en_US, <strong>en_ZA</strong>, ur_PK</td>
 <td>HALF_DAY</td>
 </tr>
 <tr>
@@ -2098,7 +2105,7 @@ code when available. The following financial markets are available:
 <td>National Stock Exchange of India</td>
 <td>XNSE</td>
 <td>National Stock Exchange of India market holidays</td>
-<td>bn, <strong>en_IN</strong>, en_US, gu, hi, kn, ml, mr, pa, te</td>
+<td>bn, <strong>en_IN</strong>, en_US, gu, hi, kn, ml, mr, pa, ta, te</td>
 <td></td>
 </tr>
 <tr>
@@ -2112,7 +2119,7 @@ code when available. The following financial markets are available:
 <td>New Zealand Exchange</td>
 <td>XNZE</td>
 <td>New Zealand Exchange (NZX) market holidays</td>
-<td></td>
+<td><strong>en_NZ</strong>, en_US, ur_PK</td>
 <td>HALF_DAY</td>
 </tr>
 <tr>
@@ -2123,17 +2130,24 @@ code when available. The following financial markets are available:
 <td></td>
 </tr>
 <tr>
+<td>Prague Stock Exchange</td>
+<td>XPRA</td>
+<td>Prague Stock Exchange (BCPP) market holidays</td>
+<td><strong>cs</strong>, en_US, sk, uk</td>
+<td></td>
+</tr>
+<tr>
 <td>Qatar Stock Exchange</td>
 <td>DSMD</td>
 <td>Qatar Stock Exchange (QSE) holidays</td>
-<td><strong>ar_QA</strong>, en_US, ur_PK</td>
+<td><strong>ar_QA</strong>, en_US, hi, ur_PK</td>
 <td></td>
 </tr>
 <tr>
 <td>Saudi Exchange</td>
 <td>XSAU</td>
 <td>Saudi Exchange (Tadawul) market holidays</td>
-<td><strong>ar</strong>, en_US, ur_PK</td>
+<td><strong>ar</strong>, en_US, mr, ur_PK</td>
 <td></td>
 </tr>
 <tr>
@@ -2154,7 +2168,7 @@ code when available. The following financial markets are available:
 <td>SIFMA</td>
 <td>XSIF</td>
 <td>Securities Industry and Financial Markets Association (SIFMA) holidays</td>
-<td><strong>en_US</strong></td>
+<td><strong>en_US</strong>, th</td>
 <td>HALF_DAY</td>
 </tr>
 <tr>
@@ -2182,8 +2196,15 @@ code when available. The following financial markets are available:
 <td>Toronto Stock Exchange</td>
 <td>XTSE</td>
 <td>Toronto Stock Exchange (TSX) market holidays</td>
-<td>ar, <strong>en_CA</strong>, en_US, fr, th</td>
+<td>ar, <strong>en_CA</strong>, en_US, fr, th, uk</td>
 <td>HALF_DAY</td>
+</tr>
+<tr>
+<td>Vienna Stock Exchange</td>
+<td>XWBO</td>
+<td>Vienna Stock Exchange (WBAG) market holidays</td>
+<td><strong>de</strong>, en_US, th, uk</td>
+<td></td>
 </tr>
 <tr>
 <td>Warsaw Stock Exchange</td>
