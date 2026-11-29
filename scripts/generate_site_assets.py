@@ -155,6 +155,7 @@ LANGUAGES = {
     "en_IN": "English (India)",
     "en_KE": "English (Kenya)",
     "en_LC": "English (Saint Lucia)",
+    "en_LR": "English (Liberia)",
     "en_MO": "English (Macau)",
     "en_MS": "English (Montserrat)",
     "en_MU": "English (Mauritius)",
