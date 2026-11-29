@@ -11,6 +11,7 @@
 #  License: MIT (see LICENSE file)
 
 from holidays.groups import ChristianHolidays, InternationalHolidays
+from holidays.helpers import tr
 from holidays.holiday_base import HolidayBase
 
 
@@ -25,7 +26,9 @@ class Liberia(HolidayBase, ChristianHolidays, InternationalHolidays):
     """
 
     country = "LR"
+    default_language = "en_LR"
     start_year = 1957
+    supported_languages = ("en_LR", "en_US", "ur_PK")
 
     def __init__(self, *args, **kwargs):
         ChristianHolidays.__init__(self)
@@ -34,42 +37,42 @@ class Liberia(HolidayBase, ChristianHolidays, InternationalHolidays):
 
     def _populate_public_holidays(self):
         # New Year's Day.
-        self._add_new_years_day("New Year's Day")
+        self._add_new_years_day(tr("New Year's Day"))
 
         if self._year in {1960, 1964, 1968, 1972, 1976, 1986, 1998, 2006, 2012, 2018, 2024}:
             # Inauguration Day.
-            self._add_holiday_1st_mon_of_jan("Inauguration Day")
+            self._add_holiday_1st_mon_of_jan(tr("Inauguration Day"))
 
         # Armed Forces Day.
-        self._add_holiday_feb_11("Armed Forces Day")
+        self._add_holiday_feb_11(tr("Armed Forces Day"))
 
         # Decoration Day.
-        self._add_holiday_2nd_wed_of_mar("Decoration Day")
+        self._add_holiday_2nd_wed_of_mar(tr("Decoration Day"))
 
         # J. J. Roberts Memorial Birthday.
-        self._add_holiday_mar_15("J. J. Roberts Memorial Birthday")
+        self._add_holiday_mar_15(tr("J. J. Roberts Memorial Birthday"))
 
         # Fasting and Prayer Day.
-        self._add_holiday_2nd_fri_of_apr("Fasting and Prayer Day")
+        self._add_holiday_2nd_fri_of_apr(tr("Fasting and Prayer Day"))
 
         if self._year >= 1960:
             # National Unification and Integration Day.
-            self._add_holiday_may_14("National Unification and Integration Day")
+            self._add_holiday_may_14(tr("National Unification and Integration Day"))
 
         # Independence Day.
-        self._add_holiday_jul_26("Independence Day")
+        self._add_holiday_jul_26(tr("Independence Day"))
 
         # National Flag Day.
-        self._add_holiday_aug_24("National Flag Day")
+        self._add_holiday_aug_24(tr("National Flag Day"))
 
         # Thanksgiving Day.
-        self._add_holiday_1st_thu_of_nov("Thanksgiving Day")
+        self._add_holiday_1st_thu_of_nov(tr("Thanksgiving Day"))
 
         # Tubman Administration Goodwill Day.
-        self._add_holiday_nov_29("Tubman Administration Goodwill Day")
+        self._add_holiday_nov_29(tr("Tubman Administration Goodwill Day"))
 
         # Christmas Day.
-        self._add_christmas_day("Christmas Day")
+        self._add_christmas_day(tr("Christmas Day"))
 
 
 class LR(Liberia):
