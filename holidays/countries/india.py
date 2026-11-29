@@ -263,7 +263,20 @@ class India(
         "West Bengal": "WB",
     }
     supported_categories = (GOVERNMENT, OPTIONAL, OPTIONAL_WOMEN, PUBLIC)
-    supported_languages = ("bn", "en_IN", "en_US", "gu", "hi", "kn", "ml", "mr", "pa", "ta", "te")
+    supported_languages = (
+        "bn",
+        "en_IN",
+        "en_US",
+        "gu",
+        "hi",
+        "kn",
+        "ml",
+        "mr",
+        "or",
+        "pa",
+        "ta",
+        "te",
+    )
     _deprecated_subdivisions = (
         "DD",  # Daman and Diu.
         "OR",  # Orissa.
