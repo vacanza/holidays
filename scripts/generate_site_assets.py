@@ -159,6 +159,7 @@ LANGUAGES = {
     "en_MO": "English (Macau)",
     "en_MS": "English (Montserrat)",
     "en_MU": "English (Mauritius)",
+    "en_MW": "English (Malawi)",
     "en_NA": "English (Namibia)",
     "en_NF": "English (Norfolk Island)",
     "en_NG": "English (Nigeria)",
