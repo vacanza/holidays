@@ -206,3 +206,25 @@ class TestTunisia(CommonCountryTests, TestCase):
             ("2023-09-27", "Prophet's Birthday (estimated)"),
             ("2023-10-15", "Evacuation Day"),
         )
+
+    def test_l10n_fr(self):
+        self.assertLocalizedHolidays(
+            "fr",
+            ("2023-01-01", "Nouvel an"),
+            ("2023-01-14", "Fête de la Révolution et de la Jeunesse"),
+            ("2023-03-20", "Fête de l'Indépendance"),
+            ("2023-04-09", "Commémoration des Martyrs"),
+            ("2023-04-21", "Aïd el-Fitr (estimé)"),
+            ("2023-04-22", "Congé de l'Aïd el-Fitr (estimé)"),
+            ("2023-04-23", "Congé de l'Aïd el-Fitr (estimé)"),
+            ("2023-05-01", "Fête du Travail"),
+            ("2023-06-27", "Jour d'Arafat (estimé)"),
+            ("2023-06-28", "Aïd el-Adha (estimé)"),
+            ("2023-06-29", "Congé de l'Aïd el-Adha (estimé)"),
+            ("2023-06-30", "Congé de l'Aïd el-Adha (estimé)"),
+            ("2023-07-19", "Nouvel an de l'Hégire (estimé)"),
+            ("2023-07-25", "Fête de la République"),
+            ("2023-08-13", "Fête de la Femme"),
+            ("2023-09-27", "Mouled (estimé)"),
+            ("2023-10-15", "Fête de l'Évacuation"),
+        )
