@@ -187,6 +187,7 @@ LANGUAGES = {
     "fo": "Faroese",
     "fr": "French",
     "fy": "Western Frisian",
+    "ga": "Irish",
     "gu": "Gujarati",
     "he": "Hebrew",
     "hi": "Hindi",
@@ -228,6 +229,7 @@ LANGUAGES = {
     "rw": "Kinyarwanda",
     "sk": "Slovak",
     "sl": "Slovenian",
+    "so": "Somali",
     "sq": "Albanian",
     "sr": "Serbian",
     "sv": "Swedish",
@@ -237,6 +239,7 @@ LANGUAGES = {
     "tet": "Tetum",
     "tg": "Tajik",
     "th": "Thai",
+    "ti": "Tigrinya",
     "tk": "Turkmen",
     "tkl": "Tokelauan",
     "to": "Tongan",
@@ -258,20 +261,24 @@ LANGUAGES = {
     "en_BD": "English (Bangladesh)",
     "en_BM": "English (Bermuda)",
     "en_BQ": "English (Bonaire, Sint Eustatius and Saba)",
+    "en_BW": "English (Botswana)",
     "en_CA": "English (Canada)",
     "en_CC": "English (Cocos Islands)",
     "en_CI": "English (Ivory Coast)",
     "en_CK": "English (Cook Islands)",
+    "en_CM": "English (Cameroon)",
     "en_CX": "English (Christmas Island)",
     "en_CY": "English (Cyprus)",
     "en_ET": "English (Ethiopia)",
     "en_FM": "English (Micronesia)",
     "en_GB": "English (United Kingdom)",
     "en_GD": "English (Grenada)",
+    "en_GH": "English (Ghana)",
     "en_GM": "English (Gambia)",
     "en_GS": "English (South Georgia & South Sandwich Islands)",
     "en_GY": "English (Guyana)",
     "en_HK": "English (Hong Kong)",
+    "en_IE": "English (Ireland)",
     "en_IN": "English (India)",
     "en_KE": "English (Kenya)",
     "en_LC": "English (Saint Lucia)",
@@ -283,6 +290,7 @@ LANGUAGES = {
     "en_NG": "English (Nigeria)",
     "en_NR": "English (Nauru)",
     "en_NU": "English (Niue)",
+    "en_NZ": "English (New Zealand)",
     "en_PH": "English (Philippines)",
     "en_PK": "English (Pakistan)",
     "en_SC": "English (Seychelles)",
@@ -292,9 +300,13 @@ LANGUAGES = {
     "en_TK": "English (Tokelau)",
     "en_TL": "English (Timor-Leste)",
     "en_TT": "English (Trinidad and Tobago)",
+    "en_UG": "English (Uganda)",
     "en_US": "English (United States)",
     "en_VC": "English (Saint Vincent and the Grenadines)",
     "en_VG": "English (British Virgin Islands)",
+    "en_ZA": "English (South Africa)",
+    "en_ZM": "English (Zambia)",
+    "en_ZW": "English (Zimbabwe)",
     # --- Persian / Pashto Locales ---
     "fa_AF": "Persian (Afghanistan)",
     "fa_IR": "Persian (Iran)",
@@ -320,6 +332,7 @@ LANGUAGES = {
     "pt_AO": "Portuguese (Angola)",
     "pt_BR": "Portuguese (Brazil)",
     "pt_CV": "Portuguese (Cabo Verde)",
+    "pt_GQ": "Portuguese (Equatorial Guinea)",
     "pt_GW": "Portuguese (Guinea-Bissau)",
     "pt_MO": "Portuguese (Macau)",
     "pt_MZ": "Portuguese (Mozambique)",
@@ -328,6 +341,7 @@ LANGUAGES = {
     "pt_TL": "Portuguese (Timor Leste)",
     # --- Russian Locales ---
     "ru_KG": "Russian (Kyrgyzstan)",
+    "ru_KZ": "Russian (Kazakhstan)",
     # --- Sinhala / Tamil Locales ---
     "si_LK": "Sinhala (Sri Lanka)",
     "ta_LK": "Tamil (Sri Lanka)",
@@ -349,7 +363,7 @@ def write_assets(h_obj: HolidayBase, filename_base: str, out_dir: Path) -> None:
         return
 
     try:
-        ICalExporter(h_obj).save_ics(out_dir / f"{filename_base}.ics")
+        ICalExporter(h_obj, refresh_interval_weeks=1).save_ics(out_dir / f"{filename_base}.ics")
 
         # Inline JSON generation.
         json_data = json.dumps(
