@@ -77,7 +77,7 @@ msgstr "Страсна пʼятниця"
 
 #. Millennium Celebrations.
 msgid "Millennium Celebrations"
-msgstr "Святкування Тисячоліття"
+msgstr "Святкування Міленіуму"
 
 #. National Day of Mourning.
 msgid "National Day of Mourning"
