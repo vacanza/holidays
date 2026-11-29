@@ -1951,7 +1951,7 @@ code when available. The following financial markets are available:
 <td>Australian Securities Exchange</td>
 <td>XASX</td>
 <td>Australian Securities Exchange (ASX) holidays</td>
-<td><strong>en_AU</strong>, en_US, th</td>
+<td><strong>en_AU</strong>, en_US, th, uk</td>
 <td>HALF_DAY, RESTRICTED_SETTLEMENT</td>
 </tr>
 <tr>
