@@ -1553,7 +1553,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Serbia</td>
 <td>RS</td>
 <td></td>
-<td>en_US, <strong>sr</strong></td>
+<td>en_US, <strong>sr</strong>, uk</td>
 <td></td>
 </tr>
 <tr>
