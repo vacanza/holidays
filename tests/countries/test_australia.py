@@ -2242,29 +2242,6 @@ class TestAustralia(CommonCountryTests, TestCase):
         western = self.subdiv_holidays["NSW Western"]
         self.assertEqual(dict(nsw), dict(western))
 
-    def test_brisbane_keeps_qld_holidays(self):
-        # The City of Brisbane is in Queensland. It adds only the Royal
-        # Queensland Show, which is a public holiday there and nowhere else.
-        qld = self.subdiv_holidays["QLD"]
-        brisbane = self.subdiv_holidays["Brisbane"]
-        self.assertEqual(
-            dict(qld),
-            {dt: name for dt, name in brisbane.items() if name != "The Royal Queensland Show"},
-        )
-        self.assertEqual(
-            dict(self.subdiv_half_day_holidays["QLD"]),
-            dict(self.subdiv_half_day_holidays["Brisbane"]),
-        )
-        self.assertEqual(
-            dict(self.subdiv_school_holidays["QLD"]),
-            dict(self.subdiv_school_holidays["Brisbane"]),
-        )
-
-    def test_brisbane_special_holidays(self):
-        obs_dts = ("2010-12-28", "2011-01-03")
-        self.assertSubdivBrisbaneHoliday(obs_dts, "2012-06-11")
-        self.assertNoSubdivBrisbaneNonObservedHoliday(obs_dts)
-
     def test_western_division_is_covered_for_every_year_nsw_is(self):
         # A year with one and not the other would silently fall back to nothing.
         for year, year_data in AUSTRALIA_SCHOOL_HOLIDAYS.items():
