@@ -33,7 +33,7 @@ msgstr "ಹೊಸ ವರ್ಷದ ದಿನ"
 
 #. Good Friday.
 msgid "Karfreitag"
-msgstr "ಗುಡ್ ಫ್ರೈಡೇ"
+msgstr "ಗುಡ್ ಫ್ರೈಡೆ"
 
 #. Easter Monday.
 msgid "Ostermontag"
