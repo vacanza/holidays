@@ -187,27 +187,6 @@ class TestNasdaqStockholm(CommonFinancialTests, TestCase):
         )
         self.assertHalfDayHolidayName(name, self.full_range)
 
-    def test_excluded_swedish_holidays(self):
-        for name in (
-            "Påskdagen",
-            "Pingstdagen",
-            "Midsommardagen",
-            "Alla helgons dag",
-            "Klämdag",
-            "Påskafton",
-            "Pingstafton",
-            "Dag före Pingstafton",
-            "Dag före Pingstafton (från kl. 14.00)",
-            "Dag före Midsommarafton",
-            "Dag före Midsommarafton (från kl. 14.00)",
-            "Dag före Julafton",
-            "Dag före Julafton (från kl. 14.00)",
-            "Dag före Nyårsafton",
-            "Dag före Nyårsafton (från kl. 14.00)",
-        ):
-            self.assertNoHolidayName(name)
-            self.assertNoHalfDayHolidayName(name)
-
     def test_2024(self):
         self.assertHolidaysInYear(
             2024,

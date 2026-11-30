@@ -32,8 +32,7 @@ class NasdaqStockholm(Sweden):
     Pentecost Eve, Midsummer Eve, Christmas Eve and New Year's Eve).
 
     References:
-        * <https://www.nasdaq.com/european-market-activity/trading-hours>
-        * [2024-2027](https://web.archive.org/web/20250728231639/https://www.nasdaq.com/european-market-activity/trading-hours)
+        * [2024-2027](https://web.archive.org/web/20261130073831/https://www.nasdaq.com/european-market-activity/trading-hours)
     """
 
     country = None  # type: ignore[assignment]
@@ -69,18 +68,22 @@ class NasdaqStockholm(Sweden):
             # Twelfth Night.
             self._format_holiday_name(close_13_00_label, tr("Trettondagsafton"))
         )
+
         self._add_holy_thursday(
             # Maundy Thursday.
             self._format_holiday_name(close_13_00_label, tr("Skärtorsdagen"))
         )
+
         self._add_holiday_apr_30(
             # Walpurgis Night.
             self._format_holiday_name(close_13_00_label, tr("Valborgsmässoafton"))
         )
+
         self._add_holiday_38_days_past_easter(
             # Day before Ascension Day.
             self._format_holiday_name(close_13_00_label, tr("Dag före Kristi himmelsfärdsdag"))
         )
+
         self._add_holiday_1st_fri_from_oct_30(
             # All Saints' Eve.
             self._format_holiday_name(close_13_00_label, tr("Allahelgonsafton"))
