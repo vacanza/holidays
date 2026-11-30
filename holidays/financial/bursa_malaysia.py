@@ -29,13 +29,13 @@ class BursaMalaysia(ChildEntity, Malaysia):
 
     References:
         * [Bursa Malaysia holiday calendar](https://web.archive.org/web/20260911115934/https://www.bursamalaysia.com/about_bursa/about_us/calendar)
-        * [Closure for Awal Muharam, Jul 8, 2024](https://www.thestar.com.my/business/business-news/2024/07/03/bursa-malaysia-to-close-on-july-8-for-awal-muharram)
-        * [Closure for Chinese New Year, Feb 17-18, 2026](https://www.thestar.com.my/business/business-news/2026/02/11/bursa-malaysia-closed-for-cny-holiday-on-feb-17-18)
-        * [Closure for Eid al-Fitr, Mar 20-23, 2026](https://www.thestar.com.my/business/business-news/2026/03/18/bursa-malaysia-subsidiaries-to-be-closed-in-conjunction-with-hari-raya-aidilfitri)
-        * [Closure for Eid al-Adha, Agong's Birthday and Vesak, May 27 and Jun 1-2, 2026](https://www.thestar.com.my/business/business-news/2026/05/20/bursa-malaysia-closed-for-public-holidays-on-may-27-june-1-2)
+        * [Closure for Awal Muharam, Jul 8, 2024](https://web.archive.org/web/20261130072337/https://www.thestar.com.my/business/business-news/2024/07/03/bursa-malaysia-to-close-on-july-8-for-awal-muharram)
+        * [Closure for Chinese New Year, Feb 17-18, 2026](https://web.archive.org/web/20261130072355/https://www.thestar.com.my/business/business-news/2026/02/11/bursa-malaysia-closed-for-cny-holiday-on-feb-17-18)
+        * [Closure for Eid al-Fitr, Mar 20-23, 2026](https://web.archive.org/web/20261130072357/https://www.thestar.com.my/business/business-news/2026/03/18/bursa-malaysia-subsidiaries-to-be-closed-in-conjunction-with-hari-raya-aidilfitri)
+        * [Closure for Eid al-Adha, Agong's Birthday and Vesak, May 27 and Jun 1-2, 2026](https://web.archive.org/web/20261130072414/https://www.thestar.com.my/business/business-news/2026/05/20/bursa-malaysia-closed-for-public-holidays-on-may-27-june-1-2)
 
     Historical data:
-        * [2007-04-26](https://www.upi.com/Top_News/2007/04/26/Malaysias-new-king-installed/38011177613216/)
+        * [2007-04-26](https://web.archive.org/web/20251206213120/https://www.upi.com/Top_News/2007/04/26/Malaysias-new-king-installed/38011177613216/)
     """
 
     country = None  # type: ignore[assignment]
@@ -78,8 +78,6 @@ class BursaMalaysiaStaticHolidays:
     """Bursa Malaysia special holidays."""
 
     special_public_holidays = {
-        2007: (
-            # Day of Installation of the 13th Yang di-Pertuan Agong.
-            (APR, 26, tr("Hari Pertabalan Yang di-Pertuan Agong ke-13")),
-        ),
+        # Day of Installation of the 13th Yang di-Pertuan Agong.
+        2007: (APR, 26, tr("Hari Pertabalan Yang di-Pertuan Agong ke-13")),
     }
