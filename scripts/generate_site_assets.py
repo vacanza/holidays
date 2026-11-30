@@ -170,6 +170,7 @@ LANGUAGES = {
     "en_NZ": "English (New Zealand)",
     "en_PH": "English (Philippines)",
     "en_PK": "English (Pakistan)",
+    "en_PW": "English (Palau)",
     "en_SC": "English (Seychelles)",
     "en_SG": "English (Singapore)",
     "en_SL": "English (Sierra Leone)",
