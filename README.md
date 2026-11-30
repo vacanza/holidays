@@ -1168,7 +1168,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Mexico</td>
 <td>MX</td>
 <td></td>
-<td>en_US, <strong>es</strong>, uk</td>
+<td>en_US, <strong>es</strong> hi, uk</td>
 <td></td>
 </tr>
 <tr>
