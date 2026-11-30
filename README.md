@@ -1357,7 +1357,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Palau</td>
 <td>PW</td>
 <td></td>
-<td></td>
+<td><strong>en_PW</strong>, en_US</td>
 <td>ARMED_FORCES, HALF_DAY</td>
 </tr>
 <tr>
