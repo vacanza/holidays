@@ -55,6 +55,8 @@ class BursaMalaysia(ChildEntity, Malaysia):
         # Malaysia adds Awal Muharam but does not put it in `dts_observed`.
         # Bursa still closes on the following Monday when it falls on Sunday
         # (e.g. 2024-07-08).
+
+        # Islamic New Year.
         self.dts_observed.update(self._add_islamic_new_year_day(self.tr("Awal Muharam")))
 
         super()._populate_subdiv_holidays()
