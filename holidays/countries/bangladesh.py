@@ -37,7 +37,7 @@ class Bangladesh(
         * [2025 Prophet's Birthday](https://web.archive.org/web/20260509171151/https://mopa.gov.bd/pages/public-holiday/পবিত্র-ঈদ-ই-মিলাদুন্নবী-সা-উপলক্ষ্যে-সাধারণ-ছুটির-নির্ধারিত-2540c3-694139b2a31054345f0e6348)
         * [2026](https://web.archive.org/web/20260509164251/https://mopa.gov.bd/pages/public-holiday/২০২৬-খ্রিষ্টাব্দের-ছুটির-তালিকার-প্রজ্ঞাপন-2c48e0-694139b2a31054345f0e6346)
         * [2026 National Revolution and Solidarity Day](https://web.archive.org/web/20261129141430/https://www.dhakatimes24.com/2026/10/07/414551)
-        * [2026 National Revolution and Solidarity Day (MoPA notice, via Bangladesh Bank)](https://www.bb.org.bd/mediaroom/circulars/fid/oct262026fcrpdl18.pdf)
+        * [2026 National Revolution and Solidarity Day (MoPA notice, via Bangladesh Bank)](https://web.archive.org/web/20261129153800/https://www.bb.org.bd/mediaroom/circulars/fid/oct262026fcrpdl18.pdf)
         * [2027](https://web.archive.org/web/20261129141506/https://mopa.gov.bd/pages/public-holiday/২০২৭-খ্রিষ্টাব্দের-ছুটির-তালিকার-প্রজ্ঞাপন-tv7o3x-6aec334aa2673d4aaf272e04)
     """
 
