@@ -173,6 +173,7 @@ LANGUAGES = {
     "en_SC": "English (Seychelles)",
     "en_SG": "English (Singapore)",
     "en_SL": "English (Sierra Leone)",
+    "en_SS": "English (South Sudan)",
     "en_SZ": "English (Eswatini)",
     "en_TC": "English (Turks and Caicos Islands)",
     "en_TK": "English (Tokelau)",
