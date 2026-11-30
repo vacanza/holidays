@@ -93,9 +93,9 @@ jobs:
     strategy:
       matrix:
         os:
-          - macos-latest
-          - ubuntu-latest
-          - windows-latest
+          - macos-26
+          - ubuntu-26.04
+          - windows-2025
         dist:
           - name: wheel
             artifact: dist/*.whl
