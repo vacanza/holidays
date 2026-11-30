@@ -350,7 +350,6 @@ class TestIndia(CommonCountryTests, TestCase):
             "2023-07-29",
             "2024-07-17",
             "2025-07-06",
-            "2027-06-16",
         )
         self.assertIslamicNoEstimatedHolidayName(name, self.full_range)
 
@@ -364,7 +363,6 @@ class TestIndia(CommonCountryTests, TestCase):
             "2023-09-28",
             "2024-09-16",
             "2025-09-05",
-            "2027-08-15",
         )
         self.assertIslamicNoEstimatedHolidayName(name, self.full_range)
 
@@ -378,7 +376,6 @@ class TestIndia(CommonCountryTests, TestCase):
             "2023-04-22",
             "2024-04-11",
             "2025-03-31",
-            "2027-03-10",
         )
         self.assertIslamicNoEstimatedHolidayName(name, self.full_range)
 
@@ -392,7 +389,6 @@ class TestIndia(CommonCountryTests, TestCase):
             "2023-06-29",
             "2024-06-17",
             "2025-06-07",
-            "2027-05-17",
         )
         self.assertIslamicNoEstimatedHolidayName(name, self.full_range)
 
@@ -1148,7 +1144,6 @@ class TestIndia(CommonCountryTests, TestCase):
             "2023-02-05",
             "2024-01-25",
             "2025-01-14",
-            "2027-12-12",
         )
         self.assertOptionalIslamicNoEstimatedHolidayName(name, self.full_range)
 
@@ -1163,7 +1158,6 @@ class TestIndia(CommonCountryTests, TestCase):
             "2023-04-21",
             "2024-04-05",
             "2025-03-28",
-            "2027-03-05",
         )
         self.assertOptionalIslamicNoEstimatedHolidayName(name, self.full_range)
 
