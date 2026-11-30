@@ -17,8 +17,8 @@ msgstr ""
 "Project-Id-Version: Holidays 0.110\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2026-11-28 09:58+0530\n"
-"PO-Revision-Date: 2026-11-28 09:58+0530\n"
-"Last-Translator: Yash Goyal <yg364550@gmail.com>\n"
+"PO-Revision-Date: 2026-11-30 19:00+0200\n"
+"Last-Translator: Hasan Kumbur <14070770+hasankumbur@users.noreply.github.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: tr\n"
 "MIME-Version: 1.0\n"
@@ -33,7 +33,7 @@ msgstr "Yılbaşı"
 
 #. Epiphany.
 msgid "Ημέρα των Θεοφανίων"
-msgstr "Epifani Günü"
+msgstr "Epifani"
 
 #. Green Monday.
 msgid "Καθαρά Δευτέρα"
@@ -45,7 +45,7 @@ msgstr "Yunanistan Bağımsızlık Günü"
 
 #. Cyprus National Day.
 msgid "Εθνική Ημέρα Κύπρου"
-msgstr "Kıbrıs Millî Günü"
+msgstr "Kıbrıs Ulusal Günü"
 
 #. Good Friday.
 msgid "Μεγάλη Παρασκευή"
@@ -65,11 +65,11 @@ msgstr "İşçi Bayramı"
 
 #. Pentecost Monday.
 msgid "Δευτέρα του Αγίου Πνεύματος"
-msgstr "Kutsal Ruh Pazartesisi"
+msgstr "Pentekost Pazartesisi"
 
 #. Dormition of the Mother of God.
 msgid "Κοίμηση της Θεοτόκου"
-msgstr "Meryem Ana'nın Uykuya Dalışı"
+msgstr "Meryem Ana'nın Uyuyuşu"
 
 #. Cyprus Independence Day.
 msgid "Ημέρα της Κυπριακής Ανεξαρτησίας"
@@ -85,7 +85,7 @@ msgstr "Noel"
 
 #. Day After Christmas.
 msgid "Επομένη Χριστουγέννων"
-msgstr "Noel'in Ertesi Günü"
+msgstr "Noel'den Sonraki Gün"
 
 #. Easter Tuesday.
 msgid "Τρίτη της Διακαινησίμου"
