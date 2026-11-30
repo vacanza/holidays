@@ -108,6 +108,7 @@ class VanuatuStaticHolidays:
 
     # Election Day.
     election_day = tr("Election Day")
+
     # 40th Independence Anniversary.
     independence_anniversary = tr("40th Independence Anniversary")
 
