@@ -328,7 +328,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Belize</td>
 <td>BZ</td>
 <td></td>
-<td></td>
+<td><strong>en_BZ</strong>, en_US</td>
 <td></td>
 </tr>
 <tr>
