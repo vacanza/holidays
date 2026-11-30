@@ -13,6 +13,7 @@
 from holidays.calendars.gregorian import SEP, NOV
 from holidays.constants import ARMED_FORCES, HALF_DAY, PUBLIC
 from holidays.groups import ChristianHolidays, InternationalHolidays, StaticHolidays
+from holidays.helpers import tr
 from holidays.observed_holiday_base import ObservedHolidayBase, SAT_TO_PREV_FRI, SUN_TO_NEXT_MON
 
 
@@ -38,13 +39,16 @@ class Palau(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, Stati
     """
 
     country = "PW"
-    supported_categories = (ARMED_FORCES, HALF_DAY, PUBLIC)
-    observed_label = "%s (observed)"
+    default_language = "en_PW"
+    # %s (observed).
+    observed_label = tr("%s (observed)")
     # Republic of Palau Public Law No. 2-15.
     # The legislation was first adopted by the 2nd Olbiil Era Kelulau (1984-1988),
     # but since we cannot find any info on its actual adoption date, we may as
     # well use the formation date of the country as the placeholder cut-off date.
     start_year = 1981
+    supported_categories = (ARMED_FORCES, HALF_DAY, PUBLIC)
+    supported_languages = ("en_PW", "en_US")
 
     def __init__(self, *args, **kwargs):
         ChristianHolidays.__init__(self)
@@ -57,51 +61,51 @@ class Palau(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, Stati
         # Fixed Date Public Holidays.
 
         # New Year's Day.
-        name = "New Year's Day"
+        name = tr("New Year's Day")
         self._add_observed(self._add_new_years_day(name))
         self._add_observed(self._next_year_new_years_day, name=name, rule=SAT_TO_PREV_FRI)
 
         # Youth Day.
-        self._add_observed(self._add_holiday_mar_15("Youth Day"))
+        self._add_observed(self._add_holiday_mar_15(tr("Youth Day")))
 
         # Senior Citizens Day.
-        self._add_observed(self._add_holiday_may_5("Senior Citizens Day"))
+        self._add_observed(self._add_holiday_may_5(tr("Senior Citizens Day")))
 
         if self._year in {2011, 2012}:
             # Memorial Day.
-            self._add_holiday_last_mon_of_may("Memorial Day")
+            self._add_holiday_last_mon_of_may(tr("Memorial Day"))
 
         if self._year >= 2018:
             # President's Day.
-            self._add_observed(self._add_holiday_jun_1("President's Day"))
+            self._add_observed(self._add_holiday_jun_1(tr("President's Day")))
 
         # Constitution Day.
-        self._add_observed(self._add_holiday_jul_9("Constitution Day"))
+        self._add_observed(self._add_holiday_jul_9(tr("Constitution Day")))
 
         # Labor Day.
-        self._add_holiday_1st_mon_of_sep("Labor Day")
+        self._add_holiday_1st_mon_of_sep(tr("Labor Day"))
 
         if self._year >= 2018:
             # Independence Day.
-            self._add_observed(self._add_holiday_oct_1("Independence Day"))
+            self._add_observed(self._add_holiday_oct_1(tr("Independence Day")))
 
         # United Nations Day.
-        self._add_observed(self._add_united_nations_day("United Nations Day"))
+        self._add_observed(self._add_united_nations_day(tr("United Nations Day")))
 
         # Executive Order No. 313 of 2012, held on National Election Day (23 PNC § 1001).
         if self._year >= 2012 and self._year % 4 == 0:
             # National Day of Democracy.
-            self._add_holiday_1st_tue_of_nov("National Day of Democracy")
+            self._add_holiday_1st_tue_of_nov(tr("National Day of Democracy"))
 
         # Thanksgiving Day.
-        self._add_holiday_4th_thu_of_nov("Thanksgiving Day")
+        self._add_holiday_4th_thu_of_nov(tr("Thanksgiving Day"))
 
         if self._year >= 2017:
             # Family Day.
-            self._add_holiday_4th_fri_of_nov("Family Day")
+            self._add_holiday_4th_fri_of_nov(tr("Family Day"))
 
         # Christmas Day.
-        self._add_observed(self._add_christmas_day("Christmas Day"))
+        self._add_observed(self._add_christmas_day(tr("Christmas Day")))
 
 
 class PW(Palau):
@@ -122,9 +126,11 @@ class PalauStaticHolidays:
     """
 
     special_armed_forces_holidays = {
-        2020: (NOV, 11, "Veterans Day"),
+        # Veterans Day.
+        2020: (NOV, 11, tr("Veterans Day")),
     }
 
     special_half_day_holidays = {
-        2019: (SEP, 30, "Preparation for the 25th Independence Day of the Republic of Palau"),
+        # Preparation for the 25th Independence Day of the Republic of Palau.
+        2019: (SEP, 30, tr("Preparation for the 25th Independence Day of the Republic of Palau")),
     }

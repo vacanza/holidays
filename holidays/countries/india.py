@@ -134,6 +134,7 @@ class India(
         * Odisha:
             * <https://web.archive.org/web/20260826132225/https://only30sec.com/wp-content/uploads/2025/11/Odisha-state-Govt.-2026-holidays-list-pdf-Bank-General-Public-Restricted-holidays.pdf>
             * <https://archive.org/details/odisha-government-optional-holidays-list-2026>
+            * <https://web.archive.org/web/20261129185737/https://uncomplycate.com/wp-content/uploads/2025/11/Government-of-Odisha-List-of-Holidays-for-Government-Offices-and-Courts-in-Odisha-for-the-Year-2026-NOV132025.pdf>
         * Puducherry:
             * <https://web.archive.org/web/20260827192917/https://only30sec.com/wp-content/uploads/2025/11/Puducherry-UT-Govt.-2026-holidays-list-pdf-Bank-General-Public-Restricted-holidays.pdf>
         * Punjab:
@@ -263,7 +264,20 @@ class India(
         "West Bengal": "WB",
     }
     supported_categories = (GOVERNMENT, OPTIONAL, OPTIONAL_WOMEN, PUBLIC)
-    supported_languages = ("bn", "en_IN", "en_US", "gu", "hi", "kn", "ml", "mr", "pa", "ta", "te")
+    supported_languages = (
+        "bn",
+        "en_IN",
+        "en_US",
+        "gu",
+        "hi",
+        "kn",
+        "ml",
+        "mr",
+        "or",
+        "pa",
+        "ta",
+        "te",
+    )
     _deprecated_subdivisions = (
         "DD",  # Daman and Diu.
         "OR",  # Orissa.
