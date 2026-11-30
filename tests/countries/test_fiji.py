@@ -351,3 +351,42 @@ class TestFiji(CommonCountryTests, TestCase):
             ("2026-12-26", "Boxing Day"),
             ("2026-12-28", "Boxing Day (observed)"),
         )
+
+    def test_l10n_default(self):
+        self.assertLocalizedHolidays(
+            ("2026-01-01", "New Year's Day"),
+            ("2026-04-03", "Good Friday"),
+            ("2026-04-04", "Easter Saturday"),
+            ("2026-04-06", "Easter Monday"),
+            ("2026-05-15", "Girmit Day"),
+            ("2026-05-29", "Ratu Sir Lala Sukuna Day"),
+            ("2026-08-24", "Prophet Mohammed's Birthday"),
+            ("2026-09-07", "Constitution Day"),
+            ("2026-10-10", "Fiji Day"),
+            ("2026-10-12", "Fiji Day (observed)"),
+            ("2026-11-08", "Diwali"),
+            ("2026-11-09", "Diwali (observed)"),
+            ("2026-12-25", "Christmas Day"),
+            ("2026-12-26", "Boxing Day"),
+            ("2026-12-28", "Boxing Day (observed)"),
+        )
+
+    def test_l10n_en_us(self):
+        self.assertLocalizedHolidays(
+            "en_US",
+            ("2026-01-01", "New Year's Day"),
+            ("2026-04-03", "Good Friday"),
+            ("2026-04-04", "Easter Saturday"),
+            ("2026-04-06", "Easter Monday"),
+            ("2026-05-15", "Girmit Day"),
+            ("2026-05-29", "Ratu Sir Lala Sukuna Day"),
+            ("2026-08-24", "Prophet Mohammed's Birthday"),
+            ("2026-09-07", "Constitution Day"),
+            ("2026-10-10", "Fiji Day"),
+            ("2026-10-12", "Fiji Day (observed)"),
+            ("2026-11-08", "Diwali"),
+            ("2026-11-09", "Diwali (observed)"),
+            ("2026-12-25", "Christmas Day"),
+            ("2026-12-26", "Boxing Day"),
+            ("2026-12-28", "Boxing Day (observed)"),
+        )
