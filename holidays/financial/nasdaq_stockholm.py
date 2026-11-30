@@ -35,6 +35,8 @@ class NasdaqStockholm(Sweden):
         * [2024-2027](https://web.archive.org/web/20261130073831/https://www.nasdaq.com/european-market-activity/trading-hours)
     """
 
+    # %s (markets close at 13:00 CET).
+    begin_time_label = tr("%s (marknaderna stänger kl. 13.00 CET)")
     country = None  # type: ignore[assignment]
     market = "XSTO"
     parent_entity = Sweden
@@ -51,42 +53,14 @@ class NasdaqStockholm(Sweden):
     def _populate_public_holidays(self):
         super()._populate_public_holidays()
 
-        # Midsummer Eve.
-        self._add_holiday_1st_fri_from_jun_19(tr("Midsommarafton"))
-
-        # Christmas Eve.
-        self._add_christmas_eve(tr("Julafton"))
-
-        # New Year's Eve.
-        self._add_new_years_eve(tr("Nyårsafton"))
+        super()._populate_de_facto_holidays()
 
     def _populate_half_day_holidays(self):
-        # %s (markets close at 13:00 CET).
-        close_13_00_label = tr("%s (marknaderna stänger kl. 13.00 CET)")
-
-        self._add_holiday_jan_5(
-            # Twelfth Night.
-            self._format_holiday_name(close_13_00_label, tr("Trettondagsafton"))
-        )
-
-        self._add_holy_thursday(
-            # Maundy Thursday.
-            self._format_holiday_name(close_13_00_label, tr("Skärtorsdagen"))
-        )
-
-        self._add_holiday_apr_30(
-            # Walpurgis Night.
-            self._format_holiday_name(close_13_00_label, tr("Valborgsmässoafton"))
-        )
+        super()._populate_common()
 
         self._add_holiday_38_days_past_easter(
             # Day before Ascension Day.
-            self._format_holiday_name(close_13_00_label, tr("Dag före Kristi himmelsfärdsdag"))
-        )
-
-        self._add_holiday_1st_fri_from_oct_30(
-            # All Saints' Eve.
-            self._format_holiday_name(close_13_00_label, tr("Allahelgonsafton"))
+            self._format_holiday_name(self.begin_time_label, tr("Dag före Kristi himmelsfärdsdag"))
         )
 
 

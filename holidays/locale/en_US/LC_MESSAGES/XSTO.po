@@ -27,39 +27,11 @@ msgstr ""
 "Generated-By: Lingva 5.0.7\n"
 "X-Source-Language: sv\n"
 
-#. Midsummer Eve.
-msgid "Midsommarafton"
-msgstr "Midsummer Eve"
-
-#. Christmas Eve.
-msgid "Julafton"
-msgstr "Christmas Eve"
-
-#. New Year's Eve.
-msgid "Nyårsafton"
-msgstr "New Year's Eve"
-
 #. %s (markets close at 13:00 CET).
 #, c-format
 msgid "%s (marknaderna stänger kl. 13.00 CET)"
 msgstr "%s (markets close at 13:00 CET)"
 
-#. Twelfth Night.
-msgid "Trettondagsafton"
-msgstr "Twelfth Night"
-
-#. Maundy Thursday.
-msgid "Skärtorsdagen"
-msgstr "Maundy Thursday"
-
-#. Walpurgis Night.
-msgid "Valborgsmässoafton"
-msgstr "Walpurgis Night"
-
 #. Day before Ascension Day.
 msgid "Dag före Kristi himmelsfärdsdag"
 msgstr "Day before Ascension Day"
-
-#. All Saints' Eve.
-msgid "Allahelgonsafton"
-msgstr "All Saints' Eve"
