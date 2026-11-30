@@ -95,6 +95,7 @@ LANGUAGES = {
     "ne": "Nepali",
     "nl": "Dutch",
     "no": "Norwegian",
+    "or": "Odia",
     "pa": "Panjabi",
     "pl": "Polish",
     "ro": "Romanian",
