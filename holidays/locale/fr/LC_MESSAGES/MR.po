@@ -50,11 +50,11 @@ msgstr "Fête de l'Indépendance"
 
 #. Islamic New Year.
 msgid "رأس السنة الهجرية"
-msgstr "Nouvel an hégirien"
+msgstr "Nouvel an musulman"
 
 #. Prophet's Birthday.
 msgid "المولد النبوي الشريف"
-msgstr "Mawlid"
+msgstr "Naissance du Prophète"
 
 #. Eid al-Fitr.
 msgid "عيد الفطر"

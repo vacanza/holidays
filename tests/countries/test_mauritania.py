@@ -91,7 +91,7 @@ class TestMauritania(CommonCountryTests, TestCase):
             ("2024-05-25", "Journée de l'Afrique"),
             ("2024-06-16", "Aïd el-Adha (estimé)"),
             ("2024-06-17", "Aïd el-Adha (estimé)"),
-            ("2024-07-07", "Nouvel an hégirien (estimé)"),
-            ("2024-09-15", "Mawlid (estimé)"),
+            ("2024-07-07", "Nouvel an musulman (estimé)"),
+            ("2024-09-15", "Naissance du Prophète (estimé)"),
             ("2024-11-28", "Fête de l'Indépendance"),
         )
