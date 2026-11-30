@@ -29,7 +29,7 @@ class Tunisia(HolidayBase, InternationalHolidays, IslamicHolidays):
     default_language = "ar"
     # %s (estimated).
     estimated_label = tr("%s (تقديري)")
-    supported_languages = ("ar", "en_US", "fr")
+    supported_languages = ("ar", "en_US", "fr_TN")
 
     def __init__(self, *args, islamic_show_estimated: bool = True, **kwargs):
         """

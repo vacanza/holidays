@@ -214,9 +214,9 @@ class TestTunisia(CommonCountryTests, TestCase):
             ("2023-12-17", "Revolution Day"),
         )
 
-    def test_l10n_fr(self):
+    def test_l10n_fr_tn(self):
         self.assertLocalizedHolidays(
-            "fr",
+            "fr_TN",
             ("2023-01-01", "Nouvel an"),
             ("2023-03-20", "Fête de l'Indépendance"),
             ("2023-04-09", "Commémoration des Martyrs"),
