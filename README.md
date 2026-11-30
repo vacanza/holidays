@@ -811,7 +811,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Guatemala</td>
 <td>GT</td>
 <td></td>
-<td>en_US, <strong>es</strong></td>
+<td>en_US, <strong>es</strong>, uk</td>
 <td></td>
 </tr>
 <tr>
