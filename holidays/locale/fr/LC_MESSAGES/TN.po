@@ -17,7 +17,7 @@ msgstr ""
 "Project-Id-Version: Holidays 0.110\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2026-11-29 04:42+0000\n"
-"PO-Revision-Date: 2026-11-29 04:42+0000\n"
+"PO-Revision-Date: 2026-11-30 14:51+0000\n"
 "Last-Translator: Shikha Bhadoria <shikhabhadoria9@gmail.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: fr\n"
@@ -63,6 +63,10 @@ msgstr "Fête de la Femme"
 #. Evacuation Day.
 msgid "عيد الجلاء"
 msgstr "Fête de l'Évacuation"
+
+#. Revolution Day.
+msgid "عيد الثورة"
+msgstr "Fête de la Révolution"
 
 #. Islamic New Year.
 msgid "رأس السنة الهجرية"
