@@ -94,15 +94,15 @@ class Belize(ObservedHolidayBase, ChristianHolidays, InternationalHolidays):
         # Independence Day.
         self._move_holiday(self._add_holiday_sep_21(tr("Independence Day")))
 
-        name = (
-            # Indigenous Peoples' Resistance Day.
-            tr("Indigenous Peoples' Resistance Day")
-            if self._year >= 2021
-            # Pan American Day.
-            else tr("Pan American Day")
-        )
         self._move_holiday(
-            self._add_columbus_day(name), rule=TUE_WED_THU_TO_PREV_MON + FRI_SUN_TO_NEXT_MON
+            self._add_columbus_day(
+                # Indigenous Peoples' Resistance Day.
+                tr("Indigenous Peoples' Resistance Day")
+                if self._year >= 2021
+                # Pan American Day.
+                else tr("Pan American Day")
+            ),
+            rule=TUE_WED_THU_TO_PREV_MON + FRI_SUN_TO_NEXT_MON,
         )
 
         # Garifuna Settlement Day.
