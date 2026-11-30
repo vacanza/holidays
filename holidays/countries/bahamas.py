@@ -56,12 +56,12 @@ class Bahamas(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, Sta
         super().__init__(*args, **kwargs)
 
     def _populate_public_holidays(self):
-        # New Year's Day.
         # Pre-2012 Observance:
         # - If TUE, New Year's Day (observed) prev MON.
         # - If WED or THU, New Year's Day (observed) next FRI.
         # 2012 and beyond Observance: If SUN, New Year's Day (observed) next MON (not for SAT).
         self._add_observed(
+            # New Year's Day.
             self._add_new_years_day(tr("New Year's Day")),
             rule=SUN_TO_NEXT_MON
             if self._year >= 2012
