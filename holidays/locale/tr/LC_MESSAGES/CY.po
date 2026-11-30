@@ -33,7 +33,7 @@ msgstr "Yılbaşı"
 
 #. Epiphany.
 msgid "Ημέρα των Θεοφανίων"
-msgstr "Epifani"
+msgstr "Epifani Günü"
 
 #. Green Monday.
 msgid "Καθαρά Δευτέρα"
@@ -65,7 +65,7 @@ msgstr "İşçi Bayramı"
 
 #. Pentecost Monday.
 msgid "Δευτέρα του Αγίου Πνεύματος"
-msgstr "Pentekost Pazartesisi"
+msgstr "Kutsal Ruh Pazartesisi"
 
 #. Dormition of the Mother of God.
 msgid "Κοίμηση της Θεοτόκου"

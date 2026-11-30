@@ -233,7 +233,7 @@ class TestCyprus(CommonCountryTests, TestCase):
         self.assertLocalizedHolidays(
             "tr",
             ("2023-01-01", "Yılbaşı"),
-            ("2023-01-06", "Epifani"),
+            ("2023-01-06", "Epifani Günü"),
             ("2023-02-27", "Temiz Pazartesi"),
             ("2023-03-25", "Yunanistan Bağımsızlık Günü"),
             ("2023-04-01", "Kıbrıs Ulusal Günü"),
@@ -243,7 +243,7 @@ class TestCyprus(CommonCountryTests, TestCase):
             ("2023-04-17", "Paskalya Pazartesisi"),
             ("2023-04-18", "Paskalya Salısı"),
             ("2023-05-01", "İşçi Bayramı"),
-            ("2023-06-05", "Pentekost Pazartesisi"),
+            ("2023-06-05", "Kutsal Ruh Pazartesisi"),
             ("2023-08-15", "Meryem Ana'nın Uyuyuşu"),
             ("2023-10-01", "Kıbrıs Bağımsızlık Günü"),
             ("2023-10-28", "Ohi Günü"),
