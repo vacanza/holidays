@@ -155,6 +155,7 @@ LANGUAGES = {
     "en_HK": "English (Hong Kong)",
     "en_IE": "English (Ireland)",
     "en_IN": "English (India)",
+    "en_JM": "English (Jamaica)",
     "en_KE": "English (Kenya)",
     "en_LC": "English (Saint Lucia)",
     "en_LR": "English (Liberia)",

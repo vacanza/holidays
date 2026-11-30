@@ -951,7 +951,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Jamaica</td>
 <td>JM</td>
 <td></td>
-<td></td>
+<td><strong>en_JM</strong>, en_US, ur_PK</td>
 <td></td>
 </tr>
 <tr>
