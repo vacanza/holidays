@@ -202,6 +202,7 @@ LANGUAGES = {
     "fr_MC": "French (Monaco)",
     "fr_NE": "French (Niger)",
     "fr_SN": "French (Senegal)",
+    "fr_TN": "French (Tunisia)",
     # --- Italian Locales ---
     "it_IT": "Italian (Italy)",
     # --- Korean Locales ---
