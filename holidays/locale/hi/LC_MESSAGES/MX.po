@@ -41,7 +41,7 @@ msgstr "बेनिटो हुआरेज़ जयंती"
 
 #. Labor Day.
 msgid "Día del Trabajo"
-msgstr "श्रमिक दिवस"
+msgstr "मजदूर दिवस"
 
 #. Independence Day.
 msgid "Día de la Independencia"
