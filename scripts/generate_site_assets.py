@@ -138,6 +138,7 @@ LANGUAGES = {
     "en_BQ": "English (Bonaire, Sint Eustatius and Saba)",
     "en_BS": "English (Bahamas)",
     "en_BW": "English (Botswana)",
+    "en_BZ": "English (Belize)",
     "en_CA": "English (Canada)",
     "en_CC": "English (Cocos Islands)",
     "en_CI": "English (Ivory Coast)",
