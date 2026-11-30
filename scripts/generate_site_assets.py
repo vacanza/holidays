@@ -131,6 +131,7 @@ LANGUAGES = {
     # --- English Locales ---
     "en_AI": "English (Anguilla)",
     "en_AU": "English (Australia)",
+    "en_BB": "English (Barbados)",
     "en_BF": "English (Burkina Faso)",
     "en_BD": "English (Bangladesh)",
     "en_BM": "English (Bermuda)",

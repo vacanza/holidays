@@ -307,7 +307,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Barbados</td>
 <td>BB</td>
 <td></td>
-<td></td>
+<td><strong>en_BB</strong>, en_US, ur_PK</td>
 <td></td>
 </tr>
 <tr>
