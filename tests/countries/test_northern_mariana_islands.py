@@ -71,6 +71,7 @@ class TestNorthernMarianaIslands(CommonCountryTests, TestCase):
             "2018-11-06",
             "2020-11-03",
             "2022-11-08",
+            "2022-11-25",
             "2024-11-05",
         )
         self.assertNoHolidayName(name, range(self.start_year, 2008), range(2009, self.end_year, 2))
@@ -121,6 +122,7 @@ class TestNorthernMarianaIslands(CommonCountryTests, TestCase):
             ("2022-11-08", "Election Day"),
             ("2022-11-11", "Veterans Day"),
             ("2022-11-24", "Thanksgiving Day"),
+            ("2022-11-25", "Election Day"),
             ("2022-12-08", "Constitution Day"),
             ("2022-12-24", "Christmas Eve"),
             ("2022-12-25", "Christmas Day"),
@@ -151,6 +153,7 @@ class TestNorthernMarianaIslands(CommonCountryTests, TestCase):
             ("2022-11-08", "วันเลือกตั้ง"),
             ("2022-11-11", "วันทหารผ่านศึก"),
             ("2022-11-24", "วันขอบคุณพระเจ้า"),
+            ("2022-11-25", "วันเลือกตั้ง"),
             ("2022-12-08", "วันรัฐธรรมนูญ"),
             ("2022-12-24", "วันคริสต์มาสอีฟ"),
             ("2022-12-25", "วันคริสต์มาส"),
