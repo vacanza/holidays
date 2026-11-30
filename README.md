@@ -1378,7 +1378,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Papua New Guinea</td>
 <td>PG</td>
 <td></td>
-<td></td>
+<td><strong>en_PG</strong>, en_US</td>
 <td></td>
 </tr>
 <tr>

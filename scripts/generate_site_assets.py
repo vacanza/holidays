@@ -168,6 +168,7 @@ LANGUAGES = {
     "en_NR": "English (Nauru)",
     "en_NU": "English (Niue)",
     "en_NZ": "English (New Zealand)",
+    "en_PG": "English (Papua New Guinea)",
     "en_PH": "English (Philippines)",
     "en_PK": "English (Pakistan)",
     "en_SC": "English (Seychelles)",
