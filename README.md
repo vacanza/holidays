@@ -377,7 +377,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Botswana</td>
 <td>BW</td>
 <td></td>
-<td></td>
+<td><strong>en_BW</strong>, en_US, ur_PK</td>
 <td></td>
 </tr>
 <tr>
@@ -454,7 +454,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Cameroon</td>
 <td>CM</td>
 <td></td>
-<td></td>
+<td>en_CM, en_US, <strong>fr</strong></td>
 <td></td>
 </tr>
 <tr>
@@ -664,7 +664,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Eswatini</td>
 <td>SZ</td>
 <td></td>
-<td></td>
+<td><strong>en_SZ</strong>, en_US, ur_PK</td>
 <td></td>
 </tr>
 <tr>
@@ -916,7 +916,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Ireland</td>
 <td>IE</td>
 <td></td>
-<td><strong>en_IE</strong>, en_US, ga</td>
+<td><strong>en_IE</strong>, en_US, ga, uk</td>
 <td>OPTIONAL</td>
 </tr>
 <tr>
@@ -972,7 +972,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Jordan</td>
 <td>JO</td>
 <td></td>
-<td><strong>ar</strong>, en_US</td>
+<td><strong>ar</strong>, en_US, hi</td>
 <td></td>
 </tr>
 <tr>
@@ -1042,14 +1042,14 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Lesotho</td>
 <td>LS</td>
 <td></td>
-<td></td>
+<td><strong>en_LS</strong>, en_US, ur_PK</td>
 <td></td>
 </tr>
 <tr>
 <td>Liberia</td>
 <td>LR</td>
 <td></td>
-<td></td>
+<td><strong>en_LR</strong>, en_US, ur_PK</td>
 <td></td>
 </tr>
 <tr>
@@ -1098,7 +1098,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Malawi</td>
 <td>MW</td>
 <td></td>
-<td></td>
+<td><strong>en_MW</strong>, en_US, ur_PK</td>
 <td></td>
 </tr>
 <tr>
@@ -1553,7 +1553,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Serbia</td>
 <td>RS</td>
 <td></td>
-<td>en_US, <strong>sr</strong></td>
+<td>en_US, <strong>sr</strong>, uk</td>
 <td></td>
 </tr>
 <tr>
@@ -1798,7 +1798,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Uganda</td>
 <td>UG</td>
 <td></td>
-<td></td>
+<td><strong>en_UG</strong>, en_US, ur_PK</td>
 <td></td>
 </tr>
 <tr>
@@ -1903,14 +1903,14 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Yemen</td>
 <td>YE</td>
 <td></td>
-<td><strong>ar</strong>, en_US</td>
+<td><strong>ar</strong>, en_US, hi</td>
 <td>SCHOOL, WORKDAY</td>
 </tr>
 <tr>
 <td>Zambia</td>
 <td>ZM</td>
 <td></td>
-<td></td>
+<td>en_US, <strong>en_ZM</strong>, ur_PK</td>
 <td></td>
 </tr>
 <tr>
@@ -1951,7 +1951,7 @@ code when available. The following financial markets are available:
 <td>Australian Securities Exchange</td>
 <td>XASX</td>
 <td>Australian Securities Exchange (ASX) holidays</td>
-<td><strong>en_AU</strong>, en_US, th</td>
+<td><strong>en_AU</strong>, en_US, th, uk</td>
 <td>HALF_DAY, RESTRICTED_SETTLEMENT</td>
 </tr>
 <tr>
