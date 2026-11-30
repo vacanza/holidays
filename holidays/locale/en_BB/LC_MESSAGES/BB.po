@@ -56,7 +56,7 @@ msgstr ""
 msgid "May Day"
 msgstr ""
 
-#. Whit Monday.
+#. Pentecost Monday.
 msgid "Whit Monday"
 msgstr ""
 

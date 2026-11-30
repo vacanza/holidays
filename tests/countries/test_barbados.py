@@ -240,7 +240,7 @@ class TestBarbados(CommonCountryTests, TestCase):
             ("2026-04-06", "Easter Monday"),
             ("2026-04-28", "National Heroes Day"),
             ("2026-05-01", "May Day"),
-            ("2026-05-25", "Whit Monday"),
+            ("2026-05-25", "Pentecost Monday"),
             ("2026-08-01", "Emancipation Day"),
             ("2026-08-03", "Kadooment Day"),
             ("2026-11-30", "Independence Day"),

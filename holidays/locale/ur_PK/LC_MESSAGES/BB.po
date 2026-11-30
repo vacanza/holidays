@@ -56,7 +56,7 @@ msgstr "ہیروز کا قومی دن"
 msgid "May Day"
 msgstr "یوم مئی"
 
-#. Whit Monday.
+#. Pentecost Monday.
 msgid "Whit Monday"
 msgstr "وائٹ پیر"
 

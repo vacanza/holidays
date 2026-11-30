@@ -70,7 +70,7 @@ class Barbados(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, St
         # May Day.
         self._add_observed(self._add_labor_day(tr("May Day")))
 
-        # Whit Monday.
+        # Pentecost Monday.
         self._add_pentecost_monday(tr("Whit Monday"))
 
         # Emancipation Day.
