@@ -143,6 +143,7 @@ LANGUAGES = {
     "en_CX": "English (Christmas Island)",
     "en_CY": "English (Cyprus)",
     "en_ET": "English (Ethiopia)",
+    "en_FJ": "English (Fiji)",
     "en_FM": "English (Micronesia)",
     "en_GB": "English (United Kingdom)",
     "en_GD": "English (Grenada)",
