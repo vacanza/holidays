@@ -25,7 +25,7 @@ class Jamaica(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, Sta
     """Jamaica holidays.
 
     References:
-        * [The Holidays (Public General) Act](https://web.archive.org/web/20261109211742/https://lipj.gov.jm/cms/uploads/The_Holidays_Public_General_Act_5bc73f5ff4.pdf))
+        * [The Holidays (Public General) Act](https://web.archive.org/web/20261109211742/https://lipj.gov.jm/cms/uploads/The_Holidays_Public_General_Act_5bc73f5ff4.pdf)
     """
 
     country = "JM"
