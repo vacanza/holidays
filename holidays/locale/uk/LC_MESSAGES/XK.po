@@ -1,0 +1,87 @@
+#  holidays
+#  --------
+#  A fast, efficient Python library for generating country, province and state
+#  specific sets of holidays on the fly. It aims to make determining whether a
+#  specific date is a holiday as fast and flexible as possible.
+#
+#  Authors: Vacanza Team and individual contributors (see CONTRIBUTORS file)
+#           dr-prodigy <dr.prodigy.github@gmail.com> (c) 2017-2023
+#           ryanss <ryanssdev@icloud.com> (c) 2014-2017
+#  Website: https://github.com/vacanza/holidays
+#  License: MIT (see LICENSE file)
+#
+# Kosovo holidays uk localization.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Holidays 0.110\n"
+"Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
+"POT-Creation-Date: 2026-11-30 05:14+0000\n"
+"PO-Revision-Date: 2026-11-30 05:14+0000\n"
+"Last-Translator: Shikha Bhadoria <shikhabhadoria9@gmail.com>\n"
+"Language-Team: Holidays Localization Team\n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Lingva 5.0.7\n"
+"X-Source-Language: sq\n"
+
+#. %s (estimated).
+#, c-format
+msgid "%s (e vlerësuar)"
+msgstr "%s (приблизна дата)"
+
+#. %s (observed).
+#, c-format
+msgid "%s (ditë pushimi e shtyrë)"
+msgstr "%s (вихідний)"
+
+#. %s (observed, estimated).
+#, c-format
+msgid "%s (ditë pushimi e shtyrë, e vlerësuar)"
+msgstr "%s (вихідний, приблизна дата)"
+
+#. New Year's Day.
+msgid "Viti i Ri"
+msgstr "Новий рік"
+
+#. Orthodox Christmas Day.
+msgid "Krishtlindjet Ortodokse"
+msgstr "Різдво Христове (православне)"
+
+#. Independence Day.
+msgid "Dita e Pavarësisë së Republikës së Kosovës"
+msgstr "День незалежності Республіки Косово"
+
+#. Catholic Easter.
+msgid "Pashkët Katolike"
+msgstr "Великдень (католицький)"
+
+#. Orthodox Easter.
+msgid "Pashkët Ortodokse"
+msgstr "Великдень (православний)"
+
+#. Constitution Day.
+msgid "Dita e Kushtetutës së Republikës së Kosovës"
+msgstr "День Конституції Республіки Косово"
+
+#. International Labor Day.
+msgid "Dita Ndërkombëtare e Punës"
+msgstr "Міжнародний день праці"
+
+#. Europe Day.
+msgid "Dita e Evropës"
+msgstr "День Європи"
+
+#. Catholic Christmas Day.
+msgid "Krishtlindjet Katolike"
+msgstr "Різдво Христове (католицьке)"
+
+#. Eid al-Fitr.
+msgid "Bajrami i Madh, dita e parë"
+msgstr "Рамазан-байрам"
+
+#. Eid al-Adha.
+msgid "Bajrami i Vogël, dita e parë"
+msgstr "Курбан-байрам"
