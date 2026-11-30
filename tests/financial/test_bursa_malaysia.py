@@ -39,6 +39,10 @@ class TestBursaMalaysia(CommonFinancialTests, TestCase):
         self.assertHolidayName("Cuti Awal Muharam", "2024-07-08")
         self.assertNoNonObservedHoliday("2024-07-08")
 
+    def test_thaipusam(self):
+        self.assertHolidayName("Hari Thaipusam", "2008-01-23")
+        self.assertNoHoliday("2008-01-22")
+
     def test_2025(self):
         self.assertHolidaysInYear(
             2025,
