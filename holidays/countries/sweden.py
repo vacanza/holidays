@@ -84,16 +84,12 @@ class Sweden(HolidayBase, ChristianHolidays, InternationalHolidays):
         InternationalHolidays.__init__(self)
         super().__init__(*args, **kwargs)
 
-    def _populate(self, year: int) -> None:
-        super()._populate(year)
+    def _populate_common_holidays(self):
+        super()._populate_common_holidays()
         # Add Sundays after all selected categories are populated,
         # so a Sunday that already holds a named holiday keeps it alone.
-        if (
-            self.include_sundays
-            and PUBLIC in self.categories
-            and self.start_year <= year <= self.end_year
-        ):
-            for dt in _get_all_sundays(year):
+        if self.include_sundays and PUBLIC in self.categories:
+            for dt in _get_all_sundays(self._year):
                 if dt not in self:
                     self._add_holiday(tr("Söndag"), dt)
 
