@@ -21,6 +21,9 @@ class TestNorthernMarianaIslands(CommonCountryTests, TestCase):
     def setUpClass(cls):
         super().setUpClass(NorthernMarianaIslands)
 
+    def test_special_holidays(self):
+        self.assertHolidayName("Election Day", "2022-11-25")
+
     def test_commonwealth_covenant_day(self):
         name = "Commonwealth Covenant Day"
         self.assertHolidayName(name, (f"{year}-03-24" for year in self.full_range))
@@ -71,7 +74,6 @@ class TestNorthernMarianaIslands(CommonCountryTests, TestCase):
             "2018-11-06",
             "2020-11-03",
             "2022-11-08",
-            "2022-11-25",
             "2024-11-05",
         )
         self.assertNoHolidayName(name, range(self.start_year, 2008), range(2009, self.end_year, 2))
