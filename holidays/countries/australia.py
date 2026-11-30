@@ -658,7 +658,6 @@ class Australia(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, S
             )
 
     def _populate_subdiv_brisbane_public_holidays(self):
-        # The City of Brisbane is in Queensland and keeps its public holidays.
         self._populate_subdiv_qld_public_holidays()
 
         # The Royal Queensland Show (Ekka).
