@@ -265,9 +265,9 @@ class TestVanuatu(CommonCountryTests, TestCase):
             ("2022-12-27", "Family Day (observed)"),
         )
 
-    def test_l10n_fr(self):
+    def test_l10n_fr_vu(self):
         self.assertLocalizedHolidays(
-            "fr",
+            "fr_VU",
             ("2022-01-01", "Nouvel An"),
             ("2022-02-21", "Journée du Père Lini"),
             ("2022-03-05", "Fête des Chefs coutumiers"),
