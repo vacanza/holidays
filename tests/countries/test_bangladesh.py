@@ -59,6 +59,11 @@ class TestBangladesh(CommonCountryTests, TestCase):
         self.assertHolidayName(name, (f"{year}-08-15" for year in range(self.start_year, 2025)))
         self.assertNoHolidayName(name, range(2025, self.end_year))
 
+    def test_national_revolution_and_solidarity_day(self):
+        name = "জাতীয় বিপ্লব ও সংহতি দিবস"
+        self.assertHolidayName(name, (f"{year}-11-07" for year in range(2026, self.end_year)))
+        self.assertNoHolidayName(name, range(self.start_year, 2026))
+
     def test_victory_day(self):
         self.assertHolidayName("বিজয় দিবস", (f"{year}-12-16" for year in self.full_range))
 
