@@ -22,7 +22,7 @@ jobs:
   default-python:
     name: Set default Python version
     permissions: {}
-    runs-on: ubuntu-26.04-arm
+    runs-on: blacksmith-4vcpu-ubuntu-2604-arm
     outputs:
       version: ${{ steps.set.outputs.version }}
     steps:
