@@ -239,11 +239,11 @@ class TestIcalExporter(TestCase):
 
     def test_show_language_true_language_code_none(self):
         # Neither language nor default_language param exists.
-        pg_holidays = country_holidays("PG", years=2024)
-        self._assert_language_not_provided(pg_holidays)
+        ws_holidays = country_holidays("WS", years=2024)
+        self._assert_language_not_provided(ws_holidays)
 
         # Combined Holidays List, one of them is None -> language got set to None.
-        self._assert_language_not_provided(pg_holidays + self.jp_holidays)
+        self._assert_language_not_provided(ws_holidays + self.jp_holidays)
 
         # Combined Holidays List, different language -> language got set to None.
         self._assert_language_not_provided(self.th_holidays + self.jp_holidays)
