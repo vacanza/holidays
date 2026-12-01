@@ -22,7 +22,7 @@ jobs:
     permissions:
       actions: read
       contents: read
-    runs-on: blacksmith-4vcpu-ubuntu-2604-arm
+    runs-on: blacksmith-2vcpu-ubuntu-2604-arm
     steps:
       - name: Check for release-metadata
         id: has-release-metadata
