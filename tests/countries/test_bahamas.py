@@ -219,3 +219,59 @@ class TestBahamas(CommonCountryTests, TestCase):
             ("2023-12-25", "Christmas Day"),
             ("2023-12-26", "Boxing Day"),
         )
+
+    def test_l10n_default(self):
+        self.assertLocalizedHolidays(
+            ("2022-01-01", "New Year's Day"),
+            ("2022-01-10", "Majority Rule Day"),
+            ("2022-04-15", "Good Friday"),
+            ("2022-04-18", "Easter Monday"),
+            ("2022-06-03", "Randol Fawkes Labour Day"),
+            ("2022-06-06", "Whit Monday"),
+            ("2022-07-10", "Independence Day"),
+            ("2022-07-11", "Independence Day (observed)"),
+            ("2022-08-01", "Emancipation Day"),
+            ("2022-09-19", "State Funeral of Queen Elizabeth II"),
+            ("2022-10-10", "National Heroes Day"),
+            ("2022-12-25", "Christmas Day"),
+            ("2022-12-26", "Boxing Day"),
+            ("2022-12-27", "Christmas Day (observed)"),
+        )
+
+    def test_l10n_en_us(self):
+        self.assertLocalizedHolidays(
+            "en_US",
+            ("2022-01-01", "New Year's Day"),
+            ("2022-01-10", "Majority Rule Day"),
+            ("2022-04-15", "Good Friday"),
+            ("2022-04-18", "Easter Monday"),
+            ("2022-06-03", "Randol Fawkes Labor Day"),
+            ("2022-06-06", "Pentecost Monday"),
+            ("2022-07-10", "Independence Day"),
+            ("2022-07-11", "Independence Day (observed)"),
+            ("2022-08-01", "Emancipation Day"),
+            ("2022-09-19", "State Funeral of Queen Elizabeth II"),
+            ("2022-10-10", "National Heroes Day"),
+            ("2022-12-25", "Christmas Day"),
+            ("2022-12-26", "Boxing Day"),
+            ("2022-12-27", "Christmas Day (observed)"),
+        )
+
+    def test_l10n_ur_pk(self):
+        self.assertLocalizedHolidays(
+            "ur_PK",
+            ("2022-01-01", "نئے سال کا دن"),
+            ("2022-01-10", "اکثریتی حکمرانی کا دن"),
+            ("2022-04-15", "گڈ فرائیڈے"),
+            ("2022-04-18", "ایسٹر پیر"),
+            ("2022-06-03", "رینڈول فاکس یوم مزدور"),
+            ("2022-06-06", "وائٹ پیر"),
+            ("2022-07-10", "یوم آزادی"),
+            ("2022-07-11", "یوم آزادی (منایا گیا)"),
+            ("2022-08-01", "یوم نجات غلاماں"),
+            ("2022-09-19", "ملکہ الزبتھ دوم کی سرکاری آخری رسومات"),
+            ("2022-10-10", "ہیروز کا قومی دن"),
+            ("2022-12-25", "کرسمس کا دن"),
+            ("2022-12-26", "باکسنگ ڈے"),
+            ("2022-12-27", "کرسمس کا دن (منایا گیا)"),
+        )

@@ -286,7 +286,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Bahamas</td>
 <td>BS</td>
 <td></td>
-<td></td>
+<td><strong>en_BS</strong>, en_US, ur_PK</td>
 <td></td>
 </tr>
 <tr>
@@ -307,7 +307,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Barbados</td>
 <td>BB</td>
 <td></td>
-<td></td>
+<td><strong>en_BB</strong>, en_US, ur_PK</td>
 <td></td>
 </tr>
 <tr>
@@ -328,7 +328,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Belize</td>
 <td>BZ</td>
 <td></td>
-<td></td>
+<td><strong>en_BZ</strong>, en_US</td>
 <td></td>
 </tr>
 <tr>
@@ -951,7 +951,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Jamaica</td>
 <td>JM</td>
 <td></td>
-<td></td>
+<td><strong>en_JM</strong>, en_US, ur_PK</td>
 <td></td>
 </tr>
 <tr>
@@ -1357,7 +1357,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Palau</td>
 <td>PW</td>
 <td></td>
-<td></td>
+<td><strong>en_PW</strong>, en_US</td>
 <td>ARMED_FORCES, HALF_DAY</td>
 </tr>
 <tr>
@@ -1763,7 +1763,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Tunisia</td>
 <td>TN</td>
 <td></td>
-<td><strong>ar</strong>, en_US</td>
+<td><strong>ar</strong>, en_US, fr_TN</td>
 <td></td>
 </tr>
 <tr>
@@ -1854,7 +1854,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Vanuatu</td>
 <td>VU</td>
 <td></td>
-<td></td>
+<td>en_US, <strong>en_VU</strong>, fr_VU</td>
 <td></td>
 </tr>
 <tr>
