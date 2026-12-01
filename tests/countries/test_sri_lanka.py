@@ -417,7 +417,7 @@ class TestSriLanka(CommonCountryTests, TestCase):
         )
 
     def test_2027_all(self):
-        # https://www.cbsl.gov.lk/en/about/about-the-bank/bank-holidays-2027
+        # https://web.archive.org/web/20261129124759/https://www.cbsl.gov.lk/en/about/about-the-bank/bank-holidays-2027
         self.assertHolidays(
             SriLanka(categories=SriLanka.supported_categories, years=2027),
             ("2027-01-15", "දෙමළ තෛපොංැලල් දිනය"),

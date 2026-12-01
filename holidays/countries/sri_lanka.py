@@ -74,7 +74,7 @@ class SriLanka(
         * [2024](https://web.archive.org/web/20250217180119/https://www.cbsl.gov.lk/en/about/about-the-bank/bank-holidays-2024)
         * [2025](https://web.archive.org/web/20250407061643/https://www.cbsl.gov.lk/en/about/about-the-bank/bank-holidays-2025)
         * [2026](https://archive.org/details/2438-22-e)
-        * [2027](https://www.cbsl.gov.lk/en/about/about-the-bank/bank-holidays-2027)
+        * [2027](https://web.archive.org/web/20261129124759/https://www.cbsl.gov.lk/en/about/about-the-bank/bank-holidays-2027)
     """
 
     country = "LK"
