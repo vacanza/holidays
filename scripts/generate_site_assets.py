@@ -188,6 +188,7 @@ LANGUAGES = {
     "en_US": "English (United States)",
     "en_VC": "English (Saint Vincent and the Grenadines)",
     "en_VG": "English (British Virgin Islands)",
+    "en_VU": "English (Vanuatu)",
     "en_ZA": "English (South Africa)",
     "en_ZM": "English (Zambia)",
     "en_ZW": "English (Zimbabwe)",
@@ -203,6 +204,7 @@ LANGUAGES = {
     "fr_NE": "French (Niger)",
     "fr_SN": "French (Senegal)",
     "fr_TN": "French (Tunisia)",
+    "fr_VU": "French (Vanuatu)",
     # --- Italian Locales ---
     "it_IT": "Italian (Italy)",
     # --- Korean Locales ---
