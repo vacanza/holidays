@@ -151,6 +151,24 @@ class TestMauritius(CommonCountryTests, TestCase):
         )
         self.assertHolidayName(name, range(2001, 2036))
 
+    def test_observed(self):
+        obs_dts = (
+            "2026-11-09",
+            "2028-01-03",
+            "2028-02-28",
+            "2028-03-13",
+            "2029-02-12",
+            "2030-02-04",
+            "2030-09-02",
+            "2031-11-03",
+        )
+        self.assertHoliday(obs_dts)
+        self.assertNoNonObservedHoliday(obs_dts)
+        self.assertHolidayName("Divali (observed)", "2026-11-09")
+        self.assertHolidayName("Eid-ul-Fitr (observed, estimated)", "2028-02-28")
+        # Sunday holidays before the 2026 amendment came into force are not observed.
+        self.assertNoHoliday("2023-11-13", "2025-03-31", "2026-02-16")
+
     def test_2024(self):
         self.assertHolidaysInYear(
             2024,
