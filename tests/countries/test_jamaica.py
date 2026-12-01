@@ -154,3 +154,50 @@ class TestJamaica(CommonCountryTests, TestCase):
 
     def test_boxing_day(self):
         self.assertHolidayName("Boxing Day", (f"{year}-12-26" for year in self.full_range))
+
+    def test_l10n_default(self):
+        self.assertLocalizedHolidays(
+            ("2026-01-01", "New Year's Day"),
+            ("2026-02-18", "Ash Wednesday"),
+            ("2026-04-03", "Good Friday"),
+            ("2026-04-06", "Easter Monday"),
+            ("2026-05-23", "National Labour Day"),
+            ("2026-05-25", "National Labour Day (observed)"),
+            ("2026-08-01", "Emancipation Day"),
+            ("2026-08-06", "Independence Day"),
+            ("2026-10-19", "National Heroes Day"),
+            ("2026-12-25", "Christmas Day"),
+            ("2026-12-26", "Boxing Day"),
+        )
+
+    def test_l10n_en_us(self):
+        self.assertLocalizedHolidays(
+            "en_US",
+            ("2026-01-01", "New Year's Day"),
+            ("2026-02-18", "Ash Wednesday"),
+            ("2026-04-03", "Good Friday"),
+            ("2026-04-06", "Easter Monday"),
+            ("2026-05-23", "National Labor Day"),
+            ("2026-05-25", "National Labor Day (observed)"),
+            ("2026-08-01", "Emancipation Day"),
+            ("2026-08-06", "Independence Day"),
+            ("2026-10-19", "National Heroes Day"),
+            ("2026-12-25", "Christmas Day"),
+            ("2026-12-26", "Boxing Day"),
+        )
+
+    def test_l10n_ur_pk(self):
+        self.assertLocalizedHolidays(
+            "ur_PK",
+            ("2026-01-01", "نئے سال کا دن"),
+            ("2026-02-18", "راکھ کا بدھ"),
+            ("2026-04-03", "گڈ فرائیڈے"),
+            ("2026-04-06", "ایسٹر پیر"),
+            ("2026-05-23", "قومی یوم مزدور"),
+            ("2026-05-25", "قومی یوم مزدور (منایا گیا)"),
+            ("2026-08-01", "یوم نجات غلاماں"),
+            ("2026-08-06", "یوم آزادی"),
+            ("2026-10-19", "ہیروز کا قومی دن"),
+            ("2026-12-25", "کرسمس کا دن"),
+            ("2026-12-26", "باکسنگ ڈے"),
+        )
