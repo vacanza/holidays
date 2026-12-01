@@ -53,15 +53,15 @@ msgstr "ಜರ್ಮನ್ ಏಕೀಕರಣ ದಿನ"
 
 #. Christmas Eve.
 msgid "Heiligabend"
-msgstr "ಕ್ರಿಸ್‌ಮಸ್ ಮುನ್ನಾದಿನ"
+msgstr "ಕ್ರಿಸ್ಮಸ್ ಮುನ್ನಾದಿನ"
 
 #. Christmas Day.
 msgid "Erster Weihnachtstag"
-msgstr "ಕ್ರಿಸ್‌ಮಸ್ ದಿನ"
+msgstr "ಕ್ರಿಸ್ಮಸ್ ದಿನ"
 
 #. Second Day of Christmas.
 msgid "Zweiter Weihnachtstag"
-msgstr "ಕ್ರಿಸ್‌ಮಸ್‌ನ ಎರಡನೇ ದಿನ"
+msgstr "ಕ್ರಿಸ್ಮಸ್ನ ಎರಡನೇ ದಿನ"
 
 #. New Year's Eve.
 msgid "Silvester"
