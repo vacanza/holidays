@@ -18,7 +18,7 @@ on:
         default: ''
 
 env:
-  DEFAULT_PYTHON_VERSION: '3.14'
+  DEFAULT_PYTHON_VERSION: '3.15'
   FORCE_COLOR: 1
 
 permissions: {}
@@ -28,16 +28,16 @@ jobs:
     name: Build distribution
     permissions:
       contents: read
-    runs-on: ubuntu-26.04-arm
+    runs-on: blacksmith-2vcpu-ubuntu-2604-arm
     steps:
       - name: Check out repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        uses: useblacksmith/checkout@75c49b6ed30ce59336e9252425796cfcfac155f8  # v1.8.3
         with:
           persist-credentials: false
           ref: ${{ inputs.ref }}
 
       - name: Install uv
-        uses: astral-sh/setup-uv@18d369b23da25a81e9458561248e1aafff6a70fa  # v10.3.1
+        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2  # v10.3.3
         with:
           python-version: ${{ env.DEFAULT_PYTHON_VERSION }}
           version-file: uv.lock
@@ -93,9 +93,9 @@ jobs:
     strategy:
       matrix:
         os:
-          - macos-latest
-          - ubuntu-latest
-          - windows-latest
+          - blacksmith-6vcpu-macos-26
+          - blacksmith-2vcpu-ubuntu-2604
+          - blacksmith-2vcpu-windows-2025
         dist:
           - name: wheel
             artifact: dist/*.whl
@@ -109,7 +109,7 @@ jobs:
           ref: ${{ inputs.ref }}
 
       - name: Install uv
-        uses: astral-sh/setup-uv@18d369b23da25a81e9458561248e1aafff6a70fa  # v10.3.1
+        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2  # v10.3.3
         with:
           python-version: ${{ env.DEFAULT_PYTHON_VERSION }}
           version-file: uv.lock
@@ -124,26 +124,40 @@ jobs:
           name: dist
           path: dist
 
-      - name: Run tests
+      - name: Run import smoke tests
         shell: bash
+        env:
+          REQUIRE_INSTALLED_HOLIDAYS: "1"
         run: |
           rm -rf holidays
-          uv run --frozen --isolated --no-default-groups --group tests --with ${{ matrix.dist.artifact }} -- pytest --dist loadscope --numprocesses auto tests/countries tests/financial
+          uv run --frozen --isolated --no-default-groups --group tests --with ${{ matrix.dist.artifact }} -- \
+            pytest --dist loadscope --numprocesses auto \
+            tests/test_imports.py
+
+      - name: Run registry and entity tests
+        shell: bash
+        env:
+          REQUIRE_INSTALLED_HOLIDAYS: "1"
+        run: |
+          rm -rf holidays
+          uv run --frozen --isolated --no-default-groups --group tests --with ${{ matrix.dist.artifact }} -- \
+            pytest --dist loadscope --numprocesses auto \
+            tests/test_registry.py tests/countries tests/financial
 
   test-docs:
     name: Test docs build
     permissions:
       contents: read
-    runs-on: ubuntu-26.04-arm
+    runs-on: blacksmith-2vcpu-ubuntu-2604-arm
     steps:
       - name: Check out repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        uses: useblacksmith/checkout@75c49b6ed30ce59336e9252425796cfcfac155f8  # v1.8.3
         with:
           persist-credentials: false
           ref: ${{ inputs.ref }}
 
       - name: Install uv
-        uses: astral-sh/setup-uv@18d369b23da25a81e9458561248e1aafff6a70fa  # v10.3.1
+        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2  # v10.3.3
         with:
           python-version: ${{ env.DEFAULT_PYTHON_VERSION }}
           version-file: uv.lock

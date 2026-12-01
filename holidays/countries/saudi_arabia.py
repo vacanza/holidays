@@ -46,7 +46,7 @@ class SaudiArabia(ObservedHolidayBase, IslamicHolidays, StaticHolidays):
     observed_label = tr("%s (يوم تعويضي)")
     # %s (observed, estimated).
     observed_estimated_label = tr("%s (يوم تعويضي تقديري)")
-    supported_languages = ("ar", "bn", "en_US", "ur_PK")
+    supported_languages = ("ar", "bn", "en_US", "hi", "ur_PK")
     weekend = {FRI, SAT}
 
     def __init__(self, *args, islamic_show_estimated: bool = False, **kwargs):
@@ -118,12 +118,12 @@ class SAU(SaudiArabia):
 
 
 class SaudiArabiaIslamicHolidays(_CustomIslamicHolidays):
-    EID_AL_ADHA_DATES_CONFIRMED_YEARS = (2001, 2025)
+    EID_AL_ADHA_DATES_CONFIRMED_YEARS = (2001, 2026)
     EID_AL_ADHA_DATES = {
         2015: (SEP, 24),
     }
 
-    EID_AL_FITR_DATES_CONFIRMED_YEARS = (2001, 2025)
+    EID_AL_FITR_DATES_CONFIRMED_YEARS = (2001, 2026)
 
 
 class SaudiArabiaStaticHolidays:

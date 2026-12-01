@@ -27,10 +27,10 @@ permissions:
 
 jobs:
   check-financial-updates:
-    runs-on: ubuntu-26.04-arm
+    runs-on: blacksmith-2vcpu-ubuntu-2604-arm
     steps:
       - name: Checkout holidays repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        uses: useblacksmith/checkout@75c49b6ed30ce59336e9252425796cfcfac155f8  # v1.8.3
         with:
           fetch-depth: 0 # Get full commit history to accurately determine when each file was last modified
           persist-credentials: false
