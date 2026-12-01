@@ -74,7 +74,7 @@ jobs:
 
       - name: Check out repository
         if: steps.has-release-metadata.outputs.present == 'true'
-        uses: useblacksmith/checkout@v1  # v7.0.1
+        uses: useblacksmith/checkout@75c49b6ed30ce59336e9252425796cfcfac155f8  # v1.8.3
         with:
           persist-credentials: false
           ref: ${{ steps.release-metadata.outputs.ref }}
