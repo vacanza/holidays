@@ -44,6 +44,9 @@ class PapuaNewGuinea(
 
     When Christmas Day falls on a Sunday, the following Tuesday shall also be observed as a
     public holiday.
+
+    Easter Saturday was not gazetted as a Public Holiday in 2024.
+    While Easter Sunday itself is not listed, this is de facto always a day-off.
     """
 
     country = "PG"
@@ -62,12 +65,12 @@ class PapuaNewGuinea(
         super().__init__(*args, **kwargs)
 
     def _populate_public_holidays(self):
-        # Section 1: Public Holidays.
-        # - Easter Saturday was not gazetted as a Public Holiday in 2024.
-        # - While Easter Sunday itself is not listed, this is de facto always a day-off.
-
         # New Year's Day.
         self._add_observed(self._add_new_years_day(tr("New Year's Day")))
+
+        if self._year >= 2022:
+            # Grand Chief Sir Michael Somare Remembrance Day.
+            self._add_holiday_feb_26(tr("Grand Chief Sir Michael Somare Remembrance Day"))
 
         # Good Friday.
         self._add_good_friday(tr("Good Friday"))
@@ -82,28 +85,6 @@ class PapuaNewGuinea(
         # Easter Monday.
         self._add_easter_monday(tr("Easter Monday"))
 
-        # Papua New Guinea Remembrance Day.
-        self._add_observed(self._add_holiday_jul_23(tr("Papua New Guinea Remembrance Day")))
-
-        # Christmas Day.
-        self._add_observed(self._add_christmas_day(tr("Christmas Day")), rule=SUN_TO_NEXT_TUE)
-
-        # Boxing Day.
-        self._add_observed(self._add_christmas_day_two(tr("Boxing Day")))
-
-        # Section 2: Independence Day or Days.
-
-        # Independence Day
-        # Commemorates the attainment of Independent Sovereign Statehood on Sep 16, 1975.
-
-        if self._year >= 1975:
-            # Independence Day.
-            self._add_observed(self._add_holiday_sep_16(tr("Independence Day")))
-
-        # Section 3: Anniversary of Birthday of the Queen/King.
-        # In Papua New Guinea, it is usually celebrated on the second Monday of June every year.
-        # From 2023, the date changed to Jun 17 (Special Observed for 2023 on Jun 16).
-
         if self._year <= 2022:
             # Queen's Birthday.
             self._add_holiday_2nd_mon_of_jun(tr("Queen's Birthday"))
@@ -111,23 +92,22 @@ class PapuaNewGuinea(
             # King's Birthday.
             self._add_holiday_jun_17(tr("King's Birthday"))
 
-        # Section 5: Additional Public Holidays.
-
-        # Grand Chief Sir Michael Somare Remembrance Day.
-        # First observed on Feb 26, 2022.
-        # As of 2024, all previous observances so far are done on an ad hoc basis.
-
-        if self._year >= 2022:
-            # Grand Chief Sir Michael Somare Remembrance Day.
-            self._add_holiday_feb_26(tr("Grand Chief Sir Michael Somare Remembrance Day"))
-
-        # National Repentance Day.
-        # Enacted Aug 15, 2011, celebrated by "prayer ceremonies" across the country.
-        # First observed on Aug 26, 2011, held annually since then on that date.
+        # Papua New Guinea Remembrance Day.
+        self._add_observed(self._add_holiday_jul_23(tr("Papua New Guinea Remembrance Day")))
 
         if self._year >= 2011:
             # National Repentance Day.
             self._add_observed(self._add_holiday_aug_26(tr("National Repentance Day")))
+
+        if self._year >= 1975:
+            # Independence Day.
+            self._add_observed(self._add_holiday_sep_16(tr("Independence Day")))
+
+        # Christmas Day.
+        self._add_observed(self._add_christmas_day(tr("Christmas Day")), rule=SUN_TO_NEXT_TUE)
+
+        # Boxing Day.
+        self._add_observed(self._add_christmas_day_two(tr("Boxing Day")))
 
 
 class PG(PapuaNewGuinea):

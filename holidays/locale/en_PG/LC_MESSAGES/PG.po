@@ -36,6 +36,10 @@ msgstr ""
 msgid "New Year's Day"
 msgstr ""
 
+#. Grand Chief Sir Michael Somare Remembrance Day.
+msgid "Grand Chief Sir Michael Somare Remembrance Day"
+msgstr ""
+
 #. Good Friday.
 msgid "Good Friday"
 msgstr ""
@@ -52,22 +56,6 @@ msgstr ""
 msgid "Easter Monday"
 msgstr ""
 
-#. Papua New Guinea Remembrance Day.
-msgid "Papua New Guinea Remembrance Day"
-msgstr ""
-
-#. Christmas Day.
-msgid "Christmas Day"
-msgstr ""
-
-#. Boxing Day.
-msgid "Boxing Day"
-msgstr ""
-
-#. Independence Day.
-msgid "Independence Day"
-msgstr ""
-
 #. Queen's Birthday.
 msgid "Queen's Birthday"
 msgstr ""
@@ -76,12 +64,24 @@ msgstr ""
 msgid "King's Birthday"
 msgstr ""
 
-#. Grand Chief Sir Michael Somare Remembrance Day.
-msgid "Grand Chief Sir Michael Somare Remembrance Day"
+#. Papua New Guinea Remembrance Day.
+msgid "Papua New Guinea Remembrance Day"
 msgstr ""
 
 #. National Repentance Day.
 msgid "National Repentance Day"
+msgstr ""
+
+#. Independence Day.
+msgid "Independence Day"
+msgstr ""
+
+#. Christmas Day.
+msgid "Christmas Day"
+msgstr ""
+
+#. Boxing Day.
+msgid "Boxing Day"
 msgstr ""
 
 #. National Day of Mourning for Sir Michael Somare.
