@@ -28,7 +28,7 @@ jobs:
     name: Build distribution
     permissions:
       contents: read
-    runs-on: blacksmith-4vcpu-ubuntu-2604-arm
+    runs-on: blacksmith-2vcpu-ubuntu-2604-arm
     steps:
       - name: Check out repository
         uses: useblacksmith/checkout@75c49b6ed30ce59336e9252425796cfcfac155f8  # v1.8.3
@@ -94,8 +94,8 @@ jobs:
       matrix:
         os:
           - blacksmith-6vcpu-macos-26
-          - blacksmith-4vcpu-ubuntu-2604
-          - blacksmith-4vcpu-windows-2025
+          - blacksmith-2vcpu-ubuntu-2604
+          - blacksmith-2vcpu-windows-2025
         dist:
           - name: wheel
             artifact: dist/*.whl
@@ -148,7 +148,7 @@ jobs:
     name: Test docs build
     permissions:
       contents: read
-    runs-on: blacksmith-4vcpu-ubuntu-2604-arm
+    runs-on: blacksmith-2vcpu-ubuntu-2604-arm
     steps:
       - name: Check out repository
         uses: useblacksmith/checkout@75c49b6ed30ce59336e9252425796cfcfac155f8  # v1.8.3
