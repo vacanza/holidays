@@ -64,9 +64,7 @@ class Australia(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, S
             * [QLD Bank Holidays Act 1904](https://web.archive.org/web/20260922180205/https://www.legislation.qld.gov.au/view/pdf/asmade/act-1904-008)
             * [QLD Holidays Act 1912](https://web.archive.org/web/20260922180231/https://www.legislation.qld.gov.au/view/pdf/asmade/act-1912-017)
             * [QLD Holidays Act 1983](https://web.archive.org/web/20250404230918/https://www.legislation.qld.gov.au/view/html/inforce/current/act-1983-018)
-            * [QLD 2013-2028](https://web.archive.org/web/20150703042947/http://www.qld.gov.au/recreation/travel/holidays/public/)
-            * [QLD 2026-2029](https://web.archive.org/web/20261129053058/https://www.qld.gov.au/recreation/travel/holidays/public)
-            * [QLD show holidays](https://web.archive.org/web/20261129053058/https://www.qld.gov.au/recreation/travel/holidays/show)
+            * [QLD 2013-2029](https://web.archive.org/web/20261129053058/https://www.qld.gov.au/recreation/travel/holidays/public)
         * Brisbane:
             * [QLD Holidays Act 1983, s 4(5)(a)](https://web.archive.org/web/20250317105330/https://www.legislation.qld.gov.au/view/pdf/inforce/current/act-1983-018)
         * SA:
