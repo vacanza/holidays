@@ -14,10 +14,10 @@ from holidays.constants import HALF_DAY, PUBLIC
 from holidays.countries.japan import Japan
 from holidays.helpers import tr
 from holidays.observed_holiday_base import (
-    SAT_SUN_TO_NEXT_MON,
-    SAT_SUN_TO_PREV_FRI,
-    SUN_TO_NEXT_MON,
     SUN_TO_PREV_SAT,
+    SUN_TO_NEXT_MON,
+    SAT_SUN_TO_PREV_FRI,
+    SAT_SUN_TO_NEXT_MON,
 )
 
 
@@ -50,22 +50,16 @@ class JapanExchange(Japan):
             self._move_holiday_forced(
                 # First Trading Day of the Year.
                 self._add_holiday_jan_4(tr("大発会")),
-                rule=SUN_TO_NEXT_MON if self._year < 1989 else SAT_SUN_TO_NEXT_MON,
+                rule=SUN_TO_NEXT_MON if self._year <= 1988 else SAT_SUN_TO_NEXT_MON,
             )
 
         if self._year <= 2008:
             # Last Trading Day of the Year.
             name = tr("大納会")
-            if self._year < 1989:
-                self._move_holiday_forced(
-                    self._add_holiday_dec_28(name),
-                    rule=SUN_TO_PREV_SAT,
-                )
+            if self._year <= 1988:
+                self._move_holiday_forced(self._add_holiday_dec_28(name), rule=SUN_TO_PREV_SAT)
             else:
-                self._move_holiday_forced(
-                    self._add_holiday_dec_30(name),
-                    rule=SAT_SUN_TO_PREV_FRI,
-                )
+                self._move_holiday_forced(self._add_holiday_dec_30(name), rule=SAT_SUN_TO_PREV_FRI)
 
 
 class XJPX(JapanExchange):
