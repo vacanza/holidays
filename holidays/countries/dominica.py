@@ -12,6 +12,7 @@
 
 from holidays.calendars.gregorian import JAN, JUL, SEP
 from holidays.groups import ChristianHolidays, InternationalHolidays, StaticHolidays
+from holidays.helpers import tr
 from holidays.observed_holiday_base import ObservedHolidayBase, SUN_TO_NEXT_MON, SUN_TO_NEXT_TUE
 
 
@@ -39,9 +40,12 @@ class Dominica(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, St
     """
 
     country = "DM"
-    observed_label = "%s (observed)"
+    default_language = "en_DM"
+    # %s (observed).
+    observed_label = tr("%s (observed)")
     # Public Holidays Act, L.I. 12 of 1990 Amendment.
     start_year = 1990
+    supported_languages = ("en_DM", "en_US")
 
     def __init__(self, *args, **kwargs):
         ChristianHolidays.__init__(self)
@@ -52,49 +56,49 @@ class Dominica(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, St
 
     def _populate_public_holidays(self):
         # New Year's Day.
-        self._add_observed(self._add_new_years_day("New Year's Day"))
+        self._add_observed(self._add_new_years_day(tr("New Year's Day")))
 
         # Carnival Monday.
-        self._add_carnival_monday("Carnival Monday")
+        self._add_carnival_monday(tr("Carnival Monday"))
 
         # Carnival Tuesday.
-        self._add_carnival_tuesday("Carnival Tuesday")
+        self._add_carnival_tuesday(tr("Carnival Tuesday"))
 
         # Good Friday.
-        self._add_good_friday("Good Friday")
+        self._add_good_friday(tr("Good Friday"))
 
         # Easter Monday.
-        self._add_easter_monday("Easter Monday")
+        self._add_easter_monday(tr("Easter Monday"))
 
-        # Labour Day.
-        labour_day_name = "Labour Day"
+        # Labor Day.
+        labour_day_name = tr("Labour Day")
         if self._year >= 2010:
             self._add_holiday_1st_mon_of_may(labour_day_name)
         else:
             self._add_observed(self._add_labor_day(labour_day_name))
 
         # Pentecost Monday.
-        self._add_pentecost_monday("Whit Monday")
+        self._add_pentecost_monday(tr("Whit Monday"))
 
         self._add_holiday_1st_mon_of_aug(
             # Emancipation Day.
-            "Emancipation Day"
+            tr("Emancipation Day")
             if self._year >= 1998
             # First Monday of August.
-            else "First Monday of August"
+            else tr("First Monday of August")
         )
 
         # Independence Day.
-        self._add_observed(self._add_holiday_nov_3("Independence Day"), rule=SUN_TO_NEXT_TUE)
+        self._add_observed(self._add_holiday_nov_3(tr("Independence Day")), rule=SUN_TO_NEXT_TUE)
 
-        # National Day of Community Service	.
-        self._add_observed(self._add_holiday_nov_4("National Day of Community Service"))
+        # National Day of Community Service.
+        self._add_observed(self._add_holiday_nov_4(tr("National Day of Community Service")))
 
         # Christmas Day.
-        self._add_observed(self._add_christmas_day("Christmas Day"), rule=SUN_TO_NEXT_TUE)
+        self._add_observed(self._add_christmas_day(tr("Christmas Day")), rule=SUN_TO_NEXT_TUE)
 
         # Boxing Day.
-        self._add_observed(self._add_christmas_day_two("Boxing Day"))
+        self._add_observed(self._add_christmas_day_two(tr("Boxing Day")))
 
 
 class DM(Dominica):
@@ -115,8 +119,8 @@ class DominicaStaticHolidays:
         * <https://web.archive.org/web/20250427181820/https://emonewsdm.com/thursday-september-19-2019-declared-public-holiday-in-dominica/>
     """
 
-    # Special Public Holidays.
-    special_public_holiday_name = "Special Public Holiday"
+    # Special Public Holiday.
+    special_public_holiday_name = tr("Special Public Holiday")
 
     special_public_holidays = {
         2009: (
@@ -125,5 +129,5 @@ class DominicaStaticHolidays:
         ),
         2010: (JAN, 4, special_public_holiday_name),
         # Post-Hurricane Maria Thanksgiving Celebrations.
-        2019: (SEP, 19, "Post-Hurricane Maria Thanksgiving Celebrations"),
+        2019: (SEP, 19, tr("Post-Hurricane Maria Thanksgiving Celebrations")),
     }
