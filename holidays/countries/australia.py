@@ -64,7 +64,9 @@ class Australia(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, S
             * [QLD Bank Holidays Act 1904](https://web.archive.org/web/20260922180205/https://www.legislation.qld.gov.au/view/pdf/asmade/act-1904-008)
             * [QLD Holidays Act 1912](https://web.archive.org/web/20260922180231/https://www.legislation.qld.gov.au/view/pdf/asmade/act-1912-017)
             * [QLD Holidays Act 1983](https://web.archive.org/web/20250404230918/https://www.legislation.qld.gov.au/view/html/inforce/current/act-1983-018)
-            * [QLD 2013-2028](https://web.archive.org/web/20150703042947/http://www.qld.gov.au/recreation/travel/holidays/public/)
+            * [QLD 2013-2029](https://web.archive.org/web/20261129053058/https://www.qld.gov.au/recreation/travel/holidays/public)
+        * Brisbane:
+            * [QLD Holidays Act 1983, s 4(5)(a)](https://web.archive.org/web/20250317105330/https://www.legislation.qld.gov.au/view/pdf/inforce/current/act-1983-018)
         * SA:
             * [SA Holidays Act 1909](https://classic.austlii.edu.au/au/legis/sa/num_act/tha976o1909182.pdf)
             * [SA Holidays Act Amendment Act 1947](https://classic.austlii.edu.au/au/legis/sa/num_act/haaa6o1947253.pdf)
@@ -88,6 +90,11 @@ class Australia(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, S
             * [WA Bank Holidays Act Amendment Act 1948](https://web.archive.org/web/20241104061936/https://www.legislation.wa.gov.au/legislation/prod/filestore.nsf/FileURL/mrdoc_11806.pdf/$FILE/Bank%20Holidays%20Act%20Amendment%20Act%201948%20-%20%5B00-00-00%5D.pdf)
             * [WA Public and Bank Holidays Act 1972](https://web.archive.org/web/20241106220940/https://www.legislation.wa.gov.au/legislation/statutes.nsf/law_a639.html)
             * [WA 2019-2023](https://web.archive.org/web/20240805123535/https://www.commerce.wa.gov.au/labour-relations/previous-years-public-holiday-dates)
+
+    Notes:
+        The Royal Queensland Show (Ekka) is a public holiday in the City of Brisbane only
+        (Brisbane subdivision). Other QLD local government areas appoint their own show
+        holidays.
     """
 
     country = "AU"
@@ -107,6 +114,8 @@ class Australia(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, S
         "WA",   # Western Australia.
         # School calendar variants.
         "NSW Western",  # New South Wales, Western Division ("late start schools").
+        # Cities.
+        "Brisbane",  # City of Brisbane, Queensland.
     )
     # fmt: on
     subdivisions_aliases = {
@@ -119,6 +128,7 @@ class Australia(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, S
         "Victoria": "VIC",
         "Western Australia": "WA",
         "New South Wales Western Division": "NSW Western",
+        "City of Brisbane": "Brisbane",
     }
     supported_categories = (BANK, HALF_DAY, PUBLIC, SCHOOL)
     supported_languages = ("en_AU", "en_US", "th")
@@ -197,7 +207,9 @@ class Australia(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, S
             end_day,
             holiday_id,
         ) in AUSTRALIA_SCHOOL_HOLIDAYS.get(self._year, {}).get(
-            self._normalized_subdiv.upper(), ()
+            # Brisbane schools follow the Queensland calendar.
+            "QLD" if self._normalized_subdiv == "Brisbane" else self._normalized_subdiv.upper(),
+            (),
         ):
             name = school_holiday_names[holiday_id]
             start_date = date(self._year + start_year_offset, start_month, start_day)
@@ -618,22 +630,6 @@ class Australia(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, S
             else:
                 self._add_holiday_1st_mon_of_oct(self.sovereign_birthday)
 
-        # The Royal Queensland Show (Ekka).
-        # The Show starts on the first Friday of August - providing this is
-        # not prior to the 5th - in which case it will begin on the second
-        # Friday. The Wednesday during the show is a public holiday.
-        ekka_dates = {
-            2020: (AUG, 14),
-            2021: (OCT, 29),
-        }
-        # The Royal Queensland Show.
-        name = tr("The Royal Queensland Show")
-        if dt := ekka_dates.get(self._year):
-            self._add_holiday(name, dt)
-        else:
-            # [1st FRI after Aug 5] + 5 days = [1st WED after Aug 10]
-            self._add_holiday_1st_wed_from_aug_10(name)
-
         # Boxing Day.
         # 1984-2010: SUN - to MON, MON - to TUE.
         # from 2011: SAT - add MON, SUN - add TUE.
@@ -663,6 +659,26 @@ class Australia(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, S
                 # Christmas Eve.
                 self._format_holiday_name(self.begin_6pm_label, tr("Christmas Eve"))
             )
+
+    def _populate_subdiv_brisbane_public_holidays(self):
+        self._populate_subdiv_qld_public_holidays()
+
+        # The Royal Queensland Show (Ekka): Wednesday of the Show, which starts
+        # on the first Friday of August not before the 5th.
+        ekka_dates = {
+            2020: (AUG, 14),
+            2021: (OCT, 29),
+        }
+        # The Royal Queensland Show.
+        name = tr("The Royal Queensland Show")
+        if dt := ekka_dates.get(self._year):
+            self._add_holiday(name, dt)
+        else:
+            # [1st FRI after Aug 5] + 5 days = [1st WED after Aug 10]
+            self._add_holiday_1st_wed_from_aug_10(name)
+
+    def _populate_subdiv_brisbane_half_day_holidays(self):
+        self._populate_subdiv_qld_half_day_holidays()
 
     def _populate_subdiv_sa_public_holidays(self):
         # New Year's Day.
@@ -1064,6 +1080,11 @@ class AustraliaStaticHolidays:
         # New Year's Day.
         2011: (JAN, 3, tr("New Year's Day")),
     }
+
+    # The City of Brisbane keeps Queensland's special holidays.
+    special_brisbane_public_holidays = special_qld_public_holidays
+
+    special_brisbane_public_holidays_observed = special_qld_public_holidays_observed
 
     special_wa_public_holidays = {
         # In 2011 both ANZAC Day and Easter Monday fell on Monday 25 April.

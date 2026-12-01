@@ -139,27 +139,43 @@ class TestSlovenia(CommonCountryTests, TestCase):
         )
         self.assertNoWorkdayHolidayName(name, range(self.start_year, 2011))
 
-    def test_unification_of_prekmurje_slovenes_with_the_mother_nation(self):
-        name = "združitev prekmurskih Slovencev z matičnim narodom"
+    def test_triglav_day(self):
+        name = "dan Triglava"
         self.assertNoHolidayName(name)
         self.assertWorkdayHolidayName(
-            name, (f"{year}-08-17" for year in range(2006, self.end_year))
+            name, (f"{year}-08-07" for year in range(2027, self.end_year))
         )
-        self.assertNoWorkdayHolidayName(name, range(self.start_year, 2006))
+        self.assertNoWorkdayHolidayName(name, range(self.start_year, 2027))
+
+    def test_unification_of_prekmurje_slovenes_with_the_mother_nation(self):
+        name_2006 = "združitev prekmurskih Slovencev z matičnim narodom"
+        name_2026 = "priključitev Prekmurja in združitev prekmurskih Slovencev z matičnim narodom"
+        self.assertNoHolidayName(name_2006)
+        self.assertNoHolidayName(name_2026)
+        self.assertWorkdayHolidayName(
+            name_2006,
+            (f"{year}-08-17" for year in (*range(2006, 2026), *range(2027, self.end_year))),
+        )
+        self.assertWorkdayHolidayName(name_2026, "2026-08-17")
+        self.assertNoWorkdayHolidayName(name_2006, range(self.start_year, 2006), 2026)
+        self.assertNoWorkdayHolidayName(
+            name_2026, range(self.start_year, 2026), range(2027, self.end_year)
+        )
 
     def test_integration_of_primorska_into_the_homeland(self):
         name_2006 = "vrnitev Primorske k matični domovini"
         name_2025 = "priključitev Primorske k matični domovini"
         self.assertNoHolidayName(name_2006)
         self.assertNoHolidayName(name_2025)
-        self.assertWorkdayHolidayName(name_2006, (f"{year}-09-15" for year in range(2006, 2025)))
         self.assertWorkdayHolidayName(
-            name_2025, (f"{year}-09-15" for year in range(2025, self.end_year))
+            name_2006,
+            (f"{year}-09-15" for year in (*range(2006, 2025), *range(2027, self.end_year))),
         )
+        self.assertWorkdayHolidayName(name_2025, "2025-09-15", "2026-09-15")
+        self.assertNoWorkdayHolidayName(name_2006, range(self.start_year, 2006), 2025, 2026)
         self.assertNoWorkdayHolidayName(
-            name_2006, range(self.start_year, 2006), range(2025, self.end_year)
+            name_2025, range(self.start_year, 2025), range(2027, self.end_year)
         )
-        self.assertNoWorkdayHolidayName(name_2025, range(self.start_year, 2025))
 
     def test_slovenian_sports_day(self):
         name = "dan slovenskega športa"
@@ -177,6 +193,14 @@ class TestSlovenia(CommonCountryTests, TestCase):
         )
         self.assertNoWorkdayHolidayName(name, range(self.start_year, 2015))
 
+    def test_science_day(self):
+        name = "dan znanosti"
+        self.assertNoHolidayName(name)
+        self.assertWorkdayHolidayName(
+            name, (f"{year}-11-10" for year in range(2025, self.end_year))
+        )
+        self.assertNoWorkdayHolidayName(name, range(self.start_year, 2025))
+
     def test_rudolf_maister_day(self):
         name = "dan Rudolfa Maistra"
         self.assertNoHolidayName(name)
@@ -187,77 +211,90 @@ class TestSlovenia(CommonCountryTests, TestCase):
 
     def test_l10n_default(self):
         self.assertLocalizedHolidays(
-            ("2022-01-01", "novo leto"),
-            ("2022-01-02", "novo leto"),
-            ("2022-02-08", "Prešernov dan, slovenski kulturni praznik"),
-            ("2022-04-17", "velikonočna nedelja"),
-            ("2022-04-18", "velikonočni ponedeljek"),
-            ("2022-04-27", "dan upora proti okupatorju"),
-            ("2022-05-01", "praznik dela"),
-            ("2022-05-02", "praznik dela"),
-            ("2022-06-05", "binkoštna nedelja"),
-            ("2022-06-08", "dan Primoža Trubarja"),
-            ("2022-06-25", "dan državnosti"),
-            ("2022-08-15", "Marijino vnebovzetje"),
-            ("2022-08-17", "združitev prekmurskih Slovencev z matičnim narodom"),
-            ("2022-09-15", "vrnitev Primorske k matični domovini"),
-            ("2022-09-23", "dan slovenskega športa"),
-            ("2022-10-25", "dan suverenosti"),
-            ("2022-10-31", "dan reformacije"),
-            ("2022-11-01", "dan spomina na mrtve"),
-            ("2022-11-23", "dan Rudolfa Maistra"),
-            ("2022-12-25", "božič"),
-            ("2022-12-26", "dan samostojnosti in enotnosti"),
+            ("2026-01-01", "novo leto"),
+            ("2026-01-02", "novo leto"),
+            ("2026-02-08", "Prešernov dan, slovenski kulturni praznik"),
+            ("2026-04-05", "velikonočna nedelja"),
+            ("2026-04-06", "velikonočni ponedeljek"),
+            ("2026-04-27", "dan upora proti okupatorju"),
+            ("2026-05-01", "praznik dela"),
+            ("2026-05-02", "praznik dela"),
+            ("2026-05-24", "binkoštna nedelja"),
+            ("2026-06-08", "dan Primoža Trubarja"),
+            ("2026-06-25", "dan državnosti"),
+            ("2026-08-15", "Marijino vnebovzetje"),
+            (
+                "2026-08-17",
+                "priključitev Prekmurja in združitev prekmurskih Slovencev z matičnim narodom",
+            ),
+            ("2026-09-15", "priključitev Primorske k matični domovini"),
+            ("2026-09-23", "dan slovenskega športa"),
+            ("2026-10-25", "dan suverenosti"),
+            ("2026-10-31", "dan reformacije"),
+            ("2026-11-01", "dan spomina na mrtve"),
+            ("2026-11-10", "dan znanosti"),
+            ("2026-11-23", "dan Rudolfa Maistra"),
+            ("2026-12-25", "božič"),
+            ("2026-12-26", "dan samostojnosti in enotnosti"),
         )
 
     def test_l10n_en_us(self):
         self.assertLocalizedHolidays(
             "en_US",
-            ("2022-01-01", "New Year's Day"),
-            ("2022-01-02", "New Year's Day"),
-            ("2022-02-08", "Prešeren's Day, the Slovenian Cultural Holiday"),
-            ("2022-04-17", "Easter Sunday"),
-            ("2022-04-18", "Easter Monday"),
-            ("2022-04-27", "Day of Uprising Against Occupation"),
-            ("2022-05-01", "Labor Day"),
-            ("2022-05-02", "Labor Day"),
-            ("2022-06-05", "Pentecost"),
-            ("2022-06-08", "Primož Trubar Day"),
-            ("2022-06-25", "Statehood Day"),
-            ("2022-08-15", "Assumption Day"),
-            ("2022-08-17", "Unification of Prekmurje Slovenes with the Mother Nation"),
-            ("2022-09-15", "Return of Primorska into the Homeland"),
-            ("2022-09-23", "Slovenian Sport's Day"),
-            ("2022-10-25", "Sovereignty Day"),
-            ("2022-10-31", "Reformation Day"),
-            ("2022-11-01", "Day of Remembrance for the Dead"),
-            ("2022-11-23", "Rudolf Maister Day"),
-            ("2022-12-25", "Christmas Day"),
-            ("2022-12-26", "Independence and Unity Day"),
+            ("2026-01-01", "New Year's Day"),
+            ("2026-01-02", "New Year's Day"),
+            ("2026-02-08", "Prešeren's Day, the Slovenian Cultural Holiday"),
+            ("2026-04-05", "Easter Sunday"),
+            ("2026-04-06", "Easter Monday"),
+            ("2026-04-27", "Day of Uprising Against Occupation"),
+            ("2026-05-01", "Labor Day"),
+            ("2026-05-02", "Labor Day"),
+            ("2026-05-24", "Pentecost"),
+            ("2026-06-08", "Primož Trubar Day"),
+            ("2026-06-25", "Statehood Day"),
+            ("2026-08-15", "Assumption Day"),
+            (
+                "2026-08-17",
+                "Annexation of Prekmurje and Unification of Prekmurje Slovenes "
+                "with the Mother Nation",
+            ),
+            ("2026-09-15", "Integration of Primorska into the Homeland"),
+            ("2026-09-23", "Slovenian Sport's Day"),
+            ("2026-10-25", "Sovereignty Day"),
+            ("2026-10-31", "Reformation Day"),
+            ("2026-11-01", "Day of Remembrance for the Dead"),
+            ("2026-11-10", "Science Day"),
+            ("2026-11-23", "Rudolf Maister Day"),
+            ("2026-12-25", "Christmas Day"),
+            ("2026-12-26", "Independence and Unity Day"),
         )
 
     def test_l10n_uk(self):
         self.assertLocalizedHolidays(
             "uk",
-            ("2022-01-01", "Новий рік"),
-            ("2022-01-02", "Новий рік"),
-            ("2022-02-08", "День Прешерена, свято словенської культури"),
-            ("2022-04-17", "Великдень"),
-            ("2022-04-18", "Великодній понеділок"),
-            ("2022-04-27", "День спротиву окупантам"),
-            ("2022-05-01", "День праці"),
-            ("2022-05-02", "День праці"),
-            ("2022-06-05", "Пʼятидесятниця"),
-            ("2022-06-08", "День Приможа Трубара"),
-            ("2022-06-25", "День державності"),
-            ("2022-08-15", "Внебовзяття Пресвятої Діви Марії"),
-            ("2022-08-17", "Обʼєднання прекмурських словенців з материнською нацією"),
-            ("2022-09-15", "Повернення Словенського Приморʼя до батьківщини"),
-            ("2022-09-23", "День словенського спорту"),
-            ("2022-10-25", "День суверенітету"),
-            ("2022-10-31", "День Реформації"),
-            ("2022-11-01", "День памʼяті померлих"),
-            ("2022-11-23", "День Рудольфа Майстера"),
-            ("2022-12-25", "Різдво Христове"),
-            ("2022-12-26", "День незалежності та єднання"),
+            ("2026-01-01", "Новий рік"),
+            ("2026-01-02", "Новий рік"),
+            ("2026-02-08", "День Прешерена, свято словенської культури"),
+            ("2026-04-05", "Великдень"),
+            ("2026-04-06", "Великодній понеділок"),
+            ("2026-04-27", "День спротиву окупантам"),
+            ("2026-05-01", "День праці"),
+            ("2026-05-02", "День праці"),
+            ("2026-05-24", "Пʼятидесятниця"),
+            ("2026-06-08", "День Приможа Трубара"),
+            ("2026-06-25", "День державності"),
+            ("2026-08-15", "Внебовзяття Пресвятої Діви Марії"),
+            (
+                "2026-08-17",
+                "Приєднання Прекмурʼя та обʼєднання прекмурських словенців з материнською нацією",
+            ),
+            ("2026-09-15", "Приєднання Словенського Приморʼя до батьківщини"),
+            ("2026-09-23", "День словенського спорту"),
+            ("2026-10-25", "День суверенітету"),
+            ("2026-10-31", "День Реформації"),
+            ("2026-11-01", "День памʼяті померлих"),
+            ("2026-11-10", "День науки"),
+            ("2026-11-23", "День Рудольфа Майстера"),
+            ("2026-12-25", "Різдво Христове"),
+            ("2026-12-26", "День незалежності та єднання"),
         )

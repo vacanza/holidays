@@ -33,6 +33,7 @@ if TYPE_CHECKING:  # Static analysis only. Runtime names are loaded lazily below
     from holidays.financial.bombay_stock_exchange import BombayStockExchange, XBOM, BSE
     from holidays.financial.borsa_istanbul import BorsaIstanbul, XIST, BIST
     from holidays.financial.brasil_bolsa_balcao import BrasilBolsaBalcao, BVMF, B3
+    from holidays.financial.budapest_stock_exchange import BudapestStockExchange, XBUD, BET
     from holidays.financial.chicago_mercantile_exchange import ChicagoMercantileExchange, XCME, CME
     from holidays.financial.dubai_financial_market import DubaiFinancialMarket, XDFM, DFM
     from holidays.financial.euronext import (
@@ -52,11 +53,13 @@ if TYPE_CHECKING:  # Static analysis only. Runtime names are loaded lazily below
     from holidays.financial.germany_exchange import GermanyStockExchange, XETR, XFRA
     from holidays.financial.hong_kong_stock_exchange import HongKongStockExchange, XHKG, HKEX, SEHK
     from holidays.financial.ice_futures_europe import IceFuturesEurope, ICEFuturesEurope, IFEU
+    from holidays.financial.indonesia_stock_exchange import IndonesiaStockExchange, XIDX, IDX
     from holidays.financial.japan_exchange import JapanExchange, XJPX, JPX, TSE, OSE
     from holidays.financial.johannesburg_stock_exchange import JohannesburgStockExchange, JSE, XJSE
     from holidays.financial.korea_exchange import KoreaExchange, KRX, XKRX
     from holidays.financial.london_stock_exchange import LondonStockExchange, XLON, LSE
     from holidays.financial.nasdaq import NASDAQ, XNAS
+    from holidays.financial.nasdaq_stockholm import NasdaqStockholm, XSTO
     from holidays.financial.national_stock_exchange_of_india import (
         NationalStockExchangeOfIndia,
         XNSE,
@@ -65,6 +68,7 @@ if TYPE_CHECKING:  # Static analysis only. Runtime names are loaded lazily below
     from holidays.financial.new_zealand_exchange import NewZealandExchange, XNZE, NZX
     from holidays.financial.ny_stock_exchange import NewYorkStockExchange, XNYS, NYSE
     from holidays.financial.pakistan_stock_exchange import PakistanStockExchange, XKAR, PSX
+    from holidays.financial.prague_stock_exchange import PragueStockExchange, XPRA, BCPP
     from holidays.financial.qatar_stock_exchange import QatarStockExchange, DSMD, QSE
     from holidays.financial.saudi_exchange import SaudiExchange, XSAU
     from holidays.financial.shanghai_stock_exchange import ShanghaiStockExchange, XSHG, SSE
@@ -74,7 +78,9 @@ if TYPE_CHECKING:  # Static analysis only. Runtime names are loaded lazily below
     from holidays.financial.six_swiss_exchange import SIXSwissExchange, XSWX, SIX
     from holidays.financial.taiwan_stock_exchange import TaiwanStockExchange, TWSE, XTAI
     from holidays.financial.toronto_stock_exchange import TorontoStockExchange, XTSE, TSX
+    from holidays.financial.vienna_stock_exchange import ViennaStockExchange, XWBO, WBAG
     from holidays.financial.warsaw_stock_exchange import WarsawStockExchange, XWAR, GPW
+    from holidays.financial.zagreb_stock_exchange import ZagrebStockExchange, XZAG, ZSE
 else:
     from holidays.registry import EntityLoader
 
