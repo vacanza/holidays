@@ -90,6 +90,11 @@ class Australia(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, S
             * [WA Bank Holidays Act Amendment Act 1948](https://web.archive.org/web/20241104061936/https://www.legislation.wa.gov.au/legislation/prod/filestore.nsf/FileURL/mrdoc_11806.pdf/$FILE/Bank%20Holidays%20Act%20Amendment%20Act%201948%20-%20%5B00-00-00%5D.pdf)
             * [WA Public and Bank Holidays Act 1972](https://web.archive.org/web/20241106220940/https://www.legislation.wa.gov.au/legislation/statutes.nsf/law_a639.html)
             * [WA 2019-2023](https://web.archive.org/web/20240805123535/https://www.commerce.wa.gov.au/labour-relations/previous-years-public-holiday-dates)
+
+    Notes:
+        The Royal Queensland Show (Ekka) is a public holiday in the City of Brisbane only
+        (Brisbane subdivision). Other QLD local government areas appoint their own show
+        holidays.
     """
 
     country = "AU"
@@ -658,13 +663,8 @@ class Australia(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, S
     def _populate_subdiv_brisbane_public_holidays(self):
         self._populate_subdiv_qld_public_holidays()
 
-        # The Royal Queensland Show (Ekka).
-        # The Show starts on the first Friday of August - providing this is
-        # not prior to the 5th - in which case it will begin on the second
-        # Friday. The Wednesday during the show is a public holiday in the
-        # City of Brisbane only (Holidays Act 1983, s 4(5)(a)). Other local
-        # government areas appoint their own show holidays on request, on
-        # dates of their choosing.
+        # The Royal Queensland Show (Ekka): Wednesday of the Show, which starts
+        # on the first Friday of August not before the 5th.
         ekka_dates = {
             2020: (AUG, 14),
             2021: (OCT, 29),
