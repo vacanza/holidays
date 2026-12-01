@@ -1,8 +1,8 @@
 self-hosted-runner:
   labels:
+    - blacksmith-4vcpu-ubuntu-2404
     - blacksmith-4vcpu-ubuntu-2604
     - blacksmith-4vcpu-ubuntu-2604-arm
     - blacksmith-4vcpu-windows-2025
+    - blacksmith-6vcpu-macos-15
     - blacksmith-6vcpu-macos-26
-    - ubuntu-26.04
-    - ubuntu-26.04-arm
