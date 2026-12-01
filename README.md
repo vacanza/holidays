@@ -601,7 +601,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Dominica</td>
 <td>DM</td>
 <td></td>
-<td></td>
+<td><strong>en_DM</strong>, en_US</td>
 <td></td>
 </tr>
 <tr>

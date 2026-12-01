@@ -146,6 +146,7 @@ LANGUAGES = {
     "en_CM": "English (Cameroon)",
     "en_CX": "English (Christmas Island)",
     "en_CY": "English (Cyprus)",
+    "en_DM": "English (Dominica)",
     "en_ET": "English (Ethiopia)",
     "en_FM": "English (Micronesia)",
     "en_GB": "English (United Kingdom)",
