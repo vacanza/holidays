@@ -242,6 +242,10 @@ class TestMauritius(CommonCountryTests, TestCase):
             ("2028-11-02", "Arrival of Indentured Laborers"),
             ("2028-12-25", "Christmas Day"),
         )
+        # All Saints' Day is only observed in odd years.
+        self.assertEqual(
+            Mauritius(years=2027, language="en_US").get("2027-11-01"), "All Saints' Day"
+        )
 
     def test_l10n_hi(self):
         self.assertLocalizedHolidays(
@@ -265,3 +269,5 @@ class TestMauritius(CommonCountryTests, TestCase):
             ("2028-11-02", "गिरमिटिया मजदूरों का आगमन"),
             ("2028-12-25", "क्रिसमस डे"),
         )
+        # All Saints' Day is only observed in odd years.
+        self.assertEqual(Mauritius(years=2027, language="hi").get("2027-11-01"), "सर्व संत दिवस")
