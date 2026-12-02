@@ -372,6 +372,19 @@ class HolidayBase(dict[date, str]):
 
         return dict.__contains__(cast("dict[Any, Any]", self), self.__keytransform__(key))
 
+    def __copy__(self):
+        obj = self.__class__.__new__(self.__class__)
+        obj.__dict__.update(
+            self.__dict__,
+            categories=self.categories.copy(),
+            weekend=self.weekend.copy(),
+            weekend_workdays=self.weekend_workdays.copy(),
+            years=self.years.copy(),
+        )
+        dict.update(obj, self)
+
+        return obj
+
     def __eq__(self, other: object) -> bool:
         if not isinstance(other, HolidayBase):
             return False
@@ -1428,6 +1441,16 @@ class HolidaySum(HolidayBase):
 
         # supported_languages is used for iCalExporter language check as well.
         self.supported_languages = (h1_language,) if h1_language else ()
+
+    def __copy__(self):
+        obj = super().__copy__()
+        obj.__dict__["holidays"] = [h.copy() for h in self.holidays]
+        for name in ("country", "market", "subdiv"):
+            if isinstance(value := self.__dict__.get(name), list):
+                obj.__dict__[name] = value.copy()
+        obj.__dict__.pop("_entity_code", None)
+
+        return obj
 
     def _populate(self, year):
         for operand in self.holidays:
