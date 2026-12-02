@@ -1518,7 +1518,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Samoa</td>
 <td>WS</td>
 <td></td>
-<td></td>
+<td>en_US, <strong>en_WS</strong></td>
 <td></td>
 </tr>
 <tr>
