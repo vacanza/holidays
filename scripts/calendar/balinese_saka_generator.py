@@ -54,10 +54,12 @@ NGUNALATRI_CYCLE = 63
 # Positions (Saka year modulo 19) of the years with an intercalary month.
 INTERCALARY_YEARS = {0, 3, 6, 8, 11, 14, 16}
 
-# Tilem Kasanga of Saka year 1947 (Nyepi 2026 starts Saka year 1948).
+# Nyepi 2026 is MAR 19 in `holidays/calendars/balinese_saka.py` and starts Saka year 1948,
+# so Tilem Kasanga of Saka year 1947 is the day before.
 REFERENCE_SAKA_YEAR = 1947
 REFERENCE_TILEM = date(2026, 3, 18)
-# A day to which two lunar days are allocated.
+# A day to which two lunar days are allocated (ngunalatri). It is 151 * 63 days
+# after the 2000-01-18 pivot used by balinese-date-js-lib.
 REFERENCE_NGUNALATRI = date(2026, 2, 3)
 
 START_YEAR = 2005
