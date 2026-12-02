@@ -14,10 +14,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.110\n"
+"Project-Id-Version: Holidays 0.111\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2023-06-27 13:17+0300\n"
-"PO-Revision-Date: 2026-11-18 14:18+0000\n"
+"PO-Revision-Date: 2026-12-02 11:04+0000\n"
 "Last-Translator: Shikha Bhadoria <shikhabhadoria9@gmail.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: de\n"
@@ -88,6 +88,10 @@ msgstr "Silvester"
 msgid "Chrëschtvakanz"
 msgstr "Weihnachtsferien"
 
+#. All Saints' Break.
+msgid "Allerhellegevakanz"
+msgstr "Allerheiligenferien"
+
 #. Carnival Break.
 msgid "Fuesvakanz"
 msgstr "Karnevalsferien"
@@ -103,7 +107,3 @@ msgstr "Pfingstferien"
 #. Summer Break.
 msgid "Summervakanz"
 msgstr "Sommerferien"
-
-#. All Saints' Break.
-msgid "Allerhellegevakanz"
-msgstr "Allerheiligenferien"

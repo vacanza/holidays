@@ -114,14 +114,21 @@ class TestLuxembourg(CommonCountryTests, TestCase):
         self.assertBankHolidayName(name, (f"{year}-12-31" for year in self.full_range))
 
     def test_no_school_holidays(self):
-        # School holidays are available from the 1980/81 school year.
+        # School holidays are available for the 1980/81 through 2028/29 school years.
         self.assertNoHolidays(
             Luxembourg(
                 categories=SCHOOL,
                 years=(*range(self.start_year, 1980), *range(2030, self.end_year)),
             )
         )
-        self.assertNoSchoolHoliday("1980-10-25", "1980-11-03")
+        self.assertNoSchoolHoliday(
+            "1980-01-01",
+            "1980-08-01",
+            "1980-10-25",
+            "1980-11-03",
+            "2029-11-01",
+            "2029-12-25",
+        )
 
     def test_all_saints_break(self):
         name = "Allerhellegevakanz"
