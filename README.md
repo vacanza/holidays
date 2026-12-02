@@ -1518,7 +1518,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Samoa</td>
 <td>WS</td>
 <td></td>
-<td></td>
+<td>en_US, <strong>en_WS</strong></td>
 <td></td>
 </tr>
 <tr>
@@ -1847,7 +1847,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Uzbekistan</td>
 <td>UZ</td>
 <td></td>
-<td>en_US, uk, <strong>uz</strong></td>
+<td>en_US, ru_UZ, uk, <strong>uz</strong></td>
 <td></td>
 </tr>
 <tr>
@@ -2049,7 +2049,7 @@ code when available. The following financial markets are available:
 <td>Germany Stock Exchange</td>
 <td>XETR</td>
 <td>Deutsche Börse Cash Market (Frankfurt Stock Exchange and Xetra) holidays</td>
-<td><strong>de</strong>, en_US, th, uk</td>
+<td><strong>de</strong>, en_US, kn, th, uk</td>
 <td></td>
 </tr>
 <tr>
