@@ -237,14 +237,6 @@ class TestIcalExporter(TestCase):
         combined_holidays = self.th_holidays + jp_holidays
         self._assert_holidaysum_language(combined_holidays, "th")
 
-    def test_show_language_true_language_code_none(self):
-        # Neither language nor default_language param exists.
-        nz_holidays = country_holidays("NZ", years=2024)
-        self._assert_language_not_provided(nz_holidays)
-
-        # Combined Holidays List, one of them is None -> language got set to None.
-        self._assert_language_not_provided(nz_holidays + self.jp_holidays)
-
         # Combined Holidays List, different language -> language got set to None.
         self._assert_language_not_provided(self.th_holidays + self.jp_holidays)
 

@@ -12,6 +12,7 @@
 
 from holidays.calendars.gregorian import MAY
 from holidays.groups import ChristianHolidays, InternationalHolidays, StaticHolidays
+from holidays.helpers import tr
 from holidays.holiday_base import HolidayBase
 
 
@@ -25,7 +26,9 @@ class Lesotho(HolidayBase, ChristianHolidays, InternationalHolidays, StaticHolid
     """
 
     country = "LS"
+    default_language = "en_LS"
     start_year = 1996
+    supported_languages = ("en_LS", "en_US", "ur_PK")
 
     def __init__(self, *args, **kwargs):
         ChristianHolidays.__init__(self)
@@ -35,47 +38,47 @@ class Lesotho(HolidayBase, ChristianHolidays, InternationalHolidays, StaticHolid
 
     def _populate_public_holidays(self):
         # New Year's Day.
-        self._add_new_years_day("New Year's Day")
+        self._add_new_years_day(tr("New Year's Day"))
 
         # Moshoeshoe's Day.
-        self._add_holiday_mar_11("Moshoeshoe's Day")
+        self._add_holiday_mar_11(tr("Moshoeshoe's Day"))
 
         if self._year <= 2002:
             # Heroes Day.
-            self._add_holiday_apr_4("Heroes Day")
+            self._add_holiday_apr_4(tr("Heroes Day"))
 
         if self._year >= 2003:
             # Africa/Heroes Day.
-            self._add_africa_day("Africa/Heroes Day")
+            self._add_africa_day(tr("Africa/Heroes Day"))
 
         # Good Friday.
-        self._add_good_friday("Good Friday")
+        self._add_good_friday(tr("Good Friday"))
 
         # Easter Monday.
-        self._add_easter_monday("Easter Monday")
+        self._add_easter_monday(tr("Easter Monday"))
 
         # Workers' Day.
-        self._add_labor_day("Workers' Day")
+        self._add_labor_day(tr("Workers' Day"))
 
         # Ascension Day.
-        self._add_ascension_thursday("Ascension Day")
+        self._add_ascension_thursday(tr("Ascension Day"))
 
-        # https://en.wikipedia.org/wiki/Letsie_III
         # King's Birthday.
-        name = "King's Birthday"
+        name = tr("King's Birthday")
+        # https://en.wikipedia.org/wiki/Letsie_III
         if self._year >= 1998:
             self._add_holiday_jul_17(name)
         else:
             self._add_holiday_may_2(name)
 
         # Independence Day.
-        self._add_holiday_oct_4("Independence Day")
+        self._add_holiday_oct_4(tr("Independence Day"))
 
         # Christmas Day.
-        self._add_christmas_day("Christmas Day")
+        self._add_christmas_day(tr("Christmas Day"))
 
         # Boxing Day.
-        self._add_christmas_day_two("Boxing Day")
+        self._add_christmas_day_two(tr("Boxing Day"))
 
 
 class LS(Lesotho):
@@ -88,5 +91,6 @@ class LSO(Lesotho):
 
 class LesothoStaticHolidays:
     special_public_holidays = {
-        2002: (MAY, 25, "Africa Day"),
+        # Africa Day.
+        2002: (MAY, 25, tr("Africa Day")),
     }

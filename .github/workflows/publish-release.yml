@@ -37,10 +37,10 @@ jobs:
       publish: ${{ steps.decide.outputs.publish }}
     permissions:
       contents: read
-    runs-on: ubuntu-26.04-arm
+    runs-on: blacksmith-2vcpu-ubuntu-2604-arm
     steps:
       - name: Check out repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        uses: useblacksmith/checkout@75c49b6ed30ce59336e9252425796cfcfac155f8  # v1.8.3
         with:
           persist-credentials: false
           ref: ${{ github.event.workflow_run.head_sha }}
@@ -106,10 +106,10 @@ jobs:
       tag_commit: ${{ steps.verify.outputs.tag_commit }}
     permissions:
       contents: read
-    runs-on: ubuntu-26.04-arm
+    runs-on: blacksmith-2vcpu-ubuntu-2604-arm
     steps:
       - name: Check out repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        uses: useblacksmith/checkout@75c49b6ed30ce59336e9252425796cfcfac155f8  # v1.8.3
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -164,7 +164,7 @@ jobs:
       id-token: write
     # gh-action-pypi-publish ships an amd64-only image.
     # https://github.com/pypa/gh-action-pypi-publish/issues/356
-    runs-on: ubuntu-26.04
+    runs-on: blacksmith-2vcpu-ubuntu-2604
     steps:
       - name: Download package artifacts
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
@@ -183,7 +183,7 @@ jobs:
     if: always() && !cancelled() && needs.publish.result == 'success'
     permissions:
       contents: read
-    runs-on: ubuntu-26.04-arm
+    runs-on: blacksmith-2vcpu-ubuntu-2604-arm
     steps:
       - name: Download package artifacts
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
@@ -228,7 +228,7 @@ jobs:
     permissions:
       contents: write
       id-token: write
-    runs-on: ubuntu-26.04-arm
+    runs-on: blacksmith-2vcpu-ubuntu-2604-arm
     steps:
       - name: Download package artifacts
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
@@ -263,7 +263,7 @@ jobs:
     if: always() && github.event_name == 'release' && needs.sign-artifacts.result == 'success'
     permissions:
       contents: write
-    runs-on: ubuntu-26.04-arm
+    runs-on: blacksmith-2vcpu-ubuntu-2604-arm
     steps:
       - name: Download SBOM
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2

@@ -61,6 +61,7 @@ class India(
         * <https://web.archive.org/web/20231008063930/https://vahan.parivahan.gov.in/vahan4dashboard/>
         * <https://web.archive.org/web/20250803044148/https://doptcirculars.nic.in/Default.aspx?URL=dFaVfDsok83H>
         * <https://web.archive.org/web/20201027122146/https://doptcirculars.nic.in/Default.aspx?URL=dFaVfDsok83HARCH%20>
+        * <https://web.archive.org/web/20261129164506/https://utilities.cept.gov.in/dop/pdfbind.ashx?id=15435>
         * <https://web.archive.org/web/20220517110319/https://www.referencer.in/HolidayList.aspx>
         * <https://web.archive.org/web/20260618194243/https://www.scribd.com/document/921146658/Govt-Holiday-List-07>
         * <https://web.archive.org/web/20260620201925/https://www.sci.gov.in/calendar>
@@ -73,7 +74,11 @@ class India(
         * Arunachal Pradesh:
             * <https://web.archive.org/web/20260822103542/https://only30sec.com/wp-content/uploads/2026/01/Arunachal-Pradesh-state-Govt.-2026-holidays-list-pdf-Bank-General-Public-Restricted-holidays.pdf>
         * Assam:
-            * <https://web.archive.org/web/20260822104103/https://only30sec.com/wp-content/uploads/2025/11/Assam-state-Govt.-2026-holidays-list-pdf-Bank-General-Public-Restricted-holidays.pdf>
+            * [2018](https://archive.org/details/in.gazette.assam.2017-12-18.no__761_gaga81-2016-309_dated_18-12-17)
+            * [2019](https://archive.org/details/in.gazette.assam.2018-12-19.no__629_gaga_81-2016-220_holiday_list_dated_19-12-18)
+            * [2020](https://archive.org/details/in.gazette.assam.2019-12-31.no__522_gaga81-2016-535_dated_31-12-19)
+            * [2024](https://archive.org/details/assam-academic-calendar-booklet-holiday-list-2024-25)
+            * [2026](https://web.archive.org/web/20260822104103/https://only30sec.com/wp-content/uploads/2025/11/Assam-state-Govt.-2026-holidays-list-pdf-Bank-General-Public-Restricted-holidays.pdf)
         * Bihar:
             * <https://web.archive.org/web/20260825183642/https://only30sec.com/wp-content/uploads/2025/11/Bihar-state-Govt.-2026-holidays-list-pdf-Bank-General-Public-Restricted-holidays.pdf>
         * Chandigarh:
@@ -130,6 +135,7 @@ class India(
         * Odisha:
             * <https://web.archive.org/web/20260826132225/https://only30sec.com/wp-content/uploads/2025/11/Odisha-state-Govt.-2026-holidays-list-pdf-Bank-General-Public-Restricted-holidays.pdf>
             * <https://archive.org/details/odisha-government-optional-holidays-list-2026>
+            * <https://web.archive.org/web/20261129185737/https://uncomplycate.com/wp-content/uploads/2025/11/Government-of-Odisha-List-of-Holidays-for-Government-Offices-and-Courts-in-Odisha-for-the-Year-2026-NOV132025.pdf>
         * Puducherry:
             * <https://web.archive.org/web/20260827192917/https://only30sec.com/wp-content/uploads/2025/11/Puducherry-UT-Govt.-2026-holidays-list-pdf-Bank-General-Public-Restricted-holidays.pdf>
         * Punjab:
@@ -259,7 +265,20 @@ class India(
         "West Bengal": "WB",
     }
     supported_categories = (GOVERNMENT, OPTIONAL, OPTIONAL_WOMEN, PUBLIC)
-    supported_languages = ("bn", "en_IN", "en_US", "gu", "hi", "kn", "ml", "mr", "pa", "ta", "te")
+    supported_languages = (
+        "bn",
+        "en_IN",
+        "en_US",
+        "gu",
+        "hi",
+        "kn",
+        "ml",
+        "mr",
+        "or",
+        "pa",
+        "ta",
+        "te",
+    )
     _deprecated_subdivisions = (
         "DD",  # Daman and Diu.
         "OR",  # Orissa.
@@ -654,8 +673,22 @@ class India(
         # Netaji Subhas Chandra Bose's Birthday.
         self._add_holiday_jan_23(tr("Netaji Subhas Chandra Bose's Jayanti"))
 
+        # Me-Dam-Me-Phi.
+        self._add_holiday_jan_31(tr("Me-Dam-Me-Phi"))
+
+        if self._year >= 2020:
+            # Sati Sadhani Day.
+            self._add_sati_sadhani_divas(tr("Sati Sadhani Divas"))
+
         # May Day.
         self._add_labor_day(tr("May Day"))
+
+        # Lachit Day.
+        self._add_holiday_nov_24(tr("Lachit Divas"))
+
+        if self._year >= 1996:
+            # Assam Day.
+            self._add_holiday_dec_2(tr("Asom Divas"))
 
         # Hindu holidays.
 
@@ -674,6 +707,10 @@ class India(
 
         # Gurudev Kalicharan Brahma's Birthday.
         self._add_holiday_apr_18(tr("Gurudev Kalicharan Brahma's Jayanti"))
+
+        if 2018 <= self._year <= 2019:
+            # Sati Sadhani Day.
+            self._add_sati_sadhani_divas(tr("Sati Sadhani Divas"))
 
         # Bishnu Prasad Rabha's Death Anniversary.
         self._add_holiday_jun_20(tr("Bishnu Prasad Rabha's Death Anniversary"))
@@ -2246,20 +2283,20 @@ class IND(India):
 
 
 class IndiaIslamicHolidays(_CustomIslamicHolidays):
-    ALI_BIRTHDAY_DATES_CONFIRMED_YEARS = (2001, 2026)
+    ALI_BIRTHDAY_DATES_CONFIRMED_YEARS = (2001, 2027)
     ALI_BIRTHDAY_DATES = {
         2003: (SEP, 10),
         2018: (APR, 1),
         2024: (JAN, 25),
     }
 
-    ASHURA_DATES_CONFIRMED_YEARS = (2001, 2026)
+    ASHURA_DATES_CONFIRMED_YEARS = (2001, 2027)
     ASHURA_DATES = {
         2006: (FEB, 9),
         2008: (JAN, 19),
     }
 
-    EID_AL_ADHA_DATES_CONFIRMED_YEARS = (2001, 2026)
+    EID_AL_ADHA_DATES_CONFIRMED_YEARS = (2001, 2027)
     EID_AL_ADHA_DATES = {
         2005: (JAN, 21),
         2014: (OCT, 6),
@@ -2267,13 +2304,13 @@ class IndiaIslamicHolidays(_CustomIslamicHolidays):
         2026: (MAY, 27),
     }
 
-    EID_AL_FITR_DATES_CONFIRMED_YEARS = (2001, 2026)
+    EID_AL_FITR_DATES_CONFIRMED_YEARS = (2001, 2027)
     EID_AL_FITR_DATES = {
         2006: (OCT, 25),
         2016: (JUL, 6),
     }
 
-    JUMUATUL_WIDA_DATES_CONFIRMED_YEARS = (2001, 2026)
+    JUMUATUL_WIDA_DATES_CONFIRMED_YEARS = (2001, 2027)
     JUMUATUL_WIDA_DATES = {
         2009: (SEP, 18),
         2010: (SEP, 10),
@@ -2283,7 +2320,7 @@ class IndiaIslamicHolidays(_CustomIslamicHolidays):
         2026: (MAR, 20),
     }
 
-    MAWLID_DATES_CONFIRMED_YEARS = (2001, 2026)
+    MAWLID_DATES_CONFIRMED_YEARS = (2001, 2027)
     MAWLID_DATES = {
         2016: (DEC, 13),
         2017: (DEC, 2),

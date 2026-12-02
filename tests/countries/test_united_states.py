@@ -2399,7 +2399,7 @@ class TestUnitedStates(CommonCountryTests, TestCase):
             ("2022-11-24", "Thanksgiving Day"),
             (
                 "2022-11-25",
-                "American Indian Heritage Day; Day After Thanksgiving; Family Day; "
+                "American Indian Heritage Day; Day After Thanksgiving; Election Day; Family Day; "
                 "Friday After Thanksgiving; Lincoln's Birthday; Native American Heritage Day; "
                 "Presidents' Day; State Holiday",
             ),
@@ -2498,7 +2498,8 @@ class TestUnitedStates(CommonCountryTests, TestCase):
             (
                 "2022-11-25",
                 "วันครอบครัว; วันประธานาธิบดี; วันหยุดประจำรัฐ; วันหลังวันขอบคุณพระเจ้า; "
-                "วันอนุรักษ์มรดกชนพื้นเมืองอเมริกัน; วันเกิดลิงคอล์น; ศุกร์หลังวันขอบคุณพระเจ้า",
+                "วันอนุรักษ์มรดกชนพื้นเมืองอเมริกัน; วันเกิดลิงคอล์น; วันเลือกตั้ง; "
+                "ศุกร์หลังวันขอบคุณพระเจ้า",
             ),
             ("2022-12-08", "วันรัฐธรรมนูญ; วันแม่พระแห่งคามาริน"),
             ("2022-12-23", "ชดเชยวันคริสต์มาสอีฟ; วันเกิดวอชิงตัน"),
