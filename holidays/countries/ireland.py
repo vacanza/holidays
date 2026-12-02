@@ -28,7 +28,7 @@ class Ireland(HolidayBase, ChristianHolidays, InternationalHolidays, StaticHolid
     country = "IE"
     default_language = "en_IE"
     supported_categories = (OPTIONAL, PUBLIC)
-    supported_languages = ("en_IE", "en_US", "ga")
+    supported_languages = ("en_IE", "en_US", "ga", "uk")
     start_year = 1872
 
     def __init__(self, *args, **kwargs):
