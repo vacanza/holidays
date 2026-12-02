@@ -31,6 +31,7 @@ class TestBalineseSakaLunar(TestCase):
             (2051, date(2051, MAR, 13)),
             (2052, date(2052, MAR, 31)),
             (2071, date(2071, APR, 1)),
+            (2090, date(2090, APR, 1)),
             (2100, date(2100, MAR, 12)),
             (2101, None),
         ):

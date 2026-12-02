@@ -28,6 +28,9 @@ Later dates assume that the current reckoning stays unchanged.
 
 References:
     * <https://en.wikipedia.org/wiki/Balinese_saka_calendar>
+    * [balinese-date-js-lib](https://github.com/peradnya/balinese-date-js-lib)
+      (cites I.B.S. Ardhana, "Pokok-Pokok Wariga", 2005)
+    * [PHDI: Tawur Kesanga on Tilem Kesanga, Nyepi the next day](https://wartabalionline.com/2026/01/12/giliran-phdi-pusat-tegaskan-pakem-nyepi-tawur-saat-tilem-kesanga-nyepi-esok-hari/)
 
 Run with:
 
@@ -38,7 +41,8 @@ Alternatively, run with uv:
     uv run -m scripts.calendar.balinese_saka_generator
 
 This generates the file `holidays/calendars/balinese_saka_dates.py`,
-whose data can then be copied to `holidays/calendars/balinese_saka.py`.
+whose data for the years after the existing table can then be copied
+to `holidays/calendars/balinese_saka.py`.
 """
 
 from datetime import date, timedelta
@@ -54,7 +58,7 @@ INTERCALARY_YEARS = {0, 3, 6, 8, 11, 14, 16}
 REFERENCE_SAKA_YEAR = 1947
 REFERENCE_TILEM = date(2026, 3, 18)
 # A day to which two lunar days are allocated.
-REFERENCE_NGUNALATRI = date(2026, 2, 4)
+REFERENCE_NGUNALATRI = date(2026, 2, 3)
 
 START_YEAR = 2005
 END_YEAR = 2100
