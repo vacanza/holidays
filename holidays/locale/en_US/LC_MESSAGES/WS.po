@@ -17,7 +17,7 @@ msgstr ""
 "Project-Id-Version: Holidays 0.111\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2026-12-02 10:43+0000\n"
-"PO-Revision-Date: 2026-12-02 10:43+0000\n"
+"PO-Revision-Date: 2026-12-02 11:37+0000\n"
 "Last-Translator: Shikha Bhadoria <shikhabhadoria9@gmail.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: en_US\n"
@@ -36,9 +36,9 @@ msgstr "%s (observed)"
 msgid "New Year's Day"
 msgstr "New Year's Day"
 
-#. The Day After New Year's Day.
-msgid "The Day After New Year's Day"
-msgstr "The Day After New Year's Day"
+#. Day After New Year's Day.
+msgid "Day After New Year's Day"
+msgstr "Day After New Year's Day"
 
 #. Good Friday.
 msgid "Good Friday"
@@ -64,9 +64,9 @@ msgstr "Independence Day"
 msgid "Father's Day"
 msgstr "Father's Day"
 
-#. White Sunday (Lotu a Tamaiti).
+#. White Sunday.
 msgid "White Sunday (Lotu a Tamaiti)"
-msgstr "White Sunday (Lotu a Tamaiti)"
+msgstr "White Sunday"
 
 #. Christmas Day.
 msgid "Christmas Day"

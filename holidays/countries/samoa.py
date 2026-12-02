@@ -44,8 +44,8 @@ class Samoa(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, Stati
         # New Year's Day.
         self._add_observed(self._add_new_years_day(tr("New Year's Day")), rule=SUN_TO_NEXT_TUE)
 
-        # The Day After New Year's Day.
-        self._add_observed(self._add_new_years_day_two(tr("The Day After New Year's Day")))
+        # Day After New Year's Day.
+        self._add_observed(self._add_new_years_day_two(tr("Day After New Year's Day")))
 
         # Good Friday.
         self._add_good_friday(tr("Good Friday"))
@@ -65,7 +65,7 @@ class Samoa(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, Stati
         # Father's Day.
         self._add_holiday_1_day_past_2nd_sun_of_aug(tr("Father's Day"))
 
-        # White Sunday (Lotu a Tamaiti).
+        # White Sunday.
         self._add_holiday_1_day_past_2nd_sun_of_oct(tr("White Sunday (Lotu a Tamaiti)"))
 
         # Christmas Day.
