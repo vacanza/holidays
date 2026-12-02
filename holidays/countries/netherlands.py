@@ -13,7 +13,7 @@
 from datetime import date
 
 from holidays.calendars.gregorian import JAN, SAT, _get_nth_weekday_from, _timedelta
-from holidays.constants import OPTIONAL, PUBLIC, SCHOOL
+from holidays.constants import OPTIONAL, PUBLIC, SCHOOL, UNOFFICIAL
 from holidays.groups import ChristianHolidays, InternationalHolidays
 from holidays.helpers import tr
 from holidays.observed_holiday_base import ObservedHolidayBase, SUN_TO_PREV_SAT, SUN_TO_NEXT_MON
@@ -28,6 +28,9 @@ class Netherlands(ObservedHolidayBase, ChristianHolidays, InternationalHolidays)
     References:
         * <https://en.wikipedia.org/wiki/Public_holidays_in_the_Netherlands>
         * <https://nl.wikipedia.org/wiki/Feestdagen_in_Nederland>
+        * <https://en.wikipedia.org/wiki/Remembrance_of_the_Dead>
+        * <https://nl.wikipedia.org/wiki/Nationale_Dodenherdenking>
+        * <https://en.wikipedia.org/wiki/Sinterklaas>
         * <https://nl.wikipedia.org/wiki/Algemene_termijnenwet>
         * <https://web.archive.org/web/20251015082530/https://business.gov.nl/regulation/holiday-entitlement/>
         * <https://web.archive.org/save/https://wetten.overheid.nl/BWBR0002448/2010-10-10>
@@ -55,7 +58,7 @@ class Netherlands(ObservedHolidayBase, ChristianHolidays, InternationalHolidays)
         "Noord",  # Northern region.
         "Zuid",  # Southern region.
     )
-    supported_categories = (OPTIONAL, PUBLIC, SCHOOL)
+    supported_categories = (OPTIONAL, PUBLIC, SCHOOL, UNOFFICIAL)
     supported_languages = ("en_US", "fy", "nl", "th", "uk")
     # Algemene termijnenwet (Atw) entered into force on April 1st, 1965.
     start_year = 1966
@@ -221,6 +224,25 @@ class Netherlands(ObservedHolidayBase, ChristianHolidays, InternationalHolidays)
         if weeks := self.autumn_break_weeks.get(self._year):
             # Autumn Break.
             self._add_school_break(tr("Herfstvakantie"), weeks[region])
+
+    def _populate_unofficial_holidays(self):
+        # Government decision in 1968 fixed Remembrance of the Dead on May 4 every year,
+        # including when it falls on a Sunday.
+        if self._year >= 1968:
+            # Remembrance of the Dead.
+            self._add_holiday_may_4(tr("Dodenherdenking"))
+
+        # Mother's Day.
+        self._add_holiday_2nd_sun_of_may(tr("Moederdag"))
+
+        # Father's Day.
+        self._add_holiday_3rd_sun_of_jun(tr("Vaderdag"))
+
+        # St. Nicholas' Eve.
+        self._add_holiday_dec_5(tr("Sinterklaasavond"))
+
+        # New Year's Eve.
+        self._add_new_years_eve(tr("Oudejaarsdag"))
 
 
 class NL(Netherlands):
