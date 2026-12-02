@@ -111,7 +111,7 @@ msgstr "ईद-उल-ज़ुहा (बकरीद)"
 
 #. New Year's Day.
 msgid "New Year's Day"
-msgstr "नव वर्ष दिवस"
+msgstr "नए साल का दिन"
 
 #. Easter Sunday.
 msgid "Easter Sunday"
@@ -123,7 +123,7 @@ msgstr "क्रिसमस की पूर्व संध्या"
 
 #. Guru Gobind Singh's Birthday.
 msgid "Guru Gobind Singh's Jayanti"
-msgstr "गुरु गोविंद सिंह जयंती"
+msgstr "गुरु गोविंद सिंह का जन्मदिन"
 
 #. Lohri.
 msgid "Lohri"
@@ -275,7 +275,7 @@ msgstr "प्रतिहार षष्ठी या सूर्य षष�
 
 #. Guru Tegh Bahadur's Martyrdom Day.
 msgid "Guru Tegh Bahadur's Shaheedi Diwas"
-msgstr "गुरु तेग बहादुर शहीदी दिवस"
+msgstr "गुरु तेग बहादुर का शहीदी दिवस"
 
 #. Ali's Birthday.
 msgid "Hazarat Ali's Birthday"
@@ -311,11 +311,11 @@ msgstr "दुर्गाष्टमी"
 
 #. Boxing Day.
 msgid "Boxing Day"
-msgstr "बॉक्सिंग दिवस"
+msgstr "बॉक्सिंग डे"
 
 #. Isra' and Mi'raj.
 msgid "Shab-I-Miraj"
-msgstr "शब-ए-मिराज"
+msgstr "शब-ए-मेराज"
 
 #. Eid al-Ghadir.
 msgid "Eid-e-Ghadeer"
@@ -419,7 +419,7 @@ msgstr "महाराज अग्रसेन जयंती"
 
 #. International Day of the World's Indigenous Peoples.
 msgid "International Day of Adivasi Peoples"
-msgstr "आदिवासी अंतर्राष्ट्रीय दिवस"
+msgstr "आदिवासी लोगों का अंतर्राष्ट्रीय दिवस"
 
 #. Guru Ghasidas's Birthday.
 msgid "Guru Ghasidas's Jayanti"
@@ -507,7 +507,7 @@ msgstr "पारसी नव वर्ष (शहंशाही)"
 
 #. Saint Francis Xavier's Day.
 msgid "Saint Francis Xavier's Day"
-msgstr "संत फ्रांसिस ज़ेवियर पर्व"
+msgstr "संत फ्रांसिस ज़ेवियर का पर्व"
 
 #. Goa Liberation Day.
 msgid "Goa Liberation Day"
@@ -759,7 +759,7 @@ msgstr "मेरा चाओरेन हौबा"
 
 #. Players' Day.
 msgid "Players' Day"
-msgstr "खिलाड़ी दिवस"
+msgstr "खखिलाड़ियों का दिवस"
 
 #. Post Christmas.
 msgid "Post Christmas"
@@ -939,7 +939,7 @@ msgstr "गाडगे महाराज जयंती"
 
 #. Akhil Sikkim Khas Chettri Bahun Kalyan Sangh's Foundation Day
 msgid "Akhil Sikkim Khas Chettri Bahun Kalyan Sangh's Foundation Day"
-msgstr "अखिल सिक्किम खास छेत्री बहुन कल्याण संघ स्थापना दिवस"
+msgstr "अखिल सिक्किम खास छेत्री बहुन कल्याण संघ का स्थापना दिवस"
 
 #. Sikkim State Day.
 msgid "Sikkim State Day"
@@ -1031,7 +1031,7 @@ msgstr "चित्रगुप्त जयंती"
 
 #. Maharishi Kashyap and Maharaj Nishad Raj's Graha Birthday.
 msgid "Maharshi Kashyap and Maharaj Nishad Raj's Graha Jayanti"
-msgstr "महर्षि कश्यप और महाराज निषाद राज ग्रह जयंती"
+msgstr "महर्षि कश्यप और महाराज निषाद राज गुह जयंती"
 
 #. Chandrashekhar's Birthday.
 msgid "Chandrashekhar's Jayanti"
