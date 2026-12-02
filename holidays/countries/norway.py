@@ -94,15 +94,6 @@ class Norway(HolidayBase, ChristianHolidays, InternationalHolidays):
         InternationalHolidays.__init__(self)
         super().__init__(*args, **kwargs)
 
-    def _populate(self, year: int) -> None:
-        super()._populate(year)
-        # Add Sundays after all selected categories are populated,
-        # so a Sunday that already holds a named holiday keeps it alone.
-        if self.include_sundays and self.start_year <= year <= self.end_year:
-            for dt in _get_all_sundays(year):
-                if dt not in self:
-                    self._add_holiday(tr("Søndag"), dt)
-
     def _populate_public_holidays(self):
         # New Year's Day.
         self._add_new_years_day(tr("Første nyttårsdag"))
@@ -145,6 +136,12 @@ class Norway(HolidayBase, ChristianHolidays, InternationalHolidays):
 
         # Second Day of Christmas.
         self._add_christmas_day_two(tr("Andre juledag"))
+
+        if self.include_sundays:
+            for dt in _get_all_sundays(self._year):
+                if dt not in self:
+                    # Sunday.
+                    self._add_holiday(tr("Søndag"), dt)
 
 
 class NO(Norway):

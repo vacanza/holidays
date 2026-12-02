@@ -143,26 +143,19 @@ class TestNorway(CommonCountryTests, SundayHolidays, TestCase):
     def test_sundays(self):
         self.assertSundays(Norway)  # Sundays are considered holidays in Norway.
 
-    def test_sundays_no_duplicate_on_named_holidays(self):
-        # Sundays that already hold a named holiday must not also get "Søndag".
+    def test_sundays_no_duplicate(self):
         holidays = Norway(years=(2022, 2023, 2027), include_sundays=True)
-        for name, dt in (
-            ("Første juledag", "2022-12-25"),
-            ("Første nyttårsdag", "2023-01-01"),
-            ("Første påskedag", "2027-03-28"),
-            ("Første pinsedag", "2027-05-16"),
+        for dt, name in (
+            ("2022-12-25", "Første juledag"),
+            ("2023-01-01", "Første nyttårsdag"),
+            ("2027-03-28", "Første påskedag"),
+            ("2027-05-16", "Første pinsedag"),
         ):
             self.assertHolidayName(name, holidays, dt)
             self.assertNoHolidayName("Søndag", holidays, dt)
-
-        # A plain Sunday still gets "Søndag".
         self.assertHolidayName("Søndag", holidays, "2027-01-03")
 
     def test_not_holiday(self):
-        # TODO: Add more dates that are often confused for being a holiday.
-
-        # Sundays in Norway are considered holidays,
-        # so make sure none of these are actually Sundays.
         self.assertNoHoliday(
             "2017-02-06",
             "2017-02-07",
