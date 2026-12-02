@@ -507,7 +507,7 @@ msgstr "पारसी नव वर्ष (शहंशाही)"
 
 #. Saint Francis Xavier's Day.
 msgid "Saint Francis Xavier's Day"
-msgstr "संत फ्रांसिस ज़ेवियर का पर्व"
+msgstr "संत फ्रांसिस जेवियर का पर्व"
 
 #. Goa Liberation Day.
 msgid "Goa Liberation Day"
@@ -759,7 +759,7 @@ msgstr "मेरा चाओरेन हौबा"
 
 #. Players' Day.
 msgid "Players' Day"
-msgstr "खखिलाड़ियों का दिवस"
+msgstr "खिलाड़ियों का दिवस"
 
 #. Post Christmas.
 msgid "Post Christmas"
