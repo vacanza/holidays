@@ -36,7 +36,7 @@ class TestSamoa(CommonCountryTests, TestCase):
         self.assertNoNonObservedHoliday(obs_dts)
 
     def test_new_years_second_day(self):
-        name = "The Day After New Year's Day"
+        name = "Day After New Year's Day"
         self.assertHolidayName(name, (f"{year}-01-02" for year in self.full_range))
         obs_dts = (
             "2011-01-03",
@@ -160,7 +160,7 @@ class TestSamoa(CommonCountryTests, TestCase):
         self.assertHolidaysInYear(
             2023,
             ("2023-01-01", "New Year's Day"),
-            ("2023-01-02", "The Day After New Year's Day"),
+            ("2023-01-02", "Day After New Year's Day"),
             ("2023-01-03", "New Year's Day (observed)"),
             ("2023-04-07", "Good Friday"),
             ("2023-04-08", "Day After Good Friday"),
@@ -177,7 +177,7 @@ class TestSamoa(CommonCountryTests, TestCase):
         self.assertHolidaysInYear(
             2024,
             ("2024-01-01", "New Year's Day"),
-            ("2024-01-02", "The Day After New Year's Day"),
+            ("2024-01-02", "Day After New Year's Day"),
             ("2024-03-29", "Good Friday"),
             ("2024-03-30", "Day After Good Friday"),
             ("2024-04-01", "Easter Monday"),
@@ -189,11 +189,26 @@ class TestSamoa(CommonCountryTests, TestCase):
             ("2024-12-26", "Boxing Day"),
         )
 
-    def test_2025(self):
+    def test_2026(self):
         self.assertHolidaysInYear(
-            2025,
+            2026,
+            ("2026-01-01", "New Year's Day"),
+            ("2026-01-02", "Day After New Year's Day"),
+            ("2026-04-03", "Good Friday"),
+            ("2026-04-04", "Day After Good Friday"),
+            ("2026-04-06", "Easter Monday"),
+            ("2026-05-11", "Mother's Day"),
+            ("2026-06-01", "Independence Day"),
+            ("2026-08-10", "Father's Day"),
+            ("2026-10-12", "White Sunday (Lotu a Tamaiti)"),
+            ("2026-12-25", "Christmas Day"),
+            ("2026-12-26", "Boxing Day"),
+        )
+
+    def test_l10n_default(self):
+        self.assertLocalizedHolidays(
             ("2025-01-01", "New Year's Day"),
-            ("2025-01-02", "The Day After New Year's Day"),
+            ("2025-01-02", "Day After New Year's Day"),
             ("2025-04-18", "Good Friday"),
             ("2025-04-19", "Day After Good Friday"),
             ("2025-04-21", "Easter Monday"),
@@ -208,18 +223,21 @@ class TestSamoa(CommonCountryTests, TestCase):
             ("2025-12-26", "Boxing Day"),
         )
 
-    def test_2026(self):
-        self.assertHolidaysInYear(
-            2026,
-            ("2026-01-01", "New Year's Day"),
-            ("2026-01-02", "The Day After New Year's Day"),
-            ("2026-04-03", "Good Friday"),
-            ("2026-04-04", "Day After Good Friday"),
-            ("2026-04-06", "Easter Monday"),
-            ("2026-05-11", "Mother's Day"),
-            ("2026-06-01", "Independence Day"),
-            ("2026-08-10", "Father's Day"),
-            ("2026-10-12", "White Sunday (Lotu a Tamaiti)"),
-            ("2026-12-25", "Christmas Day"),
-            ("2026-12-26", "Boxing Day"),
+    def test_l10n_en_us(self):
+        self.assertLocalizedHolidays(
+            "en_US",
+            ("2025-01-01", "New Year's Day"),
+            ("2025-01-02", "Day After New Year's Day"),
+            ("2025-04-18", "Good Friday"),
+            ("2025-04-19", "Day After Good Friday"),
+            ("2025-04-21", "Easter Monday"),
+            ("2025-05-12", "Mother's Day"),
+            ("2025-06-01", "Independence Day"),
+            ("2025-06-02", "Independence Day (observed)"),
+            ("2025-08-11", "Father's Day"),
+            ("2025-08-28", "General Election Holiday"),
+            ("2025-08-29", "General Election Holiday"),
+            ("2025-10-13", "White Sunday"),
+            ("2025-12-25", "Christmas Day"),
+            ("2025-12-26", "Boxing Day"),
         )
