@@ -22,7 +22,7 @@ jobs:
   default-python:
     name: Set default Python version
     permissions: {}
-    runs-on: ubuntu-26.04-arm
+    runs-on: blacksmith-2vcpu-ubuntu-2604-arm
     outputs:
       version: ${{ steps.set.outputs.version }}
     steps:
@@ -36,25 +36,27 @@ jobs:
     permissions:
       contents: read
     runs-on: ${{ matrix.os }}
-    # pull_request sets full=false: every Python on ubuntu-26.04, and
-    # DEFAULT_PYTHON_VERSION on the other images. That version must also be in
-    # python-version. strategy cannot read env, so the job above publishes it.
-    # Other events run the full cross product. A new OS image needs an entry
-    # in both os lists.
+    # pull_request sets full=false: every Python on the current Ubuntu runner,
+    # and DEFAULT_PYTHON_VERSION on the other images. That version must also be
+    # in python-version. strategy cannot read env, so the job above publishes
+    # it. Other events run the full cross product. A new OS image needs an
+    # entry in both os lists.
     #
-    # previous: macos-15, ubuntu-24.04, windows-2022
-    # latest:   macos-26, ubuntu-26.04, windows-2025
+    # matrix.os is the Blacksmith runs-on label. Blacksmith publishes Windows
+    # Server 2025 only, so there is no previous Windows image.
+    # previous: blacksmith-6vcpu-macos-15, blacksmith-2vcpu-ubuntu-2404
+    # latest:   blacksmith-6vcpu-macos-26, blacksmith-2vcpu-ubuntu-2604,
+    #           blacksmith-2vcpu-windows-2025
     strategy:
       matrix:
         os: >-
           ${{ fromJSON(inputs.full && '[
-            "macos-15",
-            "macos-26",
-            "ubuntu-24.04",
-            "ubuntu-26.04",
-            "windows-2022",
-            "windows-2025"
-          ]' || '["ubuntu-26.04"]') }}
+            "blacksmith-6vcpu-macos-15",
+            "blacksmith-6vcpu-macos-26",
+            "blacksmith-2vcpu-ubuntu-2404",
+            "blacksmith-2vcpu-ubuntu-2604",
+            "blacksmith-2vcpu-windows-2025"
+          ]' || '["blacksmith-2vcpu-ubuntu-2604"]') }}
         python-version:
           - '3.11'
           - '3.12'
@@ -64,23 +66,19 @@ jobs:
         include: >-
           ${{ fromJSON(inputs.full && '[]' || format('[
             {{
-              "os": "macos-15",
+              "os": "blacksmith-6vcpu-macos-15",
               "python-version": "{0}"
             }},
             {{
-              "os": "macos-26",
+              "os": "blacksmith-6vcpu-macos-26",
               "python-version": "{0}"
             }},
             {{
-              "os": "ubuntu-24.04",
+              "os": "blacksmith-2vcpu-ubuntu-2404",
               "python-version": "{0}"
             }},
             {{
-              "os": "windows-2022",
-              "python-version": "{0}"
-            }},
-            {{
-              "os": "windows-2025",
+              "os": "blacksmith-2vcpu-windows-2025",
               "python-version": "{0}"
             }}
           ]', needs.default-python.outputs.version)) }}
