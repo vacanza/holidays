@@ -147,7 +147,7 @@ msgstr "बसंत पंचमी / श्री पंचमी"
 
 #. Guru Ravi Das's Birthday.
 msgid "Guru Ravi Das's Jayanti"
-msgstr "गुरु रवि दास जयंती"
+msgstr "गुरु रविदास जयंती"
 
 #. Shivaji's Birthday.
 msgid "Shivaji's Jayanti"
