@@ -17,7 +17,7 @@ msgstr ""
 "Project-Id-Version: Holidays 0.111\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2023-04-09 18:11+0300\n"
-"PO-Revision-Date: 2026-12-02 20:25+0530\n"
+"PO-Revision-Date: 2026-12-03 00:11+0530\n"
 "Last-Translator: Aditya Ranganekar <ranganekaraditya@gmail.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: en_US\n"
@@ -108,9 +108,9 @@ msgstr "Mother's Day"
 msgid "Vaderdag"
 msgstr "Father's Day"
 
-#. St. Nicholas' Eve.
+#. Saint Nicholas' Eve.
 msgid "Sinterklaasavond"
-msgstr "St. Nicholas' Eve"
+msgstr "Saint Nicholas' Eve"
 
 #. New Year's Eve.
 msgid "Oudejaarsdag"

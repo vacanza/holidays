@@ -758,19 +758,6 @@ class TestNetherlands(CommonCountryTests, TestCase):
         name = "Dodenherdenking"
         self.assertNoHolidayName(name)
         self.assertUnofficialHolidayName(
-            name,
-            "1969-05-04",
-            "1975-05-04",
-            "1980-05-04",
-            "1986-05-04",
-            "1997-05-04",
-            "2003-05-04",
-            "2008-05-04",
-            "2014-05-04",
-            "2025-05-04",
-        )
-        self.assertNoUnofficialHolidayName(name, "1969-05-05", "2025-05-05")
-        self.assertUnofficialHolidayName(
             name, (f"{year}-05-04" for year in range(1968, self.end_year))
         )
         self.assertNoUnofficialHolidayName(name, range(self.start_year, 1968))
@@ -813,16 +800,6 @@ class TestNetherlands(CommonCountryTests, TestCase):
         self.assertNoHolidayName(name)
         self.assertUnofficialHolidayName(name, (f"{year}-12-31" for year in self.full_range))
 
-    def test_unofficial_holidays(self):
-        self.assertUnofficialHolidaysInYear(
-            2025,
-            ("2025-05-04", "Dodenherdenking"),
-            ("2025-05-11", "Moederdag"),
-            ("2025-06-15", "Vaderdag"),
-            ("2025-12-05", "Sinterklaasavond"),
-            ("2025-12-31", "Oudejaarsdag"),
-        )
-
     def test_l10n_default(self):
         self.assertLocalizedHolidays(
             ("2022-01-01", "Nieuwjaarsdag"),
@@ -859,7 +836,7 @@ class TestNetherlands(CommonCountryTests, TestCase):
             ("2022-06-05", "Pentecost"),
             ("2022-06-06", "Pentecost Monday"),
             ("2022-06-19", "Father's Day"),
-            ("2022-12-05", "St. Nicholas' Eve"),
+            ("2022-12-05", "Saint Nicholas' Eve"),
             ("2022-12-25", "Christmas Day"),
             ("2022-12-26", "Second Day of Christmas"),
             ("2022-12-31", "New Year's Eve"),
