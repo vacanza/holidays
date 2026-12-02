@@ -346,6 +346,19 @@ class TestCopy(TestCase):
                 self.assertIsNot(getattr(hb, name), getattr(hb_copy, name))
                 self.assertSetEqual(getattr(hb, name), getattr(hb_copy, name))
 
+    def test_copy_no_shared_sets(self):
+        for hb in (
+            CountryStub1(years=2020),
+            CountryStub1(years=2020) + CountryStub2(years=2020),
+            HK(years=2020),
+        ):
+            hb_copy = hb.copy()
+            for name, value in hb.__dict__.items():
+                if isinstance(value, set):
+                    with self.subTest(name=name):
+                        self.assertIsNot(value, getattr(hb_copy, name))
+            self.assertIsNot(hb.weekend, hb_copy.weekend)
+
     def test_copy_holidays_are_independent(self):
         hb = CountryStub1(years=2020)
         hb_copy = hb.copy()

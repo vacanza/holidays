@@ -375,12 +375,10 @@ class HolidayBase(dict[date, str]):
     def __copy__(self):
         obj = self.__class__.__new__(self.__class__)
         obj.__dict__.update(
-            self.__dict__,
-            categories=self.categories.copy(),
-            weekend=self.weekend.copy(),
-            weekend_workdays=self.weekend_workdays.copy(),
-            years=self.years.copy(),
+            (name, value.copy() if isinstance(value, set) else value)
+            for name, value in self.__dict__.items()
         )
+        obj.__dict__["weekend"] = self.weekend.copy()
         dict.update(obj, self)
 
         return obj
