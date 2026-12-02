@@ -338,6 +338,7 @@ LANGUAGES = {
     # --- Russian Locales ---
     "ru_KG": "Russian (Kyrgyzstan)",
     "ru_KZ": "Russian (Kazakhstan)",
+    "ru_UZ": "Russian (Uzbekistan)",
     # --- Sinhala / Tamil Locales ---
     "si_LK": "Sinhala (Sri Lanka)",
     "ta_LK": "Tamil (Sri Lanka)",
