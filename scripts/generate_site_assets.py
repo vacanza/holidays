@@ -235,6 +235,7 @@ LANGUAGES = {
     # --- Cocos Islands ---
     "coa_CC": "Cocos Islands Malay",
     # --- English Locales ---
+    "en_AG": "English (Antigua and Barbuda)",
     "en_AI": "English (Anguilla)",
     "en_AU": "English (Australia)",
     "en_BB": "English (Barbados)",

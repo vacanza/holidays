@@ -194,14 +194,30 @@ class TestAntiguaAndBarbuda(CommonCountryTests, TestCase):
         self.assertHolidayName(f"{name} (observed)", obs_dts)
         self.assertNoNonObservedHoliday(obs_dts)
 
-    def test_2025(self):
-        self.assertHolidaysInYear(
-            2025,
+    def test_l10n_default(self):
+        self.assertLocalizedHolidays(
             ("2025-01-01", "New Year's Day"),
             ("2025-04-18", "Good Friday"),
             ("2025-04-21", "Easter Monday"),
             ("2025-05-05", "Labour Day"),
             ("2025-06-09", "Whit Monday"),
+            ("2025-08-04", "Carnival Monday"),
+            ("2025-08-05", "Carnival Tuesday"),
+            ("2025-11-01", "Independence Day"),
+            ("2025-11-03", "Independence Day (observed)"),
+            ("2025-12-09", "Sir Vere Cornwall Bird Snr. Day"),
+            ("2025-12-25", "Christmas Day"),
+            ("2025-12-26", "Boxing Day"),
+        )
+
+    def test_l10n_en_us(self):
+        self.assertLocalizedHolidays(
+            "en_US",
+            ("2025-01-01", "New Year's Day"),
+            ("2025-04-18", "Good Friday"),
+            ("2025-04-21", "Easter Monday"),
+            ("2025-05-05", "Labor Day"),
+            ("2025-06-09", "Pentecost Monday"),
             ("2025-08-04", "Carnival Monday"),
             ("2025-08-05", "Carnival Tuesday"),
             ("2025-11-01", "Independence Day"),
