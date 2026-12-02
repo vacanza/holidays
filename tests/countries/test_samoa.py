@@ -223,3 +223,40 @@ class TestSamoa(CommonCountryTests, TestCase):
             ("2026-12-25", "Christmas Day"),
             ("2026-12-26", "Boxing Day"),
         )
+
+    def test_l10n_default(self):
+        self.assertLocalizedHolidays(
+            ("2025-01-01", "New Year's Day"),
+            ("2025-01-02", "The Day After New Year's Day"),
+            ("2025-04-18", "Good Friday"),
+            ("2025-04-19", "Day After Good Friday"),
+            ("2025-04-21", "Easter Monday"),
+            ("2025-05-12", "Mother's Day"),
+            ("2025-06-01", "Independence Day"),
+            ("2025-06-02", "Independence Day (observed)"),
+            ("2025-08-11", "Father's Day"),
+            ("2025-08-28", "General Election Holiday"),
+            ("2025-08-29", "General Election Holiday"),
+            ("2025-10-13", "White Sunday (Lotu a Tamaiti)"),
+            ("2025-12-25", "Christmas Day"),
+            ("2025-12-26", "Boxing Day"),
+        )
+
+    def test_l10n_en_us(self):
+        self.assertLocalizedHolidays(
+            "en_US",
+            ("2025-01-01", "New Year's Day"),
+            ("2025-01-02", "The Day After New Year's Day"),
+            ("2025-04-18", "Good Friday"),
+            ("2025-04-19", "Day After Good Friday"),
+            ("2025-04-21", "Easter Monday"),
+            ("2025-05-12", "Mother's Day"),
+            ("2025-06-01", "Independence Day"),
+            ("2025-06-02", "Independence Day (observed)"),
+            ("2025-08-11", "Father's Day"),
+            ("2025-08-28", "General Election Holiday"),
+            ("2025-08-29", "General Election Holiday"),
+            ("2025-10-13", "White Sunday (Lotu a Tamaiti)"),
+            ("2025-12-25", "Christmas Day"),
+            ("2025-12-26", "Boxing Day"),
+        )
