@@ -754,7 +754,7 @@ tests = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "python-dateutil", specifier = ">=4,<5" }]
+requires-dist = [{ name = "python-dateutil", specifier = ">=2.9.0.post0,<5" }]
 
 [package.metadata.requires-dev]
 build = [{ name = "polib", specifier = ">=1.2,<2" }]
