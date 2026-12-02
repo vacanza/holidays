@@ -22,7 +22,7 @@ jobs:
   default-python:
     name: Set default Python version
     permissions: {}
-    runs-on: blacksmith-2vcpu-ubuntu-2604-arm
+    runs-on: ${{ github.repository == 'vacanza/holidays' && vars.RUNNERS != 'github' && 'blacksmith-2vcpu-ubuntu-2604-arm' || 'ubuntu-26.04-arm' }}
     outputs:
       version: ${{ steps.set.outputs.version }}
     steps:
@@ -31,32 +31,32 @@ jobs:
         run: echo "version=${DEFAULT_PYTHON_VERSION}" >> "$GITHUB_OUTPUT"
 
   test:
-    name: Test Python ${{ matrix.python-version }} on ${{ matrix.os }}
+    name: Test Python ${{ matrix.python-version }} on ${{ matrix.image }}
     needs: default-python
     permissions:
       contents: read
-    runs-on: ${{ matrix.os }}
-    # pull_request sets full=false: every Python on the current Ubuntu runner,
-    # and DEFAULT_PYTHON_VERSION on the other images. That version must also be
-    # in python-version. strategy cannot read env, so the job above publishes
-    # it. Other events run the full cross product. A new OS image needs an
-    # entry in both os lists.
+    runs-on: ${{ github.repository == 'vacanza/holidays' && vars.RUNNERS != 'github' && matrix.blacksmith || matrix.github }}
+    # pull_request sets full=false: every Python on the current Ubuntu image, and
+    # DEFAULT_PYTHON_VERSION on the other images. That version must also be in
+    # python-version. strategy cannot read env, so the job above publishes it.
+    # Other events run the full cross product. A new OS image needs an entry in
+    # both lists. matrix.image is the check name. The include rows attach the
+    # GitHub-hosted and Blacksmith runs-on labels for that image.
     #
-    # matrix.os is the Blacksmith runs-on label. Blacksmith publishes Windows
-    # Server 2025 only, so there is no previous Windows image.
-    # previous: blacksmith-6vcpu-macos-15, blacksmith-2vcpu-ubuntu-2404
-    # latest:   blacksmith-6vcpu-macos-26, blacksmith-2vcpu-ubuntu-2604,
-    #           blacksmith-2vcpu-windows-2025
+    # Blacksmith publishes Windows Server 2025 only, so there is no previous
+    # Windows image.
+    # previous: macos-15, ubuntu-24.04
+    # latest:   macos-26, ubuntu-26.04, windows-2025
     strategy:
       matrix:
-        os: >-
+        image: >-
           ${{ fromJSON(inputs.full && '[
-            "blacksmith-6vcpu-macos-15",
-            "blacksmith-6vcpu-macos-26",
-            "blacksmith-2vcpu-ubuntu-2404",
-            "blacksmith-2vcpu-ubuntu-2604",
-            "blacksmith-2vcpu-windows-2025"
-          ]' || '["blacksmith-2vcpu-ubuntu-2604"]') }}
+            "macos-15",
+            "macos-26",
+            "ubuntu-24.04",
+            "ubuntu-26.04",
+            "windows-2025"
+          ]' || '["ubuntu-26.04"]') }}
         python-version:
           - '3.11'
           - '3.12'
@@ -64,21 +64,40 @@ jobs:
           - '3.14'
           - '3.15'
         include: >-
-          ${{ fromJSON(inputs.full && '[]' || format('[
+          ${{ fromJSON(inputs.full && '[
+            {"image":"macos-15","github":"macos-15","blacksmith":"blacksmith-6vcpu-macos-15"},
+            {"image":"macos-26","github":"macos-26","blacksmith":"blacksmith-6vcpu-macos-26"},
+            {"image":"ubuntu-24.04","github":"ubuntu-24.04","blacksmith":"blacksmith-2vcpu-ubuntu-2404"},
+            {"image":"ubuntu-26.04","github":"ubuntu-26.04","blacksmith":"blacksmith-2vcpu-ubuntu-2604"},
+            {"image":"windows-2025","github":"windows-2025","blacksmith":"blacksmith-2vcpu-windows-2025"}
+          ]' || format('[
             {{
-              "os": "blacksmith-6vcpu-macos-15",
+              "image": "ubuntu-26.04",
+              "github": "ubuntu-26.04",
+              "blacksmith": "blacksmith-2vcpu-ubuntu-2604"
+            }},
+            {{
+              "image": "macos-15",
+              "github": "macos-15",
+              "blacksmith": "blacksmith-6vcpu-macos-15",
               "python-version": "{0}"
             }},
             {{
-              "os": "blacksmith-6vcpu-macos-26",
+              "image": "macos-26",
+              "github": "macos-26",
+              "blacksmith": "blacksmith-6vcpu-macos-26",
               "python-version": "{0}"
             }},
             {{
-              "os": "blacksmith-2vcpu-ubuntu-2404",
+              "image": "ubuntu-24.04",
+              "github": "ubuntu-24.04",
+              "blacksmith": "blacksmith-2vcpu-ubuntu-2404",
               "python-version": "{0}"
             }},
             {{
-              "os": "blacksmith-2vcpu-windows-2025",
+              "image": "windows-2025",
+              "github": "windows-2025",
+              "blacksmith": "blacksmith-2vcpu-windows-2025",
               "python-version": "{0}"
             }}
           ]', needs.default-python.outputs.version)) }}
