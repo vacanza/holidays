@@ -297,9 +297,9 @@ class TestUzbekistan(CommonCountryTests, WorkingDayTests, TestCase):
             ("2023-12-08", "Constitution Day"),
         )
 
-    def test_l10n_ru(self):
+    def test_l10n_ru_uz(self):
         self.assertLocalizedHolidays(
-            "ru",
+            "ru_UZ",
             ("2023-01-01", "Новый год"),
             ("2023-01-02", "Дополнительный выходной по указу Президента"),
             ("2023-01-03", "Выходной (перенесено с 07.01.2023)"),

@@ -38,7 +38,7 @@ class Uzbekistan(ObservedHolidayBase, InternationalHolidays, IslamicHolidays, St
     observed_label = tr("%s (koʻchirilgan)")
     # %s (observed, estimated).
     observed_estimated_label = tr("%s (koʻchirilgan, taxminiy)")
-    supported_languages = ("en_US", "ru", "uk", "uz")
+    supported_languages = ("en_US", "ru_UZ", "uk", "uz")
     start_year = 1992
 
     def __init__(self, *args, islamic_show_estimated: bool = True, **kwargs):

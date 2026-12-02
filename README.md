@@ -1847,7 +1847,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Uzbekistan</td>
 <td>UZ</td>
 <td></td>
-<td>en_US, ru, uk, <strong>uz</strong></td>
+<td>en_US, ru_UZ, uk, <strong>uz</strong></td>
 <td></td>
 </tr>
 <tr>
