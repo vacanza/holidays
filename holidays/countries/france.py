@@ -422,10 +422,17 @@ class France(HolidayBase, ChristianHolidays, InternationalHolidays):
         # Date for each DOM declared on November 23rd, 1983.
         # Amended to include Saint-Barthélemy and Saint-Martin subdivision on April 23rd, 2012.
         # Victor Schoelcher Day is based on June 30th, 1983 provision.
-        if self._year >= 2012:
+        # Abolition of Slavery was commemorated on May 27th in 2012-2017;
+        # the Territorial Council moved it to May 28th (the 1848 proclamation
+        # date on the island) with effect from 2018.
+        if self._year >= 2018:
             # Abolition of Slavery.
             self._add_holiday_may_28(tr("Abolition de l'esclavage"))
+        elif self._year >= 2012:
+            # Abolition of Slavery.
+            self._add_holiday_may_27(tr("Abolition de l'esclavage"))
 
+        if self._year >= 2012:
             # Victor Schoelcher Day.
             self._add_holiday_jul_21(tr("Fête de Victor Schoelcher"))
 
