@@ -225,9 +225,8 @@ class Netherlands(ObservedHolidayBase, ChristianHolidays, InternationalHolidays)
             self._add_school_break(tr("Herfstvakantie"), weeks[region])
 
     def _populate_unofficial_holidays(self):
-        if self._year >= 1968:
-            # Remembrance of the Dead.
-            self._add_holiday_may_4(tr("Dodenherdenking"))
+        # Remembrance of the Dead.
+        self._add_holiday_may_4(tr("Dodenherdenking"))
 
         # Mother's Day.
         self._add_holiday_2nd_sun_of_may(tr("Moederdag"))

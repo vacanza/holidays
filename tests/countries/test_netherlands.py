@@ -757,10 +757,7 @@ class TestNetherlands(CommonCountryTests, TestCase):
     def test_remembrance_of_the_dead(self):
         name = "Dodenherdenking"
         self.assertNoHolidayName(name)
-        self.assertUnofficialHolidayName(
-            name, (f"{year}-05-04" for year in range(1968, self.end_year))
-        )
-        self.assertNoUnofficialHolidayName(name, range(self.start_year, 1968))
+        self.assertUnofficialHolidayName(name, (f"{year}-05-04" for year in self.full_range))
 
     def test_mothers_day(self):
         name = "Moederdag"
@@ -873,7 +870,7 @@ class TestNetherlands(CommonCountryTests, TestCase):
             ("2022-04-17", "วันอาทิตย์อีสเตอร์"),
             ("2022-04-18", "วันจันทร์อีสเตอร์"),
             ("2022-04-27", "วันเฉลิมพระชนมพรรษาสมเด็จพระราชาธิบดี"),
-            ("2022-05-04", "วันรำลึกถึงผู้เสียชีวิต"),
+            ("2022-05-04", "วันรำลึกแห่งชาติ"),
             ("2022-05-05", "วันประกาศอิสรภาพ"),
             ("2022-05-08", "วันแม่"),
             ("2022-05-26", "วันสมโภชพระเยซูเจ้าเสด็จขึ้นสวรรค์"),
