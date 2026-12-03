@@ -110,7 +110,7 @@ class Malta(HolidayBase, ChristianHolidays, InternationalHolidays):
         # While this concides with Nativity Of Mary Day, the two are considered separate.
 
         if self._year >= 1987:
-            # Feast of Our Lady of Victories.
+            # Victory Day.
             self._add_nativity_of_mary_day(tr("Jum il-Vitorja"))
 
         # Jum l-Indipendenza

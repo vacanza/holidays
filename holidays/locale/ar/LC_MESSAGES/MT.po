@@ -14,11 +14,11 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.106\n"
+"Project-Id-Version: Holidays 0.111\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2023-06-27 19:10+0700\n"
-"PO-Revision-Date: 2026-09-28 15:36+0300\n"
-"Last-Translator: Moustafa Mohamed Elsayed <moustafa2642005.mm@gmail.com>\n"
+"PO-Revision-Date: 2026-12-03 18:00+0000\n"
+"Last-Translator: Shikha Bhadoria <shikhabhadoria9@gmail.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: ar\n"
 "MIME-Version: 1.0\n"
@@ -62,9 +62,9 @@ msgstr "عيد القديسين بطرس وبولس"
 msgid "Il-Festa ta' Santa Marija"
 msgstr "عيد انتقال السيدة العذراء"
 
-#. Feast of Our Lady of Victories.
+#. Victory Day.
 msgid "Jum il-Vitorja"
-msgstr "عيد سيدة الانتصارات"
+msgstr "يوم النصر"
 
 #. Independence Day.
 msgid "Jum l-Indipendenza"
