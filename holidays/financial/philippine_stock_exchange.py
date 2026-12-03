@@ -86,7 +86,3 @@ class PhilippineStockExchange(Philippines):
 
 class XPHS(PhilippineStockExchange):
     pass
-
-
-class PSE(PhilippineStockExchange):
-    pass
