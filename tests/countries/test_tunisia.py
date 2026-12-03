@@ -27,7 +27,14 @@ class TestTunisia(CommonCountryTests, TestCase):
         )
 
     def test_revolution_and_youth_day(self):
-        self.assertHolidayName("عيد الثورة والشباب", (f"{year}-01-14" for year in self.full_range))
+        name = "عيد الثورة والشباب"
+        self.assertHolidayName(name, (f"{year}-01-14" for year in range(self.start_year, 2022)))
+        self.assertNoHolidayName(name, range(2022, self.end_year))
+
+    def test_revolution_day(self):
+        name = "عيد الثورة"
+        self.assertHolidayName(name, (f"{year}-12-17" for year in range(2021, self.end_year)))
+        self.assertNoHolidayName(name, range(self.start_year, 2021))
 
     def test_independence_day(self):
         self.assertHolidayName("عيد الاستقلال", (f"{year}-03-20" for year in self.full_range))
@@ -167,7 +174,6 @@ class TestTunisia(CommonCountryTests, TestCase):
     def test_l10n_default(self):
         self.assertLocalizedHolidays(
             ("2023-01-01", "رأس السنة الميلادية"),
-            ("2023-01-14", "عيد الثورة والشباب"),
             ("2023-03-20", "عيد الاستقلال"),
             ("2023-04-09", "عيد الشهداء"),
             ("2023-04-21", "عيد الفطر (تقديري)"),
@@ -183,13 +189,13 @@ class TestTunisia(CommonCountryTests, TestCase):
             ("2023-08-13", "عيد المرأة"),
             ("2023-09-27", "عيد المولد النبوي (تقديري)"),
             ("2023-10-15", "عيد الجلاء"),
+            ("2023-12-17", "عيد الثورة"),
         )
 
     def test_l10n_en_us(self):
         self.assertLocalizedHolidays(
             "en_US",
             ("2023-01-01", "New Year's Day"),
-            ("2023-01-14", "Revolution and Youth Day"),
             ("2023-03-20", "Independence Day"),
             ("2023-04-09", "Martyrs' Day"),
             ("2023-04-21", "Eid al-Fitr (estimated)"),
@@ -205,4 +211,49 @@ class TestTunisia(CommonCountryTests, TestCase):
             ("2023-08-13", "Women's Day"),
             ("2023-09-27", "Prophet's Birthday (estimated)"),
             ("2023-10-15", "Evacuation Day"),
+            ("2023-12-17", "Revolution Day"),
+        )
+
+    def test_l10n_fr_tn(self):
+        self.assertLocalizedHolidays(
+            "fr_TN",
+            ("2023-01-01", "Nouvel an"),
+            ("2023-03-20", "Fête de l'Indépendance"),
+            ("2023-04-09", "Commémoration des Martyrs"),
+            ("2023-04-21", "Aïd el-Fitr (estimé)"),
+            ("2023-04-22", "Congé de l'Aïd el-Fitr (estimé)"),
+            ("2023-04-23", "Congé de l'Aïd el-Fitr (estimé)"),
+            ("2023-05-01", "Fête du Travail"),
+            ("2023-06-27", "Jour d'Arafat (estimé)"),
+            ("2023-06-28", "Aïd el-Adha (estimé)"),
+            ("2023-06-29", "Congé de l'Aïd el-Adha (estimé)"),
+            ("2023-06-30", "Congé de l'Aïd el-Adha (estimé)"),
+            ("2023-07-19", "Nouvel an de l'Hégire (estimé)"),
+            ("2023-07-25", "Fête de la République"),
+            ("2023-08-13", "Fête de la Femme"),
+            ("2023-09-27", "Mouled (estimé)"),
+            ("2023-10-15", "Fête de l'Évacuation"),
+            ("2023-12-17", "Fête de la Révolution"),
+        )
+
+    def test_l10n_hi(self):
+        self.assertLocalizedHolidays(
+            "hi",
+            ("2023-01-01", "नए साल का दिन"),
+            ("2023-03-20", "स्वतंत्रता दिवस"),
+            ("2023-04-09", "शहीद दिवस"),
+            ("2023-04-21", "ईद-उल-फितर (अनुमानित)"),
+            ("2023-04-22", "ईद-उल-फितर की छुट्टी (अनुमानित)"),
+            ("2023-04-23", "ईद-उल-फितर की छुट्टी (अनुमानित)"),
+            ("2023-05-01", "मजदूर दिवस"),
+            ("2023-06-27", "अरफ़ा का दिन (अनुमानित)"),
+            ("2023-06-28", "ईद-उल-ज़ुहा (अनुमानित)"),
+            ("2023-06-29", "ईद-उल-ज़ुहा की छुट्टी (अनुमानित)"),
+            ("2023-06-30", "ईद-उल-ज़ुहा की छुट्टी (अनुमानित)"),
+            ("2023-07-19", "इस्लामी नव वर्ष (अनुमानित)"),
+            ("2023-07-25", "गणतंत्र दिवस"),
+            ("2023-08-13", "महिला दिवस"),
+            ("2023-09-27", "मिलाद-उन-नबी (अनुमानित)"),
+            ("2023-10-15", "सेना वापसी दिवस"),
+            ("2023-12-17", "क्रांति दिवस"),
         )

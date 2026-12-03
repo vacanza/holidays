@@ -138,10 +138,10 @@ class Norway(HolidayBase, ChristianHolidays, InternationalHolidays):
         self._add_christmas_day_two(tr("Andre juledag"))
 
         if self.include_sundays:
-            # Optionally add all Sundays of the year.
             for dt in _get_all_sundays(self._year):
-                # Sunday.
-                self._add_holiday(tr("Søndag"), dt)
+                if dt not in self:
+                    # Sunday.
+                    self._add_holiday(tr("Søndag"), dt)
 
 
 class NO(Norway):

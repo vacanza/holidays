@@ -38,7 +38,7 @@ classifiers = [
   "Topic :: Software Development :: Libraries :: Python Modules",
 ]
 dynamic = [ "version" ]
-dependencies = [ "python-dateutil>=4,<5" ]
+dependencies = [ "python-dateutil>=2.9.0.post0,<5" ]
 urls.Changelog = "https://github.com/vacanza/holidays/releases/"
 urls.Documentation = "https://holidays.readthedocs.io/en/latest/"
 urls.Repository = "https://github.com/vacanza/holidays/"
@@ -67,10 +67,10 @@ build = [
   "polib>=1.2,<2",
 ]
 ci = [
-  "cyclonedx-bom>=7.3,<8",
+  "cyclonedx-bom>=7.3,<9",
   "pre-commit>=4.5,<5",
   "pre-commit-uv>=4.3,<5",
-  "uv==0.13.4",
+  "uv==0.13.7",
 ]
 tests = [
   "coverage>=7.12,<8",
@@ -133,6 +133,7 @@ lint.per-file-ignores."scripts/l10n/generate_po_files.py" = [ "T201" ]
 lint.per-file-ignores."scripts/l10n/l10n_helper.py" = [ "T201" ]
 lint.per-file-ignores."scripts/normalize_text.py" = [ "RUF001", "T201" ]
 lint.per-file-ignores."tests/common.py" = [ "N802" ]
+lint.per-file-ignores."tests/lazy_loading/import_deadlock.py" = [ "T201" ]
 lint.per-file-ignores."tests/test_holiday_base.py" = [ "S301" ]
 lint.per-file-ignores."tests/test_ical.py" = [ "RUF001" ]
 lint.allowed-confusables = [
