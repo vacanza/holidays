@@ -152,39 +152,47 @@ function holidayDownloads() {
             this.abortController = new AbortController();
             const signal = this.abortController.signal;
 
-            const categories = this.categoriesToFetch;
-            const reqs = categories.map(cat =>
-                this._fetchFile(this._getPath(cat, 'json'), { signal })
-                    .then(r => r.ok ? r.json() : [])
-                    .catch(e => {
-                        if (e.name !== 'AbortError') return [];
+            try {
+                const categories = this.categoriesToFetch;
+                const reqs = categories.map(cat =>
+                    this._fetchFile(this._getPath(cat, 'json'), { signal })
+                        .then(r => r.ok ? r.json() : [])
+                        .catch(e => {
+                            if (e.name !== 'AbortError') return [];
+                        })
+                );
+
+                const eventsList = await Promise.all(reqs);
+                if (signal.aborted) return;
+
+                const events = eventsList
+                    .flat()
+                    .filter(event => {
+                        const year = Number(event.date.slice(0, 4));
+                        return year >= this.startYear && year <= this.endYear;
                     })
-            );
+                    .sort((a, b) => a.date.localeCompare(b.date));
 
-            const eventsList = await Promise.all(reqs);
-            if (signal.aborted) return;
-
-            const events = eventsList
-                .flat()
-                .filter(event => {
+                const grouped = {};
+                for (const event of events) {
                     const year = Number(event.date.slice(0, 4));
-                    return year >= this.startYear && year <= this.endYear;
-                })
-                .sort((a, b) => a.date.localeCompare(b.date));
 
-            const grouped = {};
-            for (const event of events) {
-                const year = Number(event.date.slice(0, 4));
-
-                if (!grouped[year]) {
-                    grouped[year] = [];
+                    if (!grouped[year]) {
+                        grouped[year] = [];
+                    }
+                    grouped[year].push(event);
                 }
-                grouped[year].push(event);
-            }
 
-            this.previewYears = Object.entries(grouped)
-                .sort(([a], [b]) => Number(a) - Number(b))
-                .map(([year, events]) => ({ year: Number(year), events }));
+                if (signal.aborted) return;
+                this.previewYears = Object.entries(grouped)
+                    .sort(([a], [b]) => Number(a) - Number(b))
+                    .map(([year, events]) => ({ year: Number(year), events }));
+            } catch (e) {
+                // A newer selection owns the preview. Keep whatever it has written.
+                if (signal.aborted) return;
+                this.previewYears = [];
+                throw e;
+            }
         },
 
         // Download ICS File
