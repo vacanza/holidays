@@ -1861,7 +1861,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Vatican City</td>
 <td>VA</td>
 <td></td>
-<td>en_US, <strong>it</strong>, th</td>
+<td>en_US, <strong>it</strong>, th, uk</td>
 <td></td>
 </tr>
 <tr>
