@@ -186,7 +186,7 @@ so if you are not familiar with writing Markdown for ProperDocs, here you can re
 
 ## GitHub Actions
 
-Workflows running in `vacanza/holidays` use [Blacksmith](https://www.blacksmith.sh/) runners. The same workflows running in any other repository use GitHub-hosted runners. Set the `vacanza/holidays` Actions variable `RUNNERS` to `github` to use GitHub-hosted runners there as well.
+Workflows running in `vacanza/holidays` use [Blacksmith](https://www.blacksmith.sh/) runners when the Actions variable `RUNNERS` is `blacksmith`. Otherwise they use GitHub-hosted runners, as do the same workflows running in any other repository.
 
 All new GitHub actions must use commit SHAs instead of version tags. When updating an action,
 contributors should explicitly use the commit SHA from the latest release, with the version

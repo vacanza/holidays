@@ -27,10 +27,10 @@ permissions:
 
 jobs:
   check-financial-updates:
-    runs-on: ${{ github.repository == 'vacanza/holidays' && vars.RUNNERS != 'github' && 'blacksmith-2vcpu-ubuntu-2604-arm' || 'ubuntu-26.04-arm' }}
+    runs-on: ${{ github.repository == 'vacanza/holidays' && vars.RUNNERS == 'blacksmith' && 'blacksmith-2vcpu-ubuntu-2604-arm' || 'ubuntu-26.04-arm' }}
     steps:
       - name: Checkout holidays repository
-        if: ${{ github.repository == 'vacanza/holidays' && vars.RUNNERS != 'github' }}
+        if: ${{ github.repository == 'vacanza/holidays' && vars.RUNNERS == 'blacksmith' }}
         uses: useblacksmith/checkout@75c49b6ed30ce59336e9252425796cfcfac155f8  # v1.8.3
         with:
           fetch-depth: 0 # Get full commit history to accurately determine when each file was last modified
@@ -39,7 +39,7 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Checkout holidays repository
-        if: ${{ github.repository != 'vacanza/holidays' || vars.RUNNERS == 'github' }}
+        if: ${{ github.repository != 'vacanza/holidays' || vars.RUNNERS != 'blacksmith' }}
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           fetch-depth: 0 # Get full commit history to accurately determine when each file was last modified

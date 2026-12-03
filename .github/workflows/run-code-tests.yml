@@ -22,7 +22,7 @@ jobs:
   default-python:
     name: Set default Python version
     permissions: {}
-    runs-on: ${{ github.repository == 'vacanza/holidays' && vars.RUNNERS != 'github' && 'blacksmith-2vcpu-ubuntu-2604-arm' || 'ubuntu-26.04-arm' }}
+    runs-on: ${{ github.repository == 'vacanza/holidays' && vars.RUNNERS == 'blacksmith' && 'blacksmith-2vcpu-ubuntu-2604-arm' || 'ubuntu-26.04-arm' }}
     outputs:
       version: ${{ steps.set.outputs.version }}
     steps:
@@ -35,7 +35,7 @@ jobs:
     needs: default-python
     permissions:
       contents: read
-    runs-on: ${{ github.repository == 'vacanza/holidays' && vars.RUNNERS != 'github' && matrix.blacksmith || matrix.github }}
+    runs-on: ${{ github.repository == 'vacanza/holidays' && vars.RUNNERS == 'blacksmith' && matrix.blacksmith || matrix.github }}
     # pull_request sets full=false: every Python on the current Ubuntu image, and
     # DEFAULT_PYTHON_VERSION on the other images. That version must also be in
     # python-version. strategy cannot read env, so the job above publishes it.

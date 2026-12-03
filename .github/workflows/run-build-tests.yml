@@ -28,17 +28,17 @@ jobs:
     name: Build distribution
     permissions:
       contents: read
-    runs-on: ${{ github.repository == 'vacanza/holidays' && vars.RUNNERS != 'github' && 'blacksmith-2vcpu-ubuntu-2604-arm' || 'ubuntu-26.04-arm' }}
+    runs-on: ${{ github.repository == 'vacanza/holidays' && vars.RUNNERS == 'blacksmith' && 'blacksmith-2vcpu-ubuntu-2604-arm' || 'ubuntu-26.04-arm' }}
     steps:
       - name: Check out repository
-        if: ${{ github.repository == 'vacanza/holidays' && vars.RUNNERS != 'github' }}
+        if: ${{ github.repository == 'vacanza/holidays' && vars.RUNNERS == 'blacksmith' }}
         uses: useblacksmith/checkout@75c49b6ed30ce59336e9252425796cfcfac155f8  # v1.8.3
         with:
           persist-credentials: false
           ref: ${{ inputs.ref }}
 
       - name: Check out repository
-        if: ${{ github.repository != 'vacanza/holidays' || vars.RUNNERS == 'github' }}
+        if: ${{ github.repository != 'vacanza/holidays' || vars.RUNNERS != 'blacksmith' }}
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
@@ -97,7 +97,7 @@ jobs:
       - build
     permissions:
       contents: read
-    runs-on: ${{ github.repository == 'vacanza/holidays' && vars.RUNNERS != 'github' && matrix.os.blacksmith || matrix.os.github }}
+    runs-on: ${{ github.repository == 'vacanza/holidays' && vars.RUNNERS == 'blacksmith' && matrix.os.blacksmith || matrix.os.github }}
     strategy:
       matrix:
         os:
@@ -159,17 +159,17 @@ jobs:
     name: Test docs build
     permissions:
       contents: read
-    runs-on: ${{ github.repository == 'vacanza/holidays' && vars.RUNNERS != 'github' && 'blacksmith-2vcpu-ubuntu-2604-arm' || 'ubuntu-26.04-arm' }}
+    runs-on: ${{ github.repository == 'vacanza/holidays' && vars.RUNNERS == 'blacksmith' && 'blacksmith-2vcpu-ubuntu-2604-arm' || 'ubuntu-26.04-arm' }}
     steps:
       - name: Check out repository
-        if: ${{ github.repository == 'vacanza/holidays' && vars.RUNNERS != 'github' }}
+        if: ${{ github.repository == 'vacanza/holidays' && vars.RUNNERS == 'blacksmith' }}
         uses: useblacksmith/checkout@75c49b6ed30ce59336e9252425796cfcfac155f8  # v1.8.3
         with:
           persist-credentials: false
           ref: ${{ inputs.ref }}
 
       - name: Check out repository
-        if: ${{ github.repository != 'vacanza/holidays' || vars.RUNNERS == 'github' }}
+        if: ${{ github.repository != 'vacanza/holidays' || vars.RUNNERS != 'blacksmith' }}
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false

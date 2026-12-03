@@ -22,7 +22,7 @@ jobs:
     permissions:
       actions: read
       contents: read
-    runs-on: ${{ github.repository == 'vacanza/holidays' && vars.RUNNERS != 'github' && 'blacksmith-2vcpu-ubuntu-2604-arm' || 'ubuntu-26.04-arm' }}
+    runs-on: ${{ github.repository == 'vacanza/holidays' && vars.RUNNERS == 'blacksmith' && 'blacksmith-2vcpu-ubuntu-2604-arm' || 'ubuntu-26.04-arm' }}
     steps:
       - name: Check for release-metadata
         id: has-release-metadata
@@ -73,7 +73,7 @@ jobs:
           echo "Verifying holidays==${version} (${kind}) at ref ${ref}"
 
       - name: Check out repository
-        if: ${{ steps.has-release-metadata.outputs.present == 'true' && github.repository == 'vacanza/holidays' && vars.RUNNERS != 'github' }}
+        if: ${{ steps.has-release-metadata.outputs.present == 'true' && github.repository == 'vacanza/holidays' && vars.RUNNERS == 'blacksmith' }}
         uses: useblacksmith/checkout@75c49b6ed30ce59336e9252425796cfcfac155f8  # v1.8.3
         with:
           persist-credentials: false
@@ -81,7 +81,7 @@ jobs:
           repository: ${{ github.repository }}
 
       - name: Check out repository
-        if: ${{ steps.has-release-metadata.outputs.present == 'true' && (github.repository != 'vacanza/holidays' || vars.RUNNERS == 'github') }}
+        if: ${{ steps.has-release-metadata.outputs.present == 'true' && (github.repository != 'vacanza/holidays' || vars.RUNNERS != 'blacksmith') }}
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
