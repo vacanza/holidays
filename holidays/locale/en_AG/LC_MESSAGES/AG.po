@@ -68,7 +68,7 @@ msgstr ""
 msgid "Independence Day"
 msgstr ""
 
-#. Sir Vere Cornwall Bird Snr. Day.
+#. Sir Vere Cornwall Bird Sr. Day.
 msgid "Sir Vere Cornwall Bird Snr. Day"
 msgstr ""
 

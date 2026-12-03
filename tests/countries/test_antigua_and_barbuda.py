@@ -222,7 +222,7 @@ class TestAntiguaAndBarbuda(CommonCountryTests, TestCase):
             ("2025-08-05", "Carnival Tuesday"),
             ("2025-11-01", "Independence Day"),
             ("2025-11-03", "Independence Day (observed)"),
-            ("2025-12-09", "Sir Vere Cornwall Bird Snr. Day"),
+            ("2025-12-09", "Sir Vere Cornwall Bird Sr. Day"),
             ("2025-12-25", "Christmas Day"),
             ("2025-12-26", "Boxing Day"),
         )

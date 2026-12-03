@@ -68,9 +68,9 @@ msgstr "Carnival Tuesday"
 msgid "Independence Day"
 msgstr "Independence Day"
 
-#. Sir Vere Cornwall Bird Snr. Day.
+#. Sir Vere Cornwall Bird Sr. Day.
 msgid "Sir Vere Cornwall Bird Snr. Day"
-msgstr "Sir Vere Cornwall Bird Snr. Day"
+msgstr "Sir Vere Cornwall Bird Sr. Day"
 
 #. National Heroes Day.
 msgid "National Heroes Day"

@@ -89,7 +89,7 @@ class AntiguaAndBarbuda(
 
         if self._year >= 2005:
             name = (
-                # Sir Vere Cornwall Bird Snr. Day.
+                # Sir Vere Cornwall Bird Sr. Day.
                 tr("Sir Vere Cornwall Bird Snr. Day")
                 if self._year >= 2014
                 # National Heroes Day.
