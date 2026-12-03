@@ -1418,6 +1418,15 @@ class TestStandardMethods(TestCase):
             ],
         )
 
+    def test_getitem_timestamp_zero(self):
+        hb = HolidayBase()
+        hb.update({"1970-01-01": "First day", "1970-01-02": "Second day"})
+        for zero in (0, 0.0):
+            with self.subTest(timestamp=repr(zero)):
+                self.assertListEqual(hb[zero:172800], [date(1970, 1, 1), date(1970, 1, 2)])
+                self.assertListEqual(hb[86400:zero], [date(1970, 1, 2)])
+                self.assertListEqual(hb[zero:zero], [])
+
     def test_radd(self):
         self.assertRaises(TypeError, lambda: 1 + CountryStub1())
 
