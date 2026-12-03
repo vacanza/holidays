@@ -118,3 +118,50 @@ class TestLiberia(CommonCountryTests, TestCase):
             ("2025-11-29", "Tubman Administration Goodwill Day"),
             ("2025-12-25", "Christmas Day"),
         )
+
+    def test_l10n_default(self):
+        self.assertLocalizedHolidays(
+            ("2026-01-01", "New Year's Day"),
+            ("2026-02-11", "Armed Forces Day"),
+            ("2026-03-11", "Decoration Day"),
+            ("2026-03-15", "J. J. Roberts Memorial Birthday"),
+            ("2026-04-10", "Fasting and Prayer Day"),
+            ("2026-05-14", "National Unification and Integration Day"),
+            ("2026-07-26", "Independence Day"),
+            ("2026-08-24", "National Flag Day"),
+            ("2026-11-05", "Thanksgiving Day"),
+            ("2026-11-29", "Tubman Administration Goodwill Day"),
+            ("2026-12-25", "Christmas Day"),
+        )
+
+    def test_l10n_en_us(self):
+        self.assertLocalizedHolidays(
+            "en_US",
+            ("2026-01-01", "New Year's Day"),
+            ("2026-02-11", "Armed Forces Day"),
+            ("2026-03-11", "Decoration Day"),
+            ("2026-03-15", "J. J. Roberts Memorial Birthday"),
+            ("2026-04-10", "Fasting and Prayer Day"),
+            ("2026-05-14", "National Unification and Integration Day"),
+            ("2026-07-26", "Independence Day"),
+            ("2026-08-24", "National Flag Day"),
+            ("2026-11-05", "Thanksgiving Day"),
+            ("2026-11-29", "Tubman Administration Goodwill Day"),
+            ("2026-12-25", "Christmas Day"),
+        )
+
+    def test_l10n_ur_pk(self):
+        self.assertLocalizedHolidays(
+            "ur_PK",
+            ("2026-01-01", "نئے سال کا دن"),
+            ("2026-02-11", "مسلح افواج کا دن"),
+            ("2026-03-11", "یوم آرائش"),
+            ("2026-03-15", "جے جے رابرٹس کی یادگاری سالگرہ"),
+            ("2026-04-10", "روزے اور دعا کا دن"),
+            ("2026-05-14", "قومی اتحاد اور یکجہتی کا دن"),
+            ("2026-07-26", "یوم آزادی"),
+            ("2026-08-24", "قومی پرچم کا دن"),
+            ("2026-11-05", "یوم تشکر"),
+            ("2026-11-29", "ٹب مین انتظامیہ کا یوم خیر سگالی"),
+            ("2026-12-25", "کرسمس کا دن"),
+        )

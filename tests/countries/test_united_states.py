@@ -1879,6 +1879,19 @@ class TestUnitedStates(CommonCountryTests, TestCase):
                 name, self.subdiv_holidays[subdiv], range(self.start_year, 2008)
             )
 
+        self.assertSubdivVaHolidayName(
+            name,
+            "2020-11-03",
+            "2021-11-02",
+            "2022-11-08",
+            "2023-11-07",
+            "2024-11-05",
+            "2025-11-04",
+            "2026-11-03",
+        )
+        self.assertSubdivVaHolidayName(name, range(2020, self.end_year))
+        self.assertNoSubdivVaHolidayName(name, range(self.start_year, 2020))
+
         # For NON_OFFICIAL category
         # This is actually for the Presidential Election, but let's keep the same name
         # to prevent duplicates for states which have them as proper public holidays.
@@ -2078,6 +2091,7 @@ class TestUnitedStates(CommonCountryTests, TestCase):
             ("OK", "Day After Thanksgiving", 1975),
             ("PA", "Day After Thanksgiving", None),
             ("TX", "Friday After Thanksgiving", 1975),
+            ("VA", "Day After Thanksgiving", 1975),
             ("WA", "Native American Heritage Day", 2014),
             ("WV", "Day After Thanksgiving", 1975),
         ):
@@ -2385,7 +2399,7 @@ class TestUnitedStates(CommonCountryTests, TestCase):
             ("2022-11-24", "Thanksgiving Day"),
             (
                 "2022-11-25",
-                "American Indian Heritage Day; Day After Thanksgiving; Family Day; "
+                "American Indian Heritage Day; Day After Thanksgiving; Election Day; Family Day; "
                 "Friday After Thanksgiving; Lincoln's Birthday; Native American Heritage Day; "
                 "Presidents' Day; State Holiday",
             ),
@@ -2484,7 +2498,8 @@ class TestUnitedStates(CommonCountryTests, TestCase):
             (
                 "2022-11-25",
                 "วันครอบครัว; วันประธานาธิบดี; วันหยุดประจำรัฐ; วันหลังวันขอบคุณพระเจ้า; "
-                "วันอนุรักษ์มรดกชนพื้นเมืองอเมริกัน; วันเกิดลิงคอล์น; ศุกร์หลังวันขอบคุณพระเจ้า",
+                "วันอนุรักษ์มรดกชนพื้นเมืองอเมริกัน; วันเกิดลิงคอล์น; วันเลือกตั้ง; "
+                "ศุกร์หลังวันขอบคุณพระเจ้า",
             ),
             ("2022-12-08", "วันรัฐธรรมนูญ; วันแม่พระแห่งคามาริน"),
             ("2022-12-23", "ชดเชยวันคริสต์มาสอีฟ; วันเกิดวอชิงตัน"),
