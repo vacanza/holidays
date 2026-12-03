@@ -17,7 +17,7 @@ msgstr ""
 "Project-Id-Version: Holidays 0.111\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2026-12-03 00:00+0000\n"
-"PO-Revision-Date: 2026-12-03 00:00+0000\n"
+"PO-Revision-Date: 2026-12-04 01:21+0530\n"
 "Last-Translator: Aarambh Maan Shrestha <aarambh224@gmail.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: en_US\n"
@@ -42,6 +42,14 @@ msgstr "%s (markets close early)"
 #. COVID-19 Trading Suspension.
 msgid "COVID-19 Trading Suspension"
 msgstr "COVID-19 Trading Suspension"
+
+#. Taal Volcano Trading Suspension.
+msgid "Taal Volcano Trading Suspension"
+msgstr "Taal Volcano Trading Suspension"
+
+#. Technical Halt Trading Suspension.
+msgid "Technical Halt Trading Suspension"
+msgstr "Technical Halt Trading Suspension"
 
 #. Typhoon Ulysses Trading Suspension.
 msgid "Typhoon Ulysses Trading Suspension"

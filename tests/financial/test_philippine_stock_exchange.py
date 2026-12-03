@@ -32,6 +32,16 @@ class TestPhilippineStockExchange(CommonFinancialTests, TestCase):
         # Trading resumed the next day on shortened hours.
         self.assertNoHoliday("2020-03-19")
 
+    def test_taal_volcano_trading_suspension(self):
+        # Trading suspended by the Taal Volcano eruption on 13 Jan 2020.
+        self.assertHolidayName("Taal Volcano Trading Suspension", "2020-01-13")
+        self.assertNoHolidayName("Taal Volcano Trading Suspension", range(2021, self.end_year))
+
+    def test_technical_halt_trading_suspension(self):
+        # Trading cancelled due to technical problems on 4 Jan 2022.
+        self.assertHolidayName("Technical Halt Trading Suspension", "2022-01-04")
+        self.assertNoHolidayName("Technical Halt Trading Suspension", range(2023, self.end_year))
+
     def test_typhoon_trading_suspensions(self):
         # Trading suspended by Typhoon Ulysses (Vamco) on 12 Nov 2020,
         # Super Typhoon Karding (Noru) on 26 Sep 2022, and Super Typhoon
@@ -66,6 +76,7 @@ class TestPhilippineStockExchange(CommonFinancialTests, TestCase):
         self.assertHolidaysInYear(
             2020,
             ("2020-01-01", "New Year's Day"),
+            ("2020-01-13", "Taal Volcano Trading Suspension"),
             ("2020-02-25", "EDSA People Power Revolution Anniversary"),
             ("2020-03-17", "COVID-19 Trading Suspension"),
             ("2020-03-18", "COVID-19 Trading Suspension"),
@@ -90,6 +101,7 @@ class TestPhilippineStockExchange(CommonFinancialTests, TestCase):
     def test_2022(self):
         self.assertHolidaysInYear(
             2022,
+            ("2022-01-04", "Technical Halt Trading Suspension"),
             ("2022-02-01", "Chinese New Year"),
             ("2022-02-25", "EDSA People Power Revolution Anniversary"),
             ("2022-04-14", "Maundy Thursday"),
