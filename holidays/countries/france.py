@@ -427,12 +427,13 @@ class France(HolidayBase, ChristianHolidays, InternationalHolidays):
         # May 28th (the 1848 proclamation date on the island). The move took
         # effect in 2018 under the 2018 circular on slavery commemoration dates
         # and law 2017-256.
-        if self._year >= 2018:
+        if self._year >= 2012:
             # Abolition of Slavery.
-            self._add_holiday_may_28(tr("Abolition de l'esclavage"))
-        elif self._year >= 2012:
-            # Abolition of Slavery.
-            self._add_holiday_may_27(tr("Abolition de l'esclavage"))
+            name = tr("Abolition de l'esclavage")
+            if self._year >= 2018:
+                self._add_holiday_may_28(name)
+            else:
+                self._add_holiday_may_27(name)
 
         if self._year >= 2012:
             # Victor Schoelcher Day.
