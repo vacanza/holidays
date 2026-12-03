@@ -50,54 +50,38 @@ from datetime import date, timedelta
 from .generator import CalendarGenerator
 
 LUNAR_DAYS_IN_MONTH = 30
+# Every 63 solar days hold 64 lunar days.
 NGUNALATRI_CYCLE = 63
-# Positions (Saka year modulo 19) of the years with an intercalary month.
-INTERCALARY_YEARS = {0, 3, 6, 8, 11, 14, 16}
 
-# Nyepi 2026 is MAR 19 in `holidays/calendars/balinese_saka.py` and starts Saka year 1948,
-# so Tilem Kasanga of Saka year 1947 is the day before.
-REFERENCE_SAKA_YEAR = 1947
-REFERENCE_TILEM = date(2026, 3, 18)
-# A day to which two lunar days are allocated (ngunalatri). It is 151 * 63 days
-# after the 2000-01-18 pivot used by balinese-date-js-lib.
-REFERENCE_NGUNALATRI = date(2026, 2, 3)
+# Nyepi 2005 (MAR, 11) starts Saka year 1927, so Tilem Kasanga of Saka year 1926 is the day before.
+REFERENCE_SAKA_YEAR = 1926
+REFERENCE_TILEM = date(2005, 3, 10)
+# A day to which two lunar days are allocated (ngunalatri), the pivot of balinese-date-js-lib.
+REFERENCE_NGUNALATRI = date(2000, 1, 18)
 
 START_YEAR = 2005
 END_YEAR = 2100
 
 
-def lunar_days_elapsed(dt: date) -> int:
-    """Return the number of lunar days completed from the reference Tilem to the end of `dt`."""
-    return (
-        (dt - REFERENCE_TILEM).days
-        + (dt - REFERENCE_NGUNALATRI).days // NGUNALATRI_CYCLE
-        - (REFERENCE_TILEM - REFERENCE_NGUNALATRI).days // NGUNALATRI_CYCLE
-    )
+def months_before(saka_year: int) -> int:
+    """Return the number of lunar months before the given Saka year.
 
-
-def months_in_saka_year(saka_year: int) -> int:
-    return 13 if saka_year % 19 in INTERCALARY_YEARS else 12
+    A 19-year cycle has 235 months: 12 in each year plus 7 intercalary months, in the years
+    whose remainder modulo 19 is 0, 3, 6, 8, 11, 14 or 16.
+    """
+    return 12 * saka_year + (7 * saka_year + 14) // 19
 
 
 def tilem_kasanga_date(saka_year: int) -> date:
     """Return the date of Tilem Kasanga, the last day of the 9th month of the Saka year."""
-    if saka_year >= REFERENCE_SAKA_YEAR:
-        months = sum(
-            months_in_saka_year(year) for year in range(REFERENCE_SAKA_YEAR + 1, saka_year + 1)
-        )
-    else:
-        months = -sum(
-            months_in_saka_year(year) for year in range(saka_year + 1, REFERENCE_SAKA_YEAR + 1)
-        )
-
-    lunar_days = months * LUNAR_DAYS_IN_MONTH
-    # Start just before the earliest possible date and move to the day that completes the month.
-    dt = REFERENCE_TILEM + timedelta(
-        days=lunar_days * NGUNALATRI_CYCLE // (NGUNALATRI_CYCLE + 1) - 1
-    )
-    while lunar_days_elapsed(dt) < lunar_days:
-        dt += timedelta(days=1)
-    return dt
+    lunar_days = (
+        months_before(saka_year + 1) - months_before(REFERENCE_SAKA_YEAR + 1)
+    ) * LUNAR_DAYS_IN_MONTH
+    # Count from the last ngunalatri day before the reference and take the first solar day
+    # that completes the required number of lunar days.
+    offset = (REFERENCE_TILEM - REFERENCE_NGUNALATRI).days % NGUNALATRI_CYCLE
+    solar_days = -(-(lunar_days + offset) * NGUNALATRI_CYCLE // (NGUNALATRI_CYCLE + 1)) - offset
+    return REFERENCE_TILEM + timedelta(days=solar_days)
 
 
 def generate_data() -> None:
