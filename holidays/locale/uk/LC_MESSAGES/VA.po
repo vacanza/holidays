@@ -41,7 +41,7 @@ msgstr "Річниця заснування Держави-Міста Ватик
 
 #. Name Day of the Holy Father.
 msgid "Onomastico del Santo Padre"
-msgstr "Іменини Святішого Отця"
+msgstr "День іменин Святішого Отця"
 
 #. Anniversary of the Election of the Holy Father.
 msgid "Anniversario dell'Elezione del Santo Padre"
@@ -77,15 +77,15 @@ msgstr "Великодній вівторок"
 
 #. Saint Joseph the Worker.
 msgid "San Giuseppe Artigiano"
-msgstr "День Святого Йосипа Робітника"
+msgstr "День Святого Йосипа Ремісника"
 
 #. Solemnity of Pentecost.
 msgid "Solennità della Pentecoste"
-msgstr "Торжество Пʼятидесятниці"
+msgstr "Пʼятидесятниця"
 
 #. Solemnity of Holy Trinity.
 msgid "Solennità della Santissima Trinità"
-msgstr "Торжество Пресвятої Трійці"
+msgstr "День Святої Трійці"
 
 #. Ascension Day.
 msgid "Ascensione del Signore"
