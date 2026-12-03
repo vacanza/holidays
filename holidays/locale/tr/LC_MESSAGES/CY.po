@@ -14,7 +14,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.110\n"
+"Project-Id-Version: Holidays 0.111\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2026-11-28 09:58+0530\n"
 "PO-Revision-Date: 2026-11-30 19:00+0200\n"
@@ -69,7 +69,7 @@ msgstr "Kutsal Ruh Pazartesisi"
 
 #. Dormition of the Mother of God.
 msgid "Κοίμηση της Θεοτόκου"
-msgstr "Meryem Ana'nın Uyuyuşu"
+msgstr "Meryem Ana'nın Uykuya Dalışı"
 
 #. Cyprus Independence Day.
 msgid "Ημέρα της Κυπριακής Ανεξαρτησίας"
