@@ -802,7 +802,7 @@ msgstr "درگاداس راٹھور کی جینتی"
 
 #. International Day of Persons with Disabilities.
 msgid "Vishva Divyang Divas"
-msgstr "عالمی یوم دویانگ"
+msgstr "معذور افراد کا عالمی دن"
 
 #. Maharishi Guru Gokuldas's Birthday.
 msgid "Maharshi Guru Gokuldas's Jayanti"
@@ -1022,7 +1022,7 @@ msgstr "پوہیلا بوئیشاکھ"
 
 #. Garia Puja.
 msgid "Garia Puja"
-msgstr "گڑیا پوجا"
+msgstr "گاریا پوجا"
 
 #. Kharchi Puja.
 msgid "Kharchi Puja"
@@ -1050,7 +1050,7 @@ msgstr "چترگپت کی جینتی"
 
 #. Maharishi Kashyap and Maharaj Nishad Raj's Graha Birthday.
 msgid "Maharshi Kashyap and Maharaj Nishad Raj's Graha Jayanti"
-msgstr "مہارشی کشیپ اور مہاراج نشاد راج کی گرہ جینتی"
+msgstr "مہارشی کشیپ اور مہاراج نشاد راج گُہ کی جینتی"
 
 #. Chandrashekhar's Birthday.
 msgid "Chandrashekhar's Jayanti"
