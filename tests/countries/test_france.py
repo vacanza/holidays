@@ -276,6 +276,12 @@ class TestFrance(CommonCountryTests, TestCase):
                     self.assertHolidayName(
                         name, holidays, (f"{year}-05-27" for year in range(2012, 2018))
                     )
+                    self.assertNoHolidayName(
+                        name, holidays, (f"{year}-05-28" for year in range(2012, 2018))
+                    )
+                    self.assertNoHolidayName(
+                        name, holidays, (f"{year}-05-27" for year in range(2018, self.end_year))
+                    )
                     self.assertNoHolidayName(name, holidays, range(self.start_year, 2012))
                 case _:
                     self.assertNoHolidayName(name, holidays)

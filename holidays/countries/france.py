@@ -423,8 +423,9 @@ class France(HolidayBase, ChristianHolidays, InternationalHolidays):
         # Amended to include Saint-Barthélemy and Saint-Martin subdivision on April 23rd, 2012.
         # Victor Schoelcher Day is based on June 30th, 1983 provision.
         # Abolition of Slavery was commemorated on May 27th in 2012-2017;
-        # the Territorial Council moved it to May 28th (the 1848 proclamation
-        # date on the island) with effect from 2018.
+        # the Territorial Council voted on November 5th, 2015 to move it to
+        # May 28th (the 1848 proclamation date on the island), first observed
+        # on May 28th in 2018 and confirmed by ministerial decree.
         if self._year >= 2018:
             # Abolition of Slavery.
             self._add_holiday_may_28(tr("Abolition de l'esclavage"))
