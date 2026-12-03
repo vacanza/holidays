@@ -33,6 +33,7 @@ class JohannesburgStockExchange(SouthAfrica):
     country = None  # type: ignore[assignment]
     market = "XJSE"
     parent_entity = SouthAfrica
+    supported_languages = ("en_US", "en_ZA", "ur_PK")
     supported_categories: tuple[str, ...] = (HALF_DAY, PUBLIC)  # type: ignore[assignment]
     start_year = 2000
     observed_label = "%s"
