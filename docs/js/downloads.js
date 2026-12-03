@@ -116,7 +116,9 @@ function holidayDownloads() {
             this.startYear = currentYear;
             this.endYear = currentYear;
 
-            this.updatePreview();
+            this.updatePreview().catch(e => {
+                console.error("Failed to update preview", e);
+            });
         },
 
         // Set Year Range Based on Selection
@@ -134,7 +136,9 @@ function holidayDownloads() {
         // Validate Selected Years
         validateYears() {
             if (this.startYear > this.endYear) this.endYear = this.startYear;
-            this.updatePreview();
+            this.updatePreview().catch(e => {
+                console.error("Failed to update preview", e);
+            });
         },
 
         // Update Preview Data
