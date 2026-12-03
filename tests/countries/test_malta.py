@@ -21,6 +21,80 @@ class TestMalta(CommonCountryTests, TestCase):
     def setUpClass(cls):
         super().setUpClass(Malta)
 
+    def test_new_years_day(self):
+        self.assertHolidayName("L-Ewwel tas-Sena", (f"{year}-01-01" for year in self.full_range))
+
+    def test_feast_of_saint_pauls_shipwreck(self):
+        name = "Il-Festa tan-Nawfraġju ta' San Pawl"
+        self.assertHolidayName(name, (f"{year}-02-10" for year in range(1987, self.end_year)))
+        self.assertNoHolidayName(name, range(self.start_year, 1987))
+
+    def test_feast_of_saint_joseph(self):
+        name = "Il-Festa ta' San Ġużepp"
+        self.assertHolidayName(name, (f"{year}-03-19" for year in range(1987, self.end_year)))
+        self.assertNoHolidayName(name, range(self.start_year, 1987))
+
+    def test_freedom_day(self):
+        name = "Jum il-Ħelsien"
+        self.assertHolidayName(
+            name,
+            (f"{year}-03-31" for year in range(self.start_year, 1987)),
+            (f"{year}-03-31" for year in range(1989, self.end_year)),
+        )
+        self.assertNoHolidayName(name, range(1987, 1989))
+
+    def test_good_friday(self):
+        name = "Il-Ġimgħa l-Kbira"
+        self.assertHolidayName(
+            name,
+            "2020-04-10",
+            "2021-04-02",
+            "2022-04-15",
+            "2023-04-07",
+            "2024-03-29",
+            "2025-04-18",
+        )
+        self.assertHolidayName(name, self.full_range)
+
+    def test_workers_day(self):
+        self.assertHolidayName("Jum il-Ħaddiem", (f"{year}-05-01" for year in self.full_range))
+
+    def test_sette_giugno(self):
+        name = "Sette Giugno"
+        self.assertHolidayName(name, (f"{year}-06-07" for year in range(1989, self.end_year)))
+        self.assertNoHolidayName(name, range(self.start_year, 1989))
+
+    def test_feast_of_saints_peter_and_paul(self):
+        name = "Il-Festa ta' San Pietru u San Pawl"
+        self.assertHolidayName(name, (f"{year}-06-29" for year in range(1987, self.end_year)))
+        self.assertNoHolidayName(name, range(self.start_year, 1987))
+
+    def test_feast_of_the_assumption(self):
+        self.assertHolidayName(
+            "Il-Festa ta' Santa Marija", (f"{year}-08-15" for year in self.full_range)
+        )
+
+    def test_feast_of_our_lady_of_victories(self):
+        name = "Jum il-Vitorja"
+        self.assertHolidayName(name, (f"{year}-09-08" for year in range(1987, self.end_year)))
+        self.assertNoHolidayName(name, range(self.start_year, 1987))
+
+    def test_independence_day(self):
+        name = "Jum l-Indipendenza"
+        self.assertHolidayName(name, (f"{year}-09-21" for year in range(1987, self.end_year)))
+        self.assertNoHolidayName(name, range(self.start_year, 1987))
+
+    def test_feast_of_the_immaculate_conception(self):
+        name = "Il-Festa tal-Immakulata Kunċizzjoni"
+        self.assertHolidayName(name, (f"{year}-12-08" for year in range(1987, self.end_year)))
+        self.assertNoHolidayName(name, range(self.start_year, 1987))
+
+    def test_republic_day(self):
+        self.assertHolidayName("Jum ir-Repubblika", (f"{year}-12-13" for year in self.full_range))
+
+    def test_christmas_day(self):
+        self.assertHolidayName("Il-Milied", (f"{year}-12-25" for year in self.full_range))
+
     def test_1980(self):
         self.assertHolidaysInYear(
             1980,
