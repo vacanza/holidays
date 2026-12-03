@@ -738,6 +738,26 @@ Generate `.ics` files with categories, language, and subdivisions.
 For advanced features and customization of the exported `.ics` output, consider using
 the [icalendar](https://github.com/collective/icalendar) package.
 
+## Pre-generated Holiday Calendars
+
+Pre-generated static iCalendar (`.ics`) and JSON holiday files are published in the
+[pre-generated calendar index](https://vacanza.github.io/holidays/downloads/ics/).
+
+The index page provides a searchable, sortable table covering supported countries,
+subdivisions, and financial markets across available languages and holiday categories
+(for years 2015–2035), with:
+
+- Direct `.ics` file download links
+- Direct `.json` file download links
+- `webcal://vacanza.github.io/holidays/downloads/ics/...` subscription links for calendar apps
+- Machine-readable `index.json` metadata alongside the generated assets
+
+To generate the static index and calendar assets locally into `site/downloads/ics/`:
+
+```shell
+make icalendar
+```
+
 ## holidays-ics Tool
 
 For user convenience, the library includes `holidays-ics` tool for generating iCalendar (.ics)
