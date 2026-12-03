@@ -1616,7 +1616,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>South Africa</td>
 <td>ZA</td>
 <td></td>
-<td>en_US, <strong>en_ZA</strong>, ur_PK</td>
+<td>en_US, <strong>en_ZA</strong>, hi, ur_PK</td>
 <td></td>
 </tr>
 <tr>

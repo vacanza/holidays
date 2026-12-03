@@ -1,0 +1,161 @@
+#  holidays
+#  --------
+#  A fast, efficient Python library for generating country, province and state
+#  specific sets of holidays on the fly. It aims to make determining whether a
+#  specific date is a holiday as fast and flexible as possible.
+#
+#  Authors: Vacanza Team and individual contributors (see CONTRIBUTORS file)
+#           dr-prodigy <dr.prodigy.github@gmail.com> (c) 2017-2023
+#           ryanss <ryanssdev@icloud.com> (c) 2014-2017
+#  Website: https://github.com/vacanza/holidays
+#  License: MIT (see LICENSE file)
+#
+# South Africa holidays hi localization.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Holidays 0.111\n"
+"Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
+"POT-Creation-Date: 2026-12-03 12:53+0530\n"
+"PO-Revision-Date: 2026-12-03 13:32+0530\n"
+"Last-Translator: Prasun-13 <prasunk810@gmail.com>\n"
+"Language-Team: Holidays Localization Team\n"
+"Language: hi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Lingva 5.0.7\n"
+"X-Source-Language: en_ZA\n"
+
+#. %s (observed).
+#, c-format
+msgid "%s (observed)"
+msgstr "%s (स्थानापन्न अवकाश)"
+
+#. New Year's Day.
+msgid "New Year's Day"
+msgstr "नववर्ष दिवस"
+
+#. Founder's Day.
+msgid "Founder's Day"
+msgstr "संस्थापक दिवस"
+
+#. Van Riebeeck's Day.
+msgid "Van Riebeeck's Day"
+msgstr "वान रीबीक दिवस"
+
+#. Good Friday.
+msgid "Good Friday"
+msgstr "गुड फ्राइडे"
+
+#. Easter Monday.
+msgid "Easter Monday"
+msgstr "ईस्टर सोमवार"
+
+#. Family Day.
+msgid "Family Day"
+msgstr "परिवार दिवस"
+
+#. Workers' Day.
+msgid "Workers' Day"
+msgstr "श्रमिक दिवस"
+
+#. Human Rights Day.
+msgid "Human Rights Day"
+msgstr "मानवाधिकार दिवस"
+
+#. Freedom Day.
+msgid "Freedom Day"
+msgstr "स्वतंत्रता दिवस"
+
+#. Youth Day.
+msgid "Youth Day"
+msgstr "युवा दिवस"
+
+#. National Women's Day.
+msgid "National Women's Day"
+msgstr "राष्ट्रीय महिला दिवस"
+
+#. Heritage Day.
+msgid "Heritage Day"
+msgstr "विरासत दिवस"
+
+#. Republic Day.
+msgid "Republic Day"
+msgstr "गणतंत्र दिवस"
+
+#. Union Day.
+msgid "Union Day"
+msgstr "संघ दिवस"
+
+#. Ascension Day.
+msgid "Ascension Day"
+msgstr "स्वर्गारोहण दिवस"
+
+#. Kruger Day.
+msgid "Kruger Day"
+msgstr "क्रूगर दिवस"
+
+#. Queen's Birthday.
+msgid "Queen's Birthday"
+msgstr "रानी का जन्मदिन"
+
+#. Settlers' Day.
+msgid "Settlers' Day"
+msgstr "बसने वालों का दिवस"
+
+#. Empire Day.
+msgid "Empire Day"
+msgstr "साम्राज्य दिवस"
+
+#. King's Birthday.
+msgid "King's Birthday"
+msgstr "राजा का जन्मदिन"
+
+#. Day of Reconciliation.
+msgid "Day of Reconciliation"
+msgstr "मेल-मिलाप दिवस"
+
+#. Day of the Vow.
+msgid "Day of the Vow"
+msgstr "प्रतिज्ञा दिवस"
+
+#. Day of the Covenant.
+msgid "Day of the Covenant"
+msgstr "वाचा दिवस"
+
+#. Dingaan's Day.
+msgid "Dingaan's Day"
+msgstr "डिंगान दिवस"
+
+#. Christmas Day.
+msgid "Christmas Day"
+msgstr "क्रिसमस दिवस"
+
+#. Day of Goodwill.
+msgid "Day of Goodwill"
+msgstr "सद्भावना दिवस"
+
+#. Boxing Day.
+msgid "Boxing Day"
+msgstr "बॉक्सिंग डे"
+
+#. Local Government Elections.
+msgid "Local Government Elections"
+msgstr "स्थानीय सरकार के चुनाव"
+
+#. National and Provincial Government Elections.
+msgid "National and Provincial Government Elections"
+msgstr "राष्ट्रीय और प्रांतीय सरकार के चुनाव"
+
+#. Public Holiday by Presidential Decree.
+msgid "Public Holiday by Presidential Decree"
+msgstr "राष्ट्रपति के आदेश द्वारा घोषित सार्वजनिक अवकाश"
+
+#. Y2K Changeover.
+msgid "Y2K Changeover"
+msgstr "वर्ष 2000 में परिवर्तन"
+
+#. Municipal elections.
+msgid "Municipal elections"
+msgstr "नगरपालिका चुनाव"

@@ -35,7 +35,7 @@ class SouthAfrica(ObservedHolidayBase, ChristianHolidays, InternationalHolidays,
     observed_label = tr("%s (observed)")
     # Public Holidays Act (No. 3 of 1910) came in effect on January 1st, 1911.
     start_year = 1911
-    supported_languages = ("en_US", "en_ZA", "ur_PK")
+    supported_languages: tuple[str, ...] = ("en_US", "en_ZA", "hi", "ur_PK")
 
     def __init__(self, *args, **kwargs):
         ChristianHolidays.__init__(self)
