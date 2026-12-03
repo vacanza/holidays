@@ -14,11 +14,11 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.107\n"
+"Project-Id-Version: Holidays 0.111\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2023-07-15 19:53+0300\n"
-"PO-Revision-Date: 2026-10-05 21:05+0200\n"
-"Last-Translator: Redouane El Alami <redouaneelalami@gmail.com>\n"
+"PO-Revision-Date: 2026-12-03 21:08+0800\n"
+"Last-Translator: PPsyrius <ppsyrius@ppsyrius.dev>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
@@ -35,15 +35,15 @@ msgstr "%s (estimé)"
 
 #. New Year's Day.
 msgid "رأس السنة الميلادية"
-msgstr "Nouvel an"
+msgstr "Nouvel An"
 
 #. Proclamation of Independence Day.
 msgid "ذكرى تقديم وثيقة الاستقلال"
-msgstr "Manifeste de l'indépendance"
+msgstr "Anniversaire du Manifeste de l'Indépendance"
 
 #. Amazigh New Year.
 msgid "رأس السنة الأمازيغية"
-msgstr "Nouvel an Amazigh"
+msgstr "Nouvel An amazigh"
 
 #. Labor Day.
 msgid "عيد العمال"
@@ -55,11 +55,11 @@ msgstr "Fête du Trône"
 
 #. Oued Ed-Dahab Day.
 msgid "ذكرى استرجاع إقليم وادي الذهب"
-msgstr "Allégeance Oued Eddahab"
+msgstr "Anniversaire de la récupération d'Oued Eddahab"
 
 #. Revolution Day.
-msgid "ذكرى ثورة الملك و الشعب"
-msgstr "La révolution du roi et du peuple"
+msgid "ذكرى ثورة الملك والشعب"
+msgstr "Anniversaire de la Révolution du Roi et du Peuple"
 
 #. Youth Day.
 msgid "عيد الشباب"
@@ -71,24 +71,24 @@ msgstr "Fête de l'Unité"
 
 #. Green March.
 msgid "ذكرى المسيرة الخضراء"
-msgstr "La marche verte"
+msgstr "Anniversaire de la Marche Verte"
 
 #. Independence Day.
 msgid "عيد الاستقلال"
-msgstr "Fête de l'indépendance"
+msgstr "Fête de l'Indépendance"
 
 #. Eid al-Fitr.
 msgid "عيد الفطر"
-msgstr "Fête de la rupture du jeûne"
+msgstr "Aïd Al-Fitr"
 
 #. Eid al-Adha.
 msgid "عيد الأضحى"
-msgstr "Fête du sacrifice"
+msgstr "Aïd Al-Adha"
 
 #. Islamic New Year.
 msgid "رأس السنة الهجرية"
-msgstr "Nouvel an musulman"
+msgstr "Jour de l'An hégire"
 
 #. Prophet's Birthday.
 msgid "عيد المولد النبوي"
-msgstr "Anniversaire du prophète"
+msgstr "Aïd Al-Mawlid Annabawi"

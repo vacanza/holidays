@@ -11,7 +11,7 @@
 #  License: MIT (see LICENSE file)
 
 from holidays.calendars import _CustomIslamicHolidays
-from holidays.calendars.gregorian import MAR, APR, JUN, JUL, AUG, SEP, OCT, NOV, DEC
+from holidays.calendars.gregorian import MAR, APR, MAY, JUN, JUL, AUG, SEP, OCT, NOV
 from holidays.groups import IslamicHolidays, InternationalHolidays
 from holidays.helpers import tr
 from holidays.holiday_base import HolidayBase
@@ -22,10 +22,74 @@ class Morocco(HolidayBase, InternationalHolidays, IslamicHolidays):
 
     References:
         * <https://fr.wikipedia.org/wiki/Fêtes_et_jours_fériés_au_Maroc>
-        * <https://web.archive.org/web/20230303001626/http://www.mmsp.gov.ma/fr/pratiques.aspx?id=38>
-        * <https://web.archive.org/web/20260606234454/https://mmsp.gov.ma/fr/nos-metiers/horaires-de-travail-et-jours-fériés>
+        * Religious & National Holidays (maroc.ma):
+            * [Arabic](https://web.archive.org/web/20261203124753/https://maroc.ma/ar/المغرب/الأعياد-الدينية-والوطنية)
+            * [English](https://web.archive.org/web/20261203125218/https://maroc.ma/en/morocco/religious-and-national-holidays)
+            * [French](https://web.archive.org/web/20261203125509/https://maroc.ma/fr/le-maroc/fetes-nationales-et-religieuses)
+            * [Spanish](https://web.archive.org/web/20261203125744/https://maroc.ma/es/marruecos/fiestas-nacionales-y-religiosas)
+            * [Tamazight](https://web.archive.org/web/20261203125042/https://maroc.ma/amz/ⵍⵎⵖⵔⵉⴱ/ⵜⴰⵍⴳⴰⵎⵜ-ⵏ-ⵜⴼⵓⴳⵍⵉⵡⵉⵏ)
+        * Working Hours and Public Holidays (MMSP):
+            * [Arabic](https://web.archive.org/web/20261203124101/https://www.mmsp.gov.ma/ar/وظائفنا/ساعات-العمل-والعطل-الرسمية)
+            * [French](https://web.archive.org/web/20261203123048/https://www.mmsp.gov.ma/fr/nos-metiers/horaires-de-travail-et-jours-fériés)
+            * [French (earlier capture)](https://web.archive.org/web/20260606234454/https://mmsp.gov.ma/fr/nos-metiers/horaires-de-travail-et-jours-fériés)
+            * [2011-2012, 2014, 2017-2021, 2023 Historical Records](https://web.archive.org/web/20230303001626/http://www.mmsp.gov.ma/fr/pratiques.aspx?id=38)
+        * [Moroccan Public Holidays (Maintained Summary)](https://web.archive.org/web/20261008102019/https://www.wadifa-info.com/fr/jours-feries-maroc)
         * [Unity Day](https://web.archive.org/web/20261004190305/https://www.mre.gov.ma/en/media-room/news/his-majesty-king-proclaims-october-31-unity-day-statement-royal-office)
-        * [Moroccan public holidays (maintained summary)](https://www.wadifa-info.com/fr/jours-feries-maroc)
+
+    Islamic Holidays Exact Dates:
+        * Eid al-Fitr:
+            * [2015](https://web.archive.org/web/20261203154134/https://www.bladi.net/aid-al-fitr-2015-maroc,42564.html)
+            * [2016](https://web.archive.org/web/20160718123451/http://www.mapexpress.ma/actualite/activites-royales/sm-le-roi-amir-al-mouminine-accomplira-la-priere-de-aid-al-fitr-a-la-mosquee-mohammadi-au-quartier-des-habous-a-casablanca)
+            * [2017](https://web.archive.org/web/20261203154217/https://fr.le360.ma/societe/aid-al-fitr-celebre-au-maroc-lundi-26-juin-124893/)
+            * [2018](https://web.archive.org/web/20211203191617/https://telquel.ma/2018/06/14/laid-sera-celebre-le-vendredi-15-juin-au-maroc_1598905)
+            * [2019](https://web.archive.org/web/20220120142758/https://medias24.com/2019/06/04/aid-al-fitr-2019-celebre-le-mercredi-5-juin-au-maroc-officiel/)
+            * [2020](https://web.archive.org/web/20210902015220/https://lematin.ma/express/2020/id-al-fitr-celebre-dimanche-maroc/337900.html)
+            * [2021](https://web.archive.org/web/20210731025258/https://medias24.com/2021/05/12/voici-la-date-officielle-de-aid-al-fitr-2021-1442/)
+            * [2022](https://web.archive.org/web/20251127185031/https://fr.le360.ma/societe/aid-al-fitr-celebre-ce-lundi-2-mai-2022-au-maroc-259358/)
+            * [2023](https://web.archive.org/web/20230606091156/https://medias24.com/2023/04/20/officiel-aid-al-fitr-sera-fete-samedi-22-avril-2023/)
+            * [2024](https://web.archive.org/web/20261203152031/https://snrtnews.com/fr/article/aid-al-fitr-celebre-mercredi-au-maroc-94884)
+            * [2025](https://web.archive.org/web/20261203152157/https://snrtnews.com/fr/article/aid-al-fitr-celebre-lundi-au-maroc-118453)
+            * [2026](https://web.archive.org/web/20260321014256/https://telquel.ma/instant-t/2026/03/19/aid-al-fitr-celebre-vendredi-au-maroc-ministere-des-habous-et-des-affaires-islamiques_1979776/)
+        * Eid al-Adha:
+            * [2015](https://web.archive.org/web/20261203152237/https://www.infomediaire.net/newsarchives/officiel-aid-al-adha-celebre-le-jeudi-24-septembre-au-maroc/)
+            * [2016](https://web.archive.org/web/20250728143119/https://medias24.com/2016/09/03/maroc-laid-al-adha-lundi-12-septembre-officiel/)
+            * [2017](https://web.archive.org/web/20260710145308/https://fr.le360.ma/societe/officiel-voici-la-date-de-celebration-de-laid-al-adha-au-maroc-132301/)
+            * [2018](https://web.archive.org/web/20211203201852/https://telquel.ma/2018/08/13/laid-al-adha-sera-celebre-le-mercredi-22-aout-au-maroc_1607141)
+            * [2019](https://web.archive.org/web/20261203152349/https://fr.le360.ma/societe/officiel-aid-al-adha-sera-celebre-le-lundi-12-aout-195570/)
+            * [2020](https://web.archive.org/web/20210417200313/https://www.h24info.ma/maroc/laid-al-adha-sera-celebre-le-vendredi-31-juillet-ministere-des-habous/)
+            * [2021](https://web.archive.org/web/20261203154338/https://fr.le360.ma/societe/officiel-laid-al-adha-celebree-le-mercredi-21-juillet-au-maroc-241858/)
+            * [2022](https://web.archive.org/web/20220817164503/https://medias24.com/2022/06/29/officiel-aid-al-adha-sera-celebre-le-10-juillet-au-maroc/)
+            * [2023](https://web.archive.org/web/20230630060951/https://medias24.com/2023/06/18/voici-la-date-de-aid-al-adha-2023-1444-officiel/)
+            * [2024](https://web.archive.org/web/20240918143426/https://medias24.com/2024/06/07/officiel-aid-al-adha-1445-sera-celebre-le-17-juin-2024/)
+            * [2025](https://web.archive.org/web/20261203154526/https://lecollimateur.ma/185388)
+            * [2026](https://web.archive.org/web/20260614230125/https://medias24.com/2026/05/17/aid-al-adha-sera-celebre-le-mercredi-27-mai-2026-officiel-1679147/)
+        * Islamic New Year:
+            * [2015](https://web.archive.org/web/20261203150629/https://fr.le360.ma/societe/le-nouvel-an-de-lhegire-1437-celebre-jeudi-15-octobre-au-maroc-54247/)
+            * [2016](https://web.archive.org/web/20261203154538/https://fr.le360.ma/societe/jour-ferie-le-1er-moharram-sera-lundi-89587/)
+            * [2017](https://web.archive.org/web/20251127091536/https://fr.le360.ma/societe/officiel-jour-ferie-voici-la-date-du-1er-moharram-135665/)
+            * [2018](https://web.archive.org/web/20261203154926/https://lematin.ma/express/2018/1er-moharram-mardi-11-septembre/300418.html)
+            * [2019](https://web.archive.org/web/20261203154821/https://fr.hespress.com/92664-le-1er-moharram-de-la-nouvelle-annee-de-lhegire-1441-correspondra-au-dimanche-1er-septembre-2019.html)
+            * [2020](https://web.archive.org/web/20261203154926/https://lematin.ma/express/2020/officiel-maroc-fete-nouvel-an-lhegire-vendredi/342920.html)
+            * [2021](https://web.archive.org/web/20261203150809/https://snrtnews.com/fr/article/le-1er-moharram-1443-correspond-au-10-aout-2021-16086)
+            * [2022](https://web.archive.org/web/20220815181628/https://medias24.com/2022/07/29/le-1er-moharram-nouvel-an-de-lhegire-samedi-30-juillet-2022-officiel/)
+            * [2023](https://web.archive.org/web/20230719100803/https://medias24.com/2023/07/18/le-1er-moharram-1445-correspond-au-mercredi-19-juillet-2023-officiel/)
+            * [2024](https://web.archive.org/web/20261203152959/https://snrtnews.com/fr/article/le-1er-moharram-de-la-nouvelle-annee-de-lhegire-1446-correspondra-au-dimanche-7-juillet)
+            * [2025](https://web.archive.org/web/20261203153230/https://snrtnews.com/fr/article/ministere-le-1er-moharram-de-la-nouvelle-annee-de-lhegire-1447-correspond-au-vendredi-27)
+            * [2026](https://web.archive.org/web/20261203150816/https://snrtnews.com/fr/article/le-1er-moharram-du-nouvel-an-de-lhegire-1448-correspond-au-mercredi-17-juin-153811)
+        * Prophet's Birthday:
+            * [2015 (Jan 4)](https://web.archive.org/web/20261203153341/https://fr.le360.ma/societe/laid-al-mawlid-le-4-janvier-2015-27957/)
+            * [2015 (Dec 24)](https://web.archive.org/web/20261203153331/https://fr.le360.ma/societe/aid-al-mawlid-et-noel-le-24-decembre-59737/)
+            * [2016](https://web.archive.org/web/20261203153535/https://fr.le360.ma/societe/aid-al-mawlid-celebre-le-lundi-12-decembre-97679/)
+            * [2017](https://web.archive.org/web/20261203153613/https://fr.le360.ma/societe/voici-la-date-de-laid-al-mawlid-143741/)
+            * [2018](https://web.archive.org/web/20261203154944/https://barlamane.com/fr/aid-al-mawlid-annabaoui-sera-celebre-le-mardi-20-novembre-2018/)
+            * [2019](https://web.archive.org/web/20191105105838/http://fr.le360.ma/societe/officiel-aid-al-mawlid-annabaoui-celebre-le-10-novembre-au-maroc-201292)
+            * [2020](https://web.archive.org/web/20261203153637/https://lematin.ma/express/2020/aid-al-mawlid-annabaoui-celebre-jeudi-29-octobre/346204.html)
+            * [2021](https://web.archive.org/web/20261203153640/https://snrtnews.com/fr/article/le-maroc-fetera-aid-al-mawlid-annabaoui-mardi-19-octobre-20543)
+            * [2022](https://web.archive.org/web/20261203155128/https://fr.le360.ma/societe/voici-la-date-de-la-celebration-de-laid-al-mawlid-au-maroc-267585/)
+            * [2023](https://web.archive.org/web/20230926113923/https://medias24.com/2023/09/15/aid-al-mawlid-sera-celebre-le-28-septembre-officiel/)
+            * [2024](https://web.archive.org/web/20261203153834/https://fr.le360.ma/societe/aid-al-mawlid-annabaoui-sera-celebre-au-maroc-le-lundi-16-septembre_FXBW4PDIWFCWHCBEWZWZQSBIW4/)
+            * [2025](https://web.archive.org/web/20250825213829/https://medias24.com/2025/08/23/aid-al-mawlid-sera-celebre-le-vendredi-5-septembre-officiel/)
+            * [2026](https://web.archive.org/web/20261203150925/https://snrtnews.com/fr/article/le-1er-rabie-i-1448-correspond-au-vendredi-14-aout-aid-al-mawlid-annabaoui-celebre-le-mardi)
 
     Islamic holidays dates are announced by the Ministry of Habous and Islamic Affairs after
     the local crescent sighting, and often differ by one day from other countries.
@@ -35,7 +99,7 @@ class Morocco(HolidayBase, InternationalHolidays, IslamicHolidays):
     default_language = "ar"
     # %s (estimated).
     estimated_label = tr("%s (تقديري)")
-    supported_languages = ("ar", "en_US", "fr")
+    supported_languages = ("ar", "en_MA", "en_US", "es", "fr", "zgh")
 
     def __init__(self, *args, islamic_show_estimated: bool = True, **kwargs):
         """
@@ -43,10 +107,16 @@ class Morocco(HolidayBase, InternationalHolidays, IslamicHolidays):
             islamic_show_estimated:
                 Whether to add "estimated" label to Islamic holidays name
                 if holiday date is estimated.
+
+        In Morocco, Islamic holidays usually fall a day later than the
+        corresponding dates in the Umm al-Qura calendar.
         """
         InternationalHolidays.__init__(self)
         IslamicHolidays.__init__(
-            self, cls=MoroccoIslamicHolidays, show_estimated=islamic_show_estimated
+            self,
+            cls=MoroccoIslamicHolidays,
+            show_estimated=islamic_show_estimated,
+            calendar_delta_days=+1,
         )
         super().__init__(*args, **kwargs)
 
@@ -78,7 +148,7 @@ class Morocco(HolidayBase, InternationalHolidays, IslamicHolidays):
         self._add_holiday_aug_14(tr("ذكرى استرجاع إقليم وادي الذهب"))
 
         # Revolution Day.
-        self._add_holiday_aug_20(tr("ذكرى ثورة الملك و الشعب"))
+        self._add_holiday_aug_20(tr("ذكرى ثورة الملك والشعب"))
 
         # Youth Day.
         name = tr("عيد الشباب")
@@ -121,49 +191,35 @@ class Morocco(HolidayBase, InternationalHolidays, IslamicHolidays):
 class MoroccoIslamicHolidays(_CustomIslamicHolidays):
     EID_AL_ADHA_DATES_CONFIRMED_YEARS = (2015, 2026)
     EID_AL_ADHA_DATES = {
-        2015: (SEP, 24),
-        2016: (SEP, 12),
-        2018: (AUG, 22),
-        2019: (AUG, 12),
-        2021: (JUL, 21),
-        2022: (JUL, 10),
-        2023: (JUN, 29),
-        2024: (JUN, 17),
-        2025: (JUN, 7),
+        2017: (SEP, 1),
+        2020: (JUL, 31),
+        2026: (MAY, 27),
     }
 
     EID_AL_FITR_DATES_CONFIRMED_YEARS = (2015, 2026)
     EID_AL_FITR_DATES = {
-        2015: (JUL, 18),
-        2017: (JUN, 26),
-        2019: (JUN, 5),
-        2023: (APR, 22),
-        2025: (MAR, 31),
+        2016: (JUL, 6),
+        2018: (JUN, 15),
+        2020: (MAY, 24),
+        2021: (MAY, 13),
+        2022: (MAY, 2),
+        2024: (APR, 10),
+        2026: (MAR, 20),
     }
 
     HIJRI_NEW_YEAR_DATES_CONFIRMED_YEARS = (2015, 2026)
     HIJRI_NEW_YEAR_DATES = {
-        2015: (OCT, 15),
-        2016: (OCT, 3),
-        2017: (SEP, 22),
-        2019: (SEP, 1),
-        2020: (AUG, 21),
-        2021: (AUG, 10),
-        2025: (JUN, 27),
-        2026: (JUN, 17),
+        2018: (SEP, 11),
+        2022: (JUL, 30),
+        2023: (JUL, 19),
+        2024: (JUL, 7),
     }
 
     MAWLID_DATES_CONFIRMED_YEARS = (2015, 2026)
     MAWLID_DATES = {
-        2015: (DEC, 24),
-        2016: (DEC, 12),
-        2017: (DEC, 1),
-        2019: (NOV, 10),
-        2021: (OCT, 19),
-        2022: (OCT, 9),
-        2023: (SEP, 28),
-        2024: (SEP, 16),
-        2025: (SEP, 5),
+        2018: (NOV, 20),
+        2020: (OCT, 29),
+        2026: (AUG, 25),
     }
 
 
