@@ -22,14 +22,14 @@ class TestMorocco(CommonCountryTests, TestCase):
         super().setUpClass(Morocco)
 
     def test_new_years_day(self):
-        self.assertHolidayName(
-            "رأس السنة الميلادية", (f"{year}-01-01" for year in self.full_range)
-        )
+        name = "رأس السنة الميلادية"
+        self.assertNoHolidayName(name)
+        self.assertGovernmentHolidayName(name, (f"{year}-01-01" for year in self.full_range))
 
     def test_proclamation_of_independence_day(self):
-        name = "ذكرى تقديم وثيقة الاستقلال"
-        self.assertHolidayName(name, (f"{year}-01-11" for year in range(1945, self.end_year)))
-        self.assertNoHolidayName(name, 1944)
+        self.assertHolidayName(
+            "ذكرى تقديم وثيقة الاستقلال", (f"{year}-01-11" for year in self.full_range)
+        )
 
     def test_amazigh_new_year(self):
         name = "رأس السنة الأمازيغية"
@@ -41,14 +41,13 @@ class TestMorocco(CommonCountryTests, TestCase):
 
     def test_throne_day(self):
         name = "عيد العرش"
-        self.assertHolidayName(name, (f"{year}-11-18" for year in range(self.start_year, 1963)))
-        self.assertHolidayName(name, (f"{year}-03-03" for year in range(1963, 2001)))
-        self.assertHolidayName(name, (f"{year}-07-30" for year in range(2001, self.end_year)))
+        self.assertHolidayName(name, (f"{year}-03-03" for year in range(self.start_year, 2000)))
+        self.assertHolidayName(name, (f"{year}-07-30" for year in range(2000, self.end_year)))
 
     def test_oued_ed_dahab_day(self):
-        self.assertHolidayName(
-            "ذكرى استرجاع إقليم وادي الذهب", (f"{year}-08-14" for year in self.full_range)
-        )
+        name = "ذكرى استرجاع إقليم وادي الذهب"
+        self.assertHolidayName(name, (f"{year}-08-14" for year in range(1980, self.end_year)))
+        self.assertNoHolidayName(name, range(self.start_year, 1980))
 
     def test_revolution_day(self):
         self.assertHolidayName(
@@ -57,8 +56,8 @@ class TestMorocco(CommonCountryTests, TestCase):
 
     def test_youth_day(self):
         name = "عيد الشباب"
-        self.assertHolidayName(name, (f"{year}-07-09" for year in range(self.start_year, 2001)))
-        self.assertHolidayName(name, (f"{year}-08-21" for year in range(2001, self.end_year)))
+        self.assertHolidayName(name, (f"{year}-07-09" for year in range(self.start_year, 2000)))
+        self.assertHolidayName(name, (f"{year}-08-21" for year in range(2000, self.end_year)))
 
     def test_unity_day(self):
         name = "عيد الوحدة"
@@ -66,56 +65,62 @@ class TestMorocco(CommonCountryTests, TestCase):
         self.assertNoHolidayName(name, range(self.start_year, 2026))
 
     def test_green_march(self):
-        name = "ذكرى المسيرة الخضراء"
-        self.assertHolidayName(name, (f"{year}-11-06" for year in range(1976, self.end_year)))
-        self.assertNoHolidayName(name, range(self.start_year, 1976))
+        self.assertHolidayName(
+            "ذكرى المسيرة الخضراء", (f"{year}-11-06" for year in self.full_range)
+        )
 
     def test_independence_day(self):
-        name = "عيد الاستقلال"
-        self.assertHolidayName(name, (f"{year}-11-18" for year in range(1957, self.end_year)))
-        self.assertNoHolidayName(name, range(self.start_year, 1957))
+        self.assertHolidayName("عيد الاستقلال", (f"{year}-11-18" for year in self.full_range))
 
     def test_eid_al_fitr(self):
         name = "عيد الفطر"
         self.assertHolidayName(
             name,
             "2020-05-24",
-            "2020-05-25",
             "2021-05-13",
-            "2021-05-14",
             "2022-05-02",
-            "2022-05-03",
             "2023-04-22",
-            "2023-04-23",
             "2024-04-10",
-            "2024-04-11",
             "2025-03-31",
-            "2025-04-01",
             "2026-03-20",
-            "2026-03-21",
         )
         self.assertIslamicNoEstimatedHolidayName(name, self.full_range)
+        self.assertGovernmentHolidayName(
+            name,
+            "2020-05-25",
+            "2021-05-14",
+            "2022-05-03",
+            "2023-04-23",
+            "2024-04-11",
+            "2025-04-01",
+            "2026-03-21",
+        )
+        self.assertGovernmentIslamicNoEstimatedHolidayName(name, self.full_range)
 
     def test_eid_al_adha(self):
         name = "عيد الأضحى"
         self.assertHolidayName(
             name,
             "2020-07-31",
-            "2020-08-01",
             "2021-07-21",
-            "2021-07-22",
             "2022-07-10",
-            "2022-07-11",
             "2023-06-29",
-            "2023-06-30",
             "2024-06-17",
-            "2024-06-18",
             "2025-06-07",
-            "2025-06-08",
             "2026-05-27",
-            "2026-05-28",
         )
         self.assertIslamicNoEstimatedHolidayName(name, self.full_range)
+        self.assertGovernmentHolidayName(
+            name,
+            "2020-08-01",
+            "2021-07-22",
+            "2022-07-11",
+            "2023-06-30",
+            "2024-06-18",
+            "2025-06-08",
+            "2026-05-28",
+        )
+        self.assertGovernmentIslamicNoEstimatedHolidayName(name, self.full_range)
 
     def test_islamic_new_year(self):
         name = "رأس السنة الهجرية"
@@ -136,45 +141,54 @@ class TestMorocco(CommonCountryTests, TestCase):
         self.assertHolidayName(
             name,
             "2015-01-04",
-            "2015-01-05",
             "2015-12-24",
-            "2015-12-25",
             "2020-10-29",
-            "2020-10-30",
             "2021-10-19",
-            "2021-10-20",
             "2022-10-09",
-            "2022-10-10",
             "2023-09-28",
-            "2023-09-29",
             "2024-09-16",
-            "2024-09-17",
             "2025-09-05",
-            "2025-09-06",
             "2026-08-25",
-            "2026-08-26",
         )
         self.assertIslamicNoEstimatedHolidayName(name, self.full_range)
+        self.assertGovernmentHolidayName(
+            name,
+            "2015-01-05",
+            "2015-12-25",
+            "2020-10-30",
+            "2021-10-20",
+            "2022-10-10",
+            "2023-09-29",
+            "2024-09-17",
+            "2025-09-06",
+            "2026-08-26",
+        )
+        self.assertGovernmentIslamicNoEstimatedHolidayName(name, self.full_range)
 
-    def test_2023(self):
+    def test_2023_public(self):
         self.assertHolidaysInYear(
             2023,
-            ("2023-01-01", "رأس السنة الميلادية"),
             ("2023-01-11", "ذكرى تقديم وثيقة الاستقلال"),
             ("2023-04-22", "عيد الفطر"),
-            ("2023-04-23", "عيد الفطر"),
             ("2023-05-01", "عيد العمال"),
             ("2023-06-29", "عيد الأضحى"),
-            ("2023-06-30", "عيد الأضحى"),
             ("2023-07-19", "رأس السنة الهجرية"),
             ("2023-07-30", "عيد العرش"),
             ("2023-08-14", "ذكرى استرجاع إقليم وادي الذهب"),
             ("2023-08-20", "ذكرى ثورة الملك والشعب"),
             ("2023-08-21", "عيد الشباب"),
             ("2023-09-28", "عيد المولد النبوي"),
-            ("2023-09-29", "عيد المولد النبوي"),
             ("2023-11-06", "ذكرى المسيرة الخضراء"),
             ("2023-11-18", "عيد الاستقلال"),
+        )
+
+    def test_2023_government(self):
+        self.assertGovernmentHolidaysInYear(
+            2023,
+            ("2023-01-01", "رأس السنة الميلادية"),
+            ("2023-04-23", "عيد الفطر"),
+            ("2023-06-30", "عيد الأضحى"),
+            ("2023-09-29", "عيد المولد النبوي"),
         )
 
     def test_l10n_default(self):

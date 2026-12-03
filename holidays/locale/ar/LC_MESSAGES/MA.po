@@ -17,7 +17,7 @@ msgstr ""
 "Project-Id-Version: Holidays 0.111\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2023-06-28 00:13+0100\n"
-"PO-Revision-Date: 2026-12-03 21:08+0800\n"
+"PO-Revision-Date: 2026-12-04 02:20+0800\n"
 "Last-Translator: PPsyrius <ppsyrius@ppsyrius.dev>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: ar\n"
@@ -31,10 +31,6 @@ msgstr ""
 #. %s (estimated).
 #, c-format
 msgid "%s (تقديري)"
-msgstr ""
-
-#. New Year's Day.
-msgid "رأس السنة الميلادية"
 msgstr ""
 
 #. Proclamation of Independence Day.
@@ -91,4 +87,8 @@ msgstr ""
 
 #. Prophet's Birthday.
 msgid "عيد المولد النبوي"
+msgstr ""
+
+#. New Year's Day.
+msgid "رأس السنة الميلادية"
 msgstr ""

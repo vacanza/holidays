@@ -12,6 +12,7 @@
 
 from holidays.calendars import _CustomIslamicHolidays
 from holidays.calendars.gregorian import JAN, MAR, APR, MAY, JUN, JUL, AUG, SEP, OCT, NOV
+from holidays.constants import GOVERNMENT, PUBLIC
 from holidays.groups import IslamicHolidays, InternationalHolidays
 from holidays.helpers import tr
 from holidays.holiday_base import HolidayBase
@@ -22,6 +23,14 @@ class Morocco(HolidayBase, InternationalHolidays, IslamicHolidays):
 
     References:
         * <https://fr.wikipedia.org/wiki/Fêtes_et_jours_fériés_au_Maroc>
+        * Legislation:
+            * [Décret n° 2-77-169 du 28 février 1977 (Public Sector - Consolidated Arabic)](https://web.archive.org/web/20261203173624/https://www.sgg.gov.ma/Portals/1/2_77_169.pdf)
+            * [Décret n° 2-77-169 du 28 février 1977 (Public Sector - Original French BO n° 3358)](https://web.archive.org/web/20261203173614/https://www.sgg.gov.ma/BO/bo_fr/1977/bo_3358_fr.pdf)
+            * [Décret n° 2-79-546 du 14 novembre 1979 (Oued Ed-Dahab Day - French BO n° 3500)](https://web.archive.org/web/20261203175204/https://www.sgg.gov.ma/BO/bo_fr/1979/bo_3500_fr.pdf)
+            * [Décret n° 2-00-166 du 10 mai 2000 (Throne & Youth Days - French BO n° 4796)](https://web.archive.org/web/20261203175137/https://www.sgg.gov.ma/BO/bo_fr/2000/bo_4796_fr.pdf)
+            * [Décret n° 2-04-426 du 29 décembre 2004 (Private Sector - French BO n° 5280)](https://web.archive.org/web/20261203173820/https://natlex.ilo.org/dyn/natlex2/natlex2/files/download/70104/MAR-70104.pdf)
+            * [Décret n° 2-23-688 du 5 décembre 2023 (Amazigh New Year - Consolidated Arabic BO n° 7256)](https://web.archive.org/web/20261203175725/https://www.sgg.gov.ma/Portals/1/textesconsolides/2_77_169.pdf)
+            * [Décrets n° 2-25-1140 & n° 2-26-14 du 27 janvier 2026 (Unity Day - French BO n° 7480)](https://web.archive.org/web/20261203173958/https://www.sgg.gov.ma/BO/FR/2873/2026/BO_7480_fr.pdf)
         * Religious & National Holidays (maroc.ma):
             * [Arabic](https://web.archive.org/web/20261203124753/https://maroc.ma/ar/المغرب/الأعياد-الدينية-والوطنية)
             * [English](https://web.archive.org/web/20261203125218/https://maroc.ma/en/morocco/religious-and-national-holidays)
@@ -34,7 +43,6 @@ class Morocco(HolidayBase, InternationalHolidays, IslamicHolidays):
             * [French (earlier capture)](https://web.archive.org/web/20260606234454/https://mmsp.gov.ma/fr/nos-metiers/horaires-de-travail-et-jours-fériés)
             * [2011-2012, 2014, 2017-2021, 2023 Historical Records](https://web.archive.org/web/20230303001626/http://www.mmsp.gov.ma/fr/pratiques.aspx?id=38)
         * [Moroccan Public Holidays (Maintained Summary)](https://web.archive.org/web/20261008102019/https://www.wadifa-info.com/fr/jours-feries-maroc)
-        * [Unity Day](https://web.archive.org/web/20261004190305/https://www.mre.gov.ma/en/media-room/news/his-majesty-king-proclaims-october-31-unity-day-statement-royal-office)
 
     Islamic Holidays Exact Dates:
         * Eid al-Fitr:
@@ -154,7 +162,10 @@ class Morocco(HolidayBase, InternationalHolidays, IslamicHolidays):
     default_language = "ar"
     # %s (estimated).
     estimated_label = tr("%s (تقديري)")
+    supported_categories = (GOVERNMENT, PUBLIC)
     supported_languages = ("ar", "en_MA", "en_US", "es", "fr", "zgh")
+    # Décret n° 2-77-169 du 28 février 1977.
+    start_year = 1978
 
     def __init__(self, *args, islamic_show_estimated: bool = True, **kwargs):
         """
@@ -176,13 +187,13 @@ class Morocco(HolidayBase, InternationalHolidays, IslamicHolidays):
         super().__init__(*args, **kwargs)
 
     def _populate_public_holidays(self):
-        # New Year's Day.
-        self._add_new_years_day(tr("رأس السنة الميلادية"))
+        # Décret n° 2-77-169 du 28 février 1977.
+        # Décret n° 2-04-426 du 29 décembre 2004.
 
-        if self._year >= 1945:
-            # Proclamation of Independence Day.
-            self._add_holiday_jan_11(tr("ذكرى تقديم وثيقة الاستقلال"))
+        # Proclamation of Independence Day.
+        self._add_holiday_jan_11(tr("ذكرى تقديم وثيقة الاستقلال"))
 
+        # Décret n° 2-23-1000 du 5 décembre 2023.
         if self._year >= 2024:
             # Amazigh New Year.
             self._add_holiday_jan_14(tr("رأس السنة الأمازيغية"))
@@ -192,55 +203,65 @@ class Morocco(HolidayBase, InternationalHolidays, IslamicHolidays):
 
         # Throne Day.
         name = tr("عيد العرش")
-        if self._year >= 2001:
+        # Décret n° 2-00-166 du 10 mai 2000 - Date changed from Mar 3 to Jul 30.
+        if self._year >= 2000:
             self._add_holiday_jul_30(name)
-        elif self._year >= 1963:
-            self._add_holiday_mar_3(name)
         else:
-            self._add_holiday_nov_18(name)
+            self._add_holiday_mar_3(name)
 
-        # Oued Ed-Dahab Day.
-        self._add_holiday_aug_14(tr("ذكرى استرجاع إقليم وادي الذهب"))
+        # Décret n° 2-79-546 du 14 novembre 1979.
+        if self._year >= 1980:
+            # Oued Ed-Dahab Day.
+            self._add_holiday_aug_14(tr("ذكرى استرجاع إقليم وادي الذهب"))
 
         # Revolution Day.
         self._add_holiday_aug_20(tr("ذكرى ثورة الملك والشعب"))
 
         # Youth Day.
         name = tr("عيد الشباب")
-        if self._year >= 2001:
+        # Décret n° 2-00-166 du 10 mai 2000 - Date changed from Jul 9 to Aug 21.
+        if self._year >= 2000:
             self._add_holiday_aug_21(name)
         else:
             self._add_holiday_jul_9(name)
 
+        # Décret n° 2-26-14 du 27 janvier 2026.
         if self._year >= 2026:
             # Unity Day.
             self._add_holiday_oct_31(tr("عيد الوحدة"))
 
-        if self._year >= 1976:
-            # Green March.
-            self._add_holiday_nov_6(tr("ذكرى المسيرة الخضراء"))
+        # Green March.
+        self._add_holiday_nov_6(tr("ذكرى المسيرة الخضراء"))
 
-        if self._year >= 1957:
-            # Independence Day.
-            self._add_holiday_nov_18(tr("عيد الاستقلال"))
+        # Independence Day.
+        self._add_holiday_nov_18(tr("عيد الاستقلال"))
 
         # Eid al-Fitr.
-        name = tr("عيد الفطر")
-        self._add_eid_al_fitr_day(name)
-        self._add_eid_al_fitr_day_two(name)
+        self._add_eid_al_fitr_day(tr("عيد الفطر"))
 
         # Eid al-Adha.
-        name = tr("عيد الأضحى")
-        self._add_eid_al_adha_day(name)
-        self._add_eid_al_adha_day_two(name)
+        self._add_eid_al_adha_day(tr("عيد الأضحى"))
 
         # Islamic New Year.
         self._add_islamic_new_year_day(tr("رأس السنة الهجرية"))
 
         # Prophet's Birthday.
-        name = tr("عيد المولد النبوي")
-        self._add_mawlid_day(name)
-        self._add_mawlid_day_two(name)
+        self._add_mawlid_day(tr("عيد المولد النبوي"))
+
+    def _populate_government_holidays(self):
+        # Décret n° 2-77-169 du 28 février 1977.
+
+        # New Year's Day.
+        self._add_new_years_day(tr("رأس السنة الميلادية"))
+
+        # Eid al-Fitr.
+        self._add_eid_al_fitr_day_two(tr("عيد الفطر"))
+
+        # Eid al-Adha.
+        self._add_eid_al_adha_day_two(tr("عيد الأضحى"))
+
+        # Prophet's Birthday.
+        self._add_mawlid_day_two(tr("عيد المولد النبوي"))
 
 
 class MoroccoIslamicHolidays(_CustomIslamicHolidays):
