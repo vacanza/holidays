@@ -101,6 +101,8 @@ class TestMorocco(CommonCountryTests, TestCase):
         name = "عيد الأضحى"
         self.assertHolidayName(
             name,
+            "2006-01-11",
+            "2006-12-31",
             "2020-07-31",
             "2021-07-21",
             "2022-07-10",
@@ -112,6 +114,8 @@ class TestMorocco(CommonCountryTests, TestCase):
         self.assertIslamicNoEstimatedHolidayName(name, self.full_range)
         self.assertGovernmentHolidayName(
             name,
+            "2006-01-12",
+            "2007-01-01",
             "2020-08-01",
             "2021-07-22",
             "2022-07-11",
@@ -126,6 +130,8 @@ class TestMorocco(CommonCountryTests, TestCase):
         name = "رأس السنة الهجرية"
         self.assertHolidayName(
             name,
+            "2008-01-10",
+            "2008-12-29",
             "2020-08-21",
             "2021-08-10",
             "2022-07-30",
@@ -265,11 +271,11 @@ class TestMorocco(CommonCountryTests, TestCase):
             ("2026-01-01", "Año Nuevo"),
             ("2026-01-11", "Aniversario del Manifiesto de la Independencia"),
             ("2026-01-14", "Año Nuevo amazigh"),
-            ("2026-03-20", "Aïd Al-Fitr"),
-            ("2026-03-21", "Aïd Al-Fitr"),
+            ("2026-03-20", "Eid al-Fitr"),
+            ("2026-03-21", "Eid al-Fitr"),
             ("2026-05-01", "Fiesta del Trabajo"),
-            ("2026-05-27", "Aïd Al-Adha"),
-            ("2026-05-28", "Aïd Al-Adha"),
+            ("2026-05-27", "Eid al-Adha"),
+            ("2026-05-28", "Eid al-Adha"),
             ("2026-06-17", "Año Nuevo de la Hégira"),
             ("2026-07-30", "Fiesta del Trono"),
             ("2026-08-14", "Aniversario de la Recuperación de la Provincia de Oued Eddahab"),
@@ -288,11 +294,11 @@ class TestMorocco(CommonCountryTests, TestCase):
             ("2026-01-01", "Nouvel An"),
             ("2026-01-11", "Anniversaire du Manifeste de l'Indépendance"),
             ("2026-01-14", "Nouvel An amazigh"),
-            ("2026-03-20", "Aïd Al-Fitr"),
-            ("2026-03-21", "Aïd Al-Fitr"),
+            ("2026-03-20", "Aïd al-Fitr"),
+            ("2026-03-21", "Aïd al-Fitr"),
             ("2026-05-01", "Fête du Travail"),
-            ("2026-05-27", "Aïd Al-Adha"),
-            ("2026-05-28", "Aïd Al-Adha"),
+            ("2026-05-27", "Aïd al-Adha"),
+            ("2026-05-28", "Aïd al-Adha"),
             ("2026-06-17", "Jour de l'An hégire"),
             ("2026-07-30", "Fête du Trône"),
             ("2026-08-14", "Anniversaire de la récupération d'Oued Eddahab"),

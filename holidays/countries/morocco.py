@@ -11,7 +11,7 @@
 #  License: MIT (see LICENSE file)
 
 from holidays.calendars import _CustomIslamicHolidays
-from holidays.calendars.gregorian import JAN, MAR, APR, MAY, JUN, JUL, AUG, SEP, OCT, NOV
+from holidays.calendars.gregorian import JAN, FEB, MAR, APR, MAY, JUN, JUL, AUG, SEP, OCT, NOV, DEC
 from holidays.constants import GOVERNMENT, PUBLIC
 from holidays.groups import IslamicHolidays, InternationalHolidays
 from holidays.helpers import tr
@@ -267,6 +267,10 @@ class Morocco(HolidayBase, InternationalHolidays, IslamicHolidays):
 class MoroccoIslamicHolidays(_CustomIslamicHolidays):
     EID_AL_ADHA_DATES_CONFIRMED_YEARS = (2002, 2026)
     EID_AL_ADHA_DATES = {
+        2004: (FEB, 1),
+        2005: (JAN, 21),
+        2006: ((JAN, 11), (DEC, 31)),
+        2012: (OCT, 26),
         2017: (SEP, 1),
         2020: (JUL, 31),
         2026: (MAY, 27),
@@ -274,7 +278,12 @@ class MoroccoIslamicHolidays(_CustomIslamicHolidays):
 
     EID_AL_FITR_DATES_CONFIRMED_YEARS = (2001, 2026)
     EID_AL_FITR_DATES = {
+        2002: (DEC, 5),
+        2003: (NOV, 25),
         2004: (NOV, 14),
+        2007: (OCT, 13),
+        2008: (OCT, 1),
+        2010: (SEP, 10),
         2016: (JUL, 6),
         2018: (JUN, 15),
         2020: (MAY, 24),
@@ -288,6 +297,8 @@ class MoroccoIslamicHolidays(_CustomIslamicHolidays):
     HIJRI_NEW_YEAR_DATES = {
         2002: (MAR, 15),
         2006: (JAN, 30),
+        2008: ((JAN, 10), (DEC, 29)),
+        2009: (DEC, 18),
         2018: (SEP, 11),
         2022: (JUL, 30),
         2023: (JUL, 19),
@@ -296,6 +307,7 @@ class MoroccoIslamicHolidays(_CustomIslamicHolidays):
 
     MAWLID_DATES_CONFIRMED_YEARS = (2002, 2026)
     MAWLID_DATES = {
+        2005: (APR, 21),
         2006: (APR, 10),
         2008: (MAR, 20),
         2013: (JAN, 24),

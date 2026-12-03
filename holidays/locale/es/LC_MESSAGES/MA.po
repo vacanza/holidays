@@ -17,7 +17,7 @@ msgstr ""
 "Project-Id-Version: Holidays 0.111\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2026-12-03 21:08+0800\n"
-"PO-Revision-Date: 2026-12-04 02:20+0800\n"
+"PO-Revision-Date: 2026-12-04 03:39+0800\n"
 "Last-Translator: PPsyrius <ppsyrius@ppsyrius.dev>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: es\n"
@@ -74,11 +74,11 @@ msgstr "Fiesta de la Independencia"
 
 #. Eid al-Fitr.
 msgid "عيد الفطر"
-msgstr "Aïd Al-Fitr"
+msgstr "Eid al-Fitr"
 
 #. Eid al-Adha.
 msgid "عيد الأضحى"
-msgstr "Aïd Al-Adha"
+msgstr "Eid al-Adha"
 
 #. Islamic New Year.
 msgid "رأس السنة الهجرية"
