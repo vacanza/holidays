@@ -186,7 +186,9 @@ so if you are not familiar with writing Markdown for ProperDocs, here you can re
 
 ## GitHub Actions
 
-Workflows running in `vacanza/holidays` use [Blacksmith](https://www.blacksmith.sh/) runners when the Actions variable `RUNNERS` is `blacksmith`. Otherwise they use GitHub-hosted runners, as do the same workflows running in any other repository.
+In a trusted `vacanza/holidays` environment, workflows use [Blacksmith](https://www.blacksmith.sh/) runners when the Actions variable `RUNNERS` is `blacksmith`, and GitHub-hosted runners when it is not. A trusted environment is a push, a merge-queue run, a manual dispatch, or a pull request opened from a branch in `vacanza/holidays`.
+
+A fork uses GitHub-hosted runners. Workflows that run in the fork's own repository never see this variable. A pull request opened from a fork runs under `vacanza/holidays`, but GitHub does not pass that repository's Actions variables to the run, so `RUNNERS` stays unset and the jobs stay on GitHub-hosted runners.
 
 All new GitHub actions must use commit SHAs instead of version tags. When updating an action,
 contributors should explicitly use the commit SHA from the latest release, with the version
