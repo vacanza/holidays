@@ -299,6 +299,7 @@ class MoroccoIslamicHolidays(_CustomIslamicHolidays):
         2006: (JAN, 30),
         2008: ((JAN, 10), (DEC, 29)),
         2009: (DEC, 18),
+        2010: (DEC, 7),
         2018: (SEP, 11),
         2022: (JUL, 30),
         2023: (JUL, 19),
