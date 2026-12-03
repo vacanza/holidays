@@ -32,7 +32,8 @@ jobs:
       github.repository == 'vacanza/holidays' &&
       github.event.workflow_run.conclusion == 'success' &&
       github.event.workflow_run.event == 'push' &&
-      github.event.workflow_run.head_branch == 'dev'
+      github.event.workflow_run.head_branch == 'dev' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
     outputs:
       publish: ${{ steps.decide.outputs.publish }}
     permissions:
@@ -48,7 +49,8 @@ jobs:
 
       - name: Check out repository
         if: ${{ github.repository != 'vacanza/holidays' || vars.RUNNERS != 'blacksmith' }}
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        # Same-repo dev SHA only; the job if requires head_repository to match.
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1 NOSONAR(S7631)
         with:
           persist-credentials: false
           ref: ${{ github.event.workflow_run.head_sha }}
@@ -126,7 +128,8 @@ jobs:
 
       - name: Check out repository
         if: ${{ github.repository != 'vacanza/holidays' || vars.RUNNERS != 'blacksmith' }}
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        # Tag on this repo; the next step requires it to be an ancestor of main.
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1 NOSONAR(S7631)
         with:
           fetch-depth: 0
           persist-credentials: false

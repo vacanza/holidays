@@ -18,7 +18,8 @@ jobs:
     name: Run PyPI release tests
     if: |
       github.repository == 'vacanza/holidays' &&
-      github.event.workflow_run.conclusion == 'success'
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
     permissions:
       actions: read
       contents: read
@@ -82,7 +83,8 @@ jobs:
 
       - name: Check out repository
         if: ${{ steps.has-release-metadata.outputs.present == 'true' && (github.repository != 'vacanza/holidays' || vars.RUNNERS != 'blacksmith') }}
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        # SHA comes from this repo's publish artifact and is checked to be 40 hex chars.
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1 NOSONAR(S7631)
         with:
           persist-credentials: false
           ref: ${{ steps.release-metadata.outputs.ref }}
