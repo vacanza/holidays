@@ -2148,7 +2148,7 @@ code when available. The following financial markets are available:
 <td>XPHS</td>
 <td>Philippine Stock Exchange (PSE) market holidays</td>
 <td><strong>en_PH</strong>, en_US, fil, th</td>
-<td></td>
+<td>HALF_DAY</td>
 </tr>
 <tr>
 <td>Prague Stock Exchange</td>

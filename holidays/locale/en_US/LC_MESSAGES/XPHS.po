@@ -14,7 +14,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.110\n"
+"Project-Id-Version: Holidays 0.111\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2026-12-03 00:00+0000\n"
 "PO-Revision-Date: 2026-12-03 00:00+0000\n"
@@ -26,6 +26,39 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Source-Language: en_PH\n"
 
+#. Eid'l Fitr.
+msgid "Eid'l Fitr"
+msgstr "Eid al-Fitr"
+
+#. Eid'l Adha.
+msgid "Eid'l Adha"
+msgstr "Eid al-Adha"
+
+#. %s (markets close early).
+#, c-format
+msgid "%s (markets close early)"
+msgstr "%s (markets close early)"
+
 #. COVID-19 Trading Suspension.
 msgid "COVID-19 Trading Suspension"
 msgstr "COVID-19 Trading Suspension"
+
+#. Typhoon Ulysses Trading Suspension.
+msgid "Typhoon Ulysses Trading Suspension"
+msgstr "Typhoon Ulysses Trading Suspension"
+
+#. Typhoon Karding Trading Suspension.
+msgid "Typhoon Karding Trading Suspension"
+msgstr "Typhoon Karding Trading Suspension"
+
+#. Typhoon Carina Trading Suspension.
+msgid "Typhoon Carina Trading Suspension"
+msgstr "Typhoon Carina Trading Suspension"
+
+#. Christmas Eve.
+msgid "Christmas Eve"
+msgstr "Christmas Eve"
+
+#. Last Day of the Year.
+msgid "Last Day of the Year"
+msgstr "New Year's Eve"

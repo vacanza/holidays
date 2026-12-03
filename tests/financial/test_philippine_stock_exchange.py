@@ -32,6 +32,27 @@ class TestPhilippineStockExchange(CommonFinancialTests, TestCase):
         # Trading resumed the next day on shortened hours.
         self.assertNoHoliday("2020-03-19")
 
+    def test_typhoon_trading_suspensions(self):
+        # Trading suspended by Typhoon Ulysses (Vamco) on 12 Nov 2020,
+        # Super Typhoon Karding (Noru) on 26 Sep 2022, and Super Typhoon
+        # Carina (Gaemi) on 24 Jul 2024.
+        self.assertHolidayName("Typhoon Ulysses Trading Suspension", "2020-11-12")
+        self.assertHolidayName("Typhoon Karding Trading Suspension", "2022-09-26")
+        self.assertHolidayName("Typhoon Carina Trading Suspension", "2024-07-24")
+
+    def test_half_day_2021(self):
+        self.assertHalfDayHolidaysInYear(
+            2021,
+            ("2021-12-24", "Christmas Eve (markets close early)"),
+            ("2021-12-31", "Last Day of the Year (markets close early)"),
+        )
+
+    def test_estimated_eid_on_independence_day(self):
+        # Estimated Eid'l Adha falls on Independence Day in 2057: the Eid
+        # name is dropped but Independence Day stays a closure.
+        holidays_2057 = PhilippineStockExchange(years=2057)
+        self.assertEqual(holidays_2057["2057-06-12"], "Independence Day")
+
     def test_edsa_people_power_revolution_anniversary(self):
         # A special working day: the market stays open.
         self.assertNoHoliday("2025-02-25", "2026-02-25", "2027-02-25")
@@ -57,12 +78,53 @@ class TestPhilippineStockExchange(CommonFinancialTests, TestCase):
             ("2020-08-21", "Ninoy Aquino Day"),
             ("2020-08-31", "National Heroes Day"),
             ("2020-11-02", "Additional special (non-working) day"),
+            ("2020-11-12", "Typhoon Ulysses Trading Suspension"),
             ("2020-11-30", "Bonifacio Day"),
             ("2020-12-08", "Feast of the Immaculate Conception of Mary"),
             ("2020-12-24", "Additional special (non-working) day"),
             ("2020-12-25", "Christmas Day"),
             ("2020-12-30", "Rizal Day"),
             ("2020-12-31", "Last Day of the Year"),
+        )
+
+    def test_2022(self):
+        self.assertHolidaysInYear(
+            2022,
+            ("2022-02-01", "Chinese New Year"),
+            ("2022-02-25", "EDSA People Power Revolution Anniversary"),
+            ("2022-04-14", "Maundy Thursday"),
+            ("2022-04-15", "Good Friday"),
+            ("2022-05-03", "Eid'l Fitr"),
+            ("2022-05-09", "Elections special (non-working) day"),
+            ("2022-08-29", "National Heroes Day"),
+            ("2022-09-26", "Typhoon Karding Trading Suspension"),
+            ("2022-10-31", "Additional special (non-working) day"),
+            ("2022-11-01", "All Saints' Day"),
+            ("2022-11-30", "Bonifacio Day"),
+            ("2022-12-08", "Feast of the Immaculate Conception of Mary"),
+            ("2022-12-30", "Rizal Day"),
+        )
+
+    def test_2024(self):
+        self.assertHolidaysInYear(
+            2024,
+            ("2024-01-01", "New Year's Day"),
+            ("2024-02-09", "Additional special (non-working) day"),
+            ("2024-03-28", "Maundy Thursday"),
+            ("2024-03-29", "Good Friday"),
+            ("2024-04-09", "Araw ng Kagitingan"),
+            ("2024-04-10", "Eid'l Fitr"),
+            ("2024-05-01", "Labor Day"),
+            ("2024-06-12", "Independence Day"),
+            ("2024-06-17", "Eid'l Adha"),
+            ("2024-07-24", "Typhoon Carina Trading Suspension"),
+            ("2024-08-23", "Ninoy Aquino Day"),
+            ("2024-08-26", "National Heroes Day"),
+            ("2024-11-01", "All Saints' Day"),
+            ("2024-12-24", "Additional special (non-working) day"),
+            ("2024-12-25", "Christmas Day"),
+            ("2024-12-30", "Rizal Day"),
+            ("2024-12-31", "Last Day of the Year"),
         )
 
     def test_2026(self):
