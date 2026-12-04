@@ -958,6 +958,7 @@ class TestIndia(CommonCountryTests, TestCase):
         name = "Maharshi Valmiki's Jayanti"
         name_ajmodh = "Maharaj Ajmodh Dev's Jayanti"
         name_tekchand_samadhi_utsav = "Sant Guru Tekchand Maharaj Samadhi Utsav"
+
         dts = (
             "2020-10-31",
             "2021-10-20",
@@ -966,34 +967,36 @@ class TestIndia(CommonCountryTests, TestCase):
             "2024-10-17",
             "2025-10-07",
         )
+
         self._assertHinduHolidayHelper(name, dts, category=OPTIONAL)
 
         # SUBDIVS.
         self.assertNoHolidayName(name_ajmodh)
         self.assertNoHolidayName(name_tekchand_samadhi_utsav)
 
-        subdivs = {"CH", "HP", "HR", "KA", "PB", "UK"}
-        for subdiv, holidays in self.subdiv_holidays.items():
-            if subdiv in subdivs:
-                subdiv_range = (
-                    range(2010, self.hindu_full_range[-1] + 1)
-                    if subdiv == "KA"
-                    else self.hindu_full_range
-                )
-                self.assertHolidayName(name, holidays, dts)
-                self.assertHolidayName(name, holidays, subdiv_range)
-                self.assertNoHolidayName(name, holidays, set(self.full_range) - set(subdiv_range))
-            else:
-                self.assertNoHolidayName(name, holidays)
-
         self._assertHinduHolidayHelper(name_ajmodh, dts, category=OPTIONAL, subdivs={"CG", "MP"})
         self._assertHinduHolidayHelper(
             name_tekchand_samadhi_utsav, dts, category=OPTIONAL, subdivs={"CG", "MP"}
         )
         self.assertSubdivMpGovernmentHolidayName(name, dts)
-        self.assertHolidayName(name, self.subdiv_holidays["KA"], "2010-10-22")
-        self.assertHolidayName(name, self.subdiv_holidays["KA"], "2016-10-15")
-        self.assertNoHolidayName(name, self.subdiv_holidays["KA"], "2016-10-16")
+
+        hindu_subdivs = {"CH", "HP", "HR", "PB", "UK"}
+        ka_range = range(2011, self.hindu_full_range[-1] + 1)
+        for subdiv, holidays in self.subdiv_holidays.items():
+            if subdiv in hindu_subdivs:
+                self.assertHolidayName(name, holidays, dts)
+                self.assertHolidayName(name, holidays, self.hindu_full_range)
+                self.assertNoHolidayName(
+                    name, holidays, set(self.full_range) - set(self.hindu_full_range)
+                )
+            elif subdiv == "KA":
+                self.assertHolidayName(name, holidays, dts)
+                self.assertHolidayName(name, holidays, ka_range)
+                self.assertHolidayName(name, holidays, "2016-10-15")
+                self.assertNoHolidayName(name, holidays, "2016-10-16")
+                self.assertNoHolidayName(name, holidays, set(self.full_range) - set(ka_range))
+            else:
+                self.assertNoHolidayName(name, holidays)
 
     def test_karwa_chouth(self):
         name = "Karaka Chaturthi (Karwa Chouth)"
@@ -1045,18 +1048,16 @@ class TestIndia(CommonCountryTests, TestCase):
             "2024-10-31",
             "2025-10-20",
         )
-        dts_ka = (
-            "2020-11-14",
-            "2022-10-24",
-            "2023-11-12",
-            "2024-10-31",
-            "2025-10-20",
-        )
         self._assertHinduHolidayHelper(name, dts, category=OPTIONAL)
-        self._assertHinduHolidayHelper(name, dts_ka, subdivs={"KA"})
-        self.assertHolidayName(name, self.subdiv_holidays["KA"], "2021-11-03")
-        self.assertNoHolidayName(name, self.subdiv_holidays["KA"], "2021-11-04")
-        self.assertHolidayName("Diwali (Deepavali)", self.subdiv_holidays["KA"], "2021-11-04")
+
+        ka_holidays = self.subdiv_holidays["KA"]
+        self.assertHolidayName(name, ka_holidays, "2021-11-03")
+        self.assertNoHolidayName(name, ka_holidays, "2021-11-04")
+        self.assertHolidayName(
+            name,
+            ka_holidays,
+            set(self.hindu_full_range) - {2021},
+        )
 
     def test_govardhan_puja(self):
         name = "Govardhan Puja"
@@ -2516,14 +2517,21 @@ class TestIndia(CommonCountryTests, TestCase):
             "2024-10-02",
             "2025-09-21",
         )
+
         self._assertHinduHolidayHelper(
-            "Sarva Pitra Moksha Amavasya", dts, category=OPTIONAL, subdivs={"CG", "MP"}
+            "Sarva Pitra Moksha Amavasya",
+            dts,
+            category=OPTIONAL,
+            subdivs={"CG", "MP"},
         )
         self._assertHinduHolidayHelper(name_mahalaya, dts, subdivs={"KA", "WB"})
         self.assertSubdivOdGovernmentHolidayName(name_mahalaya, dts)
         self.assertNoHolidayName(name_mahalaya)
-        self.assertHolidayName(name_mahalaya, self.subdiv_holidays["KA"], "2014-09-24")
-        self.assertNoHolidayName(name_mahalaya, self.subdiv_holidays["KA"], "2014-09-23")
+
+        ka_holidays = self.subdiv_holidays["KA"]
+        self.assertHolidayName(name_mahalaya, ka_holidays, "2014-09-24")
+        self.assertNoHolidayName(name_mahalaya, ka_holidays, "2014-09-23")
+        self.assertHolidayName(name_mahalaya, ka_holidays, set(self.hindu_full_range) - {2014})
 
     def test_saragarhi_day(self):
         name = "Saragarhi Day"

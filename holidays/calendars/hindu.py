@@ -209,7 +209,7 @@ class _HinduLunisolar:
         2035: (FEB, 12),
     }
 
-    # https://hinducalculator.com/kannada/{year}/
+    # https://web.archive.org/web/20250720000000*/http://hindupad.com/basava-jayanti/
     BASAVA_JAYANTI_DATES = {
         2001: (APR, 26),
         2002: (MAY, 15),
@@ -227,7 +227,7 @@ class _HinduLunisolar:
         2014: (MAY, 2),
         2015: (APR, 21),
         2016: (MAY, 9),
-        2017: (APR, 29),
+        2017: (APR, 28),
         2018: (APR, 18),
         2019: (MAY, 7),
         2020: (APR, 26),
@@ -1439,14 +1439,12 @@ class _HinduLunisolar:
         2035: (JUN, 20),
     }
 
-    # Karnataka Government holiday notifications and archived holiday lists
-    # 2008: Karnataka Cabinet decision and contemporary reports.
-    # https://www.dnaindia.com/bangalore/report-nov-15-kanaka-jayanti-to-be-public-holiday-1193460
+    # https://web.archive.org/web/20260000000000*/https://publicholidays.in/kanakadasa-jayanti/
     KANAKADASA_JAYANTHI_DATES = {
         2008: (NOV, 15),
         2009: (NOV, 5),
         2010: (NOV, 24),
-        2011: (NOV, 14),
+        2011: (DEC, 6),
         2012: (DEC, 1),
         2013: (NOV, 20),
         2014: (NOV, 8),
@@ -1466,10 +1464,10 @@ class _HinduLunisolar:
         2028: (NOV, 5),
         2029: (NOV, 24),
         2030: (NOV, 13),
-        2031: (DEC, 2),
+        2031: (DEC, 1),
         2032: (NOV, 20),
         2033: (NOV, 9),
-        2034: (NOV, 28),
+        2034: (NOV, 29),
         2035: (NOV, 18),
     }
 

@@ -14,10 +14,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.109\n"
+"Project-Id-Version: Holidays 0.111\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2025-02-28 02:31+0530\n"
-"PO-Revision-Date: 2026-11-13 11:58+0530\n"
+"PO-Revision-Date: 2026-12-04 21:02+0530\n"
 "Last-Translator: Nayan Sharma <nayansharma8123@gmail.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: en_IN\n"
@@ -246,6 +246,7 @@ msgid "Dussehra (Mahanavami)"
 msgstr ""
 
 #. Maharishi Valmiki's Birthday.
+#. Maharshi Valmiki's Birthday.
 msgid "Maharshi Valmiki's Jayanti"
 msgstr ""
 

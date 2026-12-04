@@ -599,20 +599,6 @@ class HinduCalendarHolidays(EasternCalendarHolidays):
             name, self._hindu_calendar.kabir_jayanti_date(self._year)
         )
 
-    def _add_kanakadasa_jayanthi(self, name) -> date | None:
-        """
-        Add Kanakadasa Jayanthi.
-
-        Kanakadasa Jayanthi commemorates the birth anniversary of
-        Kanakadasa, a 15th-century poet and saint from Karnataka.
-
-        https://en.wikipedia.org/wiki/Kanaka_Dasa
-        """
-        return self._add_hindu_calendar_holiday(
-            name,
-            self._hindu_calendar.kanakadasa_jayanthi_date(self._year),
-        )
-
     def _add_kali_puja(self, name) -> date | None:
         """
         Add Kali Puja.
@@ -626,6 +612,20 @@ class HinduCalendarHolidays(EasternCalendarHolidays):
         return self._add_hindu_calendar_holiday(
             name,
             self._hindu_calendar.kali_puja_date(self._year),
+        )
+
+    def _add_kanakadasa_jayanthi(self, name) -> date | None:
+        """
+        Add Kanakadasa Jayanthi.
+
+        Kanakadasa Jayanthi commemorates the birth anniversary of
+        Kanakadasa, a 15th-century poet and saint from Karnataka.
+
+        https://en.wikipedia.org/wiki/Kanaka_Dasa
+        """
+        return self._add_hindu_calendar_holiday(
+            name,
+            self._hindu_calendar.kanakadasa_jayanthi_date(self._year),
         )
 
     def _add_karwa_chauth(self, name) -> date | None:
