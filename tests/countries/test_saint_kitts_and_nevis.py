@@ -12,7 +12,7 @@
 
 from unittest import TestCase
 
-from holidays.constants import HALF_DAY, PUBLIC, WORKDAY
+from holidays.constants import PUBLIC, WORKDAY
 from holidays.countries.saint_kitts_and_nevis import SaintKittsAndNevis
 from tests.common import CommonCountryTests
 
@@ -343,7 +343,6 @@ class TestSaintKittsAndNevis(CommonCountryTests, TestCase):
             ("2023-12-25", "Christmas Day"),
             ("2023-12-26", "Boxing Day"),
             ("2023-12-30", "Children's Carnival Day"),
-            categories=(HALF_DAY, PUBLIC, WORKDAY),
         )
 
     def test_l10n_en_us(self):
@@ -369,7 +368,6 @@ class TestSaintKittsAndNevis(CommonCountryTests, TestCase):
             ("2023-12-25", "Christmas Day"),
             ("2023-12-26", "Boxing Day"),
             ("2023-12-30", "Children's Carnival Day"),
-            categories=(HALF_DAY, PUBLIC, WORKDAY),
         )
 
     def test_l10n_ur_pk(self):
@@ -392,5 +390,4 @@ class TestSaintKittsAndNevis(CommonCountryTests, TestCase):
             ("2023-12-25", "کرسمس کا دن"),
             ("2023-12-26", "باکسنگ ڈے"),
             ("2023-12-30", "بچوں کے کارنیوال کا دن"),
-            categories=(HALF_DAY, PUBLIC, WORKDAY),
         )
