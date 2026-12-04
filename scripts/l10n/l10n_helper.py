@@ -22,6 +22,7 @@ from pathlib import Path
 
 from polib import pofile
 
+LOCALE_DIR = Path("holidays/locale")
 WRAP_WIDTH = 99
 
 
@@ -67,7 +68,7 @@ class LocalizationHelper:
 
         self.country_code = self.args.country_code
         self.encoding = "utf-8-sig" if self.args.bom else "utf-8"
-        self.csv_file_path = Path(f"holidays/locale/csv/{self.country_code}.csv")
+        self.csv_file_path = LOCALE_DIR / "csv" / f"{self.country_code}.csv"
 
     def create_po_files(self):
         sys.path.append(str(Path.cwd()))  # Make holidays visible.
@@ -93,7 +94,7 @@ class LocalizationHelper:
         if (title := docstring.split("\n")[0]) and title.endswith(" holidays."):
             country_name = title.split("holidays")[0].strip()
 
-        locale_directory = Path("holidays/locale")
+        locale_directory = LOCALE_DIR
         pot_file_path = locale_directory / "pot" / f"{self.country_code}.pot"
         pot_file = pofile(pot_file_path, wrapwidth=WRAP_WIDTH)
         for entry in pot_file:
@@ -134,7 +135,7 @@ class LocalizationHelper:
         comments = {}
         languages = []
         po_data = defaultdict(dict)
-        for po_path in Path("holidays/locale").rglob(f"{self.country_code}.po"):
+        for po_path in LOCALE_DIR.rglob(f"{self.country_code}.po"):
             po_file = pofile(po_path, wrapwidth=WRAP_WIDTH)
             language = po_file.metadata["Language"]
             default_language = po_file.metadata["X-Source-Language"]
@@ -177,7 +178,7 @@ class LocalizationHelper:
         entries = [(msgid, dict(zip(languages, msgstrs))) for msgid, _, *msgstrs in rows]
 
         for language in languages:
-            po_path = Path(f"holidays/locale/{language}/LC_MESSAGES/{self.country_code}.po")
+            po_path = LOCALE_DIR / language / "LC_MESSAGES" / f"{self.country_code}.po"
             po_file = pofile(po_path, wrapwidth=WRAP_WIDTH)
 
             changed = False
@@ -206,7 +207,7 @@ class LocalizationHelper:
                 if not msgstr.strip():
                     untranslated_languages.add(lang)
 
-        locale_path = Path("holidays/locale")
+        locale_path = LOCALE_DIR
         translations = {language: defaultdict(set) for language in untranslated_languages}
         for language in untranslated_languages:
             language_prefix = language if self.args.strict_locale else language.split("_")[0]
