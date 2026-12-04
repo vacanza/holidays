@@ -249,12 +249,6 @@ class IndonesiaBuddhistHolidays(_CustomBuddhistHolidays):
 
 class IndonesiaChineseHolidays(_CustomChineseHolidays):
     LUNAR_NEW_YEAR_DATES_CONFIRMED_YEARS = (2003, 2027)
-    LUNAR_NEW_YEAR_DATES = {
-        2006: (JAN, 30),
-        2007: (FEB, 19),
-        2010: (FEB, 15),
-        2013: (FEB, 11),
-    }
 
 
 class IndonesiaIslamicHolidays(_CustomIslamicMabimsHolidays):
@@ -268,7 +262,7 @@ class IndonesiaIslamicHolidays(_CustomIslamicMabimsHolidays):
         1989: (JUL, 13),
         1992: (JUN, 11),
         2001: (MAR, 5),
-        2004: (FEB, 2),
+        2004: (FEB, 1),
         2025: (JUN, 6),
     }
 
@@ -290,8 +284,8 @@ class IndonesiaIslamicHolidays(_CustomIslamicMabimsHolidays):
         1970: (MAR, 10),
         1978: (DEC, 1),
         1986: (SEP, 5),
-        2003: (MAR, 3),
-        2004: (FEB, 23),
+        2003: (MAR, 4),
+        2004: (FEB, 22),
         2021: (AUG, 11),
     }
 
@@ -301,9 +295,9 @@ class IndonesiaIslamicHolidays(_CustomIslamicMabimsHolidays):
         1975: (AUG, 5),
         1983: (MAY, 10),
         1989: (MAR, 5),
-        2003: (SEP, 22),
-        2004: (SEP, 13),
-        2005: (SEP, 2),
+        2003: (SEP, 24),
+        2004: (SEP, 12),
+        2005: (SEP, 1),
         2016: (MAY, 6),
         2022: (FEB, 28),
         2026: (JAN, 16),
@@ -325,10 +319,10 @@ class IndonesiaIslamicHolidays(_CustomIslamicMabimsHolidays):
         1990: (OCT, 1),
         1992: (SEP, 9),
         1998: (JUL, 6),
-        2003: (MAY, 15),
-        2004: (MAY, 3),
-        2005: (APR, 22),
-        2006: (APR, 10),
+        2003: (MAY, 14),
+        2004: (MAY, 2),
+        2005: (APR, 21),
+        2006: (APR, 11),
         2009: (MAR, 9),
         2010: (FEB, 26),
         2011: (FEB, 15),
@@ -451,8 +445,40 @@ class IndonesiaStaticHolidays:
     }
 
     special_public_holidays_observed = {
-        # Eid al-Fitr.
-        2004: (NOV, 16, tr("Hari Raya Idul Fitri")),
+        2003: (
+            # Islamic New Year (observed from Mar 4).
+            (MAR, 3, tr("Tahun Baru Islam")),
+            # Prophet's Birthday (observed from May 14).
+            (MAY, 15, tr("Maulid Nabi Muhammad")),
+            # Ascension Day (observed from May 29).
+            (MAY, 30, tr("Kenaikan Yesus Kristus")),
+            # Independence Day (observed from Aug 17).
+            (AUG, 18, tr("Hari Kemerdekaan Republik Indonesia")),
+            # Isra' and Mi'raj (observed from Sep 24).
+            (SEP, 22, tr("Isra Mikraj Nabi Muhammad")),
+        ),
+        2004: (
+            # Eid al-Adha (observed from Feb 1).
+            (FEB, 2, tr("Hari Raya Idul Adha")),
+            # Islamic New Year (observed from Feb 22).
+            (FEB, 23, tr("Tahun Baru Islam")),
+            # Day of Silence (observed from Mar 21).
+            (MAR, 22, tr("Hari Suci Nyepi")),
+            # Prophet's Birthday (observed from May 2).
+            (MAY, 3, tr("Maulid Nabi Muhammad")),
+            # Isra' and Mi'raj (observed from Sep 12).
+            (SEP, 13, tr("Isra Mikraj Nabi Muhammad")),
+            # Eid al-Fitr.
+            (NOV, 16, tr("Hari Raya Idul Fitri")),
+        ),
+        2005: (
+            # Prophet's Birthday (observed from Apr 21).
+            (APR, 22, tr("Maulid Nabi Muhammad")),
+            # Isra' and Mi'raj (observed from Sep 1).
+            (SEP, 2, tr("Isra Mikraj Nabi Muhammad")),
+        ),
+        # Prophet's Birthday (observed from Apr 11).
+        2006: (APR, 10, tr("Maulid Nabi Muhammad")),
     }
 
     special_government_holidays = {

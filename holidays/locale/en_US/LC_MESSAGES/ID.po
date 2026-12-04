@@ -14,11 +14,11 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.105\n"
+"Project-Id-Version: Holidays 0.111\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2023-07-23 14:09+0300\n"
-"PO-Revision-Date: 2026-09-17 21:27+0300\n"
-"Last-Translator: ~Jhellico <jhellico@gmail.com>\n"
+"PO-Revision-Date: 2026-12-04 07:34+0000\n"
+"Last-Translator: Aarambh Maan Shrestha <aarambh224@gmail.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: en_US\n"
 "MIME-Version: 1.0\n"
@@ -48,6 +48,7 @@ msgid "Tahun Baru Masehi"
 msgstr "New Year's Day"
 
 #. Independence Day.
+#. Independence Day (observed from Aug 17).
 msgid "Hari Kemerdekaan Republik Indonesia"
 msgstr "Independence Day"
 
@@ -72,6 +73,7 @@ msgid "Hari kedua dari Hari Raya Idul Fitri"
 msgstr "Eid al-Fitr Second Day"
 
 #. Eid al-Adha.
+#. Eid al-Adha (observed from Feb 1).
 msgid "Hari Raya Idul Adha"
 msgstr "Eid al-Adha"
 
@@ -88,18 +90,28 @@ msgid "Nuzululqur'an"
 msgstr "Nuzul Al Quran"
 
 #. Isra' and Mi'raj.
+#. Isra' and Mi'raj (observed from Sep 24).
+#. Isra' and Mi'raj (observed from Sep 12).
+#. Isra' and Mi'raj (observed from Sep 1).
 msgid "Isra Mikraj Nabi Muhammad"
 msgstr "Isra' and Mi'raj"
 
 #. Ascension Day.
+#. Ascension Day (observed from May 29).
 msgid "Kenaikan Yesus Kristus"
 msgstr "Ascension Day"
 
 #. Islamic New Year.
+#. Islamic New Year (observed from Mar 4).
+#. Islamic New Year (observed from Feb 22).
 msgid "Tahun Baru Islam"
 msgstr "Islamic New Year"
 
 #. Prophet's Birthday.
+#. Prophet's Birthday (observed from May 14).
+#. Prophet's Birthday (observed from May 2).
+#. Prophet's Birthday (observed from Apr 21).
+#. Prophet's Birthday (observed from Apr 11).
 msgid "Maulid Nabi Muhammad"
 msgstr "Prophet's Birthday"
 
@@ -112,6 +124,7 @@ msgid "Wafat Yesus Kristus"
 msgstr "Good Friday"
 
 #. Day of Silence.
+#. Day of Silence (observed from Mar 21).
 msgid "Hari Suci Nyepi"
 msgstr "Day of Silence"
 
