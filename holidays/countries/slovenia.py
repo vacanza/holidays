@@ -265,11 +265,11 @@ class Slovenia(HolidayBase, ChristianHolidays, InternationalHolidays, StaticHoli
         )
 
         # Art. 8(2): One-week Autumn Break (Mon-Fri) around Oct 31 and Nov 1 (extended through
-        # Nov 1 in the 2020/2021 and 2021/2022 MIZŠ schedules).
+        # Nov 8 in 2020 by ministerial decision and through Nov 1 in the 2021/2022 MIZŠ schedule).
         autumn_break_start = _get_nth_weekday_from(-1, MON, date(self._year, OCT, 31))
         self._add_multiday_holiday(
             autumn_break_start,
-            (date(self._year, NOV, 1) - autumn_break_start).days + 1
+            (date(self._year, NOV, 8 if self._year == 2020 else 1) - autumn_break_start).days + 1
             if self._year in {2020, 2021}
             else 5,
             # Autumn Break.

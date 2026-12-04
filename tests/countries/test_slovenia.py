@@ -228,14 +228,22 @@ class TestSlovenia(CommonCountryTests, TestCase):
                 "2020-01-02",
                 "2020-12-25",
                 "2020-12-31",
+                "2021-01-01",
+                "2021-01-02",
                 # Dec 25, 2021 was Saturday -> break started Monday Dec 27.
                 "2021-12-27",
                 "2021-12-31",
+                "2022-01-01",
+                "2022-01-02",
                 # Dec 25, 2022 was Sunday -> break started Monday Dec 26.
                 "2022-12-26",
                 "2022-12-31",
+                "2023-01-01",
+                "2023-01-02",
                 "2023-12-25",
                 "2023-12-31",
+                "2024-01-01",
+                "2024-01-02",
                 "2024-12-25",
                 "2024-12-31",
                 "2025-01-01",
@@ -248,6 +256,8 @@ class TestSlovenia(CommonCountryTests, TestCase):
                 "2026-12-31",
                 "2027-01-01",
                 "2027-01-02",
+                (f"{year}-01-01" for year in range(2020, self.end_year)),
+                (f"{year}-01-02" for year in range(2020, self.end_year)),
             )
             self.assertNoHoliday(
                 holidays,
@@ -258,6 +268,8 @@ class TestSlovenia(CommonCountryTests, TestCase):
                 "2022-12-25",
                 "2023-01-03",
                 "2023-12-24",
+                "2024-01-03",
+                "2024-12-24",
                 "2026-01-03",
                 "2026-12-24",
             )
@@ -421,7 +433,7 @@ class TestSlovenia(CommonCountryTests, TestCase):
                 name,
                 holidays,
                 "2020-10-26",
-                "2020-11-01",
+                "2020-11-08",
                 "2021-10-25",
                 "2021-11-01",
                 "2022-10-31",
@@ -440,7 +452,7 @@ class TestSlovenia(CommonCountryTests, TestCase):
             self.assertNoHoliday(
                 holidays,
                 "2020-10-25",
-                "2020-11-02",
+                "2020-11-09",
                 "2021-10-24",
                 "2021-11-02",
                 "2022-10-30",
@@ -452,7 +464,7 @@ class TestSlovenia(CommonCountryTests, TestCase):
             for year in range(2020, self.end_year):
                 match year:
                     case 2020:
-                        days = 7
+                        days = 14
                     case 2021:
                         days = 8
                     case _:
