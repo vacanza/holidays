@@ -207,7 +207,7 @@ function holidayDownloads() {
 
             const dynamicHeader = results
                 .find(text => text)
-                .match(/^[\s\S]*?CALSCALE:GREGORIAN/m)[0];
+                .match(/^[\s\S]*?CALSCALE:GREGORIAN/)[0];
 
             // Combine events from all fetched files
             const combinedEvents = results

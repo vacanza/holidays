@@ -117,12 +117,12 @@ DATE_TOKEN_RE = re.compile(
 )
 KMK_SCHOOL_YEAR_RE = re.compile(r"(?P<start>\d{4})/(?P<end>\d{2,4})")
 PDF_FILENAME_YEAR_RE = re.compile(r"(?i)(?:fer)(?P<start>\d{2,4})[-_](?P<end>\d{2,4})\.pdf$")
-NON_DATE_FOOTNOTE_RE = re.compile(r"(?<![\d.])\d+\)")
+NON_DATE_FOOTNOTE_RE = re.compile(r"(?<![\d.])\d++\)")
 DATE_DAY_MONTH_FOOTNOTE_RE = re.compile(r"(\d{1,2}\.\d{2})\.?\d+\)")
 SPACED_FOOTNOTE_RE = re.compile(r"(\d{1,2}\.\d{2}\.?)\s+\d+\)")
-EMPTY_PLACEHOLDER_FOOTNOTE_RE = re.compile(r"(-+)\d+\)")
-TRAILING_PAREN_FOOTNOTE_RE = re.compile(r"(?<=\.)\d+\)$")
-TRAILING_SPACED_FOOTNOTE_RE = re.compile(r"(?<=\.)\s+\d+$")
+EMPTY_PLACEHOLDER_FOOTNOTE_RE = re.compile(r"(?<!-)(-++)\d++\)")
+TRAILING_PAREN_FOOTNOTE_RE = re.compile(r"(?<=\.)\d++\)$")
+TRAILING_SPACED_FOOTNOTE_RE = re.compile(r"(?<=\.)\s++\d++$")
 TRAILING_APPENDED_SINGLE_DAY_FOOTNOTE_RE = re.compile(r"(\d{1,2}\.\d{2}\.?)\d$")
 TRAILING_APPENDED_RANGE_FOOTNOTE_RE = re.compile(
     r"(\d{1,2}\.\d{1,2}\.?\s*-\s*\d{1,2}\.\d{2}\.?)\d$"
@@ -253,9 +253,9 @@ def _normalize_state_label(label: str) -> str:
     label = label.replace("\n", " ").strip()
     label = re.sub(r"-\s+", "-", label)
     label = re.sub(r"^\d+\s+", "", label)
-    label = re.sub(r"\s*\([^)]*\)", "", label)
+    label = re.sub(r"\s*+\([^)]*+\)", "", label)
     label = label.replace("²", "").replace("*", "")
-    label = re.sub(r"\s+\d+$", "", label)
+    label = re.sub(r"(?<!\s)\s++\d++$", "", label)
     return re.sub(r"\s+", " ", label).strip()
 
 
@@ -319,7 +319,7 @@ def _parse_header_cell(cell: str) -> tuple[str, str]:
     parts = [part.strip() for part in cell.splitlines() if part.strip()]
     if not parts:
         raise ValueError("Header cell is empty.")
-    raw_label = re.sub(r"(?:\s*\d+\)|[*¹²³⁴⁵⁶⁷⁸⁹])+$", "", parts[0]).strip()
+    raw_label = re.sub(r"(?:\s*+\d++\)|[*¹²³⁴⁵⁶⁷⁸⁹])++$", "", parts[0]).strip()
     label = COLUMN_KEY_ALIASES.get(raw_label, raw_label)
     if label == "Land":
         return label, ""
