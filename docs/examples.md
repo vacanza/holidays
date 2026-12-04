@@ -915,7 +915,7 @@ files for every supported country and financial market are published for the yea
 index page, a searchable and sortable table listing every country and market by
 subdivision, language, and category.
 
-Each row offers three links:
+Each row offers up to three links, depending on which files exist for that calendar:
 
 - **ICS**: download the `.ics` file and import it into your calendar application.
 - **Webcal**: subscribe to the calendar, so your calendar application picks up updates
@@ -929,7 +929,7 @@ Each row offers three links:
 File names follow the `{subdivision}_{language}_{category}` pattern, with `ALL` for the
 whole country. For example, `ALL_en_US_public.ics` is the United States public holidays
 in English, and `ALL_da_public.ics` is Denmark in Danish. Financial market calendars
-live under `financial/` with the same naming. Subscribed calendars refresh weekly.
+live under `financial/` with the same naming. Published calendars request a weekly refresh; clients may use a different interval.
 
 For years outside 2015-2035, or for a custom selection, use the
 [`holidays-ics`](#holidays-ics-tool) tool instead.
