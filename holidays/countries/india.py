@@ -12,7 +12,7 @@
 
 import warnings
 
-from holidays.calendars import _CustomIslamicHolidays
+from holidays.calendars import _CustomHinduHolidays, _CustomIslamicHolidays
 from holidays.calendars.gregorian import (
     JAN,
     FEB,
@@ -314,7 +314,7 @@ class India(
         the corresponding dates in the Umm al-Qura calendar.
         """
         ChristianHolidays.__init__(self)
-        HinduCalendarHolidays.__init__(self)
+        HinduCalendarHolidays.__init__(self, cls=IndiaHinduHolidays)
         IslamicHolidays.__init__(
             self,
             cls=IndiaIslamicHolidays,
@@ -2280,6 +2280,16 @@ class IN(India):
 
 class IND(India):
     pass
+
+
+class IndiaHinduHolidays(_CustomHinduHolidays):
+    HOLI_DATES = {
+        2027: (MAR, 23),
+    }
+
+    MAHAVIR_JAYANTI_DATES = {
+        2027: (APR, 19),
+    }
 
 
 class IndiaIslamicHolidays(_CustomIslamicHolidays):
