@@ -219,29 +219,6 @@ class TestMorocco(CommonCountryTests, TestCase):
             ("2026-11-18", "عيد الاستقلال"),
         )
 
-    def test_l10n_en_ma(self):
-        self.assertLocalizedHolidays(
-            "en_MA",
-            ("2026-01-01", "New Year"),
-            ("2026-01-11", "Anniversary of the Independence Manifesto"),
-            ("2026-01-14", "Amazigh New Year"),
-            ("2026-03-20", "Eid Al-Fitr"),
-            ("2026-03-21", "Eid Al-Fitr"),
-            ("2026-05-01", "Labour Day"),
-            ("2026-05-27", "Eid Al-Adha"),
-            ("2026-05-28", "Eid Al-Adha"),
-            ("2026-06-17", "Hijra New Year"),
-            ("2026-07-30", "Feast of the Throne"),
-            ("2026-08-14", "Anniversary of the Recovery of Oued Ed-Dahab"),
-            ("2026-08-20", "Anniversary of the Revolution of the King and the People"),
-            ("2026-08-21", "Youth Day"),
-            ("2026-08-25", "Eid Al-Mawlid Annabawi"),
-            ("2026-08-26", "Eid Al-Mawlid Annabawi"),
-            ("2026-10-31", "Aid Al Wahda (Unity Day)"),
-            ("2026-11-06", "Anniversary of the Green March"),
-            ("2026-11-18", "Independence Day"),
-        )
-
     def test_l10n_en_us(self):
         self.assertLocalizedHolidays(
             "en_US",

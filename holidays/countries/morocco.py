@@ -163,7 +163,7 @@ class Morocco(HolidayBase, InternationalHolidays, IslamicHolidays):
     # %s (estimated).
     estimated_label = tr("%s (تقديري)")
     supported_categories = (GOVERNMENT, PUBLIC)
-    supported_languages = ("ar", "en_MA", "en_US", "es", "fr", "zgh")
+    supported_languages = ("ar", "en_US", "es", "fr", "zgh")
     # Décret n° 2-77-169 du 28 février 1977.
     start_year = 1978
 
