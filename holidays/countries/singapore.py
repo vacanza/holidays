@@ -46,6 +46,8 @@ class Singapore(
         * [Wikipedia](https://en.wikipedia.org/wiki/Public_holidays_in_Singapore)
         * [Holidays Act 1998](https://web.archive.org/web/20250405061431/https://sso.agc.gov.sg/Act/HA1998)
         * [Ministry of Manpower](https://web.archive.org/web/20260618052239/https://mom.gov.sg/employment-practices/public-holidays)
+        * [Diwali 2003 update](https://web.archive.org/web/20261128195844/https://www.nas.gov.sg/archivesonline/data/pdfdoc/2003041101.htm)
+        * [Diwali 2009 update](https://web.archive.org/web/20090213105624/http://mom.gov.sg/publish/momportal/en/press_room/press_releases/2009/20090210-PR_Deepavali.html)
 
     Limitations:
         * Prior to 1969: holidays are estimated.
@@ -198,13 +200,13 @@ class SingaporeHinduHolidays(_CustomHinduHolidays):
     DIWALI_DATES = {
         2001: (NOV, 14),
         2002: (NOV, 3),
-        2003: (OCT, 23),
+        2003: (OCT, 24),
         2004: (NOV, 11),
         2005: (NOV, 1),
         2006: (OCT, 21),
         2007: (NOV, 8),
         2008: (OCT, 27),
-        2009: (NOV, 15),
+        2009: (OCT, 17),
         2010: (NOV, 5),
         2011: (OCT, 26),
         2012: (NOV, 13),

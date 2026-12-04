@@ -1,0 +1,144 @@
+#  holidays
+#  --------
+#  A fast, efficient Python library for generating country, province and state
+#  specific sets of holidays on the fly. It aims to make determining whether a
+#  specific date is a holiday as fast and flexible as possible.
+#
+#  Authors: Vacanza Team and individual contributors (see CONTRIBUTORS file)
+#           dr-prodigy <dr.prodigy.github@gmail.com> (c) 2017-2023
+#           ryanss <ryanssdev@icloud.com> (c) 2014-2017
+#  Website: https://github.com/vacanza/holidays
+#  License: MIT (see LICENSE file)
+#
+# Vatican City holidays uk localization.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Holidays 0.111\n"
+"Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
+"POT-Creation-Date: 2026-12-03 16:58+0000\n"
+"PO-Revision-Date: 2026-12-03 16:58+0000\n"
+"Last-Translator: Shikha Bhadoria <shikhabhadoria9@gmail.com>\n"
+"Language-Team: Holidays Localization Team\n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Lingva 5.0.7\n"
+"X-Source-Language: it\n"
+
+#. Solemnity of Mary, Mother of God.
+msgid "Solennità di Maria Santissima Madre di Dio"
+msgstr "Торжество Пресвятої Богородиці Марії"
+
+#. Epiphany.
+msgid "Epifania del Signore"
+msgstr "Богоявлення"
+
+#. Anniversary of the Foundation of Vatican City.
+msgid "Anniversario della istituzione dello Stato della Città del Vaticano"
+msgstr "Річниця заснування Держави-Міста Ватикан"
+
+#. Name Day of the Holy Father.
+msgid "Onomastico del Santo Padre"
+msgstr "День іменин Святішого Отця"
+
+#. Anniversary of the Election of the Holy Father.
+msgid "Anniversario dell'Elezione del Santo Padre"
+msgstr "Річниця обрання Святішого Отця"
+
+#. Saint Joseph's Day.
+msgid "San Giuseppe"
+msgstr "День Святого Йосипа"
+
+#. Maundy Thursday.
+msgid "Giovedì Santo"
+msgstr "Великий четвер"
+
+#. Good Friday.
+msgid "Venerdì Santo"
+msgstr "Страсна пʼятниця"
+
+#. Holy Saturday.
+msgid "Sabato Santo"
+msgstr "Велика субота"
+
+#. Easter Sunday.
+msgid "Pasqua di Resurrezione"
+msgstr "Великдень"
+
+#. Easter Monday.
+msgid "Lunedì dell'Angelo"
+msgstr "Великодній понеділок"
+
+#. Easter Tuesday.
+msgid "Martedì in Albis"
+msgstr "Великодній вівторок"
+
+#. Saint Joseph the Worker.
+msgid "San Giuseppe Artigiano"
+msgstr "День Святого Йосипа Ремісника"
+
+#. Solemnity of Pentecost.
+msgid "Solennità della Pentecoste"
+msgstr "Пʼятидесятниця"
+
+#. Solemnity of Holy Trinity.
+msgid "Solennità della Santissima Trinità"
+msgstr "День Святої Трійці"
+
+#. Ascension Day.
+msgid "Ascensione del Signore"
+msgstr "Вознесіння Господнє"
+
+#. Corpus Domini.
+msgid "Corpus Domini"
+msgstr "Свято Тіла і Крові Христових"
+
+#. Saints Peter and Paul's Day.
+msgid "Santi Pietro e Paolo"
+msgstr "День Святих Петра і Павла"
+
+#. Day Before Assumption of Mary.
+msgid "Vigilia dell'Assunzione di Maria Santissima"
+msgstr "Переддень Внебовзяття Пресвятої Діви Марії"
+
+#. Assumption of Mary Day.
+msgid "Assunzione di Maria Santissima"
+msgstr "Внебовзяття Пресвятої Діви Марії"
+
+#. Day After Assumption of Mary.
+msgid "Giorno Successivo all'Assunzione di Maria Santissima"
+msgstr "День після Внебовзяття Пресвятої Діви Марії"
+
+#. All Saints' Day.
+msgid "Tutti i Santi"
+msgstr "День усіх святих"
+
+#. All Souls' Day.
+msgid "Tutti i Fedeli Defunti"
+msgstr "День усіх померлих"
+
+#. Immaculate Conception.
+msgid "Immacolata Concezione"
+msgstr "Непорочне зачаття Діви Марії"
+
+#. Christmas Eve.
+msgid "Vigilia di Natale"
+msgstr "Святий вечір"
+
+#. Christmas Day.
+msgid "Natale"
+msgstr "Різдво Христове"
+
+#. Saint Stephen's Day.
+msgid "Santo Stefano"
+msgstr "День Святого Стефана"
+
+#. Saint John the Evangelist's Day.
+msgid "San Giovanni"
+msgstr "День Святого Івана Богослова"
+
+#. Last Day of the Year.
+msgid "Ultimo giorno dell'anno"
+msgstr "Останній день року"

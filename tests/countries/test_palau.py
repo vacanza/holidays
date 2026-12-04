@@ -264,3 +264,40 @@ class TestPalau(CommonCountryTests, TestCase):
             ("2024-11-28", "Thanksgiving Day"),
             ("2024-12-25", "Christmas Day"),
         )
+
+    def test_l10n_default(self):
+        self.assertLocalizedHolidays(
+            ("2024-01-01", "New Year's Day"),
+            ("2024-03-15", "Youth Day"),
+            ("2024-05-05", "Senior Citizens Day"),
+            ("2024-05-06", "Senior Citizens Day (observed)"),
+            ("2024-05-31", "President's Day (observed)"),
+            ("2024-06-01", "President's Day"),
+            ("2024-07-09", "Constitution Day"),
+            ("2024-09-02", "Labor Day"),
+            ("2024-10-01", "Independence Day"),
+            ("2024-10-24", "United Nations Day"),
+            ("2024-11-05", "National Day of Democracy"),
+            ("2024-11-22", "Family Day"),
+            ("2024-11-28", "Thanksgiving Day"),
+            ("2024-12-25", "Christmas Day"),
+        )
+
+    def test_l10n_en_us(self):
+        self.assertLocalizedHolidays(
+            "en_US",
+            ("2024-01-01", "New Year's Day"),
+            ("2024-03-15", "Youth Day"),
+            ("2024-05-05", "Senior Citizens Day"),
+            ("2024-05-06", "Senior Citizens Day (observed)"),
+            ("2024-05-31", "President's Day (observed)"),
+            ("2024-06-01", "President's Day"),
+            ("2024-07-09", "Constitution Day"),
+            ("2024-09-02", "Labor Day"),
+            ("2024-10-01", "Independence Day"),
+            ("2024-10-24", "United Nations Day"),
+            ("2024-11-05", "National Day of Democracy"),
+            ("2024-11-22", "Family Day"),
+            ("2024-11-28", "Thanksgiving Day"),
+            ("2024-12-25", "Christmas Day"),
+        )
