@@ -55,12 +55,18 @@ class Australia(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, S
         * NSW Western:
             * [Western Division schools](https://web.archive.org/web/20260726052159/https://education.nsw.gov.au/schooling/calendars/late-start-schools)
         * NT:
+            * [NT Holidays Ordinance 1957-1959](https://classic.austlii.edu.au/au/legis/nt/reprint_ord/ho19571959159/ho19571959159.pdf)
+            * [NT Holidays Ordinance 1963](https://classic.austlii.edu.au/au/legis/nt/num_ord/ho196329o1963205.pdf)
+            * [NT Holidays Ordinance 1973](https://classic.austlii.edu.au/au/legis/nt/num_ord/ho19733o1973205.pdf)
+            * [NT Public Holidays Amendment Act 1983](https://legislation.nt.gov.au/api/sitecore/Bill/APDF?id=18543)
             * [NT Public Holidays Act 1981](https://web.archive.org/web/20250315072128/https://legislation.nt.gov.au/api/sitecore/Act/PDF?id=12145)
         * QLD:
             * [QLD Bank Holidays Act 1904](https://web.archive.org/web/20260922180205/https://www.legislation.qld.gov.au/view/pdf/asmade/act-1904-008)
             * [QLD Holidays Act 1912](https://web.archive.org/web/20260922180231/https://www.legislation.qld.gov.au/view/pdf/asmade/act-1912-017)
             * [QLD Holidays Act 1983](https://web.archive.org/web/20250404230918/https://www.legislation.qld.gov.au/view/html/inforce/current/act-1983-018)
-            * [QLD 2013-2028](https://web.archive.org/web/20150703042947/http://www.qld.gov.au/recreation/travel/holidays/public/)
+            * [QLD 2013-2029](https://web.archive.org/web/20261129053058/https://www.qld.gov.au/recreation/travel/holidays/public)
+        * Brisbane:
+            * [QLD Holidays Act 1983, s 4(5)(a)](https://web.archive.org/web/20250317105330/https://www.legislation.qld.gov.au/view/pdf/inforce/current/act-1983-018)
         * SA:
             * [SA Holidays Act 1909](https://classic.austlii.edu.au/au/legis/sa/num_act/tha976o1909182.pdf)
             * [SA Holidays Act Amendment Act 1947](https://classic.austlii.edu.au/au/legis/sa/num_act/haaa6o1947253.pdf)
@@ -84,6 +90,11 @@ class Australia(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, S
             * [WA Bank Holidays Act Amendment Act 1948](https://web.archive.org/web/20241104061936/https://www.legislation.wa.gov.au/legislation/prod/filestore.nsf/FileURL/mrdoc_11806.pdf/$FILE/Bank%20Holidays%20Act%20Amendment%20Act%201948%20-%20%5B00-00-00%5D.pdf)
             * [WA Public and Bank Holidays Act 1972](https://web.archive.org/web/20241106220940/https://www.legislation.wa.gov.au/legislation/statutes.nsf/law_a639.html)
             * [WA 2019-2023](https://web.archive.org/web/20240805123535/https://www.commerce.wa.gov.au/labour-relations/previous-years-public-holiday-dates)
+
+    Notes:
+        The Royal Queensland Show (Ekka) is a public holiday in the City of Brisbane only
+        (Brisbane subdivision). Other QLD local government areas appoint their own show
+        holidays.
     """
 
     country = "AU"
@@ -103,6 +114,8 @@ class Australia(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, S
         "WA",   # Western Australia.
         # School calendar variants.
         "NSW Western",  # New South Wales, Western Division ("late start schools").
+        # Cities.
+        "Brisbane",  # City of Brisbane, Queensland.
     )
     # fmt: on
     subdivisions_aliases = {
@@ -115,6 +128,7 @@ class Australia(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, S
         "Victoria": "VIC",
         "Western Australia": "WA",
         "New South Wales Western Division": "NSW Western",
+        "City of Brisbane": "Brisbane",
     }
     supported_categories = (BANK, HALF_DAY, PUBLIC, SCHOOL)
     supported_languages = ("en_AU", "en_US", "th")
@@ -193,7 +207,9 @@ class Australia(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, S
             end_day,
             holiday_id,
         ) in AUSTRALIA_SCHOOL_HOLIDAYS.get(self._year, {}).get(
-            self._normalized_subdiv.upper(), ()
+            # Brisbane schools follow the Queensland calendar.
+            "QLD" if self._normalized_subdiv == "Brisbane" else self._normalized_subdiv.upper(),
+            (),
         ):
             name = school_holiday_names[holiday_id]
             start_date = date(self._year + start_year_offset, start_month, start_day)
@@ -466,32 +482,35 @@ class Australia(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, S
 
     def _populate_subdiv_nt_public_holidays(self):
         # New Year's Day.
-        # 1982-2016: SAT, SUN - move to MON.
+        # 1973-2016: SAT, SUN - move to MON.
         # from 2017: SAT, SUN - add MON.
 
         # New Year's Day.
         dt = self._add_new_years_day(tr("New Year's Day"))
         if self._year >= 2017:
             self._add_observed(dt)
-        elif self._year >= 1982:
+        elif self._year >= 1973:
             self._move_holiday(dt)
 
         # Australia Day.
-        # from 1982: SAT, SUN - move to MON.
+        # 1973-1983: not MON - move to MON.
+        # from 1984: SAT, SUN - move to MON.
 
         # Australia Day.
         if self._year >= 1888:
             dt = self._add_holiday_jan_26(self.australia_day)
-            if self._year >= 1982:
+            if self._year >= 1984:
                 self._move_holiday(dt)
+            elif self._year >= 1973:
+                self._move_holiday(dt, rule=ALL_TO_NEXT_MON)
 
         # ANZAC Day.
-        # from 1982: SUN - to MON.
+        # from 1973: SUN - to MON.
 
         if self._year >= 1921:
             # ANZAC Day.
             dt = self._add_anzac_day(tr("ANZAC Day"))
-            if self._year >= 1982:
+            if self._year >= 1973:
                 self._move_holiday(dt, rule=SUN_TO_NEXT_MON)
 
         # Easter Saturday.
@@ -501,18 +520,27 @@ class Australia(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, S
             # Easter Sunday.
             self._add_easter_sunday(tr("Easter Sunday"))
 
-        # May Day.
-        self._add_holiday_1st_mon_of_may(tr("May Day"))
+        # Established as the 1st day of May by NT Holidays Ordinance 1957.
+        # Moved to the 1st Monday of May by NT Holidays Ordinance 1963.
+        if self._year >= 1958:
+            # May Day.
+            name = tr("May Day")
+            if self._year >= 1963:
+                self._add_holiday_1st_mon_of_may(name)
+            else:
+                self._add_holiday_may_1(name)
 
         # Sovereign's Birthday.
         if self._year >= 1936:
             self._add_holiday_2nd_mon_of_jun(self.sovereign_birthday)
 
-        # Picnic Day.
-        self._add_holiday_1st_mon_of_aug(tr("Picnic Day"))
+        # Established by NT Public Holidays Act 1981.
+        if self._year >= 1982:
+            # Picnic Day.
+            self._add_holiday_1st_mon_of_aug(tr("Picnic Day"))
 
         # Boxing Day.
-        # 1981-2022: SAT - to MON, SUN - to TUE, MON - to TUE.
+        # 1973-2022: SAT - to MON, SUN - to TUE, MON - to TUE.
         # from 2023: SAT - add MON, SUN - add TUE, MON - add TUE.
         # (Placed before Christmas Day for proper observed calculation).
 
@@ -520,18 +548,18 @@ class Australia(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, S
         dt = self._add_christmas_day_two(tr("Boxing Day"))
         if self._year >= 2023:
             self._add_observed(dt, rule=SAT_SUN_TO_NEXT_MON_TUE + MON_TO_NEXT_TUE)
-        elif self._year >= 1981:
+        elif self._year >= 1973:
             self._move_holiday(dt, rule=SAT_SUN_TO_NEXT_MON_TUE + MON_TO_NEXT_TUE)
 
         # Christmas Day.
-        # 1981-2015: SAT, SUN - to MON.
+        # 1973-2015: SAT, SUN - to MON.
         # from 2016: SAT, SUN - add MON.
 
         # Christmas Day.
         dt = self._add_christmas_day(tr("Christmas Day"))
         if self._year >= 2016:
             self._add_observed(dt)
-        elif self._year >= 1981:
+        elif self._year >= 1973:
             self._move_holiday(dt)
 
     def _populate_subdiv_nt_half_day_holidays(self):
@@ -602,22 +630,6 @@ class Australia(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, S
             else:
                 self._add_holiday_1st_mon_of_oct(self.sovereign_birthday)
 
-        # The Royal Queensland Show (Ekka).
-        # The Show starts on the first Friday of August - providing this is
-        # not prior to the 5th - in which case it will begin on the second
-        # Friday. The Wednesday during the show is a public holiday.
-        ekka_dates = {
-            2020: (AUG, 14),
-            2021: (OCT, 29),
-        }
-        # The Royal Queensland Show.
-        name = tr("The Royal Queensland Show")
-        if dt := ekka_dates.get(self._year):
-            self._add_holiday(name, dt)
-        else:
-            # [1st FRI after Aug 5] + 5 days = [1st WED after Aug 10]
-            self._add_holiday_1st_wed_from_aug_10(name)
-
         # Boxing Day.
         # 1984-2010: SUN - to MON, MON - to TUE.
         # from 2011: SAT - add MON, SUN - add TUE.
@@ -647,6 +659,26 @@ class Australia(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, S
                 # Christmas Eve.
                 self._format_holiday_name(self.begin_6pm_label, tr("Christmas Eve"))
             )
+
+    def _populate_subdiv_brisbane_public_holidays(self):
+        self._populate_subdiv_qld_public_holidays()
+
+        # The Royal Queensland Show (Ekka): Wednesday of the Show, which starts
+        # on the first Friday of August not before the 5th.
+        ekka_dates = {
+            2020: (AUG, 14),
+            2021: (OCT, 29),
+        }
+        # The Royal Queensland Show.
+        name = tr("The Royal Queensland Show")
+        if dt := ekka_dates.get(self._year):
+            self._add_holiday(name, dt)
+        else:
+            # [1st FRI after Aug 5] + 5 days = [1st WED after Aug 10]
+            self._add_holiday_1st_wed_from_aug_10(name)
+
+    def _populate_subdiv_brisbane_half_day_holidays(self):
+        self._populate_subdiv_qld_half_day_holidays()
 
     def _populate_subdiv_sa_public_holidays(self):
         # New Year's Day.
@@ -1048,6 +1080,11 @@ class AustraliaStaticHolidays:
         # New Year's Day.
         2011: (JAN, 3, tr("New Year's Day")),
     }
+
+    # The City of Brisbane keeps Queensland's special holidays.
+    special_brisbane_public_holidays = special_qld_public_holidays
+
+    special_brisbane_public_holidays_observed = special_qld_public_holidays_observed
 
     special_wa_public_holidays = {
         # In 2011 both ANZAC Day and Easter Monday fell on Monday 25 April.

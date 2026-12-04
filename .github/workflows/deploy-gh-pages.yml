@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 env:
-  DEFAULT_PYTHON_VERSION: '3.14'
+  DEFAULT_PYTHON_VERSION: '3.15'
   FORCE_COLOR: 1
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
@@ -22,15 +22,22 @@ jobs:
     if: github.repository == 'vacanza/holidays'
     permissions:
       contents: read
-    runs-on: ubuntu-26.04-arm
+    runs-on: ${{ github.repository == 'vacanza/holidays' && vars.RUNNERS == 'blacksmith' && 'blacksmith-2vcpu-ubuntu-2604-arm' || 'ubuntu-26.04-arm' }}
     steps:
       - name: Check out repository
+        if: ${{ github.repository == 'vacanza/holidays' && vars.RUNNERS == 'blacksmith' }}
+        uses: useblacksmith/checkout@75c49b6ed30ce59336e9252425796cfcfac155f8  # v1.8.3
+        with:
+          persist-credentials: false
+
+      - name: Check out repository
+        if: ${{ github.repository != 'vacanza/holidays' || vars.RUNNERS != 'blacksmith' }}
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
 
       - name: Install uv
-        uses: astral-sh/setup-uv@bec219d24cd3e171d82865faccec33120bb574f4  # v10.1.0
+        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2  # v10.3.3
         with:
           python-version: ${{ env.DEFAULT_PYTHON_VERSION }}
           version-file: uv.lock
@@ -57,7 +64,7 @@ jobs:
     permissions:
       id-token: write
       pages: write
-    runs-on: ubuntu-26.04-arm
+    runs-on: ${{ github.repository == 'vacanza/holidays' && vars.RUNNERS == 'blacksmith' && 'blacksmith-2vcpu-ubuntu-2604-arm' || 'ubuntu-26.04-arm' }}
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
