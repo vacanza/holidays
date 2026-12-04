@@ -23,6 +23,8 @@ from holidays.observed_holiday_base import (
 class Aruba(ObservedHolidayBase, ChristianHolidays, InternationalHolidays):
     """Aruba holidays.
 
+    Can also be loaded as Netherlands (`NL`) subdivision `AW`.
+
     References:
         * [AB 2013 no. 14](https://web.archive.org/web/20250212184919/https://cuatro.sim-cdn.nl/arubaoverheid2858bd/uploads/ab2013no.14_0.pdf?cb=WDbZKYCl)
         * [Holidays List (English)]( https://web.archive.org/web/20230808172049/https://www.government.aw/information-public-services/hiring-people_47940/item/holidays_43823.html)

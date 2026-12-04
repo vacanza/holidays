@@ -12,8 +12,11 @@
 
 from unittest import TestCase
 
-from holidays.constants import OPTIONAL, PUBLIC, SCHOOL, UNOFFICIAL
+from holidays.constants import HALF_DAY, OPTIONAL, PUBLIC, SCHOOL, UNOFFICIAL
+from holidays.countries.aruba import Aruba
+from holidays.countries.curacao import Curacao
 from holidays.countries.netherlands import Netherlands
+from holidays.utils import country_holidays
 from tests.common import CommonCountryTests
 
 
@@ -27,9 +30,10 @@ class TestNetherlands(CommonCountryTests, TestCase):
     def test_no_holidays(self):
         super().test_no_holidays()
 
+        self.assertNoHolidays(Netherlands(categories=HALF_DAY, years=self.full_range))
         self.assertNoHolidays(Netherlands(categories=OPTIONAL, years=range(self.start_year, 1982)))
-
         self.assertNoHolidays(Netherlands(categories=SCHOOL, years=self.full_range))
+
         for subdiv in Netherlands.subdivisions:
             self.assertNoHolidays(
                 Netherlands(
@@ -38,6 +42,19 @@ class TestNetherlands(CommonCountryTests, TestCase):
                     years=(*range(self.start_year, 2014), *range(2031, self.end_year)),
                 )
             )
+
+        for subdiv in ("AW", "Midden", "Noord", "Zuid"):
+            self.assertNoHolidays(
+                Netherlands(subdiv=subdiv, categories=HALF_DAY, years=self.full_range)
+            )
+
+        self.assertNoHolidays(
+            Netherlands(subdiv="AW", years=1954),
+            Netherlands(subdiv="AW", categories=(OPTIONAL, SCHOOL, UNOFFICIAL), years=2022),
+            Netherlands(subdiv="CW", years=1954),
+            Netherlands(subdiv="CW", categories=(OPTIONAL, SCHOOL, UNOFFICIAL), years=2022),
+            Netherlands(subdiv="CW", categories=HALF_DAY, years=range(1955, 2010)),
+        )
 
     def test_new_years_day(self):
         self.assertHolidayName("Nieuwjaarsdag", (f"{year}-01-01" for year in self.full_range))
@@ -637,8 +654,9 @@ class TestNetherlands(CommonCountryTests, TestCase):
     def test_school_christmas_break(self):
         name = "Kerstvakantie"
         self.assertNoHolidayName(name)
-        # Nationwide, so the dates are the same in every region.
-        for holidays in self.subdiv_school_holidays.values():
+        # Nationwide across European Netherlands regions.
+        for region in ("Midden", "Noord", "Zuid"):
+            holidays = self.subdiv_school_holidays[region]
             self.assertHolidayName(
                 name,
                 holidays,
@@ -702,8 +720,9 @@ class TestNetherlands(CommonCountryTests, TestCase):
     def test_school_may_break(self):
         name = "Meivakantie"
         self.assertNoHolidayName(name)
-        # Nationwide, so the dates are the same in every region.
-        for holidays in self.subdiv_school_holidays.values():
+        # Nationwide across European Netherlands regions.
+        for region in ("Midden", "Noord", "Zuid"):
+            holidays = self.subdiv_school_holidays[region]
             self.assertHolidayName(
                 name,
                 holidays,
@@ -797,13 +816,143 @@ class TestNetherlands(CommonCountryTests, TestCase):
         self.assertNoHolidayName(name)
         self.assertUnofficialHolidayName(name, (f"{year}-12-31" for year in self.full_range))
 
+    def test_subdiv_aruba(self):
+        years = range(1955, self.end_year)
+        for observed in (True, False):
+            self.assertEqual(
+                dict(Netherlands(subdiv="AW", years=years, observed=observed, language="en_US")),
+                dict(Aruba(years=years, observed=observed, language="en_US")),
+            )
+
+        self.assertEqual(
+            dict(country_holidays("NL", subdiv="AW", years=2023)),
+            dict(country_holidays("AW", years=2023)),
+        )
+        self.assertEqual(
+            dict(Netherlands(subdiv="Aruba", years=years, language="nl")),
+            dict(Aruba(years=years, language="nl")),
+        )
+
+        # Native language (pap_AW) and all supported AW translations work via NL(subdiv="AW").
+        for lang, expected_jan_25 in (
+            ("pap_AW", "Dia di Betico"),
+            ("nl", "Beticodag"),
+            ("en_US", "Betico Day"),
+            ("uk", "День Бетіко"),
+        ):
+            self.assertEqual(
+                Netherlands(subdiv="AW", years=2023, language=lang)["2023-01-25"],
+                expected_jan_25,
+            )
+
+        # Mainland Netherlands holidays must not leak into Aruba.
+        nl_aw_all = Netherlands(
+            subdiv="AW",
+            years=2025,
+            categories=Netherlands.supported_categories,
+            language="nl",
+        )
+        self.assertEqual(dict(nl_aw_all), dict(Aruba(years=2025, language="nl")))
+        self.assertNoHoliday(
+            nl_aw_all,
+            "2025-05-04",
+            "2025-05-05",
+            "2025-06-08",
+            "2025-06-09",
+            "2025-12-05",
+            "2025-12-31",
+        )
+
+        # Lazy year expansion and dynamic attribute updates.
+        nl_aw_lazy = Netherlands(subdiv="AW", language="en_US")
+        self.assertIn("1955-01-01", nl_aw_lazy)
+        self.assertIn("2022-05-02", nl_aw_lazy)
+        self.assertNotIn("1954-01-01", nl_aw_lazy)
+        nl_aw_lazy.observed = False
+        self.assertIn("2022-05-01", nl_aw_lazy)
+        self.assertNotIn("2022-05-02", nl_aw_lazy)
+
+    def test_subdiv_curacao(self):
+        years = range(1955, self.end_year)
+        for observed in (True, False):
+            for categories in (PUBLIC, HALF_DAY, (PUBLIC, HALF_DAY)):
+                self.assertEqual(
+                    dict(
+                        Netherlands(
+                            subdiv="CW",
+                            years=years,
+                            observed=observed,
+                            categories=categories,
+                            language="en_US",
+                        )
+                    ),
+                    dict(
+                        Curacao(
+                            years=years,
+                            observed=observed,
+                            categories=categories,
+                            language="en_US",
+                        )
+                    ),
+                )
+
+        self.assertEqual(
+            dict(country_holidays("NL", subdiv="CW", years=2023)),
+            dict(country_holidays("CW", years=2023)),
+        )
+        for alias in ("Curaçao", "Curacao"):
+            self.assertEqual(
+                dict(Netherlands(subdiv=alias, years=years, categories=(PUBLIC, HALF_DAY))),
+                dict(Curacao(years=years, categories=(PUBLIC, HALF_DAY))),
+            )
+
+        # Native language (pap_CW) and all supported CW translations work via NL(subdiv="CW").
+        for lang, expected_oct_10 in (
+            ("pap_CW", "Dia di Pais Kòrsou"),
+            ("nl", "Dag van Land Curaçao"),
+            ("en_US", "Curaçao Day"),
+            ("uk", "День Кюрасао"),
+        ):
+            self.assertEqual(
+                Netherlands(subdiv="CW", years=2023, language=lang)["2023-10-10"],
+                expected_oct_10,
+            )
+
+        # Historical rules and mainland isolation.
+        nl_cw_all = Netherlands(
+            subdiv="CW",
+            years=(2009, 2010, 2025),
+            categories=Netherlands.supported_categories,
+            language="nl",
+        )
+        self.assertEqual(
+            dict(nl_cw_all),
+            dict(Curacao(years=(2009, 2010, 2025), categories=(HALF_DAY, PUBLIC), language="nl")),
+        )
+        self.assertIn("2009-05-31", nl_cw_all)  # Domingo di Pentekòstès (<= 2009).
+        self.assertIn("2009-12-15", nl_cw_all)  # Dia di Reino (2008-2009).
+        self.assertIn("2010-10-10", nl_cw_all)  # Dia di Pais Kòrsou (>= 2010).
+        self.assertIn("2010-12-31", nl_cw_all)  # Vispu di Aña Nobo (HALF_DAY >= 2010).
+        self.assertNoHoliday(
+            nl_cw_all,
+            "2025-05-04",
+            "2025-05-05",
+            "2025-06-08",
+            "2025-06-09",
+            "2025-12-05",
+        )
+
     def test_l10n_default(self):
         self.assertLocalizedHolidays(
             ("2022-01-01", "Nieuwjaarsdag"),
+            ("2022-01-25", "Beticodag"),
+            ("2022-02-28", "Carnavalsmaandag; De maandag na de Grote Karnaval"),
+            ("2022-03-18", "Nationale vlag en volkslied"),
             ("2022-04-15", "Goede vrijdag"),
-            ("2022-04-17", "Eerste paasdag"),
+            ("2022-04-17", "Eerste paasdag; Paasdag"),
             ("2022-04-18", "Tweede paasdag"),
             ("2022-04-27", "Koningsdag"),
+            ("2022-05-02", "Dag van de Arbeid"),
             ("2022-05-04", "Dodenherdenking"),
             ("2022-05-05", "Bevrijdingsdag"),
             ("2022-05-08", "Moederdag"),
@@ -811,21 +960,27 @@ class TestNetherlands(CommonCountryTests, TestCase):
             ("2022-06-05", "Eerste pinksterdag"),
             ("2022-06-06", "Tweede pinksterdag"),
             ("2022-06-19", "Vaderdag"),
+            ("2022-07-02", "Nationale vlag en volkslied"),
+            ("2022-10-10", "Dag van Land Curaçao"),
             ("2022-12-05", "Sinterklaasavond"),
             ("2022-12-25", "Eerste kerstdag"),
             ("2022-12-26", "Tweede kerstdag"),
-            ("2022-12-31", "Oudejaarsdag"),
-            categories=(OPTIONAL, PUBLIC, UNOFFICIAL),
+            ("2022-12-31", "Oudejaarsavond; Oudejaarsdag"),
+            categories=(HALF_DAY, OPTIONAL, PUBLIC, UNOFFICIAL),
         )
 
     def test_l10n_en_us(self):
         self.assertLocalizedHolidays(
             "en_US",
             ("2022-01-01", "New Year's Day"),
+            ("2022-01-25", "Betico Day"),
+            ("2022-02-28", "Carnival Monday"),
+            ("2022-03-18", "National Anthem and Flag Day"),
             ("2022-04-15", "Good Friday"),
             ("2022-04-17", "Easter Sunday"),
             ("2022-04-18", "Easter Monday"),
             ("2022-04-27", "King's Day"),
+            ("2022-05-02", "Labor Day"),
             ("2022-05-04", "Remembrance of the Dead"),
             ("2022-05-05", "Liberation Day"),
             ("2022-05-08", "Mother's Day"),
@@ -833,65 +988,99 @@ class TestNetherlands(CommonCountryTests, TestCase):
             ("2022-06-05", "Pentecost"),
             ("2022-06-06", "Pentecost Monday"),
             ("2022-06-19", "Father's Day"),
+            ("2022-07-02", "National Anthem and Flag Day"),
+            ("2022-10-10", "Curaçao Day"),
             ("2022-12-05", "Saint Nicholas' Eve"),
             ("2022-12-25", "Christmas Day"),
             ("2022-12-26", "Second Day of Christmas"),
             ("2022-12-31", "New Year's Eve"),
-            categories=(OPTIONAL, PUBLIC, UNOFFICIAL),
+            categories=(HALF_DAY, OPTIONAL, PUBLIC, UNOFFICIAL),
         )
 
     def test_l10n_fy(self):
         self.assertLocalizedHolidays(
             "fy",
-            ("2022-01-01", "Nijjiersdei"),
-            ("2022-04-15", "Goedfreed"),
-            ("2022-04-17", "Peaskesnein"),
-            ("2022-04-18", "Peaskemoandei"),
-            ("2022-04-27", "Keningsdei"),
+            ("2022-01-01", "Aña Nobo; Nijjiersdei"),
+            ("2022-01-25", "Dia di Betico"),
+            ("2022-02-28", "Dialuna despues di Carnaval Grandi"),
+            ("2022-03-18", "Dia di Himno y Bandera"),
+            ("2022-04-15", "Bierna Santo; Bièrnèsantu; Goedfreed"),
+            ("2022-04-17", "Pasku di Resurekshon; Peaskesnein"),
+            (
+                "2022-04-18",
+                "Di dos dia di Pasco di Resureccion; "
+                "Di dos dia di Pasku di Resurekshon; Peaskemoandei",
+            ),
+            ("2022-04-27", "Dia di Rey; Keningsdei"),
+            ("2022-05-02", "Dia di Obrero"),
             ("2022-05-04", "Deadebetinking"),
             ("2022-05-05", "Befrijingsdei"),
             ("2022-05-08", "Memmedei"),
-            ("2022-05-26", "Himelfeartsdei"),
+            ("2022-05-26", "Dia di Asenshon; Dia di Asuncion; Himelfeartsdei"),
             ("2022-06-05", "Pinkstersnein"),
             ("2022-06-06", "Pinkstermoandei"),
             ("2022-06-19", "Heitedei"),
+            ("2022-07-02", "Dia di Himno i Bandera"),
+            ("2022-10-10", "Dia di Pais Kòrsou"),
             ("2022-12-05", "Sinteklaasjûn"),
-            ("2022-12-25", "Eerste Krystdei"),
-            ("2022-12-26", "Twadde Krystdei"),
-            ("2022-12-31", "Aldjiersdei"),
-            categories=(OPTIONAL, PUBLIC, UNOFFICIAL),
+            ("2022-12-25", "Eerste Krystdei; Pasco di Nacemento; Pasku di Nasementu"),
+            (
+                "2022-12-26",
+                "Di dos dia di Pasco di Nacemento; "
+                "Di dos dia di Pasku di Nasementu; Twadde Krystdei",
+            ),
+            ("2022-12-31", "Aldjiersdei; Vispu di Aña Nobo"),
+            categories=(HALF_DAY, OPTIONAL, PUBLIC, UNOFFICIAL),
         )
 
     def test_l10n_th(self):
         self.assertLocalizedHolidays(
             "th",
-            ("2022-01-01", "วันขึ้นปีใหม่"),
-            ("2022-04-15", "วันศุกร์ประเสริฐ"),
-            ("2022-04-17", "วันอาทิตย์อีสเตอร์"),
-            ("2022-04-18", "วันจันทร์อีสเตอร์"),
-            ("2022-04-27", "วันเฉลิมพระชนมพรรษาสมเด็จพระราชาธิบดี"),
+            ("2022-01-01", "Aña Nobo; วันขึ้นปีใหม่"),
+            ("2022-01-25", "Dia di Betico"),
+            ("2022-02-28", "Dialuna despues di Carnaval Grandi"),
+            ("2022-03-18", "Dia di Himno y Bandera"),
+            ("2022-04-15", "Bierna Santo; Bièrnèsantu; วันศุกร์ประเสริฐ"),
+            ("2022-04-17", "Pasku di Resurekshon; วันอาทิตย์อีสเตอร์"),
+            (
+                "2022-04-18",
+                "Di dos dia di Pasco di Resureccion; "
+                "Di dos dia di Pasku di Resurekshon; วันจันทร์อีสเตอร์",
+            ),
+            ("2022-04-27", "Dia di Rey; วันเฉลิมพระชนมพรรษาสมเด็จพระราชาธิบดี"),
+            ("2022-05-02", "Dia di Obrero"),
             ("2022-05-04", "วันรำลึกแห่งชาติ"),
             ("2022-05-05", "วันประกาศอิสรภาพ"),
             ("2022-05-08", "วันแม่"),
-            ("2022-05-26", "วันสมโภชพระเยซูเจ้าเสด็จขึ้นสวรรค์"),
+            ("2022-05-26", "Dia di Asenshon; Dia di Asuncion; วันสมโภชพระเยซูเจ้าเสด็จขึ้นสวรรค์"),
             ("2022-06-05", "วันสมโภชพระจิตเจ้า"),
             ("2022-06-06", "วันจันทร์หลังวันสมโภชพระจิตเจ้า"),
             ("2022-06-19", "วันพ่อ"),
+            ("2022-07-02", "Dia di Himno i Bandera"),
+            ("2022-10-10", "Dia di Pais Kòrsou"),
             ("2022-12-05", "วันก่อนวันนักบุญนิโคลัส"),
-            ("2022-12-25", "วันคริสต์มาสวันแรก"),
-            ("2022-12-26", "วันคริสต์มาสวันที่สอง"),
-            ("2022-12-31", "วันสิ้นปี"),
-            categories=(OPTIONAL, PUBLIC, UNOFFICIAL),
+            ("2022-12-25", "Pasco di Nacemento; Pasku di Nasementu; วันคริสต์มาสวันแรก"),
+            (
+                "2022-12-26",
+                "Di dos dia di Pasco di Nacemento; "
+                "Di dos dia di Pasku di Nasementu; วันคริสต์มาสวันที่สอง",
+            ),
+            ("2022-12-31", "Vispu di Aña Nobo; วันสิ้นปี"),
+            categories=(HALF_DAY, OPTIONAL, PUBLIC, UNOFFICIAL),
         )
 
     def test_l10n_uk(self):
         self.assertLocalizedHolidays(
             "uk",
             ("2022-01-01", "Новий рік"),
+            ("2022-01-25", "День Бетіко"),
+            ("2022-02-28", "Карнавальний понеділок"),
+            ("2022-03-18", "День державного гімну та прапора"),
             ("2022-04-15", "Страсна пʼятниця"),
             ("2022-04-17", "Великдень"),
             ("2022-04-18", "Великодній понеділок"),
             ("2022-04-27", "День короля"),
+            ("2022-05-02", "День праці"),
             ("2022-05-04", "День памʼяті загиблих"),
             ("2022-05-05", "День визволення"),
             ("2022-05-08", "День матері"),
@@ -899,11 +1088,13 @@ class TestNetherlands(CommonCountryTests, TestCase):
             ("2022-06-05", "Пʼятидесятниця"),
             ("2022-06-06", "Другий день Пʼятидесятниці"),
             ("2022-06-19", "День батька"),
+            ("2022-07-02", "День державного гімну та прапора"),
+            ("2022-10-10", "День Кюрасао"),
             ("2022-12-05", "Переддень Дня святого Миколая"),
             ("2022-12-25", "Різдво Христове"),
             ("2022-12-26", "Другий день Різдва"),
             ("2022-12-31", "Переддень Нового року"),
-            categories=(OPTIONAL, PUBLIC, UNOFFICIAL),
+            categories=(HALF_DAY, OPTIONAL, PUBLIC, UNOFFICIAL),
         )
 
     def _assert_school_l10n(self, language, *expected):

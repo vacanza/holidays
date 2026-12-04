@@ -13,7 +13,7 @@
 from datetime import date
 
 from holidays.calendars.gregorian import JAN, SAT, _get_nth_weekday_from, _timedelta
-from holidays.constants import OPTIONAL, PUBLIC, SCHOOL, UNOFFICIAL
+from holidays.constants import HALF_DAY, OPTIONAL, PUBLIC, SCHOOL, UNOFFICIAL
 from holidays.groups import ChristianHolidays, InternationalHolidays
 from holidays.helpers import tr
 from holidays.observed_holiday_base import ObservedHolidayBase, SUN_TO_PREV_SAT, SUN_TO_NEXT_MON
@@ -44,20 +44,29 @@ class Netherlands(ObservedHolidayBase, ChristianHolidays, InternationalHolidays)
             * [Vaststellen data schoolvakanties](https://web.archive.org/web/20260913180011/https://www.rijksoverheid.nl/themas/onderwijs/schoolvakanties/vaststellen-data-schoolvakanties)
             * [Regio-indeling](https://web.archive.org/web/20261012093116/https://www.rijksoverheid.nl/themas/onderwijs/schoolvakanties/regios-schoolvakantie)
 
-    Subdivisions are the three regions the Ministry of Education spreads the `SCHOOL` holidays
-    over. The Christmas, May and Summer Breaks are binding; the Autumn and Spring Breaks are
-    advisory dates schools may depart from. Every break runs from the Saturday before its first
-    ISO week through the Sunday that ends its last one.
+    Subdivisions include the constituent countries Aruba (`AW`) and Curaçao (`CW`), as well as
+    the three regions the Ministry of Education spreads the `SCHOOL` holidays over (`Midden`,
+    `Noord`, `Zuid`). The Christmas, May and Summer Breaks are binding; the Autumn and Spring
+    Breaks are advisory dates schools may depart from. Every break runs from the Saturday before
+    its first ISO week through the Sunday that ends its last one.
     """
 
     country = "NL"
     default_language = "nl"
     subdivisions = (
+        "AW",  # Aruba.
+        "CW",  # Curaçao.
+        # School regions.
         "Midden",  # Central region.
         "Noord",  # Northern region.
         "Zuid",  # Southern region.
     )
-    supported_categories = (OPTIONAL, PUBLIC, SCHOOL, UNOFFICIAL)
+    subdivisions_aliases = {
+        "Aruba": "AW",
+        "Curaçao": "CW",
+        "Curacao": "CW",
+    }
+    supported_categories = (HALF_DAY, OPTIONAL, PUBLIC, SCHOOL, UNOFFICIAL)
     supported_languages = ("en_US", "fy", "nl", "th", "uk")
     # Algemene termijnenwet (Atw) entered into force on April 1st, 1965.
     start_year = 1966
@@ -136,6 +145,32 @@ class Netherlands(ObservedHolidayBase, ChristianHolidays, InternationalHolidays)
         self._add_multiday_holiday(
             date.fromisocalendar(self._year, week - 1, 6), 7 * weeks + 2, name=name
         )
+
+    def _populate(self, year: int) -> None:
+        if self._normalized_subdiv in {"AW", "CW"}:
+            # Delegate AW and CW directly to their standalone country entities so they keep
+            # their own start_year (1955), observed rules, categories, and translations without
+            # introducing mainland Netherlands holidays.
+            from holidays.countries.aruba import Aruba
+            from holidays.countries.curacao import Curacao
+
+            subdiv_entities: dict[str, type[ObservedHolidayBase]] = {
+                "AW": Aruba,
+                "CW": Curacao,
+            }
+            entity_cls = subdiv_entities[self._normalized_subdiv]
+            if categories := self.categories & set(entity_cls.supported_categories):
+                for dt, name in entity_cls(
+                    years=year,
+                    expand=False,
+                    observed=self.observed,
+                    language=self.language,
+                    categories=categories,
+                ).items():
+                    self[dt] = name
+            return None
+
+        super()._populate(year)
 
     def _populate_public_holidays(self):
         # New Year's Day.

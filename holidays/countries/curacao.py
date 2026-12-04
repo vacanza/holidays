@@ -24,6 +24,8 @@ from holidays.observed_holiday_base import (
 class Curacao(ObservedHolidayBase, ChristianHolidays, InternationalHolidays):
     """Curaçao holidays.
 
+    Can also be loaded as Netherlands (`NL`) subdivision `CW`.
+
     References:
         * [Arbeidsregeling 2000](https://web.archive.org/web/20250625071823/https://lokaleregelgeving.overheid.nl/CVDR10375)
         * [Landbesluit no. 22/2060](https://web.archive.org/web/20240629135453/https://gobiernu.cw/wp-content/uploads/2022/12/123.-GT-Lb.Arebeidsregeling-2000-4.pdf)

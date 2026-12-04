@@ -257,7 +257,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <tr>
 <td>Aruba</td>
 <td>AW</td>
-<td></td>
+<td>Can also be loaded as country NL, subdivision AW</td>
 <td>en_US, nl, <strong>pap_AW</strong>, uk</td>
 <td></td>
 </tr>
@@ -565,7 +565,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <tr>
 <td>Curaçao</td>
 <td>CW</td>
-<td></td>
+<td>Can also be loaded as country NL, subdivision CW</td>
 <td>en_US, nl, <strong>pap_CW</strong>, uk</td>
 <td>HALF_DAY</td>
 </tr>
@@ -1258,9 +1258,9 @@ any) in brackets, available languages and additional holiday categories. All cou
 <tr>
 <td>Netherlands</td>
 <td>NL</td>
-<td>Regions: Midden, Noord, Zuid</td>
+<td>Countries: AW (Aruba), CW (Curaçao, Curacao); Regions: Midden, Noord, Zuid</td>
 <td>en_US, fy, <strong>nl</strong>, th, uk</td>
-<td>OPTIONAL, SCHOOL, UNOFFICIAL</td>
+<td>HALF_DAY, OPTIONAL, SCHOOL, UNOFFICIAL</td>
 </tr>
 <tr>
 <td>New Caledonia</td>
