@@ -685,7 +685,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Faroe Islands</td>
 <td>FO</td>
 <td></td>
-<td>da, en_US, <strong>fo</strong>, is, no, sv</td>
+<td>da, en_US, <strong>fo</strong>, is, no, sv, uk</td>
 <td>HALF_DAY</td>
 </tr>
 <tr>
