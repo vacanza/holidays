@@ -147,7 +147,7 @@ class Fiji(
             rule=SAT_SUN_TO_NEXT_MON_TUE,
         )
 
-        # Prophet Mohammed's Birthday.
+        # Prophet's Birthday.
         for dt in self._add_mawlid_day(tr("Prophet Mohammed's Birthday")):
             self._add_observed(dt)
 

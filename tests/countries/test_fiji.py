@@ -380,7 +380,7 @@ class TestFiji(CommonCountryTests, TestCase):
             ("2026-04-06", "Easter Monday"),
             ("2026-05-15", "Girmit Day"),
             ("2026-05-29", "Ratu Sir Lala Sukuna Day"),
-            ("2026-08-24", "Prophet Mohammed's Birthday"),
+            ("2026-08-24", "Prophet's Birthday"),
             ("2026-09-07", "Constitution Day"),
             ("2026-10-10", "Fiji Day"),
             ("2026-10-12", "Fiji Day (observed)"),
