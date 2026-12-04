@@ -116,6 +116,7 @@ class UnitedStates(
         * Northern Mariana Islands (subdivision MP):
             * <https://web.archive.org/web/20240727045236/https://governor.gov.mp/archived-news/executive-actions-archive/memorandum-2022-legal-holidays/>
             * <https://web.archive.org/web/20250429140158/https://governor.gov.mp/archived-news/executive-actions-archive/memorandum-2022-legal-holidays/>
+            * [2022 Runoff Election Day](https://web.archive.org/web/20251006174500/https://governor.gov.mp/archived-news/memo-runoff-election-day-holiday/)
         * Alaska:
             * [Proclamation 3269 - Admission of the State of Alaska Into the Union](https://web.archive.org/web/20250613173049/https://www.presidency.ucsb.edu/documents/proclamation-3269-admission-the-state-alaska-into-the-union)
             * [Alaska Statutes, Sec. 44.12.010](https://web.archive.org/web/20251014215648/https://www.akleg.gov/basis/statutes.asp#44.12.010)
@@ -1765,6 +1766,11 @@ class UnitedStatesStaticHolidays(StaticHolidays):
             (DEC, 24, christmas_eve_name),
             (DEC, 26, day_after_christmas_name),
         ),
+    }
+
+    special_mp_public_holidays = {
+        # Election Day.
+        2022: (NOV, 25, tr("Election Day")),
     }
 
     # Pre-1953 Inauguration Day observances.

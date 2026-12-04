@@ -45,7 +45,7 @@ msgstr "ईद-उल-फितर"
 
 #. Eid al-Adha.
 msgid "عيد الأضحى"
-msgstr "ईद-उल-अज़हा"
+msgstr "ईद-उल-ज़ुहा"
 
 #. New Year's Day.
 msgid "رأس السنة الميلادية"
