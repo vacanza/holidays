@@ -14,10 +14,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.110\n"
+"Project-Id-Version: Holidays 0.111\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2026-11-28 09:30+0530\n"
-"PO-Revision-Date: 2026-11-30 12:19+0530\n"
+"PO-Revision-Date: 2026-12-04 22:29+0530\n"
 "Last-Translator: Yash Goyal <yg364550@gmail.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: ms_MY\n"
@@ -33,4 +33,16 @@ msgstr ""
 
 #. Day of Installation of the 13th Yang di-Pertuan Agong.
 msgid "Hari Pertabalan Yang di-Pertuan Agong ke-13"
+msgstr ""
+
+#. Additional holiday.
+msgid "Cuti Peristiwa"
+msgstr ""
+
+#. Eid al-Fitr.
+msgid "Hari Raya Puasa"
+msgstr ""
+
+#. Day of Installation of the 14th Yang di-Pertuan Agong.
+msgid "Hari Pertabalan Yang di-Pertuan Agong ke-14"
 msgstr ""

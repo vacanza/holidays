@@ -10,7 +10,7 @@
 #  Website: https://github.com/vacanza/holidays
 #  License: MIT (see LICENSE file)
 
-from holidays.calendars.gregorian import APR
+from holidays.calendars.gregorian import JAN, FEB, APR, AUG, DEC
 from holidays.constants import PUBLIC
 from holidays.countries.malaysia import Malaysia
 from holidays.groups import StaticHolidays
@@ -65,9 +65,21 @@ class BursaMalaysia(ChildEntity, Malaysia):
         StaticHolidays.__init__(self, BursaMalaysiaStaticHolidays)
         super().__init__(*args, **kwargs)
 
+    def _add_mawlid_day(self, name):
+        if self._year == 2011:
+            return {self._add_holiday_feb_15(name)}
+
+        return super()._add_mawlid_day(name)
+
     def _add_thaipusam(self, name):
-        if self._year == 2008:
-            return self._add_holiday_jan_23(name)
+        thaipusam_dates = {
+            2006: (FEB, 11),
+            2007: (FEB, 1),
+            2008: (JAN, 23),
+            2010: (JAN, 30),
+        }
+        if dt := thaipusam_dates.get(self._year):
+            return self._add_holiday(name, dt)
 
         return super()._add_thaipusam(name)
 
@@ -96,4 +108,10 @@ class BursaMalaysiaStaticHolidays:
     special_public_holidays = {
         # Day of Installation of the 13th Yang di-Pertuan Agong.
         2007: (APR, 26, tr("Hari Pertabalan Yang di-Pertuan Agong ke-13")),
+        # Additional holiday.
+        2010: (DEC, 31, tr("Cuti Peristiwa")),
+        # Eid al-Fitr.
+        2011: (AUG, 30, tr("Hari Raya Puasa")),
+        # Day of Installation of the 14th Yang di-Pertuan Agong.
+        2012: (APR, 11, tr("Hari Pertabalan Yang di-Pertuan Agong ke-14")),
     }
