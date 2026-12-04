@@ -1184,7 +1184,7 @@ class India(
             # Mahalaya Amavasye.
             self._add_pitra_moksh_amavasya(tr("Mahalaya"))
 
-        if self._year >= 2011 and self._year != 2016:
+        if self._year >= 2010 and self._year != 2016:
             # Maharshi Valmiki's Birthday.
             self._add_maharshi_valmiki_jayanti(tr("Maharshi Valmiki's Jayanti"))
 

@@ -209,7 +209,7 @@ class _HinduLunisolar:
         2035: (FEB, 12),
     }
 
-    # https://web.archive.org/web/20250720000000*/http://hindupad.com/basava-jayanti/
+    # https://web.archive.org/web/20250720124727/http://hindupad.com/basava-jayanti/
     BASAVA_JAYANTI_DATES = {
         2001: (APR, 26),
         2002: (MAY, 15),
@@ -1439,7 +1439,7 @@ class _HinduLunisolar:
         2035: (JUN, 20),
     }
 
-    # https://web.archive.org/web/20260000000000*/https://publicholidays.in/kanakadasa-jayanti/
+    # https://web.archive.org/web/20251115222349/https://publicholidays.in/kanakadasa-jayanti/
     KANAKADASA_JAYANTHI_DATES = {
         2008: (NOV, 15),
         2009: (NOV, 5),
@@ -1461,13 +1461,13 @@ class _HinduLunisolar:
         2025: (NOV, 8),
         2026: (NOV, 27),
         2027: (NOV, 16),
-        2028: (NOV, 5),
+        2028: (NOV, 6),
         2029: (NOV, 24),
         2030: (NOV, 13),
-        2031: (DEC, 1),
+        2031: (NOV, 2),
         2032: (NOV, 20),
         2033: (NOV, 9),
-        2034: (NOV, 29),
+        2034: (NOV, 28),
         2035: (NOV, 18),
     }
 
