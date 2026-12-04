@@ -144,7 +144,10 @@ function holidayDownloads() {
 
         // Update Preview Data
         async updatePreview() {
-            if (!this.selectedEntity) return (this.previewYears = []);
+            if (!this.selectedEntity) {
+                this.previewYears = [];
+                return this.previewYears;
+            }
 
             // Abort previous requests if a new one is triggered
             if (this.abortController) {
