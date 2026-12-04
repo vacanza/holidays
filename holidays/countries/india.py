@@ -1503,9 +1503,8 @@ class India(
         # Ganesh Chaturthi.
         self._add_ganesh_chaturthi(tr("Ganesh Chaturthi"))
 
-        if self._year >= 2011 and self._year != 2016:
-            # Maharshi Valmiki's Birthday.
-            self._add_maharshi_valmiki_jayanti(tr("Maharshi Valmiki's Jayanti"))
+        # Maharshi Valmiki's Birthday.
+        self._add_maharshi_valmiki_jayanti(tr("Maharshi Valmiki's Jayanti"))
 
         # Govardhan Puja.
         self._add_govardhan_puja(tr("Govardhan Puja"))
