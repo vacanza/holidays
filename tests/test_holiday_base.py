@@ -165,8 +165,8 @@ class MarketStub2(EntityStub):
 
 class TestArgs(TestCase):
     def test_categories(self):
-        self.assertEqual({PUBLIC}, CountryStub1(categories=PUBLIC).categories)
-        self.assertEqual({PUBLIC, SCHOOL}, CountryStub1(categories=(PUBLIC, SCHOOL)).categories)
+        self.assertEqual(CountryStub1(categories=PUBLIC).categories, {PUBLIC})
+        self.assertEqual(CountryStub1(categories=(PUBLIC, SCHOOL)).categories, {PUBLIC, SCHOOL})
 
         self.assertRaises(ValueError, lambda: CountryStub1(categories=OPTIONAL))
         self.assertRaises(ValueError, lambda: CountryStub1(categories="UNSUPPORTED"))
