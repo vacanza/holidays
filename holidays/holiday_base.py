@@ -22,7 +22,7 @@ from datetime import UTC, date, datetime, timedelta
 from functools import cached_property
 from gettext import gettext, translation
 from pathlib import Path
-from typing import Any, Literal, Union, cast
+from typing import Any, Literal, cast
 
 from dateutil.parser import parse
 
@@ -317,9 +317,7 @@ class HolidayBase(dict[date, str]):
 
         self._initialized = True
 
-    def __add__(
-        self, other: Union[int, "HolidayBase", "HolidaySum"]
-    ) -> "HolidayBase | HolidaySum":
+    def __add__(self, other: "int | HolidayBase | HolidaySum") -> "HolidayBase | HolidaySum":
         """Add another holidays object creating a
         [`HolidaySum`][holidays.holiday_base.HolidaySum] object.
 
@@ -1368,9 +1366,7 @@ class HolidaySum(HolidayBase):
     years: set[int]
     """The years calculated."""
 
-    def __init__(
-        self, h1: Union[HolidayBase, "HolidaySum"], h2: Union[HolidayBase, "HolidaySum"]
-    ) -> None:
+    def __init__(self, h1: "HolidayBase | HolidaySum", h2: "HolidayBase | HolidaySum") -> None:
         """
         Args:
             h1:
