@@ -839,7 +839,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Guyana</td>
 <td>GY</td>
 <td></td>
-<td><strong>en_GY</strong>, en_US</td>
+<td><strong>en_GY</strong>, en_US, hi</td>
 <td></td>
 </tr>
 <tr>
@@ -1126,7 +1126,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Malta</td>
 <td>MT</td>
 <td></td>
-<td>ar, en_US, <strong>mt</strong></td>
+<td>ar, en_US, <strong>mt</strong>, uk</td>
 <td></td>
 </tr>
 <tr>
@@ -1168,7 +1168,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Mexico</td>
 <td>MX</td>
 <td></td>
-<td>en_US, <strong>es</strong>, uk</td>
+<td>en_US, <strong>es</strong>, hi, uk</td>
 <td></td>
 </tr>
 <tr>
@@ -1343,7 +1343,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Oman</td>
 <td>OM</td>
 <td></td>
-<td><strong>ar</strong>, en_US, ur_PK</td>
+<td><strong>ar</strong>, en_US, hi, ur_PK</td>
 <td></td>
 </tr>
 <tr>
@@ -1861,7 +1861,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Vatican City</td>
 <td>VA</td>
 <td></td>
-<td>en_US, <strong>it</strong>, th</td>
+<td>en_US, <strong>it</strong>, th, uk</td>
 <td></td>
 </tr>
 <tr>
