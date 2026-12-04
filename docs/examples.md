@@ -745,18 +745,15 @@ Pre-generated static iCalendar (`.ics`) and JSON holiday files are published in 
 
 The index page provides a searchable, sortable table covering supported countries,
 subdivisions, and financial markets across available languages and holiday categories
-(for years 2015–2035), with:
+for 2015-2035, including:
 
 - Direct `.ics` file download links
 - Direct `.json` file download links
-- `webcal://vacanza.github.io/holidays/downloads/ics/...` subscription links for calendar apps
-- Machine-readable `index.json` metadata alongside the generated assets
+- `webcal://` subscription links for calendar apps
+- Machine-readable `index.json` metadata
 
-To generate the static index and calendar assets locally into `site/downloads/ics/`:
-
-```shell
-make icalendar
-```
+For an interactive selector, see [Download Holiday Calendars](downloads.md), or use the
+`holidays-ics` CLI tool below to generate custom files.
 
 ## holidays-ics Tool
 
