@@ -11,7 +11,7 @@
 #  License: MIT (see LICENSE file)
 
 from holidays.calendars.gregorian import DEC, JAN, JUL, MAR, NOV, SEP
-from holidays.constants import HALF_DAY, HOLIDAY_NAME_DELIMITER, PUBLIC
+from holidays.constants import HALF_DAY, PUBLIC
 from holidays.countries.philippines import Philippines
 from holidays.groups import StaticHolidays
 from holidays.helpers import tr
@@ -61,37 +61,6 @@ class PhilippineStockExchange(Philippines):
             return None
 
         return super()._add_holiday(name, *args)
-
-    def _populate_public_holidays(self):
-        super()._populate_public_holidays()
-
-        if self._year > 2026:
-            # Eid'l Fitr and Eid'l Adha are only confirmed through 2026.
-            # Beyond that the dates are estimates, and the PSE only closes
-            # once they are proclaimed, so they are not closures here.
-            for eid_name, dates in (
-                # Eid'l Fitr.
-                (tr("Eid'l Fitr"), self._islamic_calendar.eid_al_fitr_dates(self._year)),
-                # Eid'l Adha.
-                (tr("Eid'l Adha"), self._islamic_calendar.eid_al_adha_dates(self._year)),
-            ):
-                for dt, _is_estimated in dates:
-                    # The Islamic calendar methods return dates spanning
-                    # the year boundary; only drop this year's dates, and
-                    # only when present (a weekend date was never added).
-                    if dt.year == self._year and dt in self:
-                        # Drop only the Eid name: pop() on its own would also
-                        # delete any other holiday on the same date (estimated
-                        # Eid'l Adha falls on Independence Day in 2057).
-                        estimated_eid_name = self.tr(self.estimated_label) % self.tr(eid_name)
-                        remaining_names = [
-                            holiday_name
-                            for holiday_name in self[dt].split(HOLIDAY_NAME_DELIMITER)
-                            if holiday_name not in (self.tr(eid_name), estimated_eid_name)
-                        ]
-                        self.pop(dt)
-                        for holiday_name in remaining_names:
-                            self._add_holiday(holiday_name, dt)
 
 
 class XPHS(PhilippineStockExchange):

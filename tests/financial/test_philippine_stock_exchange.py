@@ -58,19 +58,22 @@ class TestPhilippineStockExchange(CommonFinancialTests, TestCase):
         )
 
     def test_estimated_eid_on_independence_day(self):
-        # Estimated Eid'l Adha falls on Independence Day in 2057: the Eid
-        # name is dropped but Independence Day stays a closure.
+        # Estimated Eid'l Adha falls on Independence Day in 2057: both
+        # names stay on the date, the Eid one marked as estimated.
         holidays_2057 = PhilippineStockExchange(years=2057)
-        self.assertEqual(holidays_2057["2057-06-12"], "Independence Day")
+        self.assertEqual(holidays_2057["2057-06-12"], "Eid'l Adha (estimated); Independence Day")
 
     def test_edsa_people_power_revolution_anniversary(self):
         # A special working day: the market stays open.
         self.assertNoHoliday("2025-02-25", "2026-02-25", "2027-02-25")
 
-    def test_eid_dates_2027_not_proclaimed(self):
+    def test_eid_dates_2027_estimated(self):
         # Eid'l Fitr and Eid'l Adha for 2027 are not yet proclaimed, so the
-        # estimated dates are not closures.
-        self.assertNoHoliday("2027-03-09", "2027-05-16")
+        # estimated dates are listed with the estimated label, following
+        # the library's convention. The Adha date falls on a Sunday, so it
+        # is not a closure.
+        self.assertHolidayName("Eid'l Fitr (estimated)", "2027-03-09")
+        self.assertNoHoliday("2027-05-16")
 
     def test_2020(self):
         self.assertHolidaysInYear(
@@ -166,6 +169,7 @@ class TestPhilippineStockExchange(CommonFinancialTests, TestCase):
         self.assertHolidaysInYear(
             2027,
             ("2027-01-01", "New Year's Day"),
+            ("2027-03-09", "Eid'l Fitr (estimated)"),
             ("2027-03-25", "Maundy Thursday"),
             ("2027-03-26", "Good Friday"),
             ("2027-04-09", "Araw ng Kagitingan"),
