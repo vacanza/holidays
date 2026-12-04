@@ -14,7 +14,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.110\n"
+"Project-Id-Version: Holidays 0.111\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2026-10-08 21:26+0530\n"
 "PO-Revision-Date: 2026-10-08 21:57+0530\n"
@@ -34,7 +34,7 @@ msgstr "%s (अनुमानित)"
 
 #. Sultan's Accession Day.
 msgid "اليوم الوطني لتولي السلطان"
-msgstr "सुल्तान के राज्यारोहण का दिन"
+msgstr "सुल्तान का राज्यारोहण दिवस"
 
 #. Renaissance Day.
 msgid "يوم النهضة"
@@ -50,7 +50,7 @@ msgstr "इस्लामी नव वर्ष"
 
 #. Prophet's Birthday.
 msgid "مولد النبي"
-msgstr "पैगंबर का जन्मदिन"
+msgstr "मिलाद-उन-नबी"
 
 #. Isra' and Mi'raj.
 msgid "الإسراء والمعراج"
