@@ -116,7 +116,7 @@ DATE_TOKEN_RE = re.compile(
     re.VERBOSE,
 )
 KMK_SCHOOL_YEAR_RE = re.compile(r"(?P<start>\d{4})/(?P<end>\d{2,4})")
-PDF_FILENAME_YEAR_RE = re.compile(r"(?i)(?:fer)(?P<start>\d{2,4})[-_](?P<end>\d{2,4})\.pdf$")
+PDF_FILENAME_YEAR_RE = re.compile(r"(?i)fer(?P<start>\d{2,4})[-_](?P<end>\d{2,4})\.pdf$")
 NON_DATE_FOOTNOTE_RE = re.compile(r"(?<![\d.])\d++\)")
 DATE_DAY_MONTH_FOOTNOTE_RE = re.compile(r"(\d{1,2}\.\d{2})\.?\d+\)")
 SPACED_FOOTNOTE_RE = re.compile(r"(\d{1,2}\.\d{2}\.?)\s+\d+\)")
