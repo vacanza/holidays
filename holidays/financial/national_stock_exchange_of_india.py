@@ -65,7 +65,7 @@ class NationalStockExchangeOfIndia(
     default_language = "en_IN"
     # %s (estimated).
     estimated_label = tr("%s (estimated)")
-    supported_languages = ("bn", "en_IN", "en_US", "gu", "hi", "kn", "ml", "mr", "pa", "te")
+    supported_languages = ("bn", "en_IN", "en_US", "gu", "hi", "kn", "ml", "mr", "pa", "ta", "te")
     start_year = 2001
 
     def __init__(self, *args, islamic_show_estimated: bool = True, **kwargs):
@@ -265,9 +265,15 @@ class NationalStockExchangeOfIndiaIslamicHolidays(_CustomIslamicHolidays):
 
 
 class NationalStockExchangeOfIndiaStaticHolidays:
-    """National Stock Exchange of India (NSE) special holidays."""
+    """National Stock Exchange of India (NSE) special holidays.
+
+    References:
+        * [Municipal Corporation Election 2026](https://web.archive.org/web/20260521081539/https://nsearchives.nseindia.com/content/circulars/CMTR72260.pdf)
+    """
 
     special_public_holidays = {
         # New Year's Day.
         2010: (JAN, 1, tr("New Year")),
+        # Municipal Corporation Election.
+        2026: (JAN, 15, tr("Municipal Corporation Election")),
     }
