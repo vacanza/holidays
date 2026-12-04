@@ -62,5 +62,3 @@ msgstr "วันคริสต์มาสอีฟ"
 #. Last Day of the Year.
 msgid "Last Day of the Year"
 msgstr "วันสิ้นปี"
-
-

@@ -62,5 +62,3 @@ msgstr "Christmas Eve"
 #. Last Day of the Year.
 msgid "Last Day of the Year"
 msgstr "Last Day of the Year"
-
-

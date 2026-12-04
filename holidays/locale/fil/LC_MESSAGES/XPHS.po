@@ -62,5 +62,3 @@ msgstr "Bisperas ng Pasko"
 #. Last Day of the Year.
 msgid "Last Day of the Year"
 msgstr "Bisperas ng Bagong Taon"
-
-
