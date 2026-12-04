@@ -44,7 +44,7 @@ function holidayDownloads() {
         },
 
         // Formatting Helper Functions
-        formatLabel: (str) => str.charAt(0).toUpperCase() + str.slice(1).replace(/_/g, ' '),
+        formatLabel: (str) => str.charAt(0).toUpperCase() + str.slice(1).replaceAll('_', ' '),
         _getPath: function(cat, ext) {
             return `ics/${this.type}/${this.selectedEntity}/${this.selectedSubdiv}_${this.selectedLang}_${cat}.${ext}`;
         },
@@ -89,7 +89,7 @@ function holidayDownloads() {
         get filename() {
             if (!this.selectedEntity) return '';
 
-            const name = (this.activeData?.name || this.selectedEntity).replace(/ /g, '-');
+            const name = (this.activeData?.name || this.selectedEntity).replaceAll(' ', '-');
             const sub = this.selectedSubdiv !== 'ALL' ? this.selectedSubdiv : '';
             const cat = this.selectedCategory === 'ALL' ? 'all' : this.selectedCategory;
             const years = this.startYear !== this.endYear ? `${this.startYear}-${this.endYear}` : this.startYear;
