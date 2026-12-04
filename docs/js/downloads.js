@@ -32,6 +32,7 @@ function holidayDownloads() {
                     this.manifest = await localResponse.json();
                     this.fetchMode = 'local';
                 } catch (e) {
+                    // Local assets may be unavailable; fall back to the hosted manifest.
                     const remoteResponse = await fetch(this.remoteBaseUrl + 'ics/index.json');
                     this.manifest = await remoteResponse.json();
                     this.fetchMode = 'remote';
