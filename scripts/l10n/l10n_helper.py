@@ -107,7 +107,7 @@ class LocalizationHelper:
             if not self.args.overwrite and po_file_path.exists():
                 continue
             pot_file.metadata["Language"] = language
-            pot_file.save(po_file_path, newline="\n")
+            pot_file.save(str(po_file_path), newline="\n")
 
             file_content = po_file_path.read_text(encoding="utf-8").split("\n")
             if file_content[0] != "# SOME DESCRIPTIVE TITLE":
@@ -125,7 +125,7 @@ class LocalizationHelper:
         for po_entry in po_file:
             if po_entry.comment:
                 po_entry.msgstr = po_entry.comment.removesuffix(".")
-        po_file.save(en_us_po_path, newline="\n")
+        po_file.save(str(en_us_po_path), newline="\n")
 
     def export_to_csv(self):
         if not self.args.overwrite and self.csv_file_path.exists():
@@ -194,7 +194,7 @@ class LocalizationHelper:
                     changed = True
 
             if changed:
-                po_file.save(po_path, newline="\n")
+                po_file.save(str(po_path), newline="\n")
 
     def fill_missing_translations(self):
         headers, rows = self.read_csv()
