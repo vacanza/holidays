@@ -64,7 +64,7 @@ msgstr "عيد انتقال السيدة العذراء"
 
 #. Victory Day.
 msgid "Jum il-Vitorja"
-msgstr "يوم النصر"
+msgstr "عيد النصر"
 
 #. Independence Day.
 msgid "Jum l-Indipendenza"
