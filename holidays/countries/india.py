@@ -2322,7 +2322,6 @@ class IndiaIslamicHolidays(_CustomIslamicHolidays):
 
     JUMUATUL_WIDA_DATES_CONFIRMED_YEARS = (2001, 2027)
     JUMUATUL_WIDA_DATES = {
-        2009: (SEP, 18),
         2010: (SEP, 10),
         2015: (JUL, 17),
         2018: (JUN, 15),
