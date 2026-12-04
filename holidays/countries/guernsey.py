@@ -14,6 +14,7 @@ from datetime import date
 
 from holidays.calendars.gregorian import JAN, APR, MAY, JUN, JUL, SEP, OCT, DEC
 from holidays.groups import ChristianHolidays, InternationalHolidays, StaticHolidays
+from holidays.helpers import tr
 from holidays.observed_holiday_base import (
     ObservedHolidayBase,
     SAT_SUN_TO_NEXT_WORKDAY,
@@ -40,9 +41,12 @@ class Guernsey(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, St
     """
 
     country = "GG"
-    observed_label = "%s (substitute day)"
+    default_language = "en_GG"
+    # %s (substitute day).
+    observed_label = tr("%s (substitute day)")
     # Ordonnance relative aux Jours Fériés, 1909.
     start_year = 1909
+    supported_languages = ("en_GG", "en_US", "ur_PK")
 
     def __init__(self, *args, **kwargs):
         ChristianHolidays.__init__(self)
@@ -65,19 +69,19 @@ class Guernsey(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, St
         # Le jour de l'An
 
         # New Year's Day.
-        self._add_observed(self._add_new_years_day("New Year's Day"))
+        self._add_observed(self._add_new_years_day(tr("New Year's Day")))
 
         # Good Friday
         # Vendredi Saint
 
         # Good Friday.
-        self._add_good_friday("Good Friday")
+        self._add_good_friday(tr("Good Friday"))
 
         # Easter Monday
         # Le Lundi de Pâques
 
         # Easter Monday.
-        self._add_easter_monday("Easter Monday")
+        self._add_easter_monday(tr("Easter Monday"))
 
         # May Day
         # (No official Guernésiais translation available)
@@ -85,8 +89,8 @@ class Guernsey(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, St
         # Moved to May 8 specifically for 1995 and 2020.
 
         if self._year >= 1980:
-            # May Day Bank Holiday
-            name = "May Day Bank Holiday"
+            # May Day Bank Holiday.
+            name = tr("May Day Bank Holiday")
             if self._year in {1995, 2020}:
                 self._add_holiday_may_8(name)
             else:
@@ -104,8 +108,8 @@ class Guernsey(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, St
                 2012: (JUN, 4),
                 2022: (JUN, 2),
             }
-            # Spring Bank Holiday
-            name = "Spring Bank Holiday"
+            # Spring Bank Holiday.
+            name = tr("Spring Bank Holiday")
             if dt := spring_bank_dates.get(self._year):
                 self._add_holiday(name, dt)
             else:
@@ -118,7 +122,7 @@ class Guernsey(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, St
 
         if self._year <= 1966 or self._year in {1968, 1969, 1971, 1972}:
             # Pentecost Monday.
-            self._add_pentecost_monday("Whit Monday")
+            self._add_pentecost_monday(tr("Whit Monday"))
 
         # His/Her Majesty's Birthday
         # La jour fixé pour la célébration du jour de naissanee de Sa Majesté
@@ -169,7 +173,7 @@ class Guernsey(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, St
             }
             if dt := his_majesty_birth_dates.get(self._year):
                 # His Majesty's Birthday.
-                self._add_holiday("His Majesty's Birthday", dt)
+                self._add_holiday(tr("His Majesty's Birthday"), dt)
 
         # Summer Bank Holiday
         # Le premier Lundi du mois d'Août
@@ -177,7 +181,7 @@ class Guernsey(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, St
         # Briefly as first Monday of September between 1968-1969 and no observance for 1977-1978.
 
         # Summer Bank Holiday.
-        summer_bank_holiday = "Summer Bank Holiday"
+        summer_bank_holiday = tr("Summer Bank Holiday")
         if self._year <= 1976 or self._year >= 1979:
             if 1968 <= self._year <= 1969:
                 self._add_holiday_1st_mon_of_sep(summer_bank_holiday)
@@ -189,14 +193,14 @@ class Guernsey(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, St
         # Christmas Day
         # Le jour de Noël
 
-        # Christmas Day
-        christmas_day = self._add_christmas_day("Christmas Day")
+        # Christmas Day.
+        christmas_day = self._add_christmas_day(tr("Christmas Day"))
 
         # Boxing Day
         # Le premier jour ouvrier après le jour de Noël
 
-        # Boxing Day
-        boxing_day = self._add_christmas_day_two("Boxing Day")
+        # Boxing Day.
+        boxing_day = self._add_christmas_day_two(tr("Boxing Day"))
 
         self._add_observed(christmas_day)
         self._add_observed(boxing_day)
@@ -215,7 +219,7 @@ class Guernsey(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, St
                 2010: (MAY, 10),
             }
             # Liberation Day.
-            name = "Liberation Day"
+            name = tr("Liberation Day")
             if dt := liberation_dates.get(self._year):
                 self._add_holiday(name, dt)
             else:
@@ -269,34 +273,39 @@ class GuernseyStaticHolidays:
     """
 
     # Special Day Off.
-    special_day_off = "Special Day Off"
+    special_day_off = tr("Special Day Off")
 
     # The visit of Her Majesty Queen Elizabeth II.
-    elizabeth_2_royal_visit = "The visit of Her Majesty Queen Elizabeth II"
+    elizabeth_2_royal_visit = tr("The visit of Her Majesty Queen Elizabeth II")
 
-    # Millenium Celebrations.
-    millenium_celebrations = "Millennium Celebrations"
+    # Millennium Celebrations.
+    millenium_celebrations = tr("Millennium Celebrations")
 
     # New Year's Day.
-    new_years_day_in_lieu = "New Year's Day"
+    new_years_day_in_lieu = tr("New Year's Day")
 
     # Christmas Day.
-    christmas_day_in_lieu = "Christmas Day"
+    christmas_day_in_lieu = tr("Christmas Day")
 
     # Boxing Day.
-    boxing_day_in_lieu = "Boxing Day"
+    boxing_day_in_lieu = tr("Boxing Day")
 
     special_public_holidays = {
         1930: (OCT, 10, special_day_off),
-        1935: (MAY, 6, "Silver Jubilee of King George V"),
-        1937: (MAY, 12, "The Coronation of King George VI and Queen Elizabeth"),
+        # Silver Jubilee of King George V.
+        1935: (MAY, 6, tr("Silver Jubilee of King George V")),
+        # The Coronation of King George VI and Queen Elizabeth.
+        1937: (MAY, 12, tr("The Coronation of King George VI and Queen Elizabeth")),
         1939: (SEP, 4, special_day_off),
         1949: (SEP, 19, special_day_off),
-        1953: (JUN, 2, "The Coronation of Queen Elizabeth II"),
+        # The Coronation of Queen Elizabeth II.
+        1953: (JUN, 2, tr("The Coronation of Queen Elizabeth II")),
         1957: (JUL, 26, elizabeth_2_royal_visit),
-        1977: (JUN, 7, "Silver Jubilee of Elizabeth II"),
+        # Silver Jubilee of Elizabeth II.
+        1977: (JUN, 7, tr("Silver Jubilee of Elizabeth II")),
         1978: (JUN, 28, elizabeth_2_royal_visit),
-        1981: (JUL, 29, "Wedding of Charles and Diana"),
+        # Wedding of Charles and Diana.
+        1981: (JUL, 29, tr("Wedding of Charles and Diana")),
         1989: (MAY, 23, elizabeth_2_royal_visit),
         1999: (
             (DEC, 28, millenium_celebrations),
@@ -304,15 +313,22 @@ class GuernseyStaticHolidays:
         ),
         2000: (JAN, 3, millenium_celebrations),
         2001: (JUL, 12, elizabeth_2_royal_visit),
-        2002: (JUN, 3, "Golden Jubilee of Elizabeth II"),
-        2011: (APR, 29, "Wedding of William and Catherine"),
-        2012: (JUN, 5, "Diamond Jubilee of Elizabeth II"),
+        # Golden Jubilee of Elizabeth II.
+        2002: (JUN, 3, tr("Golden Jubilee of Elizabeth II")),
+        # Wedding of William and Catherine.
+        2011: (APR, 29, tr("Wedding of William and Catherine")),
+        # Diamond Jubilee of Elizabeth II.
+        2012: (JUN, 5, tr("Diamond Jubilee of Elizabeth II")),
         2022: (
-            (JUN, 3, "Queen's Platinum Jubilee Bank Holiday"),
-            (SEP, 19, "State Funeral of Queen Elizabeth II"),
+            # Queen's Platinum Jubilee Bank Holiday.
+            (JUN, 3, tr("Queen's Platinum Jubilee Bank Holiday")),
+            # State Funeral of Queen Elizabeth II.
+            (SEP, 19, tr("State Funeral of Queen Elizabeth II")),
         ),
-        2023: (MAY, 8, "Extra Public Holiday for the Coronation of King Charles III"),
-        2024: (JUL, 16, "The visit of His Majesty King Charles III and Queen Camilla"),
+        # Extra Public Holiday for the Coronation of King Charles III.
+        2023: (MAY, 8, tr("Extra Public Holiday for the Coronation of King Charles III")),
+        # The visit of His Majesty King Charles III and Queen Camilla.
+        2024: (JUL, 16, tr("The visit of His Majesty King Charles III and Queen Camilla")),
     }
     special_public_holidays_observed = {
         1932: (DEC, 27, christmas_day_in_lieu),
