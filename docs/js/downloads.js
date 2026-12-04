@@ -206,7 +206,7 @@ function holidayDownloads() {
             const results = await Promise.all(fetches);
 
             const dynamicHeader = results
-                .find(text => text)
+                .find(Boolean)
                 .match(/^[\s\S]*?CALSCALE:GREGORIAN/)[0];
 
             // Combine events from all fetched files
