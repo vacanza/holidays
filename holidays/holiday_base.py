@@ -387,7 +387,7 @@ class HolidayBase(dict[date, str]):
             # This part is responsible for _add_holiday_* syntactic sugar support.
             add_holiday_prefix = "_add_holiday_"
             # Raise early if prefix doesn't match to avoid patterns checks.
-            if name[: len(add_holiday_prefix)] != add_holiday_prefix:
+            if not name.startswith(add_holiday_prefix):
                 raise e
 
             tokens = name.split("_")
@@ -1070,9 +1070,7 @@ class HolidayBase(dict[date, str]):
         elif lookup == "contains":
             return [dt for dt, name in holiday_name_dates if holiday_name in name]
         elif lookup == "startswith":
-            return [
-                dt for dt, name in holiday_name_dates if holiday_name == name[: len(holiday_name)]
-            ]
+            return [dt for dt, name in holiday_name_dates if name.startswith(holiday_name)]
         elif lookup == "iexact":
             holiday_name_lower = holiday_name.lower()
             return [dt for dt, name in holiday_name_dates if holiday_name_lower == name.lower()]
@@ -1304,7 +1302,7 @@ class HolidayBase(dict[date, str]):
                 holiday_names = [name for name in holiday_names if holiday_name != name]
             else:  # startswith
                 holiday_names = [
-                    name for name in holiday_names if holiday_name != name[: len(holiday_name)]
+                    name for name in holiday_names if not name.startswith(holiday_name)
                 ]
             if holiday_names:
                 self[dt] = HOLIDAY_NAME_DELIMITER.join(holiday_names)
