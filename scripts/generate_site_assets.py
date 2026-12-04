@@ -287,6 +287,7 @@ LANGUAGES = {
     "en_PH": "English (Philippines)",
     "en_PK": "English (Pakistan)",
     "en_PW": "English (Palau)",
+    "en_SB": "English (Solomon Islands)",
     "en_SC": "English (Seychelles)",
     "en_SG": "English (Singapore)",
     "en_SL": "English (Sierra Leone)",
