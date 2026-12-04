@@ -905,3 +905,31 @@ List the supported languages:
 ```shell
 holidays-ics CA --list-languages
 ```
+
+## Pre-generated holiday calendars
+
+If you do not want to generate calendars yourself, pre-generated `.ics` and `.json`
+files for every supported country and financial market are published for the years
+2015-2035. Browse them on the
+[Holiday Calendar Downloads](https://vacanza.github.io/holidays/downloads/ics/)
+index page, a searchable and sortable table listing every country and market by
+subdivision, language, and category.
+
+Each row offers three links:
+
+- **ICS**: download the `.ics` file and import it into your calendar application.
+- **Webcal**: subscribe to the calendar, so your calendar application picks up updates
+  automatically. For example, the Danish public holidays feed is
+  `webcal://vacanza.github.io/holidays/downloads/ics/countries/DK/ALL_da_public.ics`.
+  In Thunderbird, add it via New Calendar -> On the Network, then paste the
+  `webcal://` link.
+- **JSON**: download the raw data as a list of `{"date": "YYYY-MM-DD", "name": "..."}`
+  entries.
+
+File names follow the `{subdivision}_{language}_{category}` pattern, with `ALL` for the
+whole country. For example, `ALL_en_US_public.ics` is the United States public holidays
+in English, and `ALL_da_public.ics` is Denmark in Danish. Financial market calendars
+live under `financial/` with the same naming. Subscribed calendars refresh weekly.
+
+For years outside 2015-2035, or for a custom selection, use the
+[`holidays-ics`](#holidays-ics-tool) tool instead.
