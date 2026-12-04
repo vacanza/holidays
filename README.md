@@ -1483,7 +1483,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Saint Kitts and Nevis</td>
 <td>KN</td>
 <td></td>
-<td></td>
+<td><strong>en_KN</strong>, en_US, ur_PK</td>
 <td>HALF_DAY, WORKDAY</td>
 </tr>
 <tr>

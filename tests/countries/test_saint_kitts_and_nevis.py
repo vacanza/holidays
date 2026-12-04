@@ -12,7 +12,7 @@
 
 from unittest import TestCase
 
-from holidays.constants import PUBLIC, WORKDAY
+from holidays.constants import HALF_DAY, PUBLIC, WORKDAY
 from holidays.countries.saint_kitts_and_nevis import SaintKittsAndNevis
 from tests.common import CommonCountryTests
 
@@ -319,4 +319,78 @@ class TestSaintKittsAndNevis(CommonCountryTests, TestCase):
             ("2024-09-19", "Independence Day"),
             ("2024-12-25", "Christmas Day"),
             ("2024-12-26", "Boxing Day"),
+        )
+
+    def test_l10n_default(self):
+        self.assertLocalizedHolidays(
+            ("2023-01-01", "Carnival Day"),
+            ("2023-01-02", "Carnival Day - Last Lap"),
+            ("2023-01-03", "Carnival Day (observed)"),
+            ("2023-04-07", "Good Friday"),
+            ("2023-04-10", "Easter Monday"),
+            ("2023-05-01", "Labour Day"),
+            ("2023-05-29", "Whit Monday"),
+            (
+                "2023-07-04",
+                "50th Anniversary of the Establishment of the Caribbean Community (CARICOM)",
+            ),
+            ("2023-07-20", "The Passing of His Excellency Sir Tapley Seaton"),
+            ("2023-08-07", "Emancipation Day"),
+            ("2023-08-08", "Culturama Day - Last Lap"),
+            ("2023-08-25", "Kim Collins Day"),
+            ("2023-09-16", "National Heroes Day"),
+            ("2023-09-19", "Independence Day"),
+            ("2023-12-25", "Christmas Day"),
+            ("2023-12-26", "Boxing Day"),
+            ("2023-12-30", "Children's Carnival Day"),
+            categories=(HALF_DAY, PUBLIC, WORKDAY),
+        )
+
+    def test_l10n_en_us(self):
+        self.assertLocalizedHolidays(
+            "en_US",
+            ("2023-01-01", "Carnival Day"),
+            ("2023-01-02", "Carnival Day - Last Lap"),
+            ("2023-01-03", "Carnival Day (observed)"),
+            ("2023-04-07", "Good Friday"),
+            ("2023-04-10", "Easter Monday"),
+            ("2023-05-01", "Labor Day"),
+            ("2023-05-29", "Pentecost Monday"),
+            (
+                "2023-07-04",
+                "50th Anniversary of the Establishment of the Caribbean Community (CARICOM)",
+            ),
+            ("2023-07-20", "The Passing of His Excellency Sir Tapley Seaton"),
+            ("2023-08-07", "Emancipation Day"),
+            ("2023-08-08", "Culturama Day - Last Lap"),
+            ("2023-08-25", "Kim Collins Day"),
+            ("2023-09-16", "National Heroes Day"),
+            ("2023-09-19", "Independence Day"),
+            ("2023-12-25", "Christmas Day"),
+            ("2023-12-26", "Boxing Day"),
+            ("2023-12-30", "Children's Carnival Day"),
+            categories=(HALF_DAY, PUBLIC, WORKDAY),
+        )
+
+    def test_l10n_ur_pk(self):
+        self.assertLocalizedHolidays(
+            "ur_PK",
+            ("2023-01-01", "کارنیوال کا دن"),
+            ("2023-01-02", "کارنیوال کا دن - آخری مرحلہ"),
+            ("2023-01-03", "کارنیوال کا دن (منایا گیا)"),
+            ("2023-04-07", "گڈ فرائیڈے"),
+            ("2023-04-10", "ایسٹر پیر"),
+            ("2023-05-01", "یوم مزدور"),
+            ("2023-05-29", "وائٹ پیر"),
+            ("2023-07-04", "کیریبین کمیونٹی (کیریکوم) کے قیام کی 50ویں سالگرہ"),
+            ("2023-07-20", "عزت مآب سر ٹیپلی سیٹن کی وفات"),
+            ("2023-08-07", "یوم نجات غلاماں"),
+            ("2023-08-08", "کلچراما کا دن - آخری مرحلہ"),
+            ("2023-08-25", "کم کولنز کا دن"),
+            ("2023-09-16", "ہیروز کا قومی دن"),
+            ("2023-09-19", "یوم آزادی"),
+            ("2023-12-25", "کرسمس کا دن"),
+            ("2023-12-26", "باکسنگ ڈے"),
+            ("2023-12-30", "بچوں کے کارنیوال کا دن"),
+            categories=(HALF_DAY, PUBLIC, WORKDAY),
         )

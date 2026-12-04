@@ -267,6 +267,7 @@ LANGUAGES = {
     "en_IN": "English (India)",
     "en_JM": "English (Jamaica)",
     "en_KE": "English (Kenya)",
+    "en_KN": "English (Saint Kitts and Nevis)",
     "en_LC": "English (Saint Lucia)",
     "en_LR": "English (Liberia)",
     "en_LS": "English (Lesotho)",
