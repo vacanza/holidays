@@ -1602,7 +1602,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Solomon Islands</td>
 <td>SB</td>
 <td>Subdivisions: CE (Central), CH (Choiseul), CT (Capital Territory, Honiara), GU (Guadalcanal), IS (Isabel), MK (Makira-Ulawa), ML (Malaita), RB (Rennell and Bellona), TE (Temotu), WE (Western)</td>
-<td></td>
+<td><strong>en_SB</strong>, en_US, ur_PK</td>
 <td></td>
 </tr>
 <tr>
