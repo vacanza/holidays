@@ -38,7 +38,7 @@ msgstr "Новий рік"
 
 #. Birthday of Martin Luther King, Jr.
 msgid "Birthday of Martin Luther King, Jr."
-msgstr "День народження Мартіна Лютера Кінга-молодшого"
+msgstr "День народження Мартіна Лютера Кінга"
 
 #. Washington's Birthday.
 msgid "Washington's Birthday"
@@ -50,7 +50,7 @@ msgstr "День памʼяті"
 
 #. Juneteenth National Independence Day.
 msgid "Juneteenth National Independence Day"
-msgstr "Національний день незалежності Джунтінт"
+msgstr "День визволення"
 
 #. Independence Day.
 msgid "Independence Day"
