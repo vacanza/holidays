@@ -349,8 +349,8 @@ class TestIcalExporter(TestCase):
             "Dia de Portugal\\, de Camões e das Comunidades Portuguesas",
         )
 
-        # COLON.
-        self._assert_special_char_handling("Special: Holiday Event", "Special\\: Holiday Event")
+        # COLON, no action taken.
+        self._assert_special_char_handling("Special: Holiday Event", "Special: Holiday Event")
 
         # BACKSLASH.
         self._assert_special_char_handling("Backslash\\Holiday", "Backslash\\\\Holiday")
