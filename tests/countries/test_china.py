@@ -196,6 +196,16 @@ class TestChina(CommonCountryTests, WorkingDayTests, TestCase):
             "2026-10-07",
         )
 
+    def test_copy_working_weekends(self):
+        working_sunday = "2024-02-04"
+        original = China(expand=False)
+        duplicate = original.copy()
+        duplicate.expand = True
+
+        self.assertTrue(duplicate.is_working_day(working_sunday))
+        self.assertFalse(original.is_working_day(working_sunday))
+        self.assertTrue(duplicate.copy().is_working_day(working_sunday))
+
     def test_workdays(self):
         self.assertWorkingDay(
             "2001-01-20",
