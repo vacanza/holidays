@@ -685,14 +685,14 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Faroe Islands</td>
 <td>FO</td>
 <td></td>
-<td>da, en_US, <strong>fo</strong>, is, no, sv</td>
+<td>da, en_US, <strong>fo</strong>, is, no, sv, uk</td>
 <td>HALF_DAY</td>
 </tr>
 <tr>
 <td>Fiji</td>
 <td>FJ</td>
 <td></td>
-<td></td>
+<td><strong>en_FJ</strong>, en_US, ur_PK</td>
 <td>WORKDAY</td>
 </tr>
 <tr>
@@ -818,7 +818,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Guernsey</td>
 <td>GG</td>
 <td></td>
-<td></td>
+<td><strong>en_GG</strong>, en_US, ur_PK</td>
 <td></td>
 </tr>
 <tr>
@@ -1126,7 +1126,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Malta</td>
 <td>MT</td>
 <td></td>
-<td>ar, en_US, <strong>mt</strong></td>
+<td>ar, en_US, <strong>mt</strong>, uk</td>
 <td></td>
 </tr>
 <tr>
@@ -1168,7 +1168,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Mexico</td>
 <td>MX</td>
 <td></td>
-<td>en_US, <strong>es</strong>, uk</td>
+<td>en_US, <strong>es</strong>, hi, uk</td>
 <td></td>
 </tr>
 <tr>
@@ -1343,7 +1343,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Oman</td>
 <td>OM</td>
 <td></td>
-<td><strong>ar</strong>, en_US, ur_PK</td>
+<td><strong>ar</strong>, en_US, hi, ur_PK</td>
 <td></td>
 </tr>
 <tr>
@@ -1483,7 +1483,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Saint Kitts and Nevis</td>
 <td>KN</td>
 <td></td>
-<td></td>
+<td><strong>en_KN</strong>, en_US, ur_PK</td>
 <td>HALF_DAY, WORKDAY</td>
 </tr>
 <tr>
@@ -1602,7 +1602,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Solomon Islands</td>
 <td>SB</td>
 <td>Subdivisions: CE (Central), CH (Choiseul), CT (Capital Territory, Honiara), GU (Guadalcanal), IS (Isabel), MK (Makira-Ulawa), ML (Malaita), RB (Rennell and Bellona), TE (Temotu), WE (Western)</td>
-<td></td>
+<td><strong>en_SB</strong>, en_US, ur_PK</td>
 <td></td>
 </tr>
 <tr>
@@ -2107,6 +2107,13 @@ code when available. The following financial markets are available:
 <td>National Association of Securities Dealers Automated Quotations (NASDAQ) holidays</td>
 <td><strong>en_US</strong>, gu, hi, kn, mr</td>
 <td>HALF_DAY</td>
+</tr>
+<tr>
+<td>Nasdaq Copenhagen</td>
+<td>XCSE</td>
+<td>Nasdaq Copenhagen market holidays</td>
+<td><strong>da</strong>, en_US, th, uk</td>
+<td></td>
 </tr>
 <tr>
 <td>Nasdaq Stockholm</td>
