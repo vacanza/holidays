@@ -398,9 +398,7 @@ class HolidayBase(dict[date, str]):
             if len(tokens) == 5:
                 *_, month, day = tokens
                 if month in MONTHS and day in DAYS:
-                    return lambda name: self._add_holiday(
-                        name, date(self._year, MONTHS[month], int(day))
-                    )
+                    return lambda name: self._add_fixed_holiday(name, MONTHS[month], int(day))
 
             elif len(tokens) == 7:
                 # Handle <last/nth> <weekday> of <month> patterns (e.g.,
@@ -412,14 +410,11 @@ class HolidayBase(dict[date, str]):
                     and month in MONTHS
                     and weekday in WEEKDAYS
                 ):
-                    return lambda name: self._add_holiday(
+                    return lambda name: self._add_nth_weekday_of_month_holiday(
                         name,
-                        _get_nth_weekday_of_month(
-                            -1 if number == "last" else int(number[0]),
-                            WEEKDAYS[weekday],
-                            MONTHS[month],
-                            self._year,
-                        ),
+                        -1 if number == "last" else int(number[0]),
+                        WEEKDAYS[weekday],
+                        MONTHS[month],
                     )
 
                 # Handle <n> days <past/prior> easter patterns (e.g.,
@@ -433,12 +428,9 @@ class HolidayBase(dict[date, str]):
                     and len(days) < 3
                     and days.isdigit()
                 ):
-                    return lambda name: self._add_holiday(
+                    return lambda name: self._add_easter_holiday(
                         name,
-                        _timedelta(
-                            self._easter_sunday,
-                            +int(days) if delta_direction == "past" else -int(days),
-                        ),
+                        +int(days) if delta_direction == "past" else -int(days),
                     )
 
             # Handle <n> day(s) <past/prior> <last/<nth> <weekday> of <month> patterns (e.g.,
@@ -456,17 +448,12 @@ class HolidayBase(dict[date, str]):
                     and month in MONTHS
                     and weekday in WEEKDAYS
                 ):
-                    return lambda name: self._add_holiday(
+                    return lambda name: self._add_nth_weekday_of_month_holiday(
                         name,
-                        _timedelta(
-                            _get_nth_weekday_of_month(
-                                -1 if number == "last" else int(number[0]),
-                                WEEKDAYS[weekday],
-                                MONTHS[month],
-                                self._year,
-                            ),
-                            +int(days) if delta_direction == "past" else -int(days),
-                        ),
+                        -1 if number == "last" else int(number[0]),
+                        WEEKDAYS[weekday],
+                        MONTHS[month],
+                        +int(days) if delta_direction == "past" else -int(days),
                     )
 
             # Handle <nth> <weekday> <before/from> <month> <day> patterns (e.g.,
@@ -480,13 +467,12 @@ class HolidayBase(dict[date, str]):
                     and weekday in WEEKDAYS
                     and day in DAYS
                 ):
-                    return lambda name: self._add_holiday(
+                    return lambda name: self._add_nth_weekday_from_holiday(
                         name,
-                        _get_nth_weekday_from(
-                            -int(number[0]) if date_direction == "before" else +int(number[0]),
-                            WEEKDAYS[weekday],
-                            date(self._year, MONTHS[month], int(day)),
-                        ),
+                        -int(number[0]) if date_direction == "before" else +int(number[0]),
+                        WEEKDAYS[weekday],
+                        MONTHS[month],
+                        int(day),
                     )
 
             raise e  # No match.
@@ -782,6 +768,29 @@ class HolidayBase(dict[date, str]):
         """Returns True if the year is leap. Returns False otherwise."""
         return isleap(self._year)
 
+    def _add_fixed_holiday(self, name: str, month: int, day: int) -> date | None:
+        """Add a holiday on a fixed calendar date in the current year.
+
+        Args:
+            name:
+                The holiday name.
+
+            month:
+                Month number (`1`-`12`).
+
+            day:
+                Day of the month (`1`-`31`).
+
+        Returns:
+            The added holiday date, or `None` if it falls outside the current year
+            (or is skipped by a subclass).
+
+        Raises:
+            ValueError:
+                If `(month, day)` is not a valid date in the current year.
+        """
+        return self._add_holiday(name, date(self._year, month, day))
+
     def _add_holiday(self, name: str, *args) -> date | None:
         """Add a holiday."""
         if not args:
@@ -826,6 +835,95 @@ class HolidayBase(dict[date, str]):
             for delta in range(1, duration_days + 1)
             if (d := self._add_holiday(holiday_name, _timedelta(start_date, delta)))
         }
+
+    def _add_nth_weekday_from_holiday(
+        self,
+        name: str,
+        n: int,
+        weekday: int,
+        month: int,
+        day: int,
+    ) -> date | None:
+        """Add a holiday on the n-th weekday before or from a fixed calendar date.
+
+        Args:
+            name:
+                The holiday name.
+
+            n:
+                Signed weekday occurrence relative to `(month, day)`: positive values
+                count forward (inclusive of the reference date), negative values count
+                backward (inclusive of the reference date). Must not be `0`.
+
+            weekday:
+                Weekday constant (`MON`-`SUN`, corresponding to `0`-`6`).
+
+            month:
+                Reference month number (`1`-`12`).
+
+            day:
+                Reference day of the month (`1`-`31`).
+
+        Returns:
+            The added holiday date, or `None` if it falls outside the current year
+            (or is skipped by a subclass).
+
+        Raises:
+            ValueError:
+                If `n` is `0` or `(month, day)` is not a valid date in the current year.
+        """
+        if n == 0:
+            raise ValueError("Occurrence `n` must not be zero.")
+
+        return self._add_holiday(
+            name,
+            _get_nth_weekday_from(n, weekday, date(self._year, month, day)),
+        )
+
+    def _add_nth_weekday_of_month_holiday(
+        self,
+        name: str,
+        n: int,
+        weekday: int,
+        month: int,
+        days: int = 0,
+    ) -> date | None:
+        """Add a holiday on the n-th weekday of a month, with an optional day offset.
+
+        Args:
+            name:
+                The holiday name.
+
+            n:
+                Occurrence of the weekday within the month (`1` for 1st, `2` for 2nd, ...,
+                `-1` for last). Must not be `0`.
+
+            weekday:
+                Weekday constant (`MON`-`SUN`, corresponding to `0`-`6`).
+
+            month:
+                Month number (`1`-`12`).
+
+            days:
+                Optional signed day offset from the resolved weekday (positive for days
+                past, negative for days prior). Defaults to `0`.
+
+        Returns:
+            The added holiday date, or `None` if it falls outside the current year
+            (or is skipped by a subclass).
+
+        Raises:
+            ValueError:
+                If `n` is `0`, `month` is out of range, or the requested occurrence does
+                not exist in the month.
+        """
+        if n == 0:
+            raise ValueError("Occurrence `n` must not be zero.")
+
+        dt = _get_nth_weekday_of_month(n, weekday, month, self._year)
+        if days:
+            dt = _timedelta(dt, days)
+        return self._add_holiday(name, dt)
 
     def _add_special_holidays(self, mapping_names, *, observed=False):
         """Add special holidays."""
