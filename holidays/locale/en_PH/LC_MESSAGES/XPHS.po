@@ -10,7 +10,7 @@
 #  Website: https://github.com/vacanza/holidays
 #  License: MIT (see LICENSE file)
 #
-# Philippine Stock Exchange (XPHS) holidays en_PH localization.
+# Philippine Stock Exchange (XPHS) holidays.
 #
 msgid ""
 msgstr ""
@@ -29,11 +29,11 @@ msgstr ""
 #. %s (markets close early).
 #, c-format
 msgid "%s (markets close early)"
-msgstr "%s (markets close early)"
+msgstr ""
 
 #. COVID-19 Trading Suspension.
 msgid "COVID-19 Trading Suspension"
-msgstr "COVID-19 Trading Suspension"
+msgstr ""
 
 #. Taal Volcano Trading Suspension.
 msgid "Taal Volcano Trading Suspension"
@@ -45,20 +45,20 @@ msgstr ""
 
 #. Typhoon Ulysses Trading Suspension.
 msgid "Typhoon Ulysses Trading Suspension"
-msgstr "Typhoon Ulysses Trading Suspension"
+msgstr ""
 
 #. Typhoon Karding Trading Suspension.
 msgid "Typhoon Karding Trading Suspension"
-msgstr "Typhoon Karding Trading Suspension"
+msgstr ""
 
 #. Typhoon Carina Trading Suspension.
 msgid "Typhoon Carina Trading Suspension"
-msgstr "Typhoon Carina Trading Suspension"
+msgstr ""
 
 #. Christmas Eve.
 msgid "Christmas Eve"
-msgstr "Christmas Eve"
+msgstr ""
 
 #. Last Day of the Year.
 msgid "Last Day of the Year"
-msgstr "Last Day of the Year"
+msgstr ""

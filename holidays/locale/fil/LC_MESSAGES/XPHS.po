@@ -33,7 +33,7 @@ msgstr "%s (maagang magsasara ang merkado)"
 
 #. COVID-19 Trading Suspension.
 msgid "COVID-19 Trading Suspension"
-msgstr "COVID-19 Trading Suspension"
+msgstr "Pagsuspinde ng Trading dahil sa COVID-19"
 
 #. Taal Volcano Trading Suspension.
 msgid "Taal Volcano Trading Suspension"

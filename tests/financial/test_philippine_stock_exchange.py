@@ -32,6 +32,18 @@ class TestPhilippineStockExchange(CommonFinancialTests, TestCase):
         # Trading resumed the next day on shortened hours.
         self.assertNoHoliday("2020-03-19")
 
+    def test_covid_19_trading_suspension_l10n(self):
+        fil_holidays = self.test_class(years=2020, language="fil")
+        self.assertEqual(
+            fil_holidays.get("2020-03-17"), "Pagsuspinde ng Trading dahil sa COVID-19"
+        )
+        self.assertEqual(
+            fil_holidays.get("2020-03-18"), "Pagsuspinde ng Trading dahil sa COVID-19"
+        )
+        th_holidays = self.test_class(years=2020, language="th")
+        self.assertEqual(th_holidays.get("2020-03-17"), "การระงับการซื้อขายเนื่องจากโควิด-19")
+        self.assertEqual(th_holidays.get("2020-03-18"), "การระงับการซื้อขายเนื่องจากโควิด-19")
+
     def test_taal_volcano_trading_suspension(self):
         # Trading suspended by the Taal Volcano eruption on 13 Jan 2020.
         self.assertHolidayName("Taal Volcano Trading Suspension", "2020-01-13")
