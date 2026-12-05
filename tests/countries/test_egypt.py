@@ -412,7 +412,7 @@ class TestEgypt(CommonCountryTests, TestCase):
     def test_l10n_ur_pk(self):
         self.assertLocalizedHolidays(
             "ur_PK",
-            ("2024-01-07", "کرسمس کا دن"),
+            ("2024-01-07", "قبطی کرسمس کا دن"),
             ("2024-01-25", "25 جنوری کا انقلاب اور پولیس کا دن"),
             ("2024-03-19", "طابا کی آزادی کا دن"),
             ("2024-04-09", "عید الفطر"),

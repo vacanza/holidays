@@ -44,7 +44,7 @@ msgstr "%s (منایا گیا، اندازاً)"
 
 #. Coptic Christmas Day.
 msgid "عيد الميلاد المجيد"
-msgstr "کرسمس کا دن"
+msgstr "قبطی کرسمس کا دن"
 
 #. January 25th Revolution and National Police Day.
 msgid "ثورة ٢٥ يناير وعيد الشرطة"
