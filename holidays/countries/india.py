@@ -1180,17 +1180,36 @@ class India(
         # Akshay Tritiya.
         self._add_basava_jayanti(tr("Akshay Tritiya"))
 
-        if self._year != 2014:
-            # Mahalaya Amavasye.
-            self._add_pitra_moksh_amavasya(tr("Mahalaya"))
+        mahalaya_dates = {
+            2014: (SEP, 24),
+        }
+        # Mahalaya Amavasye.
+        name = tr("Mahalaya")
+        if dt := mahalaya_dates.get(self._year):
+            self._add_holiday(name, dt)
+        else:
+            self._add_pitra_moksh_amavasya(name)
 
-        if self._year >= 2010 and self._year != 2016:
+        if self._year >= 2010:
+            maharshi_valmiki_jayanti_dates = {
+                2016: (OCT, 15),
+            }
             # Maharshi Valmiki's Birthday.
-            self._add_maharshi_valmiki_jayanti(tr("Maharshi Valmiki's Jayanti"))
+            name = tr("Maharshi Valmiki's Jayanti")
+            if dt := maharshi_valmiki_jayanti_dates.get(self._year):
+                self._add_holiday(name, dt)
+            else:
+                self._add_maharshi_valmiki_jayanti(name)
 
-        if self._year != 2021:
-            # Naraka Chaturdashi.
-            self._add_naraka_chaturdashi(tr("Naraka Chaturdashi"))
+        naraka_chaturdashi_dates = {
+            2021: (NOV, 3),
+        }
+        # Naraka Chaturdashi.
+        name = tr("Naraka Chaturdashi")
+        if dt := naraka_chaturdashi_dates.get(self._year):
+            self._add_holiday(name, dt)
+        else:
+            self._add_naraka_chaturdashi(name)
 
         if self._year >= 2008:
             # Kanakadasa's Birthday.
@@ -2314,15 +2333,6 @@ class IndiaStaticHolidays:
 
     special_dh_public_holidays = {
         2023: (JAN, 14, name_magh_bihu),
-    }
-
-    special_ka_public_holidays = {
-        # Mahalaya Amavasye.
-        2014: (SEP, 24, tr("Mahalaya")),
-        # Maharshi Valmiki's Birthday.
-        2016: (OCT, 15, tr("Maharshi Valmiki's Jayanti")),
-        # Naraka Chaturdashi.
-        2021: (NOV, 3, tr("Naraka Chaturdashi")),
     }
 
     special_od_government_holidays = {2026: (MAR, 27, name_ram_navami)}

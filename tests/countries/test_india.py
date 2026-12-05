@@ -958,7 +958,6 @@ class TestIndia(CommonCountryTests, TestCase):
         name = "Maharshi Valmiki's Jayanti"
         name_ajmodh = "Maharaj Ajmodh Dev's Jayanti"
         name_tekchand_samadhi_utsav = "Sant Guru Tekchand Maharaj Samadhi Utsav"
-
         dts = (
             "2020-10-31",
             "2021-10-20",
@@ -967,13 +966,10 @@ class TestIndia(CommonCountryTests, TestCase):
             "2024-10-17",
             "2025-10-07",
         )
-
         self._assertHinduHolidayHelper(name, dts, category=OPTIONAL)
-
         # SUBDIVS.
         self.assertNoHolidayName(name_ajmodh)
         self.assertNoHolidayName(name_tekchand_samadhi_utsav)
-
         self._assertHinduHolidayHelper(name_ajmodh, dts, category=OPTIONAL, subdivs={"CG", "MP"})
         self._assertHinduHolidayHelper(
             name_tekchand_samadhi_utsav, dts, category=OPTIONAL, subdivs={"CG", "MP"}
@@ -981,7 +977,7 @@ class TestIndia(CommonCountryTests, TestCase):
         self.assertSubdivMpGovernmentHolidayName(name, dts)
 
         hindu_subdivs = {"CH", "HP", "HR", "PB", "UK"}
-        ka_range = range(2011, self.hindu_full_range[-1] + 1)
+        ka_range = range(2010, self.hindu_end_year + 1)
         for subdiv, holidays in self.subdiv_holidays.items():
             if subdiv in hindu_subdivs:
                 self.assertHolidayName(name, holidays, dts)
@@ -1053,11 +1049,7 @@ class TestIndia(CommonCountryTests, TestCase):
         ka_holidays = self.subdiv_holidays["KA"]
         self.assertHolidayName(name, ka_holidays, "2021-11-03")
         self.assertNoHolidayName(name, ka_holidays, "2021-11-04")
-        self.assertHolidayName(
-            name,
-            ka_holidays,
-            set(self.hindu_full_range) - {2021},
-        )
+        self.assertHolidayName(name, ka_holidays, set(self.hindu_full_range) - {2021})
 
     def test_govardhan_puja(self):
         name = "Govardhan Puja"
@@ -2339,7 +2331,6 @@ class TestIndia(CommonCountryTests, TestCase):
         )
         self.assertNoHolidayName(name)
         self._assertHinduHolidayHelper(name, dts, subdivs={"KA"})
-
         self.assertHolidayName(name_akshay_tritiya, self.subdiv_holidays["KA"], dts)
         self.assertHolidayName(
             name_akshay_tritiya, self.subdiv_holidays["KA"], self.hindu_full_range
@@ -2517,12 +2508,8 @@ class TestIndia(CommonCountryTests, TestCase):
             "2024-10-02",
             "2025-09-21",
         )
-
         self._assertHinduHolidayHelper(
-            "Sarva Pitra Moksha Amavasya",
-            dts,
-            category=OPTIONAL,
-            subdivs={"CG", "MP"},
+            "Sarva Pitra Moksha Amavasya", dts, category=OPTIONAL, subdivs={"CG", "MP"}
         )
         self._assertHinduHolidayHelper(name_mahalaya, dts, subdivs={"KA", "WB"})
         self.assertSubdivOdGovernmentHolidayName(name_mahalaya, dts)
