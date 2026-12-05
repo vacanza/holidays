@@ -961,6 +961,12 @@ class TestPop(TestCase):
     def setUp(self):
         self.hb = CountryStub1()
 
+    def test_default(self):
+        for default in (None, False, True, 0, "", object()):
+            with self.subTest(default=default):
+                self.assertIs(self.hb.pop("2014-01-02", default), default)
+                self.assertIs(self.hb.pop("2014-01-02", default=default), default)
+
     def test_exception(self):
         self.assertRaises(KeyError, lambda: self.hb.pop("2014-01-02"))
 
@@ -968,10 +974,8 @@ class TestPop(TestCase):
         self.assertRaises(KeyError, lambda: self.hb.pop("2014-01-01"))
 
     def test_success(self):
-        self.assertFalse(self.hb.pop("2014-01-02", False))
-        self.assertTrue(self.hb.pop("2014-01-02", True))
         self.assertIn("2014-01-01", self.hb)
-        self.assertEqual(self.hb.pop("2014-01-01"), "New Year's Day")
+        self.assertEqual(self.hb.pop("2014-01-01", None), "New Year's Day")
         self.assertNotIn("2014-01-01", self.hb)
 
 
