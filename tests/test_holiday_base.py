@@ -1310,6 +1310,13 @@ class TestStandardMethods(TestCase):
         hb = CountryStub1()
         self.assertEqual(hb, hb.copy())
 
+        original = US()
+        copied = original.copy()
+
+        original.get("2024-07-04")
+        self.assertEqual(copied.get("2024-07-04"), "Independence Day")
+        self.assertIsNot(original.years, copied.years)
+
         hb_fr = CountryStub1(language="fr")
         hb_xx = CountryStub1(language="xx")
         self.assertNotEqual(hb, hb_fr)
