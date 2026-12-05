@@ -121,7 +121,7 @@ class Jersey(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, Stat
         # Was in-use prior to Spring bank holiday adoption.
 
         if self._year <= 1969:
-            # Whit Monday.
+            # Pentecost Monday.
             self._add_pentecost_monday(tr("Whit Monday"))
 
         # Summer Bank Holiday
