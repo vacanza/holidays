@@ -267,6 +267,7 @@ LANGUAGES = {
     "en_HK": "English (Hong Kong)",
     "en_IE": "English (Ireland)",
     "en_IN": "English (India)",
+    "en_JE": "English (Jersey)",
     "en_JM": "English (Jamaica)",
     "en_KE": "English (Kenya)",
     "en_KN": "English (Saint Kitts and Nevis)",
