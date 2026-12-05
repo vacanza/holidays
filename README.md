@@ -77,6 +77,14 @@ Holiday calendars can be exported as `.ics` files via [holidays-ics command line
 tool](https://holidays.readthedocs.io/en/latest/examples/#holidays-ics-tool),
 or from the [Download Holiday Calendars](https://holidays.readthedocs.io/en/latest/downloads/) page.
 
+## Contact
+
+If you have questions, suggestions, or would like to connect with the maintainers and community:
+
+- Join our [Slack](https://join.slack.com/t/vacanza-team/shared_invite/zt-31jz9je5t-dl0vayg0iJ3DEzDh82~8Sg) workspace and reach out in the `#general` channel.
+- Start a thread in [GitHub Discussions](https://github.com/vacanza/holidays/discussions) for general questions and proposals.
+- Open an issue in [GitHub Issues](https://github.com/vacanza/holidays/issues) for bug reports and feature requests.
+
 ## Quick Start
 
 ```python
