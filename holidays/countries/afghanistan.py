@@ -30,7 +30,7 @@ class Afghanistan(HolidayBase, InternationalHolidays, IslamicHolidays, PersianCa
     default_language = "fa_AF"
     # %s (estimated).
     estimated_label = tr("%s (برآورد شده)")
-    supported_languages = ("en_US", "fa_AF", "ps_AF")
+    supported_languages = ("en_US", "fa_AF", "ps_AF", "ur_PK")
     # Afghanistan's regaining of full independence from British influence.
     start_year = 1919
     weekend = {FRI, SAT}
