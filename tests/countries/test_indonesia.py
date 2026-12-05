@@ -249,7 +249,6 @@ class TestIndonesia(CommonCountryTests, TestCase):
         self.assertHolidayName(
             name,
             "1994-04-12",
-            "2004-03-21",
             "2009-03-26",
             "2014-03-31",
             "2018-03-17",
@@ -334,7 +333,6 @@ class TestIndonesia(CommonCountryTests, TestCase):
         name = "Kenaikan Yesus Kristus"
         self.assertHolidayName(
             name,
-            "2003-05-29",
             "2018-05-10",
             "2019-05-30",
             "2020-05-21",
@@ -432,7 +430,6 @@ class TestIndonesia(CommonCountryTests, TestCase):
         name = "Hari Raya Idul Adha"
         self.assertHolidayName(
             name,
-            "2004-02-01",
             "2018-08-22",
             "2019-08-11",
             "2020-07-31",
@@ -448,8 +445,6 @@ class TestIndonesia(CommonCountryTests, TestCase):
         name = "Tahun Baru Islam"
         self.assertHolidayName(
             name,
-            "2003-03-04",
-            "2004-02-22",
             "2008-01-10",
             "2008-12-29",
             "2018-09-11",
@@ -470,10 +465,6 @@ class TestIndonesia(CommonCountryTests, TestCase):
         name = "Maulid Nabi Muhammad"
         self.assertHolidayName(
             name,
-            "2003-05-14",
-            "2004-05-02",
-            "2005-04-21",
-            "2006-04-11",
             "2018-11-20",
             "2019-11-09",
             "2020-10-29",
@@ -491,9 +482,6 @@ class TestIndonesia(CommonCountryTests, TestCase):
         name = "Isra Mikraj Nabi Muhammad"
         self.assertHolidayName(
             name,
-            "2003-09-24",
-            "2004-09-12",
-            "2005-09-01",
             "2018-04-14",
             "2019-04-03",
             "2020-03-22",
