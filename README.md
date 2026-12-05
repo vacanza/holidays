@@ -73,6 +73,9 @@ The documentation is hosted on [Read the Docs](https://holidays.readthedocs.io).
 
 ## ICS Exports
 
+Browse the [pre-generated holiday calendar index](https://vacanza.github.io/holidays/downloads/ics/)
+to download ICS or JSON files or subscribe in a calendar app.
+
 Holiday calendars can be exported as `.ics` files via [holidays-ics command line
 tool](https://holidays.readthedocs.io/en/latest/examples/#holidays-ics-tool),
 or from the [Download Holiday Calendars](https://holidays.readthedocs.io/en/latest/downloads/) page.
