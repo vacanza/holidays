@@ -1258,9 +1258,9 @@ any) in brackets, available languages and additional holiday categories. All cou
 <tr>
 <td>Netherlands</td>
 <td>NL</td>
-<td>Countries: AW (Aruba), CW (Curaçao, Curacao); Regions: Midden, Noord, Zuid</td>
+<td>Countries: AW (Aruba), CW (Curaçao, Curacao); regions: Midden, Noord, Zuid</td>
 <td>en_US, fy, <strong>nl</strong>, th, uk</td>
-<td>HALF_DAY, OPTIONAL, SCHOOL, UNOFFICIAL</td>
+<td>OPTIONAL, SCHOOL, UNOFFICIAL</td>
 </tr>
 <tr>
 <td>New Caledonia</td>

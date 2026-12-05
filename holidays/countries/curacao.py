@@ -13,6 +13,7 @@
 from holidays.constants import HALF_DAY, PUBLIC
 from holidays.groups import ChristianHolidays, InternationalHolidays
 from holidays.helpers import tr
+from holidays.holiday_base import _SubdivisionConfig
 from holidays.observed_holiday_base import (
     ObservedHolidayBase,
     MON_TO_NEXT_TUE,
@@ -21,33 +22,19 @@ from holidays.observed_holiday_base import (
 )
 
 
-class Curacao(ObservedHolidayBase, ChristianHolidays, InternationalHolidays):
-    """Curaçao holidays.
+class _CuracaoHolidays:
+    """Shared Curaçao holiday rules and metadata."""
 
-    Can also be loaded as Netherlands (`NL`) subdivision `CW`.
+    _curacao_metadata: _SubdivisionConfig = {
+        "default_language": "pap_CW",
+        "supported_categories": (HALF_DAY, PUBLIC),
+        "supported_languages": ("en_US", "nl", "pap_CW", "uk"),
+        # The Netherlands Antilles was established on December 15th, 1954.
+        "start_year": 1955,
+        "translation_domain": "CW",
+    }
 
-    References:
-        * [Arbeidsregeling 2000](https://web.archive.org/web/20250625071823/https://lokaleregelgeving.overheid.nl/CVDR10375)
-        * [Landbesluit no. 22/2060](https://web.archive.org/web/20240629135453/https://gobiernu.cw/wp-content/uploads/2022/12/123.-GT-Lb.Arebeidsregeling-2000-4.pdf)
-        * <https://en.wikipedia.org/wiki/Public_holidays_in_Curaçao>
-        * <https://web.archive.org/web/20240723012531/https://loketdigital.gobiernu.cw/contact/officiele-vrije-dagen-op-curacao-nationale-feestdagen>
-        * <https://web.archive.org/web/20250422122824/https://www.meetcuracao.com/2-juli-dia-di-bandera-y-himno-op-curacao/>
-    """
-
-    country = "CW"
-    default_language = "pap_CW"
-    supported_categories = (HALF_DAY, PUBLIC)
-    supported_languages = ("en_US", "nl", "pap_CW", "uk")
-    # The Netherlands Antilles was established on December 15th, 1954.
-    start_year = 1955
-
-    def __init__(self, *args, **kwargs):
-        ChristianHolidays.__init__(self)
-        InternationalHolidays.__init__(self)
-        kwargs.setdefault("observed_rule", SUN_TO_NEXT_MON)
-        super().__init__(*args, **kwargs)
-
-    def _populate_public_holidays(self):
+    def _populate_curacao_public_holidays(self):
         # Aña Nobo.
         # Status: In-Use.
 
@@ -157,7 +144,7 @@ class Curacao(ObservedHolidayBase, ChristianHolidays, InternationalHolidays):
         # Second Day of Christmas.
         self._add_christmas_day_two(tr("Di dos dia di Pasku di Nasementu"))
 
-    def _populate_half_day_holidays(self):
+    def _populate_curacao_half_day_holidays(self):
         # New Year's Eve.
         # Status: In-Use.
         # Presumed to have been added after 2010.
@@ -165,6 +152,38 @@ class Curacao(ObservedHolidayBase, ChristianHolidays, InternationalHolidays):
         if self._year >= 2010:
             # New Year's Eve.
             self._add_new_years_eve(tr("Vispu di Aña Nobo"))
+
+
+class Curacao(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, _CuracaoHolidays):
+    """Curaçao holidays.
+
+    Can also be loaded as Netherlands (`NL`) subdivision `CW`.
+
+    References:
+        * [Arbeidsregeling 2000](https://web.archive.org/web/20250625071823/https://lokaleregelgeving.overheid.nl/CVDR10375)
+        * [Landbesluit no. 22/2060](https://web.archive.org/web/20240629135453/https://gobiernu.cw/wp-content/uploads/2022/12/123.-GT-Lb.Arebeidsregeling-2000-4.pdf)
+        * <https://en.wikipedia.org/wiki/Public_holidays_in_Curaçao>
+        * <https://web.archive.org/web/20240723012531/https://loketdigital.gobiernu.cw/contact/officiele-vrije-dagen-op-curacao-nationale-feestdagen>
+        * <https://web.archive.org/web/20250422122824/https://www.meetcuracao.com/2-juli-dia-di-bandera-y-himno-op-curacao/>
+    """
+
+    country = "CW"
+    default_language = _CuracaoHolidays._curacao_metadata["default_language"]
+    supported_categories = _CuracaoHolidays._curacao_metadata["supported_categories"]
+    supported_languages = _CuracaoHolidays._curacao_metadata["supported_languages"]
+    start_year = _CuracaoHolidays._curacao_metadata["start_year"]
+
+    def __init__(self, *args, **kwargs):
+        ChristianHolidays.__init__(self)
+        InternationalHolidays.__init__(self)
+        kwargs.setdefault("observed_rule", SUN_TO_NEXT_MON)
+        super().__init__(*args, **kwargs)
+
+    def _populate_public_holidays(self):
+        self._populate_curacao_public_holidays()
+
+    def _populate_half_day_holidays(self):
+        self._populate_curacao_half_day_holidays()
 
 
 class CW(Curacao):
