@@ -435,7 +435,6 @@ class France(HolidayBase, ChristianHolidays, InternationalHolidays):
             else:
                 self._add_holiday_may_27(name)
 
-        if self._year >= 2012:
             # Victor Schoelcher Day.
             self._add_holiday_jul_21(tr("Fête de Victor Schoelcher"))
 
