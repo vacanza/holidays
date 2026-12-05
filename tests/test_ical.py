@@ -343,14 +343,14 @@ class TestIcalExporter(TestCase):
         # DOUBLE QUOTES, no action taken.
         self._assert_special_char_handling('Double "Quotes" Holiday', 'Double "Quotes" Holiday')
 
+        # COLON, no action taken.
+        self._assert_special_char_handling("Special: Holiday Event", "Special: Holiday Event")
+
         # COMMA.
         self._assert_special_char_handling(
             "Dia de Portugal, de Camões e das Comunidades Portuguesas",
             "Dia de Portugal\\, de Camões e das Comunidades Portuguesas",
         )
-
-        # COLON, no action taken.
-        self._assert_special_char_handling("Special: Holiday Event", "Special: Holiday Event")
 
         # BACKSLASH.
         self._assert_special_char_handling("Backslash\\Holiday", "Backslash\\\\Holiday")
