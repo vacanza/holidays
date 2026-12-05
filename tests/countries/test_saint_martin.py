@@ -23,7 +23,10 @@ class TestSaintMartin(CommonCountryTests, TestCase):
 
     def test_abolition_of_slavery(self):
         name = "Abolition de l'esclavage"
-        self.assertHolidayName(name, (f"{year}-05-28" for year in range(2012, self.end_year)))
+        self.assertHolidayName(name, (f"{year}-05-28" for year in range(2018, self.end_year)))
+        self.assertHolidayName(name, (f"{year}-05-27" for year in range(2012, 2018)))
+        self.assertNoHolidayName(name, (f"{year}-05-28" for year in range(2012, 2018)))
+        self.assertNoHolidayName(name, (f"{year}-05-27" for year in range(2018, self.end_year)))
         self.assertNoHolidayName(name, range(self.start_year, 2012))
 
     def test_victor_schoelcher_day(self):

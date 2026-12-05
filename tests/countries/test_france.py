@@ -271,7 +271,16 @@ class TestFrance(CommonCountryTests, TestCase):
                 # Saint Martin - 2012.
                 case "MF":
                     self.assertHolidayName(
-                        name, holidays, (f"{year}-05-28" for year in range(2012, self.end_year))
+                        name, holidays, (f"{year}-05-28" for year in range(2018, self.end_year))
+                    )
+                    self.assertHolidayName(
+                        name, holidays, (f"{year}-05-27" for year in range(2012, 2018))
+                    )
+                    self.assertNoHolidayName(
+                        name, holidays, (f"{year}-05-28" for year in range(2012, 2018))
+                    )
+                    self.assertNoHolidayName(
+                        name, holidays, (f"{year}-05-27" for year in range(2018, self.end_year))
                     )
                     self.assertNoHolidayName(name, holidays, range(self.start_year, 2012))
                 case _:
