@@ -536,6 +536,7 @@ class HolidayBase(dict[date, str]):
     def __getstate__(self) -> dict[str, Any]:
         """Return the object's state for serialization."""
         state = self.__dict__.copy()
+        state["years"] = self.years.copy()
         state.pop("tr", None)
         return state
 
