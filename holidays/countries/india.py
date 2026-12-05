@@ -278,6 +278,7 @@ class India(
         "pa",
         "ta",
         "te",
+        "ur_PK",
     )
     _deprecated_subdivisions = (
         "DD",  # Daman and Diu.
