@@ -121,7 +121,7 @@ class Jersey(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, Stat
         # Was in-use prior to Spring bank holiday adoption.
 
         if self._year <= 1969:
-            # Pentecost Monday.
+            # Whit Monday.
             self._add_pentecost_monday(tr("Whit Monday"))
 
         # Summer Bank Holiday
@@ -220,13 +220,8 @@ class JerseyStaticHolidays:
         2001: (JUL, 13, elizabeth_2_royal_visit),
         # Queen's Golden Jubilee.
         2002: (JUN, 3, tr("Queen's Golden Jubilee")),
-        # Specially held in 2010 on Sunday for the 65th Anniversary.
-        2010: (
-            MAY,
-            9,
-            # Liberation Day.
-            tr("Liberation Day"),
-        ),
+        # Liberation Day.
+        2010: (MAY, 9, tr("Liberation Day")),
         # Wedding of William and Catherine.
         2011: (APR, 29, tr("Wedding of William and Catherine")),
         # Queen's Diamond Jubilee.
