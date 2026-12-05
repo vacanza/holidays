@@ -905,3 +905,27 @@ List the supported languages:
 ```shell
 holidays-ics CA --list-languages
 ```
+## Downloading pre-generated holiday calendars
+
+Pre-generated holiday calendars are available for download in ICS and JSON formats. You can browse the available calendars using the [Holiday Calendar Index](https://vacanza.github.io/holidays/downloads/ics/).
+
+The index provides a searchable and sortable list of available calendars for supported countries and financial markets. Each entry includes the available formats and holiday categories.
+
+The following formats are provided:
+
+- **ICS:** Download the calendar as an `.ics` file and import it into your preferred calendar application.
+- **JSON:** Download holiday data as a `.json` file for use in applications or scripts.
+- **Webcal:** Subscribe to the calendar directly in a compatible calendar application.
+
+### Subscribing to a calendar
+
+To subscribe to a holiday calendar:
+
+1. Open the [Holiday Calendar Index](https://vacanza.github.io/holidays/downloads/ics/).
+2. Search for the desired country or financial market.
+3. Select the appropriate language, subdivision, and holiday category.
+4. Click the **Webcal** link to subscribe using a compatible calendar application.
+
+Alternatively, download the `.ics` file and import it manually into your calendar application.
+
+The calendar files and HTML index are automatically generated and published together. The index is updated whenever new calendar artifacts are generated, so users can access the latest available calendars without manually constructing download URLs or using command-line tools.
