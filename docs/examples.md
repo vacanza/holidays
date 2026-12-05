@@ -752,7 +752,7 @@ for 2015-2035, including:
 - `webcal://` subscription links for calendar apps
 - Machine-readable `index.json` metadata
 
-To regenerate the static files locally, run `make icalendar`. This command removes and recreates
+To regenerate the static files locally, clone the repository and run `make icalendar` from its root. This command removes and recreates
 `site/downloads/ics/`; keep any custom files outside that directory because they will be deleted.
 
 For an interactive selector, see [Download Holiday Calendars](downloads.md), or use the
