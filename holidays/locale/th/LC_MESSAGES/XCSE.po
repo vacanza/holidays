@@ -17,7 +17,7 @@ msgstr ""
 "Project-Id-Version: Holidays 0.111\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2026-12-05 00:00+0000\n"
-"PO-Revision-Date: 2026-12-05 00:00+0000\n"
+"PO-Revision-Date: 2026-12-06 18:36+0530\n"
 "Last-Translator: Aarambh Maan Shrestha <aarambh224@gmail.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: th\n"
@@ -29,3 +29,15 @@ msgstr ""
 #. Day after Ascension Day.
 msgid "Dag efter Kristi himmelfartsdag"
 msgstr "วันหลังวันสมโภชพระเยซูเจ้าเสด็จขึ้นสวรรค์"
+
+#. Constitution Day.
+msgid "Grundlovsdag"
+msgstr "วันรัฐธรรมนูญ"
+
+#. Christmas Eve.
+msgid "Juleaftensdag"
+msgstr "วันคริสต์มาสอีฟ"
+
+#. New Year's Eve.
+msgid "Nytårsaften"
+msgstr "วันสิ้นปี"

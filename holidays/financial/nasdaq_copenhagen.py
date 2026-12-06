@@ -23,11 +23,6 @@ class NasdaqCopenhagen(Denmark):
     after Ascension Day, Whit Monday, Constitution Day, Christmas Eve,
     Christmas Day, Second Day of Christmas and New Year's Eve.
 
-    The exchange does not close on Workers' Day (May 1) or on Great Prayer
-    Day, which was abolished as a public holiday from 2024. Unlike Nasdaq
-    Stockholm, there are no regularly scheduled half-days: Constitution
-    Day, Christmas Eve and New Year's Eve are full closures.
-
     References:
         * [2024-2027](https://web.archive.org/web/20261130073831/https://www.nasdaq.com/european-market-activity/trading-hours)
     """
