@@ -1,0 +1,125 @@
+#  holidays
+#  --------
+#  A fast, efficient Python library for generating country, province and state
+#  specific sets of holidays on the fly. It aims to make determining whether a
+#  specific date is a holiday as fast and flexible as possible.
+#
+#  Authors: Vacanza Team and individual contributors (see CONTRIBUTORS file)
+#           dr-prodigy <dr.prodigy.github@gmail.com> (c) 2017-2023
+#           ryanss <ryanssdev@icloud.com> (c) 2014-2017
+#  Website: https://github.com/vacanza/holidays
+#  License: MIT (see LICENSE file)
+#
+# Libya holidays ur_PK localization.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Holidays 0.111\n"
+"Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
+"POT-Creation-Date: 2026-10-04 15:17+0500\n"
+"PO-Revision-Date: 2026-12-06 17:48+0500\n"
+"Last-Translator: Syed Ahmer Shah <syedahmershahofficial@gmail.com>\n"
+"Language-Team: Holidays Localization Team\n"
+"Language: ur_PK\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Lingva 5.0.7\n"
+"X-Source-Language: ar\n"
+
+#. %s (estimated).
+#, c-format
+msgid "%s (تقديري)"
+msgstr "%s (اندازاً)"
+
+#. People's Authority Day.
+msgid "عید إعلان سلطة الشعب"
+msgstr "عوامی اقتدار کے اعلان کا دن"
+
+#. American Forces Evacuation Day.
+msgid "عيد إجلاء القوات الأمريكية"
+msgstr "امریکی افواج کے انخلا کا دن"
+
+#. Glorious July Revolution Day.
+msgid "عيد ثورة يوليو المجيدة"
+msgstr "جولائی کے شاندار انقلاب کا دن"
+
+#. Great Al-Fateh Revolution Day.
+msgid "عيد الفاتح العظيم"
+msgstr "عظیم الفاتح کا دن"
+
+#. Anniversary of the February 17 Revolution.
+msgid "ثورة 17 فبراير"
+msgstr "17 فروری کا انقلاب"
+
+#. Labor Day.
+msgid "عيد العمال"
+msgstr "یوم مزدور"
+
+#. National Environmental Sanitation Day.
+msgid "يوم وطني للإصحاح البيئي"
+msgstr "ماحولیاتی صفائی کا قومی دن"
+
+#. Martyrs' Day.
+msgid "يوم الشهيد"
+msgstr "یوم شہداء"
+
+#. Liberation Day.
+msgid "يوم التحرير"
+msgstr "یوم نجات"
+
+#. Independence Day.
+msgid "عيد الاستقلال"
+msgstr "یوم آزادی"
+
+#. Islamic New Year Day.
+msgid "عيد رأس السنة الهجرية"
+msgstr "اسلامی نئے سال کا دن"
+
+#. Prophet's Birthday.
+msgid "ذكرى المولد النبوي الشريف"
+msgstr "عید میلاد النبی"
+
+#. Eid al-Fitr.
+msgid "عيد الفطر"
+msgstr "عید الفطر"
+
+#. Day of Arafah.
+msgid "يوم عرفة"
+msgstr "یوم عرفہ"
+
+#. Eid al-Adha.
+msgid "عيد الأضحى"
+msgstr "عید الاضحی"
+
+#. Syrian Revolution Day.
+msgid "عيد ثورة سوريا"
+msgstr "شامی انقلاب کا دن"
+
+#. Anniversary of the Arab League.
+msgid "ذكرى إنشاء الجامعة العربية"
+msgstr "عرب لیگ کے قیام کی یاد"
+
+#. British Forces Evacuation Day.
+msgid "عيد إجلاء القوات البريطانية"
+msgstr "برطانوی افواج کے انخلا کا دن"
+
+#. Italian Forces Evacuation Day.
+msgid "عيد إجلاء الطليان"
+msgstr "اطالویوں کے انخلا کا دن"
+
+#. Ashura.
+msgid "عاشوراء"
+msgstr "عاشورہ"
+
+#. Isra' and Mi'raj.
+msgid "ذكرى الإسراء والمعراج"
+msgstr "اسراء و معراج"
+
+#. Night of Forgiveness.
+msgid "ليلة النصف من شعبان"
+msgstr "شب برات"
+
+#. Public Holiday.
+msgid "عطلة رسمية"
+msgstr "سرکاری تعطیل"
