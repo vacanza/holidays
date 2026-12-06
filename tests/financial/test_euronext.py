@@ -13,8 +13,6 @@
 from datetime import date
 from unittest import TestCase
 
-from holidays import financial_holidays
-from holidays.constants import HALF_DAY
 from holidays.financial.euronext import Euronext
 from tests.common import CommonFinancialTests
 
@@ -24,21 +22,12 @@ class TestEuronext(CommonFinancialTests, TestCase):
     def setUpClass(cls):
         super().setUpClass(Euronext, with_subdiv_categories=True)
 
-    def test_xmil_2027_year_end_half_days(self):
-        holidays = financial_holidays("XMIL", years=(2026, 2027))
-        half_days = financial_holidays("XMIL", years=(2026, 2027), categories=HALF_DAY)
-
-        self.assertNoHoliday(holidays, "2027-12-24", "2027-12-31")
-        self.assertHolidayName("Christmas Eve", half_days, "2027-12-24")
-        self.assertHolidayName("New Year's Eve", half_days, "2027-12-31")
-        self.assertHolidayName("Christmas Eve", holidays, "2026-12-24")
-        self.assertHolidayName("New Year's Eve", holidays, "2026-12-31")
-        self.assertNoHoliday(half_days, "2026-12-24", "2026-12-31")
-
     def test_no_holidays(self):
         super().test_no_holidays()
         self.assertNoHolidays(self.holidays_half_day)
         self.assertNoHolidays(self.subdiv_half_day_holidays["XATH"])
+
+    def test_special_holidays(self):
         self.assertHolidays(
             self.subdiv_half_day_holidays["XMIL"],
             ("2027-12-24", "Christmas Eve"),
@@ -159,11 +148,7 @@ class TestEuronext(CommonFinancialTests, TestCase):
                     self.assertHolidayName(
                         name,
                         holidays,
-                        (
-                            day
-                            for day in self._no_weekend_holidays(12, 24, 2023)
-                            if day.year != 2027
-                        ),
+                        (dt for dt in self._no_weekend_holidays(12, 24, 2023) if dt.year != 2027),
                     )
                     self.assertNoHoliday(holidays, self._weekend_holidays(12, 24, 2023))
                     self.assertNoHolidayName(name, holidays, range(self.start_year, 2023))
@@ -216,11 +201,7 @@ class TestEuronext(CommonFinancialTests, TestCase):
                     self.assertHolidayName(
                         name,
                         holidays,
-                        (
-                            day
-                            for day in self._no_weekend_holidays(12, 31, 2023)
-                            if day.year != 2027
-                        ),
+                        (dt for dt in self._no_weekend_holidays(12, 31, 2023) if dt.year != 2027),
                     )
                     self.assertNoHoliday(holidays, self._weekend_holidays(12, 31, 2023))
                     self.assertNoHolidayName(name, holidays, range(self.start_year, 2023))
