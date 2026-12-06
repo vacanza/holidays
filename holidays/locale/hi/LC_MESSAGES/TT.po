@@ -95,7 +95,7 @@ msgstr "बॉक्सिंग डे"
 
 #. Eid al-Fitr.
 msgid "Eid-Ul-Fitr"
-msgstr "ईद-उल-फ़ित्र"
+msgstr "ईद-उल-फितर"
 
 #. Carnival Monday.
 msgid "Carnival Monday"
