@@ -135,10 +135,10 @@ hide:
   <summary>About</summary>
   <p>
     This page is a static calendar portal powered by pre-generated JSON and iCalendar
-    (<code>.ics</code>) files covering 2015-2035. The deployment workflow generates these
-    assets separately using <code>make icalendar</code>; when you select multiple years or
-    categories, the browser script fetches and merges the corresponding calendars
-    client-side into a single <code>.ics</code> download.
+    (<code>.ics</code>) files covering 2015-2035 per category. The deployment workflow
+    generates these assets separately using <code>make icalendar</code>; in the browser, the
+    portal script filters events by your selected year range and merges files across
+    categories when <code>ALL</code> is chosen.
   </p>
   <p>
     Portal source files:
