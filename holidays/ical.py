@@ -221,7 +221,7 @@ class ICalExporter:
         Returns:
             The escaped text.
         """
-        return text.replace("\\", "\\\\").replace(",", "\\,").replace(":", "\\:")
+        return text.replace("\\", "\\\\").replace(",", "\\,")
 
     def _fold_line(self, line: str) -> str:
         """Fold long lines according to RFC 5545.
