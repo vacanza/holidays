@@ -288,6 +288,7 @@ LANGUAGES = {
     "en_PG": "English (Papua New Guinea)",
     "en_PH": "English (Philippines)",
     "en_PK": "English (Pakistan)",
+    "en_PN": "English (Pitcairn Islands)",
     "en_PW": "English (Palau)",
     "en_SB": "English (Solomon Islands)",
     "en_SC": "English (Seychelles)",
