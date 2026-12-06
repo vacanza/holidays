@@ -11,6 +11,7 @@
 #  License: MIT (see LICENSE file)
 
 from holidays.groups import ChristianHolidays, InternationalHolidays
+from holidays.helpers import tr
 from holidays.observed_holiday_base import (
     ObservedHolidayBase,
     SAT_SUN_TO_NEXT_MON,
@@ -40,8 +41,11 @@ class Kiribati(ObservedHolidayBase, ChristianHolidays, InternationalHolidays):
     """
 
     country = "KI"
-    observed_label = "%s (observed)"
+    default_language = "en_KI"
+    # %s (observed).
+    observed_label = tr("%s (observed)")
     start_year = 1980
+    supported_languages = ("en_KI", "en_US")
 
     def __init__(self, *args, **kwargs):
         ChristianHolidays.__init__(self)
@@ -51,69 +55,77 @@ class Kiribati(ObservedHolidayBase, ChristianHolidays, InternationalHolidays):
 
     def _populate_public_holidays(self):
         # New Year's Day.
-        self._add_observed(self._add_new_years_day("New Year's Day"))
+        self._add_observed(self._add_new_years_day(tr("New Year's Day")))
 
         if self._year >= 2003:
             # International Women's Day.
-            self._add_observed(self._add_womens_day("International Women's Day"))
+            self._add_observed(self._add_womens_day(tr("International Women's Day")))
 
         # Good Friday.
-        self._add_good_friday("Good Friday")
+        self._add_good_friday(tr("Good Friday"))
 
         if self._year <= 2002:
             # Holy Saturday.
-            self._add_holy_saturday("Holy Saturday")
+            self._add_holy_saturday(tr("Holy Saturday"))
 
         # Easter Monday.
-        self._add_easter_monday("Easter Monday")
+        self._add_easter_monday(tr("Easter Monday"))
 
         if self._year >= 2003:
             # National Health Day.
-            self._add_observed(self._add_holiday_apr_19("National Health Day"))
+            self._add_observed(self._add_holiday_apr_19(tr("National Health Day")))
 
         if 1993 <= self._year <= 2002:
             # Public Holiday.
-            self._add_observed(self._add_holiday_may_9("Public Holiday"))
+            self._add_observed(self._add_holiday_may_9(tr("Public Holiday")))
 
         if self._year >= 2002:
             # Gospel Day.
-            self._add_holiday_jul_11("Gospel Day")
+            self._add_holiday_jul_11(tr("Gospel Day"))
 
         if self._year >= 1993:
-            # National Day - Independence Anniversary.
-            self._add_observed(self._add_holiday_jul_12("National Day - Independence Anniversary"))
+            self._add_observed(
+                # National Day - Independence Anniversary.
+                self._add_holiday_jul_12(tr("National Day - Independence Anniversary"))
+            )
 
         if self._year >= 2002:
             # National Day (in honor of Unimwane).
-            self._add_holiday_jul_15("National Day (in honor of Unimwane)")
+            self._add_holiday_jul_15(tr("National Day (in honor of Unimwane)"))
             # National Day (in honor of Unaine).
-            self._add_observed(self._add_holiday_jul_16("National Day (in honor of Unaine)"))
+            self._add_observed(self._add_holiday_jul_16(tr("National Day (in honor of Unaine)")))
 
         if self._year <= 2002:
             # Public Holiday.
-            self._add_holiday_1st_mon_of_aug("Public Holiday")
+            self._add_holiday_1st_mon_of_aug(tr("Public Holiday"))
         else:
             # Youth Day.
-            self._add_observed(self._add_holiday_aug_5("Youth Day"))
+            self._add_observed(self._add_holiday_aug_5(tr("Youth Day")))
 
         if self._year <= 1992:
             # Public Holiday.
-            self._add_observed(self._add_holiday_nov_10("Public Holiday"))
+            self._add_observed(self._add_holiday_nov_10(tr("Public Holiday")))
 
         if self._year >= 1993:
             # Human Rights and Peace Day.
-            name = "Human Rights and Peace Day"
+            name = tr("Human Rights and Peace Day")
             self._add_observed(
                 self._add_holiday_dec_9(name)
                 if self._year >= 2003
                 else self._add_holiday_dec_10(name)
             )
 
-        # Christmas Day.
-        self._add_observed(self._add_christmas_day("Christmas Day"), rule=SAT_SUN_TO_NEXT_MON_TUE)
+        self._add_observed(
+            # Christmas Day.
+            self._add_christmas_day(tr("Christmas Day")),
+            rule=SAT_SUN_TO_NEXT_MON_TUE,
+        )
 
-        # Boxing Day.
-        self._add_observed(self._add_christmas_day_two("Boxing Day"), rule=SAT_SUN_TO_NEXT_MON_TUE)
+        self._add_observed(
+            # Boxing Day.
+            self._add_christmas_day_two(tr("Boxing Day")),
+            rule=SAT_SUN_TO_NEXT_MON_TUE,
+        )
 
 
 class KI(Kiribati):
