@@ -14,10 +14,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.110\n"
+"Project-Id-Version: Holidays 0.111\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2026-11-29 09:00+0530\n"
-"PO-Revision-Date: 2026-11-29 09:00+0530\n"
+"PO-Revision-Date: 2026-12-06 07:54+0530\n"
 "Last-Translator: Nayan Sharma <nayansharma8123@gmail.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: or\n"
@@ -668,6 +668,18 @@ msgstr "ହୁଲ ଦିବସ"
 msgid "Karnataka Rajyotsava"
 msgstr "କର୍ଣ୍ଣାଟକ ରାଜ୍ୟୋତ୍ସବ"
 
+#. Basava's Birthday.
+msgid "Basava Jayanthi"
+msgstr "ବସବ ଜୟନ୍ତୀ"
+
+#. Mahalaya.
+msgid "Mahalaya"
+msgstr "ମହାଳୟା"
+
+#. Kanakadasa's Birthday.
+msgid "Kanakadasa Jayanthi"
+msgstr "କନକଦାସ ଜୟନ୍ତୀ"
+
 #. Holy Saturday.
 msgid "Holy Saturday"
 msgstr "ପବିତ୍ର ଶନିବାର"
@@ -871,10 +883,6 @@ msgstr "ଉତ୍କଳ ଦିବସ"
 #. Maha Visuva Sankranti.
 msgid "Maha Visuva Sankranti"
 msgstr "ମହାବିଷୁବ ସଂକ୍ରାନ୍ତି"
-
-#. Mahalaya.
-msgid "Mahalaya"
-msgstr "ମହାଳୟା"
 
 #. Puducherry De Jure Transfer Day.
 msgid "Puducherry De Jure Transfer Day"

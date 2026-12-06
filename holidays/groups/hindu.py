@@ -115,6 +115,23 @@ class HinduCalendarHolidays(EasternCalendarHolidays):
             name, self._hindu_calendar.basant_panchami_date(self._year)
         )
 
+    def _add_basava_jayanti(self, name) -> date | None:
+        """
+        Add Basava Jayanthi.
+
+        Basava Jayanthi commemorates the birth anniversary of Basavanna,
+        a 12th-century philosopher, poet, and social reformer. It is
+        observed in Karnataka on the third day (Tritiya) of the bright
+        fortnight of the Hindu month of Vaisakha (April/May), the same
+        tithi as Akshaya Tritiya. When the tithi spans two days, the day
+        on which it prevails at sunrise is observed.
+
+        https://en.wikipedia.org/wiki/Basava_Jayanti
+        """
+        return self._add_hindu_calendar_holiday(
+            name, self._hindu_calendar.basava_jayanti_date(self._year)
+        )
+
     def _add_bathukamma(self, name) -> date | None:
         """
         Add Bathukamma Festival.
@@ -598,6 +615,24 @@ class HinduCalendarHolidays(EasternCalendarHolidays):
         return self._add_hindu_calendar_holiday(
             name,
             self._hindu_calendar.kali_puja_date(self._year),
+        )
+
+    def _add_kanakadasa_jayanthi(self, name) -> date | None:
+        """
+        Add Kanakadasa Jayanthi.
+
+        Kanakadasa Jayanthi commemorates the birth anniversary of
+        Kanakadasa, a 16th-century poet, philosopher and Haridasa saint
+        from Karnataka. It is observed on the third day (Tritiya) of the
+        dark fortnight of the Hindu month of Kartika (October/November)
+        in the amanta calendar followed in Karnataka, a few days after
+        Kartika Purnima.
+
+        https://en.wikipedia.org/wiki/Kanaka_Dasa
+        """
+        return self._add_hindu_calendar_holiday(
+            name,
+            self._hindu_calendar.kanakadasa_jayanthi_date(self._year),
         )
 
     def _add_karwa_chauth(self, name) -> date | None:

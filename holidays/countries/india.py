@@ -1224,6 +1224,47 @@ class India(
         # Ganesh Chaturthi.
         self._add_ganesh_chaturthi(tr("Ganesh Chaturthi"))
 
+        # Basava's Birthday.
+        self._add_basava_jayanti(tr("Basava Jayanthi"))
+
+        # Akshay Tritiya.
+        self._add_basava_jayanti(tr("Akshay Tritiya"))
+
+        mahalaya_dates = {
+            2014: (SEP, 24),
+        }
+        # Mahalaya.
+        name = tr("Mahalaya")
+        if dt := mahalaya_dates.get(self._year):
+            self._add_holiday(name, dt)
+        else:
+            self._add_pitra_moksh_amavasya(name)
+
+        if self._year >= 2010:
+            maharshi_valmiki_jayanti_dates = {
+                2016: (OCT, 15),
+            }
+            # Maharishi Valmiki's Birthday.
+            name = tr("Maharshi Valmiki's Jayanti")
+            if dt := maharshi_valmiki_jayanti_dates.get(self._year):
+                self._add_holiday(name, dt)
+            else:
+                self._add_maharshi_valmiki_jayanti(name)
+
+        naraka_chaturdashi_dates = {
+            2021: (NOV, 3),
+        }
+        # Naraka Chaturdashi.
+        name = tr("Naraka Chaturdashi")
+        if dt := naraka_chaturdashi_dates.get(self._year):
+            self._add_holiday(name, dt)
+        else:
+            self._add_naraka_chaturdashi(name)
+
+        if self._year >= 2008:
+            # Kanakadasa's Birthday.
+            self._add_kanakadasa_jayanthi(tr("Kanakadasa Jayanthi"))
+
     def _populate_subdiv_ka_optional_holidays(self):
         # Holy Saturday.
         self._add_holy_saturday(tr("Holy Saturday"))

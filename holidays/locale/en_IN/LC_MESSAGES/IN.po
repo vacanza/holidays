@@ -14,11 +14,11 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.110\n"
+"Project-Id-Version: Holidays 0.111\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2025-02-28 02:31+0530\n"
-"PO-Revision-Date: 2026-11-26 16:23+0000\n"
-"Last-Translator: Shikha Bhadoria <shikhabhadoria9@gmail.com>\n"
+"PO-Revision-Date: 2026-12-06 07:54+0530\n"
+"Last-Translator: Nayan Sharma <nayansharma8123@gmail.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: en_IN\n"
 "MIME-Version: 1.0\n"
@@ -669,6 +669,18 @@ msgstr ""
 msgid "Karnataka Rajyotsava"
 msgstr ""
 
+#. Basava's Birthday.
+msgid "Basava Jayanthi"
+msgstr ""
+
+#. Mahalaya.
+msgid "Mahalaya"
+msgstr ""
+
+#. Kanakadasa's Birthday.
+msgid "Kanakadasa Jayanthi"
+msgstr ""
+
 #. Holy Saturday.
 msgid "Holy Saturday"
 msgstr ""
@@ -871,10 +883,6 @@ msgstr ""
 
 #. Maha Visuva Sankranti.
 msgid "Maha Visuva Sankranti"
-msgstr ""
-
-#. Mahalaya.
-msgid "Mahalaya"
 msgstr ""
 
 #. Puducherry De Jure Transfer Day.
