@@ -29,7 +29,7 @@ class NasdaqCopenhagen(Denmark):
     Day, Christmas Eve and New Year's Eve are full closures.
 
     References:
-        * [2024-2027](https://www.nasdaq.com/european-market-activity/trading-hours)
+        * [2024-2027](https://web.archive.org/web/20261130073831/https://www.nasdaq.com/european-market-activity/trading-hours)
     """
 
     country = None  # type: ignore[assignment]
