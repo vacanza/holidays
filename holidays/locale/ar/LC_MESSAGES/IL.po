@@ -34,7 +34,7 @@ msgstr "%s (يوم تعويضي)"
 
 #. Rosh Hashanah (New Year).
 msgid "ראש השנה"
-msgstr "رأس السنة"
+msgstr "رأس السنة العبرية"
 
 #. Yom Kippur (Day of Atonement).
 msgid "יום כיפור"
@@ -50,7 +50,7 @@ msgstr "فرحة التوراة / الثامن الختامي"
 
 #. Pesach (Passover).
 msgid "פסח"
-msgstr "عيد الفصح"
+msgstr "عيد الفصح اليهودي"
 
 #. Shvi'i shel Pesach (Seventh day of Passover)
 msgid "שביעי של פסח"
