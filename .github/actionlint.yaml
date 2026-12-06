@@ -6,3 +6,5 @@ self-hosted-runner:
     - blacksmith-2vcpu-windows-2025
     - blacksmith-6vcpu-macos-15
     - blacksmith-6vcpu-macos-26
+    - ubuntu-26.04
+    - ubuntu-26.04-arm
