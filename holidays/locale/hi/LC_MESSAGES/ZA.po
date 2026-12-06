@@ -30,11 +30,11 @@ msgstr ""
 #. %s (observed).
 #, c-format
 msgid "%s (observed)"
-msgstr "%s (स्थानापन्न अवकाश)"
+msgstr "%s (मनाया गया)"
 
 #. New Year's Day.
 msgid "New Year's Day"
-msgstr "नववर्ष दिवस"
+msgstr "नए साल का दिन"
 
 #. Founder's Day.
 msgid "Founder's Day"

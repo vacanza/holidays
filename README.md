@@ -2084,7 +2084,7 @@ code when available. The following financial markets are available:
 <td>Johannesburg Stock Exchange</td>
 <td>XJSE</td>
 <td>Johannesburg Stock Exchange (JSE) market holidays</td>
-<td>en_US, <strong>en_ZA</strong>, ur_PK</td>
+<td>en_US, <strong>en_ZA</strong>, hi, ur_PK</td>
 <td>HALF_DAY</td>
 </tr>
 <tr>
