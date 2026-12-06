@@ -1217,8 +1217,8 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Morocco</td>
 <td>MA</td>
 <td></td>
-<td><strong>ar</strong>, en_US, fr</td>
-<td></td>
+<td><strong>ar</strong>, en_US, es, fr, zgh</td>
+<td>GOVERNMENT</td>
 </tr>
 <tr>
 <td>Mozambique</td>
