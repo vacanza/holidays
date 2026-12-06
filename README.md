@@ -174,7 +174,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Afghanistan</td>
 <td>AF</td>
 <td></td>
-<td>en_US, <strong>fa_AF</strong>, ps_AF</td>
+<td>en_US, <strong>fa_AF</strong>, ps_AF, ur_PK</td>
 <td></td>
 </tr>
 <tr>
