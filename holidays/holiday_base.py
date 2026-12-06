@@ -763,17 +763,20 @@ class HolidayBase(dict[date, str]):
                 languages=languages,
                 localedir=locale_directory,
             )
-            # Add a fallback if entity has parent translations.
-            if parent_entity := self.parent_entity:
-                entity_translation.add_fallback(
-                    translation(
-                        getattr(parent_entity, "country", None)
-                        or getattr(parent_entity, "market", None),  # type: ignore[arg-type]
-                        fallback=fallback,
-                        languages=languages,
-                        localedir=locale_directory,
-                    )
+            # Add fallbacks along the parent entity chain.
+            current_translation = entity_translation
+            parent_entity = self.parent_entity
+            while parent_entity:
+                parent_translation = translation(
+                    getattr(parent_entity, "country", None)
+                    or getattr(parent_entity, "market", None),  # type: ignore[arg-type]
+                    fallback=fallback,
+                    languages=languages,
+                    localedir=locale_directory,
                 )
+                current_translation.add_fallback(parent_translation)
+                current_translation = parent_translation
+                parent_entity = parent_entity.parent_entity
             self.tr = entity_translation.gettext
         else:
             self.tr = gettext
