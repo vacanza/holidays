@@ -1460,6 +1460,16 @@ class TestStandardMethods(TestCase):
         self.assertEqual(h_chr._add_holiday_8_days_past_easter(name), date(2023, 4, 17))
         self.assertEqual(h_chr._add_holiday_5_days_prior_easter(name), date(2023, 4, 4))
 
+        class CustomEasterStub(CountryStub5):
+            @property
+            def _easter_sunday(self) -> date:
+                return date(self._year, 4, 2)
+
+        h_custom = CustomEasterStub()
+        h_custom._populate(2023)
+        self.assertEqual(h_custom._add_holiday_8_days_past_easter(name), date(2023, 4, 10))
+        self.assertEqual(h_custom._add_holiday_5_days_prior_easter(name), date(2023, 3, 28))
+
         self.assertRaises(ValueError, lambda: self.hb._add_holiday_5th_fri_of_aug(name))
         self.assertRaises(AttributeError, lambda: self.hb._add_holiday_4th_nam_of_aug(name))
         self.assertRaises(AttributeError, lambda: self.hb._add_holiday_nam_12(name))

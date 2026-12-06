@@ -290,13 +290,17 @@ class ChristianHolidays:
 
             calendar:
                 Optional calendar name (`GREGORIAN_CALENDAR`, `JULIAN_CALENDAR`, etc.).
-                Defaults to the instance's configured calendar.
+                Defaults to `None`, which uses `self._easter_sunday` (the instance's
+                configured calendar unless overridden by a subclass).
 
         Returns:
             The added holiday date, or `None` if it falls outside the current year
             (or is skipped by a subclass).
         """
-        return self._add_holiday(name, _timedelta(self.__get_easter_sunday(calendar), days))
+        easter_sunday = (
+            self._easter_sunday if calendar is None else self.__get_easter_sunday(calendar)
+        )
+        return self._add_holiday(name, _timedelta(easter_sunday, days))
 
     def _add_easter_monday(self, name, calendar=None) -> date:
         """
