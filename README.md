@@ -629,7 +629,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Egypt</td>
 <td>EG</td>
 <td></td>
-<td><strong>ar_EG</strong>, en_US, fr, hi</td>
+<td><strong>ar_EG</strong>, en_US, fr, hi, ur_PK</td>
 <td>GOVERNMENT, SCHOOL</td>
 </tr>
 <tr>
@@ -965,7 +965,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Jersey</td>
 <td>JE</td>
 <td></td>
-<td></td>
+<td><strong>en_JE</strong>, en_US, ur_PK</td>
 <td></td>
 </tr>
 <tr>
@@ -1133,7 +1133,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Marshall Islands (the)</td>
 <td>MH</td>
 <td></td>
-<td></td>
+<td><strong>en_MH</strong>, en_US</td>
 <td></td>
 </tr>
 <tr>
@@ -2042,7 +2042,7 @@ code when available. The following financial markets are available:
 <td>Federal Reserve</td>
 <td>XFED</td>
 <td>Federal Reserve Banks holidays</td>
-<td><strong>en_US</strong>, th</td>
+<td><strong>en_US</strong>, th, uk</td>
 <td></td>
 </tr>
 <tr>
