@@ -57,8 +57,8 @@ class France(HolidayBase, ChristianHolidays, InternationalHolidays):
         * [Loi n° 2004-626 du 30 juin 2004](https://web.archive.org/web/20220830045136/https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000622485/)
         * [Loi n° 2008-351 du 16 avril 2008](https://web.archive.org/web/20220602124233/https://www.legifrance.gouv.fr/loda/id/JORFTEXT000018656009/)
         * [Décret n° 2012-553 du 23 avril 2012](https://web.archive.org/web/20231104120733/https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000025743756)
-        * [Loi n° 2017-256 du 28 février 2017](https://www.legifrance.gouv.fr/loda/id/JORFTEXT000034103762/2025-05-03/)
-        * [Kit Commémoration 2022, Fondation pour la mémoire de l'esclavage](https://memoire-esclavage.org/sites/default/files/2022-04/Kit%20mairies%202022_0.pdf)
+        * [Loi n° 2017-256 du 28 février 2017](https://web.archive.org/web/20250116161837/https://www.legifrance.gouv.fr/loda/id/JORFTEXT000034103762)
+        * [Kit Commémoration 2022, Fondation pour la mémoire de l'esclavage](https://web.archive.org/web/20240527152258/https://memoire-esclavage.org/sites/default/files/2022-04/Kit%20mairies%202022_0.pdf)
         * <https://web.archive.org/web/20240719134144/https://www.moselle.gouv.fr/contenu/telechargement/5830/42693/file/fiche+commerce+MAJ.pdf>
         * <https://web.archive.org/web/20190812110746/http://histoire.assemblee.pf/articles.php?id=567>
         * <https://web.archive.org/web/20190812043635/http://histoire.assemblee.pf/articles.php?id=568>
@@ -424,10 +424,8 @@ class France(HolidayBase, ChristianHolidays, InternationalHolidays):
         # Date for each DOM declared on November 23rd, 1983.
         # Amended to include Saint-Barthélemy and Saint-Martin subdivision on April 23rd, 2012.
         # Victor Schoelcher Day is based on June 30th, 1983 provision.
-        # Abolition of Slavery was commemorated on May 27th in 2012-2017;
-        # in 2015 the Territorial Council asked to move it to May 28th
-        # (the 1848 proclamation date on the island), and the move took
-        # effect in 2018 (see References).
+        # Established on May 27th by Décret n° 2012-553;
+        # moved to May 28th by Loi n° 2017-256.
         if self._year >= 2012:
             # Abolition of Slavery.
             name = tr("Abolition de l'esclavage")
