@@ -424,6 +424,7 @@ class France(HolidayBase, ChristianHolidays, InternationalHolidays):
         # Date for each DOM declared on November 23rd, 1983.
         # Amended to include Saint-Barthélemy and Saint-Martin subdivision on April 23rd, 2012.
         # Victor Schoelcher Day is based on June 30th, 1983 provision.
+
         # Established on May 27th by Décret n° 2012-553;
         # moved to May 28th by Loi n° 2017-256.
         if self._year >= 2012:
