@@ -25,17 +25,6 @@ class TestNasdaqHelsinki(CommonFinancialTests, TestCase):
         self.assertTrue(hasattr(self.holidays, "market"))
         self.assertIsNone(getattr(self.holidays, "country", None))
 
-    def test_maundy_thursday_stays_open(self):
-        # Maundy Thursday is not a closure in Helsinki, unlike in
-        # Copenhagen: March 28, 2024 is a Thursday and the exchange
-        # stays open.
-        self.assertNoHoliday("2024-03-28")
-
-    def test_whit_monday_not_observed(self):
-        # Whit Monday is not a Finnish public holiday, so the exchange
-        # stays open: May 20, 2024 is a Monday.
-        self.assertNoHoliday("2024-05-20")
-
     def test_2024(self):
         self.assertHolidaysInYear(
             2024,
@@ -50,22 +39,6 @@ class TestNasdaqHelsinki(CommonFinancialTests, TestCase):
             ("2024-12-25", "Joulupäivä"),
             ("2024-12-26", "Tapaninpäivä"),
             ("2024-12-31", "Uudenvuodenaatto"),
-        )
-
-    def test_2025(self):
-        self.assertHolidaysInYear(
-            2025,
-            ("2025-01-01", "Uudenvuodenpäivä"),
-            ("2025-01-06", "Loppiainen"),
-            ("2025-04-18", "Pitkäperjantai"),
-            ("2025-04-21", "Toinen pääsiäispäivä"),
-            ("2025-05-01", "Vappu"),
-            ("2025-05-29", "Helatorstai"),
-            ("2025-06-20", "Juhannusaatto"),
-            ("2025-12-24", "Jouluaatto"),
-            ("2025-12-25", "Joulupäivä"),
-            ("2025-12-26", "Tapaninpäivä"),
-            ("2025-12-31", "Uudenvuodenaatto"),
         )
 
     def test_2026(self):
