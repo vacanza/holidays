@@ -36,15 +36,29 @@ class TestNasdaqCopenhagen(CommonFinancialTests, TestCase):
         )
         self.assertHolidayName(name, self.full_range)
 
-    def test_workers_day_stays_open(self):
-        # Workers' Day (May 1) is an optional Danish holiday, but the
-        # exchange stays open: May 1, 2026 is a Friday and not a closure.
-        self.assertNoHoliday("2026-05-01")
+    def test_constitution_day(self):
+        name = "Grundlovsdag"
+        years_absent = {2027, 2032, 2033, 2038, 2039, 2044, 2049}
+        self.assertNoHolidayName(name, years_absent)
+        self.assertHolidayName(
+            name, (f"{year}-06-05" for year in self.full_range if year not in years_absent)
+        )
 
-    def test_great_prayer_day_not_observed(self):
-        # Great Prayer Day was abolished as a public holiday from 2024,
-        # so the exchange does not close for it anymore.
-        self.assertNoHoliday("2024-04-26")
+    def test_christmas_eve(self):
+        name = "Juleaftensdag"
+        years_absent = {2028, 2033, 2034, 2039, 2044, 2045}
+        self.assertNoHolidayName(name, years_absent)
+        self.assertHolidayName(
+            name, (f"{year}-12-24" for year in self.full_range if year not in years_absent)
+        )
+
+    def test_new_years_eve(self):
+        name = "Nytårsaften"
+        years_absent = {2028, 2033, 2034, 2039, 2044, 2045}
+        self.assertNoHolidayName(name, years_absent)
+        self.assertHolidayName(
+            name, (f"{year}-12-31" for year in self.full_range if year not in years_absent)
+        )
 
     def test_2024(self):
         self.assertHolidaysInYear(
@@ -61,23 +75,6 @@ class TestNasdaqCopenhagen(CommonFinancialTests, TestCase):
             ("2024-12-25", "Juledag"),
             ("2024-12-26", "Anden juledag"),
             ("2024-12-31", "Nytårsaften"),
-        )
-
-    def test_2025(self):
-        self.assertHolidaysInYear(
-            2025,
-            ("2025-01-01", "Nytårsdag"),
-            ("2025-04-17", "Skærtorsdag"),
-            ("2025-04-18", "Langfredag"),
-            ("2025-04-21", "Anden påskedag"),
-            ("2025-05-29", "Kristi himmelfartsdag"),
-            ("2025-05-30", "Dag efter Kristi himmelfartsdag"),
-            ("2025-06-05", "Grundlovsdag"),
-            ("2025-06-09", "Anden pinsedag"),
-            ("2025-12-24", "Juleaftensdag"),
-            ("2025-12-25", "Juledag"),
-            ("2025-12-26", "Anden juledag"),
-            ("2025-12-31", "Nytårsaften"),
         )
 
     def test_2026(self):

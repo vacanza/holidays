@@ -47,6 +47,9 @@ class NasdaqCopenhagen(Denmark):
     def _populate_public_holidays(self):
         super()._populate_public_holidays()
 
+        # Day after Ascension Day.
+        self._add_holiday_40_days_past_easter(tr("Dag efter Kristi himmelfartsdag"))
+
         # Constitution Day.
         self._add_holiday_jun_5(tr("Grundlovsdag"))
 
@@ -55,9 +58,6 @@ class NasdaqCopenhagen(Denmark):
 
         # New Year's Eve.
         self._add_new_years_eve(tr("Nytårsaften"))
-
-        # Day after Ascension Day.
-        self._add_holiday_40_days_past_easter(tr("Dag efter Kristi himmelfartsdag"))
 
 
 class XCSE(NasdaqCopenhagen):
