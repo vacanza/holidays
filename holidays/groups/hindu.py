@@ -121,9 +121,12 @@ class HinduCalendarHolidays(EasternCalendarHolidays):
 
         Basava Jayanthi commemorates the birth anniversary of Basavanna,
         a 12th-century philosopher, poet, and social reformer. It is
-        celebrated in Karnataka according to the Kannada calendar.
+        observed in Karnataka on the third day (Tritiya) of the bright
+        fortnight of the Hindu month of Vaisakha (April/May), the same
+        tithi as Akshaya Tritiya. When the tithi spans two days, the day
+        on which it prevails at sunrise is observed.
 
-        https://hinducalculator.com/kannada/{year}/
+        https://en.wikipedia.org/wiki/Basava_Jayanti
         """
         return self._add_hindu_calendar_holiday(
             name, self._hindu_calendar.basava_jayanti_date(self._year)
@@ -619,7 +622,11 @@ class HinduCalendarHolidays(EasternCalendarHolidays):
         Add Kanakadasa Jayanthi.
 
         Kanakadasa Jayanthi commemorates the birth anniversary of
-        Kanakadasa, a 15th-century poet and saint from Karnataka.
+        Kanakadasa, a 16th-century poet, philosopher and Haridasa saint
+        from Karnataka. It is observed on the third day (Tritiya) of the
+        dark fortnight of the Hindu month of Kartika (October/November)
+        in the amanta calendar followed in Karnataka, a few days after
+        Kartika Purnima.
 
         https://en.wikipedia.org/wiki/Kanaka_Dasa
         """
@@ -920,6 +927,20 @@ class HinduCalendarHolidays(EasternCalendarHolidays):
             self._hindu_calendar.parivartini_ekadashi_date(self._year),
         )
 
+    def _add_gaan_ngai(self, name) -> set[date]:
+        """
+        Add Gaan-Ngai.
+
+        Gaan-Ngai is a festival of the Rongmei of Assam, Manipur and Nagaland
+        states in North Eastern India. It is observed on the thirteenth tithi
+        of the bright fortnight of Pausha.
+
+        https://en.wikipedia.org/wiki/Gaan-Ngai
+        """
+        return self._add_hindu_calendar_holiday_set(
+            name, self._hindu_calendar.gaan_ngai_date(self._year)
+        )
+
     def _add_pitra_moksh_amavasya(self, name) -> date | None:
         """
         Add Pitra Moksh Amavasya.
@@ -1042,6 +1063,16 @@ class HinduCalendarHolidays(EasternCalendarHolidays):
             name, self._hindu_calendar.samvatsari_parva_date(self._year)
         )
 
+    def _add_sati_sadhani_divas(self, name: str) -> None:
+        """
+        Add Sati Sadhani Divas.
+
+        Sati Sadhani Divas falls on the 7th day of the Assamese solar month
+        of Bohag (Bohag 7). It is usually observed on April 21, but falls on
+        April 20 in leap years.
+        """
+        self._add_holiday(name, date(self._year, APR, 20 if isleap(self._year) else 21))
+
     def _add_shakambhari_purnima(self, name) -> set[date]:
         """
         Add Shakambhari Purnima.
@@ -1141,22 +1172,6 @@ class HinduCalendarHolidays(EasternCalendarHolidays):
             name, self._hindu_calendar.thaipusam_date(self._year)
         )
 
-    def _add_thiruvalluvar_day(self, name) -> date | None:
-        """
-        Add Thiruvalluvar Day and Mattu Pongal.
-
-        Thiruvalluvar Day and Mattu Pongal are celebrated in Tamil Nadu, India, as part
-        of the Pongal festival. Thiruvalluvar Day honors the classical Tamil poet and
-        philosopher Thiruvalluvar, while Mattu Pongal is dedicated to cattle, recognizing
-        their importance in agriculture. Both events usually fall on January 15th or 16th
-        each year during the Tamil month of Thai.
-        https://en.wikipedia.org/wiki/Thiruvalluvar_Day
-        https://en.wikipedia.org/wiki/Pongal_(festival)#Mattu_Pongal
-        """
-        return self._add_hindu_calendar_holiday(
-            name, self._hindu_calendar.pongal_date(self._year), days_delta=+1
-        )
-
     def _add_tulsidas_jayanti(self, name) -> date | None:
         """
         Add Tulsidas Jayanti.
@@ -1172,20 +1187,6 @@ class HinduCalendarHolidays(EasternCalendarHolidays):
         return self._add_hindu_calendar_holiday(
             name,
             self._hindu_calendar.tulsidas_jayanti_date(self._year),
-        )
-
-    def _add_uzhavar_thirunal(self, name) -> date | None:
-        """
-        Add Uzhavar Thirunal.
-
-        Uzhavar Thirunal is a harvest festival celebrated in Tamil Nadu, India,
-        as part of the Pongal festivities. It is dedicated to honoring farmers
-        (uzhavar) and their contribution to agriculture. Uzhavar Thirunal usually
-        falls on January 16th or 17th each year.
-        https://en.wikipedia.org/wiki/Pongal_(festival)#Uzhavar_Thirunal
-        """
-        return self._add_hindu_calendar_holiday(
-            name, self._hindu_calendar.pongal_date(self._year), days_delta=+2
         )
 
     def _add_vaisakhi(self, name) -> date | None:

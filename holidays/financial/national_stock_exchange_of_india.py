@@ -11,7 +11,7 @@
 #  License: MIT (see LICENSE file)
 
 from holidays.calendars import _CustomHinduHolidays, _CustomIslamicHolidays
-from holidays.calendars.gregorian import JAN, FEB, MAR, APR, MAY, JUN, JUL, SEP, OCT, NOV, DEC
+from holidays.calendars.gregorian import JAN, FEB, MAR, APR, MAY, JUL, SEP, OCT, NOV, DEC
 from holidays.groups import (
     ChristianHolidays,
     HinduCalendarHolidays,
@@ -29,6 +29,10 @@ class NationalStockExchangeOfIndia(
 
     References:
         * <https://web.archive.org/web/20250821175252/https://www.nseindia.com/resources/exchange-communication-circulars>
+        * [Muharram 2003](https://web.archive.org/web/20030507005519/http://www.nseindia.com/content/circulars/cmtr4000.htm)
+        * [Ramzan Id 2005](https://web.archive.org/web/20261127143809/https://nsearchives.nseindia.com/content/circulars/cmtr6787.htm)
+        * [Muharram 2013](https://web.archive.org/web/20131116192048/http://www.business-standard.com:80/article/markets/market-alert-trading-holiday-now-on-friday-for-moharram-113111300766_1.html)
+        * [Bakri Id 2023](https://web.archive.org/web/20230627084528/https://www.bseindia.com/markets/MarketInfo/DispNewNoticesCirculars.aspx?page=20230627-2)
 
     Historical data:
         * [2001](https://archive.org/details/nsearchives.nseindia.comcontentcircularscmtr2189.wri)
@@ -63,7 +67,7 @@ class NationalStockExchangeOfIndia(
     default_language = "en_IN"
     # %s (estimated).
     estimated_label = tr("%s (estimated)")
-    supported_languages = ("en_IN", "en_US", "gu", "hi", "kn", "ml", "mr", "te")
+    supported_languages = ("bn", "en_IN", "en_US", "gu", "hi", "kn", "ml", "mr", "pa", "ta", "te")
     start_year = 2001
 
     def __init__(self, *args, islamic_show_estimated: bool = True, **kwargs):
@@ -188,6 +192,7 @@ class NSE(NationalStockExchangeOfIndia):
 class NationalStockExchangeOfIndiaHinduHolidays(_CustomHinduHolidays):
     BUDDHA_PURNIMA_DATES = {
         2008: (MAY, 19),
+        2009: (MAY, 9),
     }
 
     DIWALI_INDIA_DATES = {
@@ -228,10 +233,9 @@ class NationalStockExchangeOfIndiaHinduHolidays(_CustomHinduHolidays):
 class NationalStockExchangeOfIndiaIslamicHolidays(_CustomIslamicHolidays):
     ASHURA_DATES_CONFIRMED_YEARS = (2001, 2026)
     ASHURA_DATES = {
-        2003: (MAR, 15),
         2006: (FEB, 9),
         2008: (JAN, 19),
-        2015: (OCT, 23),
+        2013: (NOV, 15),
         2018: (SEP, 20),
     }
 
@@ -241,17 +245,14 @@ class NationalStockExchangeOfIndiaIslamicHolidays(_CustomIslamicHolidays):
         2005: (JAN, 21),
         2006: (JAN, 11),
         2007: ((JAN, 1), (DEC, 21)),
-        2009: (NOV, 27),
         2014: (OCT, 6),
         2015: (SEP, 25),
         2016: (SEP, 13),
-        2023: (JUN, 28),
     }
 
     EID_AL_FITR_DATES_CONFIRMED_YEARS = (2001, 2026)
     EID_AL_FITR_DATES = {
         2002: (DEC, 7),
-        2005: (NOV, 5),
         2006: (OCT, 25),
         2010: (SEP, 10),
         2016: (JUL, 6),
@@ -265,9 +266,15 @@ class NationalStockExchangeOfIndiaIslamicHolidays(_CustomIslamicHolidays):
 
 
 class NationalStockExchangeOfIndiaStaticHolidays:
-    """National Stock Exchange of India (NSE) special holidays."""
+    """National Stock Exchange of India (NSE) special holidays.
+
+    References:
+        * [Municipal Corporation Election 2026](https://web.archive.org/web/20260521081539/https://nsearchives.nseindia.com/content/circulars/CMTR72260.pdf)
+    """
 
     special_public_holidays = {
         # New Year's Day.
         2010: (JAN, 1, tr("New Year")),
+        # Municipal Corporation Election.
+        2026: (JAN, 15, tr("Municipal Corporation Election")),
     }

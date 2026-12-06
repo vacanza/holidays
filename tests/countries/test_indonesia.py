@@ -233,6 +233,7 @@ class TestIndonesia(CommonCountryTests, TestCase):
         name = "Hari Suci Nyepi"
         self.assertHolidayName(
             name,
+            "1994-04-12",
             "2009-03-26",
             "2014-03-31",
             "2018-03-17",
@@ -390,6 +391,7 @@ class TestIndonesia(CommonCountryTests, TestCase):
             "2021-05-13",
             "2022-05-02",
             "2023-04-22",
+            "2027-03-10",
         )
         self.assertIslamicNoEstimatedHolidayName(name, range(1953, self.end_year))
         self.assertNoIslamicNoEstimatedHolidayName(name, range(self.start_year, 1953))
@@ -404,6 +406,7 @@ class TestIndonesia(CommonCountryTests, TestCase):
             "2021-05-14",
             "2022-05-03",
             "2023-04-23",
+            "2027-03-11",
         )
         self.assertIslamicNoEstimatedHolidayName(name, range(1953, self.end_year))
         self.assertNoIslamicNoEstimatedHolidayName(name, range(self.start_year, 1953))
@@ -418,6 +421,7 @@ class TestIndonesia(CommonCountryTests, TestCase):
             "2021-07-20",
             "2022-07-10",
             "2023-06-29",
+            "2027-05-17",
         )
         self.assertIslamicNoEstimatedHolidayName(name, range(1953, self.end_year))
         self.assertNoIslamicNoEstimatedHolidayName(name, range(self.start_year, 1953))
@@ -620,13 +624,13 @@ class TestIndonesia(CommonCountryTests, TestCase):
             ("2022-02-28", "Вознесіння пророка Мухаммада"),
             ("2022-03-03", "День тиші"),
             ("2022-04-15", "Страсна пʼятниця"),
-            ("2022-04-29", "Додатковий вихідний на Курбан-байрам"),
+            ("2022-04-29", "Додатковий вихідний на Рамазан-байрам"),
             ("2022-05-01", "Міжнародний день праці"),
             ("2022-05-02", "Рамазан-байрам"),
             ("2022-05-03", "Другий день Рамазан-байрам"),
-            ("2022-05-04", "Додатковий вихідний на Курбан-байрам"),
-            ("2022-05-05", "Додатковий вихідний на Курбан-байрам"),
-            ("2022-05-06", "Додатковий вихідний на Курбан-байрам"),
+            ("2022-05-04", "Додатковий вихідний на Рамазан-байрам"),
+            ("2022-05-05", "Додатковий вихідний на Рамазан-байрам"),
+            ("2022-05-06", "Додатковий вихідний на Рамазан-байрам"),
             ("2022-05-16", "День народження Будди"),
             ("2022-05-26", "Вознесіння Господнє"),
             ("2022-06-01", "День Панчасіла"),

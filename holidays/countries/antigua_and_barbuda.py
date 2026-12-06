@@ -12,6 +12,7 @@
 
 from holidays.calendars.gregorian import JAN, FEB, MAR, AUG
 from holidays.groups import ChristianHolidays, InternationalHolidays, StaticHolidays
+from holidays.helpers import tr
 from holidays.observed_holiday_base import (
     ObservedHolidayBase,
     SUN_TO_NEXT_MON,
@@ -41,8 +42,11 @@ class AntiguaAndBarbuda(
     """
 
     country = "AG"
-    observed_label = "%s (observed)"
+    default_language = "en_AG"
+    # %s (observed).
+    observed_label = tr("%s (observed)")
     start_year = 1955
+    supported_languages = ("en_AG", "en_US")
 
     def __init__(self, *args, **kwargs):
         ChristianHolidays.__init__(self)
@@ -53,43 +57,43 @@ class AntiguaAndBarbuda(
 
     def _populate_public_holidays(self):
         # New Year's Day.
-        self._add_observed(self._add_new_years_day("New Year's Day"))
+        self._add_observed(self._add_new_years_day(tr("New Year's Day")))
 
         # Good Friday.
-        self._add_good_friday("Good Friday")
+        self._add_good_friday(tr("Good Friday"))
 
         # Easter Monday.
-        self._add_easter_monday("Easter Monday")
+        self._add_easter_monday(tr("Easter Monday"))
 
-        # Labour Day.
-        self._add_holiday_1st_mon_of_may("Labour Day")
+        # Labor Day.
+        self._add_holiday_1st_mon_of_may(tr("Labour Day"))
 
         # Pentecost Monday.
-        self._add_pentecost_monday("Whit Monday")
+        self._add_pentecost_monday(tr("Whit Monday"))
 
         if self._year <= 2005:
             # Caribbean Community (Caricom) Day.
-            self._add_holiday_1st_mon_of_jul("Caribbean Community (Caricom) Day")
+            self._add_holiday_1st_mon_of_jul(tr("Caribbean Community (Caricom) Day"))
 
         # Carnival Monday.
-        self._add_holiday_1st_mon_of_aug("Carnival Monday")
+        self._add_holiday_1st_mon_of_aug(tr("Carnival Monday"))
 
         if self._year >= 2006:
             # Carnival Tuesday.
-            self._add_holiday_1_day_past_1st_mon_of_aug("Carnival Tuesday")
+            self._add_holiday_1_day_past_1st_mon_of_aug(tr("Carnival Tuesday"))
 
         # Independence Day.
-        dt = self._add_holiday_nov_1("Independence Day")
+        dt = self._add_holiday_nov_1(tr("Independence Day"))
         if self._year >= 2005:
             self._add_observed(dt, rule=SAT_SUN_TO_NEXT_MON)
 
         if self._year >= 2005:
             name = (
-                # Sir Vere Cornwall Bird Snr. Day.
-                "Sir Vere Cornwall Bird Snr. Day"
+                # Sir Vere Cornwall Bird Sr. Day.
+                tr("Sir Vere Cornwall Bird Snr. Day")
                 if self._year >= 2014
                 # National Heroes Day.
-                else "National Heroes Day"
+                else tr("National Heroes Day")
             )
             match self._year:
                 case 2006:
@@ -101,11 +105,17 @@ class AntiguaAndBarbuda(
                     if self._year >= 2020:
                         self._add_observed(dt, rule=SAT_SUN_TO_NEXT_MON)
 
-        # Christmas Day.
-        self._add_observed(self._add_christmas_day("Christmas Day"), rule=SAT_SUN_TO_NEXT_MON_TUE)
+        self._add_observed(
+            # Christmas Day.
+            self._add_christmas_day(tr("Christmas Day")),
+            rule=SAT_SUN_TO_NEXT_MON_TUE,
+        )
 
-        # Boxing Day.
-        self._add_observed(self._add_christmas_day_two("Boxing Day"), rule=SAT_SUN_TO_NEXT_MON_TUE)
+        self._add_observed(
+            # Boxing Day.
+            self._add_christmas_day_two(tr("Boxing Day")),
+            rule=SAT_SUN_TO_NEXT_MON_TUE,
+        )
 
 
 class AG(AntiguaAndBarbuda):
@@ -131,15 +141,16 @@ class AntiguaAndBarbudaStaticHolidays:
     """
 
     # Day after the General Election.
-    day_after_the_general_election = "Day after the General Election"
+    day_after_the_general_election = tr("Day after the General Election")
 
     special_public_holidays = {
-        1993: (AUG, 3, "Public Holiday"),
+        # Public Holiday.
+        1993: (AUG, 3, tr("Public Holiday")),
         2008: (
-            # State Funeral of the late The Honourable Charlesworth T. Samuel.
-            (FEB, 19, "State Funeral of the late The Honourable Charlesworth T. Samuel"),
-            # State Funeral of the late The Honourable Sir George Herbert Walter.
-            (MAR, 18, "State Funeral of the late The Honourable Sir George Herbert Walter"),
+            # State Funeral of the late The Honorable Charlesworth T. Samuel.
+            (FEB, 19, tr("State Funeral of the late The Honourable Charlesworth T. Samuel")),
+            # State Funeral of the late The Honorable Sir George Herbert Walter.
+            (MAR, 18, tr("State Funeral of the late The Honourable Sir George Herbert Walter")),
         ),
         2018: (MAR, 22, day_after_the_general_election),
         2023: (JAN, 19, day_after_the_general_election),

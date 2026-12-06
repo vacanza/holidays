@@ -31,6 +31,7 @@ DEV_DIWALI = "DEV_DIWALI"
 DIWALI = "DIWALI"
 DIWALI_INDIA = "DIWALI_INDIA"
 DUSSEHRA = "DUSSEHRA"
+GAAN_NGAI = "GAAN_NGAI"
 GANESH_CHATURTHI = "GANESH_CHATURTHI"
 GOVARDHAN_PUJA = "GOVARDHAN_PUJA"
 GUDI_PADWA = "GUDI_PADWA"
@@ -48,8 +49,8 @@ HOLA_MOHOLLA = "HOLA_MOHOLLA"
 HOLI = "HOLI"
 JANMASHTAMI = "JANMASHTAMI"
 KABIR_JAYANTI = "KABIR_JAYANTI"
-KANAKADASA_JAYANTHI = "KANAKADASA_JAYANTHI"
 KALI_PUJA = "KALI_PUJA"
+KANAKADASA_JAYANTHI = "KANAKADASA_JAYANTHI"
 KARWA_CHAUTH = "KARWA_CHAUTH"
 KER_PUJA = "KER_PUJA"
 KHARCHI_PUJA = "KHARCHI_PUJA"
@@ -785,6 +786,41 @@ class _HinduLunisolar:
         2035: (OCT, 11),
     }
 
+    GAAN_NGAI_DATES = {
+        2001: (JAN, 8),
+        2002: (JAN, 27),
+        2003: (JAN, 16),
+        2004: (JAN, 5),
+        2005: (JAN, 23),
+        2006: (JAN, 12),
+        2007: (JAN, 1),
+        2008: (JAN, 20),
+        2009: ((JAN, 9), (DEC, 30)),
+        2011: (JAN, 18),
+        2012: (JAN, 7),
+        2013: (JAN, 24),
+        2014: (JAN, 13),
+        2015: (JAN, 3),
+        2016: (JAN, 22),
+        2017: ((JAN, 10), (DEC, 31)),
+        2019: (JAN, 19),
+        2020: (JAN, 8),
+        2021: (JAN, 26),
+        2022: (JAN, 15),
+        2023: (JAN, 4),
+        2024: (JAN, 23),
+        2025: (JAN, 12),
+        2026: (JAN, 1),
+        2027: (JAN, 20),
+        2028: ((JAN, 10), (DEC, 29)),
+        2030: (JAN, 17),
+        2031: (JAN, 6),
+        2032: (JAN, 25),
+        2033: (JAN, 13),
+        2034: (JAN, 2),
+        2035: (JAN, 22),
+    }
+
     # https://web.archive.org/web/20250219062212/https://www.timeanddate.com/holidays/india/ganesh-chaturthi
     GANESH_CHATURTHI_DATES = {
         2001: (AUG, 22),
@@ -1439,38 +1475,6 @@ class _HinduLunisolar:
         2035: (JUN, 20),
     }
 
-    # https://web.archive.org/web/20251115222349/https://publicholidays.in/kanakadasa-jayanti/
-    KANAKADASA_JAYANTHI_DATES = {
-        2008: (NOV, 15),
-        2009: (NOV, 5),
-        2010: (NOV, 24),
-        2011: (NOV, 14),
-        2012: (DEC, 1),
-        2013: (NOV, 20),
-        2014: (NOV, 8),
-        2015: (NOV, 28),
-        2016: (NOV, 17),
-        2017: (NOV, 6),
-        2018: (NOV, 26),
-        2019: (NOV, 15),
-        2020: (DEC, 3),
-        2021: (NOV, 22),
-        2022: (NOV, 11),
-        2023: (NOV, 30),
-        2024: (NOV, 18),
-        2025: (NOV, 8),
-        2026: (NOV, 27),
-        2027: (NOV, 16),
-        2028: (NOV, 6),
-        2029: (NOV, 24),
-        2030: (NOV, 13),
-        2031: (NOV, 2),
-        2032: (NOV, 20),
-        2033: (NOV, 9),
-        2034: (NOV, 28),
-        2035: (NOV, 18),
-    }
-
     # https://web.archive.org/web/20250911083610/https://www.drikpanchang.com/diwali/kali-puja/bengal-kalipuja-date-time.html
     KALI_PUJA_DATES = {
         2001: (NOV, 14),
@@ -1508,6 +1512,38 @@ class _HinduLunisolar:
         2033: (OCT, 22),
         2034: (NOV, 10),
         2035: (OCT, 30),
+    }
+
+    # https://web.archive.org/web/20251115222349/https://publicholidays.in/kanakadasa-jayanti/
+    KANAKADASA_JAYANTHI_DATES = {
+        2008: (NOV, 15),
+        2009: (NOV, 5),
+        2010: (NOV, 24),
+        2011: (NOV, 14),
+        2012: (DEC, 1),
+        2013: (NOV, 20),
+        2014: (NOV, 8),
+        2015: (NOV, 28),
+        2016: (NOV, 17),
+        2017: (NOV, 6),
+        2018: (NOV, 26),
+        2019: (NOV, 15),
+        2020: (DEC, 3),
+        2021: (NOV, 22),
+        2022: (NOV, 11),
+        2023: (NOV, 30),
+        2024: (NOV, 18),
+        2025: (NOV, 8),
+        2026: (NOV, 27),
+        2027: (NOV, 16),
+        2028: (NOV, 5),
+        2029: (NOV, 24),
+        2030: (NOV, 13),
+        2031: (DEC, 2),
+        2032: (NOV, 20),
+        2033: (NOV, 9),
+        2034: (NOV, 28),
+        2035: (NOV, 18),
     }
 
     # https://web.archive.org/web/20260123230237/https://www.timeanddate.com/holidays/india/karaka-chaturthi
@@ -3284,11 +3320,11 @@ class _HinduLunisolar:
     def kabir_jayanti_date(self, year: int) -> tuple[date | None, bool]:
         return self._get_holiday(KABIR_JAYANTI, year)
 
-    def kanakadasa_jayanthi_date(self, year: int) -> tuple[date | None, bool]:
-        return self._get_holiday(KANAKADASA_JAYANTHI, year)
-
     def kali_puja_date(self, year: int) -> tuple[date | None, bool]:
         return self._get_holiday(KALI_PUJA, year)
+
+    def kanakadasa_jayanthi_date(self, year: int) -> tuple[date | None, bool]:
+        return self._get_holiday(KANAKADASA_JAYANTHI, year)
 
     def karwa_chauth_date(self, year: int) -> tuple[date | None, bool]:
         return self._get_holiday(KARWA_CHAUTH, year)
@@ -3343,6 +3379,9 @@ class _HinduLunisolar:
 
     def parivartini_ekadashi_date(self, year: int) -> tuple[date | None, bool]:
         return self._get_holiday(PARIVARTINI_EKADASHI, year)
+
+    def gaan_ngai_date(self, year: int) -> Iterable[tuple[date, bool]]:
+        return self._get_holiday_set(GAAN_NGAI, year)
 
     def pitra_moksh_amavasya_date(self, year: int) -> tuple[date | None, bool]:
         return self._get_holiday(PITRA_MOKSH_AMAVASYA, year)

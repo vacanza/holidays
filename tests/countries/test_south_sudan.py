@@ -112,7 +112,7 @@ class TestSouthSudan(CommonCountryTests, TestCase):
             name,
             "2020-05-22",
             "2021-05-13",
-            "2022-05-03",
+            "2022-05-02",
             "2023-04-21",
             "2024-04-10",
             "2025-03-31",
@@ -138,11 +138,17 @@ class TestSouthSudan(CommonCountryTests, TestCase):
         self.assertIslamicIslamicNoEstimatedHolidayName(
             name,
             "2020-05-23",
+            "2020-05-24",
             "2021-05-14",
+            "2021-05-15",
+            "2022-05-03",
             "2022-05-04",
             "2023-04-22",
+            "2023-04-23",
             "2024-04-11",
+            "2024-04-12",
             "2025-04-01",
+            "2025-04-02",
         )
         self.assertIslamicIslamicNoEstimatedHolidayName(name, self.full_range)
 
@@ -152,11 +158,17 @@ class TestSouthSudan(CommonCountryTests, TestCase):
         self.assertIslamicIslamicNoEstimatedHolidayName(
             name,
             "2020-08-01",
+            "2020-08-02",
             "2021-07-19",
+            "2021-07-20",
             "2022-07-10",
+            "2022-07-11",
             "2023-06-29",
+            "2023-06-30",
             "2024-06-17",
+            "2024-06-18",
             "2025-06-07",
+            "2025-06-08",
         )
         self.assertIslamicIslamicNoEstimatedHolidayName(name, self.full_range)
 
@@ -178,4 +190,75 @@ class TestSouthSudan(CommonCountryTests, TestCase):
             ("2020-12-24", "Christmas Eve"),
             ("2020-12-25", "Christmas Day"),
             ("2020-12-26", "Second Day of Christmas"),
+        )
+
+    def test_l10n_default(self):
+        self.assertLocalizedHolidays(
+            ("2026-01-01", "New Year's Day"),
+            ("2026-01-09", "Peace Agreement Day"),
+            ("2026-03-20", "Eid al-Fitr (estimated)"),
+            ("2026-03-21", "Eid al-Fitr Holiday (estimated)"),
+            ("2026-03-22", "Eid al-Fitr Holiday (estimated)"),
+            ("2026-04-03", "Good Friday"),
+            ("2026-04-04", "Holy Saturday"),
+            ("2026-04-05", "Easter Sunday"),
+            ("2026-04-06", "Easter Monday"),
+            ("2026-05-01", "International Labour Day"),
+            ("2026-05-16", "SPLA Day"),
+            ("2026-05-27", "Eid al-Adha (estimated)"),
+            ("2026-05-28", "Eid al-Adha Holiday (estimated)"),
+            ("2026-05-29", "Eid al-Adha Holiday (estimated)"),
+            ("2026-07-09", "Independence Day"),
+            ("2026-07-30", "Martyrs' Day"),
+            ("2026-12-24", "Christmas Eve"),
+            ("2026-12-25", "Christmas Day"),
+            ("2026-12-26", "Second Day of Christmas"),
+        )
+
+    def test_l10n_en_us(self):
+        self.assertLocalizedHolidays(
+            "en_US",
+            ("2026-01-01", "New Year's Day"),
+            ("2026-01-09", "Peace Agreement Day"),
+            ("2026-03-20", "Eid al-Fitr (estimated)"),
+            ("2026-03-21", "Eid al-Fitr Holiday (estimated)"),
+            ("2026-03-22", "Eid al-Fitr Holiday (estimated)"),
+            ("2026-04-03", "Good Friday"),
+            ("2026-04-04", "Holy Saturday"),
+            ("2026-04-05", "Easter Sunday"),
+            ("2026-04-06", "Easter Monday"),
+            ("2026-05-01", "International Labor Day"),
+            ("2026-05-16", "SPLA Day"),
+            ("2026-05-27", "Eid al-Adha (estimated)"),
+            ("2026-05-28", "Eid al-Adha Holiday (estimated)"),
+            ("2026-05-29", "Eid al-Adha Holiday (estimated)"),
+            ("2026-07-09", "Independence Day"),
+            ("2026-07-30", "Martyrs' Day"),
+            ("2026-12-24", "Christmas Eve"),
+            ("2026-12-25", "Christmas Day"),
+            ("2026-12-26", "Second Day of Christmas"),
+        )
+
+    def test_l10n_ur_pk(self):
+        self.assertLocalizedHolidays(
+            "ur_PK",
+            ("2026-01-01", "نئے سال کا دن"),
+            ("2026-01-09", "یوم معاہدۂ امن"),
+            ("2026-03-20", "عید الفطر (اندازاً)"),
+            ("2026-03-21", "عید الفطر کی تعطیل (اندازاً)"),
+            ("2026-03-22", "عید الفطر کی تعطیل (اندازاً)"),
+            ("2026-04-03", "گڈ فرائیڈے"),
+            ("2026-04-04", "مقدس ہفتہ"),
+            ("2026-04-05", "ایسٹر اتوار"),
+            ("2026-04-06", "ایسٹر پیر"),
+            ("2026-05-01", "مزدوروں کا عالمی دن"),
+            ("2026-05-16", "ایس پی ایل اے کا دن"),
+            ("2026-05-27", "عید الاضحی (اندازاً)"),
+            ("2026-05-28", "عید الاضحی کی تعطیل (اندازاً)"),
+            ("2026-05-29", "عید الاضحی کی تعطیل (اندازاً)"),
+            ("2026-07-09", "یوم آزادی"),
+            ("2026-07-30", "شہداء کا دن"),
+            ("2026-12-24", "کرسمس کی شام"),
+            ("2026-12-25", "کرسمس کا دن"),
+            ("2026-12-26", "کرسمس کا دوسرا دن"),
         )
