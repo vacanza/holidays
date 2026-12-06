@@ -151,6 +151,7 @@ class TestEuronext(CommonFinancialTests, TestCase):
                         (dt for dt in self._no_weekend_holidays(12, 24, 2023) if dt.year != 2027),
                     )
                     self.assertNoHoliday(holidays, self._weekend_holidays(12, 24, 2023))
+                    self.assertNoHoliday(holidays, "2027-12-24")
                     self.assertNoHolidayName(name, holidays, range(self.start_year, 2023))
                 case "XOSL":
                     self.assertHolidayName(name, holidays, self._no_weekend_holidays(12, 24))
@@ -204,6 +205,7 @@ class TestEuronext(CommonFinancialTests, TestCase):
                         (dt for dt in self._no_weekend_holidays(12, 31, 2023) if dt.year != 2027),
                     )
                     self.assertNoHoliday(holidays, self._weekend_holidays(12, 31, 2023))
+                    self.assertNoHoliday(holidays, "2027-12-31")
                     self.assertNoHolidayName(name, holidays, range(self.start_year, 2023))
                 case "XOSL":
                     self.assertHolidayName(name, holidays, self._no_weekend_holidays(12, 31))
