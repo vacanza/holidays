@@ -14,7 +14,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.110\n"
+"Project-Id-Version: Holidays 0.111\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2026-12-03 01:31+0530\n"
 "PO-Revision-Date: 2026-12-03 01:32+0530\n"
@@ -98,7 +98,7 @@ msgstr "محرم"
 
 #. Prophet's Birthday.
 msgid "Milad-un-Nabi"
-msgstr "میلاد النبی"
+msgstr "عید میلاد النبی"
 
 #. Eid al-Fitr.
 msgid "Id-ul-Fitr"
@@ -378,7 +378,7 @@ msgstr "کٹ"
 
 #. Martyrs' Day.
 msgid "Shaheedi Divas"
-msgstr "یوم شہادت"
+msgstr "شہداء کا دن"
 
 #. Wangala Festival.
 msgid "Wangala Festival"
