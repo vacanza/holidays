@@ -300,7 +300,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Bangladesh</td>
 <td>BD</td>
 <td></td>
-<td>ar, <strong>bn</strong>, en_BD, en_US, ur_PK</td>
+<td>ar, <strong>bn</strong>, en_BD, en_US, kn, ur_PK</td>
 <td></td>
 </tr>
 <tr>
