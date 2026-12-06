@@ -75,9 +75,10 @@ class Kiribati(ObservedHolidayBase, ChristianHolidays, InternationalHolidays):
             # National Health Day.
             self._add_observed(self._add_holiday_apr_19(tr("National Health Day")))
 
+        # Public Holiday.
+        public_holiday = tr("Public Holiday")
         if 1993 <= self._year <= 2002:
-            # Public Holiday.
-            self._add_observed(self._add_holiday_may_9(tr("Public Holiday")))
+            self._add_observed(self._add_holiday_may_9(public_holiday))
 
         if self._year >= 2002:
             # Gospel Day.
@@ -96,15 +97,13 @@ class Kiribati(ObservedHolidayBase, ChristianHolidays, InternationalHolidays):
             self._add_observed(self._add_holiday_jul_16(tr("National Day (in honor of Unaine)")))
 
         if self._year <= 2002:
-            # Public Holiday.
-            self._add_holiday_1st_mon_of_aug(tr("Public Holiday"))
+            self._add_holiday_1st_mon_of_aug(public_holiday)
         else:
             # Youth Day.
             self._add_observed(self._add_holiday_aug_5(tr("Youth Day")))
 
         if self._year <= 1992:
-            # Public Holiday.
-            self._add_observed(self._add_holiday_nov_10(tr("Public Holiday")))
+            self._add_observed(self._add_holiday_nov_10(public_holiday))
 
         if self._year >= 1993:
             # Human Rights and Peace Day.
