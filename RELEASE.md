@@ -59,3 +59,55 @@ Because a local `make package` on `dev` builds the bare `VERSION` string (no `.d
 suffix), do not upload those artifacts as a final release; only the tagged release
 workflow should publish non-pre versions. Pre-release publishes are serialized so
 calendar-based `.dev` timestamps do not collide.
+
+## TestPyPI validation
+
+Before publishing to production PyPI, `Publish to PyPI` (`.github/workflows/publish-release.yml`)
+publishes the built `dist` artifacts to TestPyPI (`publish-testpypi`) and verifies TestPyPI
+release metadata, artifact filenames/SHA-256 hashes, installation, and smoke tests
+(`test-testpypi`) using the same built artifacts.
+
+### Required maintainer configuration and rollout sequence
+
+Because `publish` requires `test-testpypi` (and therefore `publish-testpypi`) to succeed, missing
+TestPyPI or GitHub environment configuration **will block both `dev` pre-releases and `main`
+official releases**. Complete these steps **before** merging this workflow change:
+
+1. **GitHub environment**: Create a repository environment named `testpypi` in `vacanza/holidays`
+   Settings -> Environments.
+2. **TestPyPI project & Trusted Publisher**: Because the `holidays` project already exists on
+   TestPyPI, ensure a maintainer has Owner/Maintainer access on
+   <https://test.pypi.org/project/holidays/> and register a GitHub Trusted Publisher in
+   TestPyPI project Publishing settings (`Manage` -> `Publishing`):
+   - **Owner**: `vacanza`
+   - **Repository name**: `holidays`
+   - **Workflow name**: `publish-release.yml`
+   - **Environment name**: `testpypi`
+3. **Merge and verify on `dev` first**: Merge the change to `dev` and confirm a `dev`
+   pre-release completes `publish-testpypi`, `test-testpypi`, and `publish` before merging to
+   `main` for an official release.
+
+TestPyPI validation verifies Warehouse upload acceptance, `Description-Content-Type`
+(`text/markdown`), `README.md` metadata parity, exact wheel/sdist SHA-256 integrity, and
+hash-checked package installation from TestPyPI. It does **not** guarantee visual HTML/CSS
+rendering on the project page, because Warehouse's Markdown parser and `nh3` sanitizer tolerate
+malformed markup and strip disallowed HTML without failing upload (`markdownlint` in pre-commit
+remains the primary Markdown syntax linter).
+
+### Reruns and collision recovery
+
+PyPI and TestPyPI **permanently forbid reusing a distribution filename even after a release or
+file is deleted** - deleting an uploaded file on TestPyPI does **not** permit re-uploading the
+same filename.
+
+- **Transient failure after `publish-testpypi` succeeded**: Use **Re-run failed jobs** in GitHub
+  Actions so the existing `dist` artifact is reused without rebuilding.
+- **Full workflow rerun (`Re-run all jobs`) on an official `v<version>` release**: The build job
+  uses `SOURCE_DATE_EPOCH` and deterministic `tar.gz` normalization so rebuilding the same tag
+  commit produces identical wheel and sdist SHA-256 hashes, allowing `skip-existing: true` and
+  hash verification to succeed. (Pre-releases on `dev` generate a fresh `.devYYYYMMDDHHMMSS`
+  version on each build.)
+- **Filename collision with different artifacts** (for example, an incompatible build or manual
+  upload already published under that exact version on TestPyPI): Bump the version (such as a
+  post-release or patch release like `v0.111.1` or `v0.112`) and create a new GitHub release
+  rather than attempting to delete and reuse the existing filename.

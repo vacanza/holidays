@@ -21,6 +21,7 @@ class TestPackage(TestCase):
         ph_metadata = metadata("holidays")
 
         for attr_name, attr_value in {
+            "description-content-type": "text/markdown",
             "name": "holidays",
             "summary": "Open World Holidays Framework",
             "version": holidays.__version__,

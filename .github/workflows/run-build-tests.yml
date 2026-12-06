@@ -66,7 +66,36 @@ jobs:
           echo "${version}.dev$(date -u +%Y%m%d%H%M%S)" > VERSION
 
       - name: Build distribution
-        run: make package
+        run: |
+          set -euo pipefail
+          # Keep wheel and sdist archives reproducible across reruns of the same commit.
+          SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)"
+          export SOURCE_DATE_EPOCH
+          make package
+          uv run --no-project --no-sync python - <<'PY'
+          import gzip
+          import io
+          import os
+          import tarfile
+          from pathlib import Path
+
+          epoch = int(os.environ["SOURCE_DATE_EPOCH"])
+          for sdist in sorted(Path("dist").glob("holidays-*.tar.gz")):
+              buf = io.BytesIO()
+              with tarfile.open(fileobj=io.BytesIO(sdist.read_bytes()), mode="r:gz") as src:
+                  with gzip.GzipFile(filename="", mode="wb", fileobj=buf, mtime=epoch) as gz:
+                      with tarfile.open(fileobj=gz, mode="w", format=tarfile.PAX_FORMAT) as dst:
+                          for member in sorted(src.getmembers(), key=lambda m: m.name):
+                              member.mtime = epoch
+                              member.uid = 0
+                              member.gid = 0
+                              member.uname = ""
+                              member.gname = ""
+                              member.pax_headers = {}
+                              fileobj = src.extractfile(member) if member.isfile() else None
+                              dst.addfile(member, fileobj)
+              sdist.write_bytes(buf.getvalue())
+          PY
 
       - name: Upload package artifacts
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
