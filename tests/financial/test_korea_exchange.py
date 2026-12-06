@@ -43,6 +43,8 @@ class TestKoreaExchange(CommonFinancialTests, TestCase):
         )
         self.assertHolidayName(
             name,
+            "2000-12-27",
+            "2000-12-28",
             "2000-12-29",
             "2005-12-30",
             "2006-12-29",
@@ -54,6 +56,35 @@ class TestKoreaExchange(CommonFinancialTests, TestCase):
             "2028-12-29",
         )
         self.assertNoHolidayName(name, (f"{year}-12-31" for year in years_absent))
+
+    def test_start_of_year_holiday(self):
+        name = "연초휴장일"
+        self.assertHolidayName(name, "2000-01-03")
+        self.assertNoHolidayName(name, range(2001, self.end_year))
+
+    def test_2000(self):
+        self.assertHolidaysInYear(
+            2000,
+            ("2000-01-03", "연초휴장일"),
+            ("2000-02-04", "설날 전날"),
+            ("2000-03-01", "삼일절"),
+            ("2000-04-05", "식목일"),
+            ("2000-04-13", "국회의원 선거일"),
+            ("2000-05-01", "근로자의날"),
+            ("2000-05-05", "어린이날"),
+            ("2000-05-11", "석가탄신일"),
+            ("2000-06-06", "현충일"),
+            ("2000-07-17", "제헌절"),
+            ("2000-08-15", "광복절"),
+            ("2000-09-11", "추석 전날"),
+            ("2000-09-12", "추석"),
+            ("2000-09-13", "추석 다음날"),
+            ("2000-10-03", "개천절"),
+            ("2000-12-25", "기독탄신일"),
+            ("2000-12-27", "연말휴장일"),
+            ("2000-12-28", "연말휴장일"),
+            ("2000-12-29", "연말휴장일"),
+        )
 
     def test_2025(self):
         self.assertHolidaysInYear(
