@@ -13,6 +13,7 @@
 import pickle
 from datetime import date, datetime, timedelta
 from unittest import TestCase
+from unittest.mock import patch
 
 from holidays.calendars.gregorian import JAN, FEB, OCT, DEC, MON, TUE, SAT, SUN
 from holidays.constants import HOLIDAY_NAME_DELIMITER, OPTIONAL, PUBLIC, SCHOOL
@@ -165,8 +166,8 @@ class MarketStub2(EntityStub):
 
 class TestArgs(TestCase):
     def test_categories(self):
-        self.assertEqual({PUBLIC}, CountryStub1(categories=PUBLIC).categories)
-        self.assertEqual({PUBLIC, SCHOOL}, CountryStub1(categories=(PUBLIC, SCHOOL)).categories)
+        self.assertEqual(CountryStub1(categories=PUBLIC).categories, {PUBLIC})
+        self.assertEqual(CountryStub1(categories=(PUBLIC, SCHOOL)).categories, {PUBLIC, SCHOOL})
 
         self.assertRaises(ValueError, lambda: CountryStub1(categories=OPTIONAL))
         self.assertRaises(ValueError, lambda: CountryStub1(categories="UNSUPPORTED"))
@@ -300,8 +301,8 @@ class TestCategories(TestCase):
         for name in ("CC1 Holiday", "CC2 Holiday", "SD_1 CC_1 Holiday"):
             self.assertFalse(ccc_sd2.get_named(name, lookup="exact"), name)
 
+    @patch.object(CustomCategoryClass, "default_category", None)
     def test_no_default_category(self):
-        TestCategories.CustomCategoryClass.default_category = None
         self.assertRaises(ValueError, lambda: TestCategories.CustomCategoryClass(years=2024))
         self.assertRaises(
             ValueError, lambda: TestCategories.CustomCategoryClass(years=2024, subdiv="SD_1")
