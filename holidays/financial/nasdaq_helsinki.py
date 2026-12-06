@@ -29,7 +29,7 @@ class NasdaqHelsinki(Finland):
 
     References:
         * [2024](https://web.archive.org/web/20241224082233/https://www.nasdaq.com/european-market-activity/trading-hours)
-        * [2025-2027](https://www.nasdaq.com/european-market-activity/trading-hours)
+        * [2025-2027](https://web.archive.org/web/20261130073831/https://www.nasdaq.com/european-market-activity/trading-hours)
     """
 
     country = None  # type: ignore[assignment]
