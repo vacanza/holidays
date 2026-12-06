@@ -135,16 +135,18 @@ hide:
   <summary>About</summary>
   <p>
     This page is a static calendar portal powered by pre-generated JSON and iCalendar
-    (<code>.ics</code>) files covering 2015-2035. During the documentation build,
-    the asset generator exports country, subdivision, and financial market holiday data
-    into static files; when you select multiple years or categories, the browser script
-    fetches and merges the corresponding calendars client-side into a single
-    <code>.ics</code> download.
+    (<code>.ics</code>) files covering 2015-2035. The deployment workflow generates these
+    assets separately using <code>make icalendar</code>; when you select multiple years or
+    categories, the browser script fetches and merges the corresponding calendars
+    client-side into a single <code>.ics</code> download.
   </p>
   <p>
-    Source files:
+    Portal source files:
     <a href="https://github.com/vacanza/holidays/blob/dev/scripts/generate_site_assets.py" target="_blank" rel="noopener">scripts/generate_site_assets.py</a>,
     <a href="https://github.com/vacanza/holidays/blob/dev/docs/downloads.md" target="_blank" rel="noopener">docs/downloads.md</a>,
     <a href="https://github.com/vacanza/holidays/blob/dev/docs/js/downloads.js" target="_blank" rel="noopener">docs/js/downloads.js</a>.
+    CLI exporter:
+    <a href="https://github.com/vacanza/holidays/blob/dev/holidays/generate_ics.py" target="_blank" rel="noopener">holidays/generate_ics.py</a>,
+    <a href="https://github.com/vacanza/holidays/blob/dev/holidays/ical.py" target="_blank" rel="noopener">holidays/ical.py</a>.
   </p>
 </details>
