@@ -234,3 +234,23 @@
         top: 20px;
     }
 }
+
+/* About Section */
+.portal-about {
+    margin-top: 20px;
+    padding: 12px 16px;
+    border: 1px solid var(--portal-border);
+    border-radius: 8px;
+    background: var(--portal-header-bg);
+    font-size: 0.85rem;
+}
+
+.portal-about summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--md-default-fg-color--light);
+}
+
+.portal-about p {
+    margin: 8px 0 0;
+}
