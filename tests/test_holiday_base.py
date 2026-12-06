@@ -1774,3 +1774,15 @@ class TestClosestHoliday(TestCase):
         hb = GrandChildMarketStub(language="en_US")
         self.assertEqual(hb.tr("农历除夕"), "Chinese New Year's Eve")
         self.assertEqual(hb.tr("元旦"), "New Year's Day")
+
+        class CyclicParentStub(XSHG):
+            market = "XSHG"
+
+        class CyclicChildStub(XSHG):
+            market = "XSHE"
+            parent_entity = CyclicParentStub
+
+        CyclicParentStub.parent_entity = CyclicChildStub
+        cyclic_hb = CyclicChildStub(language="en_US")
+        self.assertEqual(cyclic_hb.tr("农历除夕"), "Chinese New Year's Eve")
+        self.assertEqual(cyclic_hb.tr("元旦"), "元旦")

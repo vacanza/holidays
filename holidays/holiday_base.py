@@ -766,7 +766,9 @@ class HolidayBase(dict[date, str]):
             # Add fallbacks along the parent entity chain.
             current_translation = entity_translation
             parent_entity = self.parent_entity
-            while parent_entity:
+            visited_entities: set[type[HolidayBase]] = {type(self)}
+            while parent_entity and parent_entity not in visited_entities:
+                visited_entities.add(parent_entity)
                 parent_translation = translation(
                     getattr(parent_entity, "country", None)
                     or getattr(parent_entity, "market", None),  # type: ignore[arg-type]
