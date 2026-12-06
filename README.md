@@ -1756,7 +1756,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Trinidad and Tobago</td>
 <td>TT</td>
 <td></td>
-<td><strong>en_TT</strong>, en_US</td>
+<td><strong>en_TT</strong>, en_US, hi</td>
 <td>OPTIONAL</td>
 </tr>
 <tr>
