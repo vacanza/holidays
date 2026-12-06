@@ -20,7 +20,7 @@ from holidays.countries import HK, JP, NO, SA, SJ, UA, US
 from holidays.financial import XSAU
 from holidays.groups.christian import ChristianHolidays
 from holidays.groups.custom import StaticHolidays
-from holidays.holiday_base import HolidayBase
+from holidays.holiday_base import HolidayBase, _SubdivisionConfig
 
 
 class EntityStubStaticHolidays:
@@ -155,6 +155,17 @@ class CountryStub7(CountryStub6):
         super().__init__(*args, static_holidays_classes=(EntityInheritedStaticHolidays,), **kwargs)
 
 
+class CountryStub8(HolidayBase):
+    country = "CS8"
+    subdivisions = ("EmptyCfg", "PartialCfg", "FullCfg")
+    _deprecated_subdivisions = ("OldCfg",)
+    _subdivision_configs: dict[str, _SubdivisionConfig] = {
+        "EmptyCfg": {},
+        "PartialCfg": {"start_year": 2000},
+        "FullCfg": {"supported_categories": (PUBLIC, SCHOOL)},
+    }
+
+
 class MarketStub1(EntityStub):
     market = "MS1"
 
@@ -207,6 +218,28 @@ class TestArgs(TestCase):
     def test_subdivision(self):
         self.assertEqual(CountryStub1(subdiv="Subdiv 1").subdiv, "Subdiv 1")
         self.assertEqual(CountryStub1(subdiv=3).subdiv, "3")
+        self.assertEqual(CountryStub8(subdiv="EmptyCfg").start_year, HolidayBase.start_year)
+        self.assertEqual(CountryStub8(subdiv="PartialCfg").start_year, 2000)
+        self.assertEqual(CountryStub8._get_supported_categories(), (PUBLIC,))
+        self.assertEqual(CountryStub8._get_supported_categories(1), (PUBLIC,))
+        self.assertEqual(CountryStub8._get_supported_categories(["FullCfg"]), (PUBLIC,))
+        self.assertEqual(CountryStub8._get_supported_categories("EmptyCfg"), (PUBLIC,))
+        self.assertEqual(CountryStub8._get_supported_categories("PartialCfg"), (PUBLIC,))
+        self.assertEqual(CountryStub8._get_supported_categories("FullCfg"), (PUBLIC, SCHOOL))
+
+        # Validation order preserved: categories before subdiv unless _subdivision_configs exists.
+        self.assertRaises(ValueError, lambda: CountryStub1(subdiv="INVALID", categories="INVALID"))
+        self.assertRaises(
+            NotImplementedError, lambda: CountryStub8(subdiv="INVALID", categories="INVALID")
+        )
+
+        with self.assertWarns(DeprecationWarning):
+            CountryStub8(subdiv="OldCfg")
+        with self.assertWarns(DeprecationWarning):
+            CountryStub8(prov="EmptyCfg")
+
+        combined = CountryStub8(subdiv="PartialCfg") + CountryStub8(subdiv="FullCfg")
+        self.assertIsNone(combined._normalized_subdiv)
 
     def test_subdivisions_aliases(self):
         subdivisions_aliases = {

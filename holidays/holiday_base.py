@@ -22,7 +22,7 @@ from datetime import UTC, date, datetime, timedelta
 from functools import cached_property
 from gettext import gettext, translation
 from pathlib import Path
-from typing import Any, Literal, Union, cast
+from typing import Any, Literal, TypedDict, Union, cast
 
 from dateutil.parser import parse
 
@@ -55,6 +55,16 @@ SubstitutedHoliday = (
     | tuple[tuple[int, int, int, int] | tuple[int, int, int, int, int], ...]
 )
 YearArg = int | Iterable[int]
+
+
+class _SubdivisionConfig(TypedDict, total=False):
+    """Optional per-subdivision configuration overrides."""
+
+    start_year: int
+    default_language: str | None
+    supported_languages: tuple[str, ...]
+    supported_categories: tuple[str, ...]
+    translation_domain: str | None
 
 
 class HolidayBase(dict[date, str]):
@@ -144,6 +154,10 @@ class HolidayBase(dict[date, str]):
     """End year of holidays presence for this entity."""
     parent_entity: type["HolidayBase"] | None = None
     """Optional parent entity to reference as a base."""
+    _subdivision_configs: dict[str, _SubdivisionConfig] = {}
+    """Optional per-subdivision metadata and catalog overrides keyed by normalized subdiv."""
+    _translation_domain: str | None = None
+    """Optional gettext domain override for localization."""
 
     def _normalize_categories(self, categories: CategoryArg | None) -> set[str]:
         """Normalize and validate the given holiday categories.
@@ -244,49 +258,32 @@ class HolidayBase(dict[date, str]):
         """
         super().__init__()
 
+        # Validate categories before subdivision unless subdivision config may override them.
+        if self._subdivision_configs:
+            self.subdiv = self._validate_subdivision(subdiv, prov, state)
+            if self._normalized_subdiv is not None and (
+                config := self._subdivision_configs.get(self._normalized_subdiv)
+            ):
+                self.start_year = config.get("start_year", self.start_year)
+                self.default_language = config.get("default_language", self.default_language)
+                self.supported_languages = config.get(
+                    "supported_languages", self.supported_languages
+                )
+                self.supported_categories = config.get(
+                    "supported_categories", self.supported_categories
+                )
+                self._translation_domain = config.get(
+                    "translation_domain", self._translation_domain
+                )
+
         # Categories validation.
         if self.default_category and self.default_category not in self.supported_categories:
             raise ValueError("The default category must be listed in supported categories.")
 
         categories = self._normalize_categories(categories)
 
-        # Subdivision validation.
-        if subdiv := subdiv or prov or state:
-            # Handle subdivisions passed as integers.
-            if isinstance(subdiv, int):
-                subdiv = str(subdiv)
-
-            subdivision_aliases = tuple(self.subdivisions_aliases)
-            supported_subdivisions = set(
-                self.subdivisions
-                + subdivision_aliases
-                + self._deprecated_subdivisions
-                + (self.parent_entity.subdivisions if self.parent_entity else ())
-            )
-
-            # Unsupported subdivisions.
-            if not isinstance(self, HolidaySum) and subdiv not in supported_subdivisions:
-                raise NotImplementedError(
-                    f"Entity `{self._entity_code}` does not have subdivision {subdiv}"
-                )
-
-            # Deprecated arguments.
-            if prov_state := prov or state:
-                warnings.warn(
-                    f"Arguments prov and state are deprecated, use subdiv='{prov_state}' instead.",
-                    DeprecationWarning,
-                )
-
-            # Deprecated subdivisions.
-            if subdiv in self._deprecated_subdivisions:
-                warnings.warn(
-                    "This subdivision is deprecated and will be removed after "
-                    "Dec, 1 2023. The list of supported subdivisions: "
-                    f"{', '.join(sorted(self.subdivisions))}; "
-                    "the list of supported subdivisions aliases: "
-                    f"{', '.join(sorted(subdivision_aliases))}.",
-                    DeprecationWarning,
-                )
+        if not self._subdivision_configs:
+            self.subdiv = self._validate_subdivision(subdiv, prov, state)
 
         # Special holidays validation.
         if (has_substituted_holidays := getattr(self, "has_substituted_holidays", False)) and (
@@ -304,7 +301,6 @@ class HolidayBase(dict[date, str]):
         self.has_substituted_holidays = has_substituted_holidays
         self.language = language
         self.observed = observed
-        self.subdiv = subdiv
         self.weekend_workdays = getattr(self, "weekend_workdays", set())
         self.years = _normalize_arguments(int, years)
 
@@ -695,17 +691,55 @@ class HolidayBase(dict[date, str]):
     def _entity_code(self):
         return getattr(self, "country", None) or getattr(self, "market", None)
 
+    @classmethod
+    def _normalize_subdivision(cls, subdiv: str) -> str:
+        return cls.subdivisions_aliases.get(subdiv, subdiv).translate(str.maketrans("- ", "__"))
+
     @cached_property
     def _normalized_subdiv(self):
-        return (
-            (
-                self.subdivisions_aliases.get(self.subdiv, self.subdiv).translate(
-                    str.maketrans({"-": "_", " ": "_"})
-                )
+        return self._normalize_subdivision(self.subdiv) if isinstance(self.subdiv, str) else None
+
+    def _validate_subdivision(
+        self, subdiv: str | None, prov: str | None, state: str | None
+    ) -> str | None:
+        if subdiv := subdiv or prov or state:
+            # Handle subdivisions passed as integers.
+            if isinstance(subdiv, int):
+                subdiv = str(subdiv)
+
+            subdivision_aliases = tuple(self.subdivisions_aliases)
+            supported_subdivisions = set(
+                self.subdivisions
+                + subdivision_aliases
+                + self._deprecated_subdivisions
+                + (self.parent_entity.subdivisions if self.parent_entity else ())
             )
-            if self.subdiv is not None
-            else None
-        )
+
+            # Unsupported subdivisions.
+            if not isinstance(self, HolidaySum) and subdiv not in supported_subdivisions:
+                raise NotImplementedError(
+                    f"Entity `{self._entity_code}` does not have subdivision {subdiv}"
+                )
+
+            # Deprecated arguments.
+            if prov_state := prov or state:
+                warnings.warn(
+                    f"Arguments prov and state are deprecated, use subdiv='{prov_state}' instead.",
+                    DeprecationWarning,
+                )
+
+            # Deprecated subdivisions.
+            if subdiv in self._deprecated_subdivisions:
+                warnings.warn(
+                    "This subdivision is deprecated and will be removed after "
+                    "Dec, 1 2023. The list of supported subdivisions: "
+                    f"{', '.join(sorted(self.subdivisions))}; "
+                    "the list of supported subdivisions aliases: "
+                    f"{', '.join(sorted(subdivision_aliases))}.",
+                    DeprecationWarning,
+                )
+
+        return subdiv
 
     @property
     def _sorted_categories(self):
@@ -730,6 +764,29 @@ class HolidayBase(dict[date, str]):
         return subdivision_aliases
 
     @classmethod
+    def _get_supported_categories(cls, subdiv: str | int | None = None) -> tuple[str, ...]:
+        """Get supported holiday categories, optionally for a specific subdivision.
+
+        Args:
+            subdiv:
+                Optional subdivision code or alias.
+
+        Returns:
+            A tuple of supported category names.
+        """
+        if isinstance(subdiv, int):
+            subdiv = str(subdiv)
+
+        if (
+            isinstance(subdiv, str)
+            and (config := cls._subdivision_configs.get(cls._normalize_subdivision(subdiv)))
+            and (supported_categories := config.get("supported_categories")) is not None
+        ):
+            return supported_categories
+
+        return cls.supported_categories
+
+    @classmethod
     def get_supported_options(cls) -> dict[str, Any]:
         """Get entity-specific options.
 
@@ -751,14 +808,14 @@ class HolidayBase(dict[date, str]):
     def _init_translation(self) -> None:
         """Initialize translation function based on language settings."""
         supported_languages = set(self.supported_languages)
-        if self._entity_code is not None:
+        if (domain := self._translation_domain or self._entity_code) is not None:
             fallback = self.language not in supported_languages
             languages = [self.language] if self.language in supported_languages else None
             locale_directory = str(Path(__file__).with_name("locale"))
 
             # Add entity native content translations.
             entity_translation = translation(
-                self._entity_code,
+                domain,
                 fallback=fallback,
                 languages=languages,
                 localedir=locale_directory,

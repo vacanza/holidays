@@ -10,10 +10,16 @@
 #  Website: https://github.com/vacanza/holidays
 #  License: MIT (see LICENSE file)
 
-from unittest import TestCase
+import os
+import pickle
+from unittest import TestCase, mock
 
-from holidays.constants import OPTIONAL, PUBLIC, SCHOOL, UNOFFICIAL
+from holidays import country_holidays
+from holidays.constants import HALF_DAY, OPTIONAL, PUBLIC, SCHOOL, UNOFFICIAL
+from holidays.countries.aruba import Aruba
+from holidays.countries.curacao import Curacao
 from holidays.countries.netherlands import Netherlands
+from holidays.ical import ICalExporter
 from tests.common import CommonCountryTests
 
 
@@ -21,7 +27,12 @@ class TestNetherlands(CommonCountryTests, TestCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass(
-            Netherlands, with_subdiv_categories=True, years_all_subdivs=range(2014, 2031)
+            Netherlands,
+            with_subdiv_categories=True,
+            years_all_subdivs=range(2014, 2031),
+            years_subdiv_aw=range(1955, 2050),
+            years_subdiv_cw=range(1955, 2050),
+            years_subdiv_cw_half_day=range(1955, 2050),
         )
 
     def test_no_holidays(self):
@@ -30,7 +41,7 @@ class TestNetherlands(CommonCountryTests, TestCase):
         self.assertNoHolidays(Netherlands(categories=OPTIONAL, years=range(self.start_year, 1982)))
 
         self.assertNoHolidays(Netherlands(categories=SCHOOL, years=self.full_range))
-        for subdiv in Netherlands.subdivisions:
+        for subdiv in Netherlands.school_regions:
             self.assertNoHolidays(
                 Netherlands(
                     subdiv=subdiv,
@@ -38,6 +49,11 @@ class TestNetherlands(CommonCountryTests, TestCase):
                     years=(*range(self.start_year, 2014), *range(2031, self.end_year)),
                 )
             )
+        self.assertNoHolidays(Netherlands(subdiv="AW", years=1954))
+        self.assertNoHolidays(Netherlands(subdiv="CW", years=1954))
+        self.assertNoHolidays(
+            Netherlands(subdiv="CW", categories=HALF_DAY, years=range(1955, 2010))
+        )
 
     def test_new_years_day(self):
         self.assertHolidayName("Nieuwjaarsdag", (f"{year}-01-01" for year in self.full_range))
@@ -973,3 +989,286 @@ class TestNetherlands(CommonCountryTests, TestCase):
             ("Zuid", "2026-07-11", "Літні канікули"),
             ("Noord", "2026-10-10", "Осінні канікули"),
         )
+
+    def test_subdiv_aw_compatibility_and_isolation(self):
+        full_years = range(1955, 2050)
+        for observed in (True, False):
+            self.assertEqual(
+                dict(Netherlands(subdiv="AW", years=full_years, observed=observed)),
+                dict(Aruba(years=full_years, observed=observed)),
+            )
+
+        for lang in ("pap_AW", "nl", "en_US", "uk", "fy", "th", "xx"):
+            self.assertEqual(
+                dict(Netherlands(subdiv="AW", years=full_years, language=lang)),
+                dict(Aruba(years=full_years, language=lang)),
+            )
+
+        for env_lang in ("", "nl"):
+            with mock.patch.dict(os.environ, {"LANGUAGE": env_lang}):
+                self.assertEqual(
+                    dict(country_holidays("NL", subdiv="AW", years=full_years)),
+                    dict(country_holidays("AW", years=full_years)),
+                )
+                self.assertEqual(
+                    dict(country_holidays("NL", subdiv="AW", years=full_years, language="fy")),
+                    dict(country_holidays("AW", years=full_years, language="fy")),
+                )
+
+        # Complete 2023 localized dictionaries for nl and en_US.
+        self.assertEqual(
+            sorted(
+                (dt.strftime("%Y-%m-%d"), name)
+                for dt, name in Netherlands(subdiv="AW", years=2023, language="nl").items()
+            ),
+            [
+                ("2023-01-01", "Nieuwjaarsdag"),
+                ("2023-01-25", "Beticodag"),
+                ("2023-02-20", "Maandag voor Aswoensdag"),
+                ("2023-03-18", "Nationale vlag en volkslied"),
+                ("2023-04-07", "Goede vrijdag"),
+                ("2023-04-10", "Tweede paasdag"),
+                ("2023-04-27", "Koningsdag"),
+                ("2023-05-01", "Dag van de Arbeid"),
+                ("2023-05-18", "Hemelvaartsdag"),
+                ("2023-12-25", "Eerste kerstdag"),
+                ("2023-12-26", "Tweede kerstdag"),
+            ],
+        )
+        self.assertEqual(
+            sorted(
+                (dt.strftime("%Y-%m-%d"), name)
+                for dt, name in Netherlands(subdiv="AW", years=2023, language="en_US").items()
+            ),
+            [
+                ("2023-01-01", "New Year's Day"),
+                ("2023-01-25", "Betico Day"),
+                ("2023-02-20", "Monday before Ash Wednesday"),
+                ("2023-03-18", "National Anthem and Flag Day"),
+                ("2023-04-07", "Good Friday"),
+                ("2023-04-10", "Easter Monday"),
+                ("2023-04-27", "King's Day"),
+                ("2023-05-01", "Labor Day"),
+                ("2023-05-18", "Ascension Day"),
+                ("2023-12-25", "Christmas Day"),
+                ("2023-12-26", "Second Day of Christmas"),
+            ],
+        )
+
+        # Single source of truth metadata consistency and mainland NL class metadata isolation.
+        nl_aw = Netherlands(subdiv="AW", years=2023)
+        self.assertEqual(nl_aw.start_year, Aruba.start_year)
+        self.assertEqual(nl_aw.default_language, Aruba.default_language)
+        self.assertEqual(nl_aw.supported_languages, Aruba.supported_languages)
+        self.assertEqual(nl_aw.supported_categories, Aruba.supported_categories)
+        self.assertEqual(nl_aw._translation_domain, "AW")
+        self.assertEqual(Netherlands.start_year, 1966)
+        self.assertEqual(
+            Netherlands().supported_categories, (OPTIONAL, PUBLIC, SCHOOL, UNOFFICIAL)
+        )
+
+        for bad_cat in (HALF_DAY, OPTIONAL, SCHOOL, UNOFFICIAL):
+            with self.assertRaises(ValueError):
+                Netherlands(subdiv="AW", categories=bad_cat)
+
+        # Netherlands national holidays (e.g. Bevrijdingsdag) must not leak into AW.
+        self.assertNotIn("2025-05-05", Netherlands(subdiv="AW", years=2025))
+
+        # Historical rule transitions and observed_since on AW subdivision.
+        nl_aw_lazy = Netherlands(subdiv="AW", expand=True)
+        self.assertIn("1955-01-01", nl_aw_lazy)
+        self.assertNotIn("1954-01-01", nl_aw_lazy)
+        self.assertIn("1978-05-02", Netherlands(subdiv="AW", years=1978, observed_since=1970))
+        self.assertNotIn("1978-05-02", Netherlands(subdiv="AW", years=1978, observed_since=1980))
+
+        # Pickle round-trip and iCal export preserve AW config and language.
+        unpickled = pickle.loads(pickle.dumps(nl_aw))  # noqa: S301
+        self.assertEqual(dict(unpickled), dict(nl_aw))
+        self.assertEqual(unpickled._translation_domain, "AW")
+        self.assertIn(
+            "SUMMARY;LANGUAGE=pap-AW:", ICalExporter(nl_aw, show_language=True).generate()
+        )
+
+    def test_subdiv_cw_compatibility_and_isolation(self):
+        full_years = range(1955, 2050)
+        for observed in (True, False):
+            for categories in (PUBLIC, HALF_DAY, (HALF_DAY, PUBLIC)):
+                self.assertEqual(
+                    dict(
+                        Netherlands(
+                            subdiv="CW", years=full_years, categories=categories, observed=observed
+                        )
+                    ),
+                    dict(Curacao(years=full_years, categories=categories, observed=observed)),
+                )
+
+        for lang in ("pap_CW", "nl", "en_US", "uk", "fy", "th", "xx"):
+            self.assertEqual(
+                dict(
+                    Netherlands(
+                        subdiv="CW",
+                        years=full_years,
+                        categories=(HALF_DAY, PUBLIC),
+                        language=lang,
+                    )
+                ),
+                dict(Curacao(years=full_years, categories=(HALF_DAY, PUBLIC), language=lang)),
+            )
+
+        for env_lang in ("", "nl"):
+            with mock.patch.dict(os.environ, {"LANGUAGE": env_lang}):
+                self.assertEqual(
+                    dict(
+                        country_holidays(
+                            "NL", subdiv="CW", years=full_years, categories=(HALF_DAY, PUBLIC)
+                        )
+                    ),
+                    dict(country_holidays("CW", years=full_years, categories=(HALF_DAY, PUBLIC))),
+                )
+                self.assertEqual(
+                    dict(
+                        country_holidays(
+                            "NL",
+                            subdiv="CW",
+                            years=full_years,
+                            categories=(HALF_DAY, PUBLIC),
+                            language="fy",
+                        )
+                    ),
+                    dict(
+                        country_holidays(
+                            "CW", years=full_years, categories=(HALF_DAY, PUBLIC), language="fy"
+                        )
+                    ),
+                )
+
+        # Complete 2023 localized dictionaries for nl and en_US (including HALF_DAY).
+        self.assertEqual(
+            sorted(
+                (dt.strftime("%Y-%m-%d"), name)
+                for dt, name in Netherlands(
+                    subdiv="CW", years=2023, categories=(HALF_DAY, PUBLIC), language="nl"
+                ).items()
+            ),
+            [
+                ("2023-01-01", "Nieuwjaarsdag"),
+                ("2023-02-20", "De maandag na de Grote Karnaval"),
+                ("2023-04-07", "Goede vrijdag"),
+                ("2023-04-09", "Paasdag"),
+                ("2023-04-10", "Tweede paasdag"),
+                ("2023-04-27", "Koningsdag"),
+                ("2023-05-01", "Dag van de Arbeid"),
+                ("2023-05-18", "Hemelvaartsdag"),
+                ("2023-07-02", "Nationale vlag en volkslied"),
+                ("2023-10-10", "Dag van Land Curaçao"),
+                ("2023-12-25", "Eerste kerstdag"),
+                ("2023-12-26", "Tweede kerstdag"),
+                ("2023-12-31", "Oudejaarsavond"),
+            ],
+        )
+        self.assertEqual(
+            sorted(
+                (dt.strftime("%Y-%m-%d"), name)
+                for dt, name in Netherlands(
+                    subdiv="CW", years=2023, categories=(HALF_DAY, PUBLIC), language="en_US"
+                ).items()
+            ),
+            [
+                ("2023-01-01", "New Year's Day"),
+                ("2023-02-20", "Carnival Monday"),
+                ("2023-04-07", "Good Friday"),
+                ("2023-04-09", "Easter Sunday"),
+                ("2023-04-10", "Easter Monday"),
+                ("2023-04-27", "King's Day"),
+                ("2023-05-01", "Labor Day"),
+                ("2023-05-18", "Ascension Day"),
+                ("2023-07-02", "National Anthem and Flag Day"),
+                ("2023-10-10", "Curaçao Day"),
+                ("2023-12-25", "Christmas Day"),
+                ("2023-12-26", "Second Day of Christmas"),
+                ("2023-12-31", "New Year's Eve"),
+            ],
+        )
+
+        # Single source of truth metadata consistency and isolation from mainland NL.
+        nl_cw = Netherlands(subdiv="CW", years=2023, categories=(HALF_DAY, PUBLIC))
+        self.assertEqual(nl_cw.start_year, Curacao.start_year)
+        self.assertEqual(nl_cw.default_language, Curacao.default_language)
+        self.assertEqual(nl_cw.supported_languages, Curacao.supported_languages)
+        self.assertEqual(nl_cw.supported_categories, Curacao.supported_categories)
+        self.assertEqual(nl_cw._translation_domain, "CW")
+
+        for bad_cat in (OPTIONAL, SCHOOL, UNOFFICIAL):
+            with self.assertRaises(ValueError):
+                Netherlands(subdiv="CW", categories=bad_cat)
+
+        # Distinct Dutch names preserved: NL uses "Eerste paasdag", CW uses "Paasdag".
+        self.assertEqual(
+            Netherlands(years=2023, language="nl")["2023-04-09"],
+            "Eerste paasdag",
+        )
+        self.assertEqual(
+            Netherlands(subdiv="CW", years=2023, language="nl")["2023-04-09"],
+            "Paasdag",
+        )
+
+        # Lazy expand=False on CW subdivision.
+        nl_cw_no_expand = Netherlands(subdiv="CW", years=2023, expand=False)
+        self.assertNotIn("2024-01-01", nl_cw_no_expand)
+
+        # iCal export and pickle round-trip for CW.
+        unpickled_cw = pickle.loads(pickle.dumps(nl_cw))  # noqa: S301
+        self.assertEqual(dict(unpickled_cw), dict(nl_cw))
+        self.assertIn(
+            "SUMMARY;LANGUAGE=pap-CW:", ICalExporter(nl_cw, show_language=True).generate()
+        )
+
+        # country_holidays() parity for all four entrypoints.
+        self.assertEqual(
+            dict(country_holidays("NL", subdiv="AW", years=2023)),
+            dict(country_holidays("AW", years=2023)),
+        )
+        self.assertEqual(
+            dict(country_holidays("NL", subdiv="CW", years=2023, categories=(HALF_DAY, PUBLIC))),
+            dict(country_holidays("CW", years=2023, categories=(HALF_DAY, PUBLIC))),
+        )
+
+    def test_subdiv_aw_cw_sum_and_export(self):
+        with mock.patch.dict(os.environ, {"LANGUAGE": ""}):
+            nl_aw = Netherlands(subdiv="AW", years=2023)
+            nl_cw = Netherlands(subdiv="CW", years=2023, categories=(HALF_DAY, PUBLIC))
+            nl_mainland = Netherlands(years=2023)
+
+            # NL(AW) + NL(CW) combines cleanly without breaking _normalized_subdiv.
+            sum_aw_cw = nl_aw + nl_cw
+            self.assertIsNone(sum_aw_cw._normalized_subdiv)
+            self.assertIsNone(sum_aw_cw._translation_domain)
+            self.assertEqual(sum_aw_cw.subdiv, ["AW", "CW"])
+            self.assertEqual(sum_aw_cw["2023-01-25"], "Dia di Betico")
+            self.assertEqual(sum_aw_cw["2023-10-10"], "Dia di Pais Kòrsou")
+            self.assertEqual(sum_aw_cw["2023-04-07"], "Bierna Santo; Bièrnèsantu")
+            unpickled_sum = pickle.loads(pickle.dumps(sum_aw_cw))  # noqa: S301
+            self.assertEqual(dict(unpickled_sum), dict(sum_aw_cw))
+            self.assertIn("BEGIN:VCALENDAR", ICalExporter(sum_aw_cw).generate())
+
+            # NL(AW) + NL() combines without mutating either operand.
+            sum_aw_nl = nl_aw + nl_mainland
+            self.assertEqual(sum_aw_nl._normalized_subdiv, "AW")
+            self.assertEqual(sum_aw_nl["2023-01-01"], "Aña Nobo; Nieuwjaarsdag")
+            self.assertEqual(sum_aw_nl["2023-01-25"], "Dia di Betico")
+
+            # Aruba() + NL(AW) deduplicates identical holidays and retains language.
+            sum_standalone_aw = Aruba(years=2023) + nl_aw
+            self.assertEqual(sum_standalone_aw.subdiv, "AW")
+            self.assertEqual(dict(sum_standalone_aw), dict(nl_aw))
+            self.assertIn(
+                "SUMMARY;LANGUAGE=pap-AW:",
+                ICalExporter(sum_standalone_aw, show_language=True).generate(),
+            )
+
+        # Mixed languages and categories across subdivisions.
+        sum_mixed = Netherlands(subdiv="AW", years=2023, language="nl") + Netherlands(
+            subdiv="CW", years=2023, categories=HALF_DAY, language="en_US"
+        )
+        self.assertEqual(sum_mixed["2023-01-25"], "Beticodag")
+        self.assertEqual(sum_mixed["2023-12-31"], "New Year's Eve")

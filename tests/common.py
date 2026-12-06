@@ -60,8 +60,13 @@ class TestCase:
             subdiv_base[subdiv_code] = (subdiv, None, subdiv_code)
 
             if with_subdiv_categories:
-                for category in non_public_supported_categories:
-                    subdiv_category[f"{subdiv_code}_{category}"] = (subdiv, category, subdiv_code)
+                for category in test_class._get_supported_categories(subdiv):
+                    if category != PUBLIC:
+                        subdiv_category[f"{subdiv_code}_{category}"] = (
+                            subdiv,
+                            category,
+                            subdiv_code,
+                        )
 
             if with_subdiv_special_flags:
                 for special_flag in supported_special_flags:
@@ -611,6 +616,12 @@ class TestCase:
         )
 
         for subdiv in instance.subdivisions:
+            if (
+                config := self.test_class._subdivision_configs.get(
+                    self.test_class._normalize_subdivision(subdiv)
+                )
+            ) and config.get("translation_domain") is not None:
+                continue
             instance.update(
                 self.test_class(
                     subdiv=subdiv, years=instance.years, language=language, categories=categories
@@ -721,7 +732,7 @@ class CommonTests(TestCase):
 
     def test_subdivisions_aliases_holidays_match(self):
         for alias, subdiv in self.test_class.subdivisions_aliases.items():
-            for category in self.test_class.supported_categories:
+            for category in self.test_class._get_supported_categories(subdiv):
                 self.assertEqual(
                     self.test_class(subdiv=alias, categories=category, years=2025).items(),
                     self.test_class(subdiv=subdiv, categories=category, years=2025).items(),
