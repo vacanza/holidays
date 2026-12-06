@@ -490,16 +490,44 @@ This is how we would create a holidays class for a country that is not supported
 >>> hdays = NewCountryHolidays()
 ```
 
-Instead of assigning dates directly, it is better to specify holidays with
-the `self._add_holiday_*` methods:
+Instead of assigning dates directly, you can use the explicitly typed helper methods
+(recommended for IDE autocompletion and static type checking) or the dynamic
+`self._add_holiday_*` methods:
 
 ```pycon
->>> class MovingHolidays(holidays.HolidayBase):
+>>> from holidays.calendars.gregorian import JAN, FEB, NOV, DEC, MON, THU, FRI
+>>> from holidays.groups import ChristianHolidays
+>>> class MovingHolidays(holidays.HolidayBase, ChristianHolidays):
+...     def __init__(self, *args, **kwargs):
+...         ChristianHolidays.__init__(self)
+...         super().__init__(*args, **kwargs)
+...
+...     def _populate_public_holidays(self):
+...         self._add_fixed_holiday("New Year's Day", JAN, 1)
+...         self._add_nth_weekday_of_month_holiday("Martin Luther King Jr. Day", 3, MON, JAN)
+...         self._add_nth_weekday_of_month_holiday("Last Friday of February", -1, FRI, FEB)
+...         self._add_nth_weekday_of_month_holiday("Day After Thanksgiving", 4, THU, NOV, days=1)
+...         self._add_nth_weekday_from_holiday("Monday before Christmas", -1, MON, DEC, 25)
+...         self._add_easter_holiday("Good Friday", days=-2)
+>>> moving = MovingHolidays(years=2025)
+```
+
+The explicitly typed helper methods covering the five holiday patterns are:
+
+- `_add_fixed_holiday(name, month, day)` for fixed-date holidays
+- `_add_nth_weekday_of_month_holiday(name, n, weekday, month, days=0)` for holidays on the n-th (or `-1` for last) weekday of a month, with an optional signed day offset (`days`)
+- `_add_nth_weekday_from_holiday(name, n, weekday, month, day)` for holidays on the n-th weekday from (positive `n`) or before (negative `n`) a fixed date
+- `_add_easter_holiday(name, days=0, calendar=None)` for Easter-relative holidays (requires inheritance from `ChristianHolidays` holidays group)
+
+The dynamic `self._add_holiday_*` methods are also supported for backward compatibility:
+
+```pycon
+>>> class DynamicMovingHolidays(holidays.HolidayBase):
 ...     def _populate_public_holidays(self):
 ...         self._add_holiday_3rd_mon_of_jan("Martin Luther King Jr. Day")
 ...         self._add_holiday_last_fri_of_feb("Last Friday of February")
 ...         self._add_holiday_1st_mon_before_dec_25("Monday before Christmas")
->>> moving = MovingHolidays(years=2025)
+>>> dynamic_moving = DynamicMovingHolidays(years=2025)
 ```
 
 The supported `_add_holiday_*` patterns are:

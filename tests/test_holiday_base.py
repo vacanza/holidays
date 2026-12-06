@@ -14,7 +14,22 @@ import pickle
 from datetime import date, datetime, timedelta
 from unittest import TestCase
 
-from holidays.calendars.gregorian import JAN, FEB, OCT, DEC, MON, TUE, SAT, SUN
+from holidays.calendars.gregorian import (
+    JAN,
+    FEB,
+    MAY,
+    JUN,
+    AUG,
+    OCT,
+    NOV,
+    DEC,
+    MON,
+    TUE,
+    THU,
+    FRI,
+    SAT,
+    SUN,
+)
 from holidays.constants import HOLIDAY_NAME_DELIMITER, OPTIONAL, PUBLIC, SCHOOL
 from holidays.countries import HK, JP, NO, SA, SJ, UA, US
 from holidays.financial import XSAU
@@ -656,6 +671,17 @@ class TestHelperMethods(TestCase):
     def setUp(self):
         self.hb = CountryStub1()
 
+    def test_add_fixed_holiday(self):
+        self.hb._populate(2024)
+        self.assertEqual(self.hb._add_fixed_holiday("Test Jan 1", JAN, 1), date(2024, 1, 1))
+        self.assertEqual(self.hb._add_fixed_holiday("Test Leap Day", FEB, 29), date(2024, 2, 29))
+        self.assertEqual(self.hb["2024-01-01"], "New Year's Day; Test Jan 1")
+        self.assertEqual(self.hb["2024-02-29"], "Test Leap Day")
+
+        self.hb._populate(2023)
+        self.assertRaises(ValueError, lambda: self.hb._add_fixed_holiday("Invalid", FEB, 29))
+        self.assertRaises(ValueError, lambda: self.hb._add_fixed_holiday("Invalid", 13, 1))
+
     def test_add_holiday(self):
         self.hb._populate(2023)
         self.hb._add_holiday("Test 1", date(2023, JAN, 5))
@@ -702,6 +728,101 @@ class TestHelperMethods(TestCase):
         self.hb._populate(2024)
         with self.assertRaises(ValueError):
             self.hb._add_multiday_holiday(date(2024, DEC, 1), 3)
+
+    def test_add_nth_weekday_from_holiday(self):
+        self.hb._populate(2023)
+        self.assertEqual(
+            self.hb._add_nth_weekday_from_holiday("Victoria Day", -1, MON, MAY, 24),
+            date(2023, 5, 22),
+        )
+        self.assertEqual(
+            self.hb._add_nth_weekday_from_holiday("2nd Fri Before Jun 15", -2, FRI, JUN, 15),
+            date(2023, 6, 2),
+        )
+        self.assertEqual(
+            self.hb._add_nth_weekday_from_holiday("1st Sun From Aug 31", 1, SUN, AUG, 31),
+            date(2023, 9, 3),
+        )
+        self.assertEqual(
+            self.hb._add_nth_weekday_from_holiday("1st Tue From Dec 25", 1, TUE, DEC, 25),
+            date(2023, 12, 26),
+        )
+        # Inclusive when reference date already matches weekday.
+        self.assertEqual(
+            self.hb._add_nth_weekday_from_holiday("1st Sun From Jan 1", 1, SUN, JAN, 1),
+            date(2023, 1, 1),
+        )
+        # Cross-year returns None.
+        self.assertIsNone(self.hb._add_nth_weekday_from_holiday("Prev Year Mon", -1, MON, JAN, 1))
+        self.assertEqual(self.hb.get_named("Prev Year Mon"), [])
+
+        self.assertRaises(
+            ValueError, lambda: self.hb._add_nth_weekday_from_holiday("Zero", 0, MON, JAN, 1)
+        )
+        self.assertRaises(
+            ValueError, lambda: self.hb._add_nth_weekday_from_holiday("Bad Date", 1, MON, FEB, 29)
+        )
+
+    def test_add_nth_weekday_of_month_holiday(self):
+        self.hb._populate(2023)
+        self.assertEqual(
+            self.hb._add_nth_weekday_of_month_holiday("MLK Day", 3, MON, JAN),
+            date(2023, 1, 16),
+        )
+        self.assertEqual(
+            self.hb._add_nth_weekday_of_month_holiday("Last Fri Feb", -1, FRI, FEB),
+            date(2023, 2, 24),
+        )
+        self.assertEqual(
+            self.hb._add_nth_weekday_of_month_holiday(
+                "Day After Thanksgiving", 4, THU, NOV, days=1
+            ),
+            date(2023, 11, 24),
+        )
+        self.assertEqual(
+            self.hb._add_nth_weekday_of_month_holiday("2 Days Prior", 2, MON, JAN, -2),
+            date(2023, 1, 7),
+        )
+        # Cross-year offset returns None.
+        self.assertIsNone(
+            self.hb._add_nth_weekday_of_month_holiday("Prev Year", 1, MON, JAN, days=-5)
+        )
+        self.assertIsNone(
+            self.hb._add_nth_weekday_of_month_holiday("Next Year", -1, FRI, DEC, days=5)
+        )
+
+        self.assertRaises(
+            ValueError, lambda: self.hb._add_nth_weekday_of_month_holiday("Zero", 0, MON, JAN)
+        )
+        self.assertRaises(
+            ValueError,
+            lambda: self.hb._add_nth_weekday_of_month_holiday("No 5th Fri", 5, FRI, AUG),
+        )
+
+    def test_typed_holiday_methods_subclass(self):
+        class TypedHolidays(HolidayBase, ChristianHolidays):
+            def __init__(self, *args, **kwargs) -> None:
+                ChristianHolidays.__init__(self)
+                super().__init__(*args, **kwargs)
+
+            def _populate_public_holidays(self) -> None:
+                self._add_fixed_holiday("New Year's Day", JAN, 1)
+                self._add_nth_weekday_of_month_holiday("MLK Day", 3, MON, JAN)
+                self._add_nth_weekday_of_month_holiday("Day After Thanksgiving", 4, THU, NOV, 1)
+                self._add_nth_weekday_from_holiday("Monday Before Christmas", -1, MON, DEC, 25)
+                self._add_easter_holiday("Good Friday", days=-2)
+
+        typed_holidays = TypedHolidays(years=2025)
+        self.assertEqual(
+            dict(sorted(typed_holidays.items())),
+            {
+                date(2025, 1, 1): "New Year's Day",
+                date(2025, 1, 20): "MLK Day",
+                date(2025, 4, 18): "Good Friday",
+                date(2025, 11, 28): "Day After Thanksgiving",
+                date(2025, 12, 22): "Monday Before Christmas",
+            },
+        )
 
     def test_is_leap_year(self):
         self.hb._populate(1999)
@@ -1338,6 +1459,16 @@ class TestStandardMethods(TestCase):
         h_chr._populate(2023)
         self.assertEqual(h_chr._add_holiday_8_days_past_easter(name), date(2023, 4, 17))
         self.assertEqual(h_chr._add_holiday_5_days_prior_easter(name), date(2023, 4, 4))
+
+        class CustomEasterStub(CountryStub5):
+            @property
+            def _easter_sunday(self) -> date:
+                return date(self._year, 4, 2)
+
+        h_custom = CustomEasterStub()
+        h_custom._populate(2023)
+        self.assertEqual(h_custom._add_holiday_8_days_past_easter(name), date(2023, 4, 10))
+        self.assertEqual(h_custom._add_holiday_5_days_prior_easter(name), date(2023, 3, 28))
 
         self.assertRaises(ValueError, lambda: self.hb._add_holiday_5th_fri_of_aug(name))
         self.assertRaises(AttributeError, lambda: self.hb._add_holiday_4th_nam_of_aug(name))
