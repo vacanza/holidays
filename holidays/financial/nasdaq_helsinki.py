@@ -35,6 +35,8 @@ class NasdaqHelsinki(Finland):
     country = None  # type: ignore[assignment]
     market = "XHEL"
     parent_entity = Finland
+    subdivisions = ()  # type: ignore[assignment]
+    subdivisions_aliases = {}
     supported_categories = (PUBLIC,)  # type: ignore[assignment]
     start_year = 2024
 
