@@ -39,13 +39,13 @@ msgstr "การระงับการซื้อขายเนื่อง
 msgid "Taal Volcano Trading Suspension"
 msgstr "การระงับการซื้อขายเนื่องจากภูเขาไฟตาอัล"
 
-#. Technical Halt Trading Suspension.
-msgid "Technical Halt Trading Suspension"
-msgstr "การระงับการซื้อขายเนื่องจากปัญหาทางเทคนิค"
-
 #. Typhoon Ulysses Trading Suspension.
 msgid "Typhoon Ulysses Trading Suspension"
 msgstr "การระงับการซื้อขายเนื่องจากไต้ฝุ่นยูลิสซีส"
+
+#. Technical Halt Trading Suspension.
+msgid "Technical Halt Trading Suspension"
+msgstr "การระงับการซื้อขายเนื่องจากปัญหาทางเทคนิค"
 
 #. Typhoon Karding Trading Suspension.
 msgid "Typhoon Karding Trading Suspension"

@@ -39,12 +39,12 @@ msgstr ""
 msgid "Taal Volcano Trading Suspension"
 msgstr ""
 
-#. Technical Halt Trading Suspension.
-msgid "Technical Halt Trading Suspension"
-msgstr ""
-
 #. Typhoon Ulysses Trading Suspension.
 msgid "Typhoon Ulysses Trading Suspension"
+msgstr ""
+
+#. Technical Halt Trading Suspension.
+msgid "Technical Halt Trading Suspension"
 msgstr ""
 
 #. Typhoon Karding Trading Suspension.

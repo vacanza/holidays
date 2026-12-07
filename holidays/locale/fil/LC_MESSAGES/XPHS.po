@@ -39,13 +39,13 @@ msgstr "Pagsuspinde ng Trading dahil sa COVID-19"
 msgid "Taal Volcano Trading Suspension"
 msgstr "Pagsuspinde ng Trading dahil sa Bulkang Taal"
 
-#. Technical Halt Trading Suspension.
-msgid "Technical Halt Trading Suspension"
-msgstr "Pagsuspinde ng Trading dahil sa Teknikal na Problema"
-
 #. Typhoon Ulysses Trading Suspension.
 msgid "Typhoon Ulysses Trading Suspension"
 msgstr "Pagsuspinde ng Trading dahil sa Bagyong Ulysses"
+
+#. Technical Halt Trading Suspension.
+msgid "Technical Halt Trading Suspension"
+msgstr "Pagsuspinde ng Trading dahil sa Teknikal na Problema"
 
 #. Typhoon Karding Trading Suspension.
 msgid "Typhoon Karding Trading Suspension"

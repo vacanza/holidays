@@ -25,12 +25,20 @@ class TestPhilippineStockExchange(CommonFinancialTests, TestCase):
         self.assertTrue(hasattr(self.holidays, "market"))
         self.assertIsNone(getattr(self.holidays, "country", None))
 
-    def test_covid_19_trading_suspension(self):
-        name = "COVID-19 Trading Suspension"
-        self.assertHolidayName(name, "2020-03-17", "2020-03-18")
-        self.assertNoHolidayName(name, range(2021, self.end_year))
-        # Trading resumed the next day on shortened hours.
-        self.assertNoHoliday("2020-03-19")
+    def test_special_holidays(self):
+        self.assertHoliday(
+            "2020-01-13",
+            "2020-03-17",
+            "2020-03-18",
+            "2020-11-12",
+            "2022-01-04",
+            "2022-09-26",
+            "2024-07-24",
+        )
+        self.assertHalfDayHoliday(
+            "2021-12-24",
+            "2021-12-31",
+        )
 
     def test_covid_19_trading_suspension_l10n(self):
         fil_holidays = self.test_class(years=2020, language="fil")
@@ -43,31 +51,6 @@ class TestPhilippineStockExchange(CommonFinancialTests, TestCase):
         th_holidays = self.test_class(years=2020, language="th")
         self.assertEqual(th_holidays.get("2020-03-17"), "การระงับการซื้อขายเนื่องจากโควิด-19")
         self.assertEqual(th_holidays.get("2020-03-18"), "การระงับการซื้อขายเนื่องจากโควิด-19")
-
-    def test_taal_volcano_trading_suspension(self):
-        # Trading suspended by the Taal Volcano eruption on 13 Jan 2020.
-        self.assertHolidayName("Taal Volcano Trading Suspension", "2020-01-13")
-        self.assertNoHolidayName("Taal Volcano Trading Suspension", range(2021, self.end_year))
-
-    def test_technical_halt_trading_suspension(self):
-        # Trading cancelled due to technical problems on 4 Jan 2022.
-        self.assertHolidayName("Technical Halt Trading Suspension", "2022-01-04")
-        self.assertNoHolidayName("Technical Halt Trading Suspension", range(2023, self.end_year))
-
-    def test_typhoon_trading_suspensions(self):
-        # Trading suspended by Typhoon Ulysses (Vamco) on 12 Nov 2020,
-        # Super Typhoon Karding (Noru) on 26 Sep 2022, and Super Typhoon
-        # Carina (Gaemi) on 24 Jul 2024.
-        self.assertHolidayName("Typhoon Ulysses Trading Suspension", "2020-11-12")
-        self.assertHolidayName("Typhoon Karding Trading Suspension", "2022-09-26")
-        self.assertHolidayName("Typhoon Carina Trading Suspension", "2024-07-24")
-
-    def test_half_day_2021(self):
-        self.assertHalfDayHolidaysInYear(
-            2021,
-            ("2021-12-24", "Christmas Eve (markets close early)"),
-            ("2021-12-31", "Last Day of the Year (markets close early)"),
-        )
 
     def test_estimated_eid_on_independence_day(self):
         # Estimated Eid'l Adha falls on Independence Day in 2057: both

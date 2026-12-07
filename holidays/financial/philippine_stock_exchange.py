@@ -82,46 +82,23 @@ class PhilippineStockExchangeStaticHolidays:
     # COVID-19 Trading Suspension.
     covid_label = tr("COVID-19 Trading Suspension")
 
-    # Taal Volcano Trading Suspension.
-    taal_label = tr("Taal Volcano Trading Suspension")
-
-    # Technical Halt Trading Suspension.
-    technical_halt_label = tr("Technical Halt Trading Suspension")
-
-    # Typhoon Ulysses Trading Suspension.
-    typhoon_ulysses_label = tr("Typhoon Ulysses Trading Suspension")
-
-    # Typhoon Karding Trading Suspension.
-    typhoon_karding_label = tr("Typhoon Karding Trading Suspension")
-
-    # Typhoon Carina Trading Suspension.
-    typhoon_carina_label = tr("Typhoon Carina Trading Suspension")
-
     special_public_holidays = {
         2020: (
-            # Trading suspended due to the Taal Volcano eruption
-            # (PSE Memorandum CN-No. 2020-0002).
-            (JAN, 13, taal_label),
-            # COVID-19 lockdown: trading suspended Tue 17 and Wed 18 Mar 2020
-            # (PSE Memoranda CN-No. 2020-0021 and CN-No. 2020-0025).
-            # Trading resumed Thu 19 Mar 2020 on shortened hours.
+            # Taal Volcano Trading Suspension.
+            (JAN, 13, tr("Taal Volcano Trading Suspension")),
             (MAR, 17, covid_label),
             (MAR, 18, covid_label),
-            # Trading suspended by Typhoon Ulysses (Vamco)
-            # (PSE Memorandum CN-No. 2020-0096).
-            (NOV, 12, typhoon_ulysses_label),
+            # Typhoon Ulysses Trading Suspension.
+            (NOV, 12, tr("Typhoon Ulysses Trading Suspension")),
         ),
         2022: (
-            # Trading cancelled due to technical problems
-            # (PSE Memorandum CN-No. 2022-0002).
-            (JAN, 4, technical_halt_label),
-            # Trading suspended by Super Typhoon Karding (Noru)
-            # (PSE Memorandum CN-No. 2022-0035).
-            (SEP, 26, typhoon_karding_label),
+            # Technical Halt Trading Suspension.
+            (JAN, 4, tr("Technical Halt Trading Suspension")),
+            # Typhoon Karding Trading Suspension.
+            (SEP, 26, tr("Typhoon Karding Trading Suspension")),
         ),
-        # Trading suspended by Super Typhoon Carina (Gaemi)
-        # (PSE Memorandum CN-No. 2024-0038).
-        2024: (JUL, 24, typhoon_carina_label),
+        # Typhoon Carina Trading Suspension.
+        2024: (JUL, 24, tr("Typhoon Carina Trading Suspension")),
     }
 
     special_half_day_holidays = {
