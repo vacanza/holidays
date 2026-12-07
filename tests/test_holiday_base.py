@@ -1460,6 +1460,12 @@ class TestStandardMethods(TestCase):
         self.assertEqual(lazy.setdefault("2026-01-02", "Custom"), "Custom")
         self.assertEqual(lazy[date(2026, 1, 2)], "Custom")
 
+        # A missing/None default must not store None as a holiday name.
+        self.assertIsNone(lazy.setdefault("2026-01-03"))
+        self.assertIsNone(lazy.setdefault("2026-01-03", None))
+        self.assertNotIn(date(2026, 1, 3), lazy)
+        self.assertEqual(lazy.setdefault(day), "New Year's Day")
+
         # expand=False must not generate years.
         no_expand = US(expand=False)
         self.assertEqual(no_expand.setdefault(day, "Fallback"), "Fallback")

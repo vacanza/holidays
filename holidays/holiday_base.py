@@ -686,12 +686,18 @@ class HolidayBase(dict[date, str]):
                 * `str` of any format recognized by `dateutil.parser.parse()`
 
             default:
-                The holiday name to set if the date is not a holiday.
+                The holiday name to set if the date is not a holiday. If omitted or
+                `None`, nothing is stored, as a `None` holiday name would break
+                other methods (e.g. `get_list()`).
 
         Returns:
             The existing holiday name(s) for the date, otherwise `default`.
         """
-        return dict.setdefault(self, self.__keytransform__(key), default)  # type: ignore[arg-type]
+        key = self.__keytransform__(key)
+        if default is None:
+            return dict.get(self, key)
+
+        return dict.setdefault(self, key, default)
 
     def __setstate__(self, state: dict[str, Any]) -> None:
         """Restore the object's state after deserialization."""
