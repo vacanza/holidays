@@ -42,7 +42,7 @@ msgstr "ଗୁଡ୍ ଫ୍ରାଇଡେ"
 
 #. Dr. B. R. Ambedkar Jayanti.
 msgid "Dr. Baba Saheb Ambedkar Jayanti"
-msgstr "ଡ. ବାବାସାହେବ ଆମ୍ବେଦକର ଜୟନ୍ତୀ"
+msgstr "ଡକ୍ଟର ବି. ଆର. ଆମ୍ବେଦକରଙ୍କ ଜୟନ୍ତୀ"
 
 #. May Day.
 msgid "May Day"
@@ -58,7 +58,7 @@ msgstr "ସ୍ୱାଧୀନତା ଦିବସ"
 
 #. Gandhi Jayanti.
 msgid "Mahatma Gandhi Jayanti"
-msgstr "ମହାତ୍ମା ଗାନ୍ଧୀ ଜୟନ୍ତୀ"
+msgstr "ମହାତ୍ମା ଗାନ୍ଧୀଙ୍କ ଜୟନ୍ତୀ"
 
 #. Christmas Day.
 msgid "Christmas Day"
@@ -94,11 +94,11 @@ msgstr "ଦୀପାବଳି ଲକ୍ଷ୍ମୀ ପୂଜା"
 
 #. Diwali Balipratipada.
 msgid "Diwali Balipratipada"
-msgstr "ଦୀପାବଳି ବଳି ପ୍ରତିପଦା"
+msgstr "ଦୀପାବଳି (ବଳି ପ୍ରତିପଦା)"
 
 #. Guru Nanak Jayanti.
 msgid "Guru Nanak Jayanti"
-msgstr "ଗୁରୁ ନାନକ ଜୟନ୍ତୀ"
+msgstr "ଗୁରୁ ନାନକଙ୍କ ଜୟନ୍ତୀ"
 
 #. Bhai Dooj.
 msgid "Bhau Bhij"
@@ -118,11 +118,11 @@ msgstr "ମିଲାଦ୍-ଉନ୍-ନବୀ"
 
 #. Eid al-Fitr.
 msgid "Id-Ul-Fitr (Ramadan Eid)"
-msgstr "ଈଦ୍-ଉଲ୍-ଫିତର (ରମଜାନ ଈଦ୍)"
+msgstr "ଈଦ୍-ଉଲ୍-ଫିତର"
 
 #. Eid al-Adha.
 msgid "Bakri Id"
-msgstr "ବକ୍ରିଦ୍"
+msgstr "ଈଦ୍-ଉଲ୍-ଜୁହା (ବକ୍ରିଦ୍)"
 
 #. New Year's Day.
 msgid "New Year"
