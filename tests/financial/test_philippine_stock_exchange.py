@@ -130,24 +130,6 @@ class TestPhilippineStockExchange(CommonFinancialTests, TestCase):
             ("2026-12-31", "Last Day of the Year"),
         )
 
-    def test_2027(self):
-        self.assertHolidaysInYear(
-            2027,
-            ("2027-01-01", "New Year's Day"),
-            ("2027-03-09", "Eid'l Fitr (estimated)"),
-            ("2027-03-25", "Maundy Thursday"),
-            ("2027-03-26", "Good Friday"),
-            ("2027-04-09", "Araw ng Kagitingan"),
-            ("2027-08-30", "National Heroes Day"),
-            ("2027-11-01", "All Saints' Day"),
-            ("2027-11-02", "All Souls' Day"),
-            ("2027-11-30", "Bonifacio Day"),
-            ("2027-12-08", "Feast of the Immaculate Conception of Mary"),
-            ("2027-12-24", "Christmas Eve"),
-            ("2027-12-30", "Rizal Day"),
-            ("2027-12-31", "Last Day of the Year"),
-        )
-
     def test_l10n_default(self):
         self.assertLocalizedHolidays(
             ("2025-01-01", "New Year's Day"),

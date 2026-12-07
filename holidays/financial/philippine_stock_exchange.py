@@ -10,7 +10,7 @@
 #  Website: https://github.com/vacanza/holidays
 #  License: MIT (see LICENSE file)
 
-from holidays.calendars.gregorian import DEC, JAN, JUL, MAR, NOV, SEP
+from holidays.calendars.gregorian import JAN, MAR, JUL, SEP, NOV, DEC
 from holidays.constants import HALF_DAY, PUBLIC
 from holidays.countries.philippines import Philippines
 from holidays.groups import StaticHolidays
@@ -22,14 +22,7 @@ class PhilippineStockExchange(Philippines):
 
     The Philippine Stock Exchange is closed on weekdays falling on Philippine
     regular holidays and special (non-working) days. There is no observed
-    shift: a holiday falling on a weekend simply produces no closure. The
-    EDSA People Power Revolution Anniversary is a special working day, so the
-    market stays open on February 25. The exchange has no regularly scheduled
-    half-days: most days are either a full session or a full closure. The
-    shortened sessions of 24 and 31 December 2021 are listed as half-day
-    holidays. Trading hours were shortened through the COVID-19 pandemic
-    (16 March 2020 to 3 December 2021); those days were full trading days
-    on a shorter schedule, not half-day holidays.
+    shift: a holiday falling on a weekend simply produces no closure.
 
     References:
         * [Proclamation No. 1006/2025](https://archive.org/details/20250903-proc-1006-frm)
@@ -61,7 +54,7 @@ class XPHS(PhilippineStockExchange):
 
 
 class PhilippineStockExchangeStaticHolidays:
-    """Philippine Stock Exchange special holidays.
+    """Philippine Stock Exchange (XPHS) special holidays.
 
     Trading suspension announcements:
         * [PSE Memorandum CN-No. 2020-0002](https://web.archive.org/web/20250616012124/https://documents.pse.com.ph/CircularOPSPDF/CN-2020-0002.pdf)
@@ -80,14 +73,14 @@ class PhilippineStockExchangeStaticHolidays:
     pause_label = tr("%s (markets close early)")
 
     # COVID-19 Trading Suspension.
-    covid_label = tr("COVID-19 Trading Suspension")
+    covid_traging_suspension = tr("COVID-19 Trading Suspension")
 
     special_public_holidays = {
         2020: (
             # Taal Volcano Trading Suspension.
             (JAN, 13, tr("Taal Volcano Trading Suspension")),
-            (MAR, 17, covid_label),
-            (MAR, 18, covid_label),
+            (MAR, 17, covid_traging_suspension),
+            (MAR, 18, covid_traging_suspension),
             # Typhoon Ulysses Trading Suspension.
             (NOV, 12, tr("Typhoon Ulysses Trading Suspension")),
         ),
@@ -102,7 +95,6 @@ class PhilippineStockExchangeStaticHolidays:
     }
 
     special_half_day_holidays = {
-        # Shortened sessions ahead of Christmas and New Year's Eve.
         2021: (
             # Christmas Eve.
             (DEC, 24, (pause_label, tr("Christmas Eve"))),
