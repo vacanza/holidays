@@ -2116,6 +2116,13 @@ code when available. The following financial markets are available:
 <td></td>
 </tr>
 <tr>
+<td>Nasdaq Helsinki</td>
+<td>XHEL</td>
+<td>Nasdaq Helsinki market holidays</td>
+<td>en_US, <strong>fi</strong>, sv_FI, th, uk</td>
+<td></td>
+</tr>
+<tr>
 <td>Nasdaq Stockholm</td>
 <td>XSTO</td>
 <td>Nasdaq Stockholm market holidays</td>
