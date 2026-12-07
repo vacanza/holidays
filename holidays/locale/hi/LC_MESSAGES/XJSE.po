@@ -38,4 +38,4 @@ msgstr "क्रिसमस की पूर्व संध्या"
 
 #. New Year's Eve.
 msgid "New Year's Eve"
-msgstr "नए साल की पूर्व संध्या"
+msgstr "नववर्ष की पूर्व संध्या"

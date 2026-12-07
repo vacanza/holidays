@@ -58,7 +58,7 @@ msgstr "परिवार दिवस"
 
 #. Workers' Day.
 msgid "Workers' Day"
-msgstr "श्रमिक दिवस"
+msgstr "मजदूर दिवस"
 
 #. Human Rights Day.
 msgid "Human Rights Day"
