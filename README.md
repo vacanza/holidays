@@ -1406,7 +1406,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Pitcairn Islands</td>
 <td>PN</td>
 <td></td>
-<td></td>
+<td><strong>en_PN</strong>, en_US</td>
 <td>GOVERNMENT, WORKDAY</td>
 </tr>
 <tr>
