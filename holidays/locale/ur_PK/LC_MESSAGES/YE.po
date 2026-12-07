@@ -44,7 +44,7 @@ msgstr "%s (منایا گیا، اندازاً)"
 
 #. Islamic New Year Day.
 msgid "عيد رأس السنة الهجرية"
-msgstr "اسلامی نئے سال کا دن"
+msgstr "اسلامی نیا سال"
 
 #. Prophet's Birthday.
 msgid "المولد النبوي"
