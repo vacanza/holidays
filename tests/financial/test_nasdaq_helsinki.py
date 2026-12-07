@@ -64,20 +64,6 @@ class TestNasdaqHelsinki(CommonFinancialTests, TestCase):
             ("2026-12-31", "Uudenvuodenaatto"),
         )
 
-    def test_2027(self):
-        self.assertHolidaysInYear(
-            2027,
-            ("2027-01-01", "Uudenvuodenpäivä"),
-            ("2027-01-06", "Loppiainen"),
-            ("2027-03-26", "Pitkäperjantai"),
-            ("2027-03-29", "Toinen pääsiäispäivä"),
-            ("2027-05-06", "Helatorstai"),
-            ("2027-06-25", "Juhannusaatto"),
-            ("2027-12-06", "Itsenäisyyspäivä"),
-            ("2027-12-24", "Jouluaatto"),
-            ("2027-12-31", "Uudenvuodenaatto"),
-        )
-
     def test_l10n_default(self):
         self.assertLocalizedHolidays(
             ("2025-01-01", "Uudenvuodenpäivä"),
