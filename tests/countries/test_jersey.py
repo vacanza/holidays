@@ -484,3 +484,56 @@ class TestJersey(CommonCountryTests, TestCase):
             ("2025-12-25", "Christmas Day"),
             ("2025-12-26", "Boxing Day"),
         )
+
+    def test_l10n_default(self):
+        self.assertLocalizedHolidays(
+            ("2022-01-01", "New Year's Day"),
+            ("2022-01-03", "New Year's Day (substitute day)"),
+            ("2022-04-15", "Good Friday"),
+            ("2022-04-18", "Easter Monday"),
+            ("2022-05-02", "Early May Bank Holiday"),
+            ("2022-05-09", "Liberation Day"),
+            ("2022-06-02", "Spring Bank Holiday"),
+            ("2022-06-03", "Queen's Platinum Jubilee"),
+            ("2022-08-29", "Summer Bank Holiday"),
+            ("2022-09-19", "Funeral of Her Majesty Queen Elizabeth II"),
+            ("2022-12-25", "Christmas Day"),
+            ("2022-12-26", "Boxing Day"),
+            ("2022-12-27", "Christmas Day (substitute day)"),
+        )
+
+    def test_l10n_en_us(self):
+        self.assertLocalizedHolidays(
+            "en_US",
+            ("2022-01-01", "New Year's Day"),
+            ("2022-01-03", "New Year's Day (substitute day)"),
+            ("2022-04-15", "Good Friday"),
+            ("2022-04-18", "Easter Monday"),
+            ("2022-05-02", "Early May Bank Holiday"),
+            ("2022-05-09", "Liberation Day"),
+            ("2022-06-02", "Spring Bank Holiday"),
+            ("2022-06-03", "Queen's Platinum Jubilee"),
+            ("2022-08-29", "Summer Bank Holiday"),
+            ("2022-09-19", "Funeral of Her Majesty Queen Elizabeth II"),
+            ("2022-12-25", "Christmas Day"),
+            ("2022-12-26", "Boxing Day"),
+            ("2022-12-27", "Christmas Day (substitute day)"),
+        )
+
+    def test_l10n_ur_pk(self):
+        self.assertLocalizedHolidays(
+            "ur_PK",
+            ("2022-01-01", "نئے سال کا دن"),
+            ("2022-01-03", "نئے سال کا دن (متبادل دن)"),
+            ("2022-04-15", "گڈ فرائیڈے"),
+            ("2022-04-18", "ایسٹر پیر"),
+            ("2022-05-02", "مئی کے شروع کی بینک تعطیل"),
+            ("2022-05-09", "یوم نجات"),
+            ("2022-06-02", "موسم بہار کی بینک تعطیل"),
+            ("2022-06-03", "ملکہ کی پلاٹینم جوبلی"),
+            ("2022-08-29", "موسم گرما کی بینک تعطیل"),
+            ("2022-09-19", "ملکہ معظمہ الزبتھ دوم کی آخری رسومات"),
+            ("2022-12-25", "کرسمس کا دن"),
+            ("2022-12-26", "باکسنگ ڈے"),
+            ("2022-12-27", "کرسمس کا دن (متبادل دن)"),
+        )

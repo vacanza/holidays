@@ -20,6 +20,7 @@ from holidays.groups import (
     IslamicHolidays,
     StaticHolidays,
 )
+from holidays.helpers import tr
 from holidays.observed_holiday_base import (
     ObservedHolidayBase,
     SAT_SUN_TO_NEXT_MON,
@@ -63,15 +64,17 @@ class Fiji(
     """
 
     country = "FJ"
+    default_language = "en_FJ"
     supported_categories = (PUBLIC, WORKDAY)
     # %s (estimated).
-    estimated_label = "%s (estimated)"
+    estimated_label = tr("%s (estimated)")
     # %s (observed).
-    observed_label = "%s (observed)"
+    observed_label = tr("%s (observed)")
     # %s (observed, estimated).
-    observed_estimated_label = "%s (observed, estimated)"
+    observed_estimated_label = tr("%s (observed, estimated)")
     # Act No. 13 of 2015
     start_year = 2016
+    supported_languages = ("en_FJ", "en_US", "ur_PK")
 
     def __init__(self, *args, islamic_show_estimated: bool = True, **kwargs):
         """
@@ -92,60 +95,66 @@ class Fiji(
 
     def _populate_public_holidays(self):
         # New Year's Day.
-        self._add_observed(self._add_new_years_day("New Year's Day"))
+        self._add_observed(self._add_new_years_day(tr("New Year's Day")))
 
         # Good Friday.
-        self._add_good_friday("Good Friday")
+        self._add_good_friday(tr("Good Friday"))
 
         # Easter Saturday.
-        self._add_holy_saturday("Easter Saturday")
+        self._add_holy_saturday(tr("Easter Saturday"))
 
         # Easter Monday.
-        self._add_easter_monday("Easter Monday")
+        self._add_easter_monday(tr("Easter Monday"))
 
-        # National Sports Day.
         if self._year <= 2018:
-            self._add_holiday_last_fri_of_jun("National Sports Day")
+            # National Sports Day.
+            self._add_holiday_last_fri_of_jun(tr("National Sports Day"))
 
         if self._year <= 2022:
             # Constitution Day.
-            self._add_observed(self._add_holiday_sep_7("Constitution Day"))
+            self._add_observed(self._add_holiday_sep_7(tr("Constitution Day")))
 
         if self._year >= 2023:
             # Girmit Day.
-            name = "Girmit Day"
+            name = tr("Girmit Day")
             if self._year == 2026:
                 self._add_holiday_may_15(name)
             else:
                 self._move_holiday_forced(self._add_holiday_may_14(name), rule=ALL_TO_NEAREST_MON)
 
         # Ratu Sir Lala Sukuna Day.
-        name = "Ratu Sir Lala Sukuna Day"
+        name = tr("Ratu Sir Lala Sukuna Day")
         if self._year == 2023:
             self._add_holiday_last_mon_of_may(name)
         elif self._year >= 2024:
             self._add_holiday_last_fri_of_may(name)
 
         # Fiji Day.
-        self._add_holiday_oct_10("Fiji Day")
+        self._add_holiday_oct_10(tr("Fiji Day"))
 
         # Diwali.
-        self._add_observed(self._add_diwali_india("Diwali"))
+        self._add_observed(self._add_diwali_india(tr("Diwali")))
 
-        # Christmas Day.
-        self._add_observed(self._add_christmas_day("Christmas Day"), rule=SAT_SUN_TO_NEXT_MON_TUE)
+        self._add_observed(
+            # Christmas Day.
+            self._add_christmas_day(tr("Christmas Day")),
+            rule=SAT_SUN_TO_NEXT_MON_TUE,
+        )
 
-        # Boxing Day.
-        self._add_observed(self._add_christmas_day_two("Boxing Day"), rule=SAT_SUN_TO_NEXT_MON_TUE)
+        self._add_observed(
+            # Boxing Day.
+            self._add_christmas_day_two(tr("Boxing Day")),
+            rule=SAT_SUN_TO_NEXT_MON_TUE,
+        )
 
-        # Prophet Mohammed's Birthday.
-        for dt in self._add_mawlid_day("Prophet Mohammed's Birthday"):
+        # Prophet's Birthday.
+        for dt in self._add_mawlid_day(tr("Prophet Mohammed's Birthday")):
             self._add_observed(dt)
 
     def _populate_workday_holidays(self):
         if self._year >= 2023:
             # Constitution Day.
-            self._add_holiday_sep_7("Constitution Day")
+            self._add_holiday_sep_7(tr("Constitution Day"))
 
 
 class FJ(Fiji):
@@ -196,5 +205,6 @@ class FijiStaticHolidays:
     """
 
     special_public_holidays_observed = {
-        2026: (OCT, 12, "Fiji Day"),
+        # Fiji Day.
+        2026: (OCT, 12, tr("Fiji Day")),
     }

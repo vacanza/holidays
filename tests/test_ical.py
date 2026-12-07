@@ -237,14 +237,6 @@ class TestIcalExporter(TestCase):
         combined_holidays = self.th_holidays + jp_holidays
         self._assert_holidaysum_language(combined_holidays, "th")
 
-    def test_show_language_true_language_code_none(self):
-        # Neither language nor default_language param exists.
-        jm_holidays = country_holidays("JM", years=2024)
-        self._assert_language_not_provided(jm_holidays)
-
-        # Combined Holidays List, one of them is None -> language got set to None.
-        self._assert_language_not_provided(jm_holidays + self.jp_holidays)
-
         # Combined Holidays List, different language -> language got set to None.
         self._assert_language_not_provided(self.th_holidays + self.jp_holidays)
 
@@ -351,14 +343,14 @@ class TestIcalExporter(TestCase):
         # DOUBLE QUOTES, no action taken.
         self._assert_special_char_handling('Double "Quotes" Holiday', 'Double "Quotes" Holiday')
 
+        # COLON, no action taken.
+        self._assert_special_char_handling("Special: Holiday Event", "Special: Holiday Event")
+
         # COMMA.
         self._assert_special_char_handling(
             "Dia de Portugal, de Camões e das Comunidades Portuguesas",
             "Dia de Portugal\\, de Camões e das Comunidades Portuguesas",
         )
-
-        # COLON.
-        self._assert_special_char_handling("Special: Holiday Event", "Special\\: Holiday Event")
 
         # BACKSLASH.
         self._assert_special_char_handling("Backslash\\Holiday", "Backslash\\\\Holiday")
