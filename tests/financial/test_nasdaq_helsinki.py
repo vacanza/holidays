@@ -25,6 +25,14 @@ class TestNasdaqHelsinki(CommonFinancialTests, TestCase):
         self.assertTrue(hasattr(self.holidays, "market"))
         self.assertIsNone(getattr(self.holidays, "country", None))
 
+    def test_new_years_eve(self):
+        name = "Uudenvuodenaatto"
+        years_absent = {2028, 2033, 2034, 2039, 2044, 2045}
+        self.assertNoHolidayName(name, years_absent)
+        self.assertHolidayName(
+            name, (f"{year}-12-31" for year in self.full_range if year not in years_absent)
+        )
+
     def test_2024(self):
         self.assertHolidaysInYear(
             2024,
