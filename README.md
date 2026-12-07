@@ -993,7 +993,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Kiribati</td>
 <td>KI</td>
 <td></td>
-<td></td>
+<td><strong>en_KI</strong>, en_US</td>
 <td></td>
 </tr>
 <tr>
