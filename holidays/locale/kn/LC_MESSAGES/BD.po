@@ -42,7 +42,7 @@ msgstr "ರಾಷ್ಟ್ರಪಿತ ಬಂಗಬಂಧು ಶೇಖ್ ಮು
 
 #. Independence Day.
 msgid "স্বাধীনতা দিবস"
-msgstr "ಸ್ವಾತಂತ್ರ್ಯ ದಿನ"
+msgstr "ಸ್ವಾತಂತ್ರ್ಯ ದಿನಾಚರಣೆ"
 
 #. Bengali New Year's Day.
 msgid "পহেলা বৈশাখ"
@@ -90,7 +90,7 @@ msgstr "ಶಬ್-ಎ-ಕದರ್"
 
 #. Jumu'atul-Wida.
 msgid "জুমাতুল বিদা"
-msgstr "ಜುಮಾತುಲ್ ವಿದಾ"
+msgstr "ಜುಮುಅತುಲ್-ವಿದಾ"
 
 #. Eid al-Fitr.
 msgid "ঈদুল ফিতর"
