@@ -1443,6 +1443,28 @@ class TestStandardMethods(TestCase):
         self.hb["2014-01-04"] = "Custom Holiday; Another Custom Holiday"
         self.assertEqual(self.hb["2014-01-04"], "Another Custom Holiday; Custom Holiday")
 
+    def test_setdefault(self):
+        day = date(2026, 1, 1)
+
+        # Lazy calendar: the year must be populated before the lookup.
+        lazy = US()
+        self.assertEqual(lazy.setdefault(day, "Fallback"), "New Year's Day")
+        self.assertEqual(lazy[day], "New Year's Day")
+        self.assertEqual(lazy.setdefault("2026-01-01", "Fallback"), "New Year's Day")
+
+        eager = US(years=2026)
+        self.assertEqual(eager.setdefault(day, "Fallback"), "New Year's Day")
+        self.assertEqual(eager[day], "New Year's Day")
+
+        # A date that is not a holiday receives the default (str keys are normalized).
+        self.assertEqual(lazy.setdefault("2026-01-02", "Custom"), "Custom")
+        self.assertEqual(lazy[date(2026, 1, 2)], "Custom")
+
+        # expand=False must not generate years.
+        no_expand = US(expand=False)
+        self.assertEqual(no_expand.setdefault(day, "Fallback"), "Fallback")
+        self.assertEqual(no_expand.years, set())
+
     def test_update(self):
         self.hb.update(
             {

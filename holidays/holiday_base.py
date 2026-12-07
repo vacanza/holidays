@@ -669,6 +669,30 @@ class HolidayBase(dict[date, str]):
 
         dict.__setitem__(self, self.__keytransform__(key), value)
 
+    def setdefault(self, key: DateLike, default: str | None = None) -> str | Any:  # type: ignore[override]
+        """Return the holiday name for a given date, adding `default` if it's not a holiday.
+
+        The key is normalized (and, with `expand=True`, its year is populated)
+        before the lookup, so the result doesn't depend on whether the year
+        has already been populated.
+
+        Args:
+            key:
+                The date expressed in one of the following types:
+
+                * `datetime.date`
+                * `datetime.datetime`
+                * `float` or `int` (Unix timestamp)
+                * `str` of any format recognized by `dateutil.parser.parse()`
+
+            default:
+                The holiday name to set if the date is not a holiday.
+
+        Returns:
+            The existing holiday name(s) for the date, otherwise `default`.
+        """
+        return dict.setdefault(self, self.__keytransform__(key), default)  # type: ignore[arg-type]
+
     def __setstate__(self, state: dict[str, Any]) -> None:
         """Restore the object's state after deserialization."""
         self.__dict__.update(state)
