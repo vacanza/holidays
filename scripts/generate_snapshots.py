@@ -120,7 +120,13 @@ class SnapshotGenerator:
             for code in codes:
                 entity = factory(code)
                 work_items.extend(
-                    (factory, code, subdiv, entity.supported_categories, snapshot_path)
+                    (
+                        factory,
+                        code,
+                        subdiv,
+                        entity._get_supported_categories(subdiv),
+                        snapshot_path,
+                    )
                     for subdiv in (None, *entity.subdivisions)
                 )
 

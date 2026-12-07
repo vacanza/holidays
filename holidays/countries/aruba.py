@@ -10,8 +10,10 @@
 #  Website: https://github.com/vacanza/holidays
 #  License: MIT (see LICENSE file)
 
+from holidays.constants import PUBLIC
 from holidays.groups import ChristianHolidays, InternationalHolidays
 from holidays.helpers import tr
+from holidays.holiday_base import _SubdivisionConfig
 from holidays.observed_holiday_base import (
     ObservedHolidayBase,
     MON_TO_NEXT_TUE,
@@ -20,33 +22,19 @@ from holidays.observed_holiday_base import (
 )
 
 
-class Aruba(ObservedHolidayBase, ChristianHolidays, InternationalHolidays):
-    """Aruba holidays.
+class _ArubaHolidays:
+    """Shared Aruba holiday rules and metadata."""
 
-    References:
-        * [AB 2013 no. 14](https://web.archive.org/web/20250212184919/https://cuatro.sim-cdn.nl/arubaoverheid2858bd/uploads/ab2013no.14_0.pdf?cb=WDbZKYCl)
-        * [Holidays List (English)]( https://web.archive.org/web/20230808172049/https://www.government.aw/information-public-services/hiring-people_47940/item/holidays_43823.html)
-        * [Holidays List (Dutch)](https://web.archive.org/web/20231208145916/https://www.overheid.aw/informatie-dienstverlening/ondernemen-en-werken-subthemas_46970/item/feestdagen_37375.html)
-        * [Holidays List (Papiamento)](https://web.archive.org/web/20231202011228/https://www.gobierno.aw/informacion-tocante-servicio/haci-negoshi-y-traha-sub-topics_47789/item/dia-di-fiesta_41242.html)
-        * [National Holidays & Celebrations](https://web.archive.org/web/20250210000132/https://www.visitaruba.com/about-aruba/national-holidays-and-celebrations/)
-        * <https://web.archive.org/web/20240619235841/https://www.arubatoday.com/we-celebrate-our-national-hero-betico-croes/>
-        * <https://web.archive.org/web/20240721173750/https://caribbeannewsglobal.com/carnival-monday-remains-a-festive-day-in-aruba/>
-        * <https://web.archive.org/web/20250426210119/https://www.aruba.com/us/calendar/national-anthem-and-flag-day>
-    """
+    _aruba_metadata: _SubdivisionConfig = {
+        "default_language": "pap_AW",
+        "supported_categories": (PUBLIC,),
+        "supported_languages": ("en_US", "nl", "pap_AW", "uk"),
+        # The Netherlands Antilles was established on December 15th, 1954.
+        "start_year": 1955,
+        "translation_domain": "AW",
+    }
 
-    country = "AW"
-    default_language = "pap_AW"
-    supported_languages = ("en_US", "nl", "pap_AW", "uk")
-    # The Netherlands Antilles was established on December 15th, 1954.
-    start_year = 1955
-
-    def __init__(self, *args, **kwargs):
-        ChristianHolidays.__init__(self)
-        InternationalHolidays.__init__(self)
-        kwargs.setdefault("observed_rule", SUN_TO_NEXT_MON)
-        super().__init__(*args, **kwargs)
-
-    def _populate_public_holidays(self):
+    def _populate_aruba_public_holidays(self):
         # Aña Nobo.
         # Status: In-Use.
 
@@ -148,6 +136,38 @@ class Aruba(ObservedHolidayBase, ChristianHolidays, InternationalHolidays):
 
         # Second Day of Christmas.
         self._add_christmas_day_two(tr("Di dos dia di Pasco di Nacemento"))
+
+
+class Aruba(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, _ArubaHolidays):
+    """Aruba holidays.
+
+    Can also be loaded as Netherlands (`NL`) subdivision `AW`.
+
+    References:
+        * [AB 2013 no. 14](https://web.archive.org/web/20250212184919/https://cuatro.sim-cdn.nl/arubaoverheid2858bd/uploads/ab2013no.14_0.pdf?cb=WDbZKYCl)
+        * [Holidays List (English)]( https://web.archive.org/web/20230808172049/https://www.government.aw/information-public-services/hiring-people_47940/item/holidays_43823.html)
+        * [Holidays List (Dutch)](https://web.archive.org/web/20231208145916/https://www.overheid.aw/informatie-dienstverlening/ondernemen-en-werken-subthemas_46970/item/feestdagen_37375.html)
+        * [Holidays List (Papiamento)](https://web.archive.org/web/20231202011228/https://www.gobierno.aw/informacion-tocante-servicio/haci-negoshi-y-traha-sub-topics_47789/item/dia-di-fiesta_41242.html)
+        * [National Holidays & Celebrations](https://web.archive.org/web/20250210000132/https://www.visitaruba.com/about-aruba/national-holidays-and-celebrations/)
+        * <https://web.archive.org/web/20240619235841/https://www.arubatoday.com/we-celebrate-our-national-hero-betico-croes/>
+        * <https://web.archive.org/web/20240721173750/https://caribbeannewsglobal.com/carnival-monday-remains-a-festive-day-in-aruba/>
+        * <https://web.archive.org/web/20250426210119/https://www.aruba.com/us/calendar/national-anthem-and-flag-day>
+    """
+
+    country = "AW"
+    default_language = _ArubaHolidays._aruba_metadata["default_language"]
+    supported_categories = _ArubaHolidays._aruba_metadata["supported_categories"]
+    supported_languages = _ArubaHolidays._aruba_metadata["supported_languages"]
+    start_year = _ArubaHolidays._aruba_metadata["start_year"]
+
+    def __init__(self, *args, **kwargs):
+        ChristianHolidays.__init__(self)
+        InternationalHolidays.__init__(self)
+        kwargs.setdefault("observed_rule", SUN_TO_NEXT_MON)
+        super().__init__(*args, **kwargs)
+
+    def _populate_public_holidays(self):
+        self._populate_aruba_public_holidays()
 
 
 class AW(Aruba):
