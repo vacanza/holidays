@@ -34,10 +34,9 @@ class PhilippineStockExchange(Philippines):
     References:
         * [Proclamation No. 1006/2025](https://archive.org/details/20250903-proc-1006-frm)
         * [Proclamation No. 1427/2026](https://archive.org/details/20260908-proc-1427)
-        * [PSE Memorandum CN-No. 2026-0034](https://documents.pse.com.ph/CircularOPSPDF/CN-2026-0034.pdf)
-        * [PSE Memorandum CN-No. 2026-0052](https://documents.pse.com.ph/CircularOPSPDF/CN-2026-0052.pdf)
-        * [PSE Memorandum CN-No. 2026-0059](https://documents.pse.com.ph/CircularOPSPDF/CN-2026-0059.pdf)
-        * [PSE Memorandum CN-No. 2021-0063](https://documents.pse.com.ph/CircularOPSPDF/CN-2021-0063.pdf)
+        * [PSE Memorandum CN-No. 2026-0034](https://web.archive.org/web/20261207052445/https://documents.pse.com.ph/CircularOPSPDF/CN-2026-0034.pdf)
+        * [PSE Memorandum CN-No. 2026-0052](https://web.archive.org/web/20261207052445/https://documents.pse.com.ph/CircularOPSPDF/CN-2026-0052.pdf)
+        * [PSE Memorandum CN-No. 2026-0059](https://web.archive.org/web/20261207052448/https://documents.pse.com.ph/CircularOPSPDF/CN-2026-0059.pdf)
     """
 
     country = None  # type: ignore[assignment]
@@ -65,16 +64,16 @@ class PhilippineStockExchangeStaticHolidays:
     """Philippine Stock Exchange special holidays.
 
     Trading suspension announcements:
-        * [PSE Memorandum CN-No. 2020-0002](https://documents.pse.com.ph/CircularOPSPDF/CN-2020-0002.pdf)
-        * [PSE Memorandum CN-No. 2020-0021](https://documents.pse.com.ph/CircularOPSPDF/CN-2020-0021.pdf)
-        * [PSE Memorandum CN-No. 2020-0025](https://documents.pse.com.ph/CircularOPSPDF/CN-2020-0025.pdf)
-        * [PSE Memorandum CN-No. 2020-0096](https://documents.pse.com.ph/CircularOPSPDF/CN-2020-0096.pdf)
-        * [PSE Memorandum CN-No. 2022-0002](https://documents.pse.com.ph/CircularOPSPDF/CN-2022-0002.pdf)
-        * [PSE Memorandum CN-No. 2022-0035](https://documents.pse.com.ph/CircularOPSPDF/CN-2022-0035.pdf)
-        * [PSE Memorandum CN-No. 2024-0038](https://documents.pse.com.ph/CircularOPSPDF/CN-2024-0038.pdf)
+        * [PSE Memorandum CN-No. 2020-0002](https://web.archive.org/web/20250616012124/https://documents.pse.com.ph/CircularOPSPDF/CN-2020-0002.pdf)
+        * [PSE Memorandum CN-No. 2020-0021](https://web.archive.org/web/20250614034313/https://documents.pse.com.ph/CircularOPSPDF/CN-2020-0021.pdf)
+        * [PSE Memorandum CN-No. 2020-0025](https://web.archive.org/web/20250614034301/https://documents.pse.com.ph/CircularOPSPDF/CN-2020-0025.pdf)
+        * [PSE Memorandum CN-No. 2020-0096](https://web.archive.org/web/20250614033415/https://documents.pse.com.ph/CircularOPSPDF/CN-2020-0096.pdf)
+        * [PSE Memorandum CN-No. 2022-0002](https://web.archive.org/web/20250614032428/https://documents.pse.com.ph/CircularOPSPDF/CN-2022-0002.pdf)
+        * [PSE Memorandum CN-No. 2022-0035](https://web.archive.org/web/20250614031552/https://documents.pse.com.ph/CircularOPSPDF/CN-2022-0035.pdf)
+        * [PSE Memorandum CN-No. 2024-0038](https://web.archive.org/web/20261207053358/https://documents.pse.com.ph/CircularOPSPDF/CN-2024-0038.pdf)
 
     Half-day trading announcements:
-        * [PSE Memorandum CN-No. 2021-0063](https://documents.pse.com.ph/CircularOPSPDF/CN-2021-0063.pdf)
+        * [PSE Memorandum CN-No. 2021-0063](https://web.archive.org/web/20251017142011/https://documents.pse.com.ph/CircularOPSPDF/CN-2021-0063.pdf)
     """
 
     # %s (markets close early).
