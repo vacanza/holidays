@@ -35,9 +35,20 @@ class TestPhilippineStockExchange(CommonFinancialTests, TestCase):
             "2022-09-26",
             "2024-07-24",
         )
+        # A suspension stays in its own year.
+        self.assertNoHolidayName("COVID-19 Trading Suspension", range(2021, self.end_year))
+        self.assertNoHolidayName("Taal Volcano Trading Suspension", range(2021, self.end_year))
+        self.assertNoHolidayName("Technical Halt Trading Suspension", range(2023, self.end_year))
+        # Trading resumed the next day on shortened hours.
+        self.assertNoHoliday("2020-03-19")
         self.assertHalfDayHoliday(
             "2021-12-24",
             "2021-12-31",
+        )
+        self.assertHalfDayHolidaysInYear(
+            2021,
+            ("2021-12-24", "Christmas Eve (markets close early)"),
+            ("2021-12-31", "Last Day of the Year (markets close early)"),
         )
 
     def test_covid_19_trading_suspension_l10n(self):
