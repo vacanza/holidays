@@ -109,11 +109,11 @@ msgstr "은행 휴무일"
 
 #. The Crown Prince marriage ceremony.
 msgid "結婚の儀"
-msgstr "결혼의 의"
+msgstr "황태자 결혼식"
 
 #. State Funeral of Emperor Shōwa.
 msgid "大喪の礼"
-msgstr "대상의 예"
+msgstr "쇼와 천황 장례식"
 
 #. Enthronement ceremony.
 msgid "即位礼正殿の儀"
