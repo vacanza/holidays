@@ -27,30 +27,68 @@ class TestMauritius(CommonCountryTests, TestCase):
         self.assertHolidayName("Public Holiday", "2019-07-29", "2019-09-09")
 
     def test_new_years_day(self):
-        self.assertHolidayName("New Year's Day", (f"{year}-01-01" for year in range(1988, 2050)))
+        name = "New Year's Day"
+        self.assertHolidayName(name, (f"{year}-01-01" for year in range(1988, 2050)))
+        obs_dts = (
+            "2034-01-02",
+            "2040-01-02",
+            "2045-01-02",
+        )
+        self.assertHolidayName(f"{name} (observed)", obs_dts)
 
     def test_day_after_new_years_day(self):
-        self.assertHolidayName(
-            "Day after New Year's Day", (f"{year}-01-02" for year in range(1988, 2050))
+        name = "Day after New Year's Day"
+        self.assertHolidayName(name, (f"{year}-01-02" for year in range(1988, 2050)))
+        obs_dts = (
+            "2028-01-03",
+            "2039-01-03",
         )
+        self.assertHolidayName(f"{name} (observed)", obs_dts)
+        self.assertNoNonObservedHoliday(obs_dts)
 
     def test_abolition_of_slavery_day(self):
-        self.assertHolidayName(
-            "Abolition of Slavery", (f"{year}-02-01" for year in range(1988, 2050))
+        name = "Abolition of Slavery"
+        self.assertHolidayName(name, (f"{year}-02-01" for year in range(1988, 2050)))
+        obs_dts = (
+            "2032-02-02",
+            "2037-02-02",
+            "2043-02-02",
         )
+        self.assertHolidayName(f"{name} (observed)", obs_dts)
+        self.assertNoNonObservedHoliday(obs_dts)
 
     def test_independence_and_republic_day(self):
-        self.assertHolidayName(
-            "Independence and Republic Day", (f"{year}-03-12" for year in range(1988, 2050))
+        name = "Independence and Republic Day"
+        self.assertHolidayName(name, (f"{year}-03-12" for year in range(1988, 2050)))
+        obs_dts = (
+            "2028-03-13",
+            "2034-03-13",
+            "2045-03-13",
         )
+        self.assertHolidayName(f"{name} (observed)", obs_dts)
+        self.assertNoNonObservedHoliday(obs_dts)
 
     def test_labour_day(self):
-        self.assertHolidayName("Labour Day", (f"{year}-05-01" for year in range(1988, 2050)))
+        name = "Labour Day"
+        self.assertHolidayName(name, (f"{year}-05-01" for year in range(1988, 2050)))
+        obs_dts = (
+            "2033-05-02",
+            "2039-05-02",
+            "2044-05-02",
+        )
+        self.assertHolidayName(f"{name} (observed)", obs_dts)
+        self.assertNoNonObservedHoliday(obs_dts)
 
     def test_assumption_day(self):
         name = "Assumption of the Blessed Virgin Mary"
         self.assertHolidayName(name, (f"{year}-08-15" for year in range(2016, 2050, 2)))
         self.assertNoHolidayName(name, range(1988, 2016), range(2017, 2050, 2))
+        obs_dts = (
+            "2032-08-16",
+            "2038-08-16",
+        )
+        self.assertHolidayName(f"{name} (observed)", obs_dts)
+        self.assertNoNonObservedHoliday(obs_dts)
 
     def test_all_saints_day(self):
         name = "All Saints' Day"
@@ -58,14 +96,33 @@ class TestMauritius(CommonCountryTests, TestCase):
             name, (f"{year}-11-01" for year in (*range(1988, 2016), *range(2017, 2050, 2)))
         )
         self.assertNoHolidayName(name, range(2016, 2050, 2))
+        obs_dts = (
+            "2037-11-02",
+            "2043-11-02",
+        )
+        self.assertHolidayName(f"{name} (observed)", obs_dts)
 
     def test_arrival_of_indentured_labourers_day(self):
-        self.assertHolidayName(
-            "Arrival of Indentured Labourers", (f"{year}-11-02" for year in range(1988, 2050))
+        name = "Arrival of Indentured Labourers"
+        self.assertHolidayName(name, (f"{year}-11-02" for year in range(1988, 2050)))
+        obs_dts = (
+            "2031-11-03",
+            "2036-11-03",
+            "2042-11-03",
         )
+        self.assertHolidayName(f"{name} (observed)", obs_dts)
+        self.assertNoNonObservedHoliday(obs_dts)
 
     def test_christmas_day(self):
-        self.assertHolidayName("Christmas Day", (f"{year}-12-25" for year in range(1988, 2050)))
+        name = "Christmas Day"
+        self.assertHolidayName(name, (f"{year}-12-25" for year in range(1988, 2050)))
+        obs_dts = (
+            "2033-12-26",
+            "2039-12-26",
+            "2044-12-26",
+        )
+        self.assertHolidayName(f"{name} (observed)", obs_dts)
+        self.assertNoNonObservedHoliday(obs_dts)
 
     def test_chinese_spring_festival(self):
         name = "Chinese Spring Festival"
@@ -78,6 +135,14 @@ class TestMauritius(CommonCountryTests, TestCase):
             "2025-01-29",
         )
         self.assertHolidayName(name, range(1988, 2050))
+        obs_dts = (
+            "2030-02-04",
+            "2034-02-20",
+            "2037-02-16",
+            "2040-02-13",
+        )
+        self.assertHolidayName(f"{name} (observed)", obs_dts)
+        self.assertNoNonObservedHoliday(obs_dts)
 
     def test_eid_al_fitr(self):
         name = "Eid-ul-Fitr"
@@ -90,6 +155,12 @@ class TestMauritius(CommonCountryTests, TestCase):
             "2025-04-01",
         )
         self.assertHolidayName(name, self.no_estimated_holidays, range(1988, 2050))
+        obs_dts = (
+            "2028-02-28",
+            "2035-12-03",
+        )
+        self.assertHolidayName(f"{name} (observed, estimated)", obs_dts)
+        self.assertNoNonObservedHoliday(obs_dts)
 
     def test_thaipusam(self):
         name = "Thaipoosam Cavadee"
@@ -102,6 +173,12 @@ class TestMauritius(CommonCountryTests, TestCase):
             "2025-02-11",
         )
         self.assertHolidayName(name, range(1988, 2050))
+        obs_dts = (
+            "2043-01-26",
+            "2046-01-22",
+        )
+        self.assertHolidayName(f"{name} (observed)", obs_dts)
+        self.assertNoNonObservedHoliday(obs_dts)
 
     def test_maha_shivaratri(self):
         name = "Maha Shivaratree"
@@ -114,6 +191,13 @@ class TestMauritius(CommonCountryTests, TestCase):
             "2025-02-26",
         )
         self.assertHolidayName(name, range(2001, 2036))
+        obs_dts = (
+            "2029-02-12",
+            "2033-02-28",
+        )
+        self.assertHolidayName(f"{name} (observed)", obs_dts)
+        self.assertNoNonObservedHoliday(obs_dts)
+        self.assertNoHoliday("2026-02-16")
 
     def test_ougadi(self):
         name = "Ougadi"
@@ -126,6 +210,10 @@ class TestMauritius(CommonCountryTests, TestCase):
             "2025-03-30",
         )
         self.assertHolidayName(name, range(2001, 2036))
+        obs_dts = ("2032-04-12",)
+        self.assertHolidayName(f"{name} (observed)", obs_dts)
+        self.assertNoNonObservedHoliday(obs_dts)
+        self.assertNoHoliday("2025-03-31")
 
     def test_ganesh_chaturthi(self):
         name = "Ganesh Chaturthi"
@@ -138,6 +226,12 @@ class TestMauritius(CommonCountryTests, TestCase):
             "2025-08-28",
         )
         self.assertHolidayName(name, range(2001, 2036))
+        obs_dts = (
+            "2030-09-02",
+            "2033-08-29",
+        )
+        self.assertHolidayName(f"{name} (observed)", obs_dts)
+        self.assertNoNonObservedHoliday(obs_dts)
 
     def test_diwali(self):
         name = "Divali"
@@ -150,33 +244,10 @@ class TestMauritius(CommonCountryTests, TestCase):
             "2025-10-20",
         )
         self.assertHolidayName(name, range(2001, 2036))
-
-    def test_observed(self):
-        obs_dts = (
-            "2026-11-09",
-            "2028-01-03",
-            "2028-02-28",
-            "2028-03-13",
-            "2029-02-12",
-            "2030-02-04",
-            "2030-09-02",
-            "2031-11-03",
-            "2032-02-02",
-            "2032-04-12",
-            "2032-08-16",
-            "2033-05-02",
-            "2033-12-26",
-            "2043-01-26",
-        )
-        self.assertHoliday(obs_dts)
+        obs_dts = ("2026-11-09",)
+        self.assertHolidayName(f"{name} (observed)", obs_dts)
         self.assertNoNonObservedHoliday(obs_dts)
-        self.assertHolidayName("Divali (observed)", "2026-11-09")
-        # Observed on a day that is already a public holiday.
-        self.assertHolidayName("New Year's Day (observed)", "2034-01-02")
-        self.assertHolidayName("All Saints' Day (observed)", "2037-11-02")
-        self.assertHolidayName("Eid-ul-Fitr (observed, estimated)", "2028-02-28")
-        # Sunday holidays before the 2026 amendment came into force are not observed.
-        self.assertNoHoliday("2023-11-13", "2025-03-31", "2026-02-16")
+        self.assertNoHoliday("2023-11-13")
 
     def test_2024(self):
         self.assertHolidaysInYear(
@@ -200,74 +271,59 @@ class TestMauritius(CommonCountryTests, TestCase):
 
     def test_l10n_default(self):
         self.assertLocalizedHolidays(
-            ("2028-01-01", "New Year's Day"),
-            ("2028-01-02", "Day after New Year's Day"),
-            ("2028-01-03", "Day after New Year's Day (observed)"),
-            ("2028-01-26", "Chinese Spring Festival"),
-            ("2028-02-01", "Abolition of Slavery"),
-            ("2028-02-09", "Thaipoosam Cavadee"),
-            ("2028-02-23", "Maha Shivaratree"),
-            ("2028-02-27", "Eid-ul-Fitr (estimated)"),
-            ("2028-02-28", "Eid-ul-Fitr (observed, estimated)"),
-            ("2028-03-12", "Independence and Republic Day"),
-            ("2028-03-13", "Independence and Republic Day (observed)"),
-            ("2028-03-27", "Ougadi"),
-            ("2028-05-01", "Labour Day"),
-            ("2028-08-15", "Assumption of the Blessed Virgin Mary"),
-            ("2028-08-23", "Ganesh Chaturthi"),
-            ("2028-10-17", "Divali"),
-            ("2028-11-02", "Arrival of Indentured Labourers"),
-            ("2028-12-25", "Christmas Day"),
+            ("2025-01-01", "New Year's Day"),
+            ("2025-01-02", "Day after New Year's Day"),
+            ("2025-01-29", "Chinese Spring Festival"),
+            ("2025-02-01", "Abolition of Slavery"),
+            ("2025-02-11", "Thaipoosam Cavadee"),
+            ("2025-02-26", "Maha Shivaratree"),
+            ("2025-03-12", "Independence and Republic Day"),
+            ("2025-03-30", "Ougadi"),
+            ("2025-04-01", "Eid-ul-Fitr"),
+            ("2025-05-01", "Labour Day"),
+            ("2025-08-28", "Ganesh Chaturthi"),
+            ("2025-10-20", "Divali"),
+            ("2025-11-01", "All Saints' Day"),
+            ("2025-11-02", "Arrival of Indentured Labourers"),
+            ("2025-12-25", "Christmas Day"),
         )
 
     def test_l10n_en_us(self):
         self.assertLocalizedHolidays(
             "en_US",
-            ("2028-01-01", "New Year's Day"),
-            ("2028-01-02", "Day after New Year's Day"),
-            ("2028-01-03", "Day after New Year's Day (observed)"),
-            ("2028-01-26", "Chinese Spring Festival"),
-            ("2028-02-01", "Abolition of Slavery"),
-            ("2028-02-09", "Thaipusam"),
-            ("2028-02-23", "Maha Shivaratri"),
-            ("2028-02-27", "Eid al-Fitr (estimated)"),
-            ("2028-02-28", "Eid al-Fitr (observed, estimated)"),
-            ("2028-03-12", "Independence and Republic Day"),
-            ("2028-03-13", "Independence and Republic Day (observed)"),
-            ("2028-03-27", "Ugadi"),
-            ("2028-05-01", "Labor Day"),
-            ("2028-08-15", "Assumption Day"),
-            ("2028-08-23", "Ganesh Chaturthi"),
-            ("2028-10-17", "Diwali"),
-            ("2028-11-02", "Arrival of Indentured Laborers"),
-            ("2028-12-25", "Christmas Day"),
-        )
-        # All Saints' Day is only observed in odd years.
-        self.assertEqual(
-            Mauritius(years=2027, language="en_US").get("2027-11-01"), "All Saints' Day"
+            ("2025-01-01", "New Year's Day"),
+            ("2025-01-02", "Day after New Year's Day"),
+            ("2025-01-29", "Chinese Spring Festival"),
+            ("2025-02-01", "Abolition of Slavery"),
+            ("2025-02-11", "Thaipusam"),
+            ("2025-02-26", "Maha Shivaratri"),
+            ("2025-03-12", "Independence and Republic Day"),
+            ("2025-03-30", "Ugadi"),
+            ("2025-04-01", "Eid al-Fitr"),
+            ("2025-05-01", "Labor Day"),
+            ("2025-08-28", "Ganesh Chaturthi"),
+            ("2025-10-20", "Diwali"),
+            ("2025-11-01", "All Saints' Day"),
+            ("2025-11-02", "Arrival of Indentured Laborers"),
+            ("2025-12-25", "Christmas Day"),
         )
 
     def test_l10n_hi(self):
         self.assertLocalizedHolidays(
             "hi",
-            ("2028-01-01", "नए साल का दिन"),
-            ("2028-01-02", "नए साल के बाद का दिन"),
-            ("2028-01-03", "नए साल के बाद का दिन (मनाया गया)"),
-            ("2028-01-26", "चीनी वसंत उत्सव"),
-            ("2028-02-01", "दास प्रथा उन्मूलन दिवस"),
-            ("2028-02-09", "थाईपूसम कावड़ी"),
-            ("2028-02-23", "महाशिवरात्रि"),
-            ("2028-02-27", "ईद-उल-फितर (अनुमानित)"),
-            ("2028-02-28", "ईद-उल-फितर (मनाया गया, अनुमानित)"),
-            ("2028-03-12", "स्वतंत्रता और गणतंत्र दिवस"),
-            ("2028-03-13", "स्वतंत्रता और गणतंत्र दिवस (मनाया गया)"),
-            ("2028-03-27", "उगादि"),
-            ("2028-05-01", "मजदूर दिवस"),
-            ("2028-08-15", "धन्य कुँवारी मरियम का स्वर्गारोहण"),
-            ("2028-08-23", "गणेश चतुर्थी"),
-            ("2028-10-17", "दिवाली"),
-            ("2028-11-02", "गिरमिटिया मजदूरों का आगमन"),
-            ("2028-12-25", "क्रिसमस डे"),
+            ("2025-01-01", "नए साल का दिन"),
+            ("2025-01-02", "नए साल के बाद का दिन"),
+            ("2025-01-29", "चीनी वसंत उत्सव"),
+            ("2025-02-01", "दास प्रथा उन्मूलन दिवस"),
+            ("2025-02-11", "थाईपूसम कावड़ी"),
+            ("2025-02-26", "महाशिवरात्रि"),
+            ("2025-03-12", "स्वतंत्रता और गणतंत्र दिवस"),
+            ("2025-03-30", "उगादि"),
+            ("2025-04-01", "ईद-उल-फितर"),
+            ("2025-05-01", "मजदूर दिवस"),
+            ("2025-08-28", "गणेश चतुर्थी"),
+            ("2025-10-20", "दिवाली"),
+            ("2025-11-01", "सर्व संत दिवस"),
+            ("2025-11-02", "गिरमिटिया मजदूरों का आगमन"),
+            ("2025-12-25", "क्रिसमस डे"),
         )
-        # All Saints' Day is only observed in odd years.
-        self.assertEqual(Mauritius(years=2027, language="hi").get("2027-11-01"), "सर्व संत दिवस")
