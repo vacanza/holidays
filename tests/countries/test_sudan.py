@@ -22,9 +22,7 @@ class TestSudan(CommonCountryTests, TestCase):
         super().setUpClass(Sudan)
 
     def test_independence_day(self):
-        self.assertHolidayName(
-            "عيد الاستقلال", (f"{year}-01-01" for year in range(self.start_year, self.end_year))
-        )
+        self.assertHolidayName("عيد الاستقلال", (f"{year}-01-01" for year in self.full_range))
 
     def test_coptic_christmas(self):
         name = "عيد الميلاد المجيد"
@@ -52,7 +50,6 @@ class TestSudan(CommonCountryTests, TestCase):
         name = "عيد الفصح القبطي"
         self.assertHolidayName(
             name,
-            "2019-04-28",
             "2020-04-19",
             "2021-05-02",
             "2022-04-24",
@@ -74,7 +71,7 @@ class TestSudan(CommonCountryTests, TestCase):
             "2024-07-07",
             "2025-06-26",
         )
-        self.assertIslamicNoEstimatedHolidayName(name, range(self.start_year, self.end_year))
+        self.assertIslamicNoEstimatedHolidayName(name, self.full_range)
 
     def test_prophets_birthday(self):
         name = "المولد النبوي الشريف"
@@ -87,7 +84,7 @@ class TestSudan(CommonCountryTests, TestCase):
             "2024-09-15",
             "2025-09-04",
         )
-        self.assertIslamicNoEstimatedHolidayName(name, range(self.start_year, self.end_year))
+        self.assertIslamicNoEstimatedHolidayName(name, self.full_range)
 
     def test_eid_al_fitr(self):
         name = "عيد الفطر المبارك"
@@ -100,13 +97,14 @@ class TestSudan(CommonCountryTests, TestCase):
             "2024-04-10",
             "2025-03-30",
         )
-        self.assertIslamicNoEstimatedHolidayName(name, range(self.start_year, self.end_year))
         self.assertIslamicNoEstimatedHolidayNameCount(
             name, 3, set(range(self.start_year, 2020)) - {2000}
         )
         self.assertIslamicNoEstimatedHolidayNameCount(
             name, 4, set(range(2020, self.end_year)) - {2033}
         )
+        self.assertIslamicNoEstimatedHolidayNameCount(name, 6, 2000)
+        self.assertIslamicNoEstimatedHolidayNameCount(name, 8, 2033)
 
     def test_eid_al_adha(self):
         name = "عيد الأضحى المبارك"
@@ -119,10 +117,12 @@ class TestSudan(CommonCountryTests, TestCase):
             "2024-06-16",
             "2025-06-06",
         )
-        self.assertIslamicNoEstimatedHolidayName(name, range(self.start_year, self.end_year))
         self.assertIslamicNoEstimatedHolidayNameCount(
-            name, 5, set(range(self.start_year, self.end_year)) - {2006, 2007, 2039}
+            name, 5, set(self.full_range) - {2006, 2007, 2039}
         )
+        self.assertIslamicNoEstimatedHolidayNameCount(name, 7, 2006)
+        self.assertIslamicNoEstimatedHolidayNameCount(name, 8, 2007)
+        self.assertIslamicNoEstimatedHolidayNameCount(name, 10, 2039)
 
     def test_weekend(self):
         for dt in (
@@ -180,4 +180,24 @@ class TestSudan(CommonCountryTests, TestCase):
             ("2022-07-30", "Islamic New Year"),
             ("2022-10-08", "Prophet's Birthday"),
             ("2022-12-25", "Christmas Day"),
+        )
+
+    def test_l10n_hi(self):
+        self.assertLocalizedHolidays(
+            "hi",
+            ("2022-01-01", "स्वतंत्रता दिवस"),
+            ("2022-01-07", "कॉप्टिक क्रिसमस"),
+            ("2022-04-24", "कॉप्टिक ईस्टर"),
+            ("2022-05-01", "ईद-उल-फितर"),
+            ("2022-05-02", "ईद-उल-फितर"),
+            ("2022-05-03", "ईद-उल-फितर"),
+            ("2022-05-04", "ईद-उल-फितर"),
+            ("2022-07-09", "ईद-उल-ज़ुहा"),
+            ("2022-07-10", "ईद-उल-ज़ुहा"),
+            ("2022-07-11", "ईद-उल-ज़ुहा"),
+            ("2022-07-12", "ईद-उल-ज़ुहा"),
+            ("2022-07-13", "ईद-उल-ज़ुहा"),
+            ("2022-07-30", "इस्लामी नव वर्ष"),
+            ("2022-10-08", "मिलाद-उन-नबी"),
+            ("2022-12-25", "क्रिसमस"),
         )

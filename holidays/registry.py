@@ -15,6 +15,7 @@ from collections.abc import Iterable
 from threading import RLock
 from typing import Any
 
+from holidays.helpers import _load_lazily
 from holidays.holiday_base import HolidayBase
 
 RegistryDict = dict[str, tuple[str, ...]]
@@ -294,20 +295,40 @@ FINANCIAL: RegistryDict = {
     "bombay_stock_exchange": ("BombayStockExchange", "XBOM", "BSE"),
     "borsa_istanbul": ("BorsaIstanbul", "XIST", "BIST"),
     "brasil_bolsa_balcao": ("BrasilBolsaBalcao", "BVMF", "B3"),
+    "budapest_stock_exchange": ("BudapestStockExchange", "XBUD", "BET"),
     "chicago_mercantile_exchange": ("ChicagoMercantileExchange", "XCME", "CME"),
+    "dubai_financial_market": ("DubaiFinancialMarket", "XDFM", "DFM"),
+    "euronext": (
+        "Euronext",
+        "ENX",
+        "XAMS",
+        "XATH",
+        "XBRU",
+        "XDUB",
+        "XLIS",
+        "XMIL",
+        "XOSL",
+        "XPAR",
+    ),
     "european_central_bank": ("EuropeanCentralBank", "XECB", "ECB", "TAR"),
+    "federal_reserve": ("FederalReserve", "XFED", "FED", "USNY"),
     "germany_exchange": ("GermanyStockExchange", "XETR", "XFRA"),
     "hong_kong_stock_exchange": ("HongKongStockExchange", "XHKG", "HKEX", "SEHK"),
     "ice_futures_europe": ("IceFuturesEurope", "IFEU", "ICEFuturesEurope"),
+    "indonesia_stock_exchange": ("IndonesiaStockExchange", "XIDX", "IDX"),
     "japan_exchange": ("JapanExchange", "XJPX", "JPX", "TSE", "OSE"),
     "johannesburg_stock_exchange": ("JohannesburgStockExchange", "XJSE", "JSE"),
     "korea_exchange": ("KoreaExchange", "XKRX", "KRX"),
     "london_stock_exchange": ("LondonStockExchange", "XLON", "LSE"),
     "nasdaq": ("NASDAQ", "XNAS"),
+    "nasdaq_copenhagen": ("NasdaqCopenhagen", "XCSE"),
+    "nasdaq_stockholm": ("NasdaqStockholm", "XSTO"),
     "national_stock_exchange_of_india": ("NationalStockExchangeOfIndia", "XNSE", "NSE"),
     "new_zealand_exchange": ("NewZealandExchange", "XNZE", "NZX"),
     "ny_stock_exchange": ("NewYorkStockExchange", "XNYS", "NYSE"),
     "pakistan_stock_exchange": ("PakistanStockExchange", "XKAR", "PSX"),
+    "prague_stock_exchange": ("PragueStockExchange", "XPRA", "BCPP"),
+    "qatar_stock_exchange": ("QatarStockExchange", "DSMD", "QSE"),
     "saudi_exchange": ("SaudiExchange", "XSAU"),
     "shanghai_stock_exchange": ("ShanghaiStockExchange", "XSHG", "SSE"),
     "shenzhen_stock_exchange": ("ShenzhenStockExchange", "XSHE", "SZSE"),
@@ -317,7 +338,9 @@ FINANCIAL: RegistryDict = {
     "stock_exchange_of_thailand": ("StockExchangeOfThailand", "XBKK", "SET"),
     "taiwan_stock_exchange": ("TaiwanStockExchange", "XTAI", "TWSE"),
     "toronto_stock_exchange": ("TorontoStockExchange", "XTSE", "TSX"),
+    "vienna_stock_exchange": ("ViennaStockExchange", "XWBO", "WBAG"),
     "warsaw_stock_exchange": ("WarsawStockExchange", "XWAR", "GPW"),
+    "zagreb_stock_exchange": ("ZagrebStockExchange", "XZAG", "ZSE"),
 }
 
 # A re-entrant lock. Once a thread has acquired a re-entrant lock,
@@ -428,3 +451,12 @@ class EntityLoader:
                     for entity in entities
                 }
             )
+
+    @staticmethod
+    def load_package(prefix: str, scope: dict) -> None:
+        """Set up lazy loading (PEP 562) for a country or financial package.
+
+        An entity module is imported on first access only, so loading a single
+        country or market doesn't import all of them.
+        """
+        _load_lazily(scope, COUNTRIES if prefix == "countries" else FINANCIAL, IMPORT_LOCK)

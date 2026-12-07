@@ -118,6 +118,24 @@ class TestSingaporeExchange(CommonFinancialTests, TestCase):
             ("2024-12-31", "New Year's Eve (markets close at 12:00 p.m. SGT)"),
         )
 
+    def test_l10n_ms(self):
+        self.assertLocalizedHolidays(
+            "ms",
+            ("2024-01-01", "Hari Tahun Baru"),
+            ("2024-02-09", "Malam Tahun Baru Cina (pasaran ditutup pada 12:00 tengah hari SGT)"),
+            ("2024-02-12", "Tahun Baru Cina"),
+            ("2024-03-29", "Jumaat Agung"),
+            ("2024-04-10", "Hari Raya Puasa"),
+            ("2024-05-01", "Hari Buruh"),
+            ("2024-05-22", "Hari Vesak"),
+            ("2024-06-17", "Hari Raya Haji"),
+            ("2024-08-09", "Hari Kebangsaan"),
+            ("2024-10-31", "Hari Deepavali"),
+            ("2024-12-24", "Malam Krismas (pasaran ditutup pada 12:00 tengah hari SGT)"),
+            ("2024-12-25", "Hari Krismas"),
+            ("2024-12-31", "Malam Tahun Baru (pasaran ditutup pada 12:00 tengah hari SGT)"),
+        )
+
     def test_l10n_th(self):
         self.assertLocalizedHolidays(
             "th",
@@ -134,4 +152,22 @@ class TestSingaporeExchange(CommonFinancialTests, TestCase):
             ("2024-12-24", "วันคริสต์มาสอีฟ (ตลาดปิดเวลา 12:00 น. SGT)"),
             ("2024-12-25", "วันคริสต์มาส"),
             ("2024-12-31", "วันสิ้นปี (ตลาดปิดเวลา 12:00 น. SGT)"),
+        )
+
+    def test_l10n_zh_cn(self):
+        self.assertLocalizedHolidays(
+            "zh_CN",
+            ("2024-01-01", "元旦"),
+            ("2024-02-09", "农历除夕（新加坡时间中午12:00休市）"),
+            ("2024-02-12", "农历新年"),
+            ("2024-03-29", "耶稣受难日"),
+            ("2024-04-10", "开斋节"),
+            ("2024-05-01", "劳动节"),
+            ("2024-05-22", "卫塞节"),
+            ("2024-06-17", "哈芝节"),
+            ("2024-08-09", "国庆日"),
+            ("2024-10-31", "屠妖节"),
+            ("2024-12-24", "圣诞节前夕（新加坡时间中午12:00休市）"),
+            ("2024-12-25", "圣诞节"),
+            ("2024-12-31", "新年前夕（新加坡时间中午12:00休市）"),
         )

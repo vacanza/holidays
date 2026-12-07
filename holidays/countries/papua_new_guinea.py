@@ -12,6 +12,7 @@
 
 from holidays.calendars.gregorian import JAN, FEB, MAR, APR, JUN, SEP, NOV
 from holidays.groups import ChristianHolidays, InternationalHolidays, StaticHolidays
+from holidays.helpers import tr
 from holidays.observed_holiday_base import ObservedHolidayBase, SUN_TO_NEXT_MON, SUN_TO_NEXT_TUE
 
 
@@ -33,6 +34,9 @@ class PapuaNewGuinea(
         * [2021](https://web.archive.org/web/20240625200332/https://publicholidays.asia/wp-content/uploads/2020/12/PNG_PublicHolidays_2021.pdf)
         * [2022](https://web.archive.org/web/20230530042019/https://publicholidays.asia/wp-content/uploads/2022/01/PNG_PublicHolidays_2022.pdf)
         * [2023](https://web.archive.org/web/20240413053729/https://publicholidays.asia/wp-content/uploads/2022/12/PNG_PublicHolidays_2023.pdf)
+        * [2024](https://web.archive.org/web/20240926231035/https://www.businessadvantagepng.com/papua-new-guinea-public-holidays/)
+        * [2025](https://web.archive.org/web/20251119043637/https://www.businessadvantagepng.com/papua-new-guinea-public-holidays/)
+        * [2026](https://web.archive.org/web/20260609210339/https://www.businessadvantagepng.com/papua-new-guinea-public-holidays/)
 
     Should a holiday listed, other than the Christmas Day, fall on a Sunday the next Monday
     shall, unless the Head of State, acting on advice, declares otherwise, be observed as a
@@ -40,12 +44,18 @@ class PapuaNewGuinea(
 
     When Christmas Day falls on a Sunday, the following Tuesday shall also be observed as a
     public holiday.
+
+    Easter Saturday was not gazetted as a Public Holiday in 2024.
+    While Easter Sunday itself is not listed, this is de facto always a day-off.
     """
 
     country = "PG"
-    observed_label = "%s (observed)"
+    default_language = "en_PG"
+    # %s (observed).
+    observed_label = tr("%s (observed)")
     # Public Holidays Law 1953 (No. 38 of 1953).
     start_year = 1953
+    supported_languages = ("en_PG", "en_US")
 
     def __init__(self, *args, **kwargs):
         ChristianHolidays.__init__(self)
@@ -55,72 +65,49 @@ class PapuaNewGuinea(
         super().__init__(*args, **kwargs)
 
     def _populate_public_holidays(self):
-        # Section 1: Public Holidays.
-        # - Easter Saturday is currently not gazetted as a Public Holiday in 2024.
-        # - While Easter Sunday itself is not listed, this is de facto always a day-off.
-
         # New Year's Day.
-        self._add_observed(self._add_new_years_day("New Year's Day"))
-
-        # Good Friday.
-        self._add_good_friday("Good Friday")
-
-        if self._year <= 2023:
-            # Easter Saturday.
-            self._add_holy_saturday("Easter Saturday")
-
-        # Easter Sunday.
-        self._add_easter_sunday("Easter Sunday")
-
-        # Easter Monday.
-        self._add_easter_monday("Easter Monday")
-
-        # Papua New Guinea Remembrance Day.
-        self._add_observed(self._add_holiday_jul_23("Papua New Guinea Remembrance Day"))
-
-        # Christmas Day.
-        self._add_observed(self._add_christmas_day("Christmas Day"), rule=SUN_TO_NEXT_TUE)
-
-        # Boxing Day.
-        self._add_observed(self._add_christmas_day_two("Boxing Day"))
-
-        # Section 2: Independence Day or Days.
-
-        # Independence Day
-        # Commemorates the attainment of Independent Sovereign Statehood on Sep 16, 1975.
-
-        if self._year >= 1975:
-            # Independence Day.
-            self._add_observed(self._add_holiday_sep_16("Independence Day"))
-
-        # Section 3: Anniversary of Birthday of the Queen/King.
-        # In Papua New Guinea, it is usually celebrated on the second Monday of June every year.
-        # From 2023, the date changed to Jun 17 (Special Observed for 2023 on Jun 16).
-
-        if self._year <= 2022:
-            # Queen's Birthday.
-            self._add_holiday_2nd_mon_of_jun("Queen's Birthday")
-        else:
-            # King's Birthday.
-            self._add_holiday_jun_17("King's Birthday")
-
-        # Section 5: Additional Public Holidays.
-
-        # Grand Chief Sir Michael Somare Remembrance Day.
-        # First observed on Feb 26, 2022.
-        # As of 2024, all previous observances so far are done on an ad hoc basis.
+        self._add_observed(self._add_new_years_day(tr("New Year's Day")))
 
         if self._year >= 2022:
             # Grand Chief Sir Michael Somare Remembrance Day.
-            self._add_holiday_feb_26("Grand Chief Sir Michael Somare Remembrance Day")
+            self._add_holiday_feb_26(tr("Grand Chief Sir Michael Somare Remembrance Day"))
 
-        # National Repentance Day.
-        # Enacted Aug 15, 2011, celebrated by "prayer ceremonies" across the country.
-        # First observed on Aug 26, 2011, held annually since then on that date.
+        # Good Friday.
+        self._add_good_friday(tr("Good Friday"))
+
+        if self._year != 2024:
+            # Easter Saturday.
+            self._add_holy_saturday(tr("Easter Saturday"))
+
+        # Easter Sunday.
+        self._add_easter_sunday(tr("Easter Sunday"))
+
+        # Easter Monday.
+        self._add_easter_monday(tr("Easter Monday"))
+
+        if self._year <= 2022:
+            # Queen's Birthday.
+            self._add_holiday_2nd_mon_of_jun(tr("Queen's Birthday"))
+        else:
+            # King's Birthday.
+            self._add_holiday_jun_17(tr("King's Birthday"))
+
+        # Papua New Guinea Remembrance Day.
+        self._add_observed(self._add_holiday_jul_23(tr("Papua New Guinea Remembrance Day")))
 
         if self._year >= 2011:
-            # The National Repentance Day.
-            self._add_observed(self._add_holiday_aug_26("National Repentance Day"))
+            # National Repentance Day.
+            self._add_observed(self._add_holiday_aug_26(tr("National Repentance Day")))
+
+        if self._year >= 1975:
+            # Independence Day.
+            self._add_observed(self._add_holiday_sep_16(tr("Independence Day")))
+
+        # Christmas Day.
+        self._add_observed(self._add_christmas_day(tr("Christmas Day")), rule=SUN_TO_NEXT_TUE)
+
+        # Boxing Day.
+        self._add_observed(self._add_christmas_day_two(tr("Boxing Day")))
 
 
 class PG(PapuaNewGuinea):
@@ -140,40 +127,44 @@ class PapuaNewGuineaStaticHolidays:
         * [2021 Sir Michael Somare's Day of Mourning](https://web.archive.org/web/20241207121149/https://pnghausbung.com/2-weeks-mourning-period-for-late-sir-micheal-to-start-with-public-holiday-on-monday-pm/)
         * [2022 QE2's Funeral](https://web.archive.org/web/20220914111729/https://www.thenational.com.pg/column-1-553/)
         * [2023 Sir Rabbie Namaliu's Funeral](https://web.archive.org/web/20241109201443/https://pnghausbung.com/breaking-public-holiday-tomorrow-in-respect-of-late-sir-rabbies-state-funeral/)
-
-    Nov 15, 2018 is an APEC Holiday too, but for Port Moresby-only:
-    <https://web.archive.org/web/20250120182905/https://www.businessadvantagepng.com/public-holidays-declared-in-port-moresby-due-to-apec-summit-says-ceo/>
-
-    Starting from 2021 afterwards all state funerals are given special public holidays, though only
-    some are day-off nationwide.
+        * [2025 Independence Day Celebrations](https://web.archive.org/web/20261123120718/https://thepngbulletin.com/news/public-servants-pay-date-brought-forward-ahead-of-independence-golden-jubilee/)
     """
 
     # National Day of Mourning for Sir Michael Somare.
-    sir_michael_somare_mourning_day = "National Day of Mourning for Sir Michael Somare"
+    sir_michael_somare_mourning_day = tr("National Day of Mourning for Sir Michael Somare")
 
-    # Grand Chief Sir Michael Somare Remembrance Day
-    sir_michael_somare_remembrance_day = "Grand Chief Sir Michael Somare Remembrance Day"
+    # Grand Chief Sir Michael Somare Remembrance Day.
+    sir_michael_somare_remembrance_day = tr("Grand Chief Sir Michael Somare Remembrance Day")
+
+    # Independence Day Celebrations.
+    independence_day_celebrations = tr("Independence Day Celebrations")
 
     special_public_holidays = {
         # APEC Leaders' Summit Public Holiday.
-        2018: (NOV, 16, "APEC Leaders' Summit Public Holiday"),
+        2018: (NOV, 16, tr("APEC Leaders' Summit Public Holiday")),
         2021: (
             # State Funeral of Sir Mekere Morauta.
-            (JAN, 8, "State Funeral of Sir Mekere Morauta"),
+            (JAN, 8, tr("State Funeral of Sir Mekere Morauta")),
             (MAR, 1, sir_michael_somare_mourning_day),
             (MAR, 12, sir_michael_somare_mourning_day),
         ),
         # State Funeral of Queen Elizabeth II.
-        2022: (SEP, 19, "State Funeral of Queen Elizabeth II"),
+        2022: (SEP, 19, tr("State Funeral of Queen Elizabeth II")),
         # State Funeral of Sir Rabbie Namaliu.
-        2023: (APR, 18, "State Funeral of Sir Rabbie Namaliu"),
+        2023: (APR, 18, tr("State Funeral of Sir Rabbie Namaliu")),
+        2025: (
+            (SEP, 15, independence_day_celebrations),
+            (SEP, 17, independence_day_celebrations),
+        ),
     }
 
     special_public_holidays_observed = {
         2022: (FEB, 28, sir_michael_somare_remembrance_day),
         2023: (
             (FEB, 24, sir_michael_somare_remembrance_day),
-            (JUN, 16, "King's Birthday"),
-            (SEP, 15, "Independence Day"),
+            # King's Birthday.
+            (JUN, 16, tr("King's Birthday")),
+            # Independence Day.
+            (SEP, 15, tr("Independence Day")),
         ),
     }

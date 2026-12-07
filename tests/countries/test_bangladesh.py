@@ -59,6 +59,11 @@ class TestBangladesh(CommonCountryTests, TestCase):
         self.assertHolidayName(name, (f"{year}-08-15" for year in range(self.start_year, 2025)))
         self.assertNoHolidayName(name, range(2025, self.end_year))
 
+    def test_national_revolution_and_solidarity_day(self):
+        name = "জাতীয় বিপ্লব ও সংহতি দিবস"
+        self.assertHolidayName(name, (f"{year}-11-07" for year in range(2026, self.end_year)))
+        self.assertNoHolidayName(name, range(self.start_year, 2026))
+
     def test_victory_day(self):
         self.assertHolidayName("বিজয় দিবস", (f"{year}-12-16" for year in self.full_range))
 
@@ -283,4 +288,32 @@ class TestBangladesh(CommonCountryTests, TestCase):
             ("2024-09-16", "Prophet's Birthday"),
             ("2024-12-16", "Victory Day"),
             ("2024-12-25", "Christmas Day"),
+        )
+
+    def test_l10n_ur_pk(self):
+        self.assertLocalizedHolidays(
+            "ur_PK",
+            ("2024-01-07", "عام تعطیل"),
+            ("2024-02-21", "شہداء کا دن اور مادری زبانوں کا عالمی دن"),
+            ("2024-02-26", "شب برات"),
+            ("2024-03-17", "شیخ مجیب الرحمن کا یوم پیدائش"),
+            ("2024-03-26", "یوم آزادی"),
+            ("2024-04-05", "جمعۃ الوداع"),
+            ("2024-04-07", "شب قدر"),
+            ("2024-04-10", "عید الفطر"),
+            ("2024-04-11", "عید الفطر"),
+            ("2024-04-12", "عید الفطر"),
+            ("2024-04-14", "بنگالی نئے سال کا دن"),
+            ("2024-05-01", "یوم مئی"),
+            ("2024-06-17", "عید الاضحی"),
+            ("2024-06-18", "عید الاضحی"),
+            ("2024-06-19", "عید الاضحی"),
+            ("2024-07-17", "عاشورہ"),
+            ("2024-08-05", "عام تعطیل"),
+            ("2024-08-06", "عام تعطیل"),
+            ("2024-08-07", "عام تعطیل"),
+            ("2024-08-15", "قومی یوم سوگ"),
+            ("2024-09-16", "عید میلاد النبی"),
+            ("2024-12-16", "یوم فتح"),
+            ("2024-12-25", "کرسمس کا دن"),
         )

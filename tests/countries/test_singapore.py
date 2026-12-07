@@ -217,6 +217,8 @@ class TestSingapore(CommonCountryTests, TestCase):
         name = "Deepavali"
         self.assertHolidayName(
             name,
+            "2003-10-24",
+            "2009-10-17",
             "2020-11-14",
             "2021-11-04",
             "2022-10-24",
@@ -225,7 +227,6 @@ class TestSingapore(CommonCountryTests, TestCase):
             "2025-10-20",
         )
         obs_dts = (
-            "2009-11-16",
             "2019-10-28",
             "2023-11-13",
             "2026-11-09",
@@ -450,6 +451,26 @@ class TestSingapore(CommonCountryTests, TestCase):
             ("2023-12-25", "Christmas Day"),
         )
 
+    def test_l10n_ms(self):
+        self.assertLocalizedHolidays(
+            "ms",
+            ("2023-01-01", "Hari Tahun Baru"),
+            ("2023-01-02", "Hari Tahun Baru (sebagai ganti)"),
+            ("2023-01-22", "Tahun Baru Cina"),
+            ("2023-01-23", "Tahun Baru Cina"),
+            ("2023-01-24", "Tahun Baru Cina (sebagai ganti)"),
+            ("2023-04-07", "Jumaat Agung"),
+            ("2023-04-22", "Hari Raya Puasa"),
+            ("2023-05-01", "Hari Buruh"),
+            ("2023-06-02", "Hari Vesak"),
+            ("2023-06-29", "Hari Raya Haji"),
+            ("2023-08-09", "Hari Kebangsaan"),
+            ("2023-09-01", "Hari Mengundi"),
+            ("2023-11-12", "Hari Deepavali"),
+            ("2023-11-13", "Hari Deepavali (sebagai ganti)"),
+            ("2023-12-25", "Hari Krismas"),
+        )
+
     def test_l10n_th(self):
         self.assertLocalizedHolidays(
             "th",
@@ -468,4 +489,24 @@ class TestSingapore(CommonCountryTests, TestCase):
             ("2023-11-12", "วันดีปาวลี"),
             ("2023-11-13", "ชดเชยวันดีปาวลี"),
             ("2023-12-25", "วันคริสต์มาส"),
+        )
+
+    def test_l10n_zh_cn(self):
+        self.assertLocalizedHolidays(
+            "zh_CN",
+            ("2023-01-01", "元旦"),
+            ("2023-01-02", "元旦（补假）"),
+            ("2023-01-22", "农历新年"),
+            ("2023-01-23", "农历新年"),
+            ("2023-01-24", "农历新年（补假）"),
+            ("2023-04-07", "耶稣受难日"),
+            ("2023-04-22", "开斋节"),
+            ("2023-05-01", "劳动节"),
+            ("2023-06-02", "卫塞节"),
+            ("2023-06-29", "哈芝节"),
+            ("2023-08-09", "国庆日"),
+            ("2023-09-01", "投票日"),
+            ("2023-11-12", "屠妖节"),
+            ("2023-11-13", "屠妖节（补假）"),
+            ("2023-12-25", "圣诞节"),
         )

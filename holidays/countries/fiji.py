@@ -11,14 +11,16 @@
 #  License: MIT (see LICENSE file)
 
 from holidays.calendars import _CustomHinduHolidays, _CustomIslamicHolidays
-from holidays.calendars.gregorian import SEP, OCT, NOV, DEC
+from holidays.calendars.gregorian import AUG, SEP, OCT, NOV, DEC
 from holidays.constants import PUBLIC, WORKDAY
 from holidays.groups import (
     ChristianHolidays,
     HinduCalendarHolidays,
     InternationalHolidays,
     IslamicHolidays,
+    StaticHolidays,
 )
+from holidays.helpers import tr
 from holidays.observed_holiday_base import (
     ObservedHolidayBase,
     SAT_SUN_TO_NEXT_MON,
@@ -33,6 +35,7 @@ class Fiji(
     HinduCalendarHolidays,
     InternationalHolidays,
     IslamicHolidays,
+    StaticHolidays,
 ):
     """Fiji holidays.
 
@@ -57,18 +60,21 @@ class Fiji(
          * [2023](https://web.archive.org/web/20231129154609/https://www.fiji.gov.fj/About-Fiji/Public-Holidays)
          * [2024](https://web.archive.org/web/20250121185434/https://www.fiji.gov.fj/About-Fiji/Public-Holidays)
          * [2025](https://web.archive.org/web/20250318092311/https://www.fiji.gov.fj/About-Fiji/Public-Holidays)
+         * [2026](https://web.archive.org/web/20260411180504/https://www.fiji.gov.fj/About-Fiji/Public-Holidays)
     """
 
     country = "FJ"
+    default_language = "en_FJ"
     supported_categories = (PUBLIC, WORKDAY)
     # %s (estimated).
-    estimated_label = "%s (estimated)"
+    estimated_label = tr("%s (estimated)")
     # %s (observed).
-    observed_label = "%s (observed)"
+    observed_label = tr("%s (observed)")
     # %s (observed, estimated).
-    observed_estimated_label = "%s (observed, estimated)"
+    observed_estimated_label = tr("%s (observed, estimated)")
     # Act No. 13 of 2015
     start_year = 2016
+    supported_languages = ("en_FJ", "en_US", "ur_PK")
 
     def __init__(self, *args, islamic_show_estimated: bool = True, **kwargs):
         """
@@ -83,64 +89,72 @@ class Fiji(
         IslamicHolidays.__init__(
             self, cls=FijiIslamicHolidays, show_estimated=islamic_show_estimated
         )
+        StaticHolidays.__init__(self, cls=FijiStaticHolidays)
         kwargs.setdefault("observed_rule", SAT_SUN_TO_NEXT_MON)
         super().__init__(*args, **kwargs)
 
     def _populate_public_holidays(self):
         # New Year's Day.
-        self._add_observed(self._add_new_years_day("New Year's Day"))
+        self._add_observed(self._add_new_years_day(tr("New Year's Day")))
 
         # Good Friday.
-        self._add_good_friday("Good Friday")
+        self._add_good_friday(tr("Good Friday"))
 
         # Easter Saturday.
-        self._add_holy_saturday("Easter Saturday")
+        self._add_holy_saturday(tr("Easter Saturday"))
 
         # Easter Monday.
-        self._add_easter_monday("Easter Monday")
+        self._add_easter_monday(tr("Easter Monday"))
 
-        # National Sports Day.
         if self._year <= 2018:
-            self._add_holiday_last_fri_of_jun("National Sports Day")
+            # National Sports Day.
+            self._add_holiday_last_fri_of_jun(tr("National Sports Day"))
 
         if self._year <= 2022:
             # Constitution Day.
-            self._add_observed(self._add_holiday_sep_7("Constitution Day"))
+            self._add_observed(self._add_holiday_sep_7(tr("Constitution Day")))
 
         if self._year >= 2023:
-            self._move_holiday_forced(
-                # Girmit Day.
-                self._add_holiday_may_14("Girmit Day"),
-                rule=ALL_TO_NEAREST_MON,
-            )
+            # Girmit Day.
+            name = tr("Girmit Day")
+            if self._year == 2026:
+                self._add_holiday_may_15(name)
+            else:
+                self._move_holiday_forced(self._add_holiday_may_14(name), rule=ALL_TO_NEAREST_MON)
 
         # Ratu Sir Lala Sukuna Day.
-        name = "Ratu Sir Lala Sukuna Day"
+        name = tr("Ratu Sir Lala Sukuna Day")
         if self._year == 2023:
             self._add_holiday_last_mon_of_may(name)
         elif self._year >= 2024:
             self._add_holiday_last_fri_of_may(name)
 
         # Fiji Day.
-        self._add_holiday_oct_10("Fiji Day")
+        self._add_holiday_oct_10(tr("Fiji Day"))
 
         # Diwali.
-        self._add_observed(self._add_diwali_india("Diwali"))
+        self._add_observed(self._add_diwali_india(tr("Diwali")))
 
-        # Christmas Day.
-        self._add_observed(self._add_christmas_day("Christmas Day"), rule=SAT_SUN_TO_NEXT_MON_TUE)
+        self._add_observed(
+            # Christmas Day.
+            self._add_christmas_day(tr("Christmas Day")),
+            rule=SAT_SUN_TO_NEXT_MON_TUE,
+        )
 
-        # Boxing Day.
-        self._add_observed(self._add_christmas_day_two("Boxing Day"), rule=SAT_SUN_TO_NEXT_MON_TUE)
+        self._add_observed(
+            # Boxing Day.
+            self._add_christmas_day_two(tr("Boxing Day")),
+            rule=SAT_SUN_TO_NEXT_MON_TUE,
+        )
 
-        # Prophet Mohammed's Birthday.
-        for dt in self._add_mawlid_day("Prophet Mohammed's Birthday"):
+        # Prophet's Birthday.
+        for dt in self._add_mawlid_day(tr("Prophet Mohammed's Birthday")):
             self._add_observed(dt)
 
     def _populate_workday_holidays(self):
         if self._year >= 2023:
             # Constitution Day.
-            self._add_holiday_sep_7("Constitution Day")
+            self._add_holiday_sep_7(tr("Constitution Day"))
 
 
 class FJ(Fiji):
@@ -164,11 +178,12 @@ class FijiHinduHolidays(_CustomHinduHolidays):
         2023: (NOV, 13),
         2024: (NOV, 1),
         2025: (OCT, 21),
+        2026: (NOV, 8),
     }
 
 
 class FijiIslamicHolidays(_CustomIslamicHolidays):
-    MAWLID_DATES_CONFIRMED_YEARS = (2016, 2025)
+    MAWLID_DATES_CONFIRMED_YEARS = (2016, 2026)
     MAWLID_DATES = {
         2016: (DEC, 12),
         2017: (DEC, 2),
@@ -178,4 +193,18 @@ class FijiIslamicHolidays(_CustomIslamicHolidays):
         2023: (SEP, 30),
         2024: (SEP, 16),
         2025: (SEP, 6),
+        2026: (AUG, 24),
+    }
+
+
+class FijiStaticHolidays:
+    """Fiji special holidays.
+
+    References:
+        * [Gazette Notice No. 95 of 2026](https://web.archive.org/web/20261108131146/https://www.parliament.gov.fj/wp-content/uploads/2026/10/GN-95-Declaration-of-Public-Holidays-for-2026-.pdf)
+    """
+
+    special_public_holidays_observed = {
+        # Fiji Day.
+        2026: (OCT, 12, tr("Fiji Day")),
     }
