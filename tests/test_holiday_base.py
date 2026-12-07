@@ -1324,6 +1324,30 @@ class TestStandardMethods(TestCase):
         self.assertFalse(self.hb.get("2014-01-03", False))
         self.assertTrue(self.hb.get("2014-01-03", True))
 
+    def test_setdefault(self):
+        # Lazy calendar populates the year before checking existing holidays.
+        day = date(2026, 1, 1)
+        self.assertEqual(self.hb.setdefault(day, "Fallback"), "New Year's Day")
+        self.assertEqual(self.hb.years, {2026})
+        self.assertEqual(self.hb[day], "New Year's Day")
+        self.assertEqual(self.hb.setdefault("2026-01-01", "Fallback"), "New Year's Day")
+
+        # Eager calendar behaves identically.
+        eager = CountryStub1(years=2026)
+        self.assertEqual(eager.setdefault(day, "Fallback"), "New Year's Day")
+
+        # Missing date stores and returns the default; repeated calls keep it.
+        missing = date(2026, 1, 3)
+        self.assertEqual(self.hb.setdefault(missing, "Fallback"), "Fallback")
+        self.assertEqual(self.hb[missing], "Fallback")
+        self.assertEqual(self.hb.setdefault(missing, "Other"), "Fallback")
+
+        # expand=False does not generate years.
+        no_expand = CountryStub1(expand=False)
+        self.assertEqual(no_expand.setdefault(day, "Fallback"), "Fallback")
+        self.assertEqual(no_expand.years, set())
+        self.assertEqual(no_expand[day], "Fallback")
+
     def test_getattr(self):
         self.hb._populate(2023)
 

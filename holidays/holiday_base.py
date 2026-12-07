@@ -1313,6 +1313,25 @@ class HolidayBase(dict[date, str]):
 
         return popped
 
+    def setdefault(self, key: DateLike, default: str | Any = None) -> str | Any:
+        """Retrieve the holiday name(s) for a date, or set and return `default` if absent.
+
+        Transforms `key` (and lazily populates its year when `expand=True`) before
+        checking whether the date already has a holiday.
+
+        Args:
+            key:
+                The date expressed as a `datetime.date`, `datetime.datetime`,
+                Unix timestamp, or parseable date string.
+            default:
+                The default value to insert and return if the date is not a holiday.
+
+        Returns:
+            The existing holiday name(s) if the date is a holiday,
+                or `default` otherwise.
+        """
+        return dict.setdefault(self, self.__keytransform__(key), default)
+
     def update(  # type: ignore[override]
         self, *args: dict[DateLike, str] | list[DateLike] | DateLike
     ) -> None:
