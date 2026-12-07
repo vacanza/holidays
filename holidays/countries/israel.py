@@ -32,7 +32,7 @@ class Israel(ObservedHolidayBase, HebrewCalendarHolidays):
     References:
         * <https://en.wikipedia.org/wiki/Public_holidays_in_Israel>
         * <https://ar.wikipedia.org/wiki/أعياد_يهودية>
-        * [Kol Zchut (Jewish holidays)](https://web.archive.org/web/20260513033759/https://www.kolzchut.org.il/ar/%D8%A3%D8%B9%D9%8A%D8%A7%D8%AF_%D9%8A%D9%87%D9%88%D8%AF%D9%8A%D9%91%D8%A9)
+        * [Kol Zchut (Jewish holidays)](https://web.archive.org/web/20260513033759/https://www.kolzchut.org.il/ar/أعياد_يهوديّة)
         * <https://web.archive.org/web/20190923042619/https://www.knesset.gov.il/laws/special/heb/jerusalem_day_law.htm>
     """
 

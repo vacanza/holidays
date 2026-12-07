@@ -102,4 +102,4 @@ msgstr "صوم إستير"
 
 #. Lag Ba'omer (Lag BaOmer).
 msgid "ל״ג בעומר"
-msgstr "لاغ باعومر"
+msgstr "لاج باعومر"
