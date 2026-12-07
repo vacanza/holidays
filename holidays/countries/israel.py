@@ -31,6 +31,8 @@ class Israel(ObservedHolidayBase, HebrewCalendarHolidays):
 
     References:
         * <https://en.wikipedia.org/wiki/Public_holidays_in_Israel>
+        * <https://ar.wikipedia.org/wiki/أعياد_يهودية>
+        * [Kol Zchut (Jewish holidays)](https://web.archive.org/web/20260513033759/https://www.kolzchut.org.il/ar/أعياد_يهوديّة)
         * <https://web.archive.org/web/20190923042619/https://www.knesset.gov.il/laws/special/heb/jerusalem_day_law.htm>
     """
 
@@ -39,7 +41,7 @@ class Israel(ObservedHolidayBase, HebrewCalendarHolidays):
     # %s (observed).
     observed_label = tr("%s (נצפה)")
     supported_categories = (OPTIONAL, PUBLIC, SCHOOL)
-    supported_languages = ("en_US", "he", "th", "uk")
+    supported_languages = ("ar", "en_US", "he", "th", "uk")
     weekend = {FRI, SAT}
     start_year = 1948
 

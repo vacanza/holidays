@@ -930,7 +930,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Israel</td>
 <td>IL</td>
 <td></td>
-<td>en_US, <strong>he</strong>, th, uk</td>
+<td>ar, en_US, <strong>he</strong>, th, uk</td>
 <td>OPTIONAL, SCHOOL</td>
 </tr>
 <tr>
