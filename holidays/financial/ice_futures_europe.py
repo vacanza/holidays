@@ -27,7 +27,7 @@ class IceFuturesEurope(ObservedHolidayBase, ChristianHolidays, InternationalHoli
 
     market = "IFEU"
     default_language = "en_GB"
-    supported_languages = ("en_GB", "en_US", "th", "ur_PK")
+    supported_languages = ("en_GB", "en_US", "th", "uk", "ur_PK")
     start_year = 2014
 
     def __init__(self, *args, **kwargs):

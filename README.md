@@ -1406,7 +1406,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Pitcairn Islands</td>
 <td>PN</td>
 <td></td>
-<td></td>
+<td><strong>en_PN</strong>, en_US</td>
 <td>GOVERNMENT, WORKDAY</td>
 </tr>
 <tr>
@@ -1574,7 +1574,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Singapore</td>
 <td>SG</td>
 <td></td>
-<td><strong>en_SG</strong>, en_US, ms, th</td>
+<td><strong>en_SG</strong>, en_US, ms, th, zh_CN</td>
 <td></td>
 </tr>
 <tr>
@@ -1756,7 +1756,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Trinidad and Tobago</td>
 <td>TT</td>
 <td></td>
-<td><strong>en_TT</strong>, en_US</td>
+<td><strong>en_TT</strong>, en_US, hi</td>
 <td>OPTIONAL</td>
 </tr>
 <tr>
@@ -2063,7 +2063,7 @@ code when available. The following financial markets are available:
 <td>ICE Futures Europe</td>
 <td>IFEU</td>
 <td>A London-based Investment Exchange holidays</td>
-<td><strong>en_GB</strong>, en_US, th, ur_PK</td>
+<td><strong>en_GB</strong>, en_US, th, uk, ur_PK</td>
 <td></td>
 </tr>
 <tr>
@@ -2107,6 +2107,13 @@ code when available. The following financial markets are available:
 <td>National Association of Securities Dealers Automated Quotations (NASDAQ) holidays</td>
 <td><strong>en_US</strong>, gu, hi, kn, mr</td>
 <td>HALF_DAY</td>
+</tr>
+<tr>
+<td>Nasdaq Copenhagen</td>
+<td>XCSE</td>
+<td>Nasdaq Copenhagen market holidays</td>
+<td><strong>da</strong>, en_US, th, uk</td>
+<td></td>
 </tr>
 <tr>
 <td>Nasdaq Helsinki</td>
@@ -2196,7 +2203,7 @@ code when available. The following financial markets are available:
 <td>Singapore Exchange</td>
 <td>XSES</td>
 <td>Singapore Exchange (SGX) market holidays</td>
-<td><strong>en_SG</strong>, en_US, ms, th</td>
+<td><strong>en_SG</strong>, en_US, ms, th, zh_CN</td>
 <td>HALF_DAY</td>
 </tr>
 <tr>
