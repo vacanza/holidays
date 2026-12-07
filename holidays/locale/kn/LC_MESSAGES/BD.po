@@ -90,7 +90,7 @@ msgstr "ಶಬ್-ಎ-ಕದರ್"
 
 #. Jumu'atul-Wida.
 msgid "জুমাতুল বিদা"
-msgstr "ಜುಮುಅತುಲ್-ವಿದಾ"
+msgstr "ಜಮಾತ್-ಉಲ್-ವಿದಾ"
 
 #. Eid al-Fitr.
 msgid "ঈদুল ফিতর"
