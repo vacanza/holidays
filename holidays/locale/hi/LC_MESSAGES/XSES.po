@@ -30,7 +30,7 @@ msgstr ""
 #. %s (markets close at 12:00 p.m. SGT).
 #, c-format
 msgid "%s (markets close at 12:00 p.m. SGT)"
-msgstr "%s (सिंगापुर समयानुसार दोपहर 12:00 बजे बाज़ार बंद)"
+msgstr "%s (बाज़ार सिंगापुर समयानुसार दोपहर 12:00 बजे बंद होते हैं)"
 
 #. Christmas Eve.
 msgid "Christmas Eve"
@@ -38,8 +38,8 @@ msgstr "क्रिसमस की पूर्व संध्या"
 
 #. New Year's Eve.
 msgid "New Year's Eve"
-msgstr "नए साल की पूर्व संध्या"
+msgstr "नववर्ष की पूर्व संध्या"
 
 #. Chinese New Year's Eve.
 msgid "Chinese New Year's Eve"
-msgstr "चीनी नववर्ष की पूर्व संध्या"
+msgstr "चीनी वसंत उत्सव की पूर्व संध्या"

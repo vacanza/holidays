@@ -48,7 +48,7 @@ msgstr "नए साल का दिन"
 
 #. Chinese New Year.
 msgid "Chinese New Year"
-msgstr "चीनी नववर्ष"
+msgstr "चीनी वसंत उत्सव"
 
 #. Eid al-Fitr.
 msgid "Hari Raya Puasa"
@@ -80,7 +80,7 @@ msgstr "मजदूर दिवस"
 
 #. Vesak Day.
 msgid "Vesak Day"
-msgstr "वेसाक दिवस"
+msgstr "बुद्ध पूर्णिमा"
 
 #. National Day.
 msgid "National Day"
@@ -88,7 +88,7 @@ msgstr "राष्ट्रीय दिवस"
 
 #. Diwali.
 msgid "Deepavali"
-msgstr "दीपावली"
+msgstr "दिवाली"
 
 #. Christmas Day.
 msgid "Christmas Day"
