@@ -12,7 +12,7 @@
 
 from unittest import TestCase
 
-from holidays.constants import OPTIONAL, PUBLIC, SCHOOL
+from holidays.constants import OPTIONAL, PUBLIC, SCHOOL, UNOFFICIAL
 from holidays.countries.netherlands import Netherlands
 from tests.common import CommonCountryTests
 
@@ -754,6 +754,49 @@ class TestNetherlands(CommonCountryTests, TestCase):
             self.assertHolidayNameCount(name, 9, holidays, range(2015, 2031))
             self.assertHolidayNameCount(name, 10, holidays, 2014)
 
+    def test_remembrance_of_the_dead(self):
+        name = "Dodenherdenking"
+        self.assertNoHolidayName(name)
+        self.assertUnofficialHolidayName(name, (f"{year}-05-04" for year in self.full_range))
+
+    def test_mothers_day(self):
+        name = "Moederdag"
+        self.assertNoHolidayName(name)
+        self.assertUnofficialHolidayName(
+            name,
+            "2020-05-10",
+            "2021-05-09",
+            "2022-05-08",
+            "2023-05-14",
+            "2024-05-12",
+            "2025-05-11",
+        )
+        self.assertUnofficialHolidayName(name, self.full_range)
+
+    def test_fathers_day(self):
+        name = "Vaderdag"
+        self.assertNoHolidayName(name)
+        self.assertUnofficialHolidayName(
+            name,
+            "2020-06-21",
+            "2021-06-20",
+            "2022-06-19",
+            "2023-06-18",
+            "2024-06-16",
+            "2025-06-15",
+        )
+        self.assertUnofficialHolidayName(name, self.full_range)
+
+    def test_st_nicholas_eve(self):
+        name = "Sinterklaasavond"
+        self.assertNoHolidayName(name)
+        self.assertUnofficialHolidayName(name, (f"{year}-12-05" for year in self.full_range))
+
+    def test_new_years_eve(self):
+        name = "Oudejaarsdag"
+        self.assertNoHolidayName(name)
+        self.assertUnofficialHolidayName(name, (f"{year}-12-31" for year in self.full_range))
+
     def test_l10n_default(self):
         self.assertLocalizedHolidays(
             ("2022-01-01", "Nieuwjaarsdag"),
@@ -761,13 +804,18 @@ class TestNetherlands(CommonCountryTests, TestCase):
             ("2022-04-17", "Eerste paasdag"),
             ("2022-04-18", "Tweede paasdag"),
             ("2022-04-27", "Koningsdag"),
+            ("2022-05-04", "Dodenherdenking"),
             ("2022-05-05", "Bevrijdingsdag"),
+            ("2022-05-08", "Moederdag"),
             ("2022-05-26", "Hemelvaartsdag"),
             ("2022-06-05", "Eerste pinksterdag"),
             ("2022-06-06", "Tweede pinksterdag"),
+            ("2022-06-19", "Vaderdag"),
+            ("2022-12-05", "Sinterklaasavond"),
             ("2022-12-25", "Eerste kerstdag"),
             ("2022-12-26", "Tweede kerstdag"),
-            categories=(OPTIONAL, PUBLIC),
+            ("2022-12-31", "Oudejaarsdag"),
+            categories=(OPTIONAL, PUBLIC, UNOFFICIAL),
         )
 
     def test_l10n_en_us(self):
@@ -778,13 +826,18 @@ class TestNetherlands(CommonCountryTests, TestCase):
             ("2022-04-17", "Easter Sunday"),
             ("2022-04-18", "Easter Monday"),
             ("2022-04-27", "King's Day"),
+            ("2022-05-04", "Remembrance of the Dead"),
             ("2022-05-05", "Liberation Day"),
+            ("2022-05-08", "Mother's Day"),
             ("2022-05-26", "Ascension Day"),
             ("2022-06-05", "Pentecost"),
             ("2022-06-06", "Pentecost Monday"),
+            ("2022-06-19", "Father's Day"),
+            ("2022-12-05", "Saint Nicholas' Eve"),
             ("2022-12-25", "Christmas Day"),
             ("2022-12-26", "Second Day of Christmas"),
-            categories=(OPTIONAL, PUBLIC),
+            ("2022-12-31", "New Year's Eve"),
+            categories=(OPTIONAL, PUBLIC, UNOFFICIAL),
         )
 
     def test_l10n_fy(self):
@@ -795,13 +848,18 @@ class TestNetherlands(CommonCountryTests, TestCase):
             ("2022-04-17", "Peaskesnein"),
             ("2022-04-18", "Peaskemoandei"),
             ("2022-04-27", "Keningsdei"),
+            ("2022-05-04", "Deadebetinking"),
             ("2022-05-05", "Befrijingsdei"),
+            ("2022-05-08", "Memmedei"),
             ("2022-05-26", "Himelfeartsdei"),
             ("2022-06-05", "Pinkstersnein"),
             ("2022-06-06", "Pinkstermoandei"),
+            ("2022-06-19", "Heitedei"),
+            ("2022-12-05", "Sinteklaasjûn"),
             ("2022-12-25", "Eerste Krystdei"),
             ("2022-12-26", "Twadde Krystdei"),
-            categories=(OPTIONAL, PUBLIC),
+            ("2022-12-31", "Aldjiersdei"),
+            categories=(OPTIONAL, PUBLIC, UNOFFICIAL),
         )
 
     def test_l10n_th(self):
@@ -812,13 +870,18 @@ class TestNetherlands(CommonCountryTests, TestCase):
             ("2022-04-17", "วันอาทิตย์อีสเตอร์"),
             ("2022-04-18", "วันจันทร์อีสเตอร์"),
             ("2022-04-27", "วันเฉลิมพระชนมพรรษาสมเด็จพระราชาธิบดี"),
+            ("2022-05-04", "วันรำลึกแห่งชาติ"),
             ("2022-05-05", "วันประกาศอิสรภาพ"),
+            ("2022-05-08", "วันแม่"),
             ("2022-05-26", "วันสมโภชพระเยซูเจ้าเสด็จขึ้นสวรรค์"),
             ("2022-06-05", "วันสมโภชพระจิตเจ้า"),
             ("2022-06-06", "วันจันทร์หลังวันสมโภชพระจิตเจ้า"),
+            ("2022-06-19", "วันพ่อ"),
+            ("2022-12-05", "วันก่อนวันนักบุญนิโคลัส"),
             ("2022-12-25", "วันคริสต์มาสวันแรก"),
             ("2022-12-26", "วันคริสต์มาสวันที่สอง"),
-            categories=(OPTIONAL, PUBLIC),
+            ("2022-12-31", "วันสิ้นปี"),
+            categories=(OPTIONAL, PUBLIC, UNOFFICIAL),
         )
 
     def test_l10n_uk(self):
@@ -829,13 +892,18 @@ class TestNetherlands(CommonCountryTests, TestCase):
             ("2022-04-17", "Великдень"),
             ("2022-04-18", "Великодній понеділок"),
             ("2022-04-27", "День короля"),
+            ("2022-05-04", "День памʼяті загиблих"),
             ("2022-05-05", "День визволення"),
+            ("2022-05-08", "День матері"),
             ("2022-05-26", "Вознесіння Господнє"),
             ("2022-06-05", "Пʼятидесятниця"),
             ("2022-06-06", "Другий день Пʼятидесятниці"),
+            ("2022-06-19", "День батька"),
+            ("2022-12-05", "Переддень Дня святого Миколая"),
             ("2022-12-25", "Різдво Христове"),
             ("2022-12-26", "Другий день Різдва"),
-            categories=(OPTIONAL, PUBLIC),
+            ("2022-12-31", "Переддень Нового року"),
+            categories=(OPTIONAL, PUBLIC, UNOFFICIAL),
         )
 
     def _assert_school_l10n(self, language, *expected):
