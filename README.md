@@ -2109,6 +2109,13 @@ code when available. The following financial markets are available:
 <td>HALF_DAY</td>
 </tr>
 <tr>
+<td>Nasdaq Copenhagen</td>
+<td>XCSE</td>
+<td>Nasdaq Copenhagen market holidays</td>
+<td><strong>da</strong>, en_US, th, uk</td>
+<td></td>
+</tr>
+<tr>
 <td>Nasdaq Stockholm</td>
 <td>XSTO</td>
 <td>Nasdaq Stockholm market holidays</td>
