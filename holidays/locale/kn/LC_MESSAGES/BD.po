@@ -70,7 +70,7 @@ msgstr "ವಿಜಯ ದಿನ"
 
 #. Christmas Day.
 msgid "বড়দিন"
-msgstr "ಕ್ರಿಸ್ಮಸ್"
+msgstr "ಕ್ರಿಸ್ಮಸ್ ದಿನ"
 
 #. Ashura.
 msgid "আশুরা"
