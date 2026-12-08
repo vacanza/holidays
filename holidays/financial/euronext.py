@@ -36,7 +36,7 @@ class Euronext(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, St
         * [2019-2020](https://web.archive.org/web/20191229072655/https://www.euronext.com/en/trade/trading-hours-holidays)
         * [Oslo 2019-2020](https://web.archive.org/web/20191214032113/https://www.oslobors.no/ob_eng/Oslo-Boers/About-Oslo-Boers/Opening-hours)
         * [2021-2026](https://web.archive.org/web/20261014184052/https://www.euronext.com/en/trading/trading-hours-holidays)
-        * [2027 Euronext holiday calendar](https://www.euronext.com/en/media/16439/download)
+        * [2027 Euronext holiday calendar](https://web.archive.org/web/20261207042619/https://www.euronext.com/en/media/16439/download)
         * [Athens](https://web.archive.org/web/20260529145754/https://athens.euronext.com/en/trade/trading-model/calendar)
     """
 
