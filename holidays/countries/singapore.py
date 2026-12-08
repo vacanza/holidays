@@ -43,9 +43,11 @@ class Singapore(
     """Singapore holidays.
 
     References:
-        * [Wikipedia](https://en.wikipedia.org/wiki/Public_holidays_in_Singapore)
+        * <https://en.wikipedia.org/wiki/Public_holidays_in_Singapore>
+        * <https://zh.wikipedia.org/wiki/新加坡公共假期>
         * [Holidays Act 1998](https://web.archive.org/web/20250405061431/https://sso.agc.gov.sg/Act/HA1998)
         * [Ministry of Manpower](https://web.archive.org/web/20260618052239/https://mom.gov.sg/employment-practices/public-holidays)
+        * [Lianhe Zaobao (2026 Public Holidays)](https://web.archive.org/web/20260513105428/https://www.zaobao.com.sg/news/singapore/story20250616-6805770)
         * [Diwali 2003 update](https://web.archive.org/web/20261128195844/https://www.nas.gov.sg/archivesonline/data/pdfdoc/2003041101.htm)
         * [Diwali 2009 update](https://web.archive.org/web/20090213105624/http://mom.gov.sg/publish/momportal/en/press_room/press_releases/2009/20090210-PR_Deepavali.html)
 
@@ -68,7 +70,7 @@ class Singapore(
     observed_estimated_label = tr("%s (observed, estimated)")
     # %s (observed).
     observed_label = tr("%s (observed)")
-    supported_languages = ("en_SG", "en_US", "ms", "th")
+    supported_languages = ("en_SG", "en_US", "hi", "ms", "th", "zh_CN")
 
     def __init__(self, *args, islamic_show_estimated: bool = True, **kwargs):
         """

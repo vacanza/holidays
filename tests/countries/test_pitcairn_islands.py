@@ -127,3 +127,34 @@ class TestPitcairnIslands(CommonCountryTests, TestCase):
             ("2022-04-25", "ANZAC Day"),
             ("2022-11-11", "Remembrance Day"),
         )
+
+    def test_l10n_default(self):
+        self.assertLocalizedHolidays(
+            ("2023-01-01", "New Year's Day"),
+            ("2023-01-02", "New Year's Day"),
+            ("2023-01-23", "Bounty Day"),
+            ("2023-04-07", "Good Friday"),
+            ("2023-04-10", "Easter Monday"),
+            ("2023-04-25", "ANZAC Day"),
+            ("2023-06-05", "King's Birthday"),
+            ("2023-07-02", "Pitcairn Day"),
+            ("2023-11-11", "Remembrance Day"),
+            ("2023-12-25", "Christmas Day"),
+            ("2023-12-26", "Boxing Day"),
+        )
+
+    def test_l10n_en_us(self):
+        self.assertLocalizedHolidays(
+            "en_US",
+            ("2023-01-01", "New Year's Day"),
+            ("2023-01-02", "New Year's Day"),
+            ("2023-01-23", "Bounty Day"),
+            ("2023-04-07", "Good Friday"),
+            ("2023-04-10", "Easter Monday"),
+            ("2023-04-25", "ANZAC Day"),
+            ("2023-06-05", "King's Birthday"),
+            ("2023-07-02", "Pitcairn Day"),
+            ("2023-11-11", "Remembrance Day"),
+            ("2023-12-25", "Christmas Day"),
+            ("2023-12-26", "Boxing Day"),
+        )
