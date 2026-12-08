@@ -753,6 +753,10 @@ class MalaysiaHinduHolidays(_CustomHinduHolidays):
     }
 
     THAIPUSAM_DATES = {
+        2006: (FEB, 11),
+        2007: (FEB, 1),
+        2008: (JAN, 23),
+        2010: (JAN, 30),
         2011: (JAN, 20),
         2012: (FEB, 7),
         2013: (JAN, 27),
@@ -777,7 +781,6 @@ class MalaysiaIslamicHolidays(_CustomIslamicMabimsHolidays):
     EID_AL_ADHA_DATES_CONFIRMED_YEARS = (2001, 2027)
     EID_AL_ADHA_DATES = {
         2004: (FEB, 2),
-        2008: (DEC, 9),
         2009: (NOV, 28),
         2011: (NOV, 7),
     }
@@ -826,6 +829,7 @@ class MalaysiaIslamicHolidays(_CustomIslamicMabimsHolidays):
         2002: (MAY, 24),
         2009: (MAR, 9),
         2010: (FEB, 26),
+        2011: (FEB, 15),
         2021: (OCT, 19),
         2022: (OCT, 10),
     }

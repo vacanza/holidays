@@ -10,7 +10,7 @@
 #  Website: https://github.com/vacanza/holidays
 #  License: MIT (see LICENSE file)
 
-from holidays.calendars.gregorian import JAN, FEB, APR, AUG, DEC
+from holidays.calendars.gregorian import APR, AUG, DEC
 from holidays.constants import PUBLIC
 from holidays.countries.malaysia import Malaysia
 from holidays.groups import StaticHolidays
@@ -43,6 +43,7 @@ class BursaMalaysia(ChildEntity, Malaysia):
         * [2023-2024](https://web.archive.org/web/20240101135520/https://www.bursamalaysia.com/about_bursa/about_us/calendar)
         * [2025-2026](https://web.archive.org/web/20260911115934/https://www.bursamalaysia.com/about_bursa/about_us/calendar)
         * [Closure for Thaipusam, Jan 23, 2008](https://web.archive.org/web/20261130162925/https://ir2.chartnexus.com/axisreit/onenew.php?id=1227339&type=Announcement)
+        * [Closure for Eid al-Adha, Dec 8, 2008](https://mondovisione.com/media-and-resources/news/closure-of-bursa-malaysia-berhad-market-holiday-december-8-2011124/)
         * [Closure for Awal Muharam, Jul 8, 2024](https://web.archive.org/web/20261130072337/https://www.thestar.com.my/business/business-news/2024/07/03/bursa-malaysia-to-close-on-july-8-for-awal-muharram)
         * [Closure for Chinese New Year, Feb 17-18, 2026](https://web.archive.org/web/20261130072355/https://www.thestar.com.my/business/business-news/2026/02/11/bursa-malaysia-closed-for-cny-holiday-on-feb-17-18)
         * [Closure for Eid al-Fitr, Mar 20-23, 2026](https://web.archive.org/web/20261130072357/https://www.thestar.com.my/business/business-news/2026/03/18/bursa-malaysia-subsidiaries-to-be-closed-in-conjunction-with-hari-raya-aidilfitri)
@@ -50,6 +51,8 @@ class BursaMalaysia(ChildEntity, Malaysia):
 
     Historical data:
         * [2007-04-26](https://web.archive.org/web/20251206213120/https://www.upi.com/Top_News/2007/04/26/Malaysias-new-king-installed/38011177613216/)
+        * [2010-12-31](https://web.archive.org/web/20110131132209/http://bursa.listedcompany.com:80/newsroom/Media_Release_30Dec2010.pdf)
+        * [2011-08-30](https://mondovisione.com/media-and-resources/news/closure-of-bursa-malaysia-in-conjunction-with-hari-raya-aidil-fitri-and-national-201188/)
     """
 
     country = None  # type: ignore[assignment]
@@ -64,24 +67,6 @@ class BursaMalaysia(ChildEntity, Malaysia):
     def __init__(self, *args, **kwargs):
         StaticHolidays.__init__(self, BursaMalaysiaStaticHolidays)
         super().__init__(*args, **kwargs)
-
-    def _add_mawlid_day(self, name):
-        if self._year == 2011:
-            return {self._add_holiday_feb_15(name)}
-
-        return super()._add_mawlid_day(name)
-
-    def _add_thaipusam(self, name):
-        thaipusam_dates = {
-            2006: (FEB, 11),
-            2007: (FEB, 1),
-            2008: (JAN, 23),
-            2010: (JAN, 30),
-        }
-        if dt := thaipusam_dates.get(self._year):
-            return self._add_holiday(name, dt)
-
-        return super()._add_thaipusam(name)
 
     def _populate_subdiv_holidays(self) -> None:
         # Islamic New Year.

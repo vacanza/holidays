@@ -26,10 +26,14 @@ class TestBursaMalaysia(CommonFinancialTests, TestCase):
         self.assertIsNone(getattr(self.holidays, "country", None))
 
     def test_special_holidays(self):
-        self.assertHoliday(
+        self.assertHolidayName(
+            "Hari Pertabalan Yang di-Pertuan Agong ke-13",
             "2007-04-26",
-            "2010-12-31",
-            "2011-08-30",
+        )
+        self.assertHolidayName("Cuti Peristiwa", "2010-12-31")
+        self.assertHolidayName("Hari Raya Puasa", "2011-08-30")
+        self.assertHolidayName(
+            "Hari Pertabalan Yang di-Pertuan Agong ke-14",
             "2012-04-11",
         )
 
@@ -45,6 +49,10 @@ class TestBursaMalaysia(CommonFinancialTests, TestCase):
     def test_islamic_new_year(self):
         self.assertHolidayName("Cuti Awal Muharam", "2024-07-08")
         self.assertNoNonObservedHoliday("2024-07-08")
+
+    def test_eid_al_adha(self):
+        self.assertHolidayName("Hari Raya Qurban", "2008-12-08")
+        self.assertNoHoliday("2008-12-09")
 
     def test_mawlid_day(self):
         self.assertHolidayName("Hari Keputeraan Nabi Muhammad S.A.W.", "2011-02-15")
