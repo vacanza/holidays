@@ -10,7 +10,7 @@
 #  Website: https://github.com/vacanza/holidays
 #  License: MIT (see LICENSE file)
 
-from holidays.calendars.gregorian import DEC, JAN
+from holidays.calendars.gregorian import JAN, DEC
 from holidays.constants import PUBLIC
 from holidays.countries.south_korea import SouthKorea
 from holidays.groups import StaticHolidays
