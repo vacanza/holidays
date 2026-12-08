@@ -1319,6 +1319,31 @@ class TestStandardMethods(TestCase):
         self.assertNotEqual(hb, hb_xx)
         self.assertNotEqual(hb.copy(), hb_xx.copy())
 
+    def test_delitem_date_unpopulated_year(self):
+        hb = CountryStub1()
+        self.assertNotIn(2014, hb.years)
+        del hb[date(2014, 1, 1)]
+        self.assertNotIn("2014-01-01", hb)
+        self.assertIn("2014-12-25", hb)
+
+    def test_delitem_datetime(self):
+        del self.hb[datetime(2014, 12, 25, 13, 45)]
+        self.assertNotIn(date(2014, 12, 25), self.hb)
+
+    def test_delitem_exception(self):
+        self.assertRaises(KeyError, lambda: self.hb.__delitem__("2014-01-03"))
+        del self.hb["2014-01-01"]
+        self.assertRaises(KeyError, lambda: self.hb.__delitem__("2014-01-01"))
+
+    def test_delitem_str(self):
+        self.assertIn("2014-01-01", self.hb)
+        del self.hb["2014-01-01"]
+        self.assertNotIn("2014-01-01", self.hb)
+
+    def test_delitem_timestamp(self):
+        del self.hb[1388552400]  # 2014-01-01.
+        self.assertNotIn("2014-01-01", self.hb)
+
     def test_get(self):
         self.assertEqual(self.hb.get("2014-01-01"), "New Year's Day")
         self.assertIsNone(self.hb.get("2014-01-03"))

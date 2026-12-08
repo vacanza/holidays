@@ -667,6 +667,10 @@ class HolidayBase(dict[date, str]):
 
         dict.__setitem__(self, self.__keytransform__(key), value)
 
+    def __delitem__(self, key: DateLike) -> None:
+        """Remove a holiday for a given date, accepting the same keys as `pop()`."""
+        dict.__delitem__(self, self.__keytransform__(key))
+
     def __setstate__(self, state: dict[str, Any]) -> None:
         """Restore the object's state after deserialization."""
         self.__dict__.update(state)
