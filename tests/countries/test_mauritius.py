@@ -19,113 +19,134 @@ from tests.common import CommonCountryTests
 class TestMauritius(CommonCountryTests, TestCase):
     @classmethod
     def setUpClass(cls):
-        years = range(1988, 2050)
-        super().setUpClass(Mauritius, years=years)
-        cls.no_estimated_holidays = Mauritius(years=years, islamic_show_estimated=False)
+        super().setUpClass(Mauritius)
 
     def test_special_holidays(self):
         self.assertHolidayName("Public Holiday", "2019-07-29", "2019-09-09")
 
     def test_new_years_day(self):
         name = "New Year's Day"
-        self.assertHolidayName(name, (f"{year}-01-01" for year in range(1988, 2050)))
+        name_observed = f"{name} (observed)"
+        self.assertHolidayName(name, (f"{year}-01-01" for year in self.full_range))
         obs_dts = (
             "2034-01-02",
             "2040-01-02",
             "2045-01-02",
         )
-        self.assertHolidayName(f"{name} (observed)", obs_dts)
+        self.assertHolidayName(name_observed, obs_dts)
+        self.assertNoHolidayName(name_observed, range(self.start_year, 2027))
 
     def test_day_after_new_years_day(self):
         name = "Day after New Year's Day"
-        self.assertHolidayName(name, (f"{year}-01-02" for year in range(1988, 2050)))
+        name_observed = f"{name} (observed)"
+        self.assertHolidayName(name, (f"{year}-01-02" for year in self.full_range))
         obs_dts = (
             "2028-01-03",
             "2039-01-03",
         )
-        self.assertHolidayName(f"{name} (observed)", obs_dts)
+        self.assertHolidayName(name_observed, obs_dts)
+        self.assertNoHolidayName(name_observed, range(self.start_year, 2027))
         self.assertNoNonObservedHoliday(obs_dts)
 
     def test_abolition_of_slavery_day(self):
         name = "Abolition of Slavery"
-        self.assertHolidayName(name, (f"{year}-02-01" for year in range(1988, 2050)))
+        name_observed = f"{name} (observed)"
+        self.assertHolidayName(name, (f"{year}-02-01" for year in self.full_range))
         obs_dts = (
             "2032-02-02",
             "2037-02-02",
             "2043-02-02",
         )
-        self.assertHolidayName(f"{name} (observed)", obs_dts)
+        self.assertHolidayName(name_observed, obs_dts)
+        self.assertNoHolidayName(name_observed, range(self.start_year, 2027))
         self.assertNoNonObservedHoliday(obs_dts)
 
     def test_independence_and_republic_day(self):
         name = "Independence and Republic Day"
-        self.assertHolidayName(name, (f"{year}-03-12" for year in range(1988, 2050)))
+        name_observed = f"{name} (observed)"
+        self.assertHolidayName(name, (f"{year}-03-12" for year in self.full_range))
         obs_dts = (
             "2028-03-13",
             "2034-03-13",
             "2045-03-13",
         )
-        self.assertHolidayName(f"{name} (observed)", obs_dts)
+        self.assertHolidayName(name_observed, obs_dts)
+        self.assertNoHolidayName(name_observed, range(self.start_year, 2027))
         self.assertNoNonObservedHoliday(obs_dts)
 
-    def test_labour_day(self):
+    def test_labor_day(self):
         name = "Labour Day"
-        self.assertHolidayName(name, (f"{year}-05-01" for year in range(1988, 2050)))
+        name_observed = f"{name} (observed)"
+        self.assertHolidayName(name, (f"{year}-05-01" for year in self.full_range))
         obs_dts = (
             "2033-05-02",
             "2039-05-02",
             "2044-05-02",
         )
-        self.assertHolidayName(f"{name} (observed)", obs_dts)
+        self.assertHolidayName(name_observed, obs_dts)
+        self.assertNoHolidayName(name_observed, range(self.start_year, 2027))
         self.assertNoNonObservedHoliday(obs_dts)
 
     def test_assumption_day(self):
         name = "Assumption of the Blessed Virgin Mary"
-        self.assertHolidayName(name, (f"{year}-08-15" for year in range(2016, 2050, 2)))
-        self.assertNoHolidayName(name, range(1988, 2016), range(2017, 2050, 2))
+        name_observed = f"{name} (observed)"
+        self.assertHolidayName(name, (f"{year}-08-15" for year in range(2016, self.end_year, 2)))
+        self.assertNoHolidayName(name, range(self.start_year, 2016), range(2017, self.end_year, 2))
         obs_dts = (
             "2032-08-16",
             "2038-08-16",
         )
-        self.assertHolidayName(f"{name} (observed)", obs_dts)
+        self.assertHolidayName(name_observed, obs_dts)
+        self.assertNoHolidayName(name_observed, range(self.start_year, 2027))
         self.assertNoNonObservedHoliday(obs_dts)
 
     def test_all_saints_day(self):
         name = "All Saints' Day"
+        name_observed = f"{name} (observed)"
         self.assertHolidayName(
-            name, (f"{year}-11-01" for year in (*range(1988, 2016), *range(2017, 2050, 2)))
+            name,
+            (
+                f"{year}-11-01"
+                for year in (*range(self.start_year, 2016), *range(2017, self.end_year, 2))
+            ),
         )
-        self.assertNoHolidayName(name, range(2016, 2050, 2))
+        self.assertNoHolidayName(name, range(2016, self.end_year, 2))
         obs_dts = (
             "2037-11-02",
             "2043-11-02",
         )
-        self.assertHolidayName(f"{name} (observed)", obs_dts)
+        self.assertHolidayName(name_observed, obs_dts)
+        self.assertNoHolidayName(name_observed, range(self.start_year, 2026))
 
-    def test_arrival_of_indentured_labourers_day(self):
+    def test_arrival_of_indentured_laborers_day(self):
         name = "Arrival of Indentured Labourers"
-        self.assertHolidayName(name, (f"{year}-11-02" for year in range(1988, 2050)))
+        name_observed = f"{name} (observed)"
+        self.assertHolidayName(name, (f"{year}-11-02" for year in self.full_range))
         obs_dts = (
             "2031-11-03",
             "2036-11-03",
             "2042-11-03",
         )
-        self.assertHolidayName(f"{name} (observed)", obs_dts)
+        self.assertHolidayName(name_observed, obs_dts)
+        self.assertNoHolidayName(name_observed, range(self.start_year, 2026))
         self.assertNoNonObservedHoliday(obs_dts)
 
     def test_christmas_day(self):
         name = "Christmas Day"
-        self.assertHolidayName(name, (f"{year}-12-25" for year in range(1988, 2050)))
+        name_observed = f"{name} (observed)"
+        self.assertHolidayName(name, (f"{year}-12-25" for year in self.full_range))
         obs_dts = (
             "2033-12-26",
             "2039-12-26",
             "2044-12-26",
         )
-        self.assertHolidayName(f"{name} (observed)", obs_dts)
+        self.assertHolidayName(name_observed, obs_dts)
+        self.assertNoHolidayName(name_observed, range(self.start_year, 2026))
         self.assertNoNonObservedHoliday(obs_dts)
 
     def test_chinese_spring_festival(self):
         name = "Chinese Spring Festival"
+        name_observed = f"{name} (observed)"
         self.assertHolidayName(
             name,
             "2021-02-12",
@@ -134,18 +155,20 @@ class TestMauritius(CommonCountryTests, TestCase):
             "2024-02-10",
             "2025-01-29",
         )
-        self.assertHolidayName(name, range(1988, 2050))
+        self.assertHolidayName(name, self.full_range)
         obs_dts = (
             "2030-02-04",
             "2034-02-20",
             "2037-02-16",
             "2040-02-13",
         )
-        self.assertHolidayName(f"{name} (observed)", obs_dts)
+        self.assertHolidayName(name_observed, obs_dts)
+        self.assertNoHolidayName(name_observed, range(self.start_year, 2027))
         self.assertNoNonObservedHoliday(obs_dts)
 
     def test_eid_al_fitr(self):
         name = "Eid-ul-Fitr"
+        name_observed = f"{name} (observed)"
         self.assertHolidayName(
             name,
             "2021-05-14",
@@ -154,16 +177,18 @@ class TestMauritius(CommonCountryTests, TestCase):
             "2024-04-11",
             "2025-04-01",
         )
-        self.assertHolidayName(name, self.no_estimated_holidays, range(1988, 2050))
+        self.assertIslamicNoEstimatedHolidayName(name, self.full_range)
         obs_dts = (
             "2028-02-28",
             "2035-12-03",
         )
-        self.assertHolidayName(f"{name} (observed, estimated)", obs_dts)
+        self.assertIslamicNoEstimatedHolidayName(name_observed, obs_dts)
+        self.assertNoIslamicNoEstimatedHolidayName(name_observed, range(self.start_year, 2027))
         self.assertNoNonObservedHoliday(obs_dts)
 
     def test_thaipusam(self):
         name = "Thaipoosam Cavadee"
+        name_observed = f"{name} (observed)"
         self.assertHolidayName(
             name,
             "2021-01-28",
@@ -172,16 +197,18 @@ class TestMauritius(CommonCountryTests, TestCase):
             "2024-01-25",
             "2025-02-11",
         )
-        self.assertHolidayName(name, range(1988, 2050))
+        self.assertHolidayName(name, self.full_range)
         obs_dts = (
             "2043-01-26",
             "2046-01-22",
         )
-        self.assertHolidayName(f"{name} (observed)", obs_dts)
+        self.assertHolidayName(name_observed, obs_dts)
+        self.assertNoHolidayName(name_observed, range(self.start_year, 2027))
         self.assertNoNonObservedHoliday(obs_dts)
 
     def test_maha_shivaratri(self):
         name = "Maha Shivaratree"
+        name_observed = f"{name} (observed)"
         self.assertHolidayName(
             name,
             "2021-03-11",
@@ -195,12 +222,13 @@ class TestMauritius(CommonCountryTests, TestCase):
             "2029-02-12",
             "2033-02-28",
         )
-        self.assertHolidayName(f"{name} (observed)", obs_dts)
+        self.assertHolidayName(name_observed, obs_dts)
+        self.assertNoHolidayName(name_observed, range(self.start_year, 2027))
         self.assertNoNonObservedHoliday(obs_dts)
-        self.assertNoHoliday("2026-02-16")
 
     def test_ougadi(self):
         name = "Ougadi"
+        name_observed = f"{name} (observed)"
         self.assertHolidayName(
             name,
             "2021-04-13",
@@ -211,12 +239,13 @@ class TestMauritius(CommonCountryTests, TestCase):
         )
         self.assertHolidayName(name, range(2001, 2036))
         obs_dts = ("2032-04-12",)
-        self.assertHolidayName(f"{name} (observed)", obs_dts)
+        self.assertHolidayName(name_observed, obs_dts)
+        self.assertNoHolidayName(name_observed, range(self.start_year, 2027))
         self.assertNoNonObservedHoliday(obs_dts)
-        self.assertNoHoliday("2025-03-31")
 
     def test_ganesh_chaturthi(self):
         name = "Ganesh Chaturthi"
+        name_observed = f"{name} (observed)"
         self.assertHolidayName(
             name,
             "2021-09-11",
@@ -230,11 +259,13 @@ class TestMauritius(CommonCountryTests, TestCase):
             "2030-09-02",
             "2033-08-29",
         )
-        self.assertHolidayName(f"{name} (observed)", obs_dts)
+        self.assertHolidayName(name_observed, obs_dts)
+        self.assertNoHolidayName(name_observed, range(self.start_year, 2026))
         self.assertNoNonObservedHoliday(obs_dts)
 
     def test_diwali(self):
         name = "Divali"
+        name_observed = f"{name} (observed)"
         self.assertHolidayName(
             name,
             "2021-11-04",
@@ -245,9 +276,9 @@ class TestMauritius(CommonCountryTests, TestCase):
         )
         self.assertHolidayName(name, range(2001, 2036))
         obs_dts = ("2026-11-09",)
-        self.assertHolidayName(f"{name} (observed)", obs_dts)
+        self.assertHolidayName(name_observed, obs_dts)
+        self.assertNoHolidayName(name_observed, range(self.start_year, 2026))
         self.assertNoNonObservedHoliday(obs_dts)
-        self.assertNoHoliday("2023-11-13")
 
     def test_2024(self):
         self.assertHolidaysInYear(
