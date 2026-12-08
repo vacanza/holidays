@@ -30,7 +30,7 @@ msgstr ""
 #. %s (markets close at 12:00 p.m. SGT).
 #, c-format
 msgid "%s (markets close at 12:00 p.m. SGT)"
-msgstr "%s (ಮಾರುಕಟ್ಟೆಗಳು SGT ಮಧ್ಯಾಹ್ನ 12:00ಕ್ಕೆ ಮುಚ್ಚುತ್ತವೆ)"
+msgstr "%s (ಮಾರುಕಟ್ಟೆಗಳು ಮಧ್ಯಾಹ್ನ 12:00ಕ್ಕೆ SGT ಸಮಯದಲ್ಲಿ ಮುಚ್ಚುತ್ತವೆ)"
 
 #. Christmas Eve.
 msgid "Christmas Eve"
