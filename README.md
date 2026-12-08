@@ -1903,7 +1903,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Yemen</td>
 <td>YE</td>
 <td></td>
-<td><strong>ar</strong>, en_US, hi</td>
+<td><strong>ar</strong>, en_US, hi, ur_PK</td>
 <td>SCHOOL, WORKDAY</td>
 </tr>
 <tr>
