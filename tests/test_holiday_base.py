@@ -1433,6 +1433,63 @@ class TestStandardMethods(TestCase):
     def test_radd(self):
         self.assertRaises(TypeError, lambda: 1 + CountryStub1())
 
+    def test_setdefault_existing_holiday(self):
+        day = date(2014, 1, 1)
+        for years in ((), (2014,)):
+            with self.subTest(years=years):
+                hb = CountryStub1(years=years)
+                self.assertEqual(hb.setdefault(day, "Fallback"), "New Year's Day")
+                self.assertEqual(hb.years, {2014})
+                self.assertEqual(hb[day], "New Year's Day")
+
+    def test_setdefault_missing_date(self):
+        day = date(2014, 1, 3)
+        self.assertEqual(self.hb.setdefault(day, "Custom Holiday"), "Custom Holiday")
+        self.assertEqual(self.hb.years, {2014})
+        self.assertEqual(self.hb[day], "Custom Holiday")
+        self.assertEqual(self.hb.setdefault(day, "Another Holiday"), "Custom Holiday")
+        self.assertEqual(self.hb[day], "Custom Holiday")
+
+    def test_setdefault_date_like_keys(self):
+        day = date(2014, 1, 3)
+        for key in (day, datetime(2014, 1, 3, 12), "2014-01-03", 1388707200, 1388707200.0):
+            with self.subTest(key=repr(key)):
+                hb = CountryStub1()
+                self.assertEqual(hb.setdefault(key, "Custom Holiday"), "Custom Holiday")
+                self.assertEqual(hb[day], "Custom Holiday")
+                self.assertTrue(all(type(dt) is date for dt in hb))
+
+    def test_setdefault_expand_false(self):
+        day = date(2014, 1, 1)
+        hb = CountryStub1(expand=False)
+        self.assertEqual(hb.setdefault(day, "Fallback"), "Fallback")
+        self.assertEqual(hb.years, set())
+        self.assertEqual(dict(hb), {day: "Fallback"})
+
+        hb = CountryStub1(years=2014, expand=False)
+        self.assertEqual(hb.setdefault(day, "Fallback"), "New Year's Day")
+        self.assertEqual(hb[day], "New Year's Day")
+
+    def test_setdefault_default_value(self):
+        day = date(2014, 1, 3)
+        self.assertEqual(self.hb.setdefault(date(2014, 1, 1)), "New Year's Day")
+        self.assertIsNone(self.hb.setdefault(day))
+        self.assertIsNone(self.hb[day])
+        self.assertIsNone(self.hb.setdefault(day, "Fallback"))
+        for default in (None, ""):
+            with self.subTest(default=default):
+                hb = CountryStub1()
+                self.assertEqual(hb.setdefault(day, default), default)
+                self.assertEqual(hb[day], default)
+
+    def test_setdefault_invalid_key(self):
+        for key, error in ((None, TypeError), ((), TypeError), ("invalid", ValueError)):
+            with self.subTest(key=key):
+                hb = CountryStub1()
+                self.assertRaises(error, hb.setdefault, key, "Fallback")
+                self.assertEqual(dict(hb), {})
+                self.assertEqual(hb.years, set())
+
     def test_setitem(self):
         self.assertEqual(len(self.hb), 0)
         self.hb["2014-01-03"] = "Custom Holiday"
