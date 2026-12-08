@@ -12,7 +12,7 @@
 
 import warnings
 
-from holidays.calendars import _CustomIslamicHolidays
+from holidays.calendars import _CustomHinduHolidays, _CustomIslamicHolidays
 from holidays.calendars.gregorian import (
     JAN,
     FEB,
@@ -278,6 +278,7 @@ class India(
         "pa",
         "ta",
         "te",
+        "ur_PK",
     )
     _deprecated_subdivisions = (
         "DD",  # Daman and Diu.
@@ -314,7 +315,7 @@ class India(
         the corresponding dates in the Umm al-Qura calendar.
         """
         ChristianHolidays.__init__(self)
-        HinduCalendarHolidays.__init__(self)
+        HinduCalendarHolidays.__init__(self, cls=IndiaHinduHolidays)
         IslamicHolidays.__init__(
             self,
             cls=IndiaIslamicHolidays,
@@ -2282,6 +2283,16 @@ class IND(India):
     pass
 
 
+class IndiaHinduHolidays(_CustomHinduHolidays):
+    HOLI_DATES = {
+        2027: (MAR, 23),
+    }
+
+    MAHAVIR_JAYANTI_DATES = {
+        2027: (APR, 19),
+    }
+
+
 class IndiaIslamicHolidays(_CustomIslamicHolidays):
     ALI_BIRTHDAY_DATES_CONFIRMED_YEARS = (2001, 2027)
     ALI_BIRTHDAY_DATES = {
@@ -2312,7 +2323,6 @@ class IndiaIslamicHolidays(_CustomIslamicHolidays):
 
     JUMUATUL_WIDA_DATES_CONFIRMED_YEARS = (2001, 2027)
     JUMUATUL_WIDA_DATES = {
-        2009: (SEP, 18),
         2010: (SEP, 10),
         2015: (JUL, 17),
         2018: (JUN, 15),
