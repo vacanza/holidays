@@ -351,3 +351,62 @@ class TestFiji(CommonCountryTests, TestCase):
             ("2026-12-26", "Boxing Day"),
             ("2026-12-28", "Boxing Day (observed)"),
         )
+
+    def test_l10n_default(self):
+        self.assertLocalizedHolidays(
+            ("2026-01-01", "New Year's Day"),
+            ("2026-04-03", "Good Friday"),
+            ("2026-04-04", "Easter Saturday"),
+            ("2026-04-06", "Easter Monday"),
+            ("2026-05-15", "Girmit Day"),
+            ("2026-05-29", "Ratu Sir Lala Sukuna Day"),
+            ("2026-08-24", "Prophet Mohammed's Birthday"),
+            ("2026-09-07", "Constitution Day"),
+            ("2026-10-10", "Fiji Day"),
+            ("2026-10-12", "Fiji Day (observed)"),
+            ("2026-11-08", "Diwali"),
+            ("2026-11-09", "Diwali (observed)"),
+            ("2026-12-25", "Christmas Day"),
+            ("2026-12-26", "Boxing Day"),
+            ("2026-12-28", "Boxing Day (observed)"),
+        )
+
+    def test_l10n_en_us(self):
+        self.assertLocalizedHolidays(
+            "en_US",
+            ("2026-01-01", "New Year's Day"),
+            ("2026-04-03", "Good Friday"),
+            ("2026-04-04", "Easter Saturday"),
+            ("2026-04-06", "Easter Monday"),
+            ("2026-05-15", "Girmit Day"),
+            ("2026-05-29", "Ratu Sir Lala Sukuna Day"),
+            ("2026-08-24", "Prophet's Birthday"),
+            ("2026-09-07", "Constitution Day"),
+            ("2026-10-10", "Fiji Day"),
+            ("2026-10-12", "Fiji Day (observed)"),
+            ("2026-11-08", "Diwali"),
+            ("2026-11-09", "Diwali (observed)"),
+            ("2026-12-25", "Christmas Day"),
+            ("2026-12-26", "Boxing Day"),
+            ("2026-12-28", "Boxing Day (observed)"),
+        )
+
+    def test_l10n_ur_pk(self):
+        self.assertLocalizedHolidays(
+            "ur_PK",
+            ("2026-01-01", "نئے سال کا دن"),
+            ("2026-04-03", "گڈ فرائیڈے"),
+            ("2026-04-04", "ایسٹر ہفتہ"),
+            ("2026-04-06", "ایسٹر پیر"),
+            ("2026-05-15", "یوم گرمٹ"),
+            ("2026-05-29", "راتو سر لالا سوکونا کا دن"),
+            ("2026-08-24", "عید میلاد النبی"),
+            ("2026-09-07", "یوم دستور"),
+            ("2026-10-10", "یوم فجی"),
+            ("2026-10-12", "یوم فجی (منایا گیا)"),
+            ("2026-11-08", "دیوالی"),
+            ("2026-11-09", "دیوالی (منایا گیا)"),
+            ("2026-12-25", "کرسمس کا دن"),
+            ("2026-12-26", "باکسنگ ڈے"),
+            ("2026-12-28", "باکسنگ ڈے (منایا گیا)"),
+        )

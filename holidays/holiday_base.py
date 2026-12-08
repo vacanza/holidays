@@ -22,7 +22,7 @@ from datetime import UTC, date, datetime, timedelta
 from functools import cached_property
 from gettext import gettext, translation
 from pathlib import Path
-from typing import Any, Literal, Union, cast
+from typing import Any, Literal, cast
 
 from dateutil.parser import parse
 
@@ -317,9 +317,7 @@ class HolidayBase(dict[date, str]):
 
         self._initialized = True
 
-    def __add__(
-        self, other: Union[int, "HolidayBase", "HolidaySum"]
-    ) -> "HolidayBase | HolidaySum":
+    def __add__(self, other: "int | HolidayBase | HolidaySum") -> "HolidayBase | HolidaySum":
         """Add another holidays object creating a
         [`HolidaySum`][holidays.holiday_base.HolidaySum] object.
 
@@ -389,7 +387,7 @@ class HolidayBase(dict[date, str]):
             # This part is responsible for _add_holiday_* syntactic sugar support.
             add_holiday_prefix = "_add_holiday_"
             # Raise early if prefix doesn't match to avoid patterns checks.
-            if name[: len(add_holiday_prefix)] != add_holiday_prefix:
+            if not name.startswith(add_holiday_prefix):
                 raise e
 
             tokens = name.split("_")
@@ -493,7 +491,7 @@ class HolidayBase(dict[date, str]):
 
     def __getitem__(self, key: DateLike) -> Any:
         if isinstance(key, slice):
-            if not key.start or not key.stop:
+            if key.start is None or key.stop is None:
                 raise ValueError("Both start and stop must be given.")
 
             start = self.__keytransform__(key.start)
@@ -1072,9 +1070,7 @@ class HolidayBase(dict[date, str]):
         elif lookup == "contains":
             return [dt for dt, name in holiday_name_dates if holiday_name in name]
         elif lookup == "startswith":
-            return [
-                dt for dt, name in holiday_name_dates if holiday_name == name[: len(holiday_name)]
-            ]
+            return [dt for dt, name in holiday_name_dates if name.startswith(holiday_name)]
         elif lookup == "iexact":
             holiday_name_lower = holiday_name.lower()
             return [dt for dt, name in holiday_name_dates if holiday_name_lower == name.lower()]
@@ -1306,7 +1302,7 @@ class HolidayBase(dict[date, str]):
                 holiday_names = [name for name in holiday_names if holiday_name != name]
             else:  # startswith
                 holiday_names = [
-                    name for name in holiday_names if holiday_name != name[: len(holiday_name)]
+                    name for name in holiday_names if not name.startswith(holiday_name)
                 ]
             if holiday_names:
                 self[dt] = HOLIDAY_NAME_DELIMITER.join(holiday_names)
@@ -1368,9 +1364,7 @@ class HolidaySum(HolidayBase):
     years: set[int]
     """The years calculated."""
 
-    def __init__(
-        self, h1: Union[HolidayBase, "HolidaySum"], h2: Union[HolidayBase, "HolidaySum"]
-    ) -> None:
+    def __init__(self, h1: "HolidayBase | HolidaySum", h2: "HolidayBase | HolidaySum") -> None:
         """
         Args:
             h1:
