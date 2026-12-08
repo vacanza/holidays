@@ -1314,7 +1314,8 @@ class HolidayBase(dict[date, str]):
 
         The date is normalized and, if `expand` is True, its year's holidays are
         populated before checking whether it is already present. An existing
-        holiday name is returned unchanged.
+        holiday name is returned unchanged. If `default` is omitted or `None`,
+        no value is inserted for a date that is not a holiday.
 
         Args:
             key:
@@ -1322,11 +1323,14 @@ class HolidayBase(dict[date, str]):
                 or string recognized by `dateutil.parser.parse()`.
             default:
                 The value to insert and return if the date is not a holiday.
-                Defaults to `None`, as with `dict.setdefault()`.
+                Defaults to `None`, which returns `None` without inserting a value.
 
         Returns:
-            The existing holiday name, or the newly inserted `default` value.
+            The existing holiday name, the newly inserted `default` value, or `None`
+            if the date is not a holiday and no non-`None` default is provided.
         """
+        if default is None:
+            return self.get(key)
         return dict.setdefault(self, self.__keytransform__(key), default)
 
     def update(  # type: ignore[override]

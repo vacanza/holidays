@@ -1474,13 +1474,37 @@ class TestStandardMethods(TestCase):
         day = date(2014, 1, 3)
         self.assertEqual(self.hb.setdefault(date(2014, 1, 1)), "New Year's Day")
         self.assertIsNone(self.hb.setdefault(day))
-        self.assertIsNone(self.hb[day])
-        self.assertIsNone(self.hb.setdefault(day, "Fallback"))
-        for default in (None, ""):
-            with self.subTest(default=default):
+        self.assertNotIn(day, self.hb)
+        self.assertEqual(self.hb.get_list(day), [])
+        self.assertEqual(self.hb.setdefault(day, "Fallback"), "Fallback")
+        self.assertEqual(self.hb.get_list(day), ["Fallback"])
+
+        hb = CountryStub1()
+        self.assertEqual(hb.setdefault(day, ""), "")
+        self.assertEqual(hb[day], "")
+        self.assertEqual(hb.get_list(day), [])
+
+    def test_setdefault_none(self):
+        day = date(2014, 1, 3)
+        for years, expand in (((), True), ((2014,), True), ((), False), ((2014,), False)):
+            for args in ((), (None,)):
+                with self.subTest(years=years, expand=expand, default=repr(args)):
+                    hb = CountryStub1(years=years, expand=expand)
+                    self.assertIsNone(hb.setdefault(day, *args))
+                    self.assertIsNone(hb.setdefault(day, *args))
+                    self.assertNotIn(day, hb)
+                    self.assertEqual(hb.get_list(day), [])
+                    self.assertEqual(hb.years, {2014} if years or expand else set())
+
+    def test_setdefault_none_date_like_keys(self):
+        day = date(2014, 1, 3)
+        for key in (day, datetime(2014, 1, 3, 12), "2014-01-03", 1388707200, 1388707200.0):
+            with self.subTest(key=repr(key)):
                 hb = CountryStub1()
-                self.assertEqual(hb.setdefault(day, default), default)
-                self.assertEqual(hb[day], default)
+                self.assertIsNone(hb.setdefault(key, None))
+                self.assertNotIn(day, hb)
+                self.assertEqual(hb.get_list(key), [])
+                self.assertEqual(hb.years, {2014})
 
     def test_setdefault_invalid_key(self):
         for key, error in ((None, TypeError), ((), TypeError), ("invalid", ValueError)):
