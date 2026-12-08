@@ -70,7 +70,7 @@ class Singapore(
     observed_estimated_label = tr("%s (observed, estimated)")
     # %s (observed).
     observed_label = tr("%s (observed)")
-    supported_languages = ("en_SG", "en_US", "kn", "hi", "ms", "th", "zh_CN")
+    supported_languages = ("en_SG", "en_US", "hi", "kn", "ms", "th", "zh_CN")
 
     def __init__(self, *args, islamic_show_estimated: bool = True, **kwargs):
         """
