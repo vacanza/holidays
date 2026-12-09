@@ -221,7 +221,48 @@ class Thailand(ObservedHolidayBase, InternationalHolidays, StaticHolidays, ThaiC
 
         return weekend
 
+    def _populate_observed(self, dts: set[date], *, multiple: bool = False) -> None:
+        super()._populate_observed(dts, multiple=multiple)
+
+        # วันหยุดชดเชยวันสงกรานต์
+        # If Songkran happened to be held on the weekends, only one in-lieu
+        #   public holiday is added.
+        #   - CASE 1: THU-FRI-SAT -> 1 in-lieu on MON
+        #   - CASE 2: FRI-SAT-SUN -> 1 in-lieu on MON
+        #   - CASE 3: SAT-SUN-MON -> 1 in-lieu on TUE
+        #   - CASE 4: SUN-MON-TUE -> 1 in-lieu on WED
+        if self._year >= 1995 and self._year != 2020:
+            self._add_observed(
+                date(self._year, APR, 12 if self._year <= 1997 else 13),
+                rule=THU_FRI_TO_NEXT_WORKDAY + SAT_SUN_TO_NEXT_WORKDAY,
+            )
+
+        # วันหยุดชดเชยวันสิ้นปี
+        # Added separately from New Year's Eve itself so that it wouldn't
+        #   go over the next year.
+        #   - CASE 1: SAT-SUN -> 1 in-lieu on TUE.
+        #   - CASE 2: SUN-MON -> 1 in-lieu on TUE.
+        if self._year >= 1995 and self._year != 2024:
+            self._add_observed(
+                date(self._year - 1, DEC, 31),
+                # New Year's Eve.
+                name=tr("วันสิ้นปี"),
+                rule=SAT_SUN_TO_NEXT_TUE,
+            )
+
+        if self._year >= 1954:
+            self._add_observed(
+                self._thai_calendar.khao_phansa_date(self._year), rule=SAT_TO_NEXT_MON
+            )
+            if self._year >= 1962:
+                self._add_observed(
+                    self._thai_calendar.asarnha_bucha_date(self._year),
+                    rule=SAT_SUN_TO_NEXT_MON_TUE,
+                )
+
     def _populate_public_holidays(self):
+        dts_observed = set()
+
         # Fixed Date Holidays
 
         # วันขึ้นปีใหม่
@@ -233,7 +274,7 @@ class Thailand(ObservedHolidayBase, InternationalHolidays, StaticHolidays, ThaiC
         if self._year >= 1941:
             # New Year's Day.
             name = tr("วันขึ้นปีใหม่")
-            self._add_observed(self._add_new_years_day(name))
+            dts_observed.add(self._add_new_years_day(name))
             if self._year <= 1945 or 1948 <= self._year <= 1954:
                 self._add_new_years_day_two(name)
 
@@ -275,7 +316,7 @@ class Thailand(ObservedHolidayBase, InternationalHolidays, StaticHolidays, ThaiC
             else:
                 # Maha Chakri Memorial Day.
                 name = tr("วันที่ระลึกมหาจักรี")
-            self._add_observed(self._add_holiday_apr_6(name))
+            dts_observed.add(self._add_holiday_apr_6(name))
 
         # พระราชพิธีตะรุษะสงกรานต์ แลนักขัตฤกษ์ (1914-1925)
         # ตะรุษะสงกรานต์ (1926-1937)
@@ -301,11 +342,11 @@ class Thailand(ObservedHolidayBase, InternationalHolidays, StaticHolidays, ThaiC
             # Songkran Festival.
             name = tr("วันสงกรานต์")
             if 1989 <= self._year <= 1997:
-                dt = self._add_holiday_apr_12(name)
+                self._add_holiday_apr_12(name)
                 self._add_holiday_apr_13(name)
                 self._add_holiday_apr_14(name)
             elif 1957 <= self._year <= 1988:
-                self._add_observed(self._add_holiday_apr_13(name))
+                dts_observed.add(self._add_holiday_apr_13(name))
             elif 1926 <= self._year <= 1940:
                 if self._year == 1940:
                     # Songkran New Year.
@@ -328,22 +369,9 @@ class Thailand(ObservedHolidayBase, InternationalHolidays, StaticHolidays, ThaiC
                     18,
                 )
             else:
-                dt = self._add_holiday_apr_13(name)
+                self._add_holiday_apr_13(name)
                 self._add_holiday_apr_14(name)
                 self._add_holiday_apr_15(name)
-
-            # วันหยุดชดเชยวันสงกรานต์
-            # If Songkran happened to be held on the weekends, only one in-lieu
-            #   public holiday is added.
-            #   - CASE 1: THU-FRI-SAT -> 1 in-lieu on MON
-            #   - CASE 2: FRI-SAT-SUN -> 1 in-lieu on MON
-            #   - CASE 3: SAT-SUN-MON -> 1 in-lieu on TUE
-            #   - CASE 4: SUN-MON-TUE -> 1 in-lieu on WED
-            # See in lieu logic in `_add_observed(dt: date)`.
-            # Status: In Use.
-
-            if self._year >= 1995:
-                self._add_observed(dt, rule=THU_FRI_TO_NEXT_WORKDAY + SAT_SUN_TO_NEXT_WORKDAY)
 
         # วันแรงงานแห่งชาติ
         # Status: In-Use.
@@ -353,7 +381,7 @@ class Thailand(ObservedHolidayBase, InternationalHolidays, StaticHolidays, ThaiC
 
         if self._year >= 1974:
             # National Labor Day.
-            self._add_observed(self._add_labor_day(tr("วันแรงงานแห่งชาติ")))
+            dts_observed.add(self._add_labor_day(tr("วันแรงงานแห่งชาติ")))
 
         # วันขอพระราชทานรัฐธรรมนูญ (1938-1939)
         # วันชาติ (1940-Present)
@@ -371,7 +399,7 @@ class Thailand(ObservedHolidayBase, InternationalHolidays, StaticHolidays, ThaiC
                 # Constitution Petition Day.
                 else tr("วันขอพระราชทานรัฐธรรมนูญ")
             )
-            self._add_observed(
+            dts_observed.add(
                 self._add_holiday_jun_24(name)
                 if self._year <= 1959
                 else self._add_holiday_dec_5(name)
@@ -406,10 +434,10 @@ class Thailand(ObservedHolidayBase, InternationalHolidays, StaticHolidays, ThaiC
             name = tr("วันฉัตรมงคล")
             if self._year >= 2020:
                 # Rama X (2020-Present).
-                self._add_observed(self._add_holiday_may_4(name))
+                dts_observed.add(self._add_holiday_may_4(name))
             elif 1958 <= self._year <= 2016:
                 # Rama IX (1958-2016).
-                self._add_observed(self._add_holiday_may_5(name))
+                dts_observed.add(self._add_holiday_may_5(name))
             elif 1926 <= self._year <= 1935:
                 # Coronation Day.
                 name = tr("พระราชพิธีฉัตรมงคล")
@@ -431,7 +459,7 @@ class Thailand(ObservedHolidayBase, InternationalHolidays, StaticHolidays, ThaiC
         # Starts in 2019 (B.E. 2562).
 
         if self._year >= 2019:
-            self._add_observed(
+            dts_observed.add(
                 self._add_holiday_jun_3(
                     # HM Queen Suthida's Birthday.
                     tr("วันเฉลิมพระชนมพรรษาสมเด็จพระนางเจ้าสุทิดา พัชรสุธาพิมลลักษณ พระบรมราชินี")
@@ -443,7 +471,7 @@ class Thailand(ObservedHolidayBase, InternationalHolidays, StaticHolidays, ThaiC
         # Started in 2017 (B.E. 2560).
 
         if self._year >= 2017:
-            self._add_observed(
+            dts_observed.add(
                 self._add_holiday_jul_28(
                     # HM King Maha Vajiralongkorn's Birthday.
                     tr(
@@ -461,7 +489,7 @@ class Thailand(ObservedHolidayBase, InternationalHolidays, StaticHolidays, ThaiC
         # Now acts as the Queen Mother from 2017 onwards.
 
         if self._year >= 1976:
-            self._add_observed(
+            dts_observed.add(
                 self._add_holiday_aug_12(
                     # HM Queen Sirikit the Queen Mother's Birthday.
                     tr("วันเฉลิมพระชนมพรรษาสมเด็จพระบรมราชชนนีพันปีหลวง")
@@ -482,9 +510,9 @@ class Thailand(ObservedHolidayBase, InternationalHolidays, StaticHolidays, ThaiC
         # National Mother's Day.
         name = tr("วันแม่แห่งชาติ")
         if 1950 <= self._year <= 1957:
-            self._add_observed(self._add_holiday_apr_15(name))
+            dts_observed.add(self._add_holiday_apr_15(name))
         elif self._year >= 1976:
-            self._add_observed(self._add_holiday_aug_12(name))
+            dts_observed.add(self._add_holiday_aug_12(name))
 
         # วันประกาศสันติภาพ
         # Status: Defunct.
@@ -513,7 +541,7 @@ class Thailand(ObservedHolidayBase, InternationalHolidays, StaticHolidays, ThaiC
             else:
                 # Anniversary for the Death of King Bhumibol Adulyadej.
                 name = tr("วันคล้ายวันสวรรคตพระบาทสมเด็จพระปรมินทรมหาภูมิพลอดุลยเดช บรมนาถบพิตร")
-            self._add_observed(self._add_holiday_oct_13(name))
+            dts_observed.add(self._add_holiday_oct_13(name))
 
         # ทำบุญพระบรมอัษฐิพระพุทธเจ้าหลวง (1914-1925)
         # วันสวรรคตแห่งพระบาทสมเด็จพระพุทธเจ้าหลวง (1926-1937)
@@ -532,7 +560,7 @@ class Thailand(ObservedHolidayBase, InternationalHolidays, StaticHolidays, ThaiC
             else:
                 # Merit-making Ceremony for the Royal Ashes of HM King Chulalongkorn.
                 name = tr("ทำบุญพระบรมอัษฐิพระพุทธเจ้าหลวง")
-            self._add_observed(self._add_holiday_oct_23(name))
+            dts_observed.add(self._add_holiday_oct_23(name))
 
         # วันสหประชาชาติ
         # Status: Defunct.
@@ -596,7 +624,7 @@ class Thailand(ObservedHolidayBase, InternationalHolidays, StaticHolidays, ThaiC
 
         if self._year >= 1946:
             # Rama IX (1946-2016; In Memoriam 2017-Present).
-            self._add_observed(self._add_holiday_dec_5(name))
+            dts_observed.add(self._add_holiday_dec_5(name))
             if self._year <= 1953:
                 self._add_holiday_dec_6(name)
                 if self._year == 1951:
@@ -632,7 +660,7 @@ class Thailand(ObservedHolidayBase, InternationalHolidays, StaticHolidays, ThaiC
 
         if self._year >= 1980:
             # National Father's Day.
-            self._add_observed(self._add_holiday_dec_5(tr("วันพ่อแห่งชาติ")))
+            dts_observed.add(self._add_holiday_dec_5(tr("วันพ่อแห่งชาติ")))
 
         # วันรัฐธรรมนูญ
         # Status: In-Use.
@@ -643,7 +671,7 @@ class Thailand(ObservedHolidayBase, InternationalHolidays, StaticHolidays, ThaiC
         if self._year >= 1938:
             # Constitution Day.
             name = tr("วันรัฐธรรมนูญ")
-            self._add_observed(self._add_holiday_dec_10(name))
+            dts_observed.add(self._add_holiday_dec_10(name))
             if self._year <= 1947 or 1950 <= self._year <= 1953:
                 self._add_holiday_dec_9(name)
                 self._add_holiday_dec_11(name)
@@ -656,21 +684,7 @@ class Thailand(ObservedHolidayBase, InternationalHolidays, StaticHolidays, ThaiC
 
         if 1941 <= self._year <= 1956 or self._year >= 1989:
             # New Year's Eve.
-            name = tr("วันสิ้นปี")
-            self._add_new_years_eve(name)
-
-            # วันหยุดชดเชยวันสิ้นปี
-            # Status: In-Use.
-            # Added separately from New Year's Eve itself so that it would't
-            #   go over the next year.
-            #   - CASE 1: SAT-SUN -> 1 in-lieu on TUE.
-            #   - CASE 2: SUN-MON -> 1 in-lieu on TUE.
-            # See in lieu logic in `_add_observed(dt: date)`.
-
-            if self._year >= 1995 and self._year != 2024:
-                self._add_observed(
-                    date(self._year - 1, DEC, 31), name=name, rule=SAT_SUN_TO_NEXT_TUE
-                )
+            self._add_new_years_eve(tr("วันสิ้นปี"))
 
         # Thai Lunar Calendar Holidays
         # See `_ThaiLunisolar` in holidays/utils.py for more details.
@@ -682,7 +696,7 @@ class Thailand(ObservedHolidayBase, InternationalHolidays, StaticHolidays, ThaiC
         # **For pre-1941 data, Buddhist Era year starts on APR 1st.
 
         if 1915 <= self._year <= 1925 or self._year >= 1938:
-            self._add_observed(
+            dts_observed.add(
                 self._add_makha_bucha(
                     # Makha Bucha.
                     tr("วันมาฆบูชา")
@@ -718,7 +732,7 @@ class Thailand(ObservedHolidayBase, InternationalHolidays, StaticHolidays, ThaiC
             if self._year <= 1937:
                 self._add_holiday(name, _timedelta(dt, -1))
         else:
-            self._add_observed(dt)
+            dts_observed.add(dt)
 
         # วันเข้าพรรษา-วันอาสาฬหบูชา
         # Status: In-Use.
@@ -749,14 +763,13 @@ class Thailand(ObservedHolidayBase, InternationalHolidays, StaticHolidays, ThaiC
                     self._add_holiday(name, _timedelta(dt, +2))
                     self._add_holiday(name, _timedelta(dt, +3))
                     self._add_holiday(name, _timedelta(dt, +4))
-        else:
-            self._add_observed(dt, rule=SAT_TO_NEXT_MON)
-            if self._year >= 1962:
-                self._add_observed(
-                    # Asarnha Bucha.
-                    self._add_asarnha_bucha(tr("วันอาสาฬหบูชา")),
-                    rule=SAT_SUN_TO_NEXT_MON_TUE,
-                )
+        elif self._year >= 1962:
+            # Asarnha Bucha.
+            self._add_asarnha_bucha(tr("วันอาสาฬหบูชา"))
+
+        dts_observed.discard(None)
+        if self.observed:
+            self._populate_observed(dts_observed)
 
     def _populate_armed_forces_holidays(self):
         # วันกองทัพไทย
@@ -995,6 +1008,9 @@ class ThailandStaticHolidays:
     """
     วันหยุดพิเศษ (เพิ่มเติม) - see Bank of Thailand's DB for Cross-Check.
 
+    References:
+       * [HM Queen Sirikit The Queen Mother's Royal Cremation Ceremony](https://web.archive.org/web/20261209085018/https://thailand.prd.go.th/en/content/page/index/id/559233)
+
     Special Bank Holidays Pre-1992:
        * [HM Queen Rambai Barni's Royal Cremation Ceremony](https://web.archive.org/web/20250428140115/https://ratchakitcha.soc.go.th/documents/1560949.pdf)
     """
@@ -1136,7 +1152,18 @@ class ThailandStaticHolidays:
             (JUN, 2, thai_bridge_public_holiday),
             (AUG, 11, thai_bridge_public_holiday),
         ),
-        2026: (JAN, 2, thai_bridge_public_holiday),
+        2026: (
+            (JAN, 2, thai_bridge_public_holiday),
+            (
+                DEC,
+                16,
+                # HM Queen Sirikit The Queen Mother's Royal Cremation Ceremony.
+                tr(
+                    "วันพระราชพิธีถวายพระเพลิงพระบรมศพสมเด็จพระนางเจ้าสิริกิติ์"
+                    " พระบรมราชินีนาถ พระบรมราชชนนีพันปีหลวง"
+                ),
+            ),
+        ),
     }
     # Royal Ploughing Ceremony.
     special_workday_holidays = {1999: (MAY, 14, tr("วันพืชมงคล"))}

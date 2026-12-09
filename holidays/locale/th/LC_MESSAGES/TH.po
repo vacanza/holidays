@@ -14,10 +14,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.95\n"
+"Project-Id-Version: Holidays 0.111\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2023-03-02 00:37+0700\n"
-"PO-Revision-Date: 2026-04-09 19:54+0700\n"
+"PO-Revision-Date: 2026-12-10 02:43+0800\n"
 "Last-Translator: PPsyrius <ppsyrius@ppsyrius.dev>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: th\n"
@@ -30,6 +30,10 @@ msgstr ""
 #. %s (in lieu).
 #, c-format
 msgid "ชดเชย%s"
+msgstr ""
+
+#. New Year's Eve.
+msgid "วันสิ้นปี"
 msgstr ""
 
 #. New Year's Day.
@@ -197,10 +201,6 @@ msgstr ""
 msgid "วันรัฐธรรมนูญ"
 msgstr ""
 
-#. New Year's Eve.
-msgid "วันสิ้นปี"
-msgstr ""
-
 #. Makha Bucha.
 msgid "วันมาฆบูชา"
 msgstr ""
@@ -339,4 +339,9 @@ msgstr ""
 
 #. HM King Maha Vajiralongkorn's Coronation Celebrations.
 msgid "พระราชพิธีบรมราชาภิเษก พระบาทสมเด็จพระวชิรเกล้าเจ้าอยู่หัว"
+msgstr ""
+
+#. HM Queen Sirikit The Queen Mother's Royal Cremation Ceremony.
+msgid ""
+"วันพระราชพิธีถวายพระเพลิงพระบรมศพสมเด็จพระนางเจ้าสิริกิติ์ พระบรมราชินีนาถ พระบรมราชชนนีพันปีหลวง"
 msgstr ""

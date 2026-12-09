@@ -14,11 +14,11 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.108\n"
+"Project-Id-Version: Holidays 0.111\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2026-10-24 16:26+0000\n"
-"PO-Revision-Date: 2026-10-24 22:01+0000\n"
-"Last-Translator: jiteshgulati <jiteshgulati805@gmail.com>\n"
+"PO-Revision-Date: 2026-12-10 02:43+0800\n"
+"Last-Translator: PPsyrius <ppsyrius@ppsyrius.dev>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: th\n"
 "MIME-Version: 1.0\n"
@@ -27,114 +27,12 @@ msgstr ""
 "Generated-By: Lingva 5.0.7\n"
 "X-Source-Language: th\n"
 
-#. %s (in lieu).
-#, c-format
-msgid "ชดเชย%s"
-msgstr ""
-
-#. New Year's Day.
-msgid "วันขึ้นปีใหม่"
-msgstr ""
-
-#. Makha Bucha.
-msgid "วันมาฆบูชา"
-msgstr ""
-
-#. Chakri Memorial Day.
-msgid "วันพระบาทสมเด็จพระพุทธยอดฟ้าจุฬาโลกมหาราช และวันที่ระลึกมหาจักรีบรมราชวงศ์"
-msgstr ""
-
-#. Songkran Festival.
-msgid "วันสงกรานต์"
-msgstr ""
-
-#. National Labor Day.
-msgid "วันแรงงานแห่งชาติ"
-msgstr ""
-
-#. Coronation Day.
-msgid "วันฉัตรมงคล"
-msgstr ""
-
-#. HM Queen Suthida's Birthday.
-msgid "วันเฉลิมพระชนมพรรษาสมเด็จพระนางเจ้าสุทิดา พัชรสุธาพิมลลักษณ พระบรมราชินี"
-msgstr ""
-
-#. Mid-Year Closing Day.
-msgid "วันหยุดภาคครึ่งปีของสถาบันการเงินและสถาบันการเงินเฉพาะกิจ"
-msgstr ""
-
-#. HM King Maha Vajiralongkorn's Birthday.
-msgid ""
-"วันเฉลิมพระชนมพรรษาพระบาทสมเด็จพระปรเมนทรรามาธิบดีศรีสินทรมหาวชิราลงกรณ พระวชิรเกล้าเจ้าอยู่หัว"
-msgstr ""
-
-#. HM Queen Sirikit the Queen Mother's Birthday.
-msgid "วันเฉลิมพระชนมพรรษาสมเด็จพระบรมราชชนนีพันปีหลวง"
-msgstr ""
-
-#. HM Queen Sirikit's Birthday.
-msgid "วันเฉลิมพระชนมพรรษาสมเด็จพระนางเจ้าสิริกิติ์ พระบรมราชินีนาถ"
-msgstr ""
-
-#. National Mother's Day.
-msgid "วันแม่แห่งชาติ"
-msgstr ""
-
-#. HM King Bhumibol Adulyadej Memorial Day.
-msgid "วันนวมินทรมหาราช"
-msgstr ""
-
-#. Anniversary for the Death of King Bhumibol Adulyadej the Great.
-msgid "วันคล้ายวันสวรรคตพระบาทสมเด็จพระบรมชนกาธิเบศร มหาภูมิพลอดุลยเดชมหาราช บรมนาถบพิตร"
-msgstr ""
-
-#. Anniversary for the Death of King Bhumibol Adulyadej.
-msgid "วันคล้ายวันสวรรคตพระบาทสมเด็จพระปรมินทรมหาภูมิพลอดุลยเดช บรมนาถบพิตร"
-msgstr ""
-
-#. HM King Chulalongkorn Memorial Day.
-msgid "วันปิยมหาราช"
-msgstr ""
-
-#. HM King Bhumibol Adulyadej the Great's Birthday Anniversary.
-msgid "วันคล้ายวันเฉลิมพระชนมพรรษาพระบาทสมเด็จพระบรมชนกาธิเบศร มหาภูมิพลอดุลยเดชมหาราช บรมนาถบพิตร"
-msgstr ""
-
-#. HM King Bhumibol Adulyadej Birthday Anniversary.
-msgid "วันคล้ายวันเฉลิมพระชนมพรรษาพระบาทสมเด็จพระปรมินทรมหาภูมิพลอดุลยเดช บรมนาถบพิตร"
-msgstr ""
-
-#. HM King Bhumibol Adulyadej Birthday Anniversary.
-msgid "วันเฉลิมพระชนมพรรษาพระบาทสมเด็จพระปรมินทรมหาภูมิพลอดุลยเดช บรมนาถบพิตร"
-msgstr ""
-
-#. National Day.
-msgid "วันชาติ"
-msgstr ""
-
-#. National Father's Day.
-msgid "วันพ่อแห่งชาติ"
-msgstr ""
-
-#. Constitution Day.
-msgid "วันรัฐธรรมนูญ"
-msgstr ""
-
 #. New Year's Eve.
 msgid "วันสิ้นปี"
 msgstr ""
 
-#. Asarnha Bucha.
-msgid "วันอาสาฬหบูชา"
-msgstr ""
-
-#. Buddhist Lent Day.
-msgid "วันเข้าพรรษา"
-msgstr ""
-
-#. Visakha Bucha.
-msgid "วันวิสาขบูชา"
+#. Mid-Year Closing Day.
+msgid "วันหยุดภาคครึ่งปีของสถาบันการเงินและสถาบันการเงินเฉพาะกิจ"
 msgstr ""
 
 #. Special In-Lieu Holiday.
@@ -153,6 +51,10 @@ msgstr ""
 msgid "พระราชพิธีฉลองสิริราชสมบัติครบ 60 ปี พ.ศ. 2549"
 msgstr ""
 
+#. Songkran Festival.
+msgid "วันสงกรานต์"
+msgstr ""
+
 #. HM King Bhumibol Adulyadej's Golden Jubilee.
 msgid "พระราชพิธีกาญจนาภิเษก พ.ศ. 2539"
 msgstr ""
@@ -163,4 +65,17 @@ msgstr ""
 
 #. HM King Maha Vajiralongkorn's Coronation Celebrations.
 msgid "พระราชพิธีบรมราชาภิเษก พระบาทสมเด็จพระวชิรเกล้าเจ้าอยู่หัว"
+msgstr ""
+
+#. HM Queen Sirikit The Queen Mother's Royal Cremation Ceremony.
+msgid ""
+"วันพระราชพิธีถวายพระเพลิงพระบรมศพสมเด็จพระนางเจ้าสิริกิติ์ พระบรมราชินีนาถ พระบรมราชชนนีพันปีหลวง"
+msgstr ""
+
+#. Makha Bucha.
+msgid "วันมาฆบูชา"
+msgstr ""
+
+#. HM King Chulalongkorn Memorial Day.
+msgid "วันปิยมหาราช"
 msgstr ""

@@ -13,6 +13,7 @@
 from datetime import date
 
 from holidays.calendars.gregorian import JAN, FEB, MAR, APR, MAY, JUN, JUL, AUG, SEP, OCT, DEC
+from holidays.constants import PUBLIC
 from holidays.countries.thailand import Thailand
 from holidays.groups import InternationalHolidays, StaticHolidays, ThaiCalendarHolidays
 from holidays.helpers import tr
@@ -25,9 +26,7 @@ from holidays.observed_holiday_base import (
 )
 
 
-class StockExchangeOfThailand(
-    ObservedHolidayBase, InternationalHolidays, StaticHolidays, ThaiCalendarHolidays
-):
+class StockExchangeOfThailand(Thailand):
     """Stock Exchange of Thailand (SET) holidays.
 
     SET is closed on the financial institutions holidays announced by the Bank of Thailand.
@@ -77,168 +76,71 @@ class StockExchangeOfThailand(
         * [2021](https://web.archive.org/web/20230322223136/https://www.bot.or.th/Thai/FinancialInstitutions/FIholiday/Pages/2021.aspx)
     """
 
+    country = None  # type: ignore[assignment]
     market = "XBKK"
-    default_language = "th"
-    # %s (in lieu).
-    observed_label = tr("ชดเชย%s")
     parent_entity = Thailand
     # First year in the Bank of Thailand's financial institutions holidays records.
     start_year = 1992
-    supported_languages = ("en_US", "th", "uk")
+    supported_categories = (PUBLIC,)  # type: ignore[assignment]
 
     def __init__(self, *args, **kwargs):
         InternationalHolidays.__init__(self)
         StaticHolidays.__init__(self, StockExchangeOfThailandStaticHolidays)
         ThaiCalendarHolidays.__init__(self)
         kwargs.setdefault("observed_rule", SAT_SUN_TO_NEXT_WORKDAY)
-        super().__init__(*args, **kwargs)
+        ObservedHolidayBase.__init__(self, *args, **kwargs)
 
-    def _populate_public_holidays(self):
-        dts_observed = set()
+    _is_observed = ObservedHolidayBase._is_observed
 
-        # New Year's Day.
-        dts_observed.add(self._add_new_years_day(tr("วันขึ้นปีใหม่")))
+    def _add_asarnha_bucha(self, name) -> date | None:
+        return super()._add_asarnha_bucha(name) if self._year >= 2007 else None
 
-        # Makha Bucha.
-        dt = self._add_makha_bucha(tr("วันมาฆบูชา"))
-        # The in-lieu day for 1996 was moved to February 29, 1996.
-        if self._year != 1996:
-            dts_observed.add(dt)
+    def _add_khao_phansa(self, name) -> date | None:
+        return super()._add_khao_phansa(name) if self._year <= 2006 else None
 
-        dts_observed.add(
-            self._add_holiday_apr_6(
-                # Chakri Memorial Day.
-                tr("วันพระบาทสมเด็จพระพุทธยอดฟ้าจุฬาโลกมหาราช และวันที่ระลึกมหาจักรีบรมราชวงศ์")
-            )
-        )
+    def _add_holiday_2nd_sat_of_jan(self, name) -> date | None:
+        return None
 
-        # Songkran Festival was postponed in 2020.
+    def _populate_observed(self, dts: set[date], *, multiple: bool = False) -> None:
         if self._year != 2020:
-            # Songkran Festival.
-            name = tr("วันสงกรานต์")
-            if self._year <= 1997:
-                dt = self._add_holiday_apr_12(name)
-                self._add_holiday_apr_13(name)
-                self._add_holiday_apr_14(name)
-            else:
-                dt = self._add_holiday_apr_13(name)
-                self._add_holiday_apr_14(name)
-                self._add_holiday_apr_15(name)
-            self._add_observed(dt, rule=FRI_SAT_TO_NEXT_WORKDAY)
-
-        # National Labor Day.
-        dts_observed.add(self._add_labor_day(tr("วันแรงงานแห่งชาติ")))
-
-        # Coronation Day.
-        name = tr("วันฉัตรมงคล")
-        if self._year >= 2020:
-            dts_observed.add(self._add_holiday_may_4(name))
-        elif self._year <= 2016:
-            dts_observed.add(self._add_holiday_may_5(name))
-
-        if self._year >= 2019:
-            dts_observed.add(
-                self._add_holiday_jun_3(
-                    # HM Queen Suthida's Birthday.
-                    tr("วันเฉลิมพระชนมพรรษาสมเด็จพระนางเจ้าสุทิดา พัชรสุธาพิมลลักษณ พระบรมราชินี")
-                )
+            self._add_observed(
+                date(self._year, APR, 12 if self._year <= 1997 else 13),
+                rule=FRI_SAT_TO_NEXT_WORKDAY,
             )
 
-        if self._year <= 2018:
-            self._add_holiday_jul_1(
-                # Mid-Year Closing Day.
-                tr("วันหยุดภาคครึ่งปีของสถาบันการเงินและสถาบันการเงินเฉพาะกิจ")
-            )
-
-        if self._year >= 2017:
-            dts_observed.add(
-                self._add_holiday_jul_28(
-                    # HM King Maha Vajiralongkorn's Birthday.
-                    tr(
-                        "วันเฉลิมพระชนมพรรษาพระบาทสมเด็จพระปรเมนทรรามาธิบดี"
-                        "ศรีสินทรมหาวชิราลงกรณ พระวชิรเกล้าเจ้าอยู่หัว"
-                    )
-                )
-            )
-
-        dts_observed.add(
-            self._add_holiday_aug_12(
-                # HM Queen Sirikit the Queen Mother's Birthday.
-                tr("วันเฉลิมพระชนมพรรษาสมเด็จพระบรมราชชนนีพันปีหลวง")
-                if self._year >= 2017
-                # HM Queen Sirikit's Birthday.
-                else tr("วันเฉลิมพระชนมพรรษาสมเด็จพระนางเจ้าสิริกิติ์ พระบรมราชินีนาถ")
+        dts.update(
+            filter(
+                None,
+                (
+                    self._thai_calendar.asarnha_bucha_date(self._year)
+                    if self._year >= 2007
+                    else self._thai_calendar.khao_phansa_date(self._year),
+                ),
             )
         )
+        # 1996 Makha Bucha and 2021 Chulalongkorn Day had moved in-lieu days in static holidays.
+        dts -= {date(1996, MAR, 3), date(2021, OCT, 23)}
+        ObservedHolidayBase._populate_observed(self, dts, multiple=multiple)
 
-        # National Mother's Day.
-        self._add_holiday_aug_12(tr("วันแม่แห่งชาติ"))
-
-        if self._year >= 2017:
-            if self._year >= 2023:
-                # HM King Bhumibol Adulyadej Memorial Day.
-                name = tr("วันนวมินทรมหาราช")
-            elif self._year >= 2019:
-                # Anniversary for the Death of King Bhumibol Adulyadej the Great.
-                name = tr(
-                    "วันคล้ายวันสวรรคตพระบาทสมเด็จพระบรมชนกาธิเบศร มหาภูมิพลอดุลยเดชมหาราช บรมนาถบพิตร"
-                )
-            else:
-                # Anniversary for the Death of King Bhumibol Adulyadej.
-                name = tr("วันคล้ายวันสวรรคตพระบาทสมเด็จพระปรมินทรมหาภูมิพลอดุลยเดช บรมนาถบพิตร")
-            dts_observed.add(self._add_holiday_oct_13(name))
-
-        # HM King Chulalongkorn Memorial Day.
-        dt = self._add_holiday_oct_23(tr("วันปิยมหาราช"))
-        # The in-lieu day for 2021 was moved to October 22, 2021.
-        if self._year != 2021:
-            dts_observed.add(dt)
-
-        if self._year >= 2019:
-            # HM King Bhumibol Adulyadej the Great's Birthday Anniversary.
-            name = tr(
-                "วันคล้ายวันเฉลิมพระชนมพรรษาพระบาทสมเด็จพระบรมชนกาธิเบศร มหาภูมิพลอดุลยเดชมหาราช บรมนาถบพิตร"
-            )
-        elif self._year >= 2016:
-            # HM King Bhumibol Adulyadej Birthday Anniversary.
-            name = tr("วันคล้ายวันเฉลิมพระชนมพรรษาพระบาทสมเด็จพระปรมินทรมหาภูมิพลอดุลยเดช บรมนาถบพิตร")
-        else:
-            # HM King Bhumibol Adulyadej Birthday Anniversary.
-            name = tr("วันเฉลิมพระชนมพรรษาพระบาทสมเด็จพระปรมินทรมหาภูมิพลอดุลยเดช บรมนาถบพิตร")
-        dts_observed.add(self._add_holiday_dec_5(name))
-
-        # National Day.
-        self._add_holiday_dec_5(tr("วันชาติ"))
-
-        # National Father's Day.
-        self._add_holiday_dec_5(tr("วันพ่อแห่งชาติ"))
-
-        # Constitution Day.
-        dts_observed.add(self._add_holiday_dec_10(tr("วันรัฐธรรมนูญ")))
-
-        if self._year >= 2007:
-            # Asarnha Bucha.
-            dts_observed.add(self._add_asarnha_bucha(tr("วันอาสาฬหบูชา")))
-        else:
-            # Buddhist Lent Day.
-            dts_observed.add(self._add_khao_phansa(tr("วันเข้าพรรษา")))
-
-        # Visakha Bucha.
-        dts_observed.add(self._add_visakha_bucha(tr("วันวิสาขบูชา")))
-
-        if self.observed:
-            self._populate_observed(dts_observed)
-
-        # New Year's Eve.
-        name = tr("วันสิ้นปี")
-        # New Year's Eve was moved to January 2 of the next year in 1997 and 2003.
-        if self._year not in {1997, 2003}:
-            self._add_new_years_eve(name)
-        # The in-lieu day for New Year's Eve 2023 was moved to December 29, 2023.
+        # New Year's Eve 2023 in-lieu was moved to December 29, 2023.
         if self._year != 2024:
             self._add_observed(
-                date(self._year - 1, DEC, 31), name=name, rule=SAT_TO_NEXT_MON + SUN_TO_NEXT_TUE
+                date(self._year - 1, DEC, 31),
+                # New Year's Eve.
+                name=tr("วันสิ้นปี"),
+                rule=SAT_TO_NEXT_MON + SUN_TO_NEXT_TUE,
             )
+
+    def _populate_public_holidays(self):
+        if self._year <= 2018:
+            # Mid-Year Closing Day.
+            self._add_holiday_jul_1(tr("วันหยุดภาคครึ่งปีของสถาบันการเงินและสถาบันการเงินเฉพาะกิจ"))
+
+        super()._populate_public_holidays()
+
+        # New Year's Eve was moved to January 2 in 1997 and 2003.
+        if self._year in {1997, 2003}:
+            self.pop(date(self._year, DEC, 31), None)
 
 
 class XBKK(StockExchangeOfThailand):
@@ -256,7 +158,8 @@ class StockExchangeOfThailandStaticHolidays:
         * [Substitution for New Year's Eve 2023](https://web.archive.org/web/20260420192109/https://www.bot.or.th/en/news-and-media/news/news-20231102.html)
         * [Additional special holiday 2024](https://web.archive.org/web/20260422015758/https://www.bot.or.th/en/news-and-media/news/news-20240221.html)
         * [Additional special holidays 2025-2026](https://web.archive.org/web/20260618053205/https://www.bot.or.th/en/news-and-media/news/news-20241127.html)
-        * [Additional special holiday in Bangkok 2026](https://www.bot.or.th/en/news-and-media/news/news-20260609.html)
+        * [Additional special holiday in Bangkok 2026](https://web.archive.org/web/20261209180802/https://www.bot.or.th/en/news-and-media/news/news-20260609.html)
+        * [Royal cremation holiday, December 16, 2026 (SEC)](https://web.archive.org/web/20261209075022/https://www.ryt9.com/s/prg/12857775)
     """
 
     # Special In-Lieu Holiday.
@@ -265,14 +168,13 @@ class StockExchangeOfThailandStaticHolidays:
     thai_bridge_public_holiday = tr("วันหยุดพิเศษ (เพิ่มเติม)")
     # Thai Election Day.
     thai_election = tr("วันเลือกตั้ง")
+
+    # Special Cases.
+
     # HM King Bhumibol Adulyadej's 60th Anniversary of Accession Event.
     rama_ix_sixty_accession = tr("พระราชพิธีฉลองสิริราชสมบัติครบ 60 ปี พ.ศ. 2549")
-    # Makha Bucha.
-    makha_bucha = tr("วันมาฆบูชา")
     # Songkran Festival.
     songkran_festival = tr("วันสงกรานต์")
-    # HM King Chulalongkorn Memorial Day.
-    chulalongkorn_memorial = tr("วันปิยมหาราช")
     # New Year's Eve.
     new_years_eve = tr("วันสิ้นปี")
 
@@ -341,11 +243,21 @@ class StockExchangeOfThailandStaticHolidays:
         2026: (
             (JAN, 2, thai_bridge_public_holiday),
             (OCT, 16, thai_bridge_public_holiday),
+            (
+                DEC,
+                16,
+                # HM Queen Sirikit The Queen Mother's Royal Cremation Ceremony.
+                tr(
+                    "วันพระราชพิธีถวายพระเพลิงพระบรมศพสมเด็จพระนางเจ้าสิริกิติ์"
+                    " พระบรมราชินีนาถ พระบรมราชชนนีพันปีหลวง"
+                ),
+            ),
         ),
     }
 
     special_public_holidays_observed = {
-        1996: (FEB, 29, makha_bucha),
+        # Makha Bucha.
+        1996: (FEB, 29, tr("วันมาฆบูชา")),
         2004: (JAN, 2, new_years_eve),
         2007: (DEC, 24, thai_election),
         2020: (
@@ -353,5 +265,6 @@ class StockExchangeOfThailandStaticHolidays:
             (SEP, 4, songkran_festival),
             (SEP, 7, songkran_festival),
         ),
-        2021: (OCT, 22, chulalongkorn_memorial),
+        # HM King Chulalongkorn Memorial Day.
+        2021: (OCT, 22, tr("วันปิยมหาราช")),
     }
