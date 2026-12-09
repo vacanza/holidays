@@ -14,6 +14,7 @@ import importlib
 import os
 from pathlib import Path
 from unittest import TestCase, skipUnless
+from unittest.mock import patch
 
 import holidays
 from holidays import HolidayBase
@@ -75,12 +76,10 @@ class TestHolidaysImports(TestCase):
 
         # `holidays.version` is loaded on demand.
         version = importlib.import_module("holidays.version")
-        delattr(holidays, "version")
-        try:
+        with patch.object(holidays, "version", version):
+            delattr(holidays, "version")
             self.assertEqual(holidays.version, version)
             self.assertEqual(holidays.__version__, version.__version__)
-        finally:
-            holidays.version = version
 
         with self.assertRaises(AttributeError):
             holidays.NonExistentName

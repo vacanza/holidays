@@ -60,6 +60,7 @@ if TYPE_CHECKING:  # Static analysis only. Runtime names are loaded lazily below
     from holidays.financial.london_stock_exchange import LondonStockExchange, XLON, LSE
     from holidays.financial.nasdaq import NASDAQ, XNAS
     from holidays.financial.nasdaq_copenhagen import NasdaqCopenhagen, XCSE
+    from holidays.financial.nasdaq_helsinki import NasdaqHelsinki, XHEL
     from holidays.financial.nasdaq_stockholm import NasdaqStockholm, XSTO
     from holidays.financial.national_stock_exchange_of_india import (
         NationalStockExchangeOfIndia,
@@ -69,6 +70,7 @@ if TYPE_CHECKING:  # Static analysis only. Runtime names are loaded lazily below
     from holidays.financial.new_zealand_exchange import NewZealandExchange, XNZE, NZX
     from holidays.financial.ny_stock_exchange import NewYorkStockExchange, XNYS, NYSE
     from holidays.financial.pakistan_stock_exchange import PakistanStockExchange, XKAR, PSX
+    from holidays.financial.philippine_stock_exchange import PhilippineStockExchange, XPHS
     from holidays.financial.prague_stock_exchange import PragueStockExchange, XPRA, BCPP
     from holidays.financial.qatar_stock_exchange import QatarStockExchange, DSMD, QSE
     from holidays.financial.saudi_exchange import SaudiExchange, XSAU

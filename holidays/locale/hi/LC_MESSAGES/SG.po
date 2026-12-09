@@ -1,0 +1,107 @@
+#  holidays
+#  --------
+#  A fast, efficient Python library for generating country, province and state
+#  specific sets of holidays on the fly. It aims to make determining whether a
+#  specific date is a holiday as fast and flexible as possible.
+#
+#  Authors: Vacanza Team and individual contributors (see CONTRIBUTORS file)
+#           dr-prodigy <dr.prodigy.github@gmail.com> (c) 2017-2023
+#           ryanss <ryanssdev@icloud.com> (c) 2014-2017
+#  Website: https://github.com/vacanza/holidays
+#  License: MIT (see LICENSE file)
+#
+# Singapore holidays hi localization.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Holidays 0.111\n"
+"Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
+"POT-Creation-Date: 2026-12-07 12:43+0000\n"
+"PO-Revision-Date: 2026-12-07 12:43+0000\n"
+"Last-Translator: Jay Soni <jaysoni9549@gmail.com>\n"
+"Language-Team: Holidays Localization Team\n"
+"Language: hi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Lingva 5.0.7\n"
+"X-Source-Language: en_SG\n"
+
+#. %s (estimated).
+#, c-format
+msgid "%s (estimated)"
+msgstr "%s (अनुमानित)"
+
+#. %s (observed, estimated).
+#, c-format
+msgid "%s (observed, estimated)"
+msgstr "%s (मनाया गया, अनुमानित)"
+
+#. %s (observed).
+#, c-format
+msgid "%s (observed)"
+msgstr "%s (मनाया गया)"
+
+#. New Year's Day.
+msgid "New Year's Day"
+msgstr "नए साल का दिन"
+
+#. Chinese New Year.
+msgid "Chinese New Year"
+msgstr "चीनी वसंत उत्सव"
+
+#. Eid al-Fitr.
+msgid "Hari Raya Puasa"
+msgstr "ईद-उल-फितर"
+
+#. Second Day of Eid al-Fitr.
+msgid "Second Day of Hari Raya Puasa"
+msgstr "ईद-उल-फितर का दूसरा दिन"
+
+#. Eid al-Adha.
+msgid "Hari Raya Haji"
+msgstr "ईद-उल-अज़हा"
+
+#. Good Friday.
+msgid "Good Friday"
+msgstr "गुड फ्राइडे"
+
+#. Holy Saturday.
+msgid "Holy Saturday"
+msgstr "पवित्र शनिवार"
+
+#. Easter Monday.
+msgid "Easter Monday"
+msgstr "ईस्टर सोमवार"
+
+#. Labor Day.
+msgid "Labour Day"
+msgstr "मजदूर दिवस"
+
+#. Vesak Day.
+msgid "Vesak Day"
+msgstr "बुद्ध पूर्णिमा"
+
+#. National Day.
+msgid "National Day"
+msgstr "राष्ट्रीय दिवस"
+
+#. Diwali.
+msgid "Deepavali"
+msgstr "दिवाली"
+
+#. Christmas Day.
+msgid "Christmas Day"
+msgstr "क्रिसमस"
+
+#. Boxing Day.
+msgid "Boxing Day"
+msgstr "बॉक्सिंग डे"
+
+#. Polling Day.
+msgid "Polling Day"
+msgstr "मतदान दिवस"
+
+#. SG50 Public Holiday.
+msgid "SG50 Public Holiday"
+msgstr "SG50 सार्वजनिक अवकाश"

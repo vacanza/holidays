@@ -228,6 +228,7 @@ LANGUAGES = {
     "uk": "Ukrainian",
     "uz": "Uzbek",
     "vi": "Vietnamese",
+    "zgh": "Tamazight",
     # --- Arabic Locales ---
     "ar_EG": "Arabic (Egypt)",
     "ar_QA": "Arabic (Qatar)",
@@ -270,6 +271,7 @@ LANGUAGES = {
     "en_JE": "English (Jersey)",
     "en_JM": "English (Jamaica)",
     "en_KE": "English (Kenya)",
+    "en_KI": "English (Kiribati)",
     "en_KN": "English (Saint Kitts and Nevis)",
     "en_LC": "English (Saint Lucia)",
     "en_LR": "English (Liberia)",

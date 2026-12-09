@@ -1,3 +1,9 @@
 # Set the default behavior, in case people don't have core.autocrlf set.
 * text eol=lf
 *.cmd text eol=crlf
+*.gif binary
+*.ico binary
+*.jpeg binary
+*.jpg binary
+*.png binary
+*.webp binary
