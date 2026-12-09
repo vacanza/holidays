@@ -28,7 +28,10 @@ class TestEuronext(CommonFinancialTests, TestCase):
         self.assertNoHolidays(self.subdiv_half_day_holidays["XATH"])
 
     def test_special_holidays(self):
-        self.assertSubdivXmilHalfDayHoliday("2027-12-24", "2027-12-31")
+        self.assertSubdivXmilHalfDayHoliday(
+            "2027-12-24",
+            "2027-12-31",
+        )
 
     def _weekend_holidays(self, month, day, since=None):
         years = range(since, self.end_year) if since else self.full_range
