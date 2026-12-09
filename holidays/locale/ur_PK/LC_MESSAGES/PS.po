@@ -82,7 +82,7 @@ msgstr "عید الاضحی"
 
 #. Epiphany.
 msgid "عيد الغطاس"
-msgstr "یسوع کے بپتسمہ کا دن"
+msgstr "عیدِ ظہورِ مسیح"
 
 #. Palm Sunday.
 msgid "أحد الشعانين"
