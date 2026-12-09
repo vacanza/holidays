@@ -1084,7 +1084,7 @@ class India(
         self._add_parshuram_jayanti(tr("Bhagvan Shri Parshuram's Jayanti"))
 
         # Akshay Tritiya.
-        self._add_parshuram_jayanti(tr("Akshay Tritiya"))
+        self._add_basava_jayanti(tr("Akshay Tritiya"))
 
     def _populate_subdiv_hr_optional_holidays(self):
         # Shaheed Udham Singh's Birthday.
@@ -1618,7 +1618,7 @@ class India(
         self._add_shri_vallabhacharya_jayanti(tr("Shri Vallabhacharya's Jayanti"))
 
         # Akshay Tritiya.
-        self._add_parshuram_jayanti(tr("Akshay Tritiya"))
+        self._add_basava_jayanti(tr("Akshay Tritiya"))
 
         # Adi Shankaracharya's Birthday.
         self._add_adi_shankaracharya_jayanti(tr("Adi Shankaracharya's Jayanti"))

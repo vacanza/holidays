@@ -1825,7 +1825,6 @@ class TestIndia(CommonCountryTests, TestCase):
 
     def test_parshuram_jayanti(self):
         name = "Bhagvan Shri Parshuram's Jayanti"
-        name_akshay_tritiya = "Akshay Tritiya"
         dts = (
             "2020-04-25",
             "2021-05-14",
@@ -1837,16 +1836,6 @@ class TestIndia(CommonCountryTests, TestCase):
         self._assertHinduHolidayHelper(name, dts, subdivs={"GJ", "HP", "HR", "PB", "RJ"})
         self._assertHinduHolidayHelper(name, dts, category=OPTIONAL, subdivs={"CG", "UP"})
         self.assertSubdivMpGovernmentHolidayName(name, dts)
-        self._assertHinduHolidayHelper(name_akshay_tritiya, dts, category=OPTIONAL, subdivs={"MP"})
-        self.assertHolidayName(name_akshay_tritiya, self.subdiv_holidays["HR"], dts)
-        self.assertHolidayName(
-            name_akshay_tritiya, self.subdiv_holidays["HR"], self.hindu_full_range
-        )
-        self.assertNoHolidayName(
-            name_akshay_tritiya,
-            self.subdiv_holidays["HR"],
-            set(self.full_range) - set(self.hindu_full_range),
-        )
 
     def test_may_day(self):
         name = "May Day"
@@ -2452,15 +2441,8 @@ class TestIndia(CommonCountryTests, TestCase):
         )
         self.assertNoHolidayName(name)
         self._assertHinduHolidayHelper(name, dts, subdivs={"KA"})
-        self.assertHolidayName(name_akshay_tritiya, self.subdiv_holidays["KA"], dts)
-        self.assertHolidayName(
-            name_akshay_tritiya, self.subdiv_holidays["KA"], self.hindu_full_range
-        )
-        self.assertNoHolidayName(
-            name_akshay_tritiya,
-            self.subdiv_holidays["KA"],
-            set(self.full_range) - set(self.hindu_full_range),
-        )
+        self._assertHinduHolidayHelper(name_akshay_tritiya, dts, subdivs={"HR", "KA"})
+        self._assertHinduHolidayHelper(name_akshay_tritiya, dts, category=OPTIONAL, subdivs={"MP"})
 
     def test_kanakadasa_jayanthi(self):
         name = "Kanakadasa Jayanthi"
