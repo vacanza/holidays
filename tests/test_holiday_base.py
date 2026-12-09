@@ -1321,10 +1321,13 @@ class TestStandardMethods(TestCase):
 
     def test_copy_isolates_mutable_years_and_weekend_workdays(self):
         hb = CountryStub1()
+        custom_date = date(2024, 6, 15)
+        hb[custom_date] = "Custom Holiday"
         copied = hb.copy()
 
         self.assertIsNot(hb.years, copied.years)
         self.assertIsNot(hb.weekend_workdays, copied.weekend_workdays)
+        self.assertEqual(copied.get(custom_date), "Custom Holiday")
 
         # Populating a new year on the original must not skip population on the copy.
         target = date(2025, 1, 1)
