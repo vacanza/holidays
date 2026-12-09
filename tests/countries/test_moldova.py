@@ -21,6 +21,76 @@ class TestMoldova(CommonCountryTests, TestCase):
     def setUpClass(cls):
         super().setUpClass(Moldova)
 
+    def test_new_years_day(self):
+        self.assertHolidayName("Anul Nou", self.full_range)
+
+    def test_womens_day(self):
+        self.assertHolidayName(
+            "Ziua internațională a femeii",
+            (f"{year}-03-08" for year in self.full_range),
+        )
+
+    def test_easter(self):
+        name = "Paștele"
+        self.assertHolidayName(
+            name,
+            "2020-04-19",
+            "2020-04-20",
+            "2021-05-02",
+            "2021-05-03",
+            "2022-04-24",
+            "2022-04-25",
+            "2023-04-16",
+            "2023-04-17",
+            "2024-05-05",
+            "2024-05-06",
+            "2025-04-20",
+            "2025-04-21",
+        )
+        self.assertHolidayName(name, self.full_range)
+
+    def test_day_of_rejoicing(self):
+        name = "Paștele blajinilor"
+        self.assertHolidayName(
+            name,
+            "2020-04-27",
+            "2021-05-10",
+            "2022-05-02",
+            "2023-04-24",
+            "2024-05-13",
+            "2025-04-28",
+        )
+        self.assertHolidayName(name, self.full_range)
+
+    def test_labor_day(self):
+        self.assertHolidayName(
+            "Ziua internațională a solidarității oamenilor muncii",
+            (f"{year}-05-01" for year in self.full_range),
+        )
+
+    def test_victory_day(self):
+        name = "Ziua Victoriei și a comemorării eroilor căzuți pentru Independența Patriei"
+        self.assertHolidayName(
+            name,
+            (f"{year}-05-09" for year in range(self.start_year, 2017)),
+        )
+        self.assertHolidayName(
+            name,
+            (f"{year}-05-09" for year in range(2017, self.end_year)),
+        )
+
+    def test_independence_day(self):
+        self.assertHolidayName(
+            "Ziua independenței Republicii Moldova",
+            (f"{year}-08-27" for year in self.full_range),
+        )
+
+    def test_national_language_day(self):
+        self.assertHolidayName(
+            "Limba noastră",
+            (f"{year}-08-31" for year in self.full_range),
+        )
+
     def test_christmas(self):
         name_old1 = "Nașterea lui Iisus Hristos (Crăciunul)"
         name_old2 = "Nașterea lui Iisus Hristos (Crăciunul pe stil vechi)"
@@ -42,42 +112,6 @@ class TestMoldova(CommonCountryTests, TestCase):
         name = "Ziua Ocrotirii Copilului"
         self.assertHolidayName(name, (f"{year}-06-01" for year in range(2016, 2031)))
         self.assertNoHolidayName(name, Moldova(years=2015))
-
-    def test_2022(self):
-        self.assertHolidayDatesInYear(
-            2022,
-            "2022-01-01",
-            "2022-01-07",
-            "2022-01-08",
-            "2022-03-08",
-            "2022-04-24",
-            "2022-04-25",
-            "2022-05-01",
-            "2022-05-02",
-            "2022-05-09",
-            "2022-06-01",
-            "2022-08-27",
-            "2022-08-31",
-            "2022-12-25",
-        )
-
-    def test_2023(self):
-        self.assertHolidayDatesInYear(
-            2023,
-            "2023-01-01",
-            "2023-01-07",
-            "2023-01-08",
-            "2023-03-08",
-            "2023-04-16",
-            "2023-04-17",
-            "2023-04-24",
-            "2023-05-01",
-            "2023-05-09",
-            "2023-06-01",
-            "2023-08-27",
-            "2023-08-31",
-            "2023-12-25",
-        )
 
     def test_l10n_default(self):
         self.assertLocalizedHolidays(
