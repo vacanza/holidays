@@ -1777,7 +1777,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Turkmenistan</td>
 <td>TM</td>
 <td></td>
-<td>en_US, ru, <strong>tk</strong></td>
+<td>en_US, ru, <strong>tk</strong>, uk</td>
 <td></td>
 </tr>
 <tr>
