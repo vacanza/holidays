@@ -354,25 +354,33 @@ class TestThailand(CommonCountryTests, TestCase):
     def test_hm_queen_sirikit_the_queen_mothers_birthday(self):
         name_1976 = "วันเฉลิมพระชนมพรรษาสมเด็จพระนางเจ้าสิริกิติ์ พระบรมราชินีนาถ"
         name_2017 = "วันเฉลิมพระชนมพรรษาสมเด็จพระบรมราชชนนีพันปีหลวง"
+        name_2027 = "วันคล้ายวันพระราชสมภพสมเด็จพระนางเจ้าสิริกิติ์ พระบรมราชินีนาถ พระบรมราชชนนีพันปีหลวง"
 
         self.assertHolidayName(name_1976, (f"{year}-08-12" for year in range(1976, 2017)))
-        self.assertHolidayName(name_2017, (f"{year}-08-12" for year in range(2017, self.end_year)))
+        self.assertHolidayName(name_2017, (f"{year}-08-12" for year in range(2017, 2027)))
+        self.assertHolidayName(name_2027, (f"{year}-08-12" for year in range(2027, self.end_year)))
         self.assertNoHolidayName(
             name_1976, range(self.start_year, 1976), range(2017, self.end_year)
         )
-        self.assertNoHolidayName(name_2017, range(self.start_year, 2017))
+        self.assertNoHolidayName(
+            name_2017, range(self.start_year, 2017), range(2027, self.end_year)
+        )
+        self.assertNoHolidayName(name_2027, range(self.start_year, 2027))
 
         obs_dts_1976 = ("2012-08-13",)
         obs_dts_2017 = (
             "2017-08-14",
             "2018-08-13",
             "2023-08-14",
+        )
+        obs_dts_2027 = (
             "2028-08-14",
             "2029-08-13",
         )
         self.assertHolidayName(f"ชดเชย{name_1976}", obs_dts_1976)
         self.assertHolidayName(f"ชดเชย{name_2017}", obs_dts_2017)
-        self.assertNoNonObservedHoliday(obs_dts_1976, obs_dts_2017)
+        self.assertHolidayName(f"ชดเชย{name_2027}", obs_dts_2027)
+        self.assertNoNonObservedHoliday(obs_dts_1976, obs_dts_2017, obs_dts_2027)
 
     def test_national_mothers_day(self):
         name = "วันแม่แห่งชาติ"
@@ -764,9 +772,10 @@ class TestThailand(CommonCountryTests, TestCase):
             "2024-05-10",
             "2025-05-09",
             "2026-05-13",
+            "2027-05-10",
         )
         self.assertNoGovernmentHolidayName(
-            name, range(self.start_year, 1960), 1999, range(2027, self.end_year)
+            name, range(self.start_year, 1960), 1999, range(2028, self.end_year)
         )
 
     def test_armed_forces_day(self):

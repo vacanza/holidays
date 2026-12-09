@@ -481,23 +481,25 @@ class Thailand(ObservedHolidayBase, InternationalHolidays, StaticHolidays, ThaiC
                 )
             )
 
-        # วันเฉลิมพระชนมพรรษา พระบรมราชินีนาถ (1976-2017)
-        # วันเฉลิมพระชนมพรรษา พระบรมราชชนนีพันปีหลวง (2017-Present)
+        # วันเฉลิมพระชนมพรรษา พระบรมราชินีนาถ (1976-2016)
+        # วันเฉลิมพระชนมพรรษา พระบรมราชชนนีพันปีหลวง (2017-2026)
+        # วันคล้ายวันพระราชสมภพ พระบรมราชชนนีพันปีหลวง (2027-Present)
         # Status: In-Use.
         # Started in 1976 (B.E. 2519) alongside Mother's Day.
         # Initial celebration as HM Queen Sirikit's Birthday.
-        # Now acts as the Queen Mother from 2017 onwards.
+        # Acts as the Queen Mother from 2017 onwards; Birthday Anniversary from 2027 onwards.
 
         if self._year >= 1976:
-            dts_observed.add(
-                self._add_holiday_aug_12(
-                    # HM Queen Sirikit the Queen Mother's Birthday.
-                    tr("วันเฉลิมพระชนมพรรษาสมเด็จพระบรมราชชนนีพันปีหลวง")
-                    if self._year >= 2017
-                    # HM Queen Sirikit's Birthday.
-                    else tr("วันเฉลิมพระชนมพรรษาสมเด็จพระนางเจ้าสิริกิติ์ พระบรมราชินีนาถ")
-                )
-            )
+            if self._year >= 2027:
+                # HM Queen Sirikit The Queen Mother's Birthday Anniversary.
+                name = tr("วันคล้ายวันพระราชสมภพสมเด็จพระนางเจ้าสิริกิติ์ พระบรมราชินีนาถ พระบรมราชชนนีพันปีหลวง")
+            elif self._year >= 2017:
+                # HM Queen Sirikit the Queen Mother's Birthday.
+                name = tr("วันเฉลิมพระชนมพรรษาสมเด็จพระบรมราชชนนีพันปีหลวง")
+            else:
+                # HM Queen Sirikit's Birthday.
+                name = tr("วันเฉลิมพระชนมพรรษาสมเด็จพระนางเจ้าสิริกิติ์ พระบรมราชินีนาถ")
+            dts_observed.add(self._add_holiday_aug_12(name))
 
         # วันแม่แห่งชาติ
         # Status: In-Use.
@@ -904,8 +906,9 @@ class Thailand(ObservedHolidayBase, InternationalHolidays, StaticHolidays, ThaiC
             2024: (MAY, 10),
             2025: (MAY, 9),
             2026: (MAY, 13),
+            2027: (MAY, 10),
         }
-        if 1960 <= self._year <= 2026 and self._year != 1999:
+        if 1960 <= self._year <= 2027 and self._year != 1999:
             self._add_observed(
                 # Royal Ploughing Ceremony.
                 self._add_holiday(tr("วันพืชมงคล"), raeknakhwan_dates.get(self._year))

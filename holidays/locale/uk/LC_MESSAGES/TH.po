@@ -17,7 +17,7 @@ msgstr ""
 "Project-Id-Version: Holidays 0.111\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2023-03-18 15:58-0700\n"
-"PO-Revision-Date: 2026-12-10 02:43+0800\n"
+"PO-Revision-Date: 2026-12-10 03:50+0800\n"
 "Last-Translator: PPsyrius <ppsyrius@ppsyrius.dev>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: uk\n"
@@ -116,6 +116,10 @@ msgstr "День народження Її Величності королеви
 msgid ""
 "วันเฉลิมพระชนมพรรษาพระบาทสมเด็จพระปรเมนทรรามาธิบดีศรีสินทรมหาวชิราลงกรณ พระวชิรเกล้าเจ้าอยู่หัว"
 msgstr "День народження Його Величності короля Маха Вачіралонгкорна"
+
+#. HM Queen Sirikit The Queen Mother's Birthday Anniversary.
+msgid "วันคล้ายวันพระราชสมภพสมเด็จพระนางเจ้าสิริกิติ์ พระบรมราชินีนาถ พระบรมราชชนนีพันปีหลวง"
+msgstr "Річниця дня народження Її Величності королеви-матері Сірікіт"
 
 #. HM Queen Sirikit the Queen Mother's Birthday.
 msgid "วันเฉลิมพระชนมพรรษาสมเด็จพระบรมราชชนนีพันปีหลวง"
