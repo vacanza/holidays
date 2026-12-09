@@ -1364,7 +1364,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Palestine</td>
 <td>PS</td>
 <td></td>
-<td><strong>ar</strong>, en_US</td>
+<td><strong>ar</strong>, en_US, ur_PK</td>
 <td>CATHOLIC, ORTHODOX</td>
 </tr>
 <tr>
