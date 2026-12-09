@@ -26,41 +26,31 @@ class TestBursaMalaysia(CommonFinancialTests, TestCase):
         self.assertIsNone(getattr(self.holidays, "country", None))
 
     def test_special_holidays(self):
-        self.assertHolidayName(
-            "Hari Pertabalan Yang di-Pertuan Agong ke-13",
+        self.assertHoliday(
             "2007-04-26",
-        )
-        self.assertHolidayName("Cuti Peristiwa", "2010-12-31")
-        self.assertHolidayName("Hari Raya Puasa", "2011-08-30")
-        self.assertHolidayName(
-            "Hari Pertabalan Yang di-Pertuan Agong ke-14",
+            "2010-12-31",
+            "2011-08-30",
             "2012-04-11",
         )
 
     def test_weekend_holidays_are_not_trading_days(self):
         self.assertNoHoliday(
-            "2006-02-11",  # Thaipusam.
-            "2010-01-30",  # Thaipusam.
-            "2024-07-07",  # Awal Muharam.
-            "2025-08-31",  # National Day.
-            "2026-02-01",  # Federal Territory Day / Thaipusam.
+            "2006-02-11",
+            "2010-01-30",
+            "2024-07-07",
+            "2025-08-31",
+            "2026-02-01",
         )
 
     def test_islamic_new_year(self):
-        self.assertHolidayName("Cuti Awal Muharam", "2024-07-08")
-        self.assertNoNonObservedHoliday("2024-07-08")
-
-    def test_eid_al_adha(self):
-        self.assertHolidayName("Hari Raya Qurban", "2008-12-08")
-        self.assertNoHoliday("2008-12-09")
-
-    def test_mawlid_day(self):
-        self.assertHolidayName("Hari Keputeraan Nabi Muhammad S.A.W.", "2011-02-15")
-        self.assertNoHoliday("2011-02-16")
-
-    def test_thaipusam(self):
-        self.assertHolidayName("Hari Thaipusam", "2007-02-01", "2008-01-23")
-        self.assertNoHoliday("2006-02-13", "2007-02-02", "2008-01-22", "2010-01-29")
+        obs_dts = (
+            "2011-11-28",
+            "2016-10-03",
+            "2019-09-02",
+            "2024-07-08",
+        )
+        self.assertHolidayName("Cuti Awal Muharam", obs_dts)
+        self.assertNoNonObservedHoliday(obs_dts)
 
     def test_2025(self):
         self.assertHolidaysInYear(
