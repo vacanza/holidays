@@ -1,0 +1,151 @@
+#  holidays
+#  --------
+#  A fast, efficient Python library for generating country, province and state
+#  specific sets of holidays on the fly. It aims to make determining whether a
+#  specific date is a holiday as fast and flexible as possible.
+#
+#  Authors: Vacanza Team and individual contributors (see CONTRIBUTORS file)
+#           dr-prodigy <dr.prodigy.github@gmail.com> (c) 2017-2023
+#           ryanss <ryanssdev@icloud.com> (c) 2014-2017
+#  Website: https://github.com/vacanza/holidays
+#  License: MIT (see LICENSE file)
+#
+# Tanzania holidays kn localization.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Holidays 0.111\n"
+"Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
+"POT-Creation-Date: 2026-10-30 20:31+0530\n"
+"PO-Revision-Date: 2026-12-10 03:19+0530\n"
+"Last-Translator: Nayan Sharma <nayansharma8123@gmail.com>\n"
+"Language-Team: Holidays Localization Team\n"
+"Language: kn\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Lingva 5.0.7\n"
+"X-Source-Language: sw\n"
+
+#. %s (estimated).
+#, c-format
+msgid "%s (makisio)"
+msgstr "%s (ಅಂದಾಜು)"
+
+#. %s (observed).
+#, c-format
+msgid "Badala ya %s"
+msgstr "%s ಬದಲಿಗೆ"
+
+#. %s (observed, estimated).
+#, c-format
+msgid "Badala ya %s (makisio)"
+msgstr "%s ಬದಲಿಗೆ (ಅಂದಾಜು)"
+
+#. Easter Sunday.
+msgid "Sikukuu ya Pasaka"
+msgstr "ಈಸ್ಟರ್ ಭಾನುವಾರ"
+
+#. New Year's Day.
+msgid "Mwaka Mpya"
+msgstr "ಹೊಸ ವರ್ಷದ ದಿನ"
+
+#. Zanzibar Revolution Day.
+msgid "Mapinduzi ya Zanzibar"
+msgstr "ಜಾಂಜಿಬಾರ್ ಕ್ರಾಂತಿ ದಿನ"
+
+#. CCM Party Founding Day.
+msgid "Kuzaliwa kwa Chama cha Mapinduzi"
+msgstr "ಚಾಮಾ ಚಾ ಮಾಪಿಂದುಜಿ ಪಕ್ಷದ ಸ್ಥಾಪನಾ ದಿನ"
+
+#. Afro-Shirazi Party Founding Day.
+msgid "Kuzaliwa kwa ASP"
+msgstr "ಎಎಸ್ಪಿ ಪಕ್ಷದ ಸ್ಥಾಪನಾ ದಿನ"
+
+#. The Sheikh Abeid Amani Karume Day.
+msgid ""
+"Siku ya kumbukumbu ya Rais wa Kwanza wa Serikali ya Mapinduzi Zanzibar "
+"Sheikh Abeid Amani Karume"
+msgstr ""
+"ಜಾಂಜಿಬಾರ್ ಕ್ರಾಂತಿಕಾರಿ ಸರ್ಕಾರದ ಮೊದಲ ಅಧ್ಯಕ್ಷ ಶೇಖ್ ಅಬೇದ್ ಅಮಾನಿ ಕರೂಮೆ ಅವರ "
+"ಸ್ಮರಣಾರ್ಥ ದಿನ"
+
+#. Good Friday.
+msgid "Ijumaa Kuu"
+msgstr "ಶುಭ ಶುಕ್ರವಾರ"
+
+#. Easter Monday.
+msgid "Jumatatu ya Pasaka"
+msgstr "ಈಸ್ಟರ್ ಸೋಮವಾರ"
+
+#. Union Celebrations.
+msgid "Muungano wa Tanzania"
+msgstr "ತಾಂಜಾನಿಯಾ ಒಕ್ಕೂಟ ದಿನಾಚರಣೆ"
+
+#. Union Day.
+msgid "Sikukuu ya Muungano"
+msgstr "ಒಕ್ಕೂಟ ದಿನ"
+
+#. International Workers' Day.
+msgid "Sikukuu ya Wafanyakazi Ulimwenguni"
+msgstr "ಅಂತರರಾಷ್ಟ್ರೀಯ ಕಾರ್ಮಿಕರ ದಿನ"
+
+#. International Trade Fair.
+msgid "Sabasaba"
+msgstr "ಸಬಾಸಬಾ ವ್ಯಾಪಾರ ಮೇಳ"
+
+#. Peasants' Day.
+msgid "Sikukuu ya Wakulima"
+msgstr "ರೈತರ ದಿನ"
+
+#. Saba Saba Day.
+msgid "Saba Saba"
+msgstr "ಸಬಾ ಸಬಾ ದಿನ"
+
+#. The Mwalimu Nyerere Day and Climax of the Uhuru Torch Race.
+msgid "Kumbukumbu ya Mwalimu Nyerere na Kilele cha mbio za Mwenge"
+msgstr "ಮ್ವಾಲಿಮು ನ್ಯೆರರೆ ಸ್ಮರಣಾರ್ಥ ಮತ್ತು ಸ್ವಾತಂತ್ರ್ಯದ ಜ್ಯೋತಿ ಓಟದ ಸಮಾರೋಪ ದಿನ"
+
+#. Independence and Republic Day.
+msgid "Uhuru na Jamhuri"
+msgstr "ಸ್ವಾತಂತ್ರ್ಯ ಮತ್ತು ಗಣರಾಜ್ಯ ದಿನ"
+
+#. Christmas Day.
+msgid "Kuzaliwa Kristo"
+msgstr "ಕ್ರಿಸ್‌ಮಸ್ ದಿನ"
+
+#. Boxing Day.
+msgid "Siku ya Kupeana Zawadi"
+msgstr "ಉಡುಗೊರೆ ವಿನಿಮಯ ದಿನ"
+
+#. Eid al-Fitr.
+msgid "Eid El-Fitri"
+msgstr "ಈದ್ ಅಲ್-ಫಿತರ್"
+
+#. Eid al-Adha.
+msgid "Eid El Hajj"
+msgstr "ಈದ್ ಅಲ್-ಅಧಾ"
+
+#. Prophet's Birthday.
+msgid "Maulidi"
+msgstr "ಈದ್ ಮಿಲಾದ್-ಉನ್-ನಬಿ"
+
+#. Tanzania General Election Day.
+msgid "Sikukuu ya Uchaguzi Mkuu wa Tanzania"
+msgstr "ತಾಂಜಾನಿಯಾದ ಸಾರ್ವತ್ರಿಕ ಚುನಾವಣಾ ದಿನ"
+
+#. National Population and Housing Census Day.
+msgid "Siku ya Sensa ya Kitaifa ya Watu na Makazi"
+msgstr "ರಾಷ್ಟ್ರೀಯ ಜನಸಂಖ್ಯೆ ಮತ್ತು ವಸತಿ ಗಣತಿ ದಿನ"
+
+#. John Pombe Magufuli's Funeral.
+msgid "Mazishi ya John Pombe Magufuli"
+msgstr "ಜಾನ್ ಪೊಂಬೆ ಮಗುಫುಲಿ ಅವರ ಅಂತ್ಯಕ್ರಿಯೆ"
+
+#. Inauguration of East African Economic Community.
+msgid "Uzinduzi wa Jumuiya ya Kiuchumi ya Afrika Mashariki"
+msgstr "ಪೂರ್ವ ಆಫ್ರಿಕಾ ಆರ್ಥಿಕ ಸಮುದಾಯದ ಉದ್ಘಾಟನಾ ದಿನ"
+
+#. John Pombe Magufuli Inauguration Day.
+msgid "Sikukuu ya Kuapishwa kwa John Pombe Magufuli"
+msgstr "ಜಾನ್ ಪೊಂಬೆ ಮಗುಫುಲಿ ಅವರ ಪ್ರಮಾಣವಚನ ಸ್ವೀಕಾರ ದಿನ"
