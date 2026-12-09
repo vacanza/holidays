@@ -1,107 +1,156 @@
+#  holidays
+#  --------
+#  A fast, efficient Python library for generating country, province and state
+#  specific sets of holidays on the fly. It aims to make determining whether a
+#  specific date is a holiday as fast and flexible as possible.
+#
+#  Authors: Vacanza Team and individual contributors (see CONTRIBUTORS file)
+#           dr-prodigy <dr.prodigy.github@gmail.com> (c) 2017-2023
+#           ryanss <ryanssdev@icloud.com> (c) 2014-2017
+#  Website: https://github.com/vacanza/holidays
+#  License: MIT (see LICENSE file)
+#
+# India holidays hi localization.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: Holidays 0.111\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
+"POT-Creation-Date: 2026-12-09 22:45+0530\n"
+"Last-Translator: Abhiram S P <abhiramsp2007@gmail.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: hi\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Source-Language: fr\n"
+"Generated-By: Lingva 5.0.5\n"
+"X-Generator: Poedit 3.5\n"
+"X-Source-Language: en_IN\n"
 
+#.New year's Day
 msgid "Jour de l'an"
 msgstr "नव वर्ष दिवस"
 
+#.Easter Monday
 msgid "Lundi de Pâques"
 msgstr "ईस्टर सोमवार"
 
+#.Pentecoste Monday
 msgid "Lundi de Pentecôte"
 msgstr "पेंटेकोस्ट सोमवार"
 
+#.Labor Day
 msgid "Fête du Travail"
 msgstr "मज़दूर दिवस"
 
+#.Day of Labor and Social Concord
 msgid "Fête du Travail et de la Concorde sociale"
 msgstr "मज़दूर और सामाजिक सामंजस्य दिवस"
 
+#.1 May
 msgid "1er mai"
 msgstr "एक मई"
 
+#.Victory Day
 msgid "Fête de la Victoire"
 msgstr "विजय दिवस"
 
+#.Ascension Day
 msgid "Ascension"
 msgstr "स्वर्गारोहण दिवस"
 
+#.National Day
 msgid "Fête nationale"
 msgstr "राष्ट्रीय दिवस"
 
+#.Assomption Day
 msgid "Assomption"
 msgstr "मरियम स्वर्गारोहण दिवस"
 
+#.All Saints' Day
 msgid "Toussaint"
 msgstr "सभी संतों का दिवस"
 
+#Armistice day
 msgid "Armistice"
 msgstr "युद्धविराम दिवस"
 
+#.Noël(christmas day)
 msgid "Noël"
 msgstr "क्रिसमस दिवस"
 
+#.christmas holidays
 msgid "Vacances de Noël"
 msgstr "क्रिसमस छुट्टियाँ"
 
+#.Winter Holidays
 msgid "Vacances d'hiver"
 msgstr "शीतकालीन छुट्टियाँ"
 
+#.Spring holidays
 msgid "Vacances de printemps"
 msgstr "वसंत छुट्टियाँ"
 
+#.Ascension Bridge
 msgid "Pont de l'Ascension"
 msgstr "स्वर्गारोहण अवकाश"
 
+#.Summer Holidays
 msgid "Vacances d'été"
 msgstr "ग्रीष्मकालीन छुट्टियाँ"
 
+#.all Saints' Day
 msgid "Vacances de la Toussaint"
 msgstr "सभी संतों की छुट्टियाँ"
 
+#. Good friday
 msgid "Vendredi saint"
 msgstr "गुड फ़्राइडे"
 
+#.Saint Stephen Day
 msgid "Saint-Étienne"
 msgstr "सेंट स्टीफ़न दिवस"
 
+#.Mid lent
 msgid "Mi-Carême"
 msgstr "मध्य-लेंट"
 
+#.Abolition of slavery
 msgid "Abolition de l'esclavage"
 msgstr "दासता उन्मूलन"
 
+#.Victor Schoelcher Day
 msgid "Fête de Victor Schoelcher"
 msgstr "विक्टर शॉलेशेर दिवस"
 
+#.Citizen Day
 msgid "Fête de la Citoyenneté"
 msgstr "नागरिकता दिवस"
 
+#.Celebration of the Taking of Possession
 msgid "Fête de la prise de possession"
 msgstr "कब्ज़ा लेने का उत्सव"
 
+#.Arrival of Gospel
 msgid "Arrivée de l'Évangile"
 msgstr "सुसमाचार आगमन"
 
+#.Autonomy Day
 msgid "Fête de l'autonomie"
 msgstr "स्वायत्तता दिवस"
 
+#.Pleiades above
 msgid "Matāri'i"
 msgstr "मातारिई"
 
+#.Saint Pierre Chanel
 msgid "Saint Pierre Chanel"
 msgstr "सेंट पियरे शनेल"
 
+#.Saints Pierre and Paul
 msgid "Saints Pierre et Paul"
 msgstr "संत पियरे और संत पॉल"
 
+#.Territoiry day
 msgid "Fête du Territoire"
 msgstr "क्षेत्रीय दिवस"
