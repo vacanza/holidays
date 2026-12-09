@@ -1707,7 +1707,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Tajikistan</td>
 <td>TJ</td>
 <td></td>
-<td>en_US, ru, <strong>tg</strong></td>
+<td>en_US, ru, <strong>tg</strong>, uk</td>
 <td></td>
 </tr>
 <tr>
