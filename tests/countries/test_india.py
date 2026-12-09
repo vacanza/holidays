@@ -2280,8 +2280,13 @@ class TestIndia(CommonCountryTests, TestCase):
         for subdiv, holidays in self.subdiv_holidays.items():
             if subdiv == "RJ":
                 self.assertHolidayName(
-                    name, holidays, (f"{year}-09-11" for year in self.full_range)
+                    name,
+                    holidays,
+                    (f"{year}-09-11" for year in self.full_range if year != 2026),
                 )
+                # Rajasthan notification (16 Oct 2025) lists it on 2026-09-21.
+                self.assertHolidayName(name, holidays, "2026-09-21")
+                self.assertNoHoliday(holidays, "2026-09-11")
             else:
                 self.assertNoHolidayName(name, holidays)
 

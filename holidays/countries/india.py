@@ -1907,7 +1907,8 @@ class India(
         self._add_holiday_aug_9(tr("International Day of Adivasi Peoples"))
 
         # Khejarli's Martyrdom Day.
-        self._add_holiday_sep_11(tr("Khejarli's Shaheedi Diwas"))
+        if self._year != 2026:
+            self._add_holiday_sep_11(tr("Khejarli's Shaheedi Diwas"))
 
         # Hindu Holidays.
 
@@ -2409,6 +2410,13 @@ class IndiaStaticHolidays:
     special_la_optional_holidays = {
         # Eid al-Ghadir.
         2026: (JUN, 4, tr("Eid-e-Ghadeer")),
+    }
+
+    # Ramdev Jayanti, Teja Dashmi and Khejadli Shaheed Diwas (a single entry in the notification).
+    # https://gad.rajasthan.gov.in/writereaddata/OrdersCirculars/202510160241503725523NotificationRegardingPublicandRestrictedHolidaysfortheyear2026.pdf
+    special_rj_public_holidays = {
+        # Khejarli's Martyrdom Day.
+        2026: (SEP, 21, tr("Khejarli's Shaheedi Diwas")),
     }
 
     special_pb_public_holidays = {
