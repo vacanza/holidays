@@ -1154,7 +1154,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Mauritius</td>
 <td>MU</td>
 <td></td>
-<td><strong>en_MU</strong>, en_US, hi</td>
+<td><strong>en_MU</strong>, en_US, hi, kn</td>
 <td></td>
 </tr>
 <tr>
