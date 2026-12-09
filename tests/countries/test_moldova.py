@@ -62,7 +62,6 @@ class TestMoldova(CommonCountryTests, TestCase):
             "2025-04-20",
             "2025-04-21",
         )
-        self.assertHolidayName(name, self.full_range)
         self.assertHolidayNameCount(name, 2, self.full_range)
 
     def test_day_of_rejoicing(self):
@@ -85,8 +84,10 @@ class TestMoldova(CommonCountryTests, TestCase):
         )
 
     def test_victory_day(self):
-        name = "Ziua Victoriei și a comemorării eroilor căzuți pentru Independența Patriei"
-        self.assertHolidayName(name, (f"{year}-05-09" for year in self.full_range))
+        self.assertHolidayName(
+            "Ziua Victoriei și a comemorării eroilor căzuți pentru Independența Patriei",
+            (f"{year}-05-09" for year in self.full_range),
+        )
 
     def test_europe_day(self):
         name = "Ziua Europei"
