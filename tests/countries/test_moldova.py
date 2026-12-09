@@ -22,7 +22,7 @@ class TestMoldova(CommonCountryTests, TestCase):
         super().setUpClass(Moldova)
 
     def test_new_years_day(self):
-        self.assertHolidayName("Anul Nou", self.full_range)
+        self.assertHolidayName("Anul Nou", (f"{year}-01-01" for year in self.full_range))
 
     def test_womens_day(self):
         self.assertHolidayName(
@@ -99,6 +99,7 @@ class TestMoldova(CommonCountryTests, TestCase):
         self.assertNoHolidayName(name_old1, Moldova(years=2014))
         self.assertHolidayName(name_old2, (f"{year}-01-07" for year in range(2014, 2031)))
         self.assertNoHolidayName(name_old2, Moldova(years=2013))
+        self.assertHolidayName(name_old2, (f"{year}-01-08" for year in range(2014, 2031)))
 
         self.assertHolidayName(name_new, (f"{year}-12-25" for year in range(2013, 2031)))
         self.assertNoHolidayName(name_new, Moldova(years=2012))
