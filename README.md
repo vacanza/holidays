@@ -958,7 +958,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Japan</td>
 <td>JP</td>
 <td></td>
-<td>en_US, <strong>ja</strong>, th</td>
+<td>en_US, <strong>ja</strong>, ko, th</td>
 <td>BANK</td>
 </tr>
 <tr>
@@ -1056,7 +1056,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Libya</td>
 <td>LY</td>
 <td></td>
-<td><strong>ar</strong>, en_US</td>
+<td><strong>ar</strong>, en_US, ur_PK</td>
 <td>WORKDAY</td>
 </tr>
 <tr>
@@ -1217,7 +1217,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Morocco</td>
 <td>MA</td>
 <td></td>
-<td><strong>ar</strong>, en_US, es, fr, zgh</td>
+<td><strong>ar</strong>, en_US, es, fr, ur_PK, zgh</td>
 <td>GOVERNMENT</td>
 </tr>
 <tr>
@@ -1343,7 +1343,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Oman</td>
 <td>OM</td>
 <td></td>
-<td><strong>ar</strong>, en_US, hi, ur_PK</td>
+<td><strong>ar</strong>, en_US, hi, kn, ur_PK</td>
 <td></td>
 </tr>
 <tr>
@@ -1574,7 +1574,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Singapore</td>
 <td>SG</td>
 <td></td>
-<td><strong>en_SG</strong>, en_US, hi, ms, th, zh_CN</td>
+<td><strong>en_SG</strong>, en_US, hi, kn, ms, th, zh_CN</td>
 <td></td>
 </tr>
 <tr>
@@ -1693,7 +1693,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Syrian Arab Republic</td>
 <td>SY</td>
 <td></td>
-<td><strong>ar</strong>, en_US</td>
+<td><strong>ar</strong>, en_US, ur_PK</td>
 <td></td>
 </tr>
 <tr>
@@ -1903,7 +1903,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Yemen</td>
 <td>YE</td>
 <td></td>
-<td><strong>ar</strong>, en_US, hi</td>
+<td><strong>ar</strong>, en_US, hi, ur_PK</td>
 <td>SCHOOL, WORKDAY</td>
 </tr>
 <tr>
@@ -2077,7 +2077,7 @@ code when available. The following financial markets are available:
 <td>Japan Exchange</td>
 <td>XJPX</td>
 <td>Japan Exchange Group (JPX) market holidays</td>
-<td>en_US, <strong>ja</strong>, th</td>
+<td>en_US, <strong>ja</strong>, ko, th</td>
 <td>HALF_DAY</td>
 </tr>
 <tr>
@@ -2210,7 +2210,7 @@ code when available. The following financial markets are available:
 <td>Singapore Exchange</td>
 <td>XSES</td>
 <td>Singapore Exchange (SGX) market holidays</td>
-<td><strong>en_SG</strong>, en_US, hi, ms, th, zh_CN</td>
+<td><strong>en_SG</strong>, en_US, hi, kn, ms, th, zh_CN</td>
 <td>HALF_DAY</td>
 </tr>
 <tr>
