@@ -88,6 +88,39 @@ class TestAmericanSamoa(CommonCountryTests, TestCase):
             ("2022-12-31", "New Year's Eve"),
         )
 
+    def test_l10n_es(self):
+        self.assertLocalizedHolidays(
+            "es",
+            ("2022-01-01", "Año Nuevo"),
+            ("2022-01-17", "Día de Martin Luther King Jr."),
+            ("2022-02-14", "Día de San Valentín"),
+            ("2022-02-21", "Natalicio de Washington"),
+            ("2022-03-17", "Día de San Patricio"),
+            ("2022-04-15", "Viernes Santo"),
+            ("2022-04-17", "Domingo de Pascua; Día de la Bandera de Samoa Americana"),
+            (
+                "2022-04-18",
+                "Domingo de Pascua (observado); Día de la Bandera de Samoa Americana (observado)",
+            ),
+            ("2022-05-08", "Día de la Madre"),
+            ("2022-05-30", "Día de los Caídos"),
+            ("2022-06-19", "Día Nacional de la Independencia de Juneteenth; Día del Padre"),
+            ("2022-06-20", "Día Nacional de la Independencia de Juneteenth (observado)"),
+            ("2022-07-04", "Día de la Independencia"),
+            ("2022-07-15", "Día de la Cesión de las Islas Manu'a (observado)"),
+            ("2022-07-16", "Día de la Cesión de las Islas Manu'a"),
+            ("2022-09-05", "Día del Trabajo"),
+            ("2022-10-09", "Domingo Blanco"),
+            ("2022-10-10", "Día de Colón"),
+            ("2022-10-31", "Halloween"),
+            ("2022-11-11", "Día de los Veteranos"),
+            ("2022-11-24", "Día de Acción de Gracias"),
+            ("2022-12-24", "Nochebuena"),
+            ("2022-12-25", "Navidad"),
+            ("2022-12-26", "Navidad (observado)"),
+            ("2022-12-31", "Víspera de Año Nuevo"),
+        )
+
     def test_l10n_th(self):
         self.assertLocalizedHolidays(
             "th",
