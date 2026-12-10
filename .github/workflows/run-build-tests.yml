@@ -112,7 +112,7 @@ jobs:
             github: macos-26
           - blacksmith: blacksmith-2vcpu-ubuntu-2604
             github: ubuntu-26.04
-          - blacksmith: blacksmith-2vcpu-windows-2025
+          - blacksmith: blacksmith-4vcpu-windows-2025
             github: windows-2025
         dist:
           - name: wheel

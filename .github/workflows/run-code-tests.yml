@@ -70,7 +70,7 @@ jobs:
           ]' || inputs.mode == 'latest' && '[
             {"image":"macos-26","github":"macos-26","blacksmith":"blacksmith-6vcpu-macos-26"},
             {"image":"ubuntu-26.04","github":"ubuntu-26.04","blacksmith":"blacksmith-2vcpu-ubuntu-2604"},
-            {"image":"windows-2025","github":"windows-2025","blacksmith":"blacksmith-2vcpu-windows-2025"}
+            {"image":"windows-2025","github":"windows-2025","blacksmith":"blacksmith-4vcpu-windows-2025"}
           ]' || format('[
             {{
               "image": "ubuntu-26.04",
@@ -86,7 +86,7 @@ jobs:
             {{
               "image": "windows-2025",
               "github": "windows-2025",
-              "blacksmith": "blacksmith-2vcpu-windows-2025",
+              "blacksmith": "blacksmith-4vcpu-windows-2025",
               "python-version": "{0}"
             }}
           ]', inputs.default_python)) }}
