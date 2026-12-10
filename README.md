@@ -986,7 +986,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Kenya</td>
 <td>KE</td>
 <td></td>
-<td><strong>en_KE</strong>, en_US, sw</td>
+<td><strong>en_KE</strong>, en_US, kn, sw</td>
 <td>HINDU, ISLAMIC</td>
 </tr>
 <tr>
