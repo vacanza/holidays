@@ -20,7 +20,6 @@ class TestMali(CommonCountryTests, TestCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass(Mali)
-        cls.no_estimated_holidays = Mali(years=cls.full_range, islamic_show_estimated=False)
 
     def test_new_years_day(self):
         self.assertHolidayName("Jour de l'An", (f"{year}-01-01" for year in self.full_range))
@@ -30,7 +29,7 @@ class TestMali(CommonCountryTests, TestCase):
         self.assertHolidayName(name, (f"{year}-01-20" for year in range(1965, self.end_year)))
         self.assertNoHolidayName(name, range(self.start_year, 1965))
 
-    def test_march_26_day(self):
+    def test_martyrs_day(self):
         name = "Journée du 26 mars"
         self.assertHolidayName(name, (f"{year}-03-26" for year in range(1992, self.end_year)))
         self.assertNoHolidayName(name, range(self.start_year, 1992))
@@ -66,32 +65,31 @@ class TestMali(CommonCountryTests, TestCase):
         self.assertHolidayName("Fête de Noël", (f"{year}-12-25" for year in self.full_range))
 
     def test_prophets_birthday(self):
-        name_1 = "Journée du Mawloud"
-        self.assertHolidayName(
-            name_1,
-            self.no_estimated_holidays,
+        name_1961 = "Journée du Mawloud"
+        self.assertIslamicNoEstimatedHolidayName(
+            name_1961,
             "2001-06-04",
             "2002-05-24",
             "2003-05-13",
             "2004-05-01",
             "2005-04-21",
         )
-        self.assertHolidayName(name_1, self.no_estimated_holidays, range(self.start_year, 2006))
-        self.assertNoHolidayName(name_1, self.no_estimated_holidays, range(2006, self.end_year))
+        self.assertIslamicNoEstimatedHolidayName(name_1961, range(self.start_year, 2006))
+        self.assertNoIslamicNoEstimatedHolidayName(name_1961, range(2006, self.end_year))
 
-        name_2 = "Journée du Maouloud (Naissance du Prophète)"
+        name_2006 = "Journée du Maouloud (Naissance du Prophète)"
         self.assertHolidayName(
-            name_2,
+            name_2006,
             "2020-10-29",
             "2021-10-19",
             "2022-10-09",
             "2023-09-28",
             "2024-09-16",
         )
-        self.assertHolidayName(name_2, self.no_estimated_holidays, range(2006, self.end_year))
-        self.assertNoHolidayName(name_2, self.no_estimated_holidays, range(self.start_year, 2006))
+        self.assertIslamicNoEstimatedHolidayName(name_2006, range(2006, self.end_year))
+        self.assertNoIslamicNoEstimatedHolidayName(name_2006, range(self.start_year, 2006))
 
-    def test_prophet_baptism_day(self):
+    def test_prophets_baptism(self):
         name = "Journée du Maouloud (Baptême du Prophète)"
         self.assertHolidayName(
             name,
@@ -101,8 +99,8 @@ class TestMali(CommonCountryTests, TestCase):
             "2023-10-05",
             "2024-09-23",
         )
-        self.assertHolidayName(name, self.no_estimated_holidays, range(2006, self.end_year))
-        self.assertNoHolidayName(name, self.no_estimated_holidays, range(self.start_year, 2006))
+        self.assertIslamicNoEstimatedHolidayName(name, range(2006, self.end_year))
+        self.assertNoIslamicNoEstimatedHolidayName(name, range(self.start_year, 2006))
 
     def test_eid_al_fitr(self):
         name = "Journée de la Fête du Ramadan"
@@ -114,7 +112,7 @@ class TestMali(CommonCountryTests, TestCase):
             "2024-04-09",
             "2025-03-30",
         )
-        self.assertHolidayName(name, self.no_estimated_holidays, self.full_range)
+        self.assertIslamicNoEstimatedHolidayName(name, self.full_range)
 
     def test_eid_al_adha(self):
         name = "Journée de la Tabaski"
@@ -126,7 +124,7 @@ class TestMali(CommonCountryTests, TestCase):
             "2024-06-17",
             "2025-06-07",
         )
-        self.assertHolidayName(name, self.no_estimated_holidays, self.full_range)
+        self.assertIslamicNoEstimatedHolidayName(name, self.full_range)
 
     def test_2024(self):
         self.assertHolidaysInYear(
