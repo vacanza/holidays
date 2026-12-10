@@ -14,8 +14,18 @@ env:
 permissions: {}
 
 jobs:
+  resolve-runners:
+    name: Resolve runners
+    if: |
+      github.repository == 'vacanza/holidays' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    permissions: {}
+    uses: ./.github/workflows/resolve-runners.yml
+
   pypi-release-tests:
     name: Run PyPI release tests
+    needs: resolve-runners
     if: |
       github.repository == 'vacanza/holidays' &&
       github.event.workflow_run.conclusion == 'success' &&
@@ -23,7 +33,7 @@ jobs:
     permissions:
       actions: read
       contents: read
-    runs-on: ${{ github.repository == 'vacanza/holidays' && vars.RUNNERS == 'blacksmith' && 'blacksmith-2vcpu-ubuntu-2604-arm' || 'ubuntu-26.04-arm' }}
+    runs-on: ${{ needs.resolve-runners.outputs.ubuntu_arm }}
     steps:
       - name: Check for release-metadata
         id: has-release-metadata
@@ -73,22 +83,21 @@ jobs:
           } >> "$GITHUB_OUTPUT"
           echo "Verifying holidays==${version} (${kind}) at ref ${ref}"
 
-      - name: Check out repository
-        if: ${{ steps.has-release-metadata.outputs.present == 'true' && github.repository == 'vacanza/holidays' && vars.RUNNERS == 'blacksmith' }}
-        uses: useblacksmith/checkout@75c49b6ed30ce59336e9252425796cfcfac155f8  # v1.8.3
+      - name: Check out repository (Blacksmith)
+        # SHA comes from this repo's publish artifact and is checked to be 40 hex chars.
+        if: steps.has-release-metadata.outputs.present == 'true' && needs.resolve-runners.outputs.platform == 'blacksmith'
+        uses: useblacksmith/checkout@75c49b6ed30ce59336e9252425796cfcfac155f8  # v1.8.3 NOSONAR(S7631)
         with:
           persist-credentials: false
           ref: ${{ steps.release-metadata.outputs.ref }}
-          repository: ${{ github.repository }}
 
-      - name: Check out repository
-        if: ${{ steps.has-release-metadata.outputs.present == 'true' && (github.repository != 'vacanza/holidays' || vars.RUNNERS != 'blacksmith') }}
+      - name: Check out repository (GitHub)
         # SHA comes from this repo's publish artifact and is checked to be 40 hex chars.
+        if: steps.has-release-metadata.outputs.present == 'true' && needs.resolve-runners.outputs.platform != 'blacksmith'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1 NOSONAR(S7631)
         with:
           persist-credentials: false
           ref: ${{ steps.release-metadata.outputs.ref }}
-          repository: ${{ github.repository }}
 
       - name: Install uv
         if: steps.has-release-metadata.outputs.present == 'true'
