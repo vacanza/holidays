@@ -21,31 +21,34 @@ on:
         default: '300'
         type: string
 
-permissions:
-  contents: read
-  issues: write
+permissions: {}
 
 jobs:
+  resolve-runners:
+    name: Resolve runners
+    permissions: {}
+    uses: ./.github/workflows/resolve-runners.yml
+
   check-financial-updates:
-    runs-on: ${{ github.repository == 'vacanza/holidays' && vars.RUNNERS == 'blacksmith' && 'blacksmith-2vcpu-ubuntu-2604-arm' || 'ubuntu-26.04-arm' }}
+    needs: resolve-runners
+    permissions:
+      contents: read
+      issues: write
+    runs-on: ${{ needs.resolve-runners.outputs.ubuntu_arm }}
     steps:
-      - name: Checkout holidays repository
-        if: ${{ github.repository == 'vacanza/holidays' && vars.RUNNERS == 'blacksmith' }}
+      - name: Checkout holidays repository (Blacksmith)
+        if: needs.resolve-runners.outputs.platform == 'blacksmith'
         uses: useblacksmith/checkout@75c49b6ed30ce59336e9252425796cfcfac155f8  # v1.8.3
         with:
-          fetch-depth: 0 # Get full commit history to accurately determine when each file was last modified
+          fetch-depth: 0
           persist-credentials: false
-          repository: vacanza/holidays
-          token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Checkout holidays repository
-        if: ${{ github.repository != 'vacanza/holidays' || vars.RUNNERS != 'blacksmith' }}
+      - name: Checkout holidays repository (GitHub)
+        if: needs.resolve-runners.outputs.platform != 'blacksmith'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
-          fetch-depth: 0 # Get full commit history to accurately determine when each file was last modified
+          fetch-depth: 0
           persist-credentials: false
-          repository: vacanza/holidays
-          token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Check financial holiday updates
         id: check-financial-updates
