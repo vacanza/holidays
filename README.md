@@ -1609,7 +1609,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Somalia</td>
 <td>SO</td>
 <td></td>
-<td>ar, en_US, <strong>so</strong></td>
+<td>ar, en_US, <strong>so</strong>, ur_PK</td>
 <td></td>
 </tr>
 <tr>
