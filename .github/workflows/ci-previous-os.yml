@@ -1,0 +1,24 @@
+name: Previous OS tests
+
+# Weekly previous-OS coverage on GitHub-hosted runners only (macos-15,
+# ubuntu-24.04, windows-2022). Default CI stays on latest images / Blacksmith.
+on:
+  schedule:
+    - cron: '0 6 * * 1' # Mondays 06:00 UTC
+  workflow_dispatch:
+
+env:
+  FORCE_COLOR: 1
+
+permissions: {}
+
+jobs:
+  run-code-tests:
+    name: Code tests
+    permissions:
+      contents: read
+    uses: ./.github/workflows/run-code-tests.yml
+    with:
+      mode: previous
+    secrets:
+      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
