@@ -1714,7 +1714,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Tanzania</td>
 <td>TZ</td>
 <td></td>
-<td>en_US, <strong>sw</strong></td>
+<td>en_US, kn, <strong>sw</strong></td>
 <td>BANK</td>
 </tr>
 <tr>
