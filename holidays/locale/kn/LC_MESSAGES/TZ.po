@@ -72,7 +72,7 @@ msgstr ""
 
 #. Good Friday.
 msgid "Ijumaa Kuu"
-msgstr "ಶುಭ ಶುಕ್ರವಾರ"
+msgstr "ಗುಡ್ ಫ್ರೈಡೆ"
 
 #. Easter Monday.
 msgid "Jumatatu ya Pasaka"
@@ -116,7 +116,7 @@ msgstr "ಕ್ರಿಸ್‌ಮಸ್ ದಿನ"
 
 #. Boxing Day.
 msgid "Siku ya Kupeana Zawadi"
-msgstr "ಉಡುಗೊರೆ ವಿನಿಮಯ ದಿನ"
+msgstr "ಬಾಕ್ಸಿಂಗ್ ಡೇ"
 
 #. Eid al-Fitr.
 msgid "Eid El-Fitri"
