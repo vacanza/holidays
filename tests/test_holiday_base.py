@@ -1433,6 +1433,30 @@ class TestStandardMethods(TestCase):
     def test_radd(self):
         self.assertRaises(TypeError, lambda: 1 + CountryStub1())
 
+    def test_setdefault(self):
+        day = date(2026, 1, 1)
+
+        hb = CountryStub1()
+        self.assertEqual(hb.setdefault(day, "Fallback"), "New Year's Day")
+        self.assertEqual(hb[day], "New Year's Day")
+        self.assertEqual(hb.setdefault("2026-01-01", "Fallback"), "New Year's Day")
+
+        hb = CountryStub1(years=2026)
+        self.assertEqual(hb.setdefault(day, "Fallback"), "New Year's Day")
+        self.assertEqual(hb[day], "New Year's Day")
+
+        self.assertEqual(hb.setdefault("2026-01-02", "Custom"), "Custom")
+        self.assertEqual(hb[date(2026, 1, 2)], "Custom")
+
+        self.assertIsNone(hb.setdefault("2026-01-03"))
+        self.assertIsNone(hb.setdefault("2026-01-03", None))
+        self.assertNotIn(date(2026, 1, 3), hb)
+        self.assertEqual(hb.setdefault(day), "New Year's Day")
+
+        hb = CountryStub1(expand=False)
+        self.assertEqual(hb.setdefault(day, "Fallback"), "Fallback")
+        self.assertEqual(hb.years, set())
+
     def test_setitem(self):
         self.assertEqual(len(self.hb), 0)
         self.hb["2014-01-03"] = "Custom Holiday"
@@ -1443,34 +1467,6 @@ class TestStandardMethods(TestCase):
         self.hb["2014-01-04"] = "Custom Holiday"
         self.hb["2014-01-04"] = "Custom Holiday; Another Custom Holiday"
         self.assertEqual(self.hb["2014-01-04"], "Another Custom Holiday; Custom Holiday")
-
-    def test_setdefault(self):
-        day = date(2026, 1, 1)
-
-        # Lazy calendar: the year must be populated before the lookup.
-        lazy = US()
-        self.assertEqual(lazy.setdefault(day, "Fallback"), "New Year's Day")
-        self.assertEqual(lazy[day], "New Year's Day")
-        self.assertEqual(lazy.setdefault("2026-01-01", "Fallback"), "New Year's Day")
-
-        eager = US(years=2026)
-        self.assertEqual(eager.setdefault(day, "Fallback"), "New Year's Day")
-        self.assertEqual(eager[day], "New Year's Day")
-
-        # A date that is not a holiday receives the default (str keys are normalized).
-        self.assertEqual(lazy.setdefault("2026-01-02", "Custom"), "Custom")
-        self.assertEqual(lazy[date(2026, 1, 2)], "Custom")
-
-        # A missing/None default must not store None as a holiday name.
-        self.assertIsNone(lazy.setdefault("2026-01-03"))
-        self.assertIsNone(lazy.setdefault("2026-01-03", None))
-        self.assertNotIn(date(2026, 1, 3), lazy)
-        self.assertEqual(lazy.setdefault(day), "New Year's Day")
-
-        # expand=False must not generate years.
-        no_expand = US(expand=False)
-        self.assertEqual(no_expand.setdefault(day, "Fallback"), "Fallback")
-        self.assertEqual(no_expand.years, set())
 
     def test_update(self):
         self.hb.update(
