@@ -43,16 +43,11 @@ class BursaMalaysia(ChildEntity, Malaysia):
         * [2023-2024](https://web.archive.org/web/20240101135520/https://www.bursamalaysia.com/about_bursa/about_us/calendar)
         * [2025-2026](https://web.archive.org/web/20260911115934/https://www.bursamalaysia.com/about_bursa/about_us/calendar)
         * [Closure for Thaipusam, Jan 23, 2008](https://web.archive.org/web/20261130162925/https://ir2.chartnexus.com/axisreit/onenew.php?id=1227339&type=Announcement)
-        * [Closure for Eid al-Adha, Dec 8, 2008](https://mondovisione.com/media-and-resources/news/closure-of-bursa-malaysia-berhad-market-holiday-december-8-2011124/)
+        * [Closure for Eid al-Adha, Dec 8, 2008](https://web.archive.org/web/20261210015310/https://mondovisione.com/media-and-resources/news/closure-of-bursa-malaysia-berhad-market-holiday-december-8-2011124/)
         * [Closure for Awal Muharam, Jul 8, 2024](https://web.archive.org/web/20261130072337/https://www.thestar.com.my/business/business-news/2024/07/03/bursa-malaysia-to-close-on-july-8-for-awal-muharram)
         * [Closure for Chinese New Year, Feb 17-18, 2026](https://web.archive.org/web/20261130072355/https://www.thestar.com.my/business/business-news/2026/02/11/bursa-malaysia-closed-for-cny-holiday-on-feb-17-18)
         * [Closure for Eid al-Fitr, Mar 20-23, 2026](https://web.archive.org/web/20261130072357/https://www.thestar.com.my/business/business-news/2026/03/18/bursa-malaysia-subsidiaries-to-be-closed-in-conjunction-with-hari-raya-aidilfitri)
         * [Closure for Eid al-Adha, Agong's Birthday and Vesak, May 27 and Jun 1-2, 2026](https://web.archive.org/web/20261130072414/https://www.thestar.com.my/business/business-news/2026/05/20/bursa-malaysia-closed-for-public-holidays-on-may-27-june-1-2)
-
-    Historical data:
-        * [2007-04-26](https://web.archive.org/web/20251206213120/https://www.upi.com/Top_News/2007/04/26/Malaysias-new-king-installed/38011177613216/)
-        * [2010-12-31](https://web.archive.org/web/20110131132209/http://bursa.listedcompany.com:80/newsroom/Media_Release_30Dec2010.pdf)
-        * [2011-08-30](https://mondovisione.com/media-and-resources/news/closure-of-bursa-malaysia-in-conjunction-with-hari-raya-aidil-fitri-and-national-201188/)
     """
 
     country = None  # type: ignore[assignment]
@@ -88,7 +83,13 @@ class MYX(BursaMalaysia):
 
 
 class BursaMalaysiaStaticHolidays:
-    """Bursa Malaysia (MYX) special holidays."""
+    """Bursa Malaysia (MYX) special holidays.
+
+    References:
+        * [2007-04-26](https://web.archive.org/web/20251206213120/https://www.upi.com/Top_News/2007/04/26/Malaysias-new-king-installed/38011177613216/)
+        * [2010-12-31](https://web.archive.org/web/20110131132209/http://bursa.listedcompany.com:80/newsroom/Media_Release_30Dec2010.pdf)
+        * [2011-08-30](https://web.archive.org/web/20261210015116/https://mondovisione.com/media-and-resources/news/closure-of-bursa-malaysia-in-conjunction-with-hari-raya-aidil-fitri-and-national-201188/)
+    """
 
     special_public_holidays = {
         # Day of Installation of the 13th Yang di-Pertuan Agong.
