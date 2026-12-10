@@ -48,7 +48,7 @@ msgstr "Новий рік"
 
 #. State Flag Day.
 msgid "Türkmenistanyň Döwlet baýdagynyň güni"
-msgstr "День державного прапора"
+msgstr "День державного прапора Туркменістану"
 
 #. Spring Festival.
 msgid "Milli bahar baýramy"
@@ -64,7 +64,7 @@ msgstr "День Перемоги у Великій Вітчизняній ві�
 
 #. Constitution and State Flag Day.
 msgid "Türkmenistanyň Konstitusiýasynyň we Döwlet baýdagynyň güni"
-msgstr "День Конституції Туркменістану та Державного прапора Туркменістану"
+msgstr "День Конституції та Державного прапора Туркменістану"
 
 #. Day of the Constitution of Turkmenistan and Poetry of Magtymguly Pyragy.
 msgid ""
@@ -77,7 +77,7 @@ msgstr "День відродження, єдності та поезії Мах
 
 #. Independence Day.
 msgid "Türkmenistanyň Garaşsyzlyk güni"
-msgstr "День незалежності"
+msgstr "День незалежності Туркменістану"
 
 #. Memorial Day.
 msgid "Hatyra güni"
