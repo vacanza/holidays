@@ -692,7 +692,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Fiji</td>
 <td>FJ</td>
 <td></td>
-<td><strong>en_FJ</strong>, en_US, ur_PK</td>
+<td><strong>en_FJ</strong>, en_US, hi, ur_PK</td>
 <td>WORKDAY</td>
 </tr>
 <tr>
