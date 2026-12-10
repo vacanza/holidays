@@ -19,7 +19,7 @@ from tests.common import CommonCountryTests
 class TestPeru(CommonCountryTests, TestCase):
     @classmethod
     def setUpClass(cls):
-        super().setUpClass(Peru, years=range(1950, 2050))
+        super().setUpClass(Peru)
 
     def test_2019(self):
         self.assertHolidayDatesInYear(
@@ -61,13 +61,13 @@ class TestPeru(CommonCountryTests, TestCase):
 
     def test_battle_of_arica_and_flag_day(self):
         name = "Batalla de Arica y Día de la Bandera"
-        self.assertHolidayName(name, (f"{year}-06-07" for year in range(2024, 2050)))
-        self.assertNoHolidayName(name, range(1950, 2024))
+        self.assertHolidayName(name, (f"{year}-06-07" for year in range(2024, self.end_year)))
+        self.assertNoHolidayName(name, range(self.start_year, 2024))
 
     def test_peruvian_air_force_day(self):
         name = "Día de la Fuerza Aérea del Perú"
-        self.assertHolidayName(name, (f"{year}-07-23" for year in range(2023, 2050)))
-        self.assertNoHolidayName(name, range(1950, 2023))
+        self.assertHolidayName(name, (f"{year}-07-23" for year in range(2023, self.end_year)))
+        self.assertNoHolidayName(name, range(self.start_year, 2023))
 
     def test_l10n_default(self):
         self.assertLocalizedHolidays(
