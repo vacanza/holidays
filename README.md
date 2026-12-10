@@ -2275,3 +2275,13 @@ requests](https://github.com/vacanza/holidays/pulls) are always welcome. Please 
 
 Code and documentation are available according to the MIT License (see
 [LICENSE](https://github.com/vacanza/holidays/blob/dev/LICENSE)).
+
+## Supporters
+
+Thank you to our supporters.
+
+We run our GitHub Actions CI on
+[Blacksmith](https://www.blacksmith.sh/pricing#oss) runners across Linux,
+macOS, and Windows.
+
+<a href="https://www.blacksmith.sh/pricing#oss"><img src="https://raw.githubusercontent.com/vacanza/holidays/dev/docs/img/logo/blacksmith.png" alt="Blacksmith" width="300"></a>
