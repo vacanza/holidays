@@ -38,11 +38,11 @@ GoTo :Help
     Exit /B
 
 :Doc
-    %UV_RUN_CMD% properdocs build -f .properdocs.yml
+    %UV_RUN_CMD% mkdocs build
     Exit /B
 
 :Doc-serve
-    %UV_RUN_CMD% properdocs serve -f .properdocs.yml
+    %UV_RUN_CMD% mkdocs serve
     Exit /B
 
 :Help
