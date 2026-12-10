@@ -19,7 +19,7 @@ from tests.common import CommonCountryTests
 class TestVanuatu(CommonCountryTests, TestCase):
     @classmethod
     def setUpClass(cls):
-        super().setUpClass(Vanuatu, years=range(1981, 2050), years_non_observed=range(2000, 2024))
+        super().setUpClass(Vanuatu, years_non_observed=range(2000, 2024))
 
     def test_special_holidays(self):
         self.assertHoliday(
@@ -36,7 +36,7 @@ class TestVanuatu(CommonCountryTests, TestCase):
 
     def test_new_years_day(self):
         name = "New Year's Day"
-        self.assertHolidayName(name, (f"{year}-01-01" for year in range(1981, 2050)))
+        self.assertHolidayName(name, (f"{year}-01-01" for year in self.full_range))
         dt = (
             "2006-01-02",
             "2012-01-02",
@@ -48,9 +48,9 @@ class TestVanuatu(CommonCountryTests, TestCase):
 
     def test_father_lini_day(self):
         name = "Father Lini Day"
-        self.assertHolidayName(name, (f"{year}-02-21" for year in range(1999, 2050)))
-        self.assertNoHolidayName(name, range(1981, 1999))
-        self.assertNoHoliday(f"{year}-02-21" for year in range(1981, 1999))
+        self.assertHolidayName(name, (f"{year}-02-21" for year in range(1999, self.end_year)))
+        self.assertNoHolidayName(name, range(self.start_year, 1999))
+        self.assertNoHoliday(f"{year}-02-21" for year in range(self.start_year, 1999))
         dt = (
             "2010-02-22",
             "2016-02-22",
@@ -61,7 +61,7 @@ class TestVanuatu(CommonCountryTests, TestCase):
 
     def test_custom_chiefs_day(self):
         name = "Custom Chief's Day"
-        self.assertHolidayName(name, (f"{year}-03-05" for year in range(1981, 2050)))
+        self.assertHolidayName(name, (f"{year}-03-05" for year in self.full_range))
         dt = (
             "2000-03-06",
             "2006-03-06",
@@ -82,7 +82,7 @@ class TestVanuatu(CommonCountryTests, TestCase):
             "2022-04-15",
             "2023-04-07",
         )
-        self.assertHolidayName(name, range(1981, 2050))
+        self.assertHolidayName(name, self.full_range)
 
     def test_easter_monday(self):
         name = "Easter Monday"
@@ -95,11 +95,11 @@ class TestVanuatu(CommonCountryTests, TestCase):
             "2022-04-18",
             "2023-04-10",
         )
-        self.assertHolidayName(name, range(1981, 2050))
+        self.assertHolidayName(name, self.full_range)
 
     def test_labour_day(self):
         name = "Labour Day"
-        self.assertHolidayName(name, (f"{year}-05-01" for year in range(1981, 2050)))
+        self.assertHolidayName(name, (f"{year}-05-01" for year in self.full_range))
         dt = (
             "2005-05-02",
             "2011-05-02",
@@ -120,11 +120,11 @@ class TestVanuatu(CommonCountryTests, TestCase):
             "2022-05-26",
             "2023-05-18",
         )
-        self.assertHolidayName(name, range(1981, 2050))
+        self.assertHolidayName(name, self.full_range)
 
     def test_childrens_day(self):
         name = "Children's Day"
-        self.assertHolidayName(name, (f"{year}-07-24" for year in range(1981, 2050)))
+        self.assertHolidayName(name, (f"{year}-07-24" for year in self.full_range))
         dt = (
             "2005-07-25",
             "2011-07-25",
@@ -136,7 +136,7 @@ class TestVanuatu(CommonCountryTests, TestCase):
 
     def test_independence_day(self):
         name = "Independence Day"
-        self.assertHolidayName(name, (f"{year}-07-30" for year in range(1981, 2050)))
+        self.assertHolidayName(name, (f"{year}-07-30" for year in self.full_range))
         dt = (
             "2000-07-31",
             "2006-07-31",
@@ -148,7 +148,7 @@ class TestVanuatu(CommonCountryTests, TestCase):
 
     def test_assumption_day(self):
         name = "Assumption Day"
-        self.assertHolidayName(name, (f"{year}-08-15" for year in range(1981, 2050)))
+        self.assertHolidayName(name, (f"{year}-08-15" for year in self.full_range))
         dt = (
             "2004-08-16",
             "2010-08-16",
@@ -159,7 +159,7 @@ class TestVanuatu(CommonCountryTests, TestCase):
 
     def test_constitution_day(self):
         name = "Constitution Day"
-        self.assertHolidayName(name, (f"{year}-10-05" for year in range(1981, 2050)))
+        self.assertHolidayName(name, (f"{year}-10-05" for year in self.full_range))
         dt = (
             "2003-10-06",
             "2008-10-06",
@@ -170,7 +170,7 @@ class TestVanuatu(CommonCountryTests, TestCase):
 
     def test_unity_day(self):
         name = "Unity Day"
-        self.assertHolidayName(name, (f"{year}-11-29" for year in range(1981, 2050)))
+        self.assertHolidayName(name, (f"{year}-11-29" for year in self.full_range))
         dt = (
             "2009-11-30",
             "2015-11-30",
@@ -180,11 +180,11 @@ class TestVanuatu(CommonCountryTests, TestCase):
         self.assertNoNonObservedHoliday(dt)
 
     def test_christmas_day(self):
-        self.assertHolidayName("Christmas Day", (f"{year}-12-25" for year in range(1981, 2050)))
+        self.assertHolidayName("Christmas Day", (f"{year}-12-25" for year in self.full_range))
 
     def test_family_day(self):
         name = "Family Day"
-        self.assertHolidayName(name, (f"{year}-12-26" for year in range(1981, 2050)))
+        self.assertHolidayName(name, (f"{year}-12-26" for year in self.full_range))
         dt = (
             "2004-12-27",
             "2005-12-27",
