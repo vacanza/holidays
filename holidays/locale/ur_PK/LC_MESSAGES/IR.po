@@ -1,0 +1,141 @@
+#  holidays
+#  --------
+#  A fast, efficient Python library for generating country, province and state
+#  specific sets of holidays on the fly. It aims to make determining whether a
+#  specific date is a holiday as fast and flexible as possible.
+#
+#  Authors: Vacanza Team and individual contributors (see CONTRIBUTORS file)
+#           dr-prodigy <dr.prodigy.github@gmail.com> (c) 2017-2023
+#           ryanss <ryanssdev@icloud.com> (c) 2014-2017
+#  Website: https://github.com/vacanza/holidays
+#  License: MIT (see LICENSE file)
+#
+# Iran holidays ur_PK localization.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Holidays 0.111\n"
+"Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
+"POT-Creation-Date: 2026-12-09 15:47+0500\n"
+"PO-Revision-Date: 2026-12-10 22:08+0500\n"
+"Last-Translator: Syed Ahmer Shah <syedahmershahofficial@gmail.com>\n"
+"Language-Team: Holidays Localization Team\n"
+"Language: ur_PK\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Lingva 5.0.7\n"
+"X-Source-Language: fa_IR\n"
+
+#. %s (estimated).
+#, c-format
+msgid "%s (تخمینی)"
+msgstr "%s (اندازاً)"
+
+#. Islamic Revolution Day.
+msgid "پیروزی انقلاب اسلامی"
+msgstr "اسلامی انقلاب کی کامیابی کا دن"
+
+#. Iranian Oil Industry Nationalization Day.
+msgid "روز ملی شدن صنعت نفت ایران"
+msgstr "ایران کی تیل کی صنعت کو قومیانے کا دن"
+
+#. Last Day of Year.
+msgid "آخرین روز سال"
+msgstr "سال کا آخری دن"
+
+#. Nowruz.
+msgid "جشن نوروز"
+msgstr "نوروز"
+
+#. Nowruz Holiday.
+msgid "عیدنوروز"
+msgstr "نوروز کی تعطیل"
+
+#. Islamic Republic Day.
+msgid "روز جمهوری اسلامی"
+msgstr "اسلامی جمہوریہ کا دن"
+
+#. Nature's Day.
+msgid "روز طبیعت"
+msgstr "فطرت کا دن"
+
+#. Death of Imam Khomeini.
+msgid "رحلت حضرت امام خمینی"
+msgstr "امام خمینی کی برسی"
+
+#. 15 Khordad Uprising.
+msgid "قیام 15 خرداد"
+msgstr "15 خرداد کی تحریک"
+
+#. Tasua.
+msgid "تاسوعای حسینی"
+msgstr "تاسوعا"
+
+#. Ashura.
+msgid "عاشورای حسینی"
+msgstr "عاشورہ"
+
+#. Arbaeen.
+msgid "اربعین حسینی"
+msgstr "چہلم"
+
+#. Death of Prophet Muhammad and Martyrdom of Hasan ibn Ali.
+msgid "رحلت رسول اکرم؛شهادت امام حسن مجتبی علیه السلام"
+msgstr "رسول اکرم کی رحلت؛ امام حسن مجتبی کی شہادت"
+
+#. Martyrdom of Ali al-Rida.
+msgid "شهادت امام رضا علیه السلام"
+msgstr "امام رضا کی شہادت"
+
+#. Martyrdom of Hasan al-Askari.
+msgid "شهادت امام حسن عسکری علیه السلام"
+msgstr "امام حسن عسکری کی شہادت"
+
+#. Birthday of Muhammad and Imam Ja'far al-Sadiq.
+msgid "میلاد رسول اکرم و امام جعفر صادق علیه السلام"
+msgstr "رسول اکرم اور امام جعفر صادق کی ولادت"
+
+#. Martyrdom of Fatima.
+msgid "شهادت حضرت فاطمه زهرا سلام الله علیها"
+msgstr "حضرت فاطمہ زہرا کی شہادت"
+
+#. Birthday of Imam Ali.
+msgid "ولادت امام علی علیه السلام و روز پدر"
+msgstr "امام علی کی ولادت اور والد کا دن"
+
+#. Isra' and Mi'raj.
+msgid "مبعث رسول اکرم (ص)"
+msgstr "عید مبعث"
+
+#. Birthday of Mahdi.
+msgid "ولادت حضرت قائم عجل الله تعالی فرجه و جشن نیمه شعبان"
+msgstr "امام مہدی کی ولادت"
+
+#. Martyrdom of Imam Ali.
+msgid "شهادت حضرت علی علیه السلام"
+msgstr "حضرت علی کی شہادت"
+
+#. Eid al-Fitr.
+msgid "عید سعید فطر"
+msgstr "عید الفطر"
+
+#. Eid al-Fitr Holiday.
+msgid "تعطیل به مناسبت عید سعید فطر"
+msgstr "عید الفطر کی تعطیل"
+
+#. Martyrdom of Imam Ja'far al-Sadiq.
+msgid "شهادت امام جعفر صادق علیه السلام"
+msgstr "امام جعفر صادق کی شہادت"
+
+#. Eid al-Adha.
+msgid "عید سعید قربان"
+msgstr "عید الاضحی"
+
+#. Eid al-Ghadir.
+msgid "عید سعید غدیر خم"
+msgstr "عید غدیر"
+
+#. Public Holiday.
+msgid "تعطیلی عمومی"
+msgstr "سرکاری تعطیل"

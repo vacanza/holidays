@@ -902,7 +902,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Iran</td>
 <td>IR</td>
 <td></td>
-<td>en_US, <strong>fa_IR</strong></td>
+<td>en_US, <strong>fa_IR</strong>, ur_PK</td>
 <td></td>
 </tr>
 <tr>
