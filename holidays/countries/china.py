@@ -76,7 +76,7 @@ class China(ObservedHolidayBase, ChineseCalendarHolidays, InternationalHolidays,
     observed_label = tr("%s（补假）")
     supported_categories: tuple[str, ...] = (PUBLIC, HALF_DAY)
     default_language = "zh_CN"
-    supported_languages = ("en_US", "th", "zh_CN", "zh_TW")
+    supported_languages = ("en_US", "ko", "th", "zh_CN", "zh_TW")
     # Proclamation of the People's Republic of China on Oct 1, 1949.
     start_year = 1950
 

@@ -52,6 +52,6 @@ jobs:
       contents: read
     uses: ./.github/workflows/run-code-tests.yml
     with:
-      full: ${{ github.event_name != 'pull_request' }}
+      mode: ${{ github.event_name == 'pull_request' && 'pr' || 'latest' }}
     secrets:
       CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}

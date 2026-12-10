@@ -107,20 +107,13 @@ COLUMN_KEY_ALIASES = {
 EXPECTED_SUBDIVISIONS = frozenset(STATE_LABEL_TO_CODE.values())
 
 
-DATE_TOKEN_RE = re.compile(
-    r"""
-    (?P<range_full>\d{1,2}\.\d{1,2}\.?\s*-\s*\d{1,2}\.\d{1,2}\.?)
-    |(?P<range_same_month>\d{1,2}\.?\s*-\s*\d{1,2}\.\d{1,2}\.?)
-    |(?P<single>\d{1,2}\.\d{1,2}\.?)
-    """,
-    re.VERBOSE,
-)
+DATE_TOKEN_RE = re.compile(r"\d{1,2}\.\d{1,2}\.?")
 KMK_SCHOOL_YEAR_RE = re.compile(r"(?P<start>\d{4})/(?P<end>\d{2,4})")
-PDF_FILENAME_YEAR_RE = re.compile(r"(?i)(?:fer)(?P<start>\d{2,4})[-_](?P<end>\d{2,4})\.pdf$")
+PDF_FILENAME_YEAR_RE = re.compile(r"(?i)fer(?P<start>\d{2,4})[-_](?P<end>\d{2,4})\.pdf$")
 NON_DATE_FOOTNOTE_RE = re.compile(r"(?<![\d.])\d+\)")
 DATE_DAY_MONTH_FOOTNOTE_RE = re.compile(r"(\d{1,2}\.\d{2})\.?\d+\)")
 SPACED_FOOTNOTE_RE = re.compile(r"(\d{1,2}\.\d{2}\.?)\s+\d+\)")
-EMPTY_PLACEHOLDER_FOOTNOTE_RE = re.compile(r"(-+)\d+\)")
+EMPTY_PLACEHOLDER_FOOTNOTE_RE = re.compile(r"(?<!-)(-{1,2})\d{1,3}\)")
 TRAILING_PAREN_FOOTNOTE_RE = re.compile(r"(?<=\.)\d+\)$")
 TRAILING_SPACED_FOOTNOTE_RE = re.compile(r"(?<=\.)\s+\d+$")
 TRAILING_APPENDED_SINGLE_DAY_FOOTNOTE_RE = re.compile(r"(\d{1,2}\.\d{2}\.?)\d$")

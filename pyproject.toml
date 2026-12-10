@@ -70,7 +70,7 @@ ci = [
   "cyclonedx-bom>=7.3,<9",
   "pre-commit>=4.5,<5",
   "pre-commit-uv>=4.3,<5",
-  "uv==0.13.7",
+  "uv==0.13.9",
 ]
 tests = [
   "coverage>=7.12,<8",
@@ -137,7 +137,7 @@ lint.per-file-ignores."tests/lazy_loading/import_deadlock.py" = [ "T201" ]
 lint.per-file-ignores."tests/test_holiday_base.py" = [ "S301" ]
 lint.per-file-ignores."tests/test_ical.py" = [ "RUF001" ]
 lint.allowed-confusables = [
-  # Arabic, Armenian, Bengali, CJK, Cyrillic, Tongan, Turkish Script.
+  # Arabic, Armenian, Bengali, CJK, Cyrillic, Tifinagh, Tongan, Turkish Script.
   "ʻ",  # Modifier Letter Turned Comma (U+02BB)
   "՝",  # Armenian Comma (U+055D)
   "（", # Fullwidth Left Parenthesis (U+FF08)
@@ -158,6 +158,7 @@ lint.allowed-confusables = [
   "Х",  # Cyrillic Capital Letter Ha (U+0425)
   "М",  # Cyrillic Capital Letter Em (U+041C)
   "Н",  # Cyrillic Capital Letter En (U+041D)
+  "ⵏ",  # Tifinagh Letter Yan (U+2D4F)
   "о",  # Cyrillic Small Letter O (U+043E)
   "О",  # Cyrillic Capital Letter O (U+041E)
   "р",  # Cyrillic Small Letter Er (U+0440)
