@@ -447,7 +447,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Cambodia</td>
 <td>KH</td>
 <td></td>
-<td>en_US, <strong>km</strong>, th</td>
+<td>en_US, <strong>km</strong>, kn, th</td>
 <td></td>
 </tr>
 <tr>
