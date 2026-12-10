@@ -745,6 +745,9 @@ files from holiday calendars provided by the library. It supports country, subdi
 and financial market calendars, holiday category filtering, localized holiday names,
 year selection, custom output paths, and output filename templates.
 
+Source: [`holidays/generate_ics.py`](https://github.com/vacanza/holidays/blob/dev/holidays/generate_ics.py)
+and [`holidays/ical.py`](https://github.com/vacanza/holidays/blob/dev/holidays/ical.py).
+
 The tool can be run either as an installed command:
 
 ```shell
