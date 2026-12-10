@@ -17,7 +17,7 @@ msgstr ""
 "Project-Id-Version: Holidays 0.111\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2023-06-28 00:13+0100\n"
-"PO-Revision-Date: 2026-12-10 15:25+0530\n"
+"PO-Revision-Date: 2026-12-10 16:03+0530\n"
 "Last-Translator: Supratim Haldar <supratimhaldar05@gmail.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: hi\n"
@@ -50,11 +50,11 @@ msgstr "सिंहासन दिवस"
 
 #. Oued Ed-Dahab Day.
 msgid "ذكرى استرجاع إقليم وادي الذهب"
-msgstr "ओएद एड-दहब दिवस"
+msgstr "ओएद एड-दहब प्रांत की पुनर्प्राप्ति की वर्षगाँठ"
 
 #. Revolution Day.
 msgid "ذكرى ثورة الملك والشعب"
-msgstr "क्रांति दिवस"
+msgstr "राजा और जनता की क्रांति की वर्षगाँठ"
 
 #. Youth Day.
 msgid "عيد الشباب"
