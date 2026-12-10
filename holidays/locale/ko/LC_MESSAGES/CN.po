@@ -108,5 +108,3 @@ msgstr "춘절 연장 휴일"
 #. Aggression and the World Anti-Fascist War.
 msgid "中国人民抗日战争暨世界反法西斯战争胜利70周年纪念日"
 msgstr "중국 인민 항일전쟁 및 세계 반파시스트 전쟁 승리 70주년 기념일"
-"70th Anniversary of the Victory of the Chinese People's War of Resistance against Japanese "
-"Aggression and the World Anti-Fascist War"
