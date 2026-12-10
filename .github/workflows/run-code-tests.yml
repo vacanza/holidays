@@ -10,38 +10,33 @@ on:
           or previous (full previous OS on GitHub-hosted runners only)
         required: false
         type: string
+      platform:
+        description: Runner platform from resolve-runners
+        required: true
+        type: string
+      default_python:
+        default: '3.15'
+        description: Default Python version for reduced PR matrices
+        required: false
+        type: string
     secrets:
       CODECOV_TOKEN:
         required: false
 
 env:
-  DEFAULT_PYTHON_VERSION: '3.15'
   FORCE_COLOR: 1
 
 permissions: {}
 
 jobs:
-  default-python:
-    name: Set default Python version
-    permissions: {}
-    runs-on: ${{ github.repository == 'vacanza/holidays' && vars.RUNNERS == 'blacksmith' && 'blacksmith-2vcpu-ubuntu-2604-arm' || 'ubuntu-26.04-arm' }}
-    outputs:
-      version: ${{ steps.set.outputs.version }}
-    steps:
-      - name: Publish default Python version
-        id: set
-        run: echo "version=${DEFAULT_PYTHON_VERSION}" >> "$GITHUB_OUTPUT"
-
   test:
     name: Test Python ${{ matrix.python-version }} on ${{ matrix.image }}
-    needs: default-python
     permissions:
       contents: read
     # previous always uses GitHub-hosted runners (Blacksmith has no windows-2022).
-    runs-on: ${{ inputs.mode == 'previous' && matrix.github || github.repository == 'vacanza/holidays' && vars.RUNNERS == 'blacksmith' && matrix.blacksmith || matrix.github }}
-    # mode=pr: every Python on the current Ubuntu image, and DEFAULT_PYTHON_VERSION
-    # on the other latest images. That version must also be in python-version.
-    # strategy cannot read env, so the job above publishes it.
+    runs-on: ${{ inputs.mode == 'previous' && matrix.github || inputs.platform == 'blacksmith' && matrix.blacksmith || matrix.github }}
+    # mode=pr: every Python on the current Ubuntu image, and default_python on
+    # the other latest images. That version must also be in python-version.
     # mode=latest: full cross product on latest images.
     # mode=previous: full cross product on previous images (GitHub-hosted only).
     # A new OS image needs an entry in both the image list and include rows.
@@ -94,12 +89,12 @@ jobs:
               "blacksmith": "blacksmith-2vcpu-windows-2025",
               "python-version": "{0}"
             }}
-          ]', needs.default-python.outputs.version)) }}
+          ]', inputs.default_python)) }}
     steps:
       - name: Check out repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        uses: ./.github/actions/checkout-repository
         with:
-          persist-credentials: false
+          platform: ${{ inputs.mode == 'previous' && 'github' || inputs.platform }}
 
       - name: Install uv
         uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d  # v10.4.0

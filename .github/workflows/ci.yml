@@ -25,33 +25,52 @@ concurrency:
 permissions: {}
 
 jobs:
+  resolve-runners:
+    name: Resolve runners
+    permissions: {}
+    uses: ./.github/workflows/resolve-runners.yml
+
   run-action-lint:
     name: GitHub Action linter
+    needs: resolve-runners
     permissions:
       contents: read
     uses: ./.github/workflows/run-action-lint.yml
+    with:
+      platform: ${{ needs.resolve-runners.outputs.platform }}
+      ubuntu_arm: ${{ needs.resolve-runners.outputs.ubuntu_arm }}
 
   run-code-checks:
     name: Code checks
+    needs: resolve-runners
     permissions:
       contents: read
     uses: ./.github/workflows/run-code-checks.yml
+    with:
+      platform: ${{ needs.resolve-runners.outputs.platform }}
+      ubuntu_arm: ${{ needs.resolve-runners.outputs.ubuntu_arm }}
 
   run-code-ql:
     name: CodeQL
+    needs: resolve-runners
     permissions:
       contents: read
       security-events: write
     uses: ./.github/workflows/run-code-ql.yml
+    with:
+      platform: ${{ needs.resolve-runners.outputs.platform }}
+      ubuntu: ${{ needs.resolve-runners.outputs.ubuntu }}
 
   run-code-tests:
     name: Code tests
     needs:
+      - resolve-runners
       - run-code-checks
     permissions:
       contents: read
     uses: ./.github/workflows/run-code-tests.yml
     with:
       mode: ${{ github.event_name == 'pull_request' && 'pr' || 'latest' }}
+      platform: ${{ needs.resolve-runners.outputs.platform }}
     secrets:
       CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}

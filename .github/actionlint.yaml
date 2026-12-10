@@ -6,3 +6,4 @@ self-hosted-runner:
     - blacksmith-6vcpu-macos-26
     - ubuntu-26.04
     - ubuntu-26.04-arm
+    - ubuntu-slim

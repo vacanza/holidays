@@ -1,0 +1,66 @@
+# Single YAML source of truth for Blacksmith vs GitHub-hosted runners.
+# Flip `platform` default to `github` to force GitHub-hosted in vacanza/holidays
+# (including fork-initiated PRs). Fork repositories always get GitHub-hosted.
+#
+# Entry workflows call this once and pass outputs into reusable workflows.
+# Reusable workflows require platform / runs-on labels as inputs (no self-resolve).
+name: Resolve runners
+
+on:
+  workflow_call:
+    inputs:
+      platform:
+        default: blacksmith
+        description: Runner platform for vacanza/holidays (blacksmith or github)
+        required: false
+        type: string
+    outputs:
+      platform:
+        description: Effective runner platform (blacksmith or github)
+        value: ${{ jobs.resolve.outputs.platform }}
+      ubuntu:
+        description: Ubuntu x64 runs-on label
+        value: ${{ jobs.resolve.outputs.ubuntu }}
+      ubuntu_arm:
+        description: Ubuntu arm64 runs-on label
+        value: ${{ jobs.resolve.outputs.ubuntu_arm }}
+
+permissions: {}
+
+jobs:
+  resolve:
+    name: Resolve runner labels
+    permissions: {}
+    runs-on: ubuntu-slim
+    outputs:
+      platform: ${{ steps.set.outputs.platform }}
+      ubuntu: ${{ steps.set.outputs.ubuntu }}
+      ubuntu_arm: ${{ steps.set.outputs.ubuntu_arm }}
+    steps:
+      - name: Set runner outputs
+        id: set
+        env:
+          PLATFORM: ${{ inputs.platform }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          case "$PLATFORM" in
+            blacksmith|github) ;;
+            *)
+              echo "Invalid platform '${PLATFORM}' (expected blacksmith or github)" >&2
+              exit 1
+              ;;
+          esac
+
+          if [ "$REPOSITORY" = 'vacanza/holidays' ] && [ "$PLATFORM" = 'blacksmith' ]; then
+            {
+              echo 'platform=blacksmith'
+              echo 'ubuntu=blacksmith-2vcpu-ubuntu-2604'
+              echo 'ubuntu_arm=blacksmith-2vcpu-ubuntu-2604-arm'
+            } >> "$GITHUB_OUTPUT"
+          else
+            {
+              echo 'platform=github'
+              echo 'ubuntu=ubuntu-26.04'
+              echo 'ubuntu_arm=ubuntu-26.04-arm'
+            } >> "$GITHUB_OUTPUT"
+          fi

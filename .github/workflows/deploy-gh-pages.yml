@@ -18,23 +18,23 @@ concurrency:
 permissions: {}
 
 jobs:
+  resolve-runners:
+    name: Resolve runners
+    if: github.repository == 'vacanza/holidays'
+    permissions: {}
+    uses: ./.github/workflows/resolve-runners.yml
+
   build:
     if: github.repository == 'vacanza/holidays'
+    needs: resolve-runners
     permissions:
       contents: read
-    runs-on: ${{ github.repository == 'vacanza/holidays' && vars.RUNNERS == 'blacksmith' && 'blacksmith-2vcpu-ubuntu-2604-arm' || 'ubuntu-26.04-arm' }}
+    runs-on: ${{ needs.resolve-runners.outputs.ubuntu_arm }}
     steps:
       - name: Check out repository
-        if: ${{ github.repository == 'vacanza/holidays' && vars.RUNNERS == 'blacksmith' }}
-        uses: useblacksmith/checkout@75c49b6ed30ce59336e9252425796cfcfac155f8  # v1.8.3
+        uses: ./.github/actions/checkout-repository
         with:
-          persist-credentials: false
-
-      - name: Check out repository
-        if: ${{ github.repository != 'vacanza/holidays' || vars.RUNNERS != 'blacksmith' }}
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
-        with:
-          persist-credentials: false
+          platform: ${{ needs.resolve-runners.outputs.platform }}
 
       - name: Install uv
         uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d  # v10.4.0
@@ -60,11 +60,13 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    needs: build
+    needs:
+      - resolve-runners
+      - build
     permissions:
       id-token: write
       pages: write
-    runs-on: ${{ github.repository == 'vacanza/holidays' && vars.RUNNERS == 'blacksmith' && 'blacksmith-2vcpu-ubuntu-2604-arm' || 'ubuntu-26.04-arm' }}
+    runs-on: ${{ needs.resolve-runners.outputs.ubuntu_arm }}
     steps:
       - name: Deploy to GitHub Pages
         id: deployment

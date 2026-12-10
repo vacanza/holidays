@@ -186,9 +186,21 @@ so if you are not familiar with writing Markdown for ProperDocs, here you can re
 
 ## GitHub Actions
 
-In a trusted `vacanza/holidays` environment, workflows use [Blacksmith](https://www.blacksmith.sh/) runners when the Actions variable `RUNNERS` is `blacksmith`, and GitHub-hosted runners when it is not. A trusted environment is a push, a merge-queue run, a manual dispatch, or a pull request opened from a branch in `vacanza/holidays`.
+Workflows use [Blacksmith](https://www.blacksmith.sh/) runners only when
+`github.repository` is `vacanza/holidays`. The platform is chosen in YAML by
+`.github/workflows/resolve-runners.yml` (`platform` input, default
+`blacksmith`; only `blacksmith` or `github` are valid). Set that default to
+`github` to force GitHub-hosted runners for all `vacanza/holidays` runs,
+including pull requests from forks (fork PRs do not receive repository Actions
+variables).
 
-A fork uses GitHub-hosted runners. Workflows that run in the fork's own repository never see this variable. A pull request opened from a fork runs under `vacanza/holidays`, but GitHub does not pass that repository's Actions variables to the run, so `RUNNERS` stays unset and the jobs stay on GitHub-hosted runners.
+Entry workflows (`ci.yml`, `ci-previous-os.yml`, `publish-release.yml`, etc.)
+call `resolve-runners` once and pass `platform` / runs-on labels into reusable
+workflows. Reusable `run-*.yml` workflows require those inputs and never
+resolve runners themselves.
+
+A fork's own repository always uses GitHub-hosted runners:
+`github.repository` is not `vacanza/holidays`, so Blacksmith is never selected.
 
 All new GitHub actions must use commit SHAs instead of version tags. When updating an action,
 contributors should explicitly use the commit SHA from the latest release, with the version

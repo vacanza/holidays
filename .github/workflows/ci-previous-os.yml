@@ -13,12 +13,21 @@ env:
 permissions: {}
 
 jobs:
+  resolve-runners:
+    name: Resolve runners
+    permissions: {}
+    uses: ./.github/workflows/resolve-runners.yml
+    with:
+      platform: github
+
   run-code-tests:
     name: Code tests
+    needs: resolve-runners
     permissions:
       contents: read
     uses: ./.github/workflows/run-code-tests.yml
     with:
       mode: previous
+      platform: ${{ needs.resolve-runners.outputs.platform }}
     secrets:
       CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}

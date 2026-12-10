@@ -2,6 +2,15 @@ name: GitHub Action linter
 
 on:
   workflow_call:
+    inputs:
+      platform:
+        description: Runner platform from resolve-runners
+        required: true
+        type: string
+      ubuntu_arm:
+        description: Ubuntu arm64 runs-on label from resolve-runners
+        required: true
+        type: string
 
 permissions: {}
 
@@ -10,19 +19,12 @@ jobs:
     name: GitHub Action linter
     permissions:
       contents: read
-    runs-on: ${{ github.repository == 'vacanza/holidays' && vars.RUNNERS == 'blacksmith' && 'blacksmith-2vcpu-ubuntu-2604-arm' || 'ubuntu-26.04-arm' }}
+    runs-on: ${{ inputs.ubuntu_arm }}
     steps:
       - name: Check out repository
-        if: ${{ github.repository == 'vacanza/holidays' && vars.RUNNERS == 'blacksmith' }}
-        uses: useblacksmith/checkout@75c49b6ed30ce59336e9252425796cfcfac155f8  # v1.8.3
+        uses: ./.github/actions/checkout-repository
         with:
-          persist-credentials: false
-
-      - name: Check out repository
-        if: ${{ github.repository != 'vacanza/holidays' || vars.RUNNERS != 'blacksmith' }}
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
-        with:
-          persist-credentials: false
+          platform: ${{ inputs.platform }}
 
       - name: Run actionlint
         uses: raven-actions/actionlint@3d39aea434753780c3b3d4a1a31c854b4dbf49d7  # v2.2.0
