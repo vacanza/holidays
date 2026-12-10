@@ -196,27 +196,25 @@ class TestVanuatu(CommonCountryTests, TestCase):
         self.assertHolidayName(f"{name} (observed)", obs_dts)
         self.assertNoNonObservedHoliday(obs_dts)
 
-    def test_2022(self):
+    def test_2025(self):
         self.assertHolidaysInYear(
-            2022,
-            ("2022-01-01", "New Year's Day"),
-            ("2022-02-21", "Father Lini Day"),
-            ("2022-03-05", "Custom Chief's Day"),
-            ("2022-04-15", "Good Friday"),
-            ("2022-04-18", "Easter Monday"),
-            ("2022-05-01", "Labour Day"),
-            ("2022-05-02", "Labour Day (observed)"),
-            ("2022-05-26", "Ascension Day"),
-            ("2022-07-24", "Children's Day"),
-            ("2022-07-25", "Children's Day (observed)"),
-            ("2022-07-30", "Independence Day"),
-            ("2022-08-15", "Assumption Day"),
-            ("2022-10-05", "Constitution Day"),
-            ("2022-10-13", "Election Day"),
-            ("2022-11-29", "Unity Day"),
-            ("2022-12-25", "Christmas Day"),
-            ("2022-12-26", "Family Day"),
-            ("2022-12-27", "Family Day (observed)"),
+            2025,
+            ("2025-01-01", "New Year's Day"),
+            ("2025-01-16", "Election Day"),
+            ("2025-02-21", "Father Lini Day"),
+            ("2025-03-05", "Custom Chief's Day"),
+            ("2025-04-18", "Good Friday"),
+            ("2025-04-21", "Easter Monday"),
+            ("2025-05-01", "Labour Day"),
+            ("2025-05-29", "Ascension Day"),
+            ("2025-07-24", "Children's Day"),
+            ("2025-07-30", "Independence Day"),
+            ("2025-08-15", "Assumption Day"),
+            ("2025-10-05", "Constitution Day"),
+            ("2025-10-06", "Constitution Day (observed)"),
+            ("2025-11-29", "Unity Day"),
+            ("2025-12-25", "Christmas Day"),
+            ("2025-12-26", "Family Day"),
         )
 
     def test_l10n_default(self):
