@@ -1763,7 +1763,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Tunisia</td>
 <td>TN</td>
 <td></td>
-<td><strong>ar</strong>, en_US, fr_TN, hi</td>
+<td><strong>ar</strong>, en_US, fr_TN, hi, ur_PK</td>
 <td></td>
 </tr>
 <tr>
