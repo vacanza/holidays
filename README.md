@@ -1035,7 +1035,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Lebanon</td>
 <td>LB</td>
 <td></td>
-<td><strong>ar</strong>, en_US, fr</td>
+<td><strong>ar</strong>, en_US, fr, ur_PK</td>
 <td>BANK, GOVERNMENT</td>
 </tr>
 <tr>
