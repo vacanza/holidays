@@ -40,14 +40,14 @@ class TestVaticanCity(CommonCountryTests, TestCase):
 
     def test_anniversary_election_of_holy_father(self):
         name = "Anniversario dell'Elezione del Santo Padre"
-        self.assertHolidayName(name, (f"{year}-02-06" for year in range(1929, 1940)))
+        self.assertHolidayName(name, (f"{year}-02-06" for year in range(self.start_year, 1940)))
         self.assertHolidayName(name, (f"{year}-03-02" for year in range(1940, 1959)))
         self.assertHolidayName(name, (f"{year}-10-28" for year in range(1959, 1963)))
         self.assertHolidayName(name, (f"{year}-06-21" for year in range(1964, 1979)))
         self.assertHolidayName(name, (f"{year}-10-16" for year in range(1979, 2005)))
         self.assertHolidayName(name, (f"{year}-04-19" for year in range(2006, 2013)))
         self.assertHolidayName(name, (f"{year}-03-13" for year in range(2014, 2026)))
-        self.assertHolidayName(name, (f"{year}-05-08" for year in range(2026, 2050)))
+        self.assertHolidayName(name, (f"{year}-05-08" for year in range(2026, self.end_year)))
         self.assertNoHolidayName(name, 1963, 2005, 2013)
 
     def test_name_day_of_holy_father(self):
@@ -55,8 +55,8 @@ class TestVaticanCity(CommonCountryTests, TestCase):
         self.assertHolidayName(name, (f"{year}-11-04" for year in range(1978, 2005)))
         self.assertHolidayName(name, (f"{year}-03-19" for year in range(2006, 2013)))
         self.assertHolidayName(name, (f"{year}-04-23" for year in range(2013, 2026)))
-        self.assertHolidayName(name, (f"{year}-09-17" for year in range(2025, 2050)))
-        self.assertNoHolidayName(name, range(1929, 1978), 2005)
+        self.assertHolidayName(name, (f"{year}-09-17" for year in range(2025, self.end_year)))
+        self.assertNoHolidayName(name, range(self.start_year, 1978), 2005)
 
     def test_saint_josephs_day(self):
         self.assertHolidayName("San Giuseppe", (f"{year}-03-19" for year in self.full_range))
@@ -175,8 +175,8 @@ class TestVaticanCity(CommonCountryTests, TestCase):
 
     def test_saint_joseph_the_workers_day(self):
         name = "San Giuseppe Artigiano"
-        self.assertHolidayName(name, (f"{year}-05-01" for year in range(1955, 2050)))
-        self.assertNoHolidayName(name, range(1929, 1955))
+        self.assertHolidayName(name, (f"{year}-05-01" for year in range(1955, self.end_year)))
+        self.assertNoHolidayName(name, range(self.start_year, 1955))
 
     def test_solemnity_of_pentecost(self):
         name = "Solennità della Pentecoste"
