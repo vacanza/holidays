@@ -692,10 +692,7 @@ class HolidayBase(dict[date, str]):
             The existing holiday name(s) for the date, otherwise `default`.
         """
         key = self.__keytransform__(key)
-        if default is None:
-            return dict.get(self, key)
-
-        return dict.setdefault(self, key, default)
+        return dict.get(self, key) if default is None else dict.setdefault(self, key, default)
 
     def __setstate__(self, state: dict[str, Any]) -> None:
         """Restore the object's state after deserialization."""
