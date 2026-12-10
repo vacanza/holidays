@@ -186,21 +186,28 @@ so if you are not familiar with writing Markdown for ProperDocs, here you can re
 
 ## GitHub Actions
 
-Workflows use [Blacksmith](https://www.blacksmith.sh/) runners only when
-`github.repository` is `vacanza/holidays`. The platform is chosen in YAML by
-`.github/workflows/resolve-runners.yml` (`platform` input, default
-`blacksmith`; only `blacksmith` or `github` are valid). Set that default to
-`github` to force GitHub-hosted runners for all `vacanza/holidays` runs,
-including pull requests from forks (fork PRs do not receive repository Actions
-variables).
+CI chooses runners in `.github/workflows/resolve-runners.yml` via the
+`platform` input (`blacksmith` or `github`; default `blacksmith`).
+[Blacksmith](https://www.blacksmith.sh/) is used only when
+`github.repository` is `vacanza/holidays`.
 
-Entry workflows (`ci.yml`, `ci-previous-os.yml`, `publish-release.yml`, etc.)
-call `resolve-runners` once and pass `platform` / runs-on labels into reusable
-workflows. Reusable `run-*.yml` workflows require those inputs and never
-resolve runners themselves.
+- **Fork repositories** (testing before opening a PR into main): always
+  GitHub-hosted. Your fork is not `vacanza/holidays`, so Blacksmith is
+  never selected.
+- **Pull requests into `vacanza/holidays`**: after maintainers approve
+  workflow runs, jobs use Blacksmith when `platform` defaults to
+  `blacksmith`. The same applies to pushes and other workflows on the
+  main repository.
 
-A fork's own repository always uses GitHub-hosted runners:
-`github.repository` is not `vacanza/holidays`, so Blacksmith is never selected.
+To force GitHub-hosted runners for all `vacanza/holidays` runs (including
+PRs from forks), set the `platform` default in `resolve-runners.yml` to
+`github`. Repository Actions variables are unavailable to fork PRs, so
+the platform toggle lives in YAML rather than a variable.
+
+Entry workflows (`ci.yml`, `ci-previous-os.yml`, `publish-release.yml`,
+etc.) call `resolve-runners` once and pass `platform` / runs-on labels
+into reusable workflows. Reusable `run-*.yml` workflows require those
+inputs and never resolve runners themselves.
 
 All new GitHub actions must use commit SHAs instead of version tags. When updating an action,
 contributors should explicitly use the commit SHA from the latest release, with the version

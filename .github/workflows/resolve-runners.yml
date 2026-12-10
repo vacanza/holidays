@@ -1,6 +1,10 @@
 # Single YAML source of truth for Blacksmith vs GitHub-hosted runners.
-# Flip `platform` default to `github` to force GitHub-hosted in vacanza/holidays
-# (including fork-initiated PRs). Fork repositories always get GitHub-hosted.
+# Default `platform: blacksmith` applies only when github.repository is
+# vacanza/holidays (pushes and PRs on the main repository, including from
+# forks after workflow-run approval). Fork repositories always get
+# GitHub-hosted so local fork CI before opening a PR into the main
+# repository does not use Blacksmith.
+# Flip `platform` default to `github` to force GitHub-hosted in vacanza/holidays.
 #
 # Entry workflows call this once and pass outputs into reusable workflows.
 # Reusable workflows require platform / runs-on labels as inputs (no self-resolve).
