@@ -18,7 +18,7 @@ from unittest.mock import patch
 from holidays.calendars.gregorian import JAN, FEB, OCT, DEC, MON, TUE, SAT, SUN
 from holidays.constants import HOLIDAY_NAME_DELIMITER, OPTIONAL, PUBLIC, SCHOOL
 from holidays.countries import HK, JP, NO, SA, SJ, UA, US
-from holidays.financial import XSAU
+from holidays.financial import XSAU, XSHE, XSHG
 from holidays.groups.christian import ChristianHolidays
 from holidays.groups.custom import StaticHolidays
 from holidays.holiday_base import HolidayBase
@@ -1766,3 +1766,21 @@ class TestClosestHoliday(TestCase):
         self.assertRaises(
             AttributeError, lambda: HolidayBase().get_closest_holiday(direction="invalid")
         )
+
+    def test_parent_entity_translation_chain(self):
+        hb = XSHE(language="en_US")
+        self.assertEqual(hb.tr("农历除夕"), "Chinese New Year's Eve")
+        self.assertEqual(hb.tr("元旦"), "New Year's Day")
+
+    def test_parent_entity_translation_cycle(self):
+        class CyclicParentStub(XSHG):
+            market = "XSHG"
+
+        class CyclicChildStub(XSHG):
+            market = "XSHE"
+            parent_entity = CyclicParentStub
+
+        CyclicParentStub.parent_entity = CyclicChildStub
+        cyclic_hb = CyclicChildStub(language="en_US")
+        self.assertEqual(cyclic_hb.tr("农历除夕"), "Chinese New Year's Eve")
+        self.assertEqual(cyclic_hb.tr("元旦"), "元旦")
