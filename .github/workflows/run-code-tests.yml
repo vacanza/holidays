@@ -3,11 +3,13 @@ name: Code tests
 on:
   workflow_call:
     inputs:
-      full:
-        default: true
-        description: Run every Python version on every OS image
+      mode:
+        default: latest
+        description: >-
+          Test matrix mode: pr (reduced latest), latest (full latest),
+          or previous (full previous OS on GitHub-hosted runners only)
         required: false
-        type: boolean
+        type: string
     secrets:
       CODECOV_TOKEN:
         required: false
@@ -35,25 +37,27 @@ jobs:
     needs: default-python
     permissions:
       contents: read
-    runs-on: ${{ github.repository == 'vacanza/holidays' && vars.RUNNERS == 'blacksmith' && matrix.blacksmith || matrix.github }}
-    # pull_request sets full=false: every Python on the current Ubuntu image, and
-    # DEFAULT_PYTHON_VERSION on the other images. That version must also be in
-    # python-version. strategy cannot read env, so the job above publishes it.
-    # Other events run the full cross product. A new OS image needs an entry in
-    # both lists. matrix.image is the check name. The include rows attach the
-    # GitHub-hosted and Blacksmith runs-on labels for that image.
+    # previous always uses GitHub-hosted runners (Blacksmith has no windows-2022).
+    runs-on: ${{ inputs.mode == 'previous' && matrix.github || github.repository == 'vacanza/holidays' && vars.RUNNERS == 'blacksmith' && matrix.blacksmith || matrix.github }}
+    # mode=pr: every Python on the current Ubuntu image, and DEFAULT_PYTHON_VERSION
+    # on the other latest images. That version must also be in python-version.
+    # strategy cannot read env, so the job above publishes it.
+    # mode=latest: full cross product on latest images.
+    # mode=previous: full cross product on previous images (GitHub-hosted only).
+    # A new OS image needs an entry in both the image list and include rows.
+    # matrix.image is the check name. include rows attach runs-on labels.
     #
-    # Blacksmith publishes Windows Server 2025 only, so there is no previous
-    # Windows image.
-    # previous: macos-15, ubuntu-24.04
+    # previous: macos-15, ubuntu-24.04, windows-2022
     # latest:   macos-26, ubuntu-26.04, windows-2025
     strategy:
       matrix:
         image: >-
-          ${{ fromJSON(inputs.full && '[
+          ${{ fromJSON(inputs.mode == 'previous' && '[
             "macos-15",
-            "macos-26",
             "ubuntu-24.04",
+            "windows-2022"
+          ]' || inputs.mode == 'latest' && '[
+            "macos-26",
             "ubuntu-26.04",
             "windows-2025"
           ]' || '["ubuntu-26.04"]') }}
@@ -64,10 +68,12 @@ jobs:
           - '3.14'
           - '3.15'
         include: >-
-          ${{ fromJSON(inputs.full && '[
-            {"image":"macos-15","github":"macos-15","blacksmith":"blacksmith-6vcpu-macos-15"},
+          ${{ fromJSON(inputs.mode == 'previous' && '[
+            {"image":"macos-15","github":"macos-15"},
+            {"image":"ubuntu-24.04","github":"ubuntu-24.04"},
+            {"image":"windows-2022","github":"windows-2022"}
+          ]' || inputs.mode == 'latest' && '[
             {"image":"macos-26","github":"macos-26","blacksmith":"blacksmith-6vcpu-macos-26"},
-            {"image":"ubuntu-24.04","github":"ubuntu-24.04","blacksmith":"blacksmith-2vcpu-ubuntu-2404"},
             {"image":"ubuntu-26.04","github":"ubuntu-26.04","blacksmith":"blacksmith-2vcpu-ubuntu-2604"},
             {"image":"windows-2025","github":"windows-2025","blacksmith":"blacksmith-2vcpu-windows-2025"}
           ]' || format('[
@@ -77,21 +83,9 @@ jobs:
               "blacksmith": "blacksmith-2vcpu-ubuntu-2604"
             }},
             {{
-              "image": "macos-15",
-              "github": "macos-15",
-              "blacksmith": "blacksmith-6vcpu-macos-15",
-              "python-version": "{0}"
-            }},
-            {{
               "image": "macos-26",
               "github": "macos-26",
               "blacksmith": "blacksmith-6vcpu-macos-26",
-              "python-version": "{0}"
-            }},
-            {{
-              "image": "ubuntu-24.04",
-              "github": "ubuntu-24.04",
-              "blacksmith": "blacksmith-2vcpu-ubuntu-2404",
               "python-version": "{0}"
             }},
             {{
