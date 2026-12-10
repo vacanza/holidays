@@ -21,9 +21,7 @@ on:
         default: '300'
         type: string
 
-permissions:
-  contents: read
-  issues: write
+permissions: {}
 
 jobs:
   resolve-runners:
@@ -33,6 +31,9 @@ jobs:
 
   check-financial-updates:
     needs: resolve-runners
+    permissions:
+      contents: read
+      issues: write
     runs-on: ${{ needs.resolve-runners.outputs.ubuntu_arm }}
     steps:
       - name: Checkout holidays repository (Blacksmith)
