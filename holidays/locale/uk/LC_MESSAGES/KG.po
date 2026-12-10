@@ -68,7 +68,7 @@ msgstr "День жінок"
 
 #. Nooruz Holiday.
 msgid "Элдик Нооруз майрамы"
-msgstr "Народне свято Нооруз"
+msgstr "Народне свято Новруз"
 
 #. Day of the People's Revolution.
 msgid "Элдик революция күнү"
