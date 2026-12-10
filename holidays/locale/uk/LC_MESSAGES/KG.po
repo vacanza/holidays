@@ -80,7 +80,7 @@ msgstr "День народної Квітневої революції"
 
 #. Labor Day.
 msgid "Эмгек майрамы"
-msgstr "Свято праці"
+msgstr "День праці"
 
 #. International Workers' Solidarity Day.
 msgid "Эмгекчилердин эл аралык тилектештик күнү"
