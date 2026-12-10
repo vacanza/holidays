@@ -21,24 +21,6 @@ class TestPeru(CommonCountryTests, TestCase):
     def setUpClass(cls):
         super().setUpClass(Peru)
 
-    def test_2019(self):
-        self.assertHolidayDatesInYear(
-            2019,
-            "2019-01-01",
-            "2019-04-18",
-            "2019-04-19",
-            "2019-04-21",
-            "2019-05-01",
-            "2019-06-29",
-            "2019-07-28",
-            "2019-07-29",
-            "2019-08-30",
-            "2019-10-08",
-            "2019-11-01",
-            "2019-12-08",
-            "2019-12-25",
-        )
-
     def test_new_years_day(self):
         self.assertHolidayName("Año Nuevo", (f"{year}-01-01" for year in self.full_range))
 
@@ -135,6 +117,24 @@ class TestPeru(CommonCountryTests, TestCase):
 
     def test_christmas_day(self):
         self.assertHolidayName("Navidad del Señor", (f"{year}-12-25" for year in self.full_range))
+
+    def test_2019(self):
+        self.assertHolidaysInYear(
+            2019,
+            ("2019-01-01", "Año Nuevo"),
+            ("2019-04-18", "Jueves Santo"),
+            ("2019-04-19", "Viernes Santo"),
+            ("2019-04-21", "Domingo de Resurrección"),
+            ("2019-05-01", "Día del Trabajo"),
+            ("2019-06-29", "San Pedro y San Pablo"),
+            ("2019-07-28", "Día de la Independencia"),
+            ("2019-07-29", "Día de la Gran Parada Militar"),
+            ("2019-08-30", "Santa Rosa de Lima"),
+            ("2019-10-08", "Combate de Angamos"),
+            ("2019-11-01", "Todos Los Santos"),
+            ("2019-12-08", "Inmaculada Concepción"),
+            ("2019-12-25", "Navidad del Señor"),
+        )
 
     def test_l10n_default(self):
         self.assertLocalizedHolidays(
