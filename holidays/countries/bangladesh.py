@@ -36,6 +36,9 @@ class Bangladesh(
         * [2025](https://web.archive.org/web/20260509170842/https://mopa.gov.bd/pages/public-holiday/২০২৫-খ্রিষ্টাব্দের-ছুটির-তালিকার-প্রজ্ঞাপন-db46da-694139b2a31054345f0e63a5)
         * [2025 Prophet's Birthday](https://web.archive.org/web/20260509171151/https://mopa.gov.bd/pages/public-holiday/পবিত্র-ঈদ-ই-মিলাদুন্নবী-সা-উপলক্ষ্যে-সাধারণ-ছুটির-নির্ধারিত-2540c3-694139b2a31054345f0e6348)
         * [2026](https://web.archive.org/web/20260509164251/https://mopa.gov.bd/pages/public-holiday/২০২৬-খ্রিষ্টাব্দের-ছুটির-তালিকার-প্রজ্ঞাপন-2c48e0-694139b2a31054345f0e6346)
+        * [2026 National Revolution and Solidarity Day](https://web.archive.org/web/20261129141430/https://www.dhakatimes24.com/2026/10/07/414551)
+        * [2026 National Revolution and Solidarity Day (MoPA notice, via Bangladesh Bank)](https://web.archive.org/web/20261129153800/https://www.bb.org.bd/mediaroom/circulars/fid/oct262026fcrpdl18.pdf)
+        * [2027](https://web.archive.org/web/20261129141506/https://mopa.gov.bd/pages/public-holiday/২০২৭-খ্রিষ্টাব্দের-ছুটির-তালিকার-প্রজ্ঞাপন-tv7o3x-6aec334aa2673d4aaf272e04)
     """
 
     country = "BD"
@@ -43,7 +46,7 @@ class Bangladesh(
     # %s (estimated).
     estimated_label = tr("%s (আনুমানিক)")
 
-    supported_languages = ("ar", "bn", "en_BD", "en_US")
+    supported_languages = ("ar", "bn", "en_BD", "en_US", "kn", "ur_PK")
     weekend = {FRI, SAT}
 
     def __init__(self, *args, islamic_show_estimated: bool = True, **kwargs):
@@ -92,6 +95,10 @@ class Bangladesh(
             # National Mourning Day.
             self._add_holiday_aug_15(tr("জাতীয় শোক দিবস"))
 
+        if self._year >= 2026:
+            # National Revolution and Solidarity Day.
+            self._add_holiday_nov_7(tr("জাতীয় বিপ্লব ও সংহতি দিবস"))
+
         # Victory Day.
         self._add_holiday_dec_16(tr("বিজয় দিবস"))
 
@@ -136,35 +143,35 @@ class BGD(Bangladesh):
 
 class BangladeshIslamicHolidays(_CustomIslamicHolidays):
     # https://web.archive.org/web/20260217084631/https://www.timeanddate.com/holidays/bangladesh/ashura
-    ASHURA_DATES_CONFIRMED_YEARS = (2022, 2026)
+    ASHURA_DATES_CONFIRMED_YEARS = (2022, 2027)
 
     # https://web.archive.org/web/20260312222435/https://www.timeanddate.com/holidays/bangladesh/eid-ul-adha-holiday-1
-    EID_AL_ADHA_DATES_CONFIRMED_YEARS = (2022, 2026)
+    EID_AL_ADHA_DATES_CONFIRMED_YEARS = (2022, 2027)
 
     # https://web.archive.org/web/20260306105427/https://www.timeanddate.com/holidays/bangladesh/eid-ul-fitr
-    EID_AL_FITR_DATES_CONFIRMED_YEARS = (2022, 2026)
+    EID_AL_FITR_DATES_CONFIRMED_YEARS = (2022, 2027)
     EID_AL_FITR_DATES = {
         2024: (APR, 10),
     }
 
     # https://web.archive.org/web/20260211032830/https://www.timeanddate.com/holidays/bangladesh/jumatul-bidah
-    JUMUATUL_WIDA_DATES_CONFIRMED_YEARS = (2022, 2026)
+    JUMUATUL_WIDA_DATES_CONFIRMED_YEARS = (2022, 2027)
     JUMUATUL_WIDA_DATES = {
         2023: (APR, 21),
         2026: (MAR, 20),
     }
 
     # https://web.archive.org/web/20260212150035/https://www.timeanddate.com/holidays/bangladesh/shab-e-qadr
-    LAYLAT_AL_QADR_DATES_CONFIRMED_YEARS = (2022, 2026)
+    LAYLAT_AL_QADR_DATES_CONFIRMED_YEARS = (2022, 2027)
 
     # https://web.archive.org/web/20260311051126/https://www.timeanddate.com/holidays/bangladesh/eid-e-milad-un-nabi
-    MAWLID_DATES_CONFIRMED_YEARS = (2022, 2026)
+    MAWLID_DATES_CONFIRMED_YEARS = (2022, 2027)
     MAWLID_DATES = {
         2025: (SEP, 6),
     }
 
     # https://web.archive.org/web/20251206185532/https://www.timeanddate.com/holidays/bangladesh/shab-e-barat
-    IMAM_MAHDI_BIRTHDAY_DATES_CONFIRMED_YEARS = (2022, 2026)
+    IMAM_MAHDI_BIRTHDAY_DATES_CONFIRMED_YEARS = (2022, 2027)
 
 
 class BangladeshStaticHolidays:

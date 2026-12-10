@@ -38,7 +38,7 @@ class VaticanCity(HolidayBase, ChristianHolidays, InternationalHolidays):
 
     country = "VA"
     default_language = "it"
-    supported_languages = ("en_US", "it", "th")
+    supported_languages = ("en_US", "it", "th", "uk")
     # Lateran Treaty, FEB 11, 2029.
     start_year = 1929
 

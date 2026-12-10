@@ -80,3 +80,33 @@ class TestMauritania(CommonCountryTests, TestCase):
             ("2024-09-15", "Prophet's Birthday (estimated)"),
             ("2024-11-28", "Independence Day"),
         )
+
+    def test_l10n_fr(self):
+        self.assertLocalizedHolidays(
+            "fr",
+            ("2024-01-01", "Jour de l'an"),
+            ("2024-04-10", "Aïd el-Fitr (estimé)"),
+            ("2024-04-11", "Aïd el-Fitr (estimé)"),
+            ("2024-05-01", "Fête du Travail"),
+            ("2024-05-25", "Journée de l'Afrique"),
+            ("2024-06-16", "Aïd el-Adha (estimé)"),
+            ("2024-06-17", "Aïd el-Adha (estimé)"),
+            ("2024-07-07", "Nouvel an musulman (estimé)"),
+            ("2024-09-15", "Naissance du Prophète (estimé)"),
+            ("2024-11-28", "Fête de l'Indépendance"),
+        )
+
+    def test_l10n_ur_pk(self):
+        self.assertLocalizedHolidays(
+            "ur_PK",
+            ("2024-01-01", "نئے سال کا دن"),
+            ("2024-04-10", "عید الفطر (اندازاً)"),
+            ("2024-04-11", "عید الفطر (اندازاً)"),
+            ("2024-05-01", "یوم مزدور"),
+            ("2024-05-25", "یوم افریقہ"),
+            ("2024-06-16", "عید الاضحی (اندازاً)"),
+            ("2024-06-17", "عید الاضحی (اندازاً)"),
+            ("2024-07-07", "اسلامی نیا سال (اندازاً)"),
+            ("2024-09-15", "عید میلاد النبی (اندازاً)"),
+            ("2024-11-28", "یوم آزادی"),
+        )

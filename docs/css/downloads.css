@@ -110,7 +110,7 @@
     background: transparent;
     cursor: pointer;
     color: var(--md-default-fg-color--light);
-    transition: all 0.2s;
+    transition: background-color 0.2s, color 0.2s;
 }
 
 .chip-btn:hover {
