@@ -16,7 +16,7 @@ import re
 import sys
 import warnings
 from collections import defaultdict
-from collections.abc import Generator
+from collections.abc import Generator, Mapping
 from datetime import date
 from functools import cache
 
@@ -31,6 +31,45 @@ from holidays.registry import COUNTRIES, FINANCIAL
 
 PYTHON_LATEST_SUPPORTED_VERSION = "3.15"
 PYTHON_VERSION = f"{sys.version_info.major}.{sys.version_info.minor}"
+
+
+class _LazyHolidays:
+    """Initialize a shared calendar only when a test requests its variant."""
+
+    def __init__(self, name, test_class, kwargs):
+        self.name = name
+        self.test_class = test_class
+        self.kwargs = kwargs
+        self.warning_filters = warnings.filters[:]
+
+    def __get__(self, instance, owner):
+        # Preserve constructor warning handling from setUpClass, even when pytest
+        # installs different filters around individual test methods.
+        with warnings.catch_warnings():
+            warnings.filters = self.warning_filters[:]
+            holidays = self.test_class(**self.kwargs)
+        setattr(owner, self.name, holidays)
+        return holidays
+
+
+class _SubdivisionHolidays(Mapping):
+    """Expose subdivision calendars without eagerly resolving their descriptors."""
+
+    def __init__(self, owner, names):
+        self.owner = owner
+        self.names = names
+
+    def __getitem__(self, key):
+        return getattr(self.owner, self.names[key])
+
+    def __iter__(self):
+        return iter(self.names)
+
+    def __len__(self):
+        return len(self.names)
+
+    def __contains__(self, key):
+        return key in self.names
 
 
 class TestCase:
@@ -287,7 +326,7 @@ class TestCase:
                 attr_name_suffix = f"_{category}{attr_name_suffix}"
 
             attr_name = f"holidays{attr_name_suffix}"
-            setattr(cls, attr_name, cls.test_class(**init_kwargs))
+            setattr(cls, attr_name, _LazyHolidays(attr_name, cls.test_class, init_kwargs))
 
         # Legacy `cls.subdiv_holidays` / `cls.subdiv_holidays_non_observed` behavior.
         cls.subdiv_holidays = {}
@@ -296,60 +335,71 @@ class TestCase:
             key_subdiv = f"holidays_subdiv_{subdiv_code}"
             key_subdiv_non_obs = f"{key_subdiv}_non_observed"
 
-            if hasattr(cls, key_subdiv):
-                cls.subdiv_holidays[subdiv] = getattr(cls, key_subdiv)
-            if is_observed_subclass and hasattr(cls, key_subdiv_non_obs):
-                cls.subdiv_holidays_non_observed[subdiv] = getattr(cls, key_subdiv_non_obs)
+            if key_subdiv in cls.__dict__:
+                cls.subdiv_holidays[subdiv] = key_subdiv
+            if is_observed_subclass and key_subdiv_non_obs in cls.__dict__:
+                cls.subdiv_holidays_non_observed[subdiv] = key_subdiv_non_obs
+
+        cls.subdiv_holidays = _SubdivisionHolidays(cls, cls.subdiv_holidays)
+        cls.subdiv_holidays_non_observed = _SubdivisionHolidays(
+            cls, cls.subdiv_holidays_non_observed
+        )
 
         if with_subdiv_categories:
             dict_subdiv_cat = defaultdict(dict)
             dict_subdiv_cat_non_obs = defaultdict(dict)
             for category in cls._non_public_supported_categories_lookup:
-                setattr(cls, f"subdiv_{category}_holidays", dict_subdiv_cat[category])
+                setattr(
+                    cls,
+                    f"subdiv_{category}_holidays",
+                    _SubdivisionHolidays(cls, dict_subdiv_cat[category]),
+                )
 
                 if is_observed_subclass:
                     setattr(
                         cls,
                         f"subdiv_{category}_holidays_non_observed",
-                        dict_subdiv_cat_non_obs[category],
+                        _SubdivisionHolidays(cls, dict_subdiv_cat_non_obs[category]),
                     )
 
             for subdiv, category, subdiv_code in cls._subdiv_category_lookup.values():
                 key_subdiv_cat = f"holidays_subdiv_{subdiv_code}_{category}"
-                dict_subdiv_cat[category][subdiv] = getattr(cls, key_subdiv_cat, {})
+                if key_subdiv_cat in cls.__dict__:
+                    dict_subdiv_cat[category][subdiv] = key_subdiv_cat
 
                 if is_observed_subclass:
                     key_subdiv_cat_non_obs = f"{key_subdiv_cat}_non_observed"
-                    dict_subdiv_cat_non_obs[category][subdiv] = getattr(
-                        cls, key_subdiv_cat_non_obs, {}
-                    )
+                    if key_subdiv_cat_non_obs in cls.__dict__:
+                        dict_subdiv_cat_non_obs[category][subdiv] = key_subdiv_cat_non_obs
 
         if with_subdiv_special_flags:
             dict_subdiv_special_flag = defaultdict(dict)
             dict_subdiv_special_flag_non_obs = defaultdict(dict)
             for special_flag in cls._supported_special_flags_lookup:
                 setattr(
-                    cls, f"subdiv_{special_flag}_holidays", dict_subdiv_special_flag[special_flag]
+                    cls,
+                    f"subdiv_{special_flag}_holidays",
+                    _SubdivisionHolidays(cls, dict_subdiv_special_flag[special_flag]),
                 )
 
                 if is_observed_subclass:
                     setattr(
                         cls,
                         f"subdiv_{special_flag}_holidays_non_observed",
-                        dict_subdiv_special_flag_non_obs[special_flag],
+                        _SubdivisionHolidays(cls, dict_subdiv_special_flag_non_obs[special_flag]),
                     )
 
             for subdiv, special_flag, subdiv_code in cls._subdiv_special_flag_lookup.values():
                 key_subdiv_special_flag = f"holidays_subdiv_{subdiv_code}_{special_flag}"
-                dict_subdiv_special_flag[special_flag][subdiv] = getattr(
-                    cls, key_subdiv_special_flag, {}
-                )
+                if key_subdiv_special_flag in cls.__dict__:
+                    dict_subdiv_special_flag[special_flag][subdiv] = key_subdiv_special_flag
 
                 if is_observed_subclass:
                     key_subdiv_special_flag_non_obs = f"{key_subdiv_special_flag}_non_observed"
-                    dict_subdiv_special_flag_non_obs[special_flag][subdiv] = getattr(
-                        cls, key_subdiv_special_flag_non_obs, {}
-                    )
+                    if key_subdiv_special_flag_non_obs in cls.__dict__:
+                        dict_subdiv_special_flag_non_obs[special_flag][subdiv] = (
+                            key_subdiv_special_flag_non_obs
+                        )
 
         cls._generate_assert_methods()
 

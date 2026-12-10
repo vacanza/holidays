@@ -179,6 +179,11 @@ class TestAllInSameYear(TestCase):
         all_holidays = entity_func(entity, years=years)
         if all_holidays.years != years:
             raise AssertionError(f"{entity}: years mismatch {all_holidays.years} != {years}")
+        for dt in all_holidays:
+            if not isinstance(dt, date):
+                raise AssertionError(f"{entity}: {dt} is not a date instance")
+            if dt.year not in years:
+                raise AssertionError(f"{entity}: date {dt} not in requested years")
 
     def _check_holidays_years(
         self, entity_func: Callable[..., HolidayBase], entity_list: dict[str, list[str]]
@@ -204,7 +209,9 @@ class TestAllInSameYear(TestCase):
     )
     @mock.patch("pathlib.Path.rglob", return_value=())
     def test_all_countries(self, _unused_mock):
-        self._check_holidays_years(country_holidays, list_supported_countries())
+        self._check_holidays_years(
+            country_holidays, list_supported_countries(include_aliases=False)
+        )
 
     @pytest.mark.skipif(
         PYTHON_VERSION != PYTHON_LATEST_SUPPORTED_VERSION,
@@ -212,7 +219,9 @@ class TestAllInSameYear(TestCase):
     )
     @mock.patch("pathlib.Path.rglob", return_value=())
     def test_all_financial(self, _unused_mock):
-        self._check_holidays_years(financial_holidays, list_supported_financial())
+        self._check_holidays_years(
+            financial_holidays, list_supported_financial(include_aliases=False)
+        )
 
 
 class TestListLocalizedEntities(TestCase):

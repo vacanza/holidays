@@ -16,6 +16,7 @@ from collections import Counter
 from pathlib import Path
 from unittest import TestCase, mock
 
+import pytest
 from polib import pofile as create_po_file
 
 import holidays
@@ -23,6 +24,7 @@ import holidays
 CYRILLIC_RE = re.compile(r"[\u0400-\u052f]")
 LATIN_RE = re.compile(r"[A-Za-z\u00aa\u00ba\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u02af\u1e00-\u1eff]")
 WORD_RE = re.compile(r"[\w\u0300-\u036f'\u02bc]+")
+LOCALE_DIR = Path(__file__).parents[1] / "holidays" / "locale"
 
 
 class TestLocalization(TestCase):
@@ -38,8 +40,7 @@ class TestLocalization(TestCase):
         pl_xx = holidays.country_holidays("PL", language="xx")
         self.assertEqual(pl_xx["2022-01-01"], "Nowy Rok")
 
-    def test_localization(self):
-        locale_dir = Path(__file__).parents[1] / "holidays" / "locale"
+    def assertLocalization(self, po_path):  # noqa: N802
         placeholder_re = re.compile(r"%[a-zA-Z]")
         mandatory_fields = {
             "Project-Id-Version",
@@ -55,15 +56,13 @@ class TestLocalization(TestCase):
             "X-Source-Language",
         }
 
-        for po_path in sorted(locale_dir.rglob("*.po")):
+        with self.subTest(po_path=po_path):
             try:
                 po_file = create_po_file(po_path, check_for_duplicates=True)
             except Exception as e:
                 # Make sure no duplicated entries added.
                 if match := re.match(r"Entry (.*) already exists", str(e.__context__)):
-                    self.assertEqual(
-                        len(match.groups()),
-                        0,
+                    self.fail(
                         f"Entry `{match.group(1)}` already exists in {po_path}. "
                         "Please remove the duplicate.",
                     )
@@ -114,7 +113,7 @@ class TestLocalization(TestCase):
 
             # Skip original language files.
             if entity.default_language == language:
-                continue
+                return
 
             # Make sure no entries left unlocalized.
             coverage = po_file.percent_translated()
@@ -132,3 +131,12 @@ class TestLocalization(TestCase):
                     f"mismatch in line {entry.linenum}: msgid `{entry.msgid}`, "
                     f"msgstr `{entry.msgstr}`.",
                 )
+
+
+@pytest.mark.parametrize(
+    "po_path",
+    sorted(LOCALE_DIR.rglob("*.po")),
+    ids=lambda path: path.relative_to(LOCALE_DIR).as_posix(),
+)
+def test_localization(po_path):
+    TestLocalization().assertLocalization(po_path)
