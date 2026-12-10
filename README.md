@@ -1021,7 +1021,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Laos</td>
 <td>LA</td>
 <td></td>
-<td>en_US, <strong>lo</strong>, th</td>
+<td>en_US, kn, <strong>lo</strong>, th</td>
 <td>BANK, SCHOOL, WORKDAY</td>
 </tr>
 <tr>
