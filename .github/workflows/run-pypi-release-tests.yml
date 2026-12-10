@@ -83,12 +83,20 @@ jobs:
           } >> "$GITHUB_OUTPUT"
           echo "Verifying holidays==${version} (${kind}) at ref ${ref}"
 
-      - name: Check out repository
-        if: steps.has-release-metadata.outputs.present == 'true'
+      - name: Check out repository (Blacksmith)
         # SHA comes from this repo's publish artifact and is checked to be 40 hex chars.
-        uses: ./.github/actions/checkout-repository
+        if: steps.has-release-metadata.outputs.present == 'true' && needs.resolve-runners.outputs.platform == 'blacksmith'
+        uses: useblacksmith/checkout@75c49b6ed30ce59336e9252425796cfcfac155f8  # v1.8.3 NOSONAR(S7631)
         with:
-          platform: ${{ needs.resolve-runners.outputs.platform }}
+          persist-credentials: false
+          ref: ${{ steps.release-metadata.outputs.ref }}
+
+      - name: Check out repository (GitHub)
+        # SHA comes from this repo's publish artifact and is checked to be 40 hex chars.
+        if: steps.has-release-metadata.outputs.present == 'true' && needs.resolve-runners.outputs.platform != 'blacksmith'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1 NOSONAR(S7631)
+        with:
+          persist-credentials: false
           ref: ${{ steps.release-metadata.outputs.ref }}
 
       - name: Install uv

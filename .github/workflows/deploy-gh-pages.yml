@@ -31,10 +31,17 @@ jobs:
       contents: read
     runs-on: ${{ needs.resolve-runners.outputs.ubuntu_arm }}
     steps:
-      - name: Check out repository
-        uses: ./.github/actions/checkout-repository
+      - name: Check out repository (Blacksmith)
+        if: needs.resolve-runners.outputs.platform == 'blacksmith'
+        uses: useblacksmith/checkout@75c49b6ed30ce59336e9252425796cfcfac155f8  # v1.8.3
         with:
-          platform: ${{ needs.resolve-runners.outputs.platform }}
+          persist-credentials: false
+
+      - name: Check out repository (GitHub)
+        if: needs.resolve-runners.outputs.platform != 'blacksmith'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Install uv
         uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d  # v10.4.0

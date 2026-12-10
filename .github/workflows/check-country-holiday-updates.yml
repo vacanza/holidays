@@ -35,17 +35,26 @@ jobs:
     needs: resolve-runners
     runs-on: ${{ needs.resolve-runners.outputs.ubuntu_arm }}
     steps:
-      - name: Checkout holidays repository
-        uses: ./.github/actions/checkout-repository
+      - name: Checkout holidays repository (Blacksmith)
+        if: needs.resolve-runners.outputs.platform == 'blacksmith'
+        uses: useblacksmith/checkout@75c49b6ed30ce59336e9252425796cfcfac155f8  # v1.8.3
         with:
           fetch-depth: 0
-          platform: ${{ needs.resolve-runners.outputs.platform }}
+          persist-credentials: false
+
+      - name: Checkout holidays repository (GitHub)
+        if: needs.resolve-runners.outputs.platform != 'blacksmith'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
 
       - name: Check country holiday updates
         id: check-country-updates
         uses: vacanza/aux/.github/actions/check-holiday-updates@46f7899c8ed2178d1f5f019d9c88a4b1db503060
         with:
           dry_run: ${{ inputs.dry_run || false }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
           paths: ${{ inputs.paths || 'holidays/countries/*.py' }}
           threshold_days: ${{ inputs.threshold_days || '300' }}
 

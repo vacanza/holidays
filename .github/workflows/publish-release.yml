@@ -47,12 +47,21 @@ jobs:
       contents: read
     runs-on: ${{ needs.resolve-runners.outputs.ubuntu_arm }}
     steps:
-      - name: Check out repository
+      - name: Check out repository (Blacksmith)
         # Same-repo dev SHA only; the job if requires head_repository to match.
-        uses: ./.github/actions/checkout-repository
+        if: needs.resolve-runners.outputs.platform == 'blacksmith'
+        uses: useblacksmith/checkout@75c49b6ed30ce59336e9252425796cfcfac155f8  # v1.8.3 NOSONAR(S7631)
         with:
+          persist-credentials: false
           ref: ${{ github.event.workflow_run.head_sha }}
-          platform: ${{ needs.resolve-runners.outputs.platform }}
+
+      - name: Check out repository (GitHub)
+        # Same-repo dev SHA only; the job if requires head_repository to match.
+        if: needs.resolve-runners.outputs.platform != 'blacksmith'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1 NOSONAR(S7631)
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.workflow_run.head_sha }}
 
       # Decide from local git commit metadata.
       - name: Decide whether to publish
@@ -118,13 +127,23 @@ jobs:
       contents: read
     runs-on: ${{ needs.resolve-runners.outputs.ubuntu_arm }}
     steps:
-      - name: Check out repository
+      - name: Check out repository (Blacksmith)
         # Tag on this repo; the next step requires it to be an ancestor of main.
-        uses: ./.github/actions/checkout-repository
+        if: needs.resolve-runners.outputs.platform == 'blacksmith'
+        uses: useblacksmith/checkout@75c49b6ed30ce59336e9252425796cfcfac155f8  # v1.8.3 NOSONAR(S7631)
         with:
           fetch-depth: 0
+          persist-credentials: false
           ref: ${{ github.event.release.tag_name }}
-          platform: ${{ needs.resolve-runners.outputs.platform }}
+
+      - name: Check out repository (GitHub)
+        # Tag on this repo; the next step requires it to be an ancestor of main.
+        if: needs.resolve-runners.outputs.platform != 'blacksmith'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1 NOSONAR(S7631)
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          ref: ${{ github.event.release.tag_name }}
 
       - name: Verify tag commit belongs to main
         id: verify
