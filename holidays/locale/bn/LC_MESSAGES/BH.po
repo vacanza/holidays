@@ -62,4 +62,4 @@ msgstr "ঈদুল ফিতর"
 
 #. Eid al-Adha.
 msgid "عيد الأضحى"
-msgstr "ঈদুল আযহা"
+msgstr "ঈদুল আজহা"
