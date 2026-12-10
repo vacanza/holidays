@@ -74,8 +74,8 @@ msgstr "আরাফাত দিবস"
 
 #. Eid al-Adha.
 msgid "عيد الأضحى"
-msgstr "ঈদুল আযহা"
+msgstr "ঈদুল আজহা"
 
 #. Eid al-Adha Holiday.
 msgid "عطلة عيد الأضحى"
-msgstr "ঈদুল আযহার ছুটি"
+msgstr "ঈদুল আজহার ছুটি"
