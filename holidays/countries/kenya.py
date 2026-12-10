@@ -53,7 +53,7 @@ class Kenya(
     # %s (observed, estimated).
     observed_estimated_label = tr("%s (observed, estimated)")
     supported_categories = (HINDU, ISLAMIC, PUBLIC)
-    supported_languages = ("en_KE", "en_US", "sw")
+    supported_languages = ("en_KE", "en_US", "kn", "sw")
     # Kenya gained independence on December 12, 1963.
     start_year = 1964
 
