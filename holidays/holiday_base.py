@@ -1309,7 +1309,9 @@ class HolidayBase(dict[date, str]):
 
         return popped
 
-    def setdefault(self, key: DateLike, default: str | None = None) -> str | Any:
+    def setdefault(  # type: ignore[override]
+        self, key: DateLike, default: str | None = None
+    ) -> str | None:
         """Return the holiday name for a given date, adding `default` if it's not a holiday.
 
         The key is normalized (and, with `expand=True`, its year is populated)
