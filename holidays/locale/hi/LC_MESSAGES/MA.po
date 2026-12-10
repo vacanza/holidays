@@ -17,7 +17,7 @@ msgstr ""
 "Project-Id-Version: Holidays 0.111\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2023-06-28 00:13+0100\n"
-"PO-Revision-Date: 2026-12-09 21:23+0530\n"
+"PO-Revision-Date: 2026-12-10 15:25+0530\n"
 "Last-Translator: Supratim Haldar <supratimhaldar05@gmail.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: hi\n"
@@ -34,7 +34,7 @@ msgstr "%s (अनुमानित)"
 
 #. Proclamation of Independence Day.
 msgid "ذكرى تقديم وثيقة الاستقلال"
-msgstr "स्वतंत्रता की घोषणा दिवस"
+msgstr "स्वतंत्रता घोषणापत्र प्रस्तुत करने की वर्षगाँठ"
 
 #. Amazigh New Year.
 msgid "رأس السنة الأمازيغية"
