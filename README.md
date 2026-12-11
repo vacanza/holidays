@@ -1700,7 +1700,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Taiwan</td>
 <td>TW</td>
 <td></td>
-<td>en_US, th, zh_CN, <strong>zh_TW</strong></td>
+<td>en_US, ko, th, zh_CN, <strong>zh_TW</strong></td>
 <td>GOVERNMENT, OPTIONAL, SCHOOL, WORKDAY</td>
 </tr>
 <tr>
@@ -2238,7 +2238,7 @@ code when available. The following financial markets are available:
 <td>Taiwan Stock Exchange</td>
 <td>XTAI</td>
 <td>Taiwan Stock Exchange market holidays</td>
-<td>en_US, th, zh_CN, <strong>zh_TW</strong></td>
+<td>en_US, ko, th, zh_CN, <strong>zh_TW</strong></td>
 <td></td>
 </tr>
 <tr>
