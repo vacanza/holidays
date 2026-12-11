@@ -2413,6 +2413,129 @@ class TestUnitedStates(CommonCountryTests, TestCase):
             ("2022-12-31", "New Year's Eve"),
         )
 
+    def test_l10n_es(self):
+        self.assertLocalizedHolidays(
+            "es",
+            ("2022-01-01", "Año Nuevo"),
+            ("2022-01-06", "Día de Reyes; Epifanía"),
+            (
+                "2022-01-17",
+                "Día de Martin Luther King Jr.; "
+                "Día de Martin Luther King Jr. / Día de los Derechos Humanos de Idaho; "
+                "Día del Dr. Martin Luther King Jr. / Día de los Derechos Civiles; "
+                "Natalicio de Martin Luther King Jr.; "
+                "Natalicio de Martin Luther King Jr. y Robert E. Lee; "
+                "Natalicios del Dr. Martin Luther King Jr. y de Robert E. Lee",
+            ),
+            ("2022-01-19", "Día de los Caídos Confederados"),
+            ("2022-02-02", "Día de la Marmota"),
+            ("2022-02-11", "Natalicio de Lincoln (observado)"),
+            ("2022-02-12", "Natalicio de Lincoln"),
+            ("2022-02-14", "Día de San Valentín"),
+            ("2022-02-15", "Día de Susan B. Anthony"),
+            (
+                "2022-02-21",
+                "Día de Jorge Washington; "
+                "Día de Jorge Washington, Día de los Presidentes y Día de las Mujeres y Hombres "
+                "Próceres de Puerto Rico; Día de Washington y Lincoln; "
+                "Día de Washington-Lincoln; Día de los Presidentes; "
+                "Día de los Presidentes Lincoln/Washington; Día del Presidente; "
+                "Natalicio de George Washington y Día de Daisy Gatson Bates; "
+                "Natalicio de George Washington y Thomas Jefferson; Natalicio de Washington; "
+                "Natalicio de Washington y Lincoln; Natalicios de Lincoln y Washington",
+            ),
+            ("2022-03-01", "Día de la Asamblea Municipal; Martes de Carnaval"),
+            ("2022-03-02", "Día de la Ciudadanía Americana; Día de la Independencia de Texas"),
+            ("2022-03-07", "Día de Casimir Pulaski; Día del Descubrimiento de Guam"),
+            ("2022-03-17", "Día de San Patricio"),
+            ("2022-03-22", "Día de la Emancipación"),
+            ("2022-03-24", "Día del Pacto de la Mancomunidad"),
+            ("2022-03-25", "Día del Príncipe Jonah Kuhio Kalanianaole (observado)"),
+            ("2022-03-26", "Día del Príncipe Jonah Kuhio Kalanianaole"),
+            ("2022-03-28", "Día de Seward"),
+            ("2022-03-31", "Día de César Chávez; Día de la Transferencia"),
+            ("2022-04-14", "Jueves Santo"),
+            ("2022-04-15", "Día de la Emancipación (observado); Feriado Estatal; Viernes Santo"),
+            ("2022-04-16", "Día de la Emancipación"),
+            ("2022-04-17", "Domingo de Pascua; Día de la Bandera de Samoa Americana"),
+            (
+                "2022-04-18",
+                "Domingo de Pascua (observado); "
+                "Día de la Bandera de Samoa Americana (observado); Día de los Patriotas; "
+                "Lunes de Pascua",
+            ),
+            ("2022-04-21", "Día de San Jacinto"),
+            ("2022-04-25", "Día de los Caídos Confederados"),
+            ("2022-04-29", "Día del Árbol"),
+            ("2022-05-03", "Día de las Elecciones Primarias"),
+            ("2022-05-08", "Día de Truman; Día de la Madre"),
+            ("2022-05-09", "Día de Truman (observado); Día de la Madre (observado)"),
+            ("2022-05-30", "Día de los Caídos"),
+            ("2022-06-06", "Natalicio de Jefferson Davis"),
+            ("2022-06-10", "Día de Kamehameha (observado)"),
+            ("2022-06-11", "Día de Kamehameha"),
+            (
+                "2022-06-19",
+                "Día Nacional de la Independencia de Juneteenth; "
+                "Día de la Emancipación en Texas; Día del Padre",
+            ),
+            (
+                "2022-06-20",
+                "Día Nacional de la Independencia de Juneteenth (observado); "
+                "Día de Virginia Occidental",
+            ),
+            ("2022-07-03", "Día de la Emancipación"),
+            ("2022-07-04", "Día de la Independencia"),
+            ("2022-07-15", "Día de la Cesión de las Islas Manu'a (observado)"),
+            ("2022-07-16", "Día de la Cesión de las Islas Manu'a"),
+            ("2022-07-21", "Día de la Liberación (Guam)"),
+            ("2022-07-24", "Día de los Pioneros"),
+            (
+                "2022-07-25",
+                "Día de la Constitución de Puerto Rico; Día de los Pioneros (observado)",
+            ),
+            ("2022-08-08", "Día de la Victoria"),
+            ("2022-08-16", "Día de la Batalla de Bennington"),
+            ("2022-08-19", "Día de la Estadidad"),
+            ("2022-08-27", "Día de Lyndon Baines Johnson"),
+            ("2022-09-05", "Día del Trabajo"),
+            ("2022-10-03", "Día de Francisca Javiera Cabrini"),
+            ("2022-10-09", "Domingo Blanco"),
+            (
+                "2022-10-10",
+                "Día Cultural de la Mancomunidad; Día de Colón; "
+                "Día de Colón / Día de la Herencia Indígena Americana / Día de la Fraternidad; "
+                "Día de Colón y Día de la Amistad con Puerto Rico; "
+                "Día de los Nativos Americanos; Día de los Pueblos Indígenas; "
+                "Día de los Pueblos Indígenas / Día de Colón",
+            ),
+            ("2022-10-18", "Día de Alaska"),
+            ("2022-10-28", "Día de Nevada"),
+            ("2022-10-31", "Halloween"),
+            ("2022-11-01", "Día de la Libertad"),
+            ("2022-11-02", "Día de los Fieles Difuntos"),
+            ("2022-11-04", "Día de la Ciudadanía"),
+            ("2022-11-08", "Día de las Elecciones"),
+            ("2022-11-11", "Día de los Veteranos"),
+            ("2022-11-19", "Día de la Cultura Puertorriqueña y del Descubrimiento de Puerto Rico"),
+            ("2022-11-24", "Día de Acción de Gracias"),
+            (
+                "2022-11-25",
+                "Día de la Familia; Día de la Herencia Indígena Americana; "
+                "Día de la Herencia Nativa Americana; Día de las Elecciones; "
+                "Día de los Presidentes; Día después de Acción de Gracias; Feriado Estatal; "
+                "Natalicio de Lincoln; Viernes después de Acción de Gracias",
+            ),
+            ("2022-12-08", "Día de Nuestra Señora de Camarín; Día de la Constitución"),
+            ("2022-12-23", "Natalicio de Washington; Nochebuena (observado)"),
+            ("2022-12-24", "Nochebuena; Nochebuena (a partir del mediodía)"),
+            ("2022-12-25", "Navidad"),
+            ("2022-12-26", "Día después de Navidad; Navidad (observado); Segundo Día de Navidad"),
+            ("2022-12-27", "Día después de Navidad (observado)"),
+            ("2022-12-30", "Víspera de Año Nuevo (observado)"),
+            ("2022-12-31", "Víspera de Año Nuevo"),
+        )
+
     def test_l10n_th(self):
         self.assertLocalizedHolidays(
             "th",
