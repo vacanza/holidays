@@ -66,7 +66,7 @@ msgstr "امام خمینی کی برسی"
 
 #. 15 Khordad Uprising.
 msgid "قیام 15 خرداد"
-msgstr "15 خرداد کی تحریک"
+msgstr "15 خرداد کی عوامی تحریک"
 
 #. Tasua.
 msgid "تاسوعای حسینی"
