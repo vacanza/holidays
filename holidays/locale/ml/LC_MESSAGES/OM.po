@@ -54,7 +54,7 @@ msgstr "നബിദിനം"
 
 #. Isra' and Mi'raj.
 msgid "الإسراء والمعراج"
-msgstr "ഇസ്റാഅ്,മിഅ്റാജ്"
+msgstr "ഇസ്റാഅ്, മിഅ്റാജ്"
 
 #. Eid al-Fitr.
 msgid "عيد الفطر"
