@@ -56,7 +56,7 @@ msgstr "Різдво Христове"
 
 #. Fatherland Defender's Day.
 msgid "Ата-Журтту коргоонун күнү"
-msgstr "День захисника Вітчизни"
+msgstr "День захисту Вітчизни"
 
 #. International Women's Day.
 msgid "Аялдардын эл аралык күнү"
@@ -120,7 +120,7 @@ msgstr "Курбан-байрам"
 
 #. Fatherland Defender's Day.
 msgid "Мекенди коргоочулардын күнү"
-msgstr "День захисника Вітчизни"
+msgstr "День захисників Вітчизни"
 
 #. Substituted date format.
 msgid "%d.%m.%Y"
