@@ -57,7 +57,7 @@ msgstr "ವೇಸಾಕ್ ದಿನ"
 
 #. Labor Day.
 msgid "Hari Pekerja"
-msgstr "ಕಾರ್ಮಿಕ ದಿನ"
+msgstr "ಕಾರ್ಮಿಕರ ದಿನ"
 
 #. Birthday of HM Yang di-Pertuan Agong.
 msgid "Hari Keputeraan Rasmi Seri Paduka Baginda Yang di-Pertuan Agong"
