@@ -10,7 +10,7 @@
 #  Website: https://github.com/vacanza/holidays
 #  License: MIT (see LICENSE file)
 #
-# Malaysia holidays.
+# Malaysia holidays kn localization.
 #
 msgid ""
 msgstr ""
