@@ -66,7 +66,7 @@ class Philippines(
     default_language = "en_PH"
     # %s (estimated).
     estimated_label = tr("%s (estimated)")
-    supported_languages = ("en_PH", "en_US", "fil", "th")
+    supported_languages = ("en_PH", "en_US", "fil", "kn", "th")
     start_year = 1988
 
     def __init__(self, *args, islamic_show_estimated: bool = True, **kwargs):

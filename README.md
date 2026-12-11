@@ -1399,7 +1399,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Philippines</td>
 <td>PH</td>
 <td></td>
-<td><strong>en_PH</strong>, en_US, fil, th</td>
+<td><strong>en_PH</strong>, en_US, fil, kn, th</td>
 <td>WORKDAY</td>
 </tr>
 <tr>
@@ -2175,7 +2175,7 @@ code when available. The following financial markets are available:
 <td>Philippine Stock Exchange</td>
 <td>XPHS</td>
 <td>Philippine Stock Exchange (PSE) market holidays</td>
-<td><strong>en_PH</strong>, en_US, fil, th</td>
+<td><strong>en_PH</strong>, en_US, fil, kn, th</td>
 <td>HALF_DAY</td>
 </tr>
 <tr>
