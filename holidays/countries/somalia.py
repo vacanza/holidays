@@ -29,7 +29,7 @@ class Somalia(HolidayBase, InternationalHolidays, IslamicHolidays):
     estimated_label = tr("%s (la qiyaasay)")
     # Unification of Somaliland and Italian Somaliland into the Somali Republic on July 1st, 1960.
     start_year = 1961
-    supported_languages = ("ar", "en_US", "so")
+    supported_languages = ("ar", "en_US", "so", "ur_PK")
 
     def __init__(self, *args, islamic_show_estimated: bool = True, **kwargs):
         """
