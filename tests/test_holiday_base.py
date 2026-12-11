@@ -1433,6 +1433,30 @@ class TestStandardMethods(TestCase):
     def test_radd(self):
         self.assertRaises(TypeError, lambda: 1 + CountryStub1())
 
+    def test_setdefault(self):
+        day = date(2026, 1, 1)
+
+        hb = CountryStub1()
+        self.assertEqual(hb.setdefault(day, "Fallback"), "New Year's Day")
+        self.assertEqual(hb[day], "New Year's Day")
+        self.assertEqual(hb.setdefault("2026-01-01", "Fallback"), "New Year's Day")
+
+        hb = CountryStub1(years=2026)
+        self.assertEqual(hb.setdefault(day, "Fallback"), "New Year's Day")
+        self.assertEqual(hb[day], "New Year's Day")
+
+        self.assertEqual(hb.setdefault("2026-01-02", "Custom"), "Custom")
+        self.assertEqual(hb[date(2026, 1, 2)], "Custom")
+
+        self.assertIsNone(hb.setdefault("2026-01-03"))
+        self.assertIsNone(hb.setdefault("2026-01-03", None))
+        self.assertNotIn(date(2026, 1, 3), hb)
+        self.assertEqual(hb.setdefault(day), "New Year's Day")
+
+        hb = CountryStub1(expand=False)
+        self.assertEqual(hb.setdefault(day, "Fallback"), "Fallback")
+        self.assertEqual(hb.years, set())
+
     def test_setitem(self):
         self.assertEqual(len(self.hb), 0)
         self.hb["2014-01-03"] = "Custom Holiday"

@@ -293,7 +293,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Bahrain</td>
 <td>BH</td>
 <td></td>
-<td><strong>ar</strong>, en_US, hi, kn, ur_PK</td>
+<td><strong>ar</strong>, bn, en_US, hi, kn, ur_PK</td>
 <td></td>
 </tr>
 <tr>
@@ -447,7 +447,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Cambodia</td>
 <td>KH</td>
 <td></td>
-<td>en_US, <strong>km</strong>, th</td>
+<td>en_US, <strong>km</strong>, kn, th</td>
 <td></td>
 </tr>
 <tr>
@@ -594,7 +594,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Djibouti</td>
 <td>DJ</td>
 <td></td>
-<td>ar, en_US, <strong>fr</strong></td>
+<td>ar, en_US, <strong>fr</strong>, ur_PK</td>
 <td></td>
 </tr>
 <tr>
@@ -692,7 +692,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Fiji</td>
 <td>FJ</td>
 <td></td>
-<td><strong>en_FJ</strong>, en_US, ur_PK</td>
+<td><strong>en_FJ</strong>, en_US, hi, ur_PK</td>
 <td>WORKDAY</td>
 </tr>
 <tr>
@@ -972,7 +972,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Jordan</td>
 <td>JO</td>
 <td></td>
-<td><strong>ar</strong>, en_US, hi, ur_PK</td>
+<td><strong>ar</strong>, bn, en_US, hi, ur_PK</td>
 <td></td>
 </tr>
 <tr>
@@ -1007,21 +1007,21 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Kuwait</td>
 <td>KW</td>
 <td></td>
-<td><strong>ar</strong>, en_US, hi, kn, ur_PK</td>
+<td><strong>ar</strong>, bn, en_US, hi, kn, ur_PK</td>
 <td></td>
 </tr>
 <tr>
 <td>Kyrgyzstan</td>
 <td>KG</td>
 <td></td>
-<td>en_US, <strong>ky</strong>, ru_KG</td>
+<td>en_US, <strong>ky</strong>, ru_KG, uk</td>
 <td>WORKDAY</td>
 </tr>
 <tr>
 <td>Laos</td>
 <td>LA</td>
 <td></td>
-<td>en_US, <strong>lo</strong>, th</td>
+<td>en_US, kn, <strong>lo</strong>, th</td>
 <td>BANK, SCHOOL, WORKDAY</td>
 </tr>
 <tr>
@@ -1217,7 +1217,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Morocco</td>
 <td>MA</td>
 <td></td>
-<td><strong>ar</strong>, en_US, es, fr, ur_PK, zgh</td>
+<td><strong>ar</strong>, en_US, es, fr, hi, ur_PK, zgh</td>
 <td>GOVERNMENT</td>
 </tr>
 <tr>
@@ -1658,7 +1658,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Sudan</td>
 <td>SD</td>
 <td></td>
-<td><strong>ar_SD</strong>, en_US, hi</td>
+<td><strong>ar_SD</strong>, en_US, hi, ur_PK</td>
 <td></td>
 </tr>
 <tr>
@@ -1714,7 +1714,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Tanzania</td>
 <td>TZ</td>
 <td></td>
-<td>en_US, <strong>sw</strong></td>
+<td>en_US, kn, <strong>sw</strong></td>
 <td>BANK</td>
 </tr>
 <tr>
@@ -1777,7 +1777,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Turkmenistan</td>
 <td>TM</td>
 <td></td>
-<td>en_US, ru, <strong>tk</strong></td>
+<td>en_US, ru, <strong>tk</strong>, uk</td>
 <td></td>
 </tr>
 <tr>

@@ -2,6 +2,15 @@ name: CodeQL
 
 on:
   workflow_call:
+    inputs:
+      platform:
+        description: Runner platform from resolve-runners
+        required: true
+        type: string
+      ubuntu:
+        description: Ubuntu x64 runs-on label from resolve-runners
+        required: true
+        type: string
 
 permissions: {}
 
@@ -11,16 +20,16 @@ jobs:
     permissions:
       contents: read
       security-events: write
-    runs-on: ${{ github.repository == 'vacanza/holidays' && vars.RUNNERS == 'blacksmith' && 'blacksmith-2vcpu-ubuntu-2604' || 'ubuntu-26.04' }}
+    runs-on: ${{ inputs.ubuntu }}
     steps:
-      - name: Check out repository
-        if: ${{ github.repository == 'vacanza/holidays' && vars.RUNNERS == 'blacksmith' }}
+      - name: Check out repository (Blacksmith)
+        if: inputs.platform == 'blacksmith'
         uses: useblacksmith/checkout@75c49b6ed30ce59336e9252425796cfcfac155f8  # v1.8.3
         with:
           persist-credentials: false
 
-      - name: Check out repository
-        if: ${{ github.repository != 'vacanza/holidays' || vars.RUNNERS != 'blacksmith' }}
+      - name: Check out repository (GitHub)
+        if: inputs.platform != 'blacksmith'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
