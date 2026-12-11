@@ -93,7 +93,7 @@ msgstr "ಈದ್ ಅಲ್-ಫಿತರ್ (ಎರಡನೇ ದಿನ)"
 
 #. Eid al-Adha.
 msgid "Hari Raya Qurban"
-msgstr "ಈದ್ ಅಲ್-ಅದಾ"
+msgstr "ಈದ್ ಅಲ್-ಅಧಾ"
 
 #. Diwali.
 msgid "Hari Deepavali"
