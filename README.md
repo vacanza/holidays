@@ -2014,7 +2014,7 @@ code when available. The following financial markets are available:
 <td>Bursa Malaysia</td>
 <td>XKLS</td>
 <td>Bursa Malaysia (MYX) market holidays</td>
-<td>en_US, <strong>ms_MY</strong>, th</td>
+<td>en_US, kn, <strong>ms_MY</strong>, th</td>
 <td></td>
 </tr>
 <tr>
