@@ -205,7 +205,7 @@ msgstr "ಟೆರೆಂಗಾನು ಸುಲ್ತಾನರ ಜನ್ಮದಿ�
 
 #. Good Friday.
 msgid "Good Friday"
-msgstr "ಶುಭ ಶುಕ್ರವಾರ"
+msgstr "ಗುಡ್ ಫ್ರೈಡೆ"
 
 #. Pesta Kaamatan.
 msgid "Pesta Kaamatan"
