@@ -47,7 +47,7 @@ class Iran(HolidayBase, IslamicHolidays, PersianCalendarHolidays, StaticHolidays
     default_language = "fa_IR"
     # %s (estimated).
     estimated_label = tr("%s (تخمینی)")
-    supported_languages = ("en_US", "fa_IR")
+    supported_languages = ("en_US", "fa_IR", "ur_PK")
     start_year = 1980
     weekend = {FRI}
 
