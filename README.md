@@ -2102,6 +2102,13 @@ code when available. The following financial markets are available:
 <td></td>
 </tr>
 <tr>
+<td>Ljubljana Stock Exchange</td>
+<td>XLJU</td>
+<td>Ljubljana Stock Exchange (LJSE) market holidays</td>
+<td>en_US, <strong>sl</strong>, uk</td>
+<td></td>
+</tr>
+<tr>
 <td>London Stock Exchange</td>
 <td>XLON</td>
 <td>London Stock Exchange (LSE) market holidays</td>
