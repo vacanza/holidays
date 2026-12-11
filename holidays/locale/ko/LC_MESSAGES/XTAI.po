@@ -43,4 +43,4 @@ msgstr "노동절"
 
 #. No Trading (Market opens only for Clearing & Settlement).
 msgid "無交易（僅辦理結算交割）"
-msgstr "거래 없음 (결제 업무만 처리)"
+msgstr "거래 없음 (청산 및 결제 업무만 처리)"
