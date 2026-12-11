@@ -33,7 +33,7 @@ class WesternSahara(HolidayBase, IslamicHolidays):
     estimated_label = tr("%s (تقديري)")
     # 1999 Constitution was adopted by the 10th Congress on September 4th, 1999.
     start_year = 2000
-    supported_languages = ("ar", "en_US", "es", "fr")
+    supported_languages = ("ar", "en_US", "es", "fr", "ur_PK")
 
     def __init__(self, *args, islamic_show_estimated: bool = True, **kwargs):
         """
