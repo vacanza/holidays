@@ -149,7 +149,7 @@ msgstr "ಅರಾಫಾ ದಿನ"
 
 #. Declaration of Independence Day.
 msgid "Hari Pengisytiharan Tarikh Kemerdekaan"
-msgstr "ಸ್ವಾತಂತ್ರ್ಯ ಘೋಷಣಾ ದಿನ"
+msgstr "ಸ್ವಾತಂತ್ರ್ಯದ ದಿನಾಂಕವನ್ನು ಘೋಷಿಸಿದ ದಿನ"
 
 #. Declaration of Malacca as a Historical City.
 msgid "Hari Perisytiharan Melaka Sebagai Bandaraya Bersejarah"
