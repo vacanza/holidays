@@ -32,7 +32,7 @@ class Comoros(HolidayBase, InternationalHolidays, IslamicHolidays, StaticHoliday
     estimated_label = tr("%s (estimé)")
     # Independence from France on July 6, 1975.
     start_year = 1976
-    supported_languages = ("ar", "en_US", "fr")
+    supported_languages = ("ar", "en_US", "fr", "ur_PK")
 
     def __init__(self, *args, islamic_show_estimated: bool = True, **kwargs):
         """
