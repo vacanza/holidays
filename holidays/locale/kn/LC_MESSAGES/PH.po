@@ -122,11 +122,11 @@ msgstr "ಶೇಖ್ ಕರೀಮುಲ್ ಮಖ್ದೂಮ್ ದಿನ"
 
 #. Additional special (non-working) day.
 msgid "Additional special (non-working) day"
-msgstr "ಹೆಚ್ಚುವರಿ ವಿಶೇಷ (ಕೆಲಸದವಲ್ಲದ) ದಿನ"
+msgstr "ಹೆಚ್ಚುವರಿ ವಿಶೇಷ (ಕೆಲಸವಿಲ್ಲದ) ದಿನ"
 
 #. Elections special (non-working) day.
 msgid "Elections special (non-working) day"
-msgstr "ಚುನಾವಣೆಯ ವಿಶೇಷ (ಕೆಲಸದವಲ್ಲದ) ದಿನ"
+msgstr "ಚುನಾವಣೆಯ ವಿಶೇಷ (ಕೆಲಸವಿಲ್ಲದ) ದಿನ"
 
 #. All Souls' Day.
 msgid "All Souls' Day"
