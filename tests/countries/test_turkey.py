@@ -24,7 +24,7 @@ class TestTurkey(CommonCountryTests, TestCase):
         super().setUpClass(Turkey)
 
     def test_special_holidays(self):
-        self.assertHoliday("1999-12-31")
+        self.assertHolidayName("Genel tatil", "1999-12-31")
 
     def test_new_years_day(self):
         self.assertHolidayName("Yılbaşı", (f"{year}-01-01" for year in self.full_range))

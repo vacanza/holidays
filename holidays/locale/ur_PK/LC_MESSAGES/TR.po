@@ -14,11 +14,11 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.110\n"
+"Project-Id-Version: Holidays 0.111\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2023-11-12 18:52+0200\n"
-"PO-Revision-Date: 2026-11-16 02:04+0530\n"
-"Last-Translator: Anand Biju <anandbiju71@gmail.com>\n"
+"PO-Revision-Date: 2026-12-09 23:30+0300\n"
+"Last-Translator: Naci Karataş <96789143+nacikaratas@users.noreply.github.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: ur_PK\n"
 "MIME-Version: 1.0\n"
@@ -95,5 +95,5 @@ msgid "%s (saat 13.00'ten)"
 msgstr "%s (دوپہر 1 بجے سے)"
 
 #. Public Holiday.
-msgid "Genel tati̇l"
+msgid "Genel tatil"
 msgstr "عام تعطیل"
