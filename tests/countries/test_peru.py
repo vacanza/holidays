@@ -19,55 +19,122 @@ from tests.common import CommonCountryTests
 class TestPeru(CommonCountryTests, TestCase):
     @classmethod
     def setUpClass(cls):
-        super().setUpClass(Peru, years=range(1950, 2050))
+        super().setUpClass(Peru)
 
-    def test_2019(self):
-        self.assertHolidayDatesInYear(
-            2019,
-            "2019-01-01",
-            "2019-04-18",
-            "2019-04-19",
-            "2019-04-21",
-            "2019-05-01",
-            "2019-06-29",
-            "2019-07-28",
-            "2019-07-29",
-            "2019-08-30",
-            "2019-10-08",
-            "2019-11-01",
-            "2019-12-08",
-            "2019-12-25",
-        )
+    def test_new_years_day(self):
+        self.assertHolidayName("Año Nuevo", (f"{year}-01-01" for year in self.full_range))
 
-    def test_2022(self):
-        self.assertHolidayDatesInYear(
-            2022,
-            "2022-01-01",
+    def test_maundy_thursday(self):
+        name = "Jueves Santo"
+        self.assertHolidayName(
+            name,
+            "2020-04-09",
+            "2021-04-01",
             "2022-04-14",
-            "2022-04-15",
-            "2022-04-17",
-            "2022-05-01",
-            "2022-06-29",
-            "2022-07-28",
-            "2022-07-29",
-            "2022-08-06",
-            "2022-08-30",
-            "2022-10-08",
-            "2022-11-01",
-            "2022-12-08",
-            "2022-12-09",
-            "2022-12-25",
+            "2023-04-06",
+            "2024-03-28",
+            "2025-04-17",
         )
+        self.assertHolidayName(name, self.full_range)
+
+    def test_good_friday(self):
+        name = "Viernes Santo"
+        self.assertHolidayName(
+            name,
+            "2020-04-10",
+            "2021-04-02",
+            "2022-04-15",
+            "2023-04-07",
+            "2024-03-29",
+            "2025-04-18",
+        )
+        self.assertHolidayName(name, self.full_range)
+
+    def test_easter_sunday(self):
+        name = "Domingo de Resurrección"
+        self.assertHolidayName(
+            name,
+            "2020-04-12",
+            "2021-04-04",
+            "2022-04-17",
+            "2023-04-09",
+            "2024-03-31",
+            "2025-04-20",
+        )
+        self.assertHolidayName(name, self.full_range)
+
+    def test_labor_day(self):
+        self.assertHolidayName("Día del Trabajo", (f"{year}-05-01" for year in self.full_range))
 
     def test_battle_of_arica_and_flag_day(self):
         name = "Batalla de Arica y Día de la Bandera"
-        self.assertHolidayName(name, (f"{year}-06-07" for year in range(2024, 2050)))
-        self.assertNoHolidayName(name, range(1950, 2024))
+        self.assertHolidayName(name, (f"{year}-06-07" for year in range(2024, self.end_year)))
+        self.assertNoHolidayName(name, range(self.start_year, 2024))
+
+    def test_saint_peter_and_saint_pauls_day(self):
+        self.assertHolidayName(
+            "San Pedro y San Pablo", (f"{year}-06-29" for year in self.full_range)
+        )
 
     def test_peruvian_air_force_day(self):
         name = "Día de la Fuerza Aérea del Perú"
-        self.assertHolidayName(name, (f"{year}-07-23" for year in range(2023, 2050)))
-        self.assertNoHolidayName(name, range(1950, 2023))
+        self.assertHolidayName(name, (f"{year}-07-23" for year in range(2023, self.end_year)))
+        self.assertNoHolidayName(name, range(self.start_year, 2023))
+
+    def test_independence_day(self):
+        self.assertHolidayName(
+            "Día de la Independencia", (f"{year}-07-28" for year in self.full_range)
+        )
+
+    def test_great_military_parade_day(self):
+        self.assertHolidayName(
+            "Día de la Gran Parada Militar", (f"{year}-07-29" for year in self.full_range)
+        )
+
+    def test_battle_of_junin(self):
+        name = "Batalla de Junín"
+        self.assertHolidayName(name, (f"{year}-08-06" for year in range(2022, self.end_year)))
+        self.assertNoHolidayName(name, range(self.start_year, 2022))
+
+    def test_rose_of_lima_day(self):
+        self.assertHolidayName("Santa Rosa de Lima", (f"{year}-08-30" for year in self.full_range))
+
+    def test_battle_of_angamos(self):
+        self.assertHolidayName("Combate de Angamos", (f"{year}-10-08" for year in self.full_range))
+
+    def test_all_saints_day(self):
+        self.assertHolidayName("Todos Los Santos", (f"{year}-11-01" for year in self.full_range))
+
+    def test_immaculate_conception(self):
+        self.assertHolidayName(
+            "Inmaculada Concepción", (f"{year}-12-08" for year in self.full_range)
+        )
+
+    def test_battle_of_ayacucho(self):
+        name = "Batalla de Ayacucho"
+        self.assertHolidayName(name, (f"{year}-12-09" for year in range(2022, self.end_year)))
+        self.assertNoHolidayName(name, range(self.start_year, 2022))
+
+    def test_christmas_day(self):
+        self.assertHolidayName("Navidad del Señor", (f"{year}-12-25" for year in self.full_range))
+
+    def test_2019(self):
+        self.assertHolidaysInYear(
+            2019,
+            ("2019-01-01", "Año Nuevo"),
+            ("2019-04-18", "Jueves Santo"),
+            ("2019-04-19", "Viernes Santo"),
+            ("2019-04-21", "Domingo de Resurrección"),
+            ("2019-05-01", "Día del Trabajo"),
+            ("2019-06-29", "San Pedro y San Pablo"),
+            ("2019-07-28", "Día de la Independencia"),
+            ("2019-07-29", "Día de la Gran Parada Militar"),
+            ("2019-08-30", "Santa Rosa de Lima"),
+            ("2019-10-08", "Combate de Angamos"),
+            ("2019-11-01", "Todos Los Santos"),
+            ("2019-12-08", "Inmaculada Concepción"),
+            ("2019-12-25", "Navidad del Señor"),
+        )
 
     def test_l10n_default(self):
         self.assertLocalizedHolidays(
