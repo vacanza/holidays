@@ -981,7 +981,10 @@ class HolidayBase(dict[date, str]):
 
     def copy(self):
         """Return a copy of the object."""
-        return copy.copy(self)
+        copied = copy.copy(self)
+        dict.__setattr__(copied, "years", self.years.copy())
+        dict.__setattr__(copied, "weekend_workdays", self.weekend_workdays.copy())
+        return copied
 
     def get(self, key: DateLike, default: str | Any = None) -> str | Any:
         """Retrieve the holiday name(s) for a given date.
