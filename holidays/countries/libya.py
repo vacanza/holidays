@@ -33,7 +33,7 @@ class Libya(HolidayBase, InternationalHolidays, IslamicHolidays, StaticHolidays)
     estimated_label = tr("%s (تقديري)")
     start_year = 1988
     supported_categories = (PUBLIC, WORKDAY)
-    supported_languages = ("ar", "en_US", "ur_PK")
+    supported_languages = ("ar", "en_US", "hi", "ur_PK")
 
     def __init__(self, *args, islamic_show_estimated: bool = True, **kwargs):
         """
