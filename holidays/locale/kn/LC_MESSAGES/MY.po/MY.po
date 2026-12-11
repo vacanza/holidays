@@ -113,7 +113,7 @@ msgstr "ನುಜುಲ್ ಅಲ್-ಕುರಾನ್ ದಿನ"
 
 #. Thaipusam.
 msgid "Hari Thaipusam"
-msgstr "ತೈಪೂಸಂ"
+msgstr "ಥೈಪೂಸಂ"
 
 #. Birthday of the Sultan of Johor.
 msgid "Hari Keputeraan Sultan Johor"
@@ -121,7 +121,7 @@ msgstr "ಜೊಹೋರ್ ಸುಲ್ತಾನರ ಜನ್ಮದಿನ"
 
 #. The Sultan of Johor Hol.
 msgid "Hari Hol Almarhum Sultan Iskandar"
-msgstr "ಜೊಹೋರ್ ಸುಲ್ತಾನರ ಹೋಲ್"
+msgstr "ದಿವಂಗತ ಸುಲ್ತಾನ್ ಇಸ್ಕಂದರ್ ಅವರ ಹೋಲ್ ದಿನ"
 
 #. Beginning of Ramadan.
 msgid "Awal Ramadan"
@@ -149,11 +149,11 @@ msgstr "ಅರಾಫಾ ದಿನ"
 
 #. Declaration of Independence Day.
 msgid "Hari Pengisytiharan Tarikh Kemerdekaan"
-msgstr "ಸ್ವಾತಂತ್ರ್ಯದ ದಿನಾಂಕವನ್ನು ಘೋಷಿಸಿದ ದಿನ"
+msgstr "ಸ್ವಾತಂತ್ರ್ಯ ದಿನಾಂಕ ಘೋಷಣೆಯ ದಿನ"
 
 #. Declaration of Malacca as a Historical City.
 msgid "Hari Perisytiharan Melaka Sebagai Bandaraya Bersejarah"
-msgstr "ಮಲಾಕ್ಕಾವನ್ನು ಐತಿಹಾಸಿಕ ನಗರವೆಂದು ಘೋಷಿಸಿದ ದಿನ"
+msgstr "ಮಲಾಕ್ಕಾ ಐತಿಹಾಸಿಕ ನಗರ ಘೋಷಣೆಯ ದಿನ"
 
 #. Birthday of the Governor of Malacca.
 msgid "Hari Jadi Yang di-Pertua Negeri Melaka"
@@ -169,7 +169,7 @@ msgstr "ನೆಗೆರಿ ಸೆಂಬಿಲಾನ್ ಸುಲ್ತಾನರ 
 
 #. The Sultan of Pahang Hol.
 msgid "Hari Hol Sultan Pahang"
-msgstr "ಪಹಾಂಗ್ ಸುಲ್ತಾನರ ಹೋಲ್"
+msgstr "ಪಹಾಂಗ್ ಸುಲ್ತಾನರ ಹೋಲ್ ದಿನ"
 
 #. Birthday of the Sultan of Pahang.
 msgid "Hari Keputeraan Sultan Pahang"
@@ -177,7 +177,7 @@ msgstr "ಪಹಾಂಗ್ ಸುಲ್ತಾನರ ಜನ್ಮದಿನ"
 
 #. George Town Heritage Day.
 msgid "Hari Ulang Tahun Perisytiharan Tapak Warisan Dunia"
-msgstr "ಜಾರ್ಜ್ ಟೌನ್ ಪರಂಪರೆ ದಿನ"
+msgstr "ಜಾರ್ಜ್ ಟೌನ್ ವಿಶ್ವ ಪರಂಪರೆ ತಾಣ ಘೋಷಣೆಯ ವಾರ್ಷಿಕೋತ್ಸವ ದಿನ"
 
 #. Birthday of the Governor of Penang.
 msgid "Hari Jadi Yang di-Pertua Negeri Pulau Pinang"
@@ -205,7 +205,7 @@ msgstr "ಟೆರೆಂಗಾನು ಸುಲ್ತಾನರ ಜನ್ಮದಿ�
 
 #. Good Friday.
 msgid "Good Friday"
-msgstr "ಗುಡ್ ಫ್ರೈಡೆ"
+msgstr "ಗುಡ್ ಫ್ರೈಡೇ"
 
 #. Pesta Kaamatan.
 msgid "Pesta Kaamatan"
@@ -252,8 +252,8 @@ msgid "Hari Pertabalan Yang di-Pertuan Agong ke-15"
 msgstr "15ನೇ ಯಾಂಗ್ ಡಿ-ಪೆರ್ಟುವಾನ್ ಅಗೋಂಗ್ ಪಟ್ಟಾಭಿಷೇಕ ದಿನ"
 
 #. Additional holiday in commemoration of the 2017 SEA Games.
-msgid "Cuti tambahan sempena memperingati SAT 2017"
-msgstr "2017 SEA ಕ್ರೀಡೆಗಳ ಸ್ಮರಣಾರ್ಥ ಹೆಚ್ಚುವರಿ ರಜೆ"
+msgid "Additional holiday in commemoration of the 2017 SEA Games"
+msgstr "2017ರ ಆಗ್ನೇಯ ಏಷ್ಯಾ ಕ್ರೀಡಾಕೂಟದ ಸ್ಮರಣಾರ್ಥ ಹೆಚ್ಚುವರಿ ರಜೆ"
 
 #. Day of Installation of the 16th Yang di-Pertuan Agong.
 msgid "Hari Pertabalan Yang di-Pertuan Agong ke-16"
