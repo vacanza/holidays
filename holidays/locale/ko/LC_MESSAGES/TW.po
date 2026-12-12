@@ -1,0 +1,173 @@
+#  holidays
+#  --------
+#  A fast, efficient Python library for generating country, province and state
+#  specific sets of holidays on the fly. It aims to make determining whether a
+#  specific date is a holiday as fast and flexible as possible.
+#
+#  Authors: Vacanza Team and individual contributors (see CONTRIBUTORS file)
+#           dr-prodigy <dr.prodigy.github@gmail.com> (c) 2017-2023
+#           ryanss <ryanssdev@icloud.com> (c) 2014-2017
+#  Website: https://github.com/vacanza/holidays
+#  License: MIT (see LICENSE file)
+#
+# Taiwan holidays ko localization.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Holidays 0.111\n"
+"Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
+"POT-Creation-Date: 2023-11-24 16:16+0700\n"
+"PO-Revision-Date: 2026-12-11 10:00+0900\n"
+"Last-Translator: Baek Seunghyeon <hyunever100@gmail.com>\n"
+"Language-Team: Holidays Localization Team\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Lingua 4.15.0\n"
+"X-Generator: Poedit 3.8\n"
+"X-Source-Language: zh_TW\n"
+
+#. %s (estimated).
+#, c-format
+msgid "%s（推定）"
+msgstr "%s (추정)"
+
+#. %s (observed, estimated).
+#, c-format
+msgid "%s（補假，推定）"
+msgstr "%s 대체 휴일 (추정)"
+
+#. %s (observed).
+#, c-format
+msgid "%s（補假）"
+msgstr "%s 대체 휴일"
+
+#. Children's Day.
+msgid "兒童節"
+msgstr "아동절"
+
+#. Founding Day of the Republic of China.
+msgid "中華民國開國紀念日"
+msgstr "개국기념일"
+
+#. Chinese New Year's Eve.
+msgid "農曆除夕"
+msgstr "춘절 전날"
+
+#. Chinese New Year.
+msgid "春節"
+msgstr "춘절"
+
+#. Peace Memorial Day.
+msgid "和平紀念日"
+msgstr "화평기념일"
+
+#. Tomb-Sweeping Day.
+msgid "民族掃墓節"
+msgstr "청명절"
+
+#. Labor Day.
+msgid "勞動節"
+msgstr "노동절"
+
+#. Dragon Boat Festival.
+msgid "端午節"
+msgstr "단오절"
+
+#. Mid-Autumn Festival.
+msgid "中秋節"
+msgstr "중추절"
+
+#. Confucius' Birthday.
+msgid "孔子誕辰紀念日"
+msgstr "공자 탄신 기념일"
+
+#. National Day.
+msgid "國慶日"
+msgstr "국경일"
+
+#. Taiwan Restoration and Guningtou Victory Memorial Day.
+msgid "臺灣光復暨金門古寧頭大捷紀念日"
+msgstr "대만 광복 및 진먼 구닝터우 대첩 기념일"
+
+#. Constitution Day.
+msgid "行憲紀念日"
+msgstr "헌법 시행 기념일"
+
+#. Taiwan Retrocession Day.
+msgid "臺灣光復節"
+msgstr "대만 광복절"
+
+#. Late President Chiang Kai-shek's Birthday.
+msgid "先總統　蔣公誕辰紀念日"
+msgstr "장제스 전 총통 탄신 기념일"
+
+#. Dr. Sun Yat-sen's Birthday.
+msgid "國父誕辰紀念日"
+msgstr "쑨원 탄신 기념일"
+
+#. Revolutionary Martyrs Memorial Day.
+msgid "革命先烈紀念日"
+msgstr "혁명 선열 기념일"
+
+#. Armed Forces Day.
+msgid "軍人節"
+msgstr "군인절"
+
+#. Dr. Sun Yat-sen's Memorial Day.
+msgid "國父逝世紀念日"
+msgstr "쑨원 서거 기념일"
+
+#. Arbor Day.
+msgid "植樹節"
+msgstr "식목일"
+
+#. Youth Day.
+msgid "青年節"
+msgstr "청년절"
+
+#. Teacher's Day.
+msgid "教師節"
+msgstr "교사절"
+
+#. Chinese Cultural Renaissance Day.
+msgid "中華文化復興節"
+msgstr "중화문화 부흥절"
+
+#. Women's Day.
+msgid "婦女節"
+msgstr "여성의 날"
+
+#. Late President Chiang Kai-shek's Memorial Day.
+msgid "先總統蔣公逝世紀念日"
+msgstr "장제스 전 총통 서거 기념일"
+
+#. The Buddha's Birthday.
+msgid "佛陀誕辰紀念日"
+msgstr "석가탄신일"
+
+#. Taoism Day.
+msgid "道教節"
+msgstr "도교절"
+
+#. Anti-Aggression Day.
+msgid "反侵略日"
+msgstr "반침략의 날"
+
+#. Commemoration Day of the Lifting of Martial Law.
+msgid "解嚴紀念日"
+msgstr "계엄 해제 기념일"
+
+#. Taiwan United Nations Day.
+msgid "臺灣聯合國日"
+msgstr "대만 유엔의 날"
+
+#. Substituted date format.
+msgid "%Y-%m-%d"
+msgstr "%Y-%m-%d"
+
+#. Day off (substituted from %s).
+#, c-format
+msgid "放假日（%s 補班）"
+msgstr "휴무일 (%s 대체 근무)"

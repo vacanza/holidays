@@ -1,0 +1,65 @@
+#  holidays
+#  --------
+#  A fast, efficient Python library for generating country, province and state
+#  specific sets of holidays on the fly. It aims to make determining whether a
+#  specific date is a holiday as fast and flexible as possible.
+#
+#  Authors: Vacanza Team and individual contributors (see CONTRIBUTORS file)
+#           dr-prodigy <dr.prodigy.github@gmail.com> (c) 2017-2023
+#           ryanss <ryanssdev@icloud.com> (c) 2014-2017
+#  Website: https://github.com/vacanza/holidays
+#  License: MIT (see LICENSE file)
+#
+# Oman holidays ml localization.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Holidays 0.111\n"
+"Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
+"POT-Creation-Date: 2026-12-10 15:07+0400\n"
+"PO-Revision-Date: 2026-12-10 15:26+0400\n"
+"Last-Translator: Sachin Saji <sachintrinityuse@gmail.com>\n"
+"Language-Team: Holidays Localization Team\n"
+"Language: ml\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Lingva 5.0.7\n"
+"X-Source-Language: ar\n"
+
+#. %s (estimated).
+#, c-format
+msgid "%s (تقديري)"
+msgstr "%s (ഏകദേശം)"
+
+#. Sultan's Accession Day.
+msgid "اليوم الوطني لتولي السلطان"
+msgstr "സുൽത്താന്റെ സ്ഥാനാരോഹണ ദിനം"
+
+#. Renaissance Day.
+msgid "يوم النهضة"
+msgstr "നവോത്ഥാന ദിനം"
+
+#. National Day.
+msgid "يوم وطني"
+msgstr "ദേശീയ ദിനം"
+
+#. Islamic New Year.
+msgid "رأس السنة الهجرية"
+msgstr "ഇസ്‌ലാമിക പുതുവർഷം"
+
+#. Prophet's Birthday.
+msgid "مولد النبي"
+msgstr "നബിദിനം"
+
+#. Isra' and Mi'raj.
+msgid "الإسراء والمعراج"
+msgstr "ഇസ്റാഅ്, മിഅ്റാജ്"
+
+#. Eid al-Fitr.
+msgid "عيد الفطر"
+msgstr "ചെറിയ പെരുന്നാൾ"
+
+#. Eid al-Adha.
+msgid "عيد الأضحى"
+msgstr "ബലിപെരുന്നാൾ"

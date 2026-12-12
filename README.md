@@ -902,7 +902,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Iran</td>
 <td>IR</td>
 <td></td>
-<td>en_US, <strong>fa_IR</strong></td>
+<td>en_US, <strong>fa_IR</strong>, ur_PK</td>
 <td></td>
 </tr>
 <tr>
@@ -1112,7 +1112,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Maldives</td>
 <td>MV</td>
 <td></td>
-<td><strong>dv</strong>, en_US</td>
+<td><strong>dv</strong>, en_US, kn</td>
 <td></td>
 </tr>
 <tr>
@@ -1343,7 +1343,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Oman</td>
 <td>OM</td>
 <td></td>
-<td><strong>ar</strong>, en_US, hi, kn, ur_PK</td>
+<td><strong>ar</strong>, en_US, hi, kn, ml, ur_PK</td>
 <td></td>
 </tr>
 <tr>
@@ -1399,7 +1399,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Philippines</td>
 <td>PH</td>
 <td></td>
-<td><strong>en_PH</strong>, en_US, fil, th</td>
+<td><strong>en_PH</strong>, en_US, fil, kn, th</td>
 <td>WORKDAY</td>
 </tr>
 <tr>
@@ -1609,14 +1609,14 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Somalia</td>
 <td>SO</td>
 <td></td>
-<td>ar, en_US, <strong>so</strong></td>
+<td>ar, en_US, <strong>so</strong>, ur_PK</td>
 <td></td>
 </tr>
 <tr>
 <td>South Africa</td>
 <td>ZA</td>
 <td></td>
-<td>en_US, <strong>en_ZA</strong>, hi, ur_PK</td>
+<td>en_US, <strong>en_ZA</strong>, hi, kn, ur_PK</td>
 <td></td>
 </tr>
 <tr>
@@ -1700,7 +1700,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Taiwan</td>
 <td>TW</td>
 <td></td>
-<td>en_US, th, zh_CN, <strong>zh_TW</strong></td>
+<td>en_US, ko, th, zh_CN, <strong>zh_TW</strong></td>
 <td>GOVERNMENT, OPTIONAL, SCHOOL, WORKDAY</td>
 </tr>
 <tr>
@@ -2091,7 +2091,7 @@ code when available. The following financial markets are available:
 <td>Johannesburg Stock Exchange</td>
 <td>XJSE</td>
 <td>Johannesburg Stock Exchange (JSE) market holidays</td>
-<td>en_US, <strong>en_ZA</strong>, hi, ur_PK</td>
+<td>en_US, <strong>en_ZA</strong>, hi, kn, ur_PK</td>
 <td>HALF_DAY</td>
 </tr>
 <tr>
@@ -2175,7 +2175,7 @@ code when available. The following financial markets are available:
 <td>Philippine Stock Exchange</td>
 <td>XPHS</td>
 <td>Philippine Stock Exchange (PSE) market holidays</td>
-<td><strong>en_PH</strong>, en_US, fil, th</td>
+<td><strong>en_PH</strong>, en_US, fil, kn, th</td>
 <td>HALF_DAY</td>
 </tr>
 <tr>
@@ -2238,7 +2238,7 @@ code when available. The following financial markets are available:
 <td>Taiwan Stock Exchange</td>
 <td>XTAI</td>
 <td>Taiwan Stock Exchange market holidays</td>
-<td>en_US, th, zh_CN, <strong>zh_TW</strong></td>
+<td>en_US, ko, th, zh_CN, <strong>zh_TW</strong></td>
 <td></td>
 </tr>
 <tr>
