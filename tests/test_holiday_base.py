@@ -1736,6 +1736,13 @@ class TestClosestHoliday(TestCase):
         # check for date after end of calendar
         self.assertIsNone(us.get_closest_holiday("2100-12-31"))
 
+    def test_get_closest_holiday_at_calendar_boundaries(self):
+        for target, direction in ((date.min, "backward"), (date.max, "forward")):
+            with self.subTest(target=target):
+                calendar = HolidayBase()
+                self.assertIsNone(calendar.get_closest_holiday(target, direction))
+                self.assertEqual(calendar.years, {target.year})
+
     def test_get_closest_holiday_after_empty_year(self):
         ua = UA(years=2025)
         # check for date if a year has no holidays

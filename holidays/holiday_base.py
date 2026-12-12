@@ -1111,12 +1111,10 @@ class HolidayBase(dict[date, str]):
 
         dt = self.__keytransform__(datetime.now().date() if target_date is None else target_date)
         if self.expand:
-            if direction == "forward" and (next_year := dt.year + 1) not in self.years:
-                self.years.add(next_year)
-                self._populate(next_year)
-            elif direction == "backward" and (previous_year := dt.year - 1) not in self.years:
-                self.years.add(previous_year)
-                self._populate(previous_year)
+            adjacent_year = dt.year + (1 if direction == "forward" else -1)
+            if date.min.year <= adjacent_year <= date.max.year and adjacent_year not in self.years:
+                self.years.add(adjacent_year)
+                self._populate(adjacent_year)
 
         sorted_dates = sorted(self.keys())
         position = (
