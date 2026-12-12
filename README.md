@@ -1896,7 +1896,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Western Sahara</td>
 <td>EH</td>
 <td></td>
-<td><strong>ar</strong>, en_US, es, fr</td>
+<td><strong>ar</strong>, en_US, es, fr, ur_PK</td>
 <td></td>
 </tr>
 <tr>
