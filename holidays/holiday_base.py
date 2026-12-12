@@ -1054,7 +1054,7 @@ class HolidayBase(dict[date, str]):
                 name delimiter.
 
         Returns:
-            A list of all holiday dates matching the provided holiday name.
+            The dates matching the provided holiday name, with each date listed once.
         """
         holiday_name_dates = (
             ((k, name) for k, v in self.items() for name in v.split(HOLIDAY_NAME_DELIMITER))
@@ -1064,25 +1064,27 @@ class HolidayBase(dict[date, str]):
 
         if lookup == "icontains":
             holiday_name_lower = holiday_name.lower()
-            return [dt for dt, name in holiday_name_dates if holiday_name_lower in name.lower()]
+            matches = (dt for dt, name in holiday_name_dates if holiday_name_lower in name.lower())
         elif lookup == "exact":
-            return [dt for dt, name in holiday_name_dates if holiday_name == name]
+            matches = (dt for dt, name in holiday_name_dates if holiday_name == name)
         elif lookup == "contains":
-            return [dt for dt, name in holiday_name_dates if holiday_name in name]
+            matches = (dt for dt, name in holiday_name_dates if holiday_name in name)
         elif lookup == "startswith":
-            return [dt for dt, name in holiday_name_dates if name.startswith(holiday_name)]
+            matches = (dt for dt, name in holiday_name_dates if name.startswith(holiday_name))
         elif lookup == "iexact":
             holiday_name_lower = holiday_name.lower()
-            return [dt for dt, name in holiday_name_dates if holiday_name_lower == name.lower()]
+            matches = (dt for dt, name in holiday_name_dates if holiday_name_lower == name.lower())
         elif lookup == "istartswith":
             holiday_name_lower = holiday_name.lower()
-            return [
+            matches = (
                 dt
                 for dt, name in holiday_name_dates
                 if name[: len(holiday_name)].lower().startswith(holiday_name_lower)
-            ]
+            )
+        else:
+            raise AttributeError(f"Unknown lookup type: {lookup}")
 
-        raise AttributeError(f"Unknown lookup type: {lookup}")
+        return list(dict.fromkeys(matches))
 
     def get_closest_holiday(
         self,
