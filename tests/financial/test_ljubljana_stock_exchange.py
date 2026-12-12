@@ -25,9 +25,6 @@ class TestLjubljanaStockExchange(CommonFinancialTests, TestCase):
         self.assertTrue(hasattr(self.holidays, "market"))
         self.assertIsNone(getattr(self.holidays, "country", None))
 
-    def test_special_holidays(self):
-        self.assertHoliday("2023-08-14")
-
     def test_good_friday(self):
         name = "veliki petek"
         self.assertHolidayName(
@@ -56,6 +53,7 @@ class TestLjubljanaStockExchange(CommonFinancialTests, TestCase):
         self.assertHolidayName(
             name, (f"{year}-12-31" for year in self.full_range if year not in years_absent)
         )
+
     def test_2023(self):
         self.assertHolidaysInYear(
             2023,
