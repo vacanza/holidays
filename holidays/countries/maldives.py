@@ -28,7 +28,7 @@ class Maldives(HolidayBase, InternationalHolidays, IslamicHolidays):
 
     country = "MV"
     default_language = "dv"
-    supported_languages = ("dv", "en_US", "ur_PK")
+    supported_languages = ("dv", "en_US", "kn", "ur_PK")
     # %s (estimated).
     estimated_label = tr("%s (އަންދާޒާކުރި)")
     weekend = {FRI, SAT}
