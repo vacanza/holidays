@@ -37,6 +37,7 @@ class TestVietnam(CommonCountryTests, WorkingDayTests, TestCase):
             "2019-04-29",
             "2024-04-29",
             "2025-05-02",
+            "2026-01-02",
             "2026-08-31",
         )
 
@@ -54,6 +55,7 @@ class TestVietnam(CommonCountryTests, WorkingDayTests, TestCase):
             "2019-05-04",
             "2024-05-04",
             "2025-04-26",
+            "2026-01-10",
             "2026-08-22",
         )
 
@@ -240,6 +242,7 @@ class TestVietnam(CommonCountryTests, WorkingDayTests, TestCase):
     def test_l10n_default(self):
         self.assertLocalizedHolidays(
             ("2026-01-01", "Tết Dương lịch"),
+            ("2026-01-02", "Ngày nghỉ (thay cho ngày 10/01/2026)"),
             ("2026-02-16", "Giao thừa Tết Nguyên Đán"),
             ("2026-02-17", "Tết Nguyên Đán"),
             ("2026-02-18", "Mùng hai Tết Nguyên Đán"),
@@ -259,6 +262,7 @@ class TestVietnam(CommonCountryTests, WorkingDayTests, TestCase):
         self.assertLocalizedHolidays(
             "en_US",
             ("2026-01-01", "New Year's Day"),
+            ("2026-01-02", "Day off (substituted from 01/10/2026)"),
             ("2026-02-16", "Lunar New Year's Eve"),
             ("2026-02-17", "Lunar New Year"),
             ("2026-02-18", "Second Day of Lunar New Year"),
@@ -278,6 +282,7 @@ class TestVietnam(CommonCountryTests, WorkingDayTests, TestCase):
         self.assertLocalizedHolidays(
             "th",
             ("2026-01-01", "วันปีใหม่สากล"),
+            ("2026-01-02", "วันหยุด (แทน 10/01/2026)"),
             ("2026-02-16", "วันก่อนวันตรุษเต๊ต"),
             ("2026-02-17", "วันตรุษเต๊ต"),
             ("2026-02-18", "วันตรุษเต๊ตวันที่สอง"),
