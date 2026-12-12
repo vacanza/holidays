@@ -19,24 +19,25 @@ from tests.common import CommonCountryTests
 class TestMaldives(CommonCountryTests, TestCase):
     @classmethod
     def setUpClass(cls):
-        super().setUpClass(Maldives, years=range(1950, 2050))
+        super().setUpClass(Maldives)
 
     def test_new_years_day(self):
-        self.assertHolidayName("މީލާދީ އާ އަހަރު ފެށޭ ދުވަސް", (f"{year}-01-01" for year in range(1950, 2050)))
+        self.assertHolidayName("މީލާދީ އާ އަހަރު ފެށޭ ދުވަސް", (f"{year}-01-01" for year in self.full_range))
 
     def test_labor_day(self):
         self.assertHolidayName(
-            "ބައިނަލްއަޤްވާމީ މަސައްކަތްތެރިންގެ ދުވަސް", (f"{year}-05-01" for year in range(1950, 2050))
+            "ބައިނަލްއަޤްވާމީ މަސައްކަތްތެރިންގެ ދުވަސް",
+            (f"{year}-05-01" for year in self.full_range),
         )
 
     def test_independence_day(self):
-        self.assertHolidayName("މިނިވަން ދުވަސް", (f"{year}-07-26" for year in range(1950, 2050)))
+        self.assertHolidayName("މިނިވަން ދުވަސް", (f"{year}-07-26" for year in self.full_range))
 
     def test_victory_day(self):
-        self.assertHolidayName("ނަޞްރުގެ ދުވަސް", (f"{year}-11-03" for year in range(1950, 2050)))
+        self.assertHolidayName("ނަޞްރުގެ ދުވަސް", (f"{year}-11-03" for year in self.full_range))
 
     def test_republic_day(self):
-        self.assertHolidayName("ޖުމްހޫރީ ދުވަސް", (f"{year}-11-11" for year in range(1950, 2050)))
+        self.assertHolidayName("ޖުމްހޫރީ ދުވަސް", (f"{year}-11-11" for year in self.full_range))
 
     def test_2018(self):
         self.assertHolidaysInYear(
