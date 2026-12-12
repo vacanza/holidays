@@ -18,6 +18,6 @@ python:
       command: sync
 
 mkdocs:
-  configuration: .properdocs.yml
+  configuration: mkdocs.yml
 
 version: 2
