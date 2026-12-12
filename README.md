@@ -1105,7 +1105,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Malaysia</td>
 <td>MY</td>
 <td>States and federal territories: 01 (Johor, JHR), 02 (Kedah, KDH), 03 (Kelantan, KTN), 04 (Melaka, MLK), 05 (Negeri Sembilan, NSN), 06 (Pahang, PHG), 07 (Pulau Pinang, PNG), 08 (Perak, PRK), 09 (Perlis, PLS), 10 (Selangor, SGR), 11 (Terengganu, TRG), 12 (Sabah, SBH), 13 (Sarawak, SWK), 14 (Wilayah Persekutuan Kuala Lumpur, KUL), 15 (Wilayah Persekutuan Labuan, LBN), 16 (Wilayah Persekutuan Putrajaya, PJY)</td>
-<td>en_US, <strong>ms_MY</strong>, th</td>
+<td>en_US, kn, <strong>ms_MY</strong>, th</td>
 <td></td>
 </tr>
 <tr>
@@ -2014,7 +2014,7 @@ code when available. The following financial markets are available:
 <td>Bursa Malaysia</td>
 <td>XKLS</td>
 <td>Bursa Malaysia (MYX) market holidays</td>
-<td>en_US, <strong>ms_MY</strong>, th</td>
+<td>en_US, kn, <strong>ms_MY</strong>, th</td>
 <td></td>
 </tr>
 <tr>

@@ -192,7 +192,7 @@ class Malaysia(
         "Wilayah Persekutuan Putrajaya": "16",
         "PJY": "16",
     }
-    supported_languages = ("en_US", "ms_MY", "th")
+    supported_languages = ("en_US", "kn", "ms_MY", "th")
 
     def __init__(self, *args, islamic_show_estimated: bool = True, **kwargs):
         """
