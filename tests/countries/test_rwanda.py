@@ -25,33 +25,33 @@ class TestRwanda(CommonCountryTests, TestCase):
     def test_new_years_day(self):
         name = "Ubunani"
         self.assertHolidayName(name, (f"{year}-01-01" for year in self.full_range))
-        dt = (
+        obs_dts = (
             "2022-01-03",
             "2023-01-03",
         )
-        self.assertHolidayName(f"{name} (yizihijwe)", dt)
-        self.assertNoNonObservedHoliday(dt)
+        self.assertHolidayName(f"{name} (yizihijwe)", obs_dts)
+        self.assertNoNonObservedHoliday(obs_dts)
 
     def test_day_after_new_years_day(self):
         name = "Umunsi ukurikira Ubunani"
         self.assertHolidayName(name, (f"{year}-01-02" for year in range(2016, self.end_year)))
         self.assertNoHolidayName(name, range(self.start_year, 2016))
-        dt = (
+        obs_dts = (
             "2021-01-04",
             "2027-01-04",
         )
-        self.assertHolidayName(f"{name} (yizihijwe)", dt)
-        self.assertNoNonObservedHoliday(dt)
+        self.assertHolidayName(f"{name} (yizihijwe)", obs_dts)
+        self.assertNoNonObservedHoliday(obs_dts)
 
     def test_national_heroes_day(self):
         name = "Umunsi w'Intwari"
         self.assertHolidayName(name, (f"{year}-02-01" for year in self.full_range))
-        dt = (
+        obs_dts = (
             "2020-02-03",
             "2025-02-03",
         )
-        self.assertHolidayName(f"{name} (yizihijwe)", dt)
-        self.assertNoNonObservedHoliday(dt)
+        self.assertHolidayName(f"{name} (yizihijwe)", obs_dts)
+        self.assertNoNonObservedHoliday(obs_dts)
 
     def test_genocide_memorial_day(self):
         self.assertHolidayName(
@@ -89,32 +89,32 @@ class TestRwanda(CommonCountryTests, TestCase):
     def test_labor_day(self):
         name = "Umunsi Mukuru w'Umurimo"
         self.assertHolidayName(name, (f"{year}-05-01" for year in self.full_range))
-        dt = (
+        obs_dts = (
             "2021-05-03",
             "2022-05-03",
         )
-        self.assertHolidayName(f"{name} (yizihijwe)", dt)
+        self.assertHolidayName(f"{name} (yizihijwe)", obs_dts)
 
     def test_independence_day(self):
         name = "Umunsi w'Ubwigenge"
         self.assertHolidayName(name, (f"{year}-07-01" for year in self.full_range))
-        dt = (
+        obs_dts = (
             "2017-07-03",
             "2018-07-02",
             "2023-07-03",
         )
-        self.assertHolidayName(f"{name} (yizihijwe)", dt)
-        self.assertNoNonObservedHoliday(dt)
+        self.assertHolidayName(f"{name} (yizihijwe)", obs_dts)
+        self.assertNoNonObservedHoliday(obs_dts)
 
     def test_liberation_day(self):
         name = "Umunsi wo Kwibohora"
         self.assertHolidayName(name, (f"{year}-07-04" for year in self.full_range))
-        dt = (
+        obs_dts = (
             "2020-07-06",
             "2021-07-05",
         )
-        self.assertHolidayName(f"{name} (yizihijwe)", dt)
-        self.assertNoNonObservedHoliday(dt)
+        self.assertHolidayName(f"{name} (yizihijwe)", obs_dts)
+        self.assertNoNonObservedHoliday(obs_dts)
 
     def test_umuganura_day(self):
         name = "Umunsi w'Umuganura"
@@ -133,32 +133,32 @@ class TestRwanda(CommonCountryTests, TestCase):
     def test_assumption_day(self):
         name = "Ijyanwa mu Ijuru rya Bikiramariya"
         self.assertHolidayName(name, (f"{year}-08-15" for year in self.full_range))
-        dt = (
+        obs_dts = (
             "2020-08-17",
             "2021-08-16",
         )
-        self.assertHolidayName(f"{name} (yizihijwe)", dt)
-        self.assertNoNonObservedHoliday(dt)
+        self.assertHolidayName(f"{name} (yizihijwe)", obs_dts)
+        self.assertNoNonObservedHoliday(obs_dts)
 
     def test_christmas_day(self):
         name = "Noheli"
         self.assertHolidayName(name, (f"{year}-12-25" for year in self.full_range))
-        dt = (
+        obs_dts = (
             "2021-12-27",
             "2022-12-27",
         )
-        self.assertHolidayName(f"{name} (yizihijwe)", dt)
-        self.assertNoNonObservedHoliday(dt)
+        self.assertHolidayName(f"{name} (yizihijwe)", obs_dts)
+        self.assertNoNonObservedHoliday(obs_dts)
 
     def test_boxing_day(self):
         name = "Umunsi ukurikira Noheli"
         self.assertHolidayName(name, (f"{year}-12-26" for year in self.full_range))
-        dt = (
+        obs_dts = (
             "2020-12-28",
             "2026-12-28",
         )
-        self.assertHolidayName(f"{name} (yizihijwe)", dt)
-        self.assertNoNonObservedHoliday(dt)
+        self.assertHolidayName(f"{name} (yizihijwe)", obs_dts)
+        self.assertNoNonObservedHoliday(obs_dts)
 
     def test_eid_al_fitr(self):
         name = "Eid El Fitr"
