@@ -131,24 +131,24 @@ class TestMontserrat(CommonCountryTests, TestCase):
         self.assertNoNonObservedHoliday(obs_dts)
 
     def test_day_of_prayer_and_thanksgiving(self):
-        first_name = "National Day of Prayer and Thanksgiving"
+        name_2021 = "National Day of Prayer and Thanksgiving"
         self.assertHolidayName(
-            first_name,
+            name_2021,
             "2021-07-21",
             "2022-07-20",
             "2023-07-12",
         )
         self.assertNoHolidayName(
-            first_name, range(self.start_year, 2021), range(2024, self.end_year)
+            name_2021, range(self.start_year, 2021), range(2024, self.end_year)
         )
-        second_name = "Day of Prayer and Thanksgiving"
+        name_2024 = "Day of Prayer and Thanksgiving"
         self.assertHolidayName(
-            second_name,
+            name_2024,
             "2024-07-10",
             "2025-07-09",
         )
-        self.assertHolidayName(second_name, range(2024, self.end_year))
-        self.assertNoHolidayName(second_name, range(self.start_year, 2024))
+        self.assertHolidayName(name_2024, range(2024, self.end_year))
+        self.assertNoHolidayName(name_2024, range(self.start_year, 2024))
 
     def test_emancipation_day(self):
         name = "Emancipation Day"
