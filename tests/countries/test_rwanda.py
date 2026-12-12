@@ -20,13 +20,11 @@ from tests.common import CommonCountryTests
 class TestRwanda(CommonCountryTests, TestCase):
     @classmethod
     def setUpClass(cls):
-        years = range(2012, 2050)
-        super().setUpClass(Rwanda, years=years, years_non_observed=years)
-        cls.no_estimated_holidays = Rwanda(years=years, islamic_show_estimated=False)
+        super().setUpClass(Rwanda)
 
     def test_new_years_day(self):
         name = "Ubunani"
-        self.assertHolidayName(name, (f"{year}-01-01" for year in range(2012, 2050)))
+        self.assertHolidayName(name, (f"{year}-01-01" for year in self.full_range))
         dt = (
             "2022-01-03",
             "2023-01-03",
@@ -36,8 +34,8 @@ class TestRwanda(CommonCountryTests, TestCase):
 
     def test_day_after_new_years_day(self):
         name = "Umunsi ukurikira Ubunani"
-        self.assertHolidayName(name, (f"{year}-01-02" for year in range(2016, 2050)))
-        self.assertNoHolidayName(name, range(2012, 2016))
+        self.assertHolidayName(name, (f"{year}-01-02" for year in range(2016, self.end_year)))
+        self.assertNoHolidayName(name, range(self.start_year, 2016))
         dt = (
             "2021-01-04",
             "2027-01-04",
@@ -47,7 +45,7 @@ class TestRwanda(CommonCountryTests, TestCase):
 
     def test_national_heroes_day(self):
         name = "Umunsi w'Intwari"
-        self.assertHolidayName(name, (f"{year}-02-01" for year in range(2012, 2050)))
+        self.assertHolidayName(name, (f"{year}-02-01" for year in self.full_range))
         dt = (
             "2020-02-03",
             "2025-02-03",
@@ -58,7 +56,7 @@ class TestRwanda(CommonCountryTests, TestCase):
     def test_genocide_memorial_day(self):
         self.assertHolidayName(
             "Umunsi wo Kwibuka Jenoside yakorewe Abatutsi mu 1994",
-            (f"{year}-04-07" for year in range(2012, 2050)),
+            (f"{year}-04-07" for year in self.full_range),
         )
 
     def test_good_friday(self):
@@ -72,7 +70,7 @@ class TestRwanda(CommonCountryTests, TestCase):
             "2024-03-29",
             "2025-04-18",
         )
-        self.assertHolidayName(name, range(2012, 2050))
+        self.assertHolidayName(name, self.full_range)
 
     def test_easter_monday(self):
         name = "Ku wa mbere wa Pasika"
@@ -85,12 +83,12 @@ class TestRwanda(CommonCountryTests, TestCase):
             "2024-04-01",
             "2025-04-21",
         )
-        self.assertHolidayName(name, range(2017, 2050))
-        self.assertNoHolidayName(name, range(2012, 2017))
+        self.assertHolidayName(name, range(2017, self.end_year))
+        self.assertNoHolidayName(name, range(self.start_year, 2017))
 
     def test_labor_day(self):
         name = "Umunsi Mukuru w'Umurimo"
-        self.assertHolidayName(name, (f"{year}-05-01" for year in range(2012, 2050)))
+        self.assertHolidayName(name, (f"{year}-05-01" for year in self.full_range))
         dt = (
             "2021-05-03",
             "2022-05-03",
@@ -99,7 +97,7 @@ class TestRwanda(CommonCountryTests, TestCase):
 
     def test_independence_day(self):
         name = "Umunsi w'Ubwigenge"
-        self.assertHolidayName(name, (f"{year}-07-01" for year in range(2012, 2050)))
+        self.assertHolidayName(name, (f"{year}-07-01" for year in self.full_range))
         dt = (
             "2017-07-03",
             "2018-07-02",
@@ -110,7 +108,7 @@ class TestRwanda(CommonCountryTests, TestCase):
 
     def test_liberation_day(self):
         name = "Umunsi wo Kwibohora"
-        self.assertHolidayName(name, (f"{year}-07-04" for year in range(2012, 2050)))
+        self.assertHolidayName(name, (f"{year}-07-04" for year in self.full_range))
         dt = (
             "2020-07-06",
             "2021-07-05",
@@ -129,12 +127,12 @@ class TestRwanda(CommonCountryTests, TestCase):
             "2024-08-02",
             "2025-08-01",
         )
-        self.assertHolidayName(name, range(2015, 2050))
-        self.assertNoHolidayName(name, range(2012, 2015))
+        self.assertHolidayName(name, range(2015, self.end_year))
+        self.assertNoHolidayName(name, range(self.start_year, 2015))
 
     def test_assumption_day(self):
         name = "Ijyanwa mu Ijuru rya Bikiramariya"
-        self.assertHolidayName(name, (f"{year}-08-15" for year in range(2012, 2050)))
+        self.assertHolidayName(name, (f"{year}-08-15" for year in self.full_range))
         dt = (
             "2020-08-17",
             "2021-08-16",
@@ -144,7 +142,7 @@ class TestRwanda(CommonCountryTests, TestCase):
 
     def test_christmas_day(self):
         name = "Noheli"
-        self.assertHolidayName(name, (f"{year}-12-25" for year in range(2012, 2050)))
+        self.assertHolidayName(name, (f"{year}-12-25" for year in self.full_range))
         dt = (
             "2021-12-27",
             "2022-12-27",
@@ -154,7 +152,7 @@ class TestRwanda(CommonCountryTests, TestCase):
 
     def test_boxing_day(self):
         name = "Umunsi ukurikira Noheli"
-        self.assertHolidayName(name, (f"{year}-12-26" for year in range(2012, 2050)))
+        self.assertHolidayName(name, (f"{year}-12-26" for year in self.full_range))
         dt = (
             "2020-12-28",
             "2026-12-28",
@@ -173,7 +171,7 @@ class TestRwanda(CommonCountryTests, TestCase):
             "2024-04-10",
             "2025-03-31",
         )
-        self.assertHolidayName(name, self.no_estimated_holidays, range(2012, 2050))
+        self.assertIslamicNoEstimatedHolidayName(name, self.full_range)
 
     def test_eid_al_adha(self):
         name = "Eid al-Adha"
@@ -186,8 +184,8 @@ class TestRwanda(CommonCountryTests, TestCase):
             "2024-06-16",
             "2025-06-06",
         )
-        self.assertHolidayName(name, self.no_estimated_holidays, range(2015, 2050))
-        self.assertNoHolidayName(name, self.no_estimated_holidays, range(2012, 2015))
+        self.assertIslamicNoEstimatedHolidayName(name, range(2015, self.end_year))
+        self.assertNoIslamicNoEstimatedHolidayName(name, range(self.start_year, 2015))
 
     def test_l10n_default(self):
         self.assertLocalizedHolidays(
