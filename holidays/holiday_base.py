@@ -44,6 +44,8 @@ from holidays.calendars.gregorian import (
 from holidays.constants import HOLIDAY_NAME_DELIMITER, PUBLIC, DEFAULT_START_YEAR, DEFAULT_END_YEAR
 from holidays.helpers import _normalize_arguments, _normalize_tuple
 
+_DEFAULT_NOT_GIVEN = object()
+
 CategoryArg = str | Iterable[str]
 DateArg = date | tuple[int, int] | tuple[int, int, int]
 DateLike = date | datetime | str | float | int
@@ -1204,7 +1206,7 @@ class HolidayBase(dict[date, str]):
         dt = self.__keytransform__(key)
         return dt in self.weekend_workdays if self._is_weekend(dt) else dt not in self
 
-    def pop(self, key: DateLike, default: str | Any = None) -> str | Any:
+    def pop(self, key: DateLike, default: str | Any = _DEFAULT_NOT_GIVEN) -> str | Any:
         """Remove a holiday for a given date and return its name.
 
         If the specified date is a holiday, it will be removed, and its name will
@@ -1221,7 +1223,7 @@ class HolidayBase(dict[date, str]):
                 * `str` of any format recognized by `dateutil.parser.parse()`
 
             default:
-                The default value to return if no match is found.
+                The default value to return if no match is found, including `None`.
 
         Returns:
             The name of the removed holiday if the date was a holiday, otherwise
@@ -1230,7 +1232,7 @@ class HolidayBase(dict[date, str]):
         Raises:
             KeyError: if date is not a holiday and default is not given.
         """
-        if default is None:
+        if default is _DEFAULT_NOT_GIVEN:
             return dict.pop(self, self.__keytransform__(key))
 
         return dict.pop(self, self.__keytransform__(key), default)
