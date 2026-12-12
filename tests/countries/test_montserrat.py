@@ -65,6 +65,7 @@ class TestMontserrat(CommonCountryTests, TestCase):
         name = "Good Friday"
         self.assertHolidayName(
             name,
+            "2021-04-02",
             "2022-04-15",
             "2023-04-07",
             "2024-03-29",
@@ -76,6 +77,7 @@ class TestMontserrat(CommonCountryTests, TestCase):
         name = "Easter Monday"
         self.assertHolidayName(
             name,
+            "2021-04-05",
             "2022-04-18",
             "2023-04-10",
             "2024-04-01",
@@ -87,6 +89,7 @@ class TestMontserrat(CommonCountryTests, TestCase):
         name = "Labour Day"
         self.assertHolidayName(
             name,
+            "2021-05-03",
             "2022-05-02",
             "2023-05-01",
             "2024-05-06",
@@ -121,6 +124,7 @@ class TestMontserrat(CommonCountryTests, TestCase):
         name = "Whit Monday"
         self.assertHolidayName(
             name,
+            "2021-05-24",
             "2022-06-06",
             "2023-05-29",
             "2024-05-20",
@@ -154,6 +158,7 @@ class TestMontserrat(CommonCountryTests, TestCase):
         name = "Emancipation Day"
         self.assertHolidayName(
             name,
+            "2021-08-02",
             "2022-08-01",
             "2023-08-07",
             "2024-08-05",
