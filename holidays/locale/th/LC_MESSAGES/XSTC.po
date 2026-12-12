@@ -29,4 +29,4 @@ msgstr ""
 
 #. Technical Halt Trading Suspension.
 msgid "Tạm ngừng giao dịch do sự cố kỹ thuật"
-msgstr "การระงับการซื้อขายเนื่องจากปัญหาทางเทคนิค"
+msgstr "หยุดการซื้อขายเนื่องจากระบบขัดข้อง"

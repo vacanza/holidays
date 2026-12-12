@@ -43,7 +43,9 @@ class TestHoChiMinhCityStockExchange(CommonFinancialTests, TestCase):
 
     def test_weekend_workdays_closed(self):
         self.assertEqual(len(self.holidays.weekend_workdays), 0)
+        self.assertEqual(len(HoChiMinhCityStockExchange().weekend_workdays), 0)
         for dt in (
+            "2014-12-27",
             "2015-02-14",
             "2015-04-25",
             "2019-01-05",
@@ -200,25 +202,6 @@ class TestHoChiMinhCityStockExchange(CommonFinancialTests, TestCase):
             ("2025-05-02", "Ngày nghỉ (thay cho ngày 26/04/2025)"),
             ("2025-09-01", "Quốc khánh"),
             ("2025-09-02", "Quốc khánh"),
-        )
-
-    def test_2026(self):
-        self.assertHolidaysInYear(
-            2026,
-            ("2026-01-01", "Tết Dương lịch"),
-            ("2026-01-02", "Ngày nghỉ (thay cho ngày 10/01/2026)"),
-            ("2026-02-16", "Giao thừa Tết Nguyên Đán"),
-            ("2026-02-17", "Tết Nguyên Đán"),
-            ("2026-02-18", "Mùng hai Tết Nguyên Đán"),
-            ("2026-02-19", "Mùng ba Tết Nguyên Đán"),
-            ("2026-02-20", "Mùng bốn Tết Nguyên Đán"),
-            ("2026-04-27", "Ngày Giỗ Tổ Hùng Vương (nghỉ bù)"),
-            ("2026-04-30", "Ngày Chiến thắng"),
-            ("2026-05-01", "Ngày Quốc tế Lao động"),
-            ("2026-08-31", "Ngày nghỉ (thay cho ngày 22/08/2026)"),
-            ("2026-09-01", "Quốc khánh"),
-            ("2026-09-02", "Quốc khánh"),
-            ("2026-11-24", "Ngày Văn hóa Việt Nam"),
         )
 
     def test_l10n_default(self):

@@ -44,6 +44,8 @@ class HoChiMinhCityStockExchange(Vietnam):
     def __init__(self, *args, **kwargs):
         StaticHolidays.__init__(self, HoChiMinhCityStockExchangeStaticHolidays)
         super().__init__(*args, **kwargs)
+        # Also clear the make-up workdays preloaded before any year is populated.
+        self.weekend_workdays.clear()
 
     def _populate_common_holidays(self):
         super()._populate_common_holidays()
