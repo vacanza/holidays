@@ -63,6 +63,13 @@ class TestCountryHolidays(TestCase):
         with self.assertRaises(NotImplementedError):
             country_holidays("XXXX")
 
+    def test_country_constructor_attribute_error_propagates(self):
+        with (
+            mock.patch.object(holidays, "US", side_effect=AttributeError("internal failure")),
+            self.assertRaisesRegex(AttributeError, "internal failure"),
+        ):
+            country_holidays("US")
+
     def test_invalid_country_subdivision_raises_not_implemented(self):
         with self.assertRaises(NotImplementedError):
             country_holidays("US", subdiv="XXXX")
@@ -130,6 +137,13 @@ class TestFinancialHolidays(TestCase):
     def test_invalid_market_raises_not_implemented(self):
         with self.assertRaises(NotImplementedError):
             financial_holidays("XXXX")
+
+    def test_market_constructor_attribute_error_propagates(self):
+        with (
+            mock.patch.object(holidays, "XNYS", side_effect=AttributeError("internal failure")),
+            self.assertRaisesRegex(AttributeError, "internal failure"),
+        ):
+            financial_holidays("XNYS")
 
     def test_invalid_market_subdivision_raises_not_implemented(self):
         with self.assertRaises(NotImplementedError):

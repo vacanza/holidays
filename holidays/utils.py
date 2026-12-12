@@ -121,22 +121,23 @@ def country_holidays(
 
     try:
         entity = getattr(holidays, country)
-        if options and (unknown_options := options.keys() - entity.get_supported_options().keys()):
-            raise ValueError(f"Option is not supported: {', '.join(sorted(unknown_options))}.")
-
-        return entity(
-            years=years,
-            subdiv=subdiv,
-            expand=expand,
-            observed=observed,
-            prov=prov,
-            state=state,
-            language=language,
-            categories=categories,
-            **options,
-        )
     except AttributeError:
         raise NotImplementedError(f"Country {country} not available")
+
+    if options and (unknown_options := options.keys() - entity.get_supported_options().keys()):
+        raise ValueError(f"Option is not supported: {', '.join(sorted(unknown_options))}.")
+
+    return entity(
+        years=years,
+        subdiv=subdiv,
+        expand=expand,
+        observed=observed,
+        prov=prov,
+        state=state,
+        language=language,
+        categories=categories,
+        **options,
+    )
 
 
 def financial_holidays(
@@ -219,20 +220,21 @@ def financial_holidays(
 
     try:
         entity = getattr(holidays, market)
-        if options and (unknown_options := options.keys() - entity.get_supported_options().keys()):
-            raise ValueError(f"Option is not supported: {', '.join(sorted(unknown_options))}.")
-
-        return entity(
-            years=years,
-            subdiv=subdiv,
-            expand=expand,
-            observed=observed,
-            language=language,
-            categories=categories,
-            **options,
-        )
     except AttributeError:
         raise NotImplementedError(f"Financial market {market} not available")
+
+    if options and (unknown_options := options.keys() - entity.get_supported_options().keys()):
+        raise ValueError(f"Option is not supported: {', '.join(sorted(unknown_options))}.")
+
+    return entity(
+        years=years,
+        subdiv=subdiv,
+        expand=expand,
+        observed=observed,
+        language=language,
+        categories=categories,
+        **options,
+    )
 
 
 def CountryHoliday(  # noqa: N802
