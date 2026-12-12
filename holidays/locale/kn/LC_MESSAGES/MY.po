@@ -18,7 +18,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2024-10-01 15:58+0700\n"
 "PO-Revision-Date: 2026-09-08 23:06+0300\n"
-"Last-Translator: ~Jhellico <jhellico@gmail.com>\n"
+"Last-Translator: Minal Padala <minalpadala8789@gmail.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: kn\n"
 "MIME-Version: 1.0\n"
@@ -164,9 +164,8 @@ msgid "Hari Raya Puasa (Hari Ketiga)"
 msgstr "ಈದ್ ಅಲ್-ಫಿತ್ರ್ (ಮೂರನೇ ದಿನ)"
 
 #. Birthday of the Sultan of Negeri Sembilan.
-msgid "Hari Keputeraan Yang di-Pertuan Besar Negeri Sembilan"
-msgstr "ನೆಗೇರಿ ಸೆಂಬಿಲನ್ ಸುಲ್ತಾನರ ಜನ್ಮದಿನ"
-
+msgid "Birthday of Yang di-Pertuan Besar of Negeri Sembilan"
+msgstr "Yang di-Pertuan Besar Negeri Sembilan ಅವರ ಜನ್ಮದಿನ"
 #. The Sultan of Pahang Hol.
 msgid "Hari Hol Sultan Pahang"
 msgstr "ಪಹಾಂಗ್ ಸುಲ್ತಾನರ ಹೋಲ್ ದಿನ"
