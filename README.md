@@ -650,7 +650,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Eritrea</td>
 <td>ER</td>
 <td></td>
-<td>ar, en_US, <strong>ti</strong></td>
+<td>ar, en_US, <strong>ti</strong>, ur_PK</td>
 <td>GOVERNMENT</td>
 </tr>
 <tr>
