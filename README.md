@@ -1112,7 +1112,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Maldives</td>
 <td>MV</td>
 <td></td>
-<td><strong>dv</strong>, en_US, kn</td>
+<td><strong>dv</strong>, en_US, kn, ur_PK</td>
 <td></td>
 </tr>
 <tr>
