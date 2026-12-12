@@ -523,6 +523,16 @@ class TestGetList(TestCase):
 
 
 class TestGetNamed(TestCase):
+    def test_get_named_lists_dates_once_when_several_names_match(self):
+        calendar = HolidayBase(expand=False)
+        later, earlier = date(2026, 12, 31), date(2026, 1, 1)
+        calendar[later] = "Winter bank holiday"
+        calendar[later] = "Winter school holiday"
+        calendar[earlier] = "Winter holiday"
+
+        self.assertEqual(calendar.get_named("winter", lookup="istartswith"), [later, earlier])
+        self.assertEqual(calendar.get_named("holiday", lookup="contains"), [later, earlier])
+
     def test_contains(self):
         hb = CountryStub1(years=2022)
         for name in ("New", "Year"):
