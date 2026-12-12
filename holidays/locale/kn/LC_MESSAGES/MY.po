@@ -164,8 +164,8 @@ msgid "Hari Raya Puasa (Hari Ketiga)"
 msgstr "ಈದ್ ಅಲ್-ಫಿತ್ರ್ (ಮೂರನೇ ದಿನ)"
 
 #. Birthday of the Sultan of Negeri Sembilan.
-msgid "Birthday of Yang di-Pertuan Besar of Negeri Sembilan"
-msgstr "Yang di-Pertuan Besar Negeri Sembilan ಅವರ ಜನ್ಮದಿನ"
+msgid "Hari Keputeraan Yang di-Pertuan Besar Negeri Sembilan"
+msgstr "ಯಾಂಗ್ ಡಿ-ಪೆರ್ತುವಾನ್ ಬೆಸಾರ್ ನೆಗೇರಿ ಸೆಂಬಿಲಾನ್ ಅವರ ಜನ್ಮದಿನ"
 #. The Sultan of Pahang Hol.
 msgid "Hari Hol Sultan Pahang"
 msgstr "ಪಹಾಂಗ್ ಸುಲ್ತಾನರ ಹೋಲ್ ದಿನ"

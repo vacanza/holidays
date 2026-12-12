@@ -643,7 +643,7 @@ class TestMalaysia(CommonCountryTests, TestCase):
             else:
                 self.assertNoHolidayName(name, holidays)
 
-    def test_declaration_malacca_as_historical_ci(self):
+    def test_declaration_malacca_as_historical_city(self):
         name = "Hari Perisytiharan Melaka Sebagai Bandaraya Bersejarah"
         self.assertNoHolidayName(name)
         for subdiv, holidays in self.subdiv_holidays.items():
