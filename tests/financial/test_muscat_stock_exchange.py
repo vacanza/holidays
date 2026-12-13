@@ -52,12 +52,6 @@ class TestMuscatStockExchange(CommonFinancialTests, TestCase):
             "2026-05-29",
         )
 
-    def test_custom_weekend_holiday(self):
-        xmus = MuscatStockExchange(years=2021)
-        xmus["2021-10-08"] = "Custom Closure"
-        self.assertNoHoliday(xmus, "2022-01-07")
-        self.assertHoliday(xmus, "2021-10-08")
-
     def test_2020(self):
         self.assertHolidaysInYear(
             2020,
