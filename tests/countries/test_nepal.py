@@ -20,10 +20,8 @@ from tests.common import CommonCountryTests
 class TestNepal(CommonCountryTests, TestCase):
     @classmethod
     def setUpClass(cls):
-        years = range(2010, 2050)
-        super().setUpClass(Nepal, years=years)
-        cls.no_estimated_holidays = Nepal(years=years, islamic_show_estimated=False)
-        cls.workday_holidays = Nepal(categories=WORKDAY, years=years)
+        super().setUpClass(Nepal)
+        cls.workday_holidays = Nepal(categories=WORKDAY, years=cls.full_range)
 
     def test_special_holidays(self):
         name_day_of_national_mourning = "राष्ट्रिय शोक दिवस"
@@ -45,8 +43,8 @@ class TestNepal(CommonCountryTests, TestCase):
 
     def test_prithvi_jayanti(self):
         name = "पृथ्वी जयन्ती"
-        self.assertHolidayName(name, (f"{year}-01-11" for year in range(2023, 2050)))
-        self.assertNoHolidayName(name, range(2010, 2023))
+        self.assertHolidayName(name, (f"{year}-01-11" for year in range(2023, self.end_year)))
+        self.assertNoHolidayName(name, range(self.start_year, 2023))
 
     def test_martyrs_day(self):
         name = "शहीद दिवस"
@@ -58,14 +56,16 @@ class TestNepal(CommonCountryTests, TestCase):
             "2025-01-29",
         )
         self.assertHolidayName(name, dt)
-        self.assertHolidayName(name, range(2010, 2019), range(2021, 2034))
-        self.assertNoHolidayName(name, range(2019, 2021), range(2034, 2050))
+        self.assertHolidayName(name, range(self.start_year, 2019), range(2021, 2034))
+        self.assertNoHolidayName(name, range(2019, 2021), range(2034, self.end_year))
         dt = (
             "2019-01-30",
             "2020-01-30",
         )
         self.assertHolidayName(name, self.workday_holidays, dt)
-        self.assertNoHolidayName(name, self.workday_holidays, range(2010, 2019), range(2021, 2050))
+        self.assertNoHolidayName(
+            name, self.workday_holidays, range(self.start_year, 2019), range(2021, self.end_year)
+        )
 
     def test_national_democracy_day(self):
         name = "राष्ट्रिय प्रजातन्त्र दिवस"
@@ -77,18 +77,20 @@ class TestNepal(CommonCountryTests, TestCase):
             "2025-02-19",
         )
         self.assertHolidayName(name, dt)
-        self.assertHolidayName(name, range(2010, 2019), range(2021, 2034))
-        self.assertNoHolidayName(name, range(2019, 2021), range(2034, 2050))
+        self.assertHolidayName(name, range(self.start_year, 2019), range(2021, 2034))
+        self.assertNoHolidayName(name, range(2019, 2021), range(2034, self.end_year))
         dt = (
             "2019-02-19",
             "2020-02-19",
         )
         self.assertHolidayName(name, self.workday_holidays, dt)
-        self.assertNoHolidayName(name, self.workday_holidays, range(2010, 2019), range(2021, 2050))
+        self.assertNoHolidayName(
+            name, self.workday_holidays, range(self.start_year, 2019), range(2021, self.end_year)
+        )
 
     def test_womens_day(self):
         self.assertHolidayName(
-            "अन्तर्राष्ट्रिय महिला दिवस", (f"{year}-03-08" for year in range(2010, 2050))
+            "अन्तर्राष्ट्रिय महिला दिवस", (f"{year}-03-08" for year in self.full_range)
         )
 
     def test_nepali_new_year(self):
@@ -103,11 +105,11 @@ class TestNepal(CommonCountryTests, TestCase):
             "2025-04-14",
         )
         self.assertHolidayName(name, dt)
-        self.assertHolidayName(name, range(2010, 2036))
+        self.assertHolidayName(name, range(self.start_year, 2036))
 
     def test_labor_day(self):
         self.assertHolidayName(
-            "अन्तर्राष्ट्रिय श्रम दिवस", (f"{year}-05-01" for year in range(2010, 2050))
+            "अन्तर्राष्ट्रिय श्रम दिवस", (f"{year}-05-01" for year in self.full_range)
         )
 
     def test_republic_day(self):
@@ -120,14 +122,16 @@ class TestNepal(CommonCountryTests, TestCase):
             "2025-05-28",
         )
         self.assertHolidayName(name, dt)
-        self.assertHolidayName(name, range(2010, 2019), range(2021, 2033))
-        self.assertNoHolidayName(name, range(2019, 2021), range(2033, 2050))
+        self.assertHolidayName(name, range(self.start_year, 2019), range(2021, 2033))
+        self.assertNoHolidayName(name, range(2019, 2021), range(2033, self.end_year))
         dt = (
             "2019-05-29",
             "2020-05-28",
         )
         self.assertHolidayName(name, self.workday_holidays, dt)
-        self.assertNoHolidayName(name, self.workday_holidays, range(2010, 2019), range(2021, 2050))
+        self.assertNoHolidayName(
+            name, self.workday_holidays, range(self.start_year, 2019), range(2021, self.end_year)
+        )
 
     def test_constitution_day(self):
         name = "संविधान दिवस"
@@ -144,7 +148,7 @@ class TestNepal(CommonCountryTests, TestCase):
         self.assertHolidayName(name, range(2016, 2033))
 
     def test_christmas_day(self):
-        self.assertHolidayName("क्रिसमसको दिन", (f"{year}-12-25" for year in range(2010, 2050)))
+        self.assertHolidayName("क्रिसमसको दिन", (f"{year}-12-25" for year in self.full_range))
 
     def test_maghe_sankranti(self):
         name = "माघे संक्रान्ति"
@@ -158,7 +162,7 @@ class TestNepal(CommonCountryTests, TestCase):
             "2025-01-14",
         )
         self.assertHolidayName(name, dt)
-        self.assertHolidayName(name, range(2010, 2036))
+        self.assertHolidayName(name, range(self.start_year, 2036))
 
     def test_sonam_lhochhar(self):
         name = "सोनम ल्होछार"
@@ -172,7 +176,7 @@ class TestNepal(CommonCountryTests, TestCase):
             "2025-01-30",
         )
         self.assertHolidayName(name, dt)
-        self.assertHolidayName(name, range(2010, 2036))
+        self.assertHolidayName(name, range(self.start_year, 2036))
 
     def test_gyalpo_lhosar(self):
         name = "ग्याल्पो ल्होसार"
@@ -186,7 +190,7 @@ class TestNepal(CommonCountryTests, TestCase):
             "2025-02-28",
         )
         self.assertHolidayName(name, dt)
-        self.assertHolidayName(name, range(2010, 2036))
+        self.assertHolidayName(name, range(self.start_year, 2036))
 
     def test_maha_shivaratri(self):
         name = "महाशिवरात्रि"
@@ -200,7 +204,7 @@ class TestNepal(CommonCountryTests, TestCase):
             "2025-02-26",
         )
         self.assertHolidayName(name, dt)
-        self.assertHolidayName(name, range(2010, 2036))
+        self.assertHolidayName(name, range(self.start_year, 2036))
 
     def test_holi_hilly(self):
         name = "फागुपूर्णिमा"
@@ -214,7 +218,7 @@ class TestNepal(CommonCountryTests, TestCase):
             "2025-03-13",
         )
         self.assertHolidayName(name, dt)
-        self.assertHolidayName(name, range(2010, 2036))
+        self.assertHolidayName(name, range(self.start_year, 2036))
 
     def test_holi_terai(self):
         name = "फागुपूर्णिमा (तराई)"
@@ -228,7 +232,7 @@ class TestNepal(CommonCountryTests, TestCase):
             "2025-03-14",
         )
         self.assertHolidayName(name, dt)
-        self.assertHolidayName(name, range(2010, 2036))
+        self.assertHolidayName(name, range(self.start_year, 2036))
 
     def test_ram_navami(self):
         name = "राम नवमी"
@@ -240,14 +244,16 @@ class TestNepal(CommonCountryTests, TestCase):
             "2025-04-06",
         )
         self.assertHolidayName(name, dt)
-        self.assertHolidayName(name, range(2010, 2019), range(2021, 2036))
+        self.assertHolidayName(name, range(self.start_year, 2019), range(2021, 2036))
         self.assertNoHolidayName(name, range(2019, 2021))
         dt = (
             "2019-04-13",
             "2020-04-02",
         )
         self.assertHolidayName(name, self.workday_holidays, dt)
-        self.assertNoHolidayName(name, self.workday_holidays, range(2010, 2019), range(2021, 2050))
+        self.assertNoHolidayName(
+            name, self.workday_holidays, range(self.start_year, 2019), range(2021, self.end_year)
+        )
 
     def test_buddha_jayanti(self):
         name = "बुद्ध जयन्ती"
@@ -261,7 +267,7 @@ class TestNepal(CommonCountryTests, TestCase):
             "2025-05-12",
         )
         self.assertHolidayName(name, dt)
-        self.assertHolidayName(name, range(2010, 2036))
+        self.assertHolidayName(name, range(self.start_year, 2036))
 
     def test_janai_poornima(self):
         name = "जनै पूर्णिमा"
@@ -273,14 +279,16 @@ class TestNepal(CommonCountryTests, TestCase):
             "2025-08-09",
         )
         self.assertHolidayName(name, dt)
-        self.assertHolidayName(name, range(2010, 2019), range(2021, 2036))
+        self.assertHolidayName(name, range(self.start_year, 2019), range(2021, 2036))
         self.assertNoHolidayName(name, range(2019, 2021))
         dt = (
             "2019-08-15",
             "2020-08-03",
         )
         self.assertHolidayName(name, self.workday_holidays, dt)
-        self.assertNoHolidayName(name, self.workday_holidays, range(2010, 2019), range(2021, 2050))
+        self.assertNoHolidayName(
+            name, self.workday_holidays, range(self.start_year, 2019), range(2021, self.end_year)
+        )
 
     def test_janmashtami(self):
         name = "श्रीकृष्ण जन्माष्टमी"
@@ -292,14 +300,16 @@ class TestNepal(CommonCountryTests, TestCase):
             "2025-08-16",
         )
         self.assertHolidayName(name, dt)
-        self.assertHolidayName(name, range(2010, 2019), range(2021, 2036))
+        self.assertHolidayName(name, range(self.start_year, 2019), range(2021, 2036))
         self.assertNoHolidayName(name, range(2019, 2021))
         dt = (
             "2019-08-24",
             "2020-08-12",
         )
         self.assertHolidayName(name, self.workday_holidays, dt)
-        self.assertNoHolidayName(name, self.workday_holidays, range(2010, 2019), range(2021, 2050))
+        self.assertNoHolidayName(
+            name, self.workday_holidays, range(self.start_year, 2019), range(2021, self.end_year)
+        )
 
     def test_ghatasthapana(self):
         name = "घटस्थापना"
@@ -311,14 +321,16 @@ class TestNepal(CommonCountryTests, TestCase):
             "2025-09-22",
         )
         self.assertHolidayName(name, dt)
-        self.assertHolidayName(name, range(2010, 2019), range(2021, 2036))
+        self.assertHolidayName(name, range(self.start_year, 2019), range(2021, 2036))
         self.assertNoHolidayName(name, range(2019, 2021))
         dt = (
             "2019-09-29",
             "2020-10-17",
         )
         self.assertHolidayName(name, self.workday_holidays, dt)
-        self.assertNoHolidayName(name, self.workday_holidays, range(2010, 2019), range(2021, 2050))
+        self.assertNoHolidayName(
+            name, self.workday_holidays, range(self.start_year, 2019), range(2021, self.end_year)
+        )
 
     def test_fulpati(self):
         name = "फुलपाती"
@@ -332,7 +344,7 @@ class TestNepal(CommonCountryTests, TestCase):
             "2025-09-29",
         )
         self.assertHolidayName(name, dt)
-        self.assertHolidayName(name, range(2010, 2036))
+        self.assertHolidayName(name, range(self.start_year, 2036))
 
     def test_maha_ashtami(self):
         name = "महा अष्टमी"
@@ -346,7 +358,7 @@ class TestNepal(CommonCountryTests, TestCase):
             "2025-09-30",
         )
         self.assertHolidayName(name, dt)
-        self.assertHolidayName(name, range(2010, 2036))
+        self.assertHolidayName(name, range(self.start_year, 2036))
 
     def test_maha_navami(self):
         name = "महा नवमी"
@@ -360,7 +372,7 @@ class TestNepal(CommonCountryTests, TestCase):
             "2025-10-01",
         )
         self.assertHolidayName(name, dt)
-        self.assertHolidayName(name, range(2010, 2036))
+        self.assertHolidayName(name, range(self.start_year, 2036))
 
     def test_vijayadashami(self):
         name = "विजया दशमी"
@@ -374,7 +386,7 @@ class TestNepal(CommonCountryTests, TestCase):
             "2025-10-02",
         )
         self.assertHolidayName(name, dt)
-        self.assertHolidayName(name, range(2010, 2036))
+        self.assertHolidayName(name, range(self.start_year, 2036))
 
     def test_ekadashi(self):
         name = "एकादशी (दशैं)"
@@ -388,7 +400,7 @@ class TestNepal(CommonCountryTests, TestCase):
             "2025-10-03",
         )
         self.assertHolidayName(name, dt)
-        self.assertHolidayName(name, range(2010, 2036))
+        self.assertHolidayName(name, range(self.start_year, 2036))
 
     def test_duwadashi(self):
         name = "दुवादशी (दशैं)"
@@ -400,14 +412,16 @@ class TestNepal(CommonCountryTests, TestCase):
             "2025-10-04",
         )
         self.assertHolidayName(name, dt)
-        self.assertHolidayName(name, range(2010, 2019), range(2021, 2036))
+        self.assertHolidayName(name, range(self.start_year, 2019), range(2021, 2036))
         self.assertNoHolidayName(name, range(2019, 2021))
         dt = (
             "2019-10-10",
             "2020-10-28",
         )
         self.assertHolidayName(name, self.workday_holidays, dt)
-        self.assertNoHolidayName(name, self.workday_holidays, range(2010, 2019), range(2021, 2050))
+        self.assertNoHolidayName(
+            name, self.workday_holidays, range(self.start_year, 2019), range(2021, self.end_year)
+        )
 
     def test_laxmi_pooja(self):
         name = "लक्ष्मीपूजा"
@@ -421,7 +435,7 @@ class TestNepal(CommonCountryTests, TestCase):
             "2025-10-20",
         )
         self.assertHolidayName(name, dt)
-        self.assertHolidayName(name, range(2010, 2036))
+        self.assertHolidayName(name, range(self.start_year, 2036))
 
     def test_gai_tihar(self):
         name = "गाई तिहार"
@@ -435,7 +449,7 @@ class TestNepal(CommonCountryTests, TestCase):
             "2025-10-21",
         )
         self.assertHolidayName(name, dt)
-        self.assertHolidayName(name, range(2010, 2036))
+        self.assertHolidayName(name, range(self.start_year, 2036))
 
     def test_gobardhan_pooja(self):
         name = "गोवर्धन पूजा"
@@ -449,7 +463,7 @@ class TestNepal(CommonCountryTests, TestCase):
             "2025-10-22",
         )
         self.assertHolidayName(name, dt)
-        self.assertHolidayName(name, range(2010, 2036))
+        self.assertHolidayName(name, range(self.start_year, 2036))
 
     def test_mha_pooja(self):
         name = "म्ह पूजा"
@@ -463,7 +477,7 @@ class TestNepal(CommonCountryTests, TestCase):
             "2025-10-22",
         )
         self.assertHolidayName(name, dt)
-        self.assertHolidayName(name, range(2010, 2036))
+        self.assertHolidayName(name, range(self.start_year, 2036))
 
     def test_bhai_tika(self):
         name = "भाइटीका"
@@ -477,7 +491,7 @@ class TestNepal(CommonCountryTests, TestCase):
             "2025-10-23",
         )
         self.assertHolidayName(name, dt)
-        self.assertHolidayName(name, range(2010, 2036))
+        self.assertHolidayName(name, range(self.start_year, 2036))
 
     def test_chhath_parwa(self):
         name = "छठ पर्व"
@@ -491,7 +505,7 @@ class TestNepal(CommonCountryTests, TestCase):
             "2025-10-27",
         )
         self.assertHolidayName(name, dt)
-        self.assertHolidayName(name, range(2010, 2036))
+        self.assertHolidayName(name, range(self.start_year, 2036))
 
     def test_tamu_lhochhar(self):
         name = "तमु ल्हाेसार"
@@ -505,7 +519,7 @@ class TestNepal(CommonCountryTests, TestCase):
             "2025-12-30",
         )
         self.assertHolidayName(name, dt)
-        self.assertHolidayName(name, range(2010, 2033))
+        self.assertHolidayName(name, range(self.start_year, 2033))
 
     def test_eid_al_fitr(self):
         name = "ईद (ईद उल फित्र)"
@@ -520,7 +534,7 @@ class TestNepal(CommonCountryTests, TestCase):
             "2026-03-21",
         )
         self.assertHolidayName(name, dt)
-        self.assertHolidayName(name, self.no_estimated_holidays, range(2010, 2050))
+        self.assertIslamicNoEstimatedHolidayName(name, self.full_range)
 
     def test_eid_al_adha(self):
         name = "बकर ईद (ईद उल अजहा)"
@@ -535,7 +549,7 @@ class TestNepal(CommonCountryTests, TestCase):
             "2026-05-28",
         )
         self.assertHolidayName(name, dt)
-        self.assertHolidayName(name, self.no_estimated_holidays, range(2010, 2050))
+        self.assertIslamicNoEstimatedHolidayName(name, self.full_range)
 
     def test_2025(self):
         self.assertHolidaysInYear(
