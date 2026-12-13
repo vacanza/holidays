@@ -203,6 +203,7 @@ class UnitedArabEmiratesStaticHolidays:
         * 2026:
             * <https://web.archive.org/web/20260325003514/https://mohre.gov.ae/en/media-center/news/23/2/2026/eid-al-fitr-holiday-announced-for-private-sector>
             * <https://web.archive.org/web/20261023180027/https://en.aletihad.ae/news/uae/4665235/fahr-announces-may-25-29-eid-al-adha-holiday-for-federal-ent>
+            * <https://web.archive.org/web/20261213181127/https://www.fahr.gov.ae/en/news/federal-government-holiday-for-the-uaes-55th-eid-al-etihad-to-run-from-2-to-4-december-2026/>
 
     Cross-Checked With:
         * <https://web.archive.org/web/20250429081729/https://www.timeanddate.com/holidays/united-arab-emirates/2021?hol=134217729>
@@ -222,8 +223,12 @@ class UnitedArabEmiratesStaticHolidays:
         ),
         # National Day.
         2023: (DEC, 4, tr("اليوم الوطني")),
-        # Eid al-Adha Holiday.
-        2026: (MAY, 25, tr("عطلة عيد الأضحى")),
+        2026: (
+            # Eid al-Adha Holiday.
+            (MAY, 25, tr("عطلة عيد الأضحى")),
+            # National Day.
+            (DEC, 4, tr("اليوم الوطني")),
+        ),
     }
     special_optional_holidays = {
         # Pope Francis' Visit Day.
