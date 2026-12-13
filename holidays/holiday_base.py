@@ -22,7 +22,7 @@ from datetime import UTC, date, datetime, timedelta
 from functools import cached_property
 from gettext import gettext, translation
 from pathlib import Path
-from typing import Any, Literal, cast
+from typing import Any, Literal, Self, cast
 
 from dateutil.parser import parse
 
@@ -370,13 +370,25 @@ class HolidayBase(dict[date, str]):
 
         return dict.__contains__(cast("dict[Any, Any]", self), self.__keytransform__(key))
 
-    def __copy__(self):
+    def __copy__(self) -> Self:
         obj = self.__class__.__new__(self.__class__)
         obj.__dict__.update(
             (name, value.copy() if isinstance(value, set) else value)
             for name, value in self.__dict__.items()
         )
         obj.__dict__["weekend"] = self.weekend.copy()
+        dict.update(obj, self)
+
+        return obj
+
+    def __deepcopy__(self, memo: dict[int, Any]) -> Self:
+        obj = self.__class__.__new__(self.__class__)
+        memo[id(self)] = obj
+        obj.__dict__.update(
+            (name, value if name == "tr" else copy.deepcopy(value, memo))
+            for name, value in self.__dict__.items()
+        )
+        obj.__dict__["weekend"] = copy.deepcopy(self.weekend, memo)
         dict.update(obj, self)
 
         return obj
@@ -1463,7 +1475,7 @@ class HolidaySum(HolidayBase):
         # supported_languages is used for iCalExporter language check as well.
         self.supported_languages = (h1_language,) if h1_language else ()
 
-    def __copy__(self):
+    def __copy__(self) -> Self:
         obj = super().__copy__()
         obj.__dict__["holidays"] = [h.copy() for h in self.holidays]
         for name in ("country", "market", "subdiv"):
