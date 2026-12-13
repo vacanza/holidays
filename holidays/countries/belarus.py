@@ -150,6 +150,7 @@ class BelarusStaticHolidays:
         * [2024](https://web.archive.org/web/20241005054448/https://belarusbank.by/en/financial-institutions/11151)
         * [2025](https://web.archive.org/web/20241210150222/https://belarusbank.by/en/financial-institutions/11160)
         * [2026](https://web.archive.org/web/20251230174418/https://belarusbank.by/en/financial-institutions/11163)
+        * [2027](https://etalonline.by/document/?regnum=C22600499)
     """
 
     # Substituted date format.
@@ -301,4 +302,5 @@ class BelarusStaticHolidays:
             (DEC, 26, DEC, 20),
         ),
         2026: (APR, 20, APR, 25),
+        2027: (MAY, 10, MAY, 8),
     }
