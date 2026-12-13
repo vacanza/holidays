@@ -34,6 +34,7 @@ if TYPE_CHECKING:  # Static analysis only. Runtime names are loaded lazily below
     from holidays.financial.borsa_istanbul import BorsaIstanbul, XIST, BIST
     from holidays.financial.brasil_bolsa_balcao import BrasilBolsaBalcao, BVMF, B3
     from holidays.financial.budapest_stock_exchange import BudapestStockExchange, XBUD, BET
+    from holidays.financial.bursa_malaysia import BursaMalaysia, XKLS, MYX
     from holidays.financial.chicago_mercantile_exchange import ChicagoMercantileExchange, XCME, CME
     from holidays.financial.dubai_financial_market import DubaiFinancialMarket, XDFM, DFM
     from holidays.financial.euronext import (
@@ -57,11 +58,14 @@ if TYPE_CHECKING:  # Static analysis only. Runtime names are loaded lazily below
     from holidays.financial.japan_exchange import JapanExchange, XJPX, JPX, TSE, OSE
     from holidays.financial.johannesburg_stock_exchange import JohannesburgStockExchange, JSE, XJSE
     from holidays.financial.korea_exchange import KoreaExchange, KRX, XKRX
+    from holidays.financial.ljubljana_stock_exchange import LjubljanaStockExchange, XLJU, LJSE
     from holidays.financial.london_stock_exchange import LondonStockExchange, XLON, LSE
     from holidays.financial.nasdaq import NASDAQ, XNAS
     from holidays.financial.nasdaq_copenhagen import NasdaqCopenhagen, XCSE
     from holidays.financial.nasdaq_helsinki import NasdaqHelsinki, XHEL
+    from holidays.financial.nasdaq_iceland import NasdaqIceland, XICE
     from holidays.financial.nasdaq_stockholm import NasdaqStockholm, XSTO
+    from holidays.financial.nasdaq_tallinn import NasdaqTallinn, XTAL
     from holidays.financial.national_stock_exchange_of_india import (
         NationalStockExchangeOfIndia,
         XNSE,

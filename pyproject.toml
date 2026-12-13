@@ -59,9 +59,8 @@ docs = [
   "markdown-include>=0.8.1,<1",
   "mkdocs-gen-files>=0.6,<1",
   "mkdocs-literate-nav>=0.6.2,<1",
+  "mkdocs-ng>=1.12,<2",
   "mkdocstrings-python>=2.0.1,<3",
-  "properdocs>=1.6.6,<2",
-  "properdocs-theme-readthedocs>=1.6.5,<2",
 ]
 build = [
   "polib>=1.2,<2",
@@ -70,7 +69,7 @@ ci = [
   "cyclonedx-bom>=7.3,<9",
   "pre-commit>=4.5,<5",
   "pre-commit-uv>=4.3,<5",
-  "uv==0.13.7",
+  "uv==0.13.9",
 ]
 tests = [
   "coverage>=7.12,<8",

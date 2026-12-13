@@ -67,7 +67,7 @@ FILES_REPLACE_MAPPING = {
 
 
 def gfm_to_mkdocs(text: str) -> str:
-    """Convert GitHub Flavored Markdown notes to ProperDocs admonitions."""
+    """Convert GitHub Flavored Markdown notes to MkDocs NG admonitions."""
     lines = text.splitlines()
     out = []
     i = 0
