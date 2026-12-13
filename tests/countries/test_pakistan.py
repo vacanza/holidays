@@ -19,7 +19,9 @@ from tests.common import CommonCountryTests
 class TestPakistan(CommonCountryTests, TestCase):
     @classmethod
     def setUpClass(cls):
-        super().setUpClass(Pakistan)
+        years = range(1948, 2050)
+        super().setUpClass(Pakistan, years=years)
+        cls.no_estimated_holidays = Pakistan(years=years, islamic_show_estimated=False)
 
     def test_special_holidays(self):
         self.assertHolidayName(
@@ -72,40 +74,36 @@ class TestPakistan(CommonCountryTests, TestCase):
 
     def test_kashmir_day(self):
         name = "Kashmir Solidarity Day"
-        self.assertHolidayName(name, (f"{year}-02-05" for year in range(1990, self.end_year)))
-        self.assertNoHolidayName(name, range(self.start_year, 1990))
+        self.assertHolidayName(name, (f"{year}-02-05" for year in range(1990, 2050)))
+        self.assertNoHolidayName(name, range(1948, 1990))
 
     def test_pakistan_day(self):
         name = "Pakistan Day"
-        self.assertHolidayName(name, (f"{year}-03-23" for year in range(1956, self.end_year)))
-        self.assertNoHolidayName(name, range(self.start_year, 1956))
+        self.assertHolidayName(name, (f"{year}-03-23" for year in range(1956, 2050)))
+        self.assertNoHolidayName(name, range(1948, 1956))
 
-    def test_labour_day(self):
+    def test_labor_day(self):
         name = "Labour Day"
-        self.assertHolidayName(name, (f"{year}-05-01" for year in range(1972, self.end_year)))
-        self.assertNoHolidayName(name, range(self.start_year, 1972))
+        self.assertHolidayName(name, (f"{year}-05-01" for year in range(1972, 2050)))
+        self.assertNoHolidayName(name, range(1948, 1972))
 
     def test_youm_e_takbeer(self):
         name = "Youm-e-Takbeer"
-        self.assertHolidayName(name, (f"{year}-05-28" for year in range(2024, self.end_year)))
-        self.assertNoHolidayName(name, range(self.start_year, 2024))
+        self.assertHolidayName(name, (f"{year}-05-28" for year in range(2024, 2050)))
+        self.assertNoHolidayName(name, range(1948, 2024))
 
     def test_independence_day(self):
-        self.assertHolidayName("Independence Day", (f"{year}-08-14" for year in self.full_range))
+        self.assertHolidayName("Independence Day", (f"{year}-08-14" for year in range(1948, 2050)))
 
     def test_iqbal_day(self):
         name = "Iqbal Day"
         self.assertHolidayName(
-            name,
-            (
-                f"{year}-11-09"
-                for year in (*range(self.start_year, 2015), *range(2022, self.end_year))
-            ),
+            name, (f"{year}-11-09" for year in (*range(1948, 2015), *range(2022, 2050)))
         )
         self.assertNoHolidayName(name, range(2015, 2022))
 
     def test_quaid_e_azam_day(self):
-        self.assertHolidayName("Quaid-e-Azam Day", (f"{year}-12-25" for year in self.full_range))
+        self.assertHolidayName("Quaid-e-Azam Day", (f"{year}-12-25" for year in range(1948, 2050)))
 
     def test_eid_ul_fitr(self):
         name = "Eid-ul-Fitr"
@@ -142,7 +140,7 @@ class TestPakistan(CommonCountryTests, TestCase):
             "2026-03-21",
         )
         self.assertNoHolidayName(name, "2026-03-22", "2026-03-23")
-        self.assertIslamicNoEstimatedHolidayName(name, self.full_range)
+        self.assertHolidayName(name, self.no_estimated_holidays, range(1948, 2050))
 
     def test_eid_ul_adha(self):
         name = "Eid-ul-Adha"
@@ -175,7 +173,7 @@ class TestPakistan(CommonCountryTests, TestCase):
             "2026-05-28",
         )
         self.assertNoHoliday("2021-07-23", "2026-05-29")
-        self.assertIslamicNoEstimatedHolidayName(name, self.full_range)
+        self.assertHolidayName(name, self.no_estimated_holidays, range(1948, 2050))
 
     def test_eid_milad_un_nabi(self):
         name = "Eid Milad-un-Nabi"
@@ -189,7 +187,7 @@ class TestPakistan(CommonCountryTests, TestCase):
             "2025-09-06",
             "2026-08-26",
         )
-        self.assertIslamicNoEstimatedHolidayName(name, self.full_range)
+        self.assertHolidayName(name, self.no_estimated_holidays, range(1948, 2050))
 
     def test_ashura(self):
         name = "Ashura"
@@ -210,7 +208,7 @@ class TestPakistan(CommonCountryTests, TestCase):
             "2026-06-25",
             "2026-06-26",
         )
-        self.assertIslamicNoEstimatedHolidayName(name, self.full_range)
+        self.assertHolidayName(name, self.no_estimated_holidays, range(1948, 2050))
 
     def test_2002(self):
         self.assertHolidaysInYear(
