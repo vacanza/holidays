@@ -839,7 +839,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Guyana</td>
 <td>GY</td>
 <td></td>
-<td><strong>en_GY</strong>, en_US, hi</td>
+<td><strong>en_GY</strong>, en_US, hi, kn</td>
 <td></td>
 </tr>
 <tr>
