@@ -29,4 +29,4 @@ msgstr ""
 
 #. Market Closure.
 msgid "إغلاق السوق"
-msgstr "വിപണി അടച്ചിടൽ"
+msgstr "ഓഹരി വിപണി അടച്ചിടൽ"

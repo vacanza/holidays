@@ -52,6 +52,12 @@ class TestMuscatStockExchange(CommonFinancialTests, TestCase):
             "2026-05-29",
         )
 
+    def test_custom_weekend_holiday(self):
+        xmus = MuscatStockExchange(years=2021)
+        xmus["2021-10-08"] = "Custom Closure"
+        self.assertNoHoliday(xmus, "2022-01-07")
+        self.assertHoliday(xmus, "2021-10-08")
+
     def test_2020(self):
         self.assertHolidaysInYear(
             2020,
@@ -219,8 +225,8 @@ class TestMuscatStockExchange(CommonFinancialTests, TestCase):
             ("2021-07-21", "ബലിപെരുന്നാൾ"),
             ("2021-07-22", "ബലിപെരുന്നാൾ"),
             ("2021-08-10", "ഇസ്‌ലാമിക പുതുവർഷം"),
-            ("2021-10-03", "വിപണി അടച്ചിടൽ"),
-            ("2021-10-04", "വിപണി അടച്ചിടൽ"),
+            ("2021-10-03", "ഓഹരി വിപണി അടച്ചിടൽ"),
+            ("2021-10-04", "ഓഹരി വിപണി അടച്ചിടൽ"),
             ("2021-10-19", "നബിദിനം"),
             ("2021-11-28", "ദേശീയ ദിനം"),
             ("2021-11-29", "ദേശീയ ദിനം"),
