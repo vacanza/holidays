@@ -2158,6 +2158,13 @@ code when available. The following financial markets are available:
 <td></td>
 </tr>
 <tr>
+<td>Nasdaq Riga</td>
+<td>XRIS</td>
+<td>Nasdaq Riga market holidays</td>
+<td>en_US, <strong>lv</strong>, ru, uk</td>
+<td></td>
+</tr>
+<tr>
 <td>Nasdaq Stockholm</td>
 <td>XSTO</td>
 <td>Nasdaq Stockholm market holidays</td>

@@ -328,6 +328,7 @@ FINANCIAL: RegistryDict = {
     "nasdaq_copenhagen": ("NasdaqCopenhagen", "XCSE"),
     "nasdaq_helsinki": ("NasdaqHelsinki", "XHEL"),
     "nasdaq_iceland": ("NasdaqIceland", "XICE"),
+    "nasdaq_riga": ("NasdaqRiga", "XRIS"),
     "nasdaq_stockholm": ("NasdaqStockholm", "XSTO"),
     "nasdaq_tallinn": ("NasdaqTallinn", "XTAL"),
     "national_stock_exchange_of_india": ("NationalStockExchangeOfIndia", "XNSE", "NSE"),
