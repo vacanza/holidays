@@ -107,6 +107,8 @@ class TestMyanmar(CommonCountryTests, WorkingDayTests, TestCase):
         self.assertHolidayName(
             name,
             "2025-01-29",
+            "2026-02-17",
+            "2027-02-06",
         )
         self.assertHolidayName(name, range(2025, self.end_year))
         self.assertNoHolidayName(name, range(self.start_year, 2025))
