@@ -23,8 +23,6 @@ class Lesotho(HolidayBase, ChristianHolidays, InternationalHolidays, StaticHolid
         * <https://en.wikipedia.org/wiki/Public_holidays_in_Lesotho>
         * [Act No. 7 of 1995](https://web.archive.org/web/20220508094900/https://www.ilo.org/dyn/travail/docs/2093/Public%20Holidays%20Act%201995.pdf)
         * <https://web.archive.org/web/20250317192347/https://www.timeanddate.com/holidays/lesotho/>
-        * [2022 General Election Day](https://web.archive.org/web/20260610033247/https://www.gov.ls/download/7th-october-2022-is-a-public-holiday-home-affairs/)
-        * [2023 Local Government Election Day](https://web.archive.org/web/20260711020808/https://www.lena.gov.ls/local-govt-day-appointed-public-holiday/)
     """
 
     country = "LS"
@@ -92,6 +90,13 @@ class LSO(Lesotho):
 
 
 class LesothoStaticHolidays:
+    """Lesotho special holidays.
+
+    References:
+        * [2022 General Election Day](https://web.archive.org/web/20260610033247/https://www.gov.ls/download/7th-october-2022-is-a-public-holiday-home-affairs/)
+        * [2023 Local Government Election Day](https://web.archive.org/web/20260711020808/https://www.lena.gov.ls/local-govt-day-appointed-public-holiday/)
+    """
+
     special_public_holidays = {
         # Africa Day.
         2002: (MAY, 25, tr("Africa Day")),
