@@ -359,6 +359,30 @@ class TestIcalExporter(TestCase):
         # so a name with a semicolon gets split into two separate `VEVENT`s.
         self._assert_special_char_handling("Christmas; Celebration", "Celebration")
 
+    def test_text_line_breaks(self):
+        for line_break in ("\n", "\r", "\r\n"):
+            with self.subTest(line_break=repr(line_break)):
+                exporter = ICalExporter(
+                    MockHolidays()._add_custom_holiday(f"First{line_break}Second")
+                )
+                exporter.calendar_name = f"Calendar{line_break}Name"
+                output = exporter.generate()
+                self.assertIn("SUMMARY:First\\nSecond\r\n", output)
+                self.assertIn("X-WR-CALNAME:Calendar\\nName\r\n", output)
+                # The only physical line breaks must be iCalendar CRLF delimiters.
+                self.assertNotIn("\n", output.replace("\r\n", ""))
+                self.assertNotIn("\r", output.replace("\r\n", ""))
+
+    def test_text_semicolons_and_literal_escapes(self):
+        exporter = ICalExporter(
+            MockHolidays()._add_custom_holiday("First;Second\\nThird, Fourth:Part")
+        )
+        exporter.calendar_name = "Calendar;Name\\nLabel, Part:1"
+        output = exporter.generate()
+        self.assertIn("SUMMARY:First\\;Second\\\\nThird\\, Fourth:Part\r\n", output)
+        self.assertIn("X-WR-CALNAME:Calendar\\;Name\\\\nLabel\\, Part:1\r\n", output)
+        self.assertEqual(output.count("BEGIN:VEVENT\r\n"), 1)
+
     def test_localized_holiday_names(self):
         output = self.jp_exporter.generate()
 
