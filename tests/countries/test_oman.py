@@ -197,6 +197,23 @@ class TestOman(CommonCountryTests, TestCase):
         self.assertIslamicNoEstimatedHolidayNameCount(name, 6, 2006, 2007)
         self.assertIslamicNoEstimatedHolidayNameCount(name, 8, 1974, 2020, 2039)
 
+    def test_official_mourning(self):
+        name = "حداد رسمي"
+        self.assertHolidayName(
+            name,
+            "2020-01-12",
+            "2020-01-13",
+            "2020-01-14",
+            "2020-09-30",
+            "2020-10-01",
+            "2020-10-02",
+            "2023-12-16",
+            "2023-12-17",
+            "2023-12-18",
+        )
+        self.assertHolidayNameCount(name, 6, 2020)
+        self.assertHolidayNameCount(name, 3, 2023)
+
     def test_weekend(self):
         for dt in (
             "2013-04-25",  # THU.
@@ -267,6 +284,9 @@ class TestOman(CommonCountryTests, TestCase):
             ("2023-09-28", "مولد النبي"),
             ("2023-11-22", "يوم وطني"),
             ("2023-11-23", "يوم وطني"),
+            ("2023-12-16", "حداد رسمي"),
+            ("2023-12-17", "حداد رسمي"),
+            ("2023-12-18", "حداد رسمي"),
         )
 
     def test_l10n_en_us(self):
@@ -287,6 +307,9 @@ class TestOman(CommonCountryTests, TestCase):
             ("2023-09-28", "Prophet's Birthday"),
             ("2023-11-22", "National Day"),
             ("2023-11-23", "National Day"),
+            ("2023-12-16", "Official Mourning"),
+            ("2023-12-17", "Official Mourning"),
+            ("2023-12-18", "Official Mourning"),
         )
 
     def test_l10n_hi(self):
@@ -307,6 +330,9 @@ class TestOman(CommonCountryTests, TestCase):
             ("2023-09-28", "मिलाद-उन-नबी"),
             ("2023-11-22", "राष्ट्रीय दिवस"),
             ("2023-11-23", "राष्ट्रीय दिवस"),
+            ("2023-12-16", "राजकीय शोक"),
+            ("2023-12-17", "राजकीय शोक"),
+            ("2023-12-18", "राजकीय शोक"),
         )
 
     def test_l10n_kn(self):
@@ -327,6 +353,9 @@ class TestOman(CommonCountryTests, TestCase):
             ("2023-09-28", "ಈದ್ ಮಿಲಾದ್-ಉನ್-ನಬಿ"),
             ("2023-11-22", "ರಾಷ್ಟ್ರೀಯ ದಿನ"),
             ("2023-11-23", "ರಾಷ್ಟ್ರೀಯ ದಿನ"),
+            ("2023-12-16", "ಅಧಿಕೃತ ಶೋಕಾಚರಣೆ"),
+            ("2023-12-17", "ಅಧಿಕೃತ ಶೋಕಾಚರಣೆ"),
+            ("2023-12-18", "ಅಧಿಕೃತ ಶೋಕಾಚರಣೆ"),
         )
 
     def test_l10n_ml(self):
@@ -347,6 +376,9 @@ class TestOman(CommonCountryTests, TestCase):
             ("2023-09-28", "നബിദിനം"),
             ("2023-11-22", "ദേശീയ ദിനം"),
             ("2023-11-23", "ദേശീയ ദിനം"),
+            ("2023-12-16", "ഔദ്യോഗിക ദുഃഖാചരണം"),
+            ("2023-12-17", "ഔദ്യോഗിക ദുഃഖാചരണം"),
+            ("2023-12-18", "ഔദ്യോഗിക ദുഃഖാചരണം"),
         )
 
     def test_l10n_ur_pk(self):
@@ -367,4 +399,7 @@ class TestOman(CommonCountryTests, TestCase):
             ("2023-09-28", "عید میلاد النبی"),
             ("2023-11-22", "قومی دن"),
             ("2023-11-23", "قومی دن"),
+            ("2023-12-16", "سرکاری سوگ"),
+            ("2023-12-17", "سرکاری سوگ"),
+            ("2023-12-18", "سرکاری سوگ"),
         )

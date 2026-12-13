@@ -25,6 +25,7 @@ from holidays.calendars.gregorian import (
     SEP,
     OCT,
     NOV,
+    DEC,
     THU,
     FRI,
     SAT,
@@ -234,7 +235,9 @@ class OmanStaticHolidays:
 
     References:
         * 2020:
+            * [Official Mourning](https://web.archive.org/web/20261213122352/https://timesofoman.com/article/84029-government-issues-statement-on-official-mourning-in-oman-1)
             * [Eid al-Adha](https://web.archive.org/web/20261213104707/https://timesofoman.com/article/92636-hm-greets-people-on-eid-al-adha-extends-holidays-in-oman)
+            * [Official Mourning](https://web.archive.org/web/20261213122354/https://www.omanobserver.om/article/9679/1/as-per-royal-orders-of-hm-sultanate-declares-three-day-mourning)
         * 2021:
             * [Eid al-Adha](https://web.archive.org/web/20261213115717/https://www.omanobserver.om/article/1103690/oman/community/eid-al-adha-1442-ah-holiday-for-public-private-sectors-announced)
         * 2022:
@@ -242,6 +245,8 @@ class OmanStaticHolidays:
             * [Eid al-Adha](https://web.archive.org/web/20261213115732/https://www.omanobserver.om/article/1121576/oman/community/eid-al-adha-holiday-announced-in-oman)
         * 2024:
             * [Eid al-Adha](https://web.archive.org/web/20261213104749/https://timesofoman.com/article/146466-eid-al-adha-holidays-announced-in-oman-3)
+        * 2023:
+            * [Official Mourning](https://web.archive.org/web/20261213122352/https://timesofoman.com/article/139808-government-private-offices-to-remain-closed-during-mourning-period-for-kuwati-emir)
         * 2025:
             * [Eid al-Fitr](https://web.archive.org/web/20261213104811/https://timesofoman.com/article/156216-eid-holidays-announced-in-oman-5)
     """
@@ -252,16 +257,30 @@ class OmanStaticHolidays:
     # Eid al-Adha.
     eid_al_adha = tr("عيد الأضحى")
 
+    # Official Mourning.
+    official_mourning = tr("حداد رسمي")
+
     special_public_holidays = {
         2020: (
+            (JAN, 12, official_mourning),
+            (JAN, 13, official_mourning),
+            (JAN, 14, official_mourning),
             (AUG, 4, eid_al_adha),
             (AUG, 5, eid_al_adha),
             (AUG, 6, eid_al_adha),
+            (SEP, 30, official_mourning),
+            (OCT, 1, official_mourning),
+            (OCT, 2, official_mourning),
         ),
         2021: (JUL, 18, eid_al_adha),
         2022: (
             (MAY, 5, eid_al_fitr),
             (JUL, 12, eid_al_adha),
+        ),
+        2023: (
+            (DEC, 16, official_mourning),
+            (DEC, 17, official_mourning),
+            (DEC, 18, official_mourning),
         ),
         2024: (JUN, 20, eid_al_adha),
         2025: (APR, 3, eid_al_fitr),
