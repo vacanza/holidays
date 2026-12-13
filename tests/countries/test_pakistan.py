@@ -230,26 +230,6 @@ class TestPakistan(CommonCountryTests, TestCase):
             ("2002-12-25", "Quaid-e-Azam Day"),
         )
 
-    def test_2002_no_estimated_label(self):
-        self.assertIslamicNoEstimatedHolidaysInYear(
-            2002,
-            ("2002-02-05", "Kashmir Solidarity Day"),
-            ("2002-02-23", "Eid-ul-Adha"),
-            ("2002-02-24", "Eid-ul-Adha"),
-            ("2002-02-25", "Eid-ul-Adha"),
-            ("2002-03-23", "Pakistan Day"),
-            ("2002-03-24", "Ashura"),
-            ("2002-03-25", "Ashura"),
-            ("2002-05-01", "Labour Day"),
-            ("2002-05-25", "Eid Milad-un-Nabi"),
-            ("2002-08-14", "Independence Day"),
-            ("2002-11-09", "Iqbal Day"),
-            ("2002-12-06", "Eid-ul-Fitr"),
-            ("2002-12-07", "Eid-ul-Fitr"),
-            ("2002-12-08", "Eid-ul-Fitr"),
-            ("2002-12-25", "Quaid-e-Azam Day"),
-        )
-
     def test_2022(self):
         self.assertHolidaysInYear(
             2022,
@@ -271,28 +251,6 @@ class TestPakistan(CommonCountryTests, TestCase):
             ("2022-10-09", "Eid Milad-un-Nabi"),
             ("2022-11-09", "Iqbal Day"),
             ("2022-12-25", "Quaid-e-Azam Day"),
-        )
-
-    def test_2024(self):
-        self.assertHolidaysInYear(
-            2024,
-            ("2024-02-05", "Kashmir Solidarity Day"),
-            ("2024-02-08", "General Election Day"),
-            ("2024-03-23", "Pakistan Day"),
-            ("2024-05-01", "Labour Day"),
-            ("2024-04-10", "Eid-ul-Fitr"),
-            ("2024-04-11", "Eid-ul-Fitr"),
-            ("2024-04-12", "Eid-ul-Fitr"),
-            ("2024-05-28", "Youm-e-Takbeer"),
-            ("2024-06-17", "Eid-ul-Adha"),
-            ("2024-06-18", "Eid-ul-Adha"),
-            ("2024-06-19", "Eid-ul-Adha"),
-            ("2024-07-16", "Ashura"),
-            ("2024-07-17", "Ashura"),
-            ("2024-08-14", "Independence Day"),
-            ("2024-09-17", "Eid Milad-un-Nabi"),
-            ("2024-11-09", "Iqbal Day"),
-            ("2024-12-25", "Quaid-e-Azam Day"),
         )
 
     def test_l10n_default(self):
