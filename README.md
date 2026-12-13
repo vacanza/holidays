@@ -2109,6 +2109,13 @@ code when available. The following financial markets are available:
 <td>HALF_DAY</td>
 </tr>
 <tr>
+<td>Muscat Stock Exchange</td>
+<td>XMUS</td>
+<td>Muscat Stock Exchange (MSX) holidays</td>
+<td><strong>ar</strong>, en_US, hi, kn, ml, ur_PK</td>
+<td></td>
+</tr>
+<tr>
 <td>NASDAQ</td>
 <td>XNAS</td>
 <td>National Association of Securities Dealers Automated Quotations (NASDAQ) holidays</td>
