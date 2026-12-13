@@ -29,7 +29,7 @@ msgstr ""
 
 #. Market Closure.
 msgid "إغلاق السوق"
-msgstr "ഓഹരി വിപണി അവധി"
+msgstr "ഓഹരി വിപണിയുടെ അടച്ചിടൽ"
 
 #. National Day.
 msgid "اليوم الوطني"
