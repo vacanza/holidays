@@ -12,7 +12,6 @@
 
 from unittest import TestCase
 
-from holidays.constants import CATHOLIC, HEBREW, ISLAMIC, ORTHODOX, WORKDAY
 from holidays.countries.montenegro import Montenegro
 from tests.common import CommonCountryTests
 
@@ -20,167 +19,142 @@ from tests.common import CommonCountryTests
 class TestMontenegro(CommonCountryTests, TestCase):
     @classmethod
     def setUpClass(cls):
-        years = range(2007, 2050)
-        super().setUpClass(Montenegro, years=years, years_non_observed=years)
-        cls.catholic_holidays = Montenegro(categories=CATHOLIC, years=years)
-        cls.hebrew_holidays = Montenegro(categories=HEBREW, years=years)
-        cls.islamic_holidays = Montenegro(categories=ISLAMIC, years=years)
-        cls.orthodox_holidays = Montenegro(categories=ORTHODOX, years=years)
+        super().setUpClass(Montenegro)
+
+    def test_special_holidays(self):
+        self.assertHolidayName("Njegošev dan", "2024-11-14")
 
     def test_new_years_day(self):
         name = "Nova godina"
         self.assertHolidayName(
             name,
-            (f"{year}-01-01" for year in range(2007, 2050)),
-            (f"{year}-01-02" for year in range(2007, 2050)),
+            (f"{year}-01-01" for year in self.full_range),
+            (f"{year}-01-02" for year in self.full_range),
         )
-        dt = (
+        obs_dts = (
             "2011-01-03",
             "2012-01-03",
             "2017-01-03",
             "2022-01-03",
             "2023-01-03",
         )
-        self.assertHolidayName(f"{name} (neradni dan)", dt)
-        self.assertNoNonObservedHoliday(dt)
+        self.assertHolidayName(f"{name} (neradni dan)", obs_dts)
+        self.assertNoNonObservedHoliday(obs_dts)
 
     def test_labor_day(self):
         name = "Praznik rada"
         self.assertHolidayName(
             name,
-            (f"{year}-05-01" for year in range(2007, 2050)),
-            (f"{year}-05-02" for year in range(2007, 2050)),
+            (f"{year}-05-01" for year in self.full_range),
+            (f"{year}-05-02" for year in self.full_range),
         )
-        dt = (
+        obs_dts = (
             "2010-05-03",
             "2011-05-03",
             "2016-05-03",
             "2021-05-03",
             "2022-05-03",
         )
-        self.assertHolidayName(f"{name} (neradni dan)", dt)
-        self.assertNoNonObservedHoliday(dt)
+        self.assertHolidayName(f"{name} (neradni dan)", obs_dts)
+        self.assertNoNonObservedHoliday(obs_dts)
 
     def test_independence_day(self):
         name = "Dan nezavisnosti"
         self.assertHolidayName(
             name,
-            (f"{year}-05-21" for year in range(2007, 2050)),
-            (f"{year}-05-22" for year in range(2007, 2050)),
+            (f"{year}-05-21" for year in self.full_range),
+            (f"{year}-05-22" for year in self.full_range),
         )
-        dt = (
+        obs_dts = (
             "2011-05-23",
             "2016-05-23",
             "2017-05-23",
             "2022-05-23",
             "2023-05-23",
         )
-        self.assertHolidayName(f"{name} (neradni dan)", dt)
-        self.assertNoNonObservedHoliday(dt)
+        self.assertHolidayName(f"{name} (neradni dan)", obs_dts)
+        self.assertNoNonObservedHoliday(obs_dts)
 
     def test_statehood_day(self):
         name = "Dan državnosti"
         self.assertHolidayName(
             name,
-            (f"{year}-07-13" for year in range(2007, 2050)),
-            (f"{year}-07-14" for year in range(2007, 2050)),
+            (f"{year}-07-13" for year in self.full_range),
+            (f"{year}-07-14" for year in self.full_range),
         )
-        dt = (
+        obs_dts = (
             "2008-07-15",
             "2013-07-15",
             "2014-07-15",
             "2019-07-15",
             "2024-07-15",
         )
-        self.assertHolidayName(f"{name} (neradni dan)", dt)
-        self.assertNoNonObservedHoliday(dt)
+        self.assertHolidayName(f"{name} (neradni dan)", obs_dts)
+        self.assertNoNonObservedHoliday(obs_dts)
 
     def test_njegos_day(self):
         name = "Njegošev dan"
-        self.assertHolidayName(name, (f"{year}-11-13" for year in range(2022, 2050)))
-        self.assertNoHolidayName(name, range(2007, 2022))
-        dt = (
+        self.assertHolidayName(name, (f"{year}-11-13" for year in range(2022, self.end_year)))
+        self.assertNoHolidayName(name, range(self.start_year, 2022))
+        obs_dts = (
             "2022-11-14",
             "2033-11-14",
         )
-        self.assertHolidayName(f"{name} (neradni dan)", dt)
-        self.assertNoNonObservedHoliday(dt)
+        self.assertHolidayName(f"{name} (neradni dan)", obs_dts)
+        self.assertNoNonObservedHoliday(obs_dts)
 
     def test_good_friday_catholic(self):
         name = "Veliki petak"
         self.assertNoHolidayName(name)
-        dt = (
-            "2015-04-03",
-            "2016-03-25",
-            "2017-04-14",
-            "2018-03-30",
-            "2019-04-19",
+        self.assertCatholicHolidayName(
+            name,
             "2020-04-10",
             "2021-04-02",
             "2022-04-15",
             "2023-04-07",
             "2024-03-29",
+            "2025-04-18",
         )
-        self.assertHolidayName(name, self.catholic_holidays, dt)
-        self.assertHolidayName(name, self.catholic_holidays, range(2007, 2050))
+        self.assertCatholicHolidayName(name, self.full_range)
 
     def test_easter_monday_catholic(self):
         name = "Uskrs"
         self.assertNoHolidayName(name)
-        dt = (
-            "2015-04-06",
-            "2016-03-28",
-            "2017-04-17",
-            "2018-04-02",
-            "2019-04-22",
+        self.assertCatholicHolidayName(
+            name,
             "2020-04-13",
             "2021-04-05",
             "2022-04-18",
             "2023-04-10",
             "2024-04-01",
+            "2025-04-21",
         )
-        self.assertHolidayName(name, self.catholic_holidays, dt)
-        self.assertHolidayName(name, self.catholic_holidays, range(2007, 2050))
+        self.assertCatholicHolidayName(name, self.full_range)
 
     def test_all_saints_day_catholic(self):
         name = "Svi Sveti"
         self.assertNoHolidayName(name)
-        self.assertHolidayName(
-            name, self.catholic_holidays, (f"{year}-11-01" for year in range(2007, 2050))
-        )
+        self.assertCatholicHolidayName(name, (f"{year}-11-01" for year in self.full_range))
 
     def test_christmas_eve_catholic(self):
         name = "Badnji dan"
         self.assertNoHolidayName(name)
-        self.assertHolidayName(
-            name, self.catholic_holidays, (f"{year}-12-24" for year in range(2007, 2050))
-        )
+        self.assertCatholicHolidayName(name, (f"{year}-12-24" for year in self.full_range))
 
     def test_christmas_day_catholic(self):
         name = "Božić"
         self.assertNoHolidayName(name)
-        self.assertHolidayName(
+        self.assertCatholicHolidayName(
             name,
-            self.catholic_holidays,
-            (f"{year}-12-25" for year in range(2007, 2050)),
-            (f"{year}-12-26" for year in range(2007, 2050)),
+            (f"{year}-12-25" for year in self.full_range),
+            (f"{year}-12-26" for year in self.full_range),
         )
 
     def test_pesach(self):
         name = "Pasha"
         self.assertNoHolidayName(name)
-        dt = (
-            "2015-04-05",
-            "2015-04-04",
-            "2016-04-23",
-            "2016-04-24",
-            "2017-04-11",
-            "2024-04-24",
-            "2017-04-12",
-            "2018-03-31",
-            "2018-04-01",
-            "2019-04-20",
-            "2019-04-21",
+        self.assertHebrewHolidayName(
+            name,
             "2020-04-09",
             "2020-04-10",
             "2021-03-28",
@@ -190,24 +164,17 @@ class TestMontenegro(CommonCountryTests, TestCase):
             "2023-04-06",
             "2023-04-07",
             "2024-04-23",
+            "2024-04-24",
+            "2025-04-13",
+            "2025-04-14",
         )
-        self.assertHolidayName(name, self.hebrew_holidays, dt)
-        self.assertHolidayName(name, self.hebrew_holidays, range(2007, 2050))
+        self.assertHebrewHolidayName(name, self.full_range)
 
     def test_yom_kippur(self):
         name = "Jom Kipur"
         self.assertNoHolidayName(name)
-        dt = (
-            "2015-09-23",
-            "2015-09-24",
-            "2016-10-12",
-            "2016-10-13",
-            "2017-09-30",
-            "2017-10-01",
-            "2018-09-19",
-            "2018-09-20",
-            "2019-10-09",
-            "2019-10-10",
+        self.assertHebrewHolidayName(
+            name,
             "2020-09-28",
             "2020-09-29",
             "2021-09-16",
@@ -218,29 +185,16 @@ class TestMontenegro(CommonCountryTests, TestCase):
             "2023-09-26",
             "2024-10-12",
             "2024-10-13",
+            "2025-10-02",
+            "2025-10-03",
         )
-        self.assertHolidayName(name, self.hebrew_holidays, dt)
-        self.assertHolidayName(name, self.hebrew_holidays, range(2007, 2050))
+        self.assertHebrewHolidayName(name, self.full_range)
 
     def test_eid_al_fitr(self):
         name = "Ramazanski bajram"
         self.assertNoHolidayName(name)
-        dt = (
-            "2015-07-18",
-            "2015-07-19",
-            "2015-07-20",
-            "2016-07-07",
-            "2016-07-08",
-            "2016-07-09",
-            "2017-06-26",
-            "2017-06-27",
-            "2017-06-28",
-            "2018-06-15",
-            "2018-06-16",
-            "2018-06-17",
-            "2019-06-04",
-            "2019-06-05",
-            "2019-06-06",
+        self.assertIslamicHolidayName(
+            name,
             "2020-05-24",
             "2020-05-25",
             "2020-05-26",
@@ -257,27 +211,13 @@ class TestMontenegro(CommonCountryTests, TestCase):
             "2024-04-11",
             "2024-04-12",
         )
-        self.assertHolidayName(name, self.islamic_holidays, dt)
+        self.assertIslamicIslamicNoEstimatedHolidayName(name, self.full_range)
 
     def test_eid_al_adha(self):
         name = "Kurbanski bajram"
         self.assertNoHolidayName(name)
-        dt = (
-            "2015-09-24",
-            "2015-09-25",
-            "2015-09-26",
-            "2016-09-13",
-            "2016-09-14",
-            "2016-09-15",
-            "2017-09-02",
-            "2017-09-03",
-            "2017-09-04",
-            "2018-08-22",
-            "2018-08-23",
-            "2018-08-24",
-            "2019-08-11",
-            "2019-08-12",
-            "2019-08-13",
+        self.assertIslamicHolidayName(
+            name,
             "2020-07-31",
             "2020-08-01",
             "2020-08-02",
@@ -294,69 +234,57 @@ class TestMontenegro(CommonCountryTests, TestCase):
             "2024-06-17",
             "2024-06-18",
         )
-        self.assertHolidayName(name, self.islamic_holidays, dt)
+        self.assertIslamicIslamicNoEstimatedHolidayName(name, self.full_range)
 
     def test_good_friday_orthodox(self):
         name = "Veliki petak"
         self.assertNoHolidayName(name)
-        dt = (
-            "2015-04-10",
-            "2016-04-29",
-            "2017-04-14",
-            "2018-04-06",
-            "2019-04-26",
+        self.assertOrthodoxHolidayName(
+            name,
             "2020-04-17",
             "2021-04-30",
             "2022-04-22",
             "2023-04-14",
             "2024-05-03",
+            "2025-04-18",
         )
-        self.assertHolidayName(name, self.orthodox_holidays, dt)
-        self.assertHolidayName(name, self.orthodox_holidays, range(2007, 2050))
+        self.assertOrthodoxHolidayName(name, self.full_range)
 
     def test_easter_monday_orthodox(self):
         name = "Uskrs"
         self.assertNoHolidayName(name)
-        dt = (
-            "2015-04-13",
-            "2016-05-02",
-            "2017-04-17",
-            "2018-04-09",
-            "2019-04-29",
+        self.assertOrthodoxHolidayName(
+            name,
             "2020-04-20",
             "2021-05-03",
             "2022-04-25",
             "2023-04-17",
             "2024-05-06",
+            "2025-04-21",
         )
-        self.assertHolidayName(name, self.orthodox_holidays, dt)
-        self.assertHolidayName(name, self.orthodox_holidays, range(2007, 2050))
+        self.assertOrthodoxHolidayName(name, self.full_range)
 
     def test_christmas_eve_orthodox(self):
         name = "Badnji dan"
         self.assertNoHolidayName(name)
-        self.assertHolidayName(
-            name, self.orthodox_holidays, (f"{year}-01-06" for year in range(2007, 2050))
-        )
+        self.assertOrthodoxHolidayName(name, (f"{year}-01-06" for year in self.full_range))
 
     def test_christmas_day_orthodox(self):
         name = "Božić"
         self.assertNoHolidayName(name)
-        self.assertHolidayName(
+        self.assertOrthodoxHolidayName(
             name,
-            self.orthodox_holidays,
-            (f"{year}-01-07" for year in range(2007, 2050)),
-            (f"{year}-01-08" for year in range(2007, 2050)),
+            (f"{year}-01-07" for year in self.full_range),
+            (f"{year}-01-08" for year in self.full_range),
         )
 
     def test_ecological_state_day(self):
         name = "Dan Ekološke države"
         self.assertNoHolidayName(name)
-        workday_holidays = Montenegro(categories=WORKDAY, years=range(2007, 2050))
-        self.assertHolidayName(
-            name, workday_holidays, (f"{year}-09-20" for year in range(2022, 2050))
+        self.assertWorkdayHolidayName(
+            name, (f"{year}-09-20" for year in range(2022, self.end_year))
         )
-        self.assertNoHolidayName(name, workday_holidays, range(2007, 2022))
+        self.assertNoWorkdayHolidayName(name, range(self.start_year, 2022))
 
     def test_2022(self):
         self.assertHolidays(
