@@ -25,11 +25,11 @@ class TestOman(CommonCountryTests, TestCase):
         name = "اليوم الوطني لتولي السلطان"
         self.assertHolidayName(
             name,
-            (f"{year}-01-11" for year in (*range(2020, 2025), *range(2027, self.end_year))),
+            (f"{year}-01-11" for year in (2024, *range(2027, self.end_year))),
         )
-        self.assertHolidayName(name, "2025-01-12", "2026-01-15")
-        self.assertNoHoliday("2025-01-11", "2026-01-11")
-        self.assertNoHolidayName(name, range(self.start_year, 2020))
+        self.assertHolidayName(name, "2023-01-12", "2025-01-12", "2026-01-15")
+        self.assertNoHoliday("2023-01-11", "2025-01-11", "2026-01-11")
+        self.assertNoHolidayName(name, range(self.start_year, 2023))
 
     def test_renaissance_day(self):
         name = "يوم النهضة"
@@ -64,14 +64,15 @@ class TestOman(CommonCountryTests, TestCase):
         name = "رأس السنة الهجرية"
         self.assertIslamicNoEstimatedHolidayName(
             name,
-            "2020-08-21",
+            "2020-08-23",
             "2021-08-10",
-            "2022-07-30",
+            "2022-07-31",
             "2023-07-20",
             "2024-07-07",
             "2025-06-29",
             "2026-06-18",
         )
+        self.assertNoHolidayName(name, "2020-08-21", "2022-07-30")
         self.assertIslamicNoEstimatedHolidayName(name, self.full_range)
 
     def test_mawlid(self):
@@ -155,6 +156,7 @@ class TestOman(CommonCountryTests, TestCase):
             "2020-08-04",
             "2020-08-05",
             "2020-08-06",
+            "2021-07-18",
             "2021-07-19",
             "2021-07-20",
             "2021-07-21",
@@ -163,6 +165,7 @@ class TestOman(CommonCountryTests, TestCase):
             "2022-07-09",
             "2022-07-10",
             "2022-07-11",
+            "2022-07-12",
             "2023-06-27",
             "2023-06-28",
             "2023-06-29",
@@ -185,9 +188,12 @@ class TestOman(CommonCountryTests, TestCase):
         self.assertIslamicNoEstimatedHolidayNameCount(
             name,
             4,
-            set(self.full_range) - {1974, 2006, 2007, 2020, 2024, 2025, 2028, 2033, 2039, 2040},
+            set(self.full_range)
+            - {1974, 2006, 2007, 2020, 2021, 2022, 2024, 2025, 2028, 2033, 2039, 2040},
         )
-        self.assertIslamicNoEstimatedHolidayNameCount(name, 5, 2024, 2025, 2028, 2033, 2040)
+        self.assertIslamicNoEstimatedHolidayNameCount(
+            name, 5, 2021, 2022, 2024, 2025, 2028, 2033, 2040
+        )
         self.assertIslamicNoEstimatedHolidayNameCount(name, 6, 2006, 2007)
         self.assertIslamicNoEstimatedHolidayNameCount(name, 8, 1974, 2020, 2039)
 
@@ -228,12 +234,12 @@ class TestOman(CommonCountryTests, TestCase):
     def test_2021(self):
         self.assertHolidaysInYear(
             2021,
-            ("2021-01-11", "اليوم الوطني لتولي السلطان"),
             ("2021-03-11", "الإسراء والمعراج"),
             ("2021-05-12", "عيد الفطر"),
             ("2021-05-13", "عيد الفطر"),
             ("2021-05-14", "عيد الفطر"),
             ("2021-05-15", "عيد الفطر"),
+            ("2021-07-18", "عيد الأضحى"),
             ("2021-07-19", "عيد الأضحى"),
             ("2021-07-20", "عيد الأضحى"),
             ("2021-07-21", "عيد الأضحى"),
@@ -246,7 +252,7 @@ class TestOman(CommonCountryTests, TestCase):
 
     def test_l10n_default(self):
         self.assertLocalizedHolidays(
-            ("2023-01-11", "اليوم الوطني لتولي السلطان"),
+            ("2023-01-12", "اليوم الوطني لتولي السلطان"),
             ("2023-02-19", "الإسراء والمعراج"),
             ("2023-04-20", "عيد الفطر"),
             ("2023-04-21", "عيد الفطر"),
@@ -266,7 +272,7 @@ class TestOman(CommonCountryTests, TestCase):
     def test_l10n_en_us(self):
         self.assertLocalizedHolidays(
             "en_US",
-            ("2023-01-11", "Sultan's Accession Day"),
+            ("2023-01-12", "Sultan's Accession Day"),
             ("2023-02-19", "Isra' and Mi'raj"),
             ("2023-04-20", "Eid al-Fitr"),
             ("2023-04-21", "Eid al-Fitr"),
@@ -286,7 +292,7 @@ class TestOman(CommonCountryTests, TestCase):
     def test_l10n_hi(self):
         self.assertLocalizedHolidays(
             "hi",
-            ("2023-01-11", "सुल्तान का राज्यारोहण दिवस"),
+            ("2023-01-12", "सुल्तान का राज्यारोहण दिवस"),
             ("2023-02-19", "शब-ए-मेराज"),
             ("2023-04-20", "ईद-उल-फितर"),
             ("2023-04-21", "ईद-उल-फितर"),
@@ -306,7 +312,7 @@ class TestOman(CommonCountryTests, TestCase):
     def test_l10n_kn(self):
         self.assertLocalizedHolidays(
             "kn",
-            ("2023-01-11", "ಸುಲ್ತಾನರ ಸಿಂಹಾಸನಾರೋಹಣ ದಿನ"),
+            ("2023-01-12", "ಸುಲ್ತಾನರ ಸಿಂಹಾಸನಾರೋಹಣ ದಿನ"),
             ("2023-02-19", "ಇಸ್ರಾ ಮತ್ತು ಮಿರಾಜ್"),
             ("2023-04-20", "ಈದ್ ಅಲ್-ಫಿತರ್"),
             ("2023-04-21", "ಈದ್ ಅಲ್-ಫಿತರ್"),
@@ -326,7 +332,7 @@ class TestOman(CommonCountryTests, TestCase):
     def test_l10n_ml(self):
         self.assertLocalizedHolidays(
             "ml",
-            ("2023-01-11", "സുൽത്താന്റെ സ്ഥാനാരോഹണ ദിനം"),
+            ("2023-01-12", "സുൽത്താന്റെ സ്ഥാനാരോഹണ ദിനം"),
             ("2023-02-19", "ഇസ്റാഅ്, മിഅ്റാജ്"),
             ("2023-04-20", "ചെറിയ പെരുന്നാൾ"),
             ("2023-04-21", "ചെറിയ പെരുന്നാൾ"),
@@ -346,7 +352,7 @@ class TestOman(CommonCountryTests, TestCase):
     def test_l10n_ur_pk(self):
         self.assertLocalizedHolidays(
             "ur_PK",
-            ("2023-01-11", "سلطان کی تخت نشینی کا قومی دن"),
+            ("2023-01-12", "سلطان کی تخت نشینی کا قومی دن"),
             ("2023-02-19", "اسراء و معراج"),
             ("2023-04-20", "عید الفطر"),
             ("2023-04-21", "عید الفطر"),
