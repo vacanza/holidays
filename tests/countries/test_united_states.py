@@ -2300,6 +2300,7 @@ class TestUnitedStates(CommonCountryTests, TestCase):
             "2025-01-09",
             "2025-12-24",
             "2025-12-26",
+            "2026-12-24",
         )
 
     def test_l10n_default(self):
