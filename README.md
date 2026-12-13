@@ -482,7 +482,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Chad</td>
 <td>TD</td>
 <td></td>
-<td>ar, en_US, <strong>fr</strong></td>
+<td>ar, en_US, <strong>fr</strong>, ur_PK</td>
 <td></td>
 </tr>
 <tr>
@@ -524,7 +524,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Comoros</td>
 <td>KM</td>
 <td></td>
-<td>ar, en_US, <strong>fr</strong></td>
+<td>ar, en_US, <strong>fr</strong>, ur_PK</td>
 <td></td>
 </tr>
 <tr>
@@ -650,7 +650,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Eritrea</td>
 <td>ER</td>
 <td></td>
-<td>ar, en_US, <strong>ti</strong></td>
+<td>ar, en_US, <strong>ti</strong>, ur_PK</td>
 <td>GOVERNMENT</td>
 </tr>
 <tr>
@@ -1056,7 +1056,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Libya</td>
 <td>LY</td>
 <td></td>
-<td><strong>ar</strong>, en_US, ur_PK</td>
+<td><strong>ar</strong>, en_US, hi, ur_PK</td>
 <td>WORKDAY</td>
 </tr>
 <tr>
@@ -1112,7 +1112,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Maldives</td>
 <td>MV</td>
 <td></td>
-<td><strong>dv</strong>, en_US, hi, kn</td>
+<td><strong>dv</strong>, en_US, hi, kn, ur_PK</td>
 <td></td>
 </tr>
 <tr>
@@ -1147,7 +1147,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Mauritania</td>
 <td>MR</td>
 <td></td>
-<td><strong>ar</strong>, en_US, fr, ur_PK</td>
+<td><strong>ar</strong>, en_US, fr, hi, ur_PK</td>
 <td></td>
 </tr>
 <tr>
@@ -1693,7 +1693,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Syrian Arab Republic</td>
 <td>SY</td>
 <td></td>
-<td><strong>ar</strong>, en_US, ur_PK</td>
+<td><strong>ar</strong>, en_US, hi, ur_PK</td>
 <td></td>
 </tr>
 <tr>
@@ -1896,7 +1896,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Western Sahara</td>
 <td>EH</td>
 <td></td>
-<td><strong>ar</strong>, en_US, es, fr</td>
+<td><strong>ar</strong>, en_US, es, fr, ur_PK</td>
 <td></td>
 </tr>
 <tr>
