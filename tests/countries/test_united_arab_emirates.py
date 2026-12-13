@@ -44,6 +44,7 @@ class TestUnitedArabEmirates(CommonCountryTests, TestCase):
             "2022-05-08",
             "2023-12-04",
             "2026-05-25",
+            "2026-12-04",
         )
 
     def test_special_optional(self):
