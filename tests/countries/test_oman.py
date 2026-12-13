@@ -115,11 +115,11 @@ class TestOman(CommonCountryTests, TestCase):
             "2021-05-13",
             "2021-05-14",
             "2021-05-15",
-            "2022-04-30",
             "2022-05-01",
             "2022-05-02",
             "2022-05-03",
             "2022-05-04",
+            "2022-05-05",
             "2023-04-20",
             "2023-04-21",
             "2023-04-22",
@@ -134,10 +134,12 @@ class TestOman(CommonCountryTests, TestCase):
             "2025-03-31",
             "2025-04-01",
             "2025-04-02",
+            "2025-04-03",
             "2026-03-19",
             "2026-03-20",
             "2026-03-21",
             "2026-03-22",
+            "2026-03-23",
         )
         self.assertIslamicNoEstimatedHolidayName(name, self.full_range)
 
@@ -145,6 +147,14 @@ class TestOman(CommonCountryTests, TestCase):
         name = "عيد الأضحى"
         self.assertIslamicNoEstimatedHolidayName(
             name,
+            "2020-07-30",
+            "2020-07-31",
+            "2020-08-01",
+            "2020-08-02",
+            "2020-08-03",
+            "2020-08-04",
+            "2020-08-05",
+            "2020-08-06",
             "2021-07-19",
             "2021-07-20",
             "2021-07-21",
@@ -161,20 +171,25 @@ class TestOman(CommonCountryTests, TestCase):
             "2024-06-17",
             "2024-06-18",
             "2024-06-19",
+            "2024-06-20",
             "2025-06-05",
             "2025-06-06",
             "2025-06-07",
             "2025-06-08",
+            "2025-06-09",
             "2026-05-26",
             "2026-05-27",
             "2026-05-28",
             "2026-05-29",
         )
         self.assertIslamicNoEstimatedHolidayNameCount(
-            name, 4, set(self.full_range) - {1974, 2039, 2006, 2007}
+            name,
+            4,
+            set(self.full_range) - {1974, 2006, 2007, 2020, 2024, 2025, 2028, 2033, 2039, 2040},
         )
+        self.assertIslamicNoEstimatedHolidayNameCount(name, 5, 2024, 2025, 2028, 2033, 2040)
         self.assertIslamicNoEstimatedHolidayNameCount(name, 6, 2006, 2007)
-        self.assertIslamicNoEstimatedHolidayNameCount(name, 8, 1974, 2039)
+        self.assertIslamicNoEstimatedHolidayNameCount(name, 8, 1974, 2020, 2039)
 
     def test_weekend(self):
         for dt in (

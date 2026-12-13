@@ -30,12 +30,12 @@ from holidays.calendars.gregorian import (
     SAT,
     _timedelta,
 )
-from holidays.groups import IslamicHolidays
+from holidays.groups import IslamicHolidays, StaticHolidays
 from holidays.helpers import tr
 from holidays.holiday_base import HolidayBase
 
 
-class Oman(HolidayBase, IslamicHolidays):
+class Oman(HolidayBase, IslamicHolidays, StaticHolidays):
     """Oman holidays.
 
     References:
@@ -84,6 +84,7 @@ class Oman(HolidayBase, IslamicHolidays):
         IslamicHolidays.__init__(
             self, cls=OmanIslamicHolidays, show_estimated=islamic_show_estimated
         )
+        StaticHolidays.__init__(self, OmanStaticHolidays)
         super().__init__(*args, **kwargs)
 
     def _get_weekend(self, dt: date) -> set[int]:
@@ -130,7 +131,10 @@ class Oman(HolidayBase, IslamicHolidays):
         self._add_isra_and_miraj_day(tr("الإسراء والمعراج"))
 
         # Eid al-Fitr.
-        self._add_eid_al_fitr_multiday(tr("عيد الفطر"), start_29_ramadan=True, fixed_end=True)
+        name = tr("عيد الفطر")
+        self._add_eid_al_fitr_multiday(name, start_29_ramadan=True, fixed_end=True)
+        if self._year >= 2020:
+            self._add_eid_friday_compensation(name, self._islamic_calendar.eid_al_fitr_dates)
 
         # Eid al-Adha.
         name = tr("عيد الأضحى")
@@ -138,6 +142,21 @@ class Oman(HolidayBase, IslamicHolidays):
         self._add_eid_al_adha_day(name)
         self._add_eid_al_adha_day_two(name)
         self._add_eid_al_adha_day_three(name)
+        if self._year >= 2020:
+            self._add_eid_friday_compensation(name, self._islamic_calendar.eid_al_adha_dates)
+
+    def _add_eid_friday_compensation(self, name, eid_dates):
+        # Friday is compensated if it falls on the first day of either Eid.
+        self._add_islamic_calendar_holiday_set(
+            name,
+            (
+                (dt, is_estimated)
+                for year in (self._year - 1, self._year)
+                for dt, is_estimated in eid_dates(year)
+                if self._is_friday(dt)
+            ),
+            days_delta=+3,
+        )
 
 
 class OM(Oman):
@@ -196,6 +215,35 @@ class OmanIslamicHolidays(_CustomIslamicHolidays):
     RAMADAN_BEGINNING_DATES_CONFIRMED_YEARS = (2023, 2026)
     RAMADAN_BEGINNING_DATES = {
         2021: (APR, 14),
+        2022: (APR, 3),
         2024: (MAR, 12),
         2026: (FEB, 19),
+    }
+
+
+class OmanStaticHolidays:
+    """Oman special holidays.
+
+    References:
+        * [2020](https://web.archive.org/web/20261213104707/https://timesofoman.com/article/92636-hm-greets-people-on-eid-al-adha-extends-holidays-in-oman)
+        * [2022](https://web.archive.org/web/20261213104728/https://timesofoman.com/article/115960-eid-holidays-announced-in-oman-3)
+        * [2024](https://web.archive.org/web/20261213104749/https://timesofoman.com/article/146466-eid-al-adha-holidays-announced-in-oman-3)
+        * [2025](https://web.archive.org/web/20261213104811/https://timesofoman.com/article/156216-eid-holidays-announced-in-oman-5)
+    """
+
+    # Eid al-Fitr.
+    eid_al_fitr = tr("عيد الفطر")
+
+    # Eid al-Adha.
+    eid_al_adha = tr("عيد الأضحى")
+
+    special_public_holidays = {
+        2020: (
+            (AUG, 4, eid_al_adha),
+            (AUG, 5, eid_al_adha),
+            (AUG, 6, eid_al_adha),
+        ),
+        2022: (MAY, 5, eid_al_fitr),
+        2024: (JUN, 20, eid_al_adha),
+        2025: (APR, 3, eid_al_fitr),
     }
