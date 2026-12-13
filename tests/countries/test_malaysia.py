@@ -497,6 +497,13 @@ class TestMalaysia(CommonCountryTests, TestCase):
                 case _:
                     self.assertNoHolidayName(name, holidays)
 
+    def test_arafat_day_on_new_years_eve(self):
+        # Eid al-Adha falls on 2072-01-01, so Arafat Day falls on 2071-12-31.
+        for subdiv in ("03", "11"):
+            self.assertHolidayName(
+                "Hari Arafah (anggaran)", Malaysia(subdiv=subdiv, years=2071), "2071-12-31"
+            )
+
     def test_eid_al_adha_second_day(self):
         name = "Hari Raya Qurban (Hari Kedua)"
         self.assertNoHolidayName(name)
