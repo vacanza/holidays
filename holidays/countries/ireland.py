@@ -103,7 +103,8 @@ class IrelandStaticHolidays:
         # Millennium Celebrations.
         1999: (DEC, 31, tr("Millennium Celebrations")),
         # National Day of Mourning.
-        2011: (SEP, 14, tr("National Day of Mourning")),
+        # https://www.irishstatutebook.ie/2001/en/si/0419.html
+        2001: (SEP, 14, tr("National Day of Mourning")),
         # Day of Remembrance and Recognition.
         2022: (MAR, 18, tr("Day of Remembrance and Recognition")),
     }

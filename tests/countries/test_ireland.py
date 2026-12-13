@@ -24,9 +24,10 @@ class TestIreland(CommonCountryTests, TestCase):
     def test_special_holidays(self):
         self.assertHoliday(
             "1999-12-31",
-            "2011-09-14",
+            "2001-09-14",
             "2022-03-18",
         )
+        self.assertNoHoliday("2011-09-14")
 
     def test_new_years_day(self):
         name = "New Year's Day"
