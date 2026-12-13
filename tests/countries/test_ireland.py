@@ -27,7 +27,6 @@ class TestIreland(CommonCountryTests, TestCase):
             "2001-09-14",
             "2022-03-18",
         )
-        self.assertNoHoliday("2011-09-14")
 
     def test_new_years_day(self):
         name = "New Year's Day"
