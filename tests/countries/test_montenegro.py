@@ -214,6 +214,7 @@ class TestMontenegro(CommonCountryTests, TestCase):
             "2025-03-31",
             "2025-04-01",
         )
+        self.assertIslamicIslamicNoEstimatedHolidayName(name, self.full_range)
 
     def test_eid_al_adha(self):
         name = "Kurbanski bajram"
@@ -239,6 +240,7 @@ class TestMontenegro(CommonCountryTests, TestCase):
             "2025-06-07",
             "2025-06-08",
         )
+        self.assertIslamicIslamicNoEstimatedHolidayName(name, self.full_range)
 
     def test_good_friday_orthodox(self):
         name = "Veliki petak"
