@@ -110,7 +110,7 @@ class Brazil(ObservedHolidayBase, ChristianHolidays, InternationalHolidays):
         "Tocantins": "TO",
     }
     supported_categories = (OPTIONAL, PUBLIC)
-    supported_languages = ("en_US", "pt_BR", "uk")
+    supported_languages = ("en_US", "pt_BR", "th", "uk")
 
     def __init__(self, *args, **kwargs) -> None:
         ChristianHolidays.__init__(self)

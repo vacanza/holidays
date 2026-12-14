@@ -391,7 +391,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Brazil</td>
 <td>BR</td>
 <td>States: AC (Acre), AL (Alagoas), AM (Amazonas), AP (Amapá), BA (Bahia), CE (Ceará), DF (Distrito Federal), ES (Espírito Santo), GO (Goiás), MA (Maranhão), MG (Minas Gerais), MS (Mato Grosso do Sul), MT (Mato Grosso), PA (Pará), PB (Paraíba), PE (Pernambuco), PI (Piauí), PR (Paraná), RJ (Rio de Janeiro), RN (Rio Grande do Norte), RO (Rondônia), RR (Roraima), RS (Rio Grande do Sul), SC (Santa Catarina), SE (Sergipe), SP (São Paulo), TO (Tocantins); cities: São Paulo Capital</td>
-<td>en_US, <strong>pt_BR</strong>, uk</td>
+<td>en_US, <strong>pt_BR</strong>, th, uk</td>
 <td>OPTIONAL</td>
 </tr>
 <tr>
@@ -2000,7 +2000,7 @@ code when available. The following financial markets are available:
 <td>Brasil, Bolsa, Balcão</td>
 <td>BVMF</td>
 <td>Brazil Stock Exchange and Over-the-Counter Market holidays (same as ANBIMA holidays)</td>
-<td>en_US, <strong>pt_BR</strong>, uk</td>
+<td>en_US, <strong>pt_BR</strong>, th, uk</td>
 <td></td>
 </tr>
 <tr>
