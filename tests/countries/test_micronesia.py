@@ -24,34 +24,34 @@ class TestMicronesia(CommonCountryTests, TestCase):
     def test_new_years_day(self):
         name = "New Year's Day"
         self.assertHolidayName(name, (f"{year}-01-01" for year in self.full_range))
-        dt = (
+        obs_dts = (
             "2010-12-31",
             "2012-01-02",
             "2017-01-02",
             "2021-12-31",
             "2023-01-02",
         )
-        self.assertHolidayName(f"{name} (observed)", dt)
-        self.assertNoNonObservedHoliday(dt)
+        self.assertHolidayName(f"{name} (observed)", obs_dts)
+        self.assertNoNonObservedHoliday(obs_dts)
 
     def test_micronesian_culture_and_tradition_day(self):
         name = "Micronesian Culture and Tradition Day"
         self.assertHolidayName(name, (f"{year}-03-31" for year in range(2011, self.end_year)))
-        self.assertNoHolidayName(name, range(1987, 2011))
-        dt = (
+        self.assertNoHolidayName(name, range(self.start_year, 2011))
+        obs_dts = (
             "2012-03-30",
             "2013-04-01",
             "2018-03-30",
             "2019-04-01",
             "2024-04-01",
         )
-        self.assertHolidayName(f"{name} (observed)", dt)
-        self.assertNoNonObservedHoliday(dt)
+        self.assertHolidayName(f"{name} (observed)", obs_dts)
+        self.assertNoNonObservedHoliday(obs_dts)
 
     def test_federated_states_of_micronesia_day(self):
         name = "Federated States of Micronesia Day"
         self.assertHolidayName(name, (f"{year}-05-10" for year in self.full_range))
-        dt = (
+        obs_dts = (
             "2003-05-09",
             "2008-05-09",
             "2009-05-11",
@@ -60,14 +60,14 @@ class TestMicronesia(CommonCountryTests, TestCase):
             "2020-05-11",
             "2025-05-09",
         )
-        self.assertHolidayName(f"{name} (observed)", dt)
-        self.assertNoNonObservedHoliday(dt)
+        self.assertHolidayName(f"{name} (observed)", obs_dts)
+        self.assertNoNonObservedHoliday(obs_dts)
 
     def test_united_nations_day(self):
         name = "United Nations Day"
         self.assertHolidayName(name, (f"{year}-10-24" for year in range(1991, self.end_year)))
-        self.assertNoHolidayName(name, range(1987, 1991))
-        dt = (
+        self.assertNoHolidayName(name, range(self.start_year, 1991))
+        obs_dts = (
             "2004-10-25",
             "2009-10-23",
             "2010-10-25",
@@ -75,13 +75,13 @@ class TestMicronesia(CommonCountryTests, TestCase):
             "2020-10-23",
             "2021-10-25",
         )
-        self.assertHolidayName(f"{name} (observed)", dt)
-        self.assertNoNonObservedHoliday(dt)
+        self.assertHolidayName(f"{name} (observed)", obs_dts)
+        self.assertNoNonObservedHoliday(obs_dts)
 
     def test_independence_day(self):
         name = "Independence Day"
         self.assertHolidayName(name, (f"{year}-11-03" for year in self.full_range))
-        dt = (
+        obs_dts = (
             "2001-11-02",
             "2002-11-04",
             "2007-11-02",
@@ -91,14 +91,14 @@ class TestMicronesia(CommonCountryTests, TestCase):
             "2019-11-04",
             "2024-11-04",
         )
-        self.assertHolidayName(f"{name} (observed)", dt)
-        self.assertNoNonObservedHoliday(dt)
+        self.assertHolidayName(f"{name} (observed)", obs_dts)
+        self.assertNoNonObservedHoliday(obs_dts)
 
     def test_fsm_veterans_of_foreign_wars_day(self):
         name = "FSM Veterans of Foreign Wars Day"
         self.assertHolidayName(name, (f"{year}-11-11" for year in range(2004, self.end_year)))
-        self.assertNoHolidayName(name, range(1987, 2004))
-        dt = (
+        self.assertNoHolidayName(name, range(self.start_year, 2004))
+        obs_dts = (
             "2006-11-10",
             "2007-11-12",
             "2012-11-12",
@@ -106,24 +106,24 @@ class TestMicronesia(CommonCountryTests, TestCase):
             "2018-11-12",
             "2023-11-10",
         )
-        self.assertHolidayName(f"{name} (observed)", dt)
-        self.assertNoNonObservedHoliday(dt)
+        self.assertHolidayName(f"{name} (observed)", obs_dts)
+        self.assertNoNonObservedHoliday(obs_dts)
 
     def test_presidents_day(self):
         name = "Presidents Day"
         self.assertHolidayName(name, (f"{year}-11-23" for year in range(2021, self.end_year)))
-        self.assertNoHolidayName(name, range(1987, 2021))
-        dt = (
+        self.assertNoHolidayName(name, range(self.start_year, 2021))
+        obs_dts = (
             "2024-11-22",
             "2025-11-24",
         )
-        self.assertHolidayName(f"{name} (observed)", dt)
-        self.assertNoNonObservedHoliday(dt)
+        self.assertHolidayName(f"{name} (observed)", obs_dts)
+        self.assertNoNonObservedHoliday(obs_dts)
 
     def test_christmas_day(self):
         name = "Christmas Day"
         self.assertHolidayName(name, (f"{year}-12-25" for year in self.full_range))
-        dt = (
+        obs_dts = (
             "2004-12-24",
             "2005-12-26",
             "2010-12-24",
@@ -132,13 +132,13 @@ class TestMicronesia(CommonCountryTests, TestCase):
             "2021-12-24",
             "2022-12-26",
         )
-        self.assertHolidayName(f"{name} (observed)", dt)
-        self.assertNoNonObservedHoliday(dt)
+        self.assertHolidayName(f"{name} (observed)", obs_dts)
+        self.assertNoNonObservedHoliday(obs_dts)
 
     def test_state_charter_day(self):
         name = "State Charter Day"
         self.assertNoHolidayName(name)
-        dt = (
+        obs_dts = (
             "2004-09-27",
             "2009-09-25",
             "2010-09-27",
@@ -151,15 +151,15 @@ class TestMicronesia(CommonCountryTests, TestCase):
                 self.assertHolidayName(
                     name, holidays, (f"{year}-09-26" for year in self.full_range)
                 )
-                self.assertHolidayName(f"{name} (observed)", holidays, dt)
-                self.assertNoNonObservedHoliday(self.subdiv_holidays_non_observed[subdiv], dt)
+                self.assertHolidayName(f"{name} (observed)", holidays, obs_dts)
+                self.assertNoNonObservedHoliday(self.subdiv_holidays_non_observed[subdiv], obs_dts)
             else:
                 self.assertNoHolidayName(name, holidays)
 
     def test_chuuk_state_constitution_day(self):
         name = "Chuuk State Constitution Day"
         self.assertNoHolidayName(name)
-        dt = (
+        obs_dts = (
             "2000-10-02",
             "2005-09-30",
             "2006-10-02",
@@ -174,16 +174,16 @@ class TestMicronesia(CommonCountryTests, TestCase):
                 self.assertHolidayName(
                     name, holidays, (f"{year}-10-01" for year in range(1990, self.end_year))
                 )
-                self.assertNoHolidayName(name, holidays, range(1987, 1990))
-                self.assertHolidayName(f"{name} (observed)", holidays, dt)
-                self.assertNoNonObservedHoliday(self.subdiv_holidays_non_observed[subdiv], dt)
+                self.assertNoHolidayName(name, holidays, range(self.start_year, 1990))
+                self.assertHolidayName(f"{name} (observed)", holidays, obs_dts)
+                self.assertNoNonObservedHoliday(self.subdiv_holidays_non_observed[subdiv], obs_dts)
             else:
                 self.assertNoHolidayName(name, holidays)
 
     def test_kosrae_state_constitution_day(self):
         name = "Kosrae State Constitution Day"
         self.assertNoHolidayName(name)
-        dt = (
+        obs_dts = (
             "2003-01-10",
             "2004-01-12",
             "2009-01-12",
@@ -197,16 +197,16 @@ class TestMicronesia(CommonCountryTests, TestCase):
                 self.assertHolidayName(
                     name, holidays, (f"{year}-01-11" for year in range(1991, self.end_year))
                 )
-                self.assertNoHolidayName(name, holidays, range(1987, 1991))
-                self.assertHolidayName(f"{name} (observed)", holidays, dt)
-                self.assertNoNonObservedHoliday(self.subdiv_holidays_non_observed[subdiv], dt)
+                self.assertNoHolidayName(name, holidays, range(self.start_year, 1991))
+                self.assertHolidayName(f"{name} (observed)", holidays, obs_dts)
+                self.assertNoNonObservedHoliday(self.subdiv_holidays_non_observed[subdiv], obs_dts)
             else:
                 self.assertNoHolidayName(name, holidays)
 
     def test_good_friday(self):
         name = "Good Friday"
         self.assertNoHolidayName(name)
-        dt = (
+        dts = (
             "2020-04-10",
             "2021-04-02",
             "2022-04-15",
@@ -217,11 +217,11 @@ class TestMicronesia(CommonCountryTests, TestCase):
         for subdiv, holidays in self.subdiv_holidays.items():
             match subdiv:
                 case "KSA":
-                    self.assertHolidayName(name, holidays, dt)
+                    self.assertHolidayName(name, holidays, dts)
                     self.assertHolidayName(name, holidays, range(2000, self.end_year))
-                    self.assertNoHolidayName(name, holidays, range(1987, 2000))
+                    self.assertNoHolidayName(name, holidays, range(self.start_year, 2000))
                 case "PNI":
-                    self.assertHolidayName(name, holidays, dt)
+                    self.assertHolidayName(name, holidays, dts)
                     self.assertHolidayName(name, holidays, self.full_range)
                 case _:
                     self.assertNoHolidayName(name, holidays)
@@ -229,7 +229,7 @@ class TestMicronesia(CommonCountryTests, TestCase):
     def test_gospel_day(self):
         name = "Gospel Day"
         self.assertNoHolidayName(name)
-        dt = (
+        obs_dts = (
             "2004-08-20",
             "2005-08-22",
             "2010-08-20",
@@ -243,16 +243,16 @@ class TestMicronesia(CommonCountryTests, TestCase):
                 self.assertHolidayName(
                     name, holidays, (f"{year}-08-21" for year in range(2000, self.end_year))
                 )
-                self.assertNoHolidayName(name, holidays, range(1987, 2000))
-                self.assertHolidayName(f"{name} (observed)", holidays, dt)
-                self.assertNoNonObservedHoliday(self.subdiv_holidays_non_observed[subdiv], dt)
+                self.assertNoHolidayName(name, holidays, range(self.start_year, 2000))
+                self.assertHolidayName(f"{name} (observed)", holidays, obs_dts)
+                self.assertNoNonObservedHoliday(self.subdiv_holidays_non_observed[subdiv], obs_dts)
             else:
                 self.assertNoHolidayName(name, holidays)
 
     def test_kosrae_liberation_day(self):
         name = "Kosrae Liberation Day"
         self.assertNoHolidayName(name)
-        dt = (
+        obs_dts = (
             "2001-09-07",
             "2002-09-09",
             "2007-09-07",
@@ -267,16 +267,16 @@ class TestMicronesia(CommonCountryTests, TestCase):
                 self.assertHolidayName(
                     name, holidays, (f"{year}-09-08" for year in range(1991, self.end_year))
                 )
-                self.assertNoHolidayName(name, holidays, range(1987, 1991))
-                self.assertHolidayName(f"{name} (observed)", holidays, dt)
-                self.assertNoNonObservedHoliday(self.subdiv_holidays_non_observed[subdiv], dt)
+                self.assertNoHolidayName(name, holidays, range(self.start_year, 1991))
+                self.assertHolidayName(f"{name} (observed)", holidays, obs_dts)
+                self.assertNoNonObservedHoliday(self.subdiv_holidays_non_observed[subdiv], obs_dts)
             else:
                 self.assertNoHolidayName(name, holidays)
 
     def test_self_government_day(self):
         name = "Self Government Day"
         self.assertNoHolidayName(name)
-        dt = (
+        obs_dts = (
             "2001-11-02",
             "2002-11-04",
             "2007-11-02",
@@ -291,8 +291,8 @@ class TestMicronesia(CommonCountryTests, TestCase):
                 self.assertHolidayName(
                     name, holidays, (f"{year}-11-03" for year in self.full_range)
                 )
-                self.assertHolidayName(f"{name} (observed)", holidays, dt)
-                self.assertNoNonObservedHoliday(self.subdiv_holidays_non_observed[subdiv], dt)
+                self.assertHolidayName(f"{name} (observed)", holidays, obs_dts)
+                self.assertNoNonObservedHoliday(self.subdiv_holidays_non_observed[subdiv], obs_dts)
             else:
                 self.assertNoHolidayName(name, holidays)
 
@@ -312,14 +312,14 @@ class TestMicronesia(CommonCountryTests, TestCase):
                     "2025-11-27",
                 )
                 self.assertHolidayName(name, holidays, range(2011, self.end_year))
-                self.assertNoHolidayName(name, holidays, range(1987, 2011))
+                self.assertNoHolidayName(name, holidays, range(self.start_year, 2011))
             else:
                 self.assertNoHolidayName(name, holidays)
 
     def test_kosrae_disability_day(self):
         name = "Kosrae Disability Day"
         self.assertNoHolidayName(name)
-        dt = (
+        obs_dts = (
             "2028-12-04",
             "2033-12-02",
             "2034-12-04",
@@ -329,31 +329,31 @@ class TestMicronesia(CommonCountryTests, TestCase):
                 self.assertHolidayName(
                     name, holidays, (f"{year}-12-03" for year in range(2024, self.end_year))
                 )
-                self.assertNoHolidayName(name, holidays, range(1987, 2024))
-                self.assertHolidayName(f"{name} (observed)", holidays, dt)
-                self.assertNoNonObservedHoliday(self.subdiv_holidays_non_observed[subdiv], dt)
+                self.assertNoHolidayName(name, holidays, range(self.start_year, 2024))
+                self.assertHolidayName(f"{name} (observed)", holidays, obs_dts)
+                self.assertNoNonObservedHoliday(self.subdiv_holidays_non_observed[subdiv], obs_dts)
             else:
                 self.assertNoHolidayName(name, holidays)
 
     def test_womens_day(self):
         name = "Women's Day"
         self.assertNoHolidayName(name)
-        dt = ("2025-03-07",)
+        obs_dts = ("2025-03-07",)
         for subdiv, holidays in self.subdiv_holidays.items():
             if subdiv == "PNI":
                 self.assertHolidayName(
                     name, holidays, (f"{year}-03-08" for year in range(2022, self.end_year))
                 )
-                self.assertNoHolidayName(name, holidays, range(1987, 2022))
-                self.assertHolidayName(f"{name} (observed)", holidays, dt)
-                self.assertNoNonObservedHoliday(self.subdiv_holidays_non_observed[subdiv], dt)
+                self.assertNoHolidayName(name, holidays, range(self.start_year, 2022))
+                self.assertHolidayName(f"{name} (observed)", holidays, obs_dts)
+                self.assertNoNonObservedHoliday(self.subdiv_holidays_non_observed[subdiv], obs_dts)
             else:
                 self.assertNoHolidayName(name, holidays)
 
     def test_pohnpei_cultural_day(self):
         name = "Pohnpei Cultural Day"
         self.assertNoHolidayName(name)
-        dt = (
+        obs_dts = (
             "2001-03-30",
             "2002-04-01",
             "2007-03-30",
@@ -367,15 +367,15 @@ class TestMicronesia(CommonCountryTests, TestCase):
                 self.assertHolidayName(
                     name, holidays, (f"{year}-03-31" for year in self.full_range)
                 )
-                self.assertHolidayName(f"{name} (observed)", holidays, dt)
-                self.assertNoNonObservedHoliday(self.subdiv_holidays_non_observed[subdiv], dt)
+                self.assertHolidayName(f"{name} (observed)", holidays, obs_dts)
+                self.assertNoNonObservedHoliday(self.subdiv_holidays_non_observed[subdiv], obs_dts)
             else:
                 self.assertNoHolidayName(name, holidays)
 
     def test_liberation_day(self):
         name = "Liberation Day"
         self.assertNoHolidayName(name)
-        dt = (
+        obs_dts = (
             "2004-09-10",
             "2005-09-12",
             "2010-09-10",
@@ -389,15 +389,15 @@ class TestMicronesia(CommonCountryTests, TestCase):
                 self.assertHolidayName(
                     name, holidays, (f"{year}-09-11" for year in self.full_range)
                 )
-                self.assertHolidayName(f"{name} (observed)", holidays, dt)
-                self.assertNoNonObservedHoliday(self.subdiv_holidays_non_observed[subdiv], dt)
+                self.assertHolidayName(f"{name} (observed)", holidays, obs_dts)
+                self.assertNoNonObservedHoliday(self.subdiv_holidays_non_observed[subdiv], obs_dts)
             else:
                 self.assertNoHolidayName(name, holidays)
 
     def test_pohnpei_constitution_day(self):
         name = "Pohnpei Constitution Day"
         self.assertNoHolidayName(name)
-        dt = (
+        obs_dts = (
             "2003-11-07",
             "2008-11-07",
             "2009-11-09",
@@ -411,15 +411,15 @@ class TestMicronesia(CommonCountryTests, TestCase):
                 self.assertHolidayName(
                     name, holidays, (f"{year}-11-08" for year in self.full_range)
                 )
-                self.assertHolidayName(f"{name} (observed)", holidays, dt)
-                self.assertNoNonObservedHoliday(self.subdiv_holidays_non_observed[subdiv], dt)
+                self.assertHolidayName(f"{name} (observed)", holidays, obs_dts)
+                self.assertNoNonObservedHoliday(self.subdiv_holidays_non_observed[subdiv], obs_dts)
             else:
                 self.assertNoHolidayName(name, holidays)
 
     def test_yap_day(self):
         name = "Yap Day"
         self.assertNoHolidayName(name)
-        dt = (
+        obs_dts = (
             "2003-02-28",
             "2008-02-29",
             "2009-03-02",
@@ -433,15 +433,15 @@ class TestMicronesia(CommonCountryTests, TestCase):
                 self.assertHolidayName(
                     name, holidays, (f"{year}-03-01" for year in self.full_range)
                 )
-                self.assertHolidayName(f"{name} (observed)", holidays, dt)
-                self.assertNoNonObservedHoliday(self.subdiv_holidays_non_observed[subdiv], dt)
+                self.assertHolidayName(f"{name} (observed)", holidays, obs_dts)
+                self.assertNoNonObservedHoliday(self.subdiv_holidays_non_observed[subdiv], obs_dts)
             else:
                 self.assertNoHolidayName(name, holidays)
 
     def test_yap_state_constitution_day(self):
         name = "Yap State Constitution Day"
         self.assertNoHolidayName(name)
-        dt = (
+        obs_dts = (
             "2000-12-25",
             "2005-12-23",
             "2006-12-25",
@@ -456,7 +456,7 @@ class TestMicronesia(CommonCountryTests, TestCase):
                 self.assertHolidayName(
                     name, holidays, (f"{year}-12-24" for year in self.full_range)
                 )
-                self.assertHolidayName(f"{name} (observed)", holidays, dt)
+                self.assertHolidayName(f"{name} (observed)", holidays, obs_dts)
             else:
                 self.assertNoHolidayName(name, holidays)
 
