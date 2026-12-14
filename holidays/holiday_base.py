@@ -261,7 +261,11 @@ class HolidayBase(dict[date, str]):
                 self.subdivisions
                 + subdivision_aliases
                 + self._deprecated_subdivisions
-                + (self.parent_entity.subdivisions if self.parent_entity else ())
+                + (
+                    self.parent_entity.subdivisions
+                    if self.parent_entity and hasattr(self, "parent_entity_subdivision_code")
+                    else ()
+                )
             )
 
             # Unsupported subdivisions.

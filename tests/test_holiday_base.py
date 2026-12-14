@@ -17,8 +17,8 @@ from unittest.mock import patch
 
 from holidays.calendars.gregorian import JAN, FEB, OCT, DEC, MON, TUE, SAT, SUN
 from holidays.constants import HOLIDAY_NAME_DELIMITER, OPTIONAL, PUBLIC, SCHOOL
-from holidays.countries import HK, JP, NO, SA, SJ, UA, US
-from holidays.financial import XSAU
+from holidays.countries import HK, IM, JP, NO, SA, SJ, UA, US
+from holidays.financial import XSAU, XWAR
 from holidays.groups.christian import ChristianHolidays
 from holidays.groups.custom import StaticHolidays
 from holidays.holiday_base import HolidayBase
@@ -208,6 +208,11 @@ class TestArgs(TestCase):
     def test_subdivision(self):
         self.assertEqual(CountryStub1(subdiv="Subdiv 1").subdiv, "Subdiv 1")
         self.assertEqual(CountryStub1(subdiv=3).subdiv, "3")
+        # Preserve ChildEntity subdivision mapping.
+        self.assertEqual(SJ().subdiv, "21")
+        # Translation fallback must not enable parent subdivisions.
+        self.assertRaises(NotImplementedError, lambda: IM(subdiv="ENG"))
+        self.assertRaises(NotImplementedError, lambda: XWAR(subdiv="MZ"))
 
     def test_subdivisions_aliases(self):
         subdivisions_aliases = {
