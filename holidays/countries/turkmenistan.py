@@ -40,7 +40,7 @@ class Turkmenistan(ObservedHolidayBase, InternationalHolidays, IslamicHolidays, 
     # %s (observed, estimated).
     observed_estimated_label = tr("%s (dynç güni, çak edilýär)")
     start_year = 1992
-    supported_languages = ("en_US", "ru", "tk")
+    supported_languages = ("en_US", "ru", "tk", "uk")
 
     def __init__(self, *args, islamic_show_estimated: bool = True, **kwargs):
         """

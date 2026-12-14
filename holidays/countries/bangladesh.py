@@ -46,7 +46,7 @@ class Bangladesh(
     # %s (estimated).
     estimated_label = tr("%s (আনুমানিক)")
 
-    supported_languages = ("ar", "bn", "en_BD", "en_US", "kn", "ur_PK")
+    supported_languages = ("ar", "bn", "en_BD", "en_US", "hi", "kn", "ur_PK")
     weekend = {FRI, SAT}
 
     def __init__(self, *args, islamic_show_estimated: bool = True, **kwargs):
