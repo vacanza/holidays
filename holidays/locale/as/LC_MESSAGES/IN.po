@@ -82,7 +82,7 @@ msgstr "জন্মাষ্টমী (বৈষ্ণৱ)"
 
 #. Dussehra.
 msgid "Dussehra"
-msgstr "দশমী (দশেৰা)"
+msgstr "বিজয়া দশমী"
 
 #. Diwali.
 msgid "Diwali (Deepavali)"
@@ -266,7 +266,7 @@ msgstr "গোৱৰ্ধন পূজা"
 
 #. Bhai Duj.
 msgid "Bhai Duj"
-msgstr "ভাই দুজ"
+msgstr "ভাতৃ-দ্বিতীয়া"
 
 #. Pratihar Shashthi or Surya Shashthi (Chhath Puja).
 msgid "Pratihar Shashthi or Surya Shashthi (Chhath Puja)"
