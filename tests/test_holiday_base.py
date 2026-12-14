@@ -1308,6 +1308,7 @@ class TestSpecialHolidaysMultiple(TestCase):
 
     def test_special_holidays_removal_in_first_source(self):
         class FirstSourceRemoval:
+            special_school_holidays = {2023: (FEB, 1, "School Holiday")}
             special_public_holidays = {
                 2023: ((FEB, 1, "Holiday"), (FEB, 1, None)),
                 2024: (OCT, 1, None),
@@ -1315,6 +1316,7 @@ class TestSpecialHolidaysMultiple(TestCase):
 
         sh = StaticHolidays(FirstSourceRemoval)
         self.assertEqual(sh.special_public_holidays, {})
+        self.assertEqual(sh.special_school_holidays, {2023: ((FEB, 1, "School Holiday"),)})
 
     def test_special_holidays_removal_cross_year_and_readd(self):
         class StubEntity(HolidayBase, StaticHolidays):
