@@ -189,11 +189,12 @@ class Euronext(ObservedHolidayBase, ChristianHolidays, InternationalHolidays):
         # Assumption Day.
         self._move_holiday_forced(self._add_assumption_of_mary_day(tr("Assumption Day")))
 
-        # Christmas Eve.
-        self._move_holiday_forced(self._add_christmas_eve(tr("Christmas Eve")))
+        if self._year <= 2026:
+            # Christmas Eve.
+            self._move_holiday_forced(self._add_christmas_eve(tr("Christmas Eve")))
 
-        # New Year's Eve.
-        self._move_holiday_forced(self._add_new_years_eve(tr("New Year's Eve")))
+            # New Year's Eve.
+            self._move_holiday_forced(self._add_new_years_eve(tr("New Year's Eve")))
 
     def _populate_subdiv_xosl_public_holidays(self):
         # Maundy Thursday.
