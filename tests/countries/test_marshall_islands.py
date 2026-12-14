@@ -211,3 +211,34 @@ class TestMarshallIslands(CommonCountryTests, TestCase):
             ("2025-12-05", "Gospel Day"),
             ("2025-12-25", "Christmas Day"),
         )
+
+    def test_l10n_default(self):
+        self.assertLocalizedHolidays(
+            ("2024-01-01", "New Year's Day"),
+            ("2024-03-01", "Nuclear Victims Remembrance Day"),
+            ("2024-03-29", "Good Friday"),
+            ("2024-05-01", "Constitution Day"),
+            ("2024-07-05", "Fisherman's Day"),
+            ("2024-09-06", "Dri-jerbal Day"),
+            ("2024-09-27", "Manit Day"),
+            ("2024-11-17", "President's Day"),
+            ("2024-11-18", "President's Day Holiday"),
+            ("2024-12-06", "Gospel Day"),
+            ("2024-12-25", "Christmas Day"),
+        )
+
+    def test_l10n_en_us(self):
+        self.assertLocalizedHolidays(
+            "en_US",
+            ("2024-01-01", "New Year's Day"),
+            ("2024-03-01", "Nuclear Victims Remembrance Day"),
+            ("2024-03-29", "Good Friday"),
+            ("2024-05-01", "Constitution Day"),
+            ("2024-07-05", "Fisherman's Day"),
+            ("2024-09-06", "Dri-jerbal Day"),
+            ("2024-09-27", "Manit Day"),
+            ("2024-11-17", "President's Day"),
+            ("2024-11-18", "President's Day (observed)"),
+            ("2024-12-06", "Gospel Day"),
+            ("2024-12-25", "Christmas Day"),
+        )

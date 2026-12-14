@@ -68,7 +68,7 @@ class TrinidadAndTobago(
     observed_label = tr("%s (observed)")
     # %s (observed, estimated).
     observed_estimated_label = tr("%s (observed, estimated)")
-    supported_languages = ("en_TT", "en_US")
+    supported_languages = ("en_TT", "en_US", "hi")
     # Trinidad and Tobago gained independence on August 31, 1962.
     start_year = 1963
 

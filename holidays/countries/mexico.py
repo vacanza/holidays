@@ -28,7 +28,7 @@ class Mexico(HolidayBase, ChristianHolidays, InternationalHolidays):
 
     country = "MX"
     default_language = "es"
-    supported_languages = ("en_US", "es", "uk")
+    supported_languages = ("en_US", "es", "hi", "uk")
 
     def __init__(self, *args, **kwargs):
         ChristianHolidays.__init__(self)

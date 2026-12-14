@@ -21,6 +21,9 @@ class TestNorthernMarianaIslands(CommonCountryTests, TestCase):
     def setUpClass(cls):
         super().setUpClass(NorthernMarianaIslands)
 
+    def test_special_holidays(self):
+        self.assertHolidayName("Election Day", "2022-11-25")
+
     def test_commonwealth_covenant_day(self):
         name = "Commonwealth Covenant Day"
         self.assertHolidayName(name, (f"{year}-03-24" for year in self.full_range))
@@ -121,6 +124,7 @@ class TestNorthernMarianaIslands(CommonCountryTests, TestCase):
             ("2022-11-08", "Election Day"),
             ("2022-11-11", "Veterans Day"),
             ("2022-11-24", "Thanksgiving Day"),
+            ("2022-11-25", "Election Day"),
             ("2022-12-08", "Constitution Day"),
             ("2022-12-24", "Christmas Eve"),
             ("2022-12-25", "Christmas Day"),
@@ -151,6 +155,7 @@ class TestNorthernMarianaIslands(CommonCountryTests, TestCase):
             ("2022-11-08", "วันเลือกตั้ง"),
             ("2022-11-11", "วันทหารผ่านศึก"),
             ("2022-11-24", "วันขอบคุณพระเจ้า"),
+            ("2022-11-25", "วันเลือกตั้ง"),
             ("2022-12-08", "วันรัฐธรรมนูญ"),
             ("2022-12-24", "วันคริสต์มาสอีฟ"),
             ("2022-12-25", "วันคริสต์มาส"),

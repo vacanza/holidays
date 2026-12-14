@@ -35,7 +35,7 @@ class Palestine(HolidayBase, ChristianHolidays, InternationalHolidays, IslamicHo
     # State of Palestine declared in November 1988.
     start_year = 1989
     supported_categories = (CATHOLIC, ORTHODOX, PUBLIC)
-    supported_languages = ("ar", "en_US")
+    supported_languages = ("ar", "en_US", "ur_PK")
 
     def __init__(self, *args, islamic_show_estimated: bool = False, **kwargs):
         """

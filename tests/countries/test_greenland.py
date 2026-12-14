@@ -21,56 +21,146 @@ class TestGreenland(CommonCountryTests, TestCase):
     def setUpClass(cls):
         super().setUpClass(Greenland)
 
-    def test_1982(self):
-        self.assertHolidaysInYear(
-            1982,
-            ("1982-01-01", "Ukiortaaq"),
-            ("1982-04-08", "Sisamanngortoq illernartoq"),
-            ("1982-04-09", "Tallimanngorneq tannaartoq"),
-            ("1982-04-11", "Poorskip ullua"),
-            ("1982-04-12", "Poorskip-aappaa"),
-            ("1982-05-07", "Ulloq qinuffiusoq"),
-            ("1982-05-20", "Qilaliarfik"),
-            ("1982-05-30", "Piinsip ullua"),
-            ("1982-05-31", "Piinsip-aappaa"),
-            ("1982-12-25", "Juullip ullua"),
-            ("1982-12-26", "Juullip-aappaa"),
-        )
+    def test_new_years_day(self):
+        self.assertHolidayName("Ukiortaaq", (f"{year}-01-01" for year in self.full_range))
 
-    def test_1982_optional(self):
-        self.assertOptionalHolidaysInYear(
-            1982,
-            ("1982-01-06", "Kunngit pingasut ulluat"),
-            ("1982-05-01", "Sulisartut ulluat"),
-            ("1982-12-24", "Juulliaraq"),
-            ("1982-12-31", "Ukiortaami"),
-        )
+    def test_epiphany(self):
+        name = "Kunngit pingasut ulluat"
+        self.assertNoHolidayName(name)
+        self.assertOptionalHolidayName(name, (f"{year}-01-06" for year in self.full_range))
 
-    def test_2022(self):
-        self.assertHolidaysInYear(
-            2022,
-            ("2022-01-01", "Ukiortaaq"),
-            ("2022-04-14", "Sisamanngortoq illernartoq"),
-            ("2022-04-15", "Tallimanngorneq tannaartoq"),
-            ("2022-04-17", "Poorskip ullua"),
-            ("2022-04-18", "Poorskip-aappaa"),
-            ("2022-05-13", "Ulloq qinuffiusoq"),
-            ("2022-05-26", "Qilaliarfik"),
-            ("2022-06-05", "Piinsip ullua"),
-            ("2022-06-06", "Piinsip-aappaa"),
-            ("2022-12-25", "Juullip ullua"),
-            ("2022-12-26", "Juullip-aappaa"),
+    def test_maundy_thursday(self):
+        name = "Sisamanngortoq illernartoq"
+        self.assertHolidayName(
+            name,
+            "2020-04-09",
+            "2021-04-01",
+            "2022-04-14",
+            "2023-04-06",
+            "2024-03-28",
+            "2025-04-17",
         )
+        self.assertHolidayName(name, self.full_range)
 
-    def test_2022_optional(self):
-        self.assertOptionalHolidaysInYear(
-            2022,
-            ("2022-01-06", "Kunngit pingasut ulluat"),
-            ("2022-05-01", "Sulisartut ulluat"),
-            ("2022-06-21", "Ullortuneq"),
-            ("2022-12-24", "Juulliaraq"),
-            ("2022-12-31", "Ukiortaami"),
+    def test_good_friday(self):
+        name = "Tallimanngorneq tannaartoq"
+        self.assertHolidayName(
+            name,
+            "2020-04-10",
+            "2021-04-02",
+            "2022-04-15",
+            "2023-04-07",
+            "2024-03-29",
+            "2025-04-18",
         )
+        self.assertHolidayName(name, self.full_range)
+
+    def test_easter_sunday(self):
+        name = "Poorskip ullua"
+        self.assertHolidayName(
+            name,
+            "2020-04-12",
+            "2021-04-04",
+            "2022-04-17",
+            "2023-04-09",
+            "2024-03-31",
+            "2025-04-20",
+        )
+        self.assertHolidayName(name, self.full_range)
+
+    def test_easter_monday(self):
+        name = "Poorskip-aappaa"
+        self.assertHolidayName(
+            name,
+            "2020-04-13",
+            "2021-04-05",
+            "2022-04-18",
+            "2023-04-10",
+            "2024-04-01",
+            "2025-04-21",
+        )
+        self.assertHolidayName(name, self.full_range)
+
+    def test_workers_day(self):
+        name = "Sulisartut ulluat"
+        self.assertNoHolidayName(name)
+        self.assertOptionalHolidayName(name, (f"{year}-05-01" for year in self.full_range))
+
+    def test_great_prayer_day(self):
+        name = "Ulloq qinuffiusoq"
+        self.assertHolidayName(
+            name,
+            "2020-05-08",
+            "2021-04-30",
+            "2022-05-13",
+            "2023-05-05",
+            "2024-04-26",
+            "2025-05-16",
+        )
+        self.assertHolidayName(name, self.full_range)
+
+    def test_ascension_day(self):
+        name = "Qilaliarfik"
+        self.assertHolidayName(
+            name,
+            "2020-05-21",
+            "2021-05-13",
+            "2022-05-26",
+            "2023-05-18",
+            "2024-05-09",
+            "2025-05-29",
+        )
+        self.assertHolidayName(name, self.full_range)
+
+    def test_pentecost(self):
+        name = "Piinsip ullua"
+        self.assertHolidayName(
+            name,
+            "2020-05-31",
+            "2021-05-23",
+            "2022-06-05",
+            "2023-05-28",
+            "2024-05-19",
+            "2025-06-08",
+        )
+        self.assertHolidayName(name, self.full_range)
+
+    def test_pentecost_monday(self):
+        name = "Piinsip-aappaa"
+        self.assertHolidayName(
+            name,
+            "2020-06-01",
+            "2021-05-24",
+            "2022-06-06",
+            "2023-05-29",
+            "2024-05-20",
+            "2025-06-09",
+        )
+        self.assertHolidayName(name, self.full_range)
+
+    def test_national_day(self):
+        name = "Ullortuneq"
+        self.assertNoHolidayName(name)
+        self.assertOptionalHolidayName(
+            name, (f"{year}-06-21" for year in range(1983, self.end_year))
+        )
+        self.assertNoOptionalHolidayName(name, range(self.start_year, 1983))
+
+    def test_christmas_eve(self):
+        name = "Juulliaraq"
+        self.assertNoHolidayName(name)
+        self.assertOptionalHolidayName(name, (f"{year}-12-24" for year in self.full_range))
+
+    def test_christmas_day(self):
+        self.assertHolidayName("Juullip ullua", (f"{year}-12-25" for year in self.full_range))
+
+    def test_second_day_of_christmas(self):
+        self.assertHolidayName("Juullip-aappaa", (f"{year}-12-26" for year in self.full_range))
+
+    def test_new_years_eve(self):
+        name = "Ukiortaami"
+        self.assertNoHolidayName(name)
+        self.assertOptionalHolidayName(name, (f"{year}-12-31" for year in self.full_range))
 
     def test_l10n_default(self):
         self.assertLocalizedHolidays(

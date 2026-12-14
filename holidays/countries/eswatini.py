@@ -14,6 +14,7 @@ import warnings
 
 from holidays.calendars.gregorian import JAN, DEC
 from holidays.groups import ChristianHolidays, InternationalHolidays, StaticHolidays
+from holidays.helpers import tr
 from holidays.observed_holiday_base import ObservedHolidayBase, SUN_TO_NEXT_MON, SUN_TO_NEXT_TUE
 
 
@@ -26,7 +27,10 @@ class Eswatini(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, St
     """
 
     country = "SZ"
-    observed_label = "%s (observed)"
+    default_language = "en_SZ"
+    # %s (observed).
+    observed_label = tr("%s (observed)")
+    supported_languages = ("en_SZ", "en_US", "ur_PK")
     start_year = 1939
 
     def __init__(self, *args, **kwargs):
@@ -38,36 +42,47 @@ class Eswatini(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, St
         super().__init__(*args, **kwargs)
 
     def _populate_public_holidays(self):
-        self._add_observed(self._add_new_years_day("New Year's Day"))
+        # New Year's Day.
+        self._add_observed(self._add_new_years_day(tr("New Year's Day")))
 
-        self._add_good_friday("Good Friday")
+        # Good Friday.
+        self._add_good_friday(tr("Good Friday"))
 
-        self._add_easter_monday("Easter Monday")
+        # Easter Monday.
+        self._add_easter_monday(tr("Easter Monday"))
 
-        self._add_ascension_thursday("Ascension Day")
+        # Ascension Day.
+        self._add_ascension_thursday(tr("Ascension Day"))
 
         if self._year >= 1987:
             self._add_observed(
-                apr_19 := self._add_holiday_apr_19("King's Birthday"),
+                # King's Birthday.
+                apr_19 := self._add_holiday_apr_19(tr("King's Birthday")),
                 rule=SUN_TO_NEXT_TUE if apr_19 == self._easter_sunday else SUN_TO_NEXT_MON,
             )
 
         if self._year >= 1969:
             self._add_observed(
-                apr_25 := self._add_holiday_apr_25("National Flag Day"),
+                # National Flag Day.
+                apr_25 := self._add_holiday_apr_25(tr("National Flag Day")),
                 rule=SUN_TO_NEXT_TUE if apr_25 == self._easter_sunday else SUN_TO_NEXT_MON,
             )
 
-        self._add_observed(self._add_labor_day("Worker's Day"))
+        # Workers' Day.
+        self._add_observed(self._add_labor_day(tr("Worker's Day")))
 
         if self._year >= 1983:
-            self._add_observed(self._add_holiday_jul_22("Birthday of Late King Sobhuza"))
+            # Birthday of Late King Sobhuza.
+            self._add_observed(self._add_holiday_jul_22(tr("Birthday of Late King Sobhuza")))
 
-        self._add_observed(self._add_holiday_sep_6("Independence Day"))
+        # Independence Day.
+        self._add_observed(self._add_holiday_sep_6(tr("Independence Day")))
 
-        self._add_observed(self._add_christmas_day("Christmas Day"), rule=SUN_TO_NEXT_TUE)
+        # Christmas Day.
+        self._add_observed(self._add_christmas_day(tr("Christmas Day")), rule=SUN_TO_NEXT_TUE)
 
-        self._add_observed(self._add_christmas_day_two("Boxing Day"))
+        # Boxing Day.
+        self._add_observed(self._add_christmas_day_two(tr("Boxing Day")))
 
 
 class Swaziland(Eswatini):
@@ -88,8 +103,11 @@ class SZW(Eswatini):
 
 
 class EswatiniStaticHolidays:
+    # Y2K changeover.
+    y2k_changeover = tr("Y2K changeover")
+
     special_public_holidays = {
         # https://web.archive.org/web/20250413193906/https://mg.co.za/article/1999-12-09-swaziland-declares-bank-holidays/
-        1999: (DEC, 31, "Y2K changeover"),
-        2000: (JAN, 3, "Y2K changeover"),
+        1999: (DEC, 31, y2k_changeover),
+        2000: (JAN, 3, y2k_changeover),
     }

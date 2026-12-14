@@ -116,6 +116,7 @@ class UnitedStates(
         * Northern Mariana Islands (subdivision MP):
             * <https://web.archive.org/web/20240727045236/https://governor.gov.mp/archived-news/executive-actions-archive/memorandum-2022-legal-holidays/>
             * <https://web.archive.org/web/20250429140158/https://governor.gov.mp/archived-news/executive-actions-archive/memorandum-2022-legal-holidays/>
+            * [2022 Runoff Election Day](https://web.archive.org/web/20251006174500/https://governor.gov.mp/archived-news/memo-runoff-election-day-holiday/)
         * Alaska:
             * [Proclamation 3269 - Admission of the State of Alaska Into the Union](https://web.archive.org/web/20250613173049/https://www.presidency.ucsb.edu/documents/proclamation-3269-admission-the-state-alaska-into-the-union)
             * [Alaska Statutes, Sec. 44.12.010](https://web.archive.org/web/20251014215648/https://www.akleg.gov/basis/statutes.asp#44.12.010)
@@ -1699,7 +1700,8 @@ class UnitedStatesStaticHolidays(StaticHolidays):
         * [2020, EO 13965](https://web.archive.org/web/20250212090335/https://www.federalregister.gov/documents/2020/12/16/2020-27807/providing-for-the-closing-of-executive-departments-and-agencies-of-the-federal-government-on)
         * [2024, EO 14129](https://web.archive.org/web/20250219155414/https://www.federalregister.gov/documents/2024/12/26/2024-31143/providing-for-the-closing-of-executive-departments-and-agencies-of-the-federal-government-on)
         * [2025, EO 14133](https://web.archive.org/web/20250218220403/https://www.federalregister.gov/documents/2025/01/03/2024-31766/providing-for-the-closing-of-executive-departments-and-agencies-of-the-federal-government-on-january)
-        * [2025, EO 14371](https://web.archive.org/web/20251219180805/https://www.whitehouse.gov/presidential-actions/2025/12/providing-for-the-closure-of-executive-departments-and-agencies-of-the-federal-government-on-december-24-2025-and-december-26-2025/)
+        * [2025, EO 14371](https://web.archive.org/web/20261102041956/https://www.federalregister.gov/documents/2025/12/23/2025-23847/providing-for-the-closing-of-executive-departments-and-agencies-of-the-federal-government-on)
+        * [2026](https://web.archive.org/web/20261212032859/https://www.whitehouse.gov/presidential-actions/2026/12/providing-for-the-closing-of-executive-departments-and-agencies-of-the-federal-government-on-december-24-2026/)
 
 
     Pre-1971 Inauguration Day observances have been moved here.
@@ -1765,6 +1767,12 @@ class UnitedStatesStaticHolidays(StaticHolidays):
             (DEC, 24, christmas_eve_name),
             (DEC, 26, day_after_christmas_name),
         ),
+        2026: (DEC, 24, christmas_eve_name),
+    }
+
+    special_mp_public_holidays = {
+        # Election Day.
+        2022: (NOV, 25, tr("Election Day")),
     }
 
     # Pre-1953 Inauguration Day observances.

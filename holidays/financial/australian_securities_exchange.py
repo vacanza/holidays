@@ -66,7 +66,7 @@ class AustralianSecuritiesExchange(
 
     market = "XASX"
     default_language = "en_AU"
-    supported_languages = ("en_AU", "en_US", "th")
+    supported_languages = ("en_AU", "en_US", "th", "uk")
     supported_categories = (HALF_DAY, PUBLIC, RESTRICTED_SETTLEMENT)
     start_year = 2000
 

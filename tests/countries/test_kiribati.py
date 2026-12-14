@@ -235,9 +235,28 @@ class TestKiribati(CommonCountryTests, TestCase):
         self.assertHolidayName(f"{name} (observed)", obs_dts)
         self.assertNoNonObservedHoliday(obs_dts)
 
-    def test_2025(self):
-        self.assertHolidaysInYear(
-            2025,
+    def test_l10n_default(self):
+        self.assertLocalizedHolidays(
+            ("2025-01-01", "New Year's Day"),
+            ("2025-03-08", "International Women's Day"),
+            ("2025-03-10", "International Women's Day (observed)"),
+            ("2025-04-18", "Good Friday"),
+            ("2025-04-19", "National Health Day"),
+            ("2025-04-21", "Easter Monday; National Health Day (observed)"),
+            ("2025-07-11", "Gospel Day"),
+            ("2025-07-12", "National Day - Independence Anniversary"),
+            ("2025-07-14", "National Day - Independence Anniversary (observed)"),
+            ("2025-07-15", "National Day (in honor of Unimwane)"),
+            ("2025-07-16", "National Day (in honor of Unaine)"),
+            ("2025-08-05", "Youth Day"),
+            ("2025-12-09", "Human Rights and Peace Day"),
+            ("2025-12-25", "Christmas Day"),
+            ("2025-12-26", "Boxing Day"),
+        )
+
+    def test_l10n_en_us(self):
+        self.assertLocalizedHolidays(
+            "en_US",
             ("2025-01-01", "New Year's Day"),
             ("2025-03-08", "International Women's Day"),
             ("2025-03-10", "International Women's Day (observed)"),

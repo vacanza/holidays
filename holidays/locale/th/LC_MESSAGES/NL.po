@@ -14,11 +14,11 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.109\n"
+"Project-Id-Version: Holidays 0.111\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2025-10-15 13:18+0700\n"
-"PO-Revision-Date: 2026-11-09 22:24+0530\n"
-"Last-Translator: Yash Goyal <yg364550@gmail.com>\n"
+"PO-Revision-Date: 2026-12-03 00:11+0530\n"
+"Last-Translator: Aditya Ranganekar <ranganekaraditya@gmail.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: th\n"
 "MIME-Version: 1.0\n"
@@ -95,3 +95,23 @@ msgstr "ปิดเทอมฤดูร้อน"
 #. Autumn Break.
 msgid "Herfstvakantie"
 msgstr "ปิดเทอมฤดูใบไม้ร่วง"
+
+#. Remembrance of the Dead.
+msgid "Dodenherdenking"
+msgstr "วันรำลึกแห่งชาติ"
+
+#. Mother's Day.
+msgid "Moederdag"
+msgstr "วันแม่"
+
+#. Father's Day.
+msgid "Vaderdag"
+msgstr "วันพ่อ"
+
+#. Saint Nicholas' Eve.
+msgid "Sinterklaasavond"
+msgstr "วันก่อนวันนักบุญนิโคลัส"
+
+#. New Year's Eve.
+msgid "Oudejaarsdag"
+msgstr "วันสิ้นปี"
