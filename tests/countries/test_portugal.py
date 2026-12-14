@@ -312,6 +312,8 @@ class TestPortugal(CommonCountryTests, TestCase):
     def test_saint_anthonys_day(self):
         name = "Dia de Santo António"
         self.assertNoHolidayName(name)
+        self.assertOptionalHolidayName(name, (f"{year}-06-13" for year in self.full_range))
+
         for subdiv, holidays in self.subdiv_holidays.items():
             if subdiv in {"11", "17"}:
                 self.assertHolidayName(
@@ -320,7 +322,6 @@ class TestPortugal(CommonCountryTests, TestCase):
                 self.assertNoHolidayName(name, holidays, range(self.start_year, 1911))
             else:
                 self.assertNoHolidayName(name, holidays)
-        self.assertOptionalHolidayName(name, (f"{year}-06-13" for year in self.full_range))
 
     def test_municipal_holiday_of_portalegre(self):
         name = "Dia do Município de Portalegre"
