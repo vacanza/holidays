@@ -58,7 +58,7 @@ class Laos(ObservedHolidayBase, InternationalHolidays, StaticHolidays, ThaiCalen
     default_language = "lo"
     # %s (in lieu).
     observed_label = tr("ພັກຊົດເຊີຍ%s")
-    supported_languages = ("en_US", "lo", "th")
+    supported_languages = ("en_US", "kn", "lo", "th")
     # Available post-Lao PDR proclamation on Dec 2, 1975.
     start_year = 1976
 

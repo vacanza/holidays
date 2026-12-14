@@ -1,0 +1,113 @@
+#  holidays
+#  --------
+#  A fast, efficient Python library for generating country, province and state
+#  specific sets of holidays on the fly. It aims to make determining whether a
+#  specific date is a holiday as fast and flexible as possible.
+#
+#  Authors: Vacanza Team and individual contributors (see CONTRIBUTORS file)
+#           dr-prodigy <dr.prodigy.github@gmail.com> (c) 2017-2023
+#           ryanss <ryanssdev@icloud.com> (c) 2014-2017
+#  Website: https://github.com/vacanza/holidays
+#  License: MIT (see LICENSE file)
+#
+# Solomon Islands holidays ur_PK localization.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Holidays 0.111\n"
+"Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
+"POT-Creation-Date: 2026-12-04 17:08+0500\n"
+"PO-Revision-Date: 2026-12-04 17:08+0500\n"
+"Last-Translator: Syed Ahmer Shah <syedahmershahofficial@gmail.com>\n"
+"Language-Team: Holidays Localization Team\n"
+"Language: ur_PK\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Lingva 5.0.7\n"
+"X-Source-Language: en_SB\n"
+
+#. %s (observed).
+#, c-format
+msgid "%s (observed)"
+msgstr "%s (منایا گیا)"
+
+#. New Year's Day.
+msgid "New Year's Day"
+msgstr "نئے سال کا دن"
+
+#. Good Friday.
+msgid "Good Friday"
+msgstr "گڈ فرائیڈے"
+
+#. Holy Saturday.
+msgid "Holy Saturday"
+msgstr "مقدس ہفتہ"
+
+#. Easter Monday.
+msgid "Easter Monday"
+msgstr "ایسٹر پیر"
+
+#. Pentecost Monday.
+msgid "Whit Monday"
+msgstr "وائٹ پیر"
+
+#. King's Birthday.
+msgid "King's Birthday"
+msgstr "بادشاہ کی سالگرہ"
+
+#. Queen's Birthday.
+msgid "Queen's Birthday"
+msgstr "ملکہ کی سالگرہ"
+
+#. Independence Day.
+msgid "Independence Day"
+msgstr "یوم آزادی"
+
+#. Christmas Day.
+msgid "Christmas Day"
+msgstr "کرسمس کا دن"
+
+#. National Day of Thanksgiving.
+msgid "National Day of Thanksgiving"
+msgstr "قومی یوم تشکر"
+
+#. Central Province Day.
+msgid "Central Province Day"
+msgstr "سینٹرل صوبے کا دن"
+
+#. Choiseul Province Day.
+msgid "Choiseul Province Day"
+msgstr "شوازل صوبے کا دن"
+
+#. Guadalcanal Province Day.
+msgid "Guadalcanal Province Day"
+msgstr "گواڈل کینال صوبے کا دن"
+
+#. Isabel Province Day.
+msgid "Isabel Province Day"
+msgstr "ازابیل صوبے کا دن"
+
+#. Makira-Ulawa Province Day.
+msgid "Makira-Ulawa Province Day"
+msgstr "ماکیرا-اولاوا صوبے کا دن"
+
+#. Malaita Province Day.
+msgid "Malaita Province Day"
+msgstr "مالائیتا صوبے کا دن"
+
+#. Rennell and Bellona Province Day.
+msgid "Rennell and Bellona Province Day"
+msgstr "رینل اور بیلونا صوبے کا دن"
+
+#. Temotu Province Day.
+msgid "Temotu Province Day"
+msgstr "تیموتو صوبے کا دن"
+
+#. Western Province Day.
+msgid "Western Province Day"
+msgstr "ویسٹرن صوبے کا دن"
+
+#. Public Holiday.
+msgid "Public Holiday"
+msgstr "سرکاری تعطیل"

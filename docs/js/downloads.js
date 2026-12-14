@@ -32,6 +32,7 @@ function holidayDownloads() {
                     this.manifest = await localResponse.json();
                     this.fetchMode = 'local';
                 } catch (e) {
+                    // Local assets may be unavailable; fall back to the hosted manifest.
                     const remoteResponse = await fetch(this.remoteBaseUrl + 'ics/index.json');
                     this.manifest = await remoteResponse.json();
                     this.fetchMode = 'remote';
@@ -44,7 +45,7 @@ function holidayDownloads() {
         },
 
         // Formatting Helper Functions
-        formatLabel: (str) => str.charAt(0).toUpperCase() + str.slice(1).replace(/_/g, ' '),
+        formatLabel: (str) => str.charAt(0).toUpperCase() + str.slice(1).replaceAll('_', ' '),
         _getPath: function(cat, ext) {
             return `ics/${this.type}/${this.selectedEntity}/${this.selectedSubdiv}_${this.selectedLang}_${cat}.${ext}`;
         },
@@ -89,7 +90,7 @@ function holidayDownloads() {
         get filename() {
             if (!this.selectedEntity) return '';
 
-            const name = (this.activeData?.name || this.selectedEntity).replace(/ /g, '-');
+            const name = (this.activeData?.name || this.selectedEntity).replaceAll(' ', '-');
             const sub = this.selectedSubdiv !== 'ALL' ? this.selectedSubdiv : '';
             const cat = this.selectedCategory === 'ALL' ? 'all' : this.selectedCategory;
             const years = this.startYear !== this.endYear ? `${this.startYear}-${this.endYear}` : this.startYear;
@@ -116,7 +117,9 @@ function holidayDownloads() {
             this.startYear = currentYear;
             this.endYear = currentYear;
 
-            this.updatePreview();
+            this.updatePreview().catch(e => {
+                console.error("Failed to update preview", e);
+            });
         },
 
         // Set Year Range Based on Selection
@@ -134,12 +137,17 @@ function holidayDownloads() {
         // Validate Selected Years
         validateYears() {
             if (this.startYear > this.endYear) this.endYear = this.startYear;
-            this.updatePreview();
+            this.updatePreview().catch(e => {
+                console.error("Failed to update preview", e);
+            });
         },
 
         // Update Preview Data
         async updatePreview() {
-            if (!this.selectedEntity) return (this.previewYears = []);
+            if (!this.selectedEntity) {
+                this.previewYears = [];
+                return this.previewYears;
+            }
 
             // Abort previous requests if a new one is triggered
             if (this.abortController) {
@@ -148,39 +156,47 @@ function holidayDownloads() {
             this.abortController = new AbortController();
             const signal = this.abortController.signal;
 
-            const categories = this.categoriesToFetch;
-            const reqs = categories.map(cat =>
-                this._fetchFile(this._getPath(cat, 'json'), { signal })
-                    .then(r => r.ok ? r.json() : [])
-                    .catch(e => {
-                        if (e.name !== 'AbortError') return [];
+            try {
+                const categories = this.categoriesToFetch;
+                const reqs = categories.map(cat =>
+                    this._fetchFile(this._getPath(cat, 'json'), { signal })
+                        .then(r => r.ok ? r.json() : [])
+                        .catch(e => {
+                            if (e.name !== 'AbortError') return [];
+                        })
+                );
+
+                const eventsList = await Promise.all(reqs);
+                if (signal.aborted) return;
+
+                const events = eventsList
+                    .flat()
+                    .filter(event => {
+                        const year = Number(event.date.slice(0, 4));
+                        return year >= this.startYear && year <= this.endYear;
                     })
-            );
+                    .sort((a, b) => a.date.localeCompare(b.date));
 
-            const eventsList = await Promise.all(reqs);
-            if (signal.aborted) return;
-
-            const events = eventsList
-                .flat()
-                .filter(event => {
+                const grouped = {};
+                for (const event of events) {
                     const year = Number(event.date.slice(0, 4));
-                    return year >= this.startYear && year <= this.endYear;
-                })
-                .sort((a, b) => a.date.localeCompare(b.date));
 
-            const grouped = {};
-            for (const event of events) {
-                const year = Number(event.date.slice(0, 4));
-
-                if (!grouped[year]) {
-                    grouped[year] = [];
+                    if (!grouped[year]) {
+                        grouped[year] = [];
+                    }
+                    grouped[year].push(event);
                 }
-                grouped[year].push(event);
-            }
 
-            this.previewYears = Object.entries(grouped)
-                .sort(([a], [b]) => Number(a) - Number(b))
-                .map(([year, events]) => ({ year: Number(year), events }));
+                if (signal.aborted) return;
+                this.previewYears = Object.entries(grouped)
+                    .sort(([a], [b]) => Number(a) - Number(b))
+                    .map(([year, events]) => ({ year: Number(year), events }));
+            } catch (e) {
+                // A newer selection owns the preview. Keep whatever it has written.
+                if (signal.aborted) return;
+                this.previewYears = [];
+                throw e;
+            }
         },
 
         // Download ICS File
@@ -194,8 +210,8 @@ function holidayDownloads() {
             const results = await Promise.all(fetches);
 
             const dynamicHeader = results
-                .find(text => text)
-                .match(/^[\s\S]*?CALSCALE:GREGORIAN/m)[0];
+                .find(Boolean)
+                .match(/^[\s\S]*?CALSCALE:GREGORIAN/)[0];
 
             // Combine events from all fetched files
             const combinedEvents = results

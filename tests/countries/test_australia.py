@@ -686,6 +686,7 @@ class TestAustralia(CommonCountryTests, TestCase):
 
         subdiv_start_years = {
             "ACT": 2016,
+            "Brisbane": 2017,
             "NSW": 2011,
             "NSW Western": 2011,
             "NT": 2024,
@@ -907,7 +908,7 @@ class TestAustralia(CommonCountryTests, TestCase):
 
         for subdiv, holidays in self.subdiv_holidays.items():
             match subdiv:
-                case "QLD":
+                case "QLD" | "Brisbane":
                     self.assertHolidayName(
                         name_queen,
                         holidays,
@@ -1683,6 +1684,7 @@ class TestAustralia(CommonCountryTests, TestCase):
         self.assertNoHolidayName(name_7pm)
 
         subdiv_names_start_years = {
+            "Brisbane": (name_6pm, 2019),
             "NT": (name_7pm, 2016),
             "QLD": (name_6pm, 2019),
             "SA": (name_7pm, 2012),
@@ -1908,7 +1910,7 @@ class TestAustralia(CommonCountryTests, TestCase):
         self.assertNoHolidayName(name)
 
         for subdiv, holidays in self.subdiv_holidays.items():
-            if subdiv == "QLD":
+            if subdiv == "Brisbane":
                 self.assertHolidayName(
                     name,
                     holidays,

@@ -51,6 +51,22 @@ class TestIceFuturesEurope(CommonFinancialTests, TestCase):
             ("2024-12-25", "Christmas Day"),
         )
 
+    def test_2025(self):
+        self.assertHolidays(
+            IceFuturesEurope(years=2025),
+            ("2025-01-01", "New Year's Day"),
+            ("2025-04-18", "Good Friday"),
+            ("2025-12-25", "Christmas Day"),
+        )
+
+    def test_2026(self):
+        self.assertHolidays(
+            IceFuturesEurope(years=2026),
+            ("2026-01-01", "New Year's Day"),
+            ("2026-04-03", "Good Friday"),
+            ("2026-12-25", "Christmas Day"),
+        )
+
     def test_l10n_default(self):
         self.assertLocalizedHolidays(
             ("2023-01-02", "New Year's Day"),
@@ -72,6 +88,14 @@ class TestIceFuturesEurope(CommonFinancialTests, TestCase):
             ("2023-01-02", "วันขึ้นปีใหม่"),
             ("2023-04-07", "วันศุกร์ประเสริฐ"),
             ("2023-12-25", "วันคริสต์มาส"),
+        )
+
+    def test_l10n_uk(self):
+        self.assertLocalizedHolidays(
+            "uk",
+            ("2023-01-02", "Новий рік"),
+            ("2023-04-07", "Страсна пʼятниця"),
+            ("2023-12-25", "Різдво Христове"),
         )
 
     def test_l10n_ur_pk(self):

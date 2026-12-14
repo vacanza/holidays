@@ -29,7 +29,7 @@ class Serbia(ObservedHolidayBase, ChristianHolidays, InternationalHolidays):
     observed_label = tr("%s (слободан дан)")
     # Independence Restored on June 5th, 2006.
     start_year = 2007
-    supported_languages = ("en_US", "sr")
+    supported_languages = ("en_US", "sr", "uk")
 
     def __init__(self, *args, **kwargs):
         ChristianHolidays.__init__(self, JULIAN_CALENDAR)

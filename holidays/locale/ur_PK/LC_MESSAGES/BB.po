@@ -1,0 +1,89 @@
+#  holidays
+#  --------
+#  A fast, efficient Python library for generating country, province and state
+#  specific sets of holidays on the fly. It aims to make determining whether a
+#  specific date is a holiday as fast and flexible as possible.
+#
+#  Authors: Vacanza Team and individual contributors (see CONTRIBUTORS file)
+#           dr-prodigy <dr.prodigy.github@gmail.com> (c) 2017-2023
+#           ryanss <ryanssdev@icloud.com> (c) 2014-2017
+#  Website: https://github.com/vacanza/holidays
+#  License: MIT (see LICENSE file)
+#
+# Barbados holidays ur_PK localization.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Holidays 0.110\n"
+"Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
+"POT-Creation-Date: 2026-11-29 22:32+0500\n"
+"PO-Revision-Date: 2026-11-29 22:33+0500\n"
+"Last-Translator: Syed Ahmer Shah <syedahmershahofficial@gmail.com>\n"
+"Language-Team: Holidays Localization Team\n"
+"Language: ur_PK\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Lingva 5.0.7\n"
+"X-Source-Language: en_BB\n"
+
+#. %s (observed).
+#, c-format
+msgid "%s (observed)"
+msgstr "%s (منایا گیا)"
+
+#. New Year's Day.
+msgid "New Year's Day"
+msgstr "نئے سال کا دن"
+
+#. Errol Barrow Day.
+msgid "Errol Barrow Day"
+msgstr "ایرول بیرو کا دن"
+
+#. Good Friday.
+msgid "Good Friday"
+msgstr "گڈ فرائیڈے"
+
+#. Easter Monday.
+msgid "Easter Monday"
+msgstr "ایسٹر پیر"
+
+#. National Heroes Day.
+msgid "National Heroes Day"
+msgstr "ہیروز کا قومی دن"
+
+#. May Day.
+msgid "May Day"
+msgstr "یوم مئی"
+
+#. Pentecost Monday.
+msgid "Whit Monday"
+msgstr "وائٹ پیر"
+
+#. Emancipation Day.
+msgid "Emancipation Day"
+msgstr "یوم نجات غلاماں"
+
+#. Kadooment Day.
+msgid "Kadooment Day"
+msgstr "کڈومنٹ ڈے"
+
+#. Independence Day.
+msgid "Independence Day"
+msgstr "یوم آزادی"
+
+#. Christmas Day.
+msgid "Christmas Day"
+msgstr "کرسمس کا دن"
+
+#. Boxing Day.
+msgid "Boxing Day"
+msgstr "باکسنگ ڈے"
+
+#. Public Holiday.
+msgid "Public Holiday"
+msgstr "سرکاری تعطیل"
+
+#. 50th Anniversary of CARICOM Holiday.
+msgid "50th Anniversary of CARICOM Holiday"
+msgstr "کیریکوم کی 50ویں سالگرہ کی تعطیل"

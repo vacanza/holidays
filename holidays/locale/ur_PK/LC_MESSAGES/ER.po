@@ -1,0 +1,97 @@
+#  holidays
+#  --------
+#  A fast, efficient Python library for generating country, province and state
+#  specific sets of holidays on the fly. It aims to make determining whether a
+#  specific date is a holiday as fast and flexible as possible.
+#
+#  Authors: Vacanza Team and individual contributors (see CONTRIBUTORS file)
+#           dr-prodigy <dr.prodigy.github@gmail.com> (c) 2017-2023
+#           ryanss <ryanssdev@icloud.com> (c) 2014-2017
+#  Website: https://github.com/vacanza/holidays
+#  License: MIT (see LICENSE file)
+#
+# Eritrea holidays ur_PK localization.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Holidays 0.111\n"
+"Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
+"POT-Creation-Date: 2026-12-12 03:51+0500\n"
+"PO-Revision-Date: 2026-12-12 03:51+0500\n"
+"Last-Translator: Syed Ahmer Shah <syedahmershahofficial@gmail.com>\n"
+"Language-Team: Holidays Localization Team\n"
+"Language: ur_PK\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Lingva 5.0.7\n"
+"X-Source-Language: ti\n"
+
+#. %s (estimated).
+#, c-format
+msgid "%s (ግምት)"
+msgstr "%s (اندازاً)"
+
+#. New Year's Day.
+msgid "ሓዲሽ ዓመት"
+msgstr "نئے سال کا دن"
+
+#. Orthodox Christmas.
+msgid "ልደት"
+msgstr "آرتھوڈوکس کرسمس"
+
+#. Epiphany.
+msgid "ጥምቀት"
+msgstr "عیدِ ظہورِ مسیح"
+
+#. Women's Day.
+msgid "መዓልቲ ኣነስቲ"
+msgstr "یوم خواتین"
+
+#. Good Friday.
+msgid "ዓርቢ ስቅለት"
+msgstr "گڈ فرائیڈے"
+
+#. Orthodox Easter.
+msgid "ፋሲካ"
+msgstr "آرتھوڈوکس ایسٹر"
+
+#. International Workers' Day.
+msgid "ዓለማዊ መዓልቲ ሰራሕተኛታት"
+msgstr "مزدوروں کا عالمی دن"
+
+#. Independence Day.
+msgid "መዓልቲ ናጽነት"
+msgstr "یوم آزادی"
+
+#. Martyrs' Day.
+msgid "መዓልቲ ስውኣት"
+msgstr "شہداء کا دن"
+
+#. Revolution Day.
+msgid "ባሕቲ መስከረም"
+msgstr "یوم انقلاب"
+
+#. Ethiopian New Year.
+msgid "ሓድሽ ዓመት ግእዝ"
+msgstr "ایتھوپیائی نیا سال"
+
+#. Finding of the True Cross.
+msgid "መስቀል"
+msgstr "صلیبِ حقیقی کی دریافت"
+
+#. Prophet's Birthday.
+msgid "መውሊድ"
+msgstr "عید میلاد النبی"
+
+#. Eid al-Fitr.
+msgid "ዒድ ኣልፈጥር"
+msgstr "عید الفطر"
+
+#. Eid al-Adha.
+msgid "ዒድ ኣልኣድሓ"
+msgstr "عید الاضحی"
+
+#. Fenkil Day.
+msgid "ፈንቅል"
+msgstr "فنقل کا دن"
