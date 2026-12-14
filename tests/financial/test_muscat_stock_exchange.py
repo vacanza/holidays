@@ -25,8 +25,13 @@ class TestMuscatStockExchange(CommonFinancialTests, TestCase):
         self.assertTrue(hasattr(self.holidays, "market"))
         self.assertIsNone(getattr(self.holidays, "country", None))
 
-    def test_market_closure(self):
-        self.assertHolidayName("إغلاق السوق", "2021-10-03", "2021-10-04", "2024-02-12")
+    def test_special_holidays(self):
+        self.assertHolidayName(
+            "إغلاق السوق",
+            "2021-10-03",
+            "2021-10-04",
+            "2024-02-12",
+        )
 
     def test_weekend_holidays_are_not_trading_days(self):
         self.assertNoHoliday(
