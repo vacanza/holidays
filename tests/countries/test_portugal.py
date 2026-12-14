@@ -158,11 +158,6 @@ class TestPortugal(CommonCountryTests, TestCase):
         )
         self.assertOptionalHolidayName(name, self.full_range)
 
-    def test_optional_saint_anthonys_day(self):
-        name = "Dia de Santo António"
-        self.assertNoHolidayName(name)
-        self.assertOptionalHolidayName(name, (f"{year}-06-13" for year in self.full_range))
-
     def test_christmas_eve(self):
         name = "Véspera de Natal"
         self.assertNoHolidayName(name)
@@ -222,7 +217,7 @@ class TestPortugal(CommonCountryTests, TestCase):
             else:
                 self.assertNoHolidayName(name, holidays)
 
-    def test_our_lady_of_graces(self):
+    def test_feast_of_our_lady_of_graces(self):
         name = "Dia de Nossa Senhora das Graças"
         self.assertNoHolidayName(name)
         for subdiv, holidays in self.subdiv_holidays.items():
@@ -234,7 +229,7 @@ class TestPortugal(CommonCountryTests, TestCase):
             else:
                 self.assertNoHolidayName(name, holidays)
 
-    def test_our_lady_of_mercoles(self):
+    def test_feast_of_our_lady_of_mercoles(self):
         name = "Dia de Nossa Senhora de Mércoles"
         self.assertNoHolidayName(name)
         for subdiv, holidays in self.subdiv_holidays.items():
@@ -278,7 +273,7 @@ class TestPortugal(CommonCountryTests, TestCase):
             else:
                 self.assertNoHolidayName(name, holidays)
 
-    def test_faro_municipal_holiday(self):
+    def test_municipal_holiday_of_faro(self):
         name = "Dia do Município de Faro"
         self.assertNoHolidayName(name)
         for subdiv, holidays in self.subdiv_holidays.items():
@@ -290,7 +285,7 @@ class TestPortugal(CommonCountryTests, TestCase):
             else:
                 self.assertNoHolidayName(name, holidays)
 
-    def test_guarda_municipal_holiday(self):
+    def test_municipal_holiday_of_guarda(self):
         name = "Dia do Município da Guarda"
         self.assertNoHolidayName(name)
         for subdiv, holidays in self.subdiv_holidays.items():
@@ -302,7 +297,7 @@ class TestPortugal(CommonCountryTests, TestCase):
             else:
                 self.assertNoHolidayName(name, holidays)
 
-    def test_leiria_municipal_holiday(self):
+    def test_municipal_holiday_of_leiria(self):
         name = "Dia do Município de Leiria"
         self.assertNoHolidayName(name)
         for subdiv, holidays in self.subdiv_holidays.items():
@@ -325,8 +320,9 @@ class TestPortugal(CommonCountryTests, TestCase):
                 self.assertNoHolidayName(name, holidays, range(self.start_year, 1911))
             else:
                 self.assertNoHolidayName(name, holidays)
+        self.assertOptionalHolidayName(name, (f"{year}-06-13" for year in self.full_range))
 
-    def test_portalegre_municipal_holiday(self):
+    def test_municipal_holiday_of_portalegre(self):
         name = "Dia do Município de Portalegre"
         self.assertNoHolidayName(name)
         for subdiv, holidays in self.subdiv_holidays.items():
@@ -362,7 +358,7 @@ class TestPortugal(CommonCountryTests, TestCase):
             else:
                 self.assertNoHolidayName(name, holidays)
 
-    def test_our_lady_of_sorrows(self):
+    def test_feast_of_our_lady_of_sorrows(self):
         name = "Dia de Nossa Senhora da Agonia"
         self.assertNoHolidayName(name)
         for subdiv, holidays in self.subdiv_holidays.items():
@@ -427,7 +423,7 @@ class TestPortugal(CommonCountryTests, TestCase):
                 self.assertNoHolidayName(name_1979, holidays)
                 self.assertNoHolidayName(name_1989, holidays)
 
-    def test_primeira_oitava(self):
+    def test_first_octave(self):
         name = "Primeira Oitava"
         self.assertNoHolidayName(name)
         for subdiv, holidays in self.subdiv_holidays.items():
