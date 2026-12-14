@@ -53,6 +53,18 @@ class EntityInheritedStaticHolidays:
     }
 
 
+class EntityFilteredStaticHolidays:
+    special_public_holidays = {
+        1991: (JAN, 8, None),
+        2024: (FEB, 19, None),
+        2222: (
+            (FEB, 2, None),
+            (FEB, 2, "Replaced Holiday"),
+        ),
+        3333: (FEB, 2, None),
+    }
+
+
 class EntityStub(HolidayBase):
     def _add_observed(self, dt: date, *, before: bool = True, after: bool = True) -> None:
         if not self.observed:
@@ -136,6 +148,7 @@ class CountryStub5(HolidayBase, ChristianHolidays):
 
 class CountryStub6(EntityStub, StaticHolidays):
     country = "CS6"
+    end_year = 3400
 
     def __init__(self, *args, **kwargs):
         StaticHolidays.__init__(
@@ -1265,6 +1278,92 @@ class TestSpecialHolidaysMultiple(TestCase):
         self.assertTrue(hb_parent.is_working_day("2024-02-24"))
         self.assertTrue(hb_inherited.is_working_day("2024-02-17"))
         self.assertTrue(hb_inherited.is_working_day("2024-02-24"))
+
+    def test_special_holidays_removal(self):
+        original_parent = dict(EntityStubStaticHolidays.special_public_holidays)
+        original_child = dict(EntityFilteredStaticHolidays.special_public_holidays)
+        hb_parent = CountryStub6()
+        hb_filtered = CountryStub6(static_holidays_classes=(EntityFilteredStaticHolidays,))
+
+        self.assertEqual(EntityStubStaticHolidays.special_public_holidays, original_parent)
+        self.assertEqual(EntityFilteredStaticHolidays.special_public_holidays, original_child)
+
+        self.assertIn(date(1991, JAN, 13), hb_parent.weekend_workdays)
+        self.assertNotIn(date(1991, JAN, 13), hb_filtered.weekend_workdays)
+        self.assertIn("1991-01-07", hb_filtered)
+        self.assertNotIn("1991-01-08", hb_filtered)
+
+        self.assertEqual(hb_parent["2222-02-02"], "Test holiday")
+        self.assertEqual(hb_filtered["2222-02-02"], "Replaced Holiday")
+
+        self.assertIn("3333-02-02", hb_parent)
+        self.assertNotIn("3333-02-02", hb_filtered)
+        self.assertNotIn(3333, hb_filtered.special_public_holidays)
+
+        self.assertIn("2024-02-19", hb_parent)
+        self.assertNotIn("2024-02-19", hb_filtered)
+        self.assertEqual(hb_filtered["2024-10-07"], "From 12/10/2024")
+        self.assertTrue(hb_parent.is_working_day("2024-02-24"))
+        self.assertFalse(hb_filtered.is_working_day("2024-02-24"))
+
+    def test_special_holidays_removal_in_first_source(self):
+        class FirstSourceRemoval:
+            special_public_holidays = {
+                2023: ((FEB, 1, "Holiday"), (FEB, 1, None)),
+                2024: (OCT, 1, None),
+            }
+
+        sh = StaticHolidays(FirstSourceRemoval)
+        self.assertEqual(sh.special_public_holidays, {})
+
+    def test_special_holidays_removal_cross_year_and_readd(self):
+        class StubEntity(HolidayBase, StaticHolidays):
+            country = "STE"
+
+            def __init__(self, static_classes, *args, **kwargs) -> None:
+                StaticHolidays.__init__(self, static_classes)
+                super().__init__(*args, **kwargs)
+
+        class ParentCrossYear:
+            special_public_holidays = {2025: (JAN, 2, DEC, 28, 2024)}
+            substituted_date_format = "%d/%m/%Y"
+            substituted_label = "From %s"
+
+        class RemoveAll:
+            special_public_holidays = {
+                2025: ((JAN, 2, None), (FEB, 5, None)),
+                2026: (OCT, 1, None),
+            }
+
+        class AddLater:
+            special_public_holidays = {2025: (JAN, 2, "Re-added Holiday")}
+
+        hb_parent = StubEntity(ParentCrossYear)
+        self.assertIn(date(2024, DEC, 28), hb_parent.weekend_workdays)
+
+        hb_empty = StubEntity((ParentCrossYear, RemoveAll))
+        self.assertEqual(hb_empty.special_public_holidays, {})
+        self.assertNotIn(date(2024, DEC, 28), hb_empty.weekend_workdays)
+        self.assertNotIn("2025-01-02", hb_empty)
+
+        hb_readded = StubEntity((ParentCrossYear, RemoveAll, AddLater))
+        self.assertEqual(hb_readded["2025-01-02"], "Re-added Holiday")
+        self.assertNotIn(date(2024, DEC, 28), hb_readded.weekend_workdays)
+
+    def test_special_holidays_removal_class_dict_isolation(self):
+        class ClassLevelStatic(StaticHolidays):
+            special_public_holidays = {2023: (FEB, 1, "Class Holiday")}
+
+        class RemoveClassHoliday:
+            special_public_holidays = {2023: (FEB, 1, None)}
+
+        original = dict(ClassLevelStatic.special_public_holidays)
+        sh_removed = ClassLevelStatic(RemoveClassHoliday)
+        self.assertEqual(sh_removed.special_public_holidays, {})
+        self.assertEqual(ClassLevelStatic.special_public_holidays, original)
+
+        sh_other = ClassLevelStatic(())
+        self.assertEqual(sh_other.special_public_holidays, original)
 
 
 class TestStandardMethods(TestCase):
