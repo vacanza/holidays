@@ -106,7 +106,7 @@ msgstr "क्रिसमस"
 
 #. Pesach.
 msgid "عيد الفصح"
-msgstr "यहूदी पासओवर"
+msgstr "फसह"
 
 #. Yom Kippur.
 msgid "عيد الغفران"
@@ -142,7 +142,7 @@ msgstr "यज़ीदी ग्रीष्मोत्सव"
 
 #. Feast of the Assembly.
 msgid "عيد الجمعية"
-msgstr "जमाअत पर्व"
+msgstr "यज़ीदी समागम पर्व"
 
 #. Feast of Êzî.
 msgid "عيد إيزي"
