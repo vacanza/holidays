@@ -44,18 +44,12 @@ class HoChiMinhCityStockExchange(Vietnam):
     def __init__(self, *args, **kwargs):
         StaticHolidays.__init__(self, HoChiMinhCityStockExchangeStaticHolidays)
         super().__init__(*args, **kwargs)
-        # Also clear the make-up workdays preloaded before any year is populated.
         self.weekend_workdays.clear()
 
     def _populate_common_holidays(self):
         super()._populate_common_holidays()
 
-        # HOSE keeps Saturday make-up workdays closed.
         self.weekend_workdays.clear()
-
-    def _populate_public_holidays(self):
-        super()._populate_public_holidays()
-
         for dt in tuple(self.keys()):
             if self._is_weekend(dt):
                 self.pop(dt)
