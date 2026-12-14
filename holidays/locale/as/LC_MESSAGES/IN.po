@@ -34,7 +34,7 @@ msgstr "%s (আনুমানিক)"
 
 #. Republic Day.
 msgid "Republic Day"
-msgstr "গণৰাজ্য দিৱস"
+msgstr "গণতন্ত্ৰ দিৱস"
 
 #. Good Friday.
 msgid "Good Friday"
@@ -102,11 +102,11 @@ msgstr "মিলাদ-উন-নবী"
 
 #. Eid al-Fitr.
 msgid "Id-ul-Fitr"
-msgstr "ঈদ-উল-ফিতৰ"
+msgstr "ঈদ-উল-ফিটৰ"
 
 #. Eid al-Adha.
 msgid "Id-ul-Zuha (Bakrid)"
-msgstr "ঈদ-উল-জোহা (বকৰিদ)"
+msgstr "ঈদ-উজ-জোহা (বকৰীদ)"
 
 #. New Year's Day.
 msgid "New Year's Day"
@@ -158,7 +158,7 @@ msgstr "স্বামী দয়ানন্দ সৰস্বতীৰ জয়
 
 #. Dolyatra.
 msgid "Dolyatra"
-msgstr "দৌলযাত্ৰা"
+msgstr "দৌল যাত্ৰা"
 
 #. Holika Dahan.
 msgid "Holika Dahan"
@@ -270,7 +270,7 @@ msgstr "ভাই দুজ"
 
 #. Pratihar Shashthi or Surya Shashthi (Chhath Puja).
 msgid "Pratihar Shashthi or Surya Shashthi (Chhath Puja)"
-msgstr "প্ৰতিহাৰ ষষ্ঠী বা সূৰ্য ষষ্ঠী (ছঠ পূজা)"
+msgstr "প্ৰতিহাৰ ষষ্ঠী বা সূৰ্য ষষ্ঠী (ষট পূজা)"
 
 #. Guru Tegh Bahadur's Martyrdom Day.
 msgid "Guru Tegh Bahadur's Shaheedi Diwas"
@@ -346,7 +346,7 @@ msgstr "মে-ডাম-মে-ফী"
 
 #. Sati Sadhani Day.
 msgid "Sati Sadhani Divas"
-msgstr "সতী সাধনী দিৱস"
+msgstr "সতী সাধিনী দিৱস"
 
 #. May Day.
 msgid "May Day"
@@ -390,7 +390,7 @@ msgstr "মহাসপ্তমী"
 
 #. Chhath Puja.
 msgid "Chhath Puja"
-msgstr "ছঠ পূজা"
+msgstr "ষট পূজা"
 
 #. Arbaeen.
 msgid "Chehlum"
@@ -654,7 +654,7 @@ msgstr "নৱৰোজ"
 
 #. Karma Puja.
 msgid "Karma Puja"
-msgstr "কৰ্ম পূজা"
+msgstr "কৰম পূজা"
 
 #. Labor Day.
 msgid "Majdoor Diwas"
