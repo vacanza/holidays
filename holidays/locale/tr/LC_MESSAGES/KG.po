@@ -18,7 +18,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2026-12-13 20:44+0200\n"
 "PO-Revision-Date: 2026-12-13 20:44+0200\n"
-"Last-Translator: Hasan Kumbur <14070770+hasankumbur@users.noreply.github.com>\n"
+"Last-Translator: Hasan Kumbur <hasan.kmbr@gmail.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: tr\n"
 "MIME-Version: 1.0\n"
@@ -47,7 +47,7 @@ msgstr "Yılbaşı"
 
 #. New Year Holidays.
 msgid "Жаңы жылдык каникулдар"
-msgstr "Yılbaşı Tatili"
+msgstr "Yılbaşı Tatilleri"
 
 #. Christmas Day.
 msgid "Ыйса Пайгамбардын туулган күнү"
@@ -91,7 +91,7 @@ msgstr "Kırgız Cumhuriyeti Anayasa Günü"
 
 #. May Holidays.
 msgid "Май каникулдары"
-msgstr "Mayıs Tatili"
+msgstr "Mayıs Tatilleri"
 
 #. Victory Day.
 msgid "Жеңиш күнү"
