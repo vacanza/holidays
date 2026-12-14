@@ -17,7 +17,7 @@ msgstr ""
 "Project-Id-Version: Holidays 0.111\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2026-12-14 18:15+0700\n"
-"PO-Revision-Date: 2026-12-14 18:15+0700\n"
+"PO-Revision-Date: 2026-12-14 18:41+0700\n"
 "Last-Translator: hieuvu0611 <162115380+hieuvu0611@users.noreply.github.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: vi\n"
@@ -56,7 +56,7 @@ msgstr "Lễ Eid al-Fitr"
 
 #. Second Day of Eid al-Fitr.
 msgid "Second Day of Hari Raya Puasa"
-msgstr "Ngày thứ hai Lễ Eid al-Fitr"
+msgstr "Ngày thứ hai của Lễ Eid al-Fitr"
 
 #. Eid al-Adha.
 msgid "Hari Raya Haji"
