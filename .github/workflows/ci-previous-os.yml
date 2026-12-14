@@ -1,0 +1,33 @@
+name: Previous OS tests
+
+# Weekly previous-OS coverage on GitHub-hosted runners only (macos-15,
+# ubuntu-24.04, windows-2022). Default CI stays on latest images / Blacksmith.
+on:
+  schedule:
+    - cron: '0 6 * * 1' # Mondays 06:00 UTC
+  workflow_dispatch:
+
+env:
+  FORCE_COLOR: 1
+
+permissions: {}
+
+jobs:
+  resolve-runners:
+    name: Resolve runners
+    permissions: {}
+    uses: ./.github/workflows/resolve-runners.yml
+    with:
+      platform: github
+
+  run-code-tests:
+    name: Code tests
+    needs: resolve-runners
+    permissions:
+      contents: read
+    uses: ./.github/workflows/run-code-tests.yml
+    with:
+      mode: previous
+      platform: ${{ needs.resolve-runners.outputs.platform }}
+    secrets:
+      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}

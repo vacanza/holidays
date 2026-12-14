@@ -10,28 +10,35 @@ env:
   DEFAULT_PYTHON_VERSION: '3.15'
 
 jobs:
+  resolve-runners:
+    name: Resolve runners
+    if: github.repository == 'vacanza/holidays'
+    permissions: {}
+    uses: ./.github/workflows/resolve-runners.yml
+
   update-snapshots:
     name: Update snapshots
     if: github.repository == 'vacanza/holidays'
+    needs: resolve-runners
     permissions:
       contents: write
       pull-requests: write
-    runs-on: ${{ github.repository == 'vacanza/holidays' && vars.RUNNERS == 'blacksmith' && 'blacksmith-2vcpu-ubuntu-2604-arm' || 'ubuntu-26.04-arm' }}
+    runs-on: ${{ needs.resolve-runners.outputs.ubuntu_arm }}
     steps:
-      - name: Check out repository
-        if: ${{ github.repository == 'vacanza/holidays' && vars.RUNNERS == 'blacksmith' }}
+      - name: Check out repository (Blacksmith)
+        if: needs.resolve-runners.outputs.platform == 'blacksmith'
         uses: useblacksmith/checkout@75c49b6ed30ce59336e9252425796cfcfac155f8  # v1.8.3
         with:
           persist-credentials: false
 
-      - name: Check out repository
-        if: ${{ github.repository != 'vacanza/holidays' || vars.RUNNERS != 'blacksmith' }}
+      - name: Check out repository (GitHub)
+        if: needs.resolve-runners.outputs.platform != 'blacksmith'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
 
       - name: Install uv
-        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2  # v10.3.3
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d  # v10.4.0
         with:
           python-version: ${{ env.DEFAULT_PYTHON_VERSION }}
           version-file: uv.lock

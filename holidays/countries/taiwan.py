@@ -84,7 +84,7 @@ class Taiwan(ObservedHolidayBase, ChineseCalendarHolidays, InternationalHolidays
     observed_label = tr("%s（補假）")
     default_language = "zh_TW"
     supported_categories = (GOVERNMENT, OPTIONAL, PUBLIC, SCHOOL, WORKDAY)
-    supported_languages = ("en_US", "th", "zh_CN", "zh_TW")
+    supported_languages = ("en_US", "ko", "th", "zh_CN", "zh_TW")
     # Ministry of Interior (87) Order No. 8706459.
     start_year = 1998
 

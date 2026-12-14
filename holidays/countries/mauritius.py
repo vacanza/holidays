@@ -64,7 +64,7 @@ class Mauritius(
     # %s (observed).
     observed_label = tr("%s (observed)")
     start_year = 1988
-    supported_languages = ("en_MU", "en_US", "hi")
+    supported_languages = ("en_MU", "en_US", "hi", "kn")
 
     def __init__(self, *args, islamic_show_estimated: bool = True, **kwargs):
         """
