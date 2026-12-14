@@ -35,12 +35,12 @@ msgstr "%s (अंदाजे)"
 #. %s (observed, estimated).
 #, c-format
 msgid "%s (observed, estimated)"
-msgstr "%s (पाळला जाणारा, अंदाजे)"
+msgstr "%s (साजरा केलेला, अंदाजे)"
 
 #. %s (observed).
 #, c-format
 msgid "%s (observed)"
-msgstr "%s (पाळला जाणारा)"
+msgstr "%s (साजरा केलेला)"
 
 #. New Year's Day.
 msgid "New Year's Day"
@@ -52,15 +52,15 @@ msgstr "चिनी नववर्ष"
 
 #. Eid al-Fitr.
 msgid "Hari Raya Puasa"
-msgstr "ईद-उल-फित्र"
+msgstr "ईद-उल-फितर"
 
 #. Second Day of Eid al-Fitr.
 msgid "Second Day of Hari Raya Puasa"
-msgstr "ईद-उल-फित्रचा दुसरा दिवस"
+msgstr "ईद-उल-फितरचा दुसरा दिवस"
 
 #. Eid al-Adha.
 msgid "Hari Raya Haji"
-msgstr "ईद-उल-अझहा"
+msgstr "ईद-उल-अज़हा"
 
 #. Good Friday.
 msgid "Good Friday"
