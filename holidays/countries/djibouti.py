@@ -23,7 +23,7 @@ class Djibouti(HolidayBase, ChristianHolidays, InternationalHolidays, IslamicHol
     default_language = "fr"
     # %s (estimated).
     estimated_label = tr("%s (estimé)")
-    supported_languages = ("ar", "en_US", "fr")
+    supported_languages = ("ar", "en_US", "fr", "ur_PK")
     weekend = {FRI, SAT}
     # On 27 June 1977, Djibouti gained independence from France.
     start_year = 1978

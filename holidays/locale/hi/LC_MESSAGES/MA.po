@@ -1,0 +1,93 @@
+#  holidays
+#  --------
+#  A fast, efficient Python library for generating country, province and state
+#  specific sets of holidays on the fly. It aims to make determining whether a
+#  specific date is a holiday as fast and flexible as possible.
+#
+#  Authors: Vacanza Team and individual contributors (see CONTRIBUTORS file)
+#           dr-prodigy <dr.prodigy.github@gmail.com> (c) 2017-2023
+#           ryanss <ryanssdev@icloud.com> (c) 2014-2017
+#  Website: https://github.com/vacanza/holidays
+#  License: MIT (see LICENSE file)
+#
+# Morocco holidays hi localization.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Holidays 0.111\n"
+"Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
+"POT-Creation-Date: 2023-06-28 00:13+0100\n"
+"PO-Revision-Date: 2026-12-10 16:03+0530\n"
+"Last-Translator: Supratim Haldar <supratimhaldar05@gmail.com>\n"
+"Language-Team: Holidays Localization Team\n"
+"Language: hi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Lingua 4.15.0\n"
+"X-Source-Language: ar\n"
+
+#. %s (estimated).
+#, c-format
+msgid "%s (تقديري)"
+msgstr "%s (अनुमानित)"
+
+#. Proclamation of Independence Day.
+msgid "ذكرى تقديم وثيقة الاستقلال"
+msgstr "स्वतंत्रता घोषणापत्र प्रस्तुत करने की वर्षगाँठ"
+
+#. Amazigh New Year.
+msgid "رأس السنة الأمازيغية"
+msgstr "अमाज़ीग नव वर्ष"
+
+#. Labor Day.
+msgid "عيد العمال"
+msgstr "मजदूर दिवस"
+
+#. Throne Day.
+msgid "عيد العرش"
+msgstr "सिंहासन दिवस"
+
+#. Oued Ed-Dahab Day.
+msgid "ذكرى استرجاع إقليم وادي الذهب"
+msgstr "ओएद एड-दहब प्रांत की पुनर्प्राप्ति की वर्षगाँठ"
+
+#. Revolution Day.
+msgid "ذكرى ثورة الملك والشعب"
+msgstr "राजा और जनता की क्रांति की वर्षगाँठ"
+
+#. Youth Day.
+msgid "عيد الشباب"
+msgstr "युवा दिवस"
+
+#. Unity Day.
+msgid "عيد الوحدة"
+msgstr "एकता दिवस"
+
+#. Green March.
+msgid "ذكرى المسيرة الخضراء"
+msgstr "हरित मार्च"
+
+#. Independence Day.
+msgid "عيد الاستقلال"
+msgstr "स्वतंत्रता दिवस"
+
+#. Eid al-Fitr.
+msgid "عيد الفطر"
+msgstr "ईद-उल-फितर"
+
+#. Eid al-Adha.
+msgid "عيد الأضحى"
+msgstr "ईद-उल-ज़ुहा"
+
+#. Islamic New Year.
+msgid "رأس السنة الهجرية"
+msgstr "इस्लामी नव वर्ष"
+
+#. Prophet's Birthday.
+msgid "عيد المولد النبوي"
+msgstr "मिलाद-उन-नबी"
+
+#. New Year's Day.
+msgid "رأس السنة الميلادية"
+msgstr "नए साल का दिन"

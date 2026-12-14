@@ -19,9 +19,7 @@ from tests.common import CommonCountryTests, WorkingDayTests
 class TestMyanmar(CommonCountryTests, WorkingDayTests, TestCase):
     @classmethod
     def setUpClass(cls):
-        years = range(1948, 2050)
-        super().setUpClass(Myanmar, years=years)
-        cls.no_estimated_holidays = Myanmar(years=years, islamic_show_estimated=False)
+        super().setUpClass(Myanmar)
 
     def test_substituted_holidays(self):
         self.assertHoliday(
@@ -54,40 +52,42 @@ class TestMyanmar(CommonCountryTests, WorkingDayTests, TestCase):
 
     def test_new_years_day(self):
         name = "နိုင်ငံတကာနှစ်သစ်ကူးနေ့"
-        self.assertHolidayName(name, (f"{year}-01-01" for year in range(2025, 2050)))
-        self.assertNoHolidayName(name, range(1948, 2025))
+        self.assertHolidayName(name, (f"{year}-01-01" for year in range(2025, self.end_year)))
+        self.assertNoHolidayName(name, range(self.start_year, 2025))
 
     def test_independence_day(self):
-        self.assertHolidayName("လွတ်လပ်ရေးနေ့", (f"{year}-01-04" for year in range(1948, 2050)))
+        self.assertHolidayName("လွတ်လပ်ရေးနေ့", (f"{year}-01-04" for year in self.full_range))
 
     def test_union_day(self):
-        self.assertHolidayName("ပြည်ထောင်စုနေ့", (f"{year}-02-12" for year in range(1948, 2050)))
+        self.assertHolidayName("ပြည်ထောင်စုနေ့", (f"{year}-02-12" for year in self.full_range))
 
     def test_peasants_day(self):
         name = "တောင်သူလယ်သမားနေ့"
         self.assertHolidayName(
             name,
             (f"{year}-01-01" for year in range(1963, 1965)),
-            (f"{year}-03-02" for year in range(1965, 2050)),
+            (f"{year}-03-02" for year in range(1965, self.end_year)),
         )
-        self.assertNoHolidayName(name, range(1948, 1963))
+        self.assertNoHolidayName(name, range(self.start_year, 1963))
 
     def test_armed_forces_day(self):
         name_1948 = "တော်လှန်ရေးနေ့"
         name_1955 = "တပ်မတော်နေ့"
-        self.assertHolidayName(name_1948, (f"{year}-03-27" for year in range(1948, 1955)))
-        self.assertHolidayName(name_1955, (f"{year}-03-27" for year in range(1955, 2050)))
-        self.assertNoHolidayName(name_1948, range(1955, 2050))
-        self.assertNoHolidayName(name_1955, range(1948, 1955))
+        self.assertHolidayName(
+            name_1948, (f"{year}-03-27" for year in range(self.start_year, 1955))
+        )
+        self.assertHolidayName(name_1955, (f"{year}-03-27" for year in range(1955, self.end_year)))
+        self.assertNoHolidayName(name_1948, range(1955, self.end_year))
+        self.assertNoHolidayName(name_1955, range(self.start_year, 1955))
 
     def test_may_day(self):
-        self.assertHolidayName("မေဒေးနေ့", (f"{year}-05-01" for year in range(1948, 2050)))
+        self.assertHolidayName("မေဒေးနေ့", (f"{year}-05-01" for year in self.full_range))
 
     def test_martyrs_day(self):
-        self.assertHolidayName("အာဇာနည်နေ့", (f"{year}-07-19" for year in range(1948, 2050)))
+        self.assertHolidayName("အာဇာနည်နေ့", (f"{year}-07-19" for year in self.full_range))
 
     def test_christmas_day(self):
-        self.assertHolidayName("ခရစ္စမတ်နေ့", (f"{year}-12-25" for year in range(1948, 2050)))
+        self.assertHolidayName("ခရစ္စမတ်နေ့", (f"{year}-12-25" for year in self.full_range))
 
     def test_eid_al_adha(self):
         name = "အီဒုလ်အဿွဟာနေ့"
@@ -100,16 +100,18 @@ class TestMyanmar(CommonCountryTests, WorkingDayTests, TestCase):
             "2024-06-17",
             "2025-06-07",
         )
-        self.assertHolidayName(name, self.no_estimated_holidays, range(1948, 2050))
+        self.assertIslamicNoEstimatedHolidayName(name, self.full_range)
 
     def test_chinese_new_year(self):
         name = "တရုတ်နှစ်သစ်ကူးနေ့"
         self.assertHolidayName(
             name,
             "2025-01-29",
+            "2026-02-17",
+            "2027-02-06",
         )
-        self.assertHolidayName(name, range(2025, 2050))
-        self.assertNoHolidayName(name, range(1948, 2025))
+        self.assertHolidayName(name, range(2025, self.end_year))
+        self.assertNoHolidayName(name, range(self.start_year, 2025))
 
     def test_myanmar_new_year(self):
         name = "မြန်မာနှစ်သစ်ကူး ရုံးပိတ်ရက်များ"
@@ -161,7 +163,7 @@ class TestMyanmar(CommonCountryTests, WorkingDayTests, TestCase):
         self.assertHolidayNameCount(name, 5, 2004, 2020)
         self.assertHolidayNameCount(name, 10, range(2007, 2017))
         self.assertHolidayNameCount(name, 8, 2022, 2023)
-        self.assertHolidayNameCount(name, 9, range(2024, 2050))
+        self.assertHolidayNameCount(name, 9, range(2024, self.end_year))
 
     def test_full_moon_day_of_tabaung(self):
         name = "တပေါင်းလပြည့်နေ့"
@@ -174,7 +176,7 @@ class TestMyanmar(CommonCountryTests, WorkingDayTests, TestCase):
             "2024-03-24",
             "2025-03-13",
         )
-        self.assertHolidayName(name, range(1948, 2050))
+        self.assertHolidayName(name, self.full_range)
 
     def test_full_moon_day_of_kason(self):
         name = "ကဆုန်လပြည့်နေ့"
@@ -187,7 +189,7 @@ class TestMyanmar(CommonCountryTests, WorkingDayTests, TestCase):
             "2024-05-22",
             "2025-05-11",
         )
-        self.assertHolidayName(name, range(1948, 2050))
+        self.assertHolidayName(name, self.full_range)
 
     def test_full_moon_day_of_waso(self):
         name = "ဝါဆိုလပြည့်နေ့"
@@ -200,7 +202,7 @@ class TestMyanmar(CommonCountryTests, WorkingDayTests, TestCase):
             "2024-07-20",
             "2025-07-09",
         )
-        self.assertHolidayName(name, range(1948, 2050))
+        self.assertHolidayName(name, self.full_range)
 
     def test_thadingyut_holidays(self):
         name = "သီတင်းကျွတ်ပိတ်ရက်များ"
@@ -225,7 +227,7 @@ class TestMyanmar(CommonCountryTests, WorkingDayTests, TestCase):
             "2025-10-06",
             "2025-10-07",
         )
-        self.assertHolidayNameCount(name, 3, range(1948, 2050))
+        self.assertHolidayNameCount(name, 3, self.full_range)
 
     def test_diwali(self):
         name = "ဒီပါဝလီနေ့"
@@ -238,7 +240,7 @@ class TestMyanmar(CommonCountryTests, WorkingDayTests, TestCase):
             "2024-11-01",
             "2025-10-21",
         )
-        self.assertHolidayName(name, range(1948, 2050))
+        self.assertHolidayName(name, self.full_range)
 
     def test_full_moon_day_of_tazaungmon(self):
         name = "တန်ဆောင်တိုင်လပြည့်နေ့"
@@ -251,7 +253,7 @@ class TestMyanmar(CommonCountryTests, WorkingDayTests, TestCase):
             "2024-11-15",
             "2025-11-04",
         )
-        self.assertHolidayName(name, range(1948, 2050))
+        self.assertHolidayName(name, self.full_range)
 
     def test_national_day(self):
         name = "အမျိုးသားနေ့"
@@ -264,7 +266,7 @@ class TestMyanmar(CommonCountryTests, WorkingDayTests, TestCase):
             "2024-11-25",
             "2025-11-14",
         )
-        self.assertHolidayName(name, range(1948, 2050))
+        self.assertHolidayName(name, self.full_range)
 
     def test_karen_new_year(self):
         name = "ကရင်နှစ်သစ်ကူးနေ့"
