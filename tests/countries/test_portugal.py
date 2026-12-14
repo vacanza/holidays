@@ -36,40 +36,6 @@ class TestPortugal(CommonCountryTests, TestCase):
             Portugal(categories=(OPTIONAL, PUBLIC), years=2022).keys(),
         )
 
-    def test_2014(self):
-        # http://www.officeholidays.com/countries/portugal/2014.php
-        self.assertHolidaysInYear(
-            2014,
-            ("2014-01-01", "Ano Novo"),
-            ("2014-04-18", "Sexta-feira Santa"),
-            ("2014-04-20", "Páscoa"),
-            ("2014-04-25", "Dia da Liberdade"),
-            ("2014-05-01", "Dia do Trabalhador"),
-            ("2014-06-10", "Dia de Portugal, de Camões e das Comunidades Portuguesas"),
-            ("2014-08-15", "Assunção de Nossa Senhora"),
-            ("2014-12-08", "Imaculada Conceição"),
-            ("2014-12-25", "Dia de Natal"),
-        )
-
-    def test_2017(self):
-        # http://www.officeholidays.com/countries/portugal/2017.php
-        self.assertHolidaysInYear(
-            2017,
-            ("2017-01-01", "Ano Novo"),
-            ("2017-04-14", "Sexta-feira Santa"),
-            ("2017-04-16", "Páscoa"),
-            ("2017-04-25", "Dia da Liberdade"),
-            ("2017-05-01", "Dia do Trabalhador"),
-            ("2017-06-10", "Dia de Portugal, de Camões e das Comunidades Portuguesas"),
-            ("2017-06-15", "Corpo de Deus"),
-            ("2017-08-15", "Assunção de Nossa Senhora"),
-            ("2017-10-05", "Implantação da República"),
-            ("2017-11-01", "Dia de Todos os Santos"),
-            ("2017-12-01", "Restauração da Independência"),
-            ("2017-12-08", "Imaculada Conceição"),
-            ("2017-12-25", "Dia de Natal"),
-        )
-
     def test_new_years_day(self):
         self.assertHolidayName("Ano Novo", (f"{year}-01-01" for year in self.full_range))
 
@@ -180,6 +146,7 @@ class TestPortugal(CommonCountryTests, TestCase):
 
     def test_carnival(self):
         name = "Carnaval"
+        self.assertNoHolidayName(name)
         self.assertOptionalHolidayName(
             name,
             "2020-02-25",
@@ -192,201 +159,319 @@ class TestPortugal(CommonCountryTests, TestCase):
         self.assertOptionalHolidayName(name, self.full_range)
 
     def test_optional_saint_anthonys_day(self):
-        self.assertOptionalHolidayName(
-            "Dia de Santo António", (f"{year}-06-13" for year in self.full_range)
-        )
+        name = "Dia de Santo António"
+        self.assertNoHolidayName(name)
+        self.assertOptionalHolidayName(name, (f"{year}-06-13" for year in self.full_range))
 
     def test_christmas_eve(self):
-        self.assertOptionalHolidayName(
-            "Véspera de Natal", (f"{year}-12-24" for year in self.full_range)
-        )
+        name = "Véspera de Natal"
+        self.assertNoHolidayName(name)
+        self.assertOptionalHolidayName(name, (f"{year}-12-24" for year in self.full_range))
 
     def test_second_day_of_christmas(self):
-        self.assertOptionalHolidayName(
-            "26 de Dezembro", (f"{year}-12-26" for year in self.full_range)
-        )
+        name = "26 de Dezembro"
+        self.assertNoHolidayName(name)
+        self.assertOptionalHolidayName(name, (f"{year}-12-26" for year in self.full_range))
 
     def test_new_years_eve(self):
-        self.assertOptionalHolidayName(
-            "Véspera de Ano Novo", (f"{year}-12-31" for year in self.full_range)
-        )
+        name = "Véspera de Ano Novo"
+        self.assertNoHolidayName(name)
+        self.assertOptionalHolidayName(name, (f"{year}-12-31" for year in self.full_range))
 
     def test_saint_joannas_day(self):
         name = "Dia de Santa Joana"
-        self.assertSubdiv01HolidayName(
-            name, (f"{year}-05-12" for year in range(1911, self.end_year))
-        )
-        self.assertNoSubdiv01HolidayName(name, range(self.start_year, 1911))
+        self.assertNoHolidayName(name)
+        for subdiv, holidays in self.subdiv_holidays.items():
+            if subdiv == "01":
+                self.assertHolidayName(
+                    name, holidays, (f"{year}-05-12" for year in range(1911, self.end_year))
+                )
+                self.assertNoHolidayName(name, holidays, range(self.start_year, 1911))
+            else:
+                self.assertNoHolidayName(name, holidays)
 
     def test_ascension_day(self):
         name = "Quinta-feira da Ascensão"
-        self.assertSubdiv02HolidayName(
-            name,
-            "2020-05-21",
-            "2021-05-13",
-            "2022-05-26",
-            "2023-05-18",
-            "2024-05-09",
-            "2025-05-29",
-        )
-        self.assertSubdiv02HolidayName(name, range(1911, self.end_year))
-        self.assertNoSubdiv02HolidayName(name, range(self.start_year, 1911))
+        self.assertNoHolidayName(name)
+        for subdiv, holidays in self.subdiv_holidays.items():
+            if subdiv == "02":
+                self.assertHolidayName(
+                    name,
+                    holidays,
+                    "2020-05-21",
+                    "2021-05-13",
+                    "2022-05-26",
+                    "2023-05-18",
+                    "2024-05-09",
+                    "2025-05-29",
+                )
+                self.assertHolidayName(name, holidays, range(1911, self.end_year))
+                self.assertNoHolidayName(name, holidays, range(self.start_year, 1911))
+            else:
+                self.assertNoHolidayName(name, holidays)
 
-    def test_braga_saint_johns_day(self):
+    def test_saint_johns_day(self):
         name = "Dia de São João"
-        self.assertSubdiv03HolidayName(
-            name, (f"{year}-06-24" for year in range(1911, self.end_year))
-        )
-        self.assertNoSubdiv03HolidayName(name, range(self.start_year, 1911))
+        self.assertNoHolidayName(name)
+        for subdiv, holidays in self.subdiv_holidays.items():
+            if subdiv in {"03", "13"}:
+                self.assertHolidayName(
+                    name, holidays, (f"{year}-06-24" for year in range(1911, self.end_year))
+                )
+                self.assertNoHolidayName(name, holidays, range(self.start_year, 1911))
+            else:
+                self.assertNoHolidayName(name, holidays)
 
     def test_our_lady_of_graces(self):
         name = "Dia de Nossa Senhora das Graças"
-        self.assertSubdiv04HolidayName(
-            name, (f"{year}-08-22" for year in range(1911, self.end_year))
-        )
-        self.assertNoSubdiv04HolidayName(name, range(self.start_year, 1911))
+        self.assertNoHolidayName(name)
+        for subdiv, holidays in self.subdiv_holidays.items():
+            if subdiv == "04":
+                self.assertHolidayName(
+                    name, holidays, (f"{year}-08-22" for year in range(1911, self.end_year))
+                )
+                self.assertNoHolidayName(name, holidays, range(self.start_year, 1911))
+            else:
+                self.assertNoHolidayName(name, holidays)
 
     def test_our_lady_of_mercoles(self):
         name = "Dia de Nossa Senhora de Mércoles"
-        self.assertSubdiv05HolidayName(
-            name,
-            "2020-04-28",
-            "2021-04-20",
-            "2022-05-03",
-            "2023-04-25",
-            "2024-04-16",
-            "2025-05-06",
-        )
-        self.assertSubdiv05HolidayName(name, range(1911, self.end_year))
-        self.assertNoSubdiv05HolidayName(name, range(self.start_year, 1911))
+        self.assertNoHolidayName(name)
+        for subdiv, holidays in self.subdiv_holidays.items():
+            if subdiv == "05":
+                self.assertHolidayName(
+                    name,
+                    holidays,
+                    "2020-04-28",
+                    "2021-04-20",
+                    "2022-05-03",
+                    "2023-04-25",
+                    "2024-04-16",
+                    "2025-05-06",
+                )
+                self.assertHolidayName(name, holidays, range(1911, self.end_year))
+                self.assertNoHolidayName(name, holidays, range(self.start_year, 1911))
+            else:
+                self.assertNoHolidayName(name, holidays)
 
     def test_saint_elizabeths_day(self):
         name = "Dia de Santa Isabel"
-        self.assertSubdiv06HolidayName(
-            name, (f"{year}-07-04" for year in range(1911, self.end_year))
-        )
-        self.assertNoSubdiv06HolidayName(name, range(self.start_year, 1911))
+        self.assertNoHolidayName(name)
+        for subdiv, holidays in self.subdiv_holidays.items():
+            if subdiv == "06":
+                self.assertHolidayName(
+                    name, holidays, (f"{year}-07-04" for year in range(1911, self.end_year))
+                )
+                self.assertNoHolidayName(name, holidays, range(self.start_year, 1911))
+            else:
+                self.assertNoHolidayName(name, holidays)
 
     def test_saint_peters_day(self):
         name = "Dia de São Pedro"
-        self.assertSubdiv07HolidayName(
-            name, (f"{year}-06-29" for year in range(1911, self.end_year))
-        )
-        self.assertNoSubdiv07HolidayName(name, range(self.start_year, 1911))
+        self.assertNoHolidayName(name)
+        for subdiv, holidays in self.subdiv_holidays.items():
+            if subdiv == "07":
+                self.assertHolidayName(
+                    name, holidays, (f"{year}-06-29" for year in range(1911, self.end_year))
+                )
+                self.assertNoHolidayName(name, holidays, range(self.start_year, 1911))
+            else:
+                self.assertNoHolidayName(name, holidays)
 
     def test_faro_municipal_holiday(self):
         name = "Dia do Município de Faro"
-        self.assertSubdiv08HolidayName(
-            name, (f"{year}-09-07" for year in range(1911, self.end_year))
-        )
-        self.assertNoSubdiv08HolidayName(name, range(self.start_year, 1911))
+        self.assertNoHolidayName(name)
+        for subdiv, holidays in self.subdiv_holidays.items():
+            if subdiv == "08":
+                self.assertHolidayName(
+                    name, holidays, (f"{year}-09-07" for year in range(1911, self.end_year))
+                )
+                self.assertNoHolidayName(name, holidays, range(self.start_year, 1911))
+            else:
+                self.assertNoHolidayName(name, holidays)
 
     def test_guarda_municipal_holiday(self):
         name = "Dia do Município da Guarda"
-        self.assertSubdiv09HolidayName(
-            name, (f"{year}-11-27" for year in range(1911, self.end_year))
-        )
-        self.assertNoSubdiv09HolidayName(name, range(self.start_year, 1911))
+        self.assertNoHolidayName(name)
+        for subdiv, holidays in self.subdiv_holidays.items():
+            if subdiv == "09":
+                self.assertHolidayName(
+                    name, holidays, (f"{year}-11-27" for year in range(1911, self.end_year))
+                )
+                self.assertNoHolidayName(name, holidays, range(self.start_year, 1911))
+            else:
+                self.assertNoHolidayName(name, holidays)
 
     def test_leiria_municipal_holiday(self):
         name = "Dia do Município de Leiria"
-        self.assertSubdiv10HolidayName(
-            name, (f"{year}-05-22" for year in range(1911, self.end_year))
-        )
-        self.assertNoSubdiv10HolidayName(name, range(self.start_year, 1911))
+        self.assertNoHolidayName(name)
+        for subdiv, holidays in self.subdiv_holidays.items():
+            if subdiv == "10":
+                self.assertHolidayName(
+                    name, holidays, (f"{year}-05-22" for year in range(1911, self.end_year))
+                )
+                self.assertNoHolidayName(name, holidays, range(self.start_year, 1911))
+            else:
+                self.assertNoHolidayName(name, holidays)
 
-    def test_lisbon_saint_anthonys_day(self):
+    def test_saint_anthonys_day(self):
         name = "Dia de Santo António"
-        self.assertSubdiv11HolidayName(
-            name, (f"{year}-06-13" for year in range(1911, self.end_year))
-        )
-        self.assertNoSubdiv11HolidayName(name, range(self.start_year, 1911))
+        self.assertNoHolidayName(name)
+        for subdiv, holidays in self.subdiv_holidays.items():
+            if subdiv in {"11", "17"}:
+                self.assertHolidayName(
+                    name, holidays, (f"{year}-06-13" for year in range(1911, self.end_year))
+                )
+                self.assertNoHolidayName(name, holidays, range(self.start_year, 1911))
+            else:
+                self.assertNoHolidayName(name, holidays)
 
     def test_portalegre_municipal_holiday(self):
         name = "Dia do Município de Portalegre"
-        self.assertSubdiv12HolidayName(
-            name, (f"{year}-05-23" for year in range(1911, self.end_year))
-        )
-        self.assertNoSubdiv12HolidayName(name, range(self.start_year, 1911))
-
-    def test_porto_saint_johns_day(self):
-        name = "Dia de São João"
-        self.assertSubdiv13HolidayName(
-            name, (f"{year}-06-24" for year in range(1911, self.end_year))
-        )
-        self.assertNoSubdiv13HolidayName(name, range(self.start_year, 1911))
+        self.assertNoHolidayName(name)
+        for subdiv, holidays in self.subdiv_holidays.items():
+            if subdiv == "12":
+                self.assertHolidayName(
+                    name, holidays, (f"{year}-05-23" for year in range(1911, self.end_year))
+                )
+                self.assertNoHolidayName(name, holidays, range(self.start_year, 1911))
+            else:
+                self.assertNoHolidayName(name, holidays)
 
     def test_saint_josephs_day(self):
         name = "Dia de São José"
-        self.assertSubdiv14HolidayName(
-            name, (f"{year}-03-19" for year in range(1911, self.end_year))
-        )
-        self.assertNoSubdiv14HolidayName(name, range(self.start_year, 1911))
+        self.assertNoHolidayName(name)
+        for subdiv, holidays in self.subdiv_holidays.items():
+            if subdiv == "14":
+                self.assertHolidayName(
+                    name, holidays, (f"{year}-03-19" for year in range(1911, self.end_year))
+                )
+                self.assertNoHolidayName(name, holidays, range(self.start_year, 1911))
+            else:
+                self.assertNoHolidayName(name, holidays)
 
     def test_bocage_day(self):
         name = "Dia de Bocage"
-        self.assertSubdiv15HolidayName(
-            name, (f"{year}-09-15" for year in range(1911, self.end_year))
-        )
-        self.assertNoSubdiv15HolidayName(name, range(self.start_year, 1911))
+        self.assertNoHolidayName(name)
+        for subdiv, holidays in self.subdiv_holidays.items():
+            if subdiv == "15":
+                self.assertHolidayName(
+                    name, holidays, (f"{year}-09-15" for year in range(1911, self.end_year))
+                )
+                self.assertNoHolidayName(name, holidays, range(self.start_year, 1911))
+            else:
+                self.assertNoHolidayName(name, holidays)
 
     def test_our_lady_of_sorrows(self):
         name = "Dia de Nossa Senhora da Agonia"
-        self.assertSubdiv16HolidayName(
-            name, (f"{year}-08-20" for year in range(1911, self.end_year))
-        )
-        self.assertNoSubdiv16HolidayName(name, range(self.start_year, 1911))
-
-    def test_vila_real_saint_anthonys_day(self):
-        name = "Dia de Santo António"
-        self.assertSubdiv17HolidayName(
-            name, (f"{year}-06-13" for year in range(1911, self.end_year))
-        )
-        self.assertNoSubdiv17HolidayName(name, range(self.start_year, 1911))
+        self.assertNoHolidayName(name)
+        for subdiv, holidays in self.subdiv_holidays.items():
+            if subdiv == "16":
+                self.assertHolidayName(
+                    name, holidays, (f"{year}-08-20" for year in range(1911, self.end_year))
+                )
+                self.assertNoHolidayName(name, holidays, range(self.start_year, 1911))
+            else:
+                self.assertNoHolidayName(name, holidays)
 
     def test_saint_matthews_day(self):
         name = "Dia de São Mateus"
-        self.assertSubdiv18HolidayName(
-            name, (f"{year}-09-21" for year in range(1911, self.end_year))
-        )
-        self.assertNoSubdiv18HolidayName(name, range(self.start_year, 1911))
+        self.assertNoHolidayName(name)
+        for subdiv, holidays in self.subdiv_holidays.items():
+            if subdiv == "18":
+                self.assertHolidayName(
+                    name, holidays, (f"{year}-09-21" for year in range(1911, self.end_year))
+                )
+                self.assertNoHolidayName(name, holidays, range(self.start_year, 1911))
+            else:
+                self.assertNoHolidayName(name, holidays)
 
     def test_azores_day(self):
         name = "Dia da Região Autónoma dos Açores"
-        self.assertSubdiv20HolidayName(
-            name,
-            "2020-06-01",
-            "2021-05-24",
-            "2022-06-06",
-            "2023-05-29",
-            "2024-05-20",
-            "2025-06-09",
-        )
-        self.assertSubdiv20HolidayName(name, range(1981, self.end_year))
-        self.assertNoSubdiv20HolidayName(name, range(self.start_year, 1981))
         self.assertNoHolidayName(name)
+        for subdiv, holidays in self.subdiv_holidays.items():
+            if subdiv == "20":
+                self.assertHolidayName(
+                    name,
+                    holidays,
+                    "2020-06-01",
+                    "2021-05-24",
+                    "2022-06-06",
+                    "2023-05-29",
+                    "2024-05-20",
+                    "2025-06-09",
+                )
+                self.assertHolidayName(name, holidays, range(1981, self.end_year))
+                self.assertNoHolidayName(name, holidays, range(self.start_year, 1981))
+            else:
+                self.assertNoHolidayName(name, holidays)
 
     def test_madeira_day(self):
         name_1979 = "Dia da Região Autónoma da Madeira"
         name_1989 = "Dia da Região Autónoma da Madeira e das Comunidades Madeirenses"
-        self.assertSubdiv30HolidayName(name_1979, (f"{year}-07-01" for year in range(1979, 1989)))
-        self.assertSubdiv30HolidayName(
-            name_1989, (f"{year}-07-01" for year in range(1989, self.end_year))
-        )
-        self.assertNoSubdiv30HolidayName(
-            name_1979, range(self.start_year, 1979), range(1989, self.end_year)
-        )
-        self.assertNoSubdiv30HolidayName(name_1989, range(self.start_year, 1989))
         self.assertNoHolidayName(name_1979)
         self.assertNoHolidayName(name_1989)
+        for subdiv, holidays in self.subdiv_holidays.items():
+            if subdiv == "30":
+                self.assertHolidayName(
+                    name_1979, holidays, (f"{year}-07-01" for year in range(1979, 1989))
+                )
+                self.assertHolidayName(
+                    name_1989, holidays, (f"{year}-07-01" for year in range(1989, self.end_year))
+                )
+                self.assertNoHolidayName(
+                    name_1979, holidays, range(self.start_year, 1979), range(1989, self.end_year)
+                )
+                self.assertNoHolidayName(name_1989, holidays, range(self.start_year, 1989))
+            else:
+                self.assertNoHolidayName(name_1979, holidays)
+                self.assertNoHolidayName(name_1989, holidays)
 
     def test_primeira_oitava(self):
         name = "Primeira Oitava"
-        self.assertSubdiv30HolidayName(
-            name, (f"{year}-12-26" for year in range(2002, self.end_year))
-        )
-        self.assertNoSubdiv30HolidayName(name, range(self.start_year, 2002))
         self.assertNoHolidayName(name)
+        for subdiv, holidays in self.subdiv_holidays.items():
+            if subdiv == "30":
+                self.assertHolidayName(
+                    name, holidays, (f"{year}-12-26" for year in range(2002, self.end_year))
+                )
+                self.assertNoHolidayName(name, holidays, range(self.start_year, 2002))
+            else:
+                self.assertNoHolidayName(name, holidays)
+
+    def test_2014(self):
+        # http://www.officeholidays.com/countries/portugal/2014.php
+        self.assertHolidaysInYear(
+            2014,
+            ("2014-01-01", "Ano Novo"),
+            ("2014-04-18", "Sexta-feira Santa"),
+            ("2014-04-20", "Páscoa"),
+            ("2014-04-25", "Dia da Liberdade"),
+            ("2014-05-01", "Dia do Trabalhador"),
+            ("2014-06-10", "Dia de Portugal, de Camões e das Comunidades Portuguesas"),
+            ("2014-08-15", "Assunção de Nossa Senhora"),
+            ("2014-12-08", "Imaculada Conceição"),
+            ("2014-12-25", "Dia de Natal"),
+        )
+
+    def test_2017(self):
+        # http://www.officeholidays.com/countries/portugal/2017.php
+        self.assertHolidaysInYear(
+            2017,
+            ("2017-01-01", "Ano Novo"),
+            ("2017-04-14", "Sexta-feira Santa"),
+            ("2017-04-16", "Páscoa"),
+            ("2017-04-25", "Dia da Liberdade"),
+            ("2017-05-01", "Dia do Trabalhador"),
+            ("2017-06-10", "Dia de Portugal, de Camões e das Comunidades Portuguesas"),
+            ("2017-06-15", "Corpo de Deus"),
+            ("2017-08-15", "Assunção de Nossa Senhora"),
+            ("2017-10-05", "Implantação da República"),
+            ("2017-11-01", "Dia de Todos os Santos"),
+            ("2017-12-01", "Restauração da Independência"),
+            ("2017-12-08", "Imaculada Conceição"),
+            ("2017-12-25", "Dia de Natal"),
+        )
 
     def test_l10n_default(self):
         self.assertLocalizedHolidays(
