@@ -266,7 +266,7 @@ msgstr "गोवर्धन पूजा"
 
 #. Bhai Duj.
 msgid "Bhai Duj"
-msgstr "भाइटीका (भाइ दूज)"
+msgstr "भाइ टीका"
 
 #. Pratihar Shashthi or Surya Shashthi (Chhath Puja).
 msgid "Pratihar Shashthi or Surya Shashthi (Chhath Puja)"
@@ -978,7 +978,7 @@ msgstr "स्वर्गीय नरबहादुर भण्डारी 
 
 #. Sonam Lochhar.
 msgid "Sonam Lochhar"
-msgstr "सोनम ल्होसार"
+msgstr "सोनम ल्होछार"
 
 #. Tamu Lochhar.
 msgid "Tamu Lochhar"
