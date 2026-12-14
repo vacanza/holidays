@@ -118,7 +118,7 @@ msgstr "عید خیام"
 
 #. Great Feast.
 msgid "يوما عيد البنجة"
-msgstr "عید پنجا"
+msgstr "عید کبیر"
 
 #. Feast of Creation.
 msgid "عيد الخليقة"
@@ -130,7 +130,7 @@ msgstr "عید صغیر"
 
 #. Prophet Yahya's Birthday.
 msgid "مولد النبي يحيى عليه السلام"
-msgstr "حضرت یحیی کی ولادت"
+msgstr "حضرت یحییٰ کی ولادت"
 
 #. Yazidi New Year.
 msgid "رأس السنة الإيزيدية"
