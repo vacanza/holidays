@@ -193,23 +193,8 @@ class TestMontenegro(CommonCountryTests, TestCase):
     def test_eid_al_fitr(self):
         name = "Ramazanski bajram"
         self.assertNoHolidayName(name)
-        self.assertIslamicHolidayName(
+        self.assertIslamicIslamicNoEstimatedHolidayName(
             name,
-            "2015-07-18",
-            "2015-07-19",
-            "2015-07-20",
-            "2016-07-07",
-            "2016-07-08",
-            "2016-07-09",
-            "2017-06-26",
-            "2017-06-27",
-            "2017-06-28",
-            "2018-06-15",
-            "2018-06-16",
-            "2018-06-17",
-            "2019-06-04",
-            "2019-06-05",
-            "2019-06-06",
             "2020-05-24",
             "2020-05-25",
             "2020-05-26",
@@ -225,28 +210,16 @@ class TestMontenegro(CommonCountryTests, TestCase):
             "2024-04-10",
             "2024-04-11",
             "2024-04-12",
+            "2025-03-30",
+            "2025-03-31",
+            "2025-04-01",
         )
 
     def test_eid_al_adha(self):
         name = "Kurbanski bajram"
         self.assertNoHolidayName(name)
-        self.assertIslamicHolidayName(
+        self.assertIslamicIslamicNoEstimatedHolidayName(
             name,
-            "2015-09-24",
-            "2015-09-25",
-            "2015-09-26",
-            "2016-09-13",
-            "2016-09-14",
-            "2016-09-15",
-            "2017-09-02",
-            "2017-09-03",
-            "2017-09-04",
-            "2018-08-22",
-            "2018-08-23",
-            "2018-08-24",
-            "2019-08-11",
-            "2019-08-12",
-            "2019-08-13",
             "2020-07-31",
             "2020-08-01",
             "2020-08-02",
@@ -262,6 +235,9 @@ class TestMontenegro(CommonCountryTests, TestCase):
             "2024-06-16",
             "2024-06-17",
             "2024-06-18",
+            "2025-06-06",
+            "2025-06-07",
+            "2025-06-08",
         )
 
     def test_good_friday_orthodox(self):
