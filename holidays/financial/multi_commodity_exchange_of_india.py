@@ -188,10 +188,9 @@ class MultiCommodityExchangeOfIndia(
         )
 
         for dt in full_closure_dates:
+            self.pop(dt, False)
             if dt in existing_full_closures:
                 self[dt] = existing_full_closures[dt]
-            else:
-                self.pop(dt, False)
 
 
 class XIMC(MultiCommodityExchangeOfIndia):

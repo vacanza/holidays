@@ -238,6 +238,7 @@ class TestMultiCommodityExchangeOfIndia(CommonFinancialTests, TestCase):
         )
         self.assertNoHalfDayHoliday("2045-08-15")
         self.assertHolidayName("Independence Day", "2045-08-15")
+        self.assertEqual(self.holidays["2045-08-15"], "Independence Day")
 
     def test_bakri_id(self):
         name = "Bakri Id (Morning Session Closed)"
