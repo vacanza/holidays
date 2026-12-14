@@ -208,6 +208,24 @@ class TestSingaporeExchange(CommonFinancialTests, TestCase):
             ("2024-12-31", "วันสิ้นปี (ตลาดปิดเวลา 12:00 น. SGT)"),
         )
 
+    def test_l10n_vi(self):
+        self.assertLocalizedHolidays(
+            "vi",
+            ("2024-01-01", "Tết Dương lịch"),
+            ("2024-02-09", "Giao thừa Tết Nguyên Đán (thị trường đóng cửa lúc 12:00 trưa SGT)"),
+            ("2024-02-12", "Tết Nguyên Đán"),
+            ("2024-03-29", "Thứ Sáu Tuần Thánh"),
+            ("2024-04-10", "Lễ Eid al-Fitr"),
+            ("2024-05-01", "Ngày Quốc tế Lao động"),
+            ("2024-05-22", "Lễ Phật Đản"),
+            ("2024-06-17", "Lễ Eid al-Adha"),
+            ("2024-08-09", "Quốc khánh"),
+            ("2024-10-31", "Lễ hội Diwali"),
+            ("2024-12-24", "Đêm Giáng Sinh (thị trường đóng cửa lúc 12:00 trưa SGT)"),
+            ("2024-12-25", "Lễ Giáng Sinh"),
+            ("2024-12-31", "Giao thừa Tết Dương lịch (thị trường đóng cửa lúc 12:00 trưa SGT)"),
+        )
+
     def test_l10n_zh_cn(self):
         self.assertLocalizedHolidays(
             "zh_CN",
