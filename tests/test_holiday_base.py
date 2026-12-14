@@ -212,6 +212,7 @@ class TestArgs(TestCase):
         self.assertEqual(SJ().subdiv, "21")
         # Translation fallback must not enable parent subdivisions.
         self.assertRaises(NotImplementedError, lambda: IM(subdiv="ENG"))
+        self.assertRaises(NotImplementedError, lambda: IM(subdiv="UK"))
         self.assertRaises(NotImplementedError, lambda: XWAR(subdiv="MZ"))
 
     def test_subdivisions_aliases(self):
