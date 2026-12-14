@@ -78,3 +78,11 @@ msgstr "باکسنگ ڈے"
 #. Africa Day.
 msgid "Africa Day"
 msgstr "یوم افریقہ"
+
+#. General Election Day.
+msgid "General Election Day"
+msgstr "عام انتخابات کا دن"
+
+#. Local Government Election Day.
+msgid "Local Government Election Day"
+msgstr "بلدیاتی انتخابات کا دن"
