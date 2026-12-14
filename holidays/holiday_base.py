@@ -751,7 +751,12 @@ class HolidayBase(dict[date, str]):
         supported_languages = set(self.supported_languages)
         if self._entity_code is not None:
             fallback = self.language not in supported_languages
-            languages = [self.language] if self.language in supported_languages else None
+            if self.language in supported_languages:
+                languages = [self.language]
+            else:
+                # An explicitly requested but unsupported language must not fall back to
+                # the environment locale: keep the entity's original holiday names.
+                languages = [] if self.language is not None else None
             locale_directory = str(Path(__file__).with_name("locale"))
 
             # Add entity native content translations.

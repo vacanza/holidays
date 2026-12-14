@@ -32,6 +32,12 @@ class TestLocalization(TestCase):
         ca_xx = holidays.country_holidays("CA", language="xx")
         self.assertEqual(ca_xx["2022-01-01"], "New Year's Day")
 
+    @mock.patch.dict(os.environ, {"LANGUAGE": "en_US"})
+    def test_language_unavailable_keeps_original_language(self):
+        self.assertEqual(os.environ["LANGUAGE"], "en_US")
+        es_xx = holidays.country_holidays("ES", language="xx")
+        self.assertEqual(es_xx["2022-01-01"], "A\u00f1o Nuevo")
+
     @mock.patch.dict(os.environ, {"LANGUAGE": "pl"})
     def test_language_unavailable_pl(self):
         self.assertEqual(os.environ["LANGUAGE"], "pl")
