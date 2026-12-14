@@ -11,7 +11,7 @@
 #  License: MIT (see LICENSE file)
 
 from holidays.calendars import _CustomHinduHolidays, _CustomIslamicHolidays
-from holidays.calendars.gregorian import JAN, MAR, APR, MAY, OCT, NOV, _timedelta
+from holidays.calendars.gregorian import JAN, MAR, APR, MAY, OCT, NOV, SAT, SUN, _timedelta
 from holidays.constants import HALF_DAY, PUBLIC
 from holidays.groups import (
     ChristianHolidays,
@@ -20,11 +20,11 @@ from holidays.groups import (
     StaticHolidays,
 )
 from holidays.helpers import tr
-from holidays.observed_holiday_base import ObservedHolidayBase, SAT_SUN_TO_NONE
+from holidays.holiday_base import HolidayBase
 
 
 class MultiCommodityExchangeOfIndia(
-    ObservedHolidayBase, HinduCalendarHolidays, ChristianHolidays, IslamicHolidays, StaticHolidays
+    HolidayBase, HinduCalendarHolidays, ChristianHolidays, IslamicHolidays, StaticHolidays
 ):
     """Multi Commodity Exchange of India (MCX) holidays.
 
@@ -45,6 +45,7 @@ class MultiCommodityExchangeOfIndia(
     supported_categories = (HALF_DAY, PUBLIC)
     supported_languages = ("en_IN", "en_US", "hi")
     start_year = 2024
+    weekend = {SAT, SUN}
 
     def __init__(self, *args, islamic_show_estimated: bool = True, **kwargs):
         """
@@ -65,35 +66,40 @@ class MultiCommodityExchangeOfIndia(
             calendar_delta_days=+1,
         )
         StaticHolidays.__init__(self, cls=MultiCommodityExchangeOfIndiaStaticHolidays)
-        kwargs.setdefault("observed_rule", SAT_SUN_TO_NONE)
         super().__init__(*args, **kwargs)
+
+    def _add_holiday(self, name, *args):
+        if self._is_weekend(*args):
+            return None
+
+        return super()._add_holiday(name, *args)
 
     def _populate_public_holidays(self):
         # Republic Day.
-        self._move_holiday(self._add_holiday_jan_26(tr("Republic Day")))
+        self._add_holiday_jan_26(tr("Republic Day"))
 
         # Good Friday.
         self._add_good_friday(tr("Good Friday"))
 
         # Independence Day.
-        self._move_holiday(self._add_holiday_aug_15(tr("Independence Day")))
+        self._add_holiday_aug_15(tr("Independence Day"))
 
         # Mahatma Gandhi Jayanti.
-        self._move_holiday(self._add_holiday_oct_2(tr("Mahatma Gandhi Jayanti")))
+        self._add_holiday_oct_2(tr("Mahatma Gandhi Jayanti"))
 
         # In 2025, Dussehra coincided with Mahatma Gandhi Jayanti (both sessions closed).
         if self._year == 2025:
             # Dussehra.
-            self._move_holiday(self._add_dussehra(tr("Dussehra")))
+            self._add_dussehra(tr("Dussehra"))
 
         # In 2024 only the morning session closed; from 2025 both sessions close
         # (apart from special Muhurat trading).
         if self._year >= 2025:
             # Diwali Laxmi Pujan.
-            self._move_holiday(self._add_diwali_india(tr("Diwali Laxmi Pujan")))
+            self._add_diwali_india(tr("Diwali Laxmi Pujan"))
 
         # Christmas.
-        self._move_holiday(self._add_christmas_day(tr("Christmas")))
+        self._add_christmas_day(tr("Christmas"))
 
     def _populate_half_day_holidays(self):
         # %s (Evening Session Closed).
@@ -101,156 +107,129 @@ class MultiCommodityExchangeOfIndia(
         # %s (Morning Session Closed).
         morning_closed_label = tr("%s (Morning Session Closed)")
 
-        self._move_holiday(
-            self._add_holiday_jan_1(
-                self._format_holiday_name(
-                    evening_closed_label,
-                    # New Year's Day.
-                    tr("New Year's Day"),
-                )
+        self._add_holiday_jan_1(
+            self._format_holiday_name(
+                evening_closed_label,
+                # New Year's Day.
+                tr("New Year's Day"),
             )
         )
 
-        self._move_holiday(
-            self._add_maha_shivaratri(
-                self._format_holiday_name(
-                    morning_closed_label,
-                    # Maha Shivaratri.
-                    tr("Maha Shivaratri"),
-                )
+        self._add_maha_shivaratri(
+            self._format_holiday_name(
+                morning_closed_label,
+                # Maha Shivaratri.
+                tr("Maha Shivaratri"),
             )
         )
 
-        self._move_holiday(
-            self._add_holi(
-                self._format_holiday_name(
-                    morning_closed_label,
-                    # Holi.
-                    tr("Holi"),
-                )
+        self._add_holi(
+            self._format_holiday_name(
+                morning_closed_label,
+                # Holi.
+                tr("Holi"),
             )
         )
 
-        self._move_holiday(
-            self._add_ram_navami(
-                self._format_holiday_name(
-                    morning_closed_label,
-                    # Ram Navami.
-                    tr("Ram Navami"),
-                )
+        self._add_ram_navami(
+            self._format_holiday_name(
+                morning_closed_label,
+                # Ram Navami.
+                tr("Ram Navami"),
             )
         )
 
-        self._move_holiday(
-            self._add_mahavir_jayanti(
-                self._format_holiday_name(
-                    morning_closed_label,
-                    # Mahavir Jayanti.
-                    tr("Mahavir Jayanti"),
-                )
+        self._add_mahavir_jayanti(
+            self._format_holiday_name(
+                morning_closed_label,
+                # Mahavir Jayanti.
+                tr("Mahavir Jayanti"),
             )
         )
 
         good_friday = _timedelta(self._easter_sunday, -2)
         if (good_friday.month, good_friday.day) != (APR, 14):
-            self._move_holiday(
-                self._add_holiday_apr_14(
-                    self._format_holiday_name(
-                        morning_closed_label,
-                        # Dr. B. R. Ambedkar Jayanti.
-                        tr("Dr. Baba Saheb Ambedkar Jayanti"),
-                    )
+            self._add_holiday_apr_14(
+                self._format_holiday_name(
+                    morning_closed_label,
+                    # Dr. B. R. Ambedkar Jayanti.
+                    tr("Dr. Baba Saheb Ambedkar Jayanti"),
                 )
             )
 
-        self._move_holiday(
-            self._add_holiday_may_1(
-                self._format_holiday_name(
-                    morning_closed_label,
-                    # Maharashtra Day.
-                    tr("Maharashtra Day"),
-                )
+        self._add_holiday_may_1(
+            self._format_holiday_name(
+                morning_closed_label,
+                # Maharashtra Day.
+                tr("Maharashtra Day"),
             )
         )
 
-        self._move_holiday(
-            self._add_ganesh_chaturthi(
-                self._format_holiday_name(
-                    morning_closed_label,
-                    # Ganesh Chaturthi.
-                    tr("Ganesh Chaturthi"),
-                )
+        self._add_ganesh_chaturthi(
+            self._format_holiday_name(
+                morning_closed_label,
+                # Ganesh Chaturthi.
+                tr("Ganesh Chaturthi"),
             )
         )
 
         if self._year != 2025:
-            self._move_holiday(
-                self._add_dussehra(
-                    self._format_holiday_name(
-                        morning_closed_label,
-                        # Dussehra.
-                        tr("Dussehra"),
-                    )
+            self._add_dussehra(
+                self._format_holiday_name(
+                    morning_closed_label,
+                    # Dussehra.
+                    tr("Dussehra"),
                 )
             )
 
         if self._year == 2024:
-            self._move_holiday(
-                self._add_diwali_india(
-                    self._format_holiday_name(
-                        morning_closed_label,
-                        # Diwali Laxmi Pujan.
-                        tr("Diwali Laxmi Pujan"),
-                    )
+            self._add_diwali_india(
+                self._format_holiday_name(
+                    morning_closed_label,
+                    # Diwali Laxmi Pujan.
+                    tr("Diwali Laxmi Pujan"),
                 )
             )
 
-        self._move_holiday(
-            self._add_govardhan_puja(
-                self._format_holiday_name(
-                    morning_closed_label,
-                    # Diwali Balipratipada.
-                    tr("Diwali Balipratipada"),
-                )
+        self._add_govardhan_puja(
+            self._format_holiday_name(
+                morning_closed_label,
+                # Diwali Balipratipada.
+                tr("Diwali Balipratipada"),
             )
         )
 
-        self._move_holiday(
-            self._add_guru_nanak_jayanti(
-                self._format_holiday_name(
-                    morning_closed_label,
-                    # Guru Nanak Jayanti.
-                    tr("Guru Nanak Jayanti"),
-                )
+        self._add_guru_nanak_jayanti(
+            self._format_holiday_name(
+                morning_closed_label,
+                # Guru Nanak Jayanti.
+                tr("Guru Nanak Jayanti"),
             )
         )
 
-        for dt in self._add_ashura_day(
+        self._add_ashura_day(
             self._format_holiday_name(
                 morning_closed_label,
                 # Ashura.
                 tr("Muharram"),
             )
-        ):
-            self._move_holiday(dt)
+        )
 
-        for dt in self._add_eid_al_fitr_day(
+        self._add_eid_al_fitr_day(
             self._format_holiday_name(
                 morning_closed_label,
                 # Eid al-Fitr.
                 tr("Id-Ul-Fitr (Ramadan Eid)"),
             )
-        ):
-            self._move_holiday(dt)
+        )
 
-        for dt in self._add_eid_al_adha_day(
+        self._add_eid_al_adha_day(
             self._format_holiday_name(
                 morning_closed_label,
                 # Eid al-Adha.
                 tr("Bakri Id"),
             )
-        ):
-            self._move_holiday(dt)
+        )
 
 
 class XIMC(MultiCommodityExchangeOfIndia):
