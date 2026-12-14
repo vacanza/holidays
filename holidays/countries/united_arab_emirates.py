@@ -213,6 +213,8 @@ class UnitedArabEmiratesStaticHolidays:
     eid_al_fitr_holiday = tr("عطلة عيد الفطر")
     # Death of Sheikh Khalifa bin Zayed Al Nahyan.
     sheikh_khalifa_bin_zayed_death = tr("وفاة الشيخ خليفة بن زايد آل نهيان")
+    # National Day.
+    national_day = tr("اليوم الوطني")
 
     special_government_holidays = {
         2022: (
@@ -221,13 +223,12 @@ class UnitedArabEmiratesStaticHolidays:
             (MAY, 7, eid_al_fitr_holiday),
             (MAY, 8, eid_al_fitr_holiday),
         ),
-        # National Day.
-        2023: (DEC, 4, tr("اليوم الوطني")),
+        2023: (DEC, 4, national_day),
         2026: (
             # Eid al-Adha Holiday.
             (MAY, 25, tr("عطلة عيد الأضحى")),
             # National Day.
-            (DEC, 4, tr("اليوم الوطني")),
+            (DEC, 4, national_day),
         ),
     }
     special_optional_holidays = {
