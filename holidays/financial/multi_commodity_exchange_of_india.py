@@ -10,8 +10,10 @@
 #  Website: https://github.com/vacanza/holidays
 #  License: MIT (see LICENSE file)
 
+from datetime import date
+
 from holidays.calendars import _CustomHinduHolidays, _CustomIslamicHolidays
-from holidays.calendars.gregorian import JAN, MAR, APR, MAY, OCT, NOV, SAT, SUN, _timedelta
+from holidays.calendars.gregorian import JAN, MAR, APR, MAY, AUG, OCT, NOV, DEC, _timedelta
 from holidays.constants import HALF_DAY, PUBLIC
 from holidays.groups import (
     ChristianHolidays,
@@ -34,8 +36,7 @@ class MultiCommodityExchangeOfIndia(
 
     References:
         * <https://www.mcxindia.com/market-operations/trading-surveillance/trading-holidays>
-        * [Circular MCX/TRD/814/2024 (2025)](https://www.mcxindia.com/circulars/all-circulars)
-        * [Circular MCX/TRD/636/2025 (2026)](https://www.mcxindia.com/circulars/all-circulars)
+        * <https://www.mcxindia.com/circulars/all-circulars>
     """
 
     market = "XIMC"
@@ -45,7 +46,6 @@ class MultiCommodityExchangeOfIndia(
     supported_categories = (HALF_DAY, PUBLIC)
     supported_languages = ("en_IN", "en_US", "hi")
     start_year = 2024
-    weekend = {SAT, SUN}
 
     def __init__(self, *args, islamic_show_estimated: bool = True, **kwargs):
         """
@@ -87,11 +87,6 @@ class MultiCommodityExchangeOfIndia(
         # Mahatma Gandhi Jayanti.
         self._add_holiday_oct_2(tr("Mahatma Gandhi Jayanti"))
 
-        # In 2025, Dussehra coincided with Mahatma Gandhi Jayanti (both sessions closed).
-        if self._year == 2025:
-            # Dussehra.
-            self._add_dussehra(tr("Dussehra"))
-
         # In 2024 only the morning session closed; from 2025 both sessions close
         # (apart from special Muhurat trading).
         if self._year >= 2025:
@@ -108,43 +103,28 @@ class MultiCommodityExchangeOfIndia(
         morning_closed_label = tr("%s (Morning Session Closed)")
 
         self._add_holiday_jan_1(
-            self._format_holiday_name(
-                evening_closed_label,
-                # New Year's Day.
-                tr("New Year's Day"),
-            )
+            # New Year's Day.
+            self._format_holiday_name(evening_closed_label, tr("New Year's Day"))
         )
 
         self._add_maha_shivaratri(
-            self._format_holiday_name(
-                morning_closed_label,
-                # Maha Shivaratri.
-                tr("Maha Shivaratri"),
-            )
+            # Maha Shivaratri.
+            self._format_holiday_name(morning_closed_label, tr("Maha Shivaratri"))
         )
 
         self._add_holi(
-            self._format_holiday_name(
-                morning_closed_label,
-                # Holi.
-                tr("Holi"),
-            )
+            # Holi.
+            self._format_holiday_name(morning_closed_label, tr("Holi"))
         )
 
         self._add_ram_navami(
-            self._format_holiday_name(
-                morning_closed_label,
-                # Ram Navami.
-                tr("Ram Navami"),
-            )
+            # Ram Navami.
+            self._format_holiday_name(morning_closed_label, tr("Ram Navami"))
         )
 
         self._add_mahavir_jayanti(
-            self._format_holiday_name(
-                morning_closed_label,
-                # Mahavir Jayanti.
-                tr("Mahavir Jayanti"),
-            )
+            # Mahavir Jayanti.
+            self._format_holiday_name(morning_closed_label, tr("Mahavir Jayanti"))
         )
 
         good_friday = _timedelta(self._easter_sunday, -2)
@@ -158,78 +138,60 @@ class MultiCommodityExchangeOfIndia(
             )
 
         self._add_holiday_may_1(
-            self._format_holiday_name(
-                morning_closed_label,
-                # Maharashtra Day.
-                tr("Maharashtra Day"),
-            )
+            # Maharashtra Day.
+            self._format_holiday_name(morning_closed_label, tr("Maharashtra Day"))
         )
 
         self._add_ganesh_chaturthi(
-            self._format_holiday_name(
-                morning_closed_label,
-                # Ganesh Chaturthi.
-                tr("Ganesh Chaturthi"),
-            )
+            # Ganesh Chaturthi.
+            self._format_holiday_name(morning_closed_label, tr("Ganesh Chaturthi"))
         )
 
         if self._year != 2025:
             self._add_dussehra(
-                self._format_holiday_name(
-                    morning_closed_label,
-                    # Dussehra.
-                    tr("Dussehra"),
-                )
-            )
-
-        if self._year == 2024:
-            self._add_diwali_india(
-                self._format_holiday_name(
-                    morning_closed_label,
-                    # Diwali Laxmi Pujan.
-                    tr("Diwali Laxmi Pujan"),
-                )
+                # Dussehra.
+                self._format_holiday_name(morning_closed_label, tr("Dussehra"))
             )
 
         self._add_govardhan_puja(
-            self._format_holiday_name(
-                morning_closed_label,
-                # Diwali Balipratipada.
-                tr("Diwali Balipratipada"),
-            )
+            # Diwali Balipratipada.
+            self._format_holiday_name(morning_closed_label, tr("Diwali Balipratipada"))
         )
 
         self._add_guru_nanak_jayanti(
-            self._format_holiday_name(
-                morning_closed_label,
-                # Guru Nanak Jayanti.
-                tr("Guru Nanak Jayanti"),
-            )
+            # Guru Nanak Jayanti.
+            self._format_holiday_name(morning_closed_label, tr("Guru Nanak Jayanti"))
         )
 
+        full_closure_dates = {
+            date(self._year, JAN, 26),
+            good_friday,
+            date(self._year, AUG, 15),
+            date(self._year, OCT, 2),
+            date(self._year, DEC, 25),
+        }
+        existing_full_closures = {dt: self[dt] for dt in full_closure_dates if dt in self}
+
         self._add_ashura_day(
-            self._format_holiday_name(
-                morning_closed_label,
-                # Ashura.
-                tr("Muharram"),
-            )
+            # Ashura.
+            self._format_holiday_name(morning_closed_label, tr("Muharram"))
         )
 
         self._add_eid_al_fitr_day(
-            self._format_holiday_name(
-                morning_closed_label,
-                # Eid al-Fitr.
-                tr("Id-Ul-Fitr (Ramadan Eid)"),
-            )
+            # Eid al-Fitr.
+            self._format_holiday_name(morning_closed_label, tr("Id-Ul-Fitr (Ramadan Eid)"))
         )
 
         self._add_eid_al_adha_day(
-            self._format_holiday_name(
-                morning_closed_label,
-                # Eid al-Adha.
-                tr("Bakri Id"),
-            )
+            # Eid al-Adha.
+            self._format_holiday_name(morning_closed_label, tr("Bakri Id"))
         )
+
+        for dt in full_closure_dates:
+            if dt in existing_full_closures:
+                self[dt] = existing_full_closures[dt]
+            else:
+                self.pop(dt, False)
 
 
 class XIMC(MultiCommodityExchangeOfIndia):
@@ -260,17 +222,27 @@ class MultiCommodityExchangeOfIndiaIslamicHolidays(_CustomIslamicHolidays):
 class MultiCommodityExchangeOfIndiaStaticHolidays:
     """Multi Commodity Exchange of India (MCX) special holidays."""
 
+    # %s (Morning Session Closed).
+    morning_closed_label = tr("%s (Morning Session Closed)")
+
+    special_public_holidays = {
+        # Dussehra.
+        2025: (OCT, 2, tr("Dussehra")),
+    }
+
     special_half_day_holidays = {
         2024: (
             # Ram Mandir Pran Pratishtha.
-            (JAN, 22, tr("Ram Mandir Pran Pratishtha (Morning Session Closed)")),
+            (JAN, 22, (morning_closed_label, tr("Ram Mandir Pran Pratishtha"))),
             # Parliamentary General Election.
-            (MAY, 20, tr("Parliamentary General Election (Morning Session Closed)")),
+            (MAY, 20, (morning_closed_label, tr("Parliamentary General Election"))),
+            # Diwali Laxmi Pujan.
+            (NOV, 1, (morning_closed_label, tr("Diwali Laxmi Pujan"))),
             # Maharashtra Assembly Election.
-            (NOV, 20, tr("Maharashtra Assembly Election (Morning Session Closed)")),
+            (NOV, 20, (morning_closed_label, tr("Maharashtra Assembly Election"))),
         ),
         2026: (
             # Maharashtra Municipal Corporation Election.
-            (JAN, 15, tr("Maharashtra Municipal Corporation Election (Morning Session Closed)")),
+            (JAN, 15, (morning_closed_label, tr("Maharashtra Municipal Corporation Election"))),
         ),
     }

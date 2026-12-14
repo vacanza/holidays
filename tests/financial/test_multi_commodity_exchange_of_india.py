@@ -226,7 +226,7 @@ class TestMultiCommodityExchangeOfIndia(CommonFinancialTests, TestCase):
 
     def test_id_ul_fitr(self):
         name = "Id-Ul-Fitr (Ramadan Eid) (Morning Session Closed)"
-        years_absent = {2026, 2028, 2031, 2035, 2038, 2043, 2046}
+        years_absent = {2026, 2028, 2031, 2035, 2038, 2043, 2045, 2046}
         self.assertHalfDayHolidayName(
             name,
             "2024-04-11",
@@ -236,6 +236,8 @@ class TestMultiCommodityExchangeOfIndia(CommonFinancialTests, TestCase):
         self.assertHalfDayIslamicNoEstimatedHolidayName(
             name, (year for year in self.full_range if year not in years_absent)
         )
+        self.assertNoHalfDayHoliday("2045-08-15")
+        self.assertHolidayName("Independence Day", "2045-08-15")
 
     def test_bakri_id(self):
         name = "Bakri Id (Morning Session Closed)"

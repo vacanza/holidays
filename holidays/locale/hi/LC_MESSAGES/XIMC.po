@@ -16,8 +16,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Holidays 0.111\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
-"POT-Creation-Date: 2026-12-14 12:56+0530\n"
-"PO-Revision-Date: 2026-12-14 13:18+0530\n"
+"POT-Creation-Date: 2026-12-14 23:38+0530\n"
+"PO-Revision-Date: 2026-12-14 23:39+0530\n"
 "Last-Translator: Himanshu Kumar Sahu <himanshusahu100@gmail.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: hi\n"
@@ -47,10 +47,6 @@ msgstr "स्वतंत्रता दिवस"
 #. Mahatma Gandhi Jayanti.
 msgid "Mahatma Gandhi Jayanti"
 msgstr "महात्मा गांधी जयंती"
-
-#. Dussehra.
-msgid "Dussehra"
-msgstr "दशहरा"
 
 #. Diwali Laxmi Pujan.
 msgid "Diwali Laxmi Pujan"
@@ -102,6 +98,10 @@ msgstr "महाराष्ट्र दिवस"
 msgid "Ganesh Chaturthi"
 msgstr "गणेश चतुर्थी"
 
+#. Dussehra.
+msgid "Dussehra"
+msgstr "दशहरा"
+
 #. Diwali Balipratipada.
 msgid "Diwali Balipratipada"
 msgstr "दिवाली बलिप्रतिपदा"
@@ -123,17 +123,17 @@ msgid "Bakri Id"
 msgstr "बकरीद"
 
 #. Ram Mandir Pran Pratishtha.
-msgid "Ram Mandir Pran Pratishtha (Morning Session Closed)"
-msgstr "राम मंदिर प्राण प्रतिष्ठा (सुबह का सत्र बंद)"
+msgid "Ram Mandir Pran Pratishtha"
+msgstr "राम मंदिर प्राण प्रतिष्ठा"
 
 #. Parliamentary General Election.
-msgid "Parliamentary General Election (Morning Session Closed)"
-msgstr "संसदीय आम चुनाव (सुबह का सत्र बंद)"
+msgid "Parliamentary General Election"
+msgstr "संसदीय आम चुनाव"
 
 #. Maharashtra Assembly Election.
-msgid "Maharashtra Assembly Election (Morning Session Closed)"
-msgstr "महाराष्ट्र विधानसभा चुनाव (सुबह का सत्र बंद)"
+msgid "Maharashtra Assembly Election"
+msgstr "महाराष्ट्र विधानसभा चुनाव"
 
 #. Maharashtra Municipal Corporation Election.
-msgid "Maharashtra Municipal Corporation Election (Morning Session Closed)"
-msgstr "महाराष्ट्र नगर निगम चुनाव (सुबह का सत्र बंद)"
+msgid "Maharashtra Municipal Corporation Election"
+msgstr "महाराष्ट्र नगर निगम चुनाव"

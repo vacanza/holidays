@@ -16,8 +16,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Holidays 0.111\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
-"POT-Creation-Date: 2026-12-14 12:56+0530\n"
-"PO-Revision-Date: 2026-12-14 13:18+0530\n"
+"POT-Creation-Date: 2026-12-14 23:38+0530\n"
+"PO-Revision-Date: 2026-12-14 23:39+0530\n"
 "Last-Translator: Himanshu Kumar Sahu <himanshusahu100@gmail.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: en_IN\n"
@@ -46,10 +46,6 @@ msgstr ""
 
 #. Mahatma Gandhi Jayanti.
 msgid "Mahatma Gandhi Jayanti"
-msgstr ""
-
-#. Dussehra.
-msgid "Dussehra"
 msgstr ""
 
 #. Diwali Laxmi Pujan.
@@ -102,6 +98,10 @@ msgstr ""
 msgid "Ganesh Chaturthi"
 msgstr ""
 
+#. Dussehra.
+msgid "Dussehra"
+msgstr ""
+
 #. Diwali Balipratipada.
 msgid "Diwali Balipratipada"
 msgstr ""
@@ -123,17 +123,17 @@ msgid "Bakri Id"
 msgstr ""
 
 #. Ram Mandir Pran Pratishtha.
-msgid "Ram Mandir Pran Pratishtha (Morning Session Closed)"
+msgid "Ram Mandir Pran Pratishtha"
 msgstr ""
 
 #. Parliamentary General Election.
-msgid "Parliamentary General Election (Morning Session Closed)"
+msgid "Parliamentary General Election"
 msgstr ""
 
 #. Maharashtra Assembly Election.
-msgid "Maharashtra Assembly Election (Morning Session Closed)"
+msgid "Maharashtra Assembly Election"
 msgstr ""
 
 #. Maharashtra Municipal Corporation Election.
-msgid "Maharashtra Municipal Corporation Election (Morning Session Closed)"
+msgid "Maharashtra Municipal Corporation Election"
 msgstr ""
