@@ -323,6 +323,9 @@ class TestThaiLunisolarCalendar(TestCase):
             result = self.calendar.buddhist_sabbath_dates(year)
             self.assertEqual(result, expected_dates)
 
+            result.clear()
+            self.assertEqual(self.calendar.buddhist_sabbath_dates(year), expected_dates)
+
     def test_khao_phansa_date(self):
         # THAI_CALENDAR
         khao_phansa_year_date = {
