@@ -24,6 +24,7 @@ class TestMultiCommodityExchangeOfIndia(CommonFinancialTests, TestCase):
 
     def test_special_holidays(self):
         dts = (
+            "2024-01-22",
             "2024-05-20",
             "2024-11-20",
             "2026-01-15",
@@ -113,11 +114,13 @@ class TestMultiCommodityExchangeOfIndia(CommonFinancialTests, TestCase):
         self.assertNoHalfDayHoliday("2024-04-21")
 
     def test_dr_baba_saheb_ambedkar_jayanti(self):
+        name = "Dr. Baba Saheb Ambedkar Jayanti (Morning Session Closed)"
         self.assertHalfDayNonObservedHolidayName(
-            "Dr. Baba Saheb Ambedkar Jayanti (Morning Session Closed)",
-            (f"{year}-04-14" for year in self.full_range),
+            name,
+            (f"{year}-04-14" for year in self.full_range if year != 2028),
         )
-        self.assertNoHalfDayHoliday("2024-04-14")
+        self.assertNoHalfDayHoliday("2024-04-14", "2028-04-14")
+        self.assertHolidayName("Good Friday", "2028-04-14")
 
     def test_maharashtra_day(self):
         self.assertHalfDayNonObservedHolidayName(
@@ -243,6 +246,7 @@ class TestMultiCommodityExchangeOfIndia(CommonFinancialTests, TestCase):
         self.assertHalfDayHolidaysInYear(
             2024,
             ("2024-01-01", "New Year's Day (Evening Session Closed)"),
+            ("2024-01-22", "Ram Mandir Pran Pratishtha (Morning Session Closed)"),
             ("2024-03-08", "Maha Shivaratri (Morning Session Closed)"),
             ("2024-03-25", "Holi (Morning Session Closed)"),
             ("2024-04-11", "Id-Ul-Fitr (Ramadan Eid) (Morning Session Closed)"),

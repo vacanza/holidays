@@ -17,7 +17,7 @@ msgstr ""
 "Project-Id-Version: Holidays 0.111\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2026-12-14 12:56+0530\n"
-"PO-Revision-Date: 2026-12-14 12:57+0530\n"
+"PO-Revision-Date: 2026-12-14 13:18+0530\n"
 "Last-Translator: Himanshu Kumar Sahu <himanshusahu100@gmail.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: en_US\n"
@@ -121,6 +121,10 @@ msgstr "Eid al-Fitr"
 #. Eid al-Adha.
 msgid "Bakri Id"
 msgstr "Eid al-Adha"
+
+#. Ram Mandir Pran Pratishtha.
+msgid "Ram Mandir Pran Pratishtha (Morning Session Closed)"
+msgstr "Ram Mandir Pran Pratishtha (Morning Session Closed)"
 
 #. Parliamentary General Election.
 msgid "Parliamentary General Election (Morning Session Closed)"

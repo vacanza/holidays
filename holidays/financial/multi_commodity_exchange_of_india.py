@@ -11,7 +11,7 @@
 #  License: MIT (see LICENSE file)
 
 from holidays.calendars import _CustomHinduHolidays, _CustomIslamicHolidays
-from holidays.calendars.gregorian import JAN, MAR, MAY, OCT, NOV
+from holidays.calendars.gregorian import JAN, MAR, APR, MAY, OCT, NOV, _timedelta
 from holidays.constants import HALF_DAY, PUBLIC
 from holidays.groups import (
     ChristianHolidays,
@@ -151,15 +151,17 @@ class MultiCommodityExchangeOfIndia(
             )
         )
 
-        self._move_holiday(
-            self._add_holiday_apr_14(
-                self._format_holiday_name(
-                    morning_closed_label,
-                    # Dr. B. R. Ambedkar Jayanti.
-                    tr("Dr. Baba Saheb Ambedkar Jayanti"),
+        good_friday = _timedelta(self._easter_sunday, -2)
+        if (good_friday.month, good_friday.day) != (APR, 14):
+            self._move_holiday(
+                self._add_holiday_apr_14(
+                    self._format_holiday_name(
+                        morning_closed_label,
+                        # Dr. B. R. Ambedkar Jayanti.
+                        tr("Dr. Baba Saheb Ambedkar Jayanti"),
+                    )
                 )
             )
-        )
 
         self._move_holiday(
             self._add_holiday_may_1(
@@ -281,6 +283,8 @@ class MultiCommodityExchangeOfIndiaStaticHolidays:
 
     special_half_day_holidays = {
         2024: (
+            # Ram Mandir Pran Pratishtha.
+            (JAN, 22, tr("Ram Mandir Pran Pratishtha (Morning Session Closed)")),
             # Parliamentary General Election.
             (MAY, 20, tr("Parliamentary General Election (Morning Session Closed)")),
             # Maharashtra Assembly Election.
