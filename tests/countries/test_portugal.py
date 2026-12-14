@@ -21,7 +21,7 @@ from tests.common import CommonCountryTests
 class TestPortugal(CommonCountryTests, TestCase):
     @classmethod
     def setUpClass(cls):
-        super().setUpClass(Portugal, years_all_subdivs=range(1910, 2050))
+        super().setUpClass(Portugal)
 
     def setUp(self):
         super().setUp()
@@ -123,7 +123,7 @@ class TestPortugal(CommonCountryTests, TestCase):
             "2023-05-29",
         )
         self.assertSubdiv20HolidayName(name, range(1981, self.end_year))
-        self.assertNoSubdiv20HolidayName(name, range(1910, 1981))
+        self.assertNoSubdiv20HolidayName(name, range(self.start_year, 1981))
         self.assertNoHolidayName(name)
 
     def test_madeira_day(self):
@@ -133,8 +133,10 @@ class TestPortugal(CommonCountryTests, TestCase):
         self.assertSubdiv30HolidayName(
             name_1989, (f"{year}-07-01" for year in range(1989, self.end_year))
         )
-        self.assertNoSubdiv30HolidayName(name_1979, range(1910, 1979), range(1989, self.end_year))
-        self.assertNoSubdiv30HolidayName(name_1989, range(1910, 1989))
+        self.assertNoSubdiv30HolidayName(
+            name_1979, range(self.start_year, 1979), range(1989, self.end_year)
+        )
+        self.assertNoSubdiv30HolidayName(name_1989, range(self.start_year, 1989))
         self.assertNoHolidayName(name_1979)
         self.assertNoHolidayName(name_1989)
 
