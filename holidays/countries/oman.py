@@ -94,6 +94,18 @@ class Oman(HolidayBase, IslamicHolidays, StaticHolidays):
         StaticHolidays.__init__(self, OmanStaticHolidays)
         super().__init__(*args, **kwargs)
 
+    def _add_eid_friday_compensation(self, name, eid_dates):
+        # Friday is compensated if it falls on the first day of either Eid.
+        self._add_islamic_calendar_holiday_set(
+            name,
+            (
+                (dt, is_estimated)
+                for dt, is_estimated in eid_dates(self._year)
+                if self._is_friday(dt)
+            ),
+            days_delta=+3,
+        )
+
     def _get_weekend(self, dt: date) -> set[int]:
         # Oman switches from THU-FRI to FRI-SAT on May 1, 2013.
         return {FRI, SAT} if dt >= date(2013, MAY, 1) else {THU, FRI}
@@ -152,18 +164,6 @@ class Oman(HolidayBase, IslamicHolidays, StaticHolidays):
         self._add_eid_al_adha_day_three(name)
         if self._year >= 2020:
             self._add_eid_friday_compensation(name, self._islamic_calendar.eid_al_adha_dates)
-
-    def _add_eid_friday_compensation(self, name, eid_dates):
-        # Friday is compensated if it falls on the first day of either Eid.
-        self._add_islamic_calendar_holiday_set(
-            name,
-            (
-                (dt, is_estimated)
-                for dt, is_estimated in eid_dates(self._year)
-                if self._is_friday(dt)
-            ),
-            days_delta=+3,
-        )
 
 
 class OM(Oman):
