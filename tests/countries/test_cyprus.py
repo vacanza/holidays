@@ -236,7 +236,7 @@ class TestCyprus(CommonCountryTests, TestCase):
             ("2023-01-06", "Epifani Günü"),
             ("2023-02-27", "Temiz Pazartesi"),
             ("2023-03-25", "Yunanistan Bağımsızlık Günü"),
-            ("2023-04-01", "Kıbrıs Millî Günü"),
+            ("2023-04-01", "Kıbrıs Ulusal Günü"),
             ("2023-04-14", "Kutsal Cuma"),
             ("2023-04-15", "Kutsal Cumartesi"),
             ("2023-04-16", "Paskalya Pazarı"),
@@ -249,7 +249,7 @@ class TestCyprus(CommonCountryTests, TestCase):
             ("2023-10-28", "Ohi Günü"),
             ("2023-12-24", "Noel Arifesi"),
             ("2023-12-25", "Noel"),
-            ("2023-12-26", "Noel'in Ertesi Günü"),
+            ("2023-12-26", "Noel'den Sonraki Gün"),
         )
 
     def test_l10n_uk(self):

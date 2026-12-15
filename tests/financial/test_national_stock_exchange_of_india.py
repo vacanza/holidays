@@ -24,6 +24,7 @@ class TestNationalStockExchangeOfIndia(CommonFinancialTests, TestCase):
     def test_special_holidays(self):
         self.assertHoliday(
             "2010-01-01",
+            "2026-01-15",
         )
         self.assertNoHolidayName(
             "New Year", range(self.start_year, 2010), range(2011, self.end_year)
@@ -329,19 +330,21 @@ class TestNationalStockExchangeOfIndia(CommonFinancialTests, TestCase):
             "2006-05-13",
             "2007-05-02",
             "2008-05-19",
-            "2009-05-08",
+            "2009-05-09",
         )
         self.assertNoNonObservedHolidayName(
             name, range(self.start_year, 2006), range(2010, self.end_year)
         )
         self.assertNoHoliday(
             "2006-05-13",
+            "2009-05-09",
         )
 
     def test_ashura(self):
         name = "Muharram"
         self.assertNonObservedHolidayName(
             name,
+            "2003-03-14",
             "2013-11-15",
             "2015-10-24",
             "2020-08-30",
@@ -381,6 +384,7 @@ class TestNationalStockExchangeOfIndia(CommonFinancialTests, TestCase):
         name = "Id-Ul-Fitr (Ramadan Eid)"
         self.assertNonObservedHolidayName(
             name,
+            "2005-11-04",
             "2020-05-25",
             "2021-05-13",
             "2022-05-03",
@@ -614,6 +618,26 @@ class TestNationalStockExchangeOfIndia(CommonFinancialTests, TestCase):
             ("2023-11-14", "दिवाळी बलिप्रतिपदा"),
             ("2023-11-27", "गुरुनानक जयंती"),
             ("2023-12-25", "नाताळ"),
+        )
+
+    def test_l10n_or(self):
+        self.assertLocalizedHolidays(
+            "or",
+            ("2023-01-26", "ଗଣତନ୍ତ୍ର ଦିବସ"),
+            ("2023-03-07", "ହୋଲି"),
+            ("2023-03-30", "ରାମ ନବମୀ"),
+            ("2023-04-04", "ମହାବୀର ଜୟନ୍ତୀ"),
+            ("2023-04-07", "ଗୁଡ୍ ଫ୍ରାଇଡେ"),
+            ("2023-04-14", "ଡକ୍ଟର ବି. ଆର. ଆମ୍ବେଦକରଙ୍କ ଜୟନ୍ତୀ"),
+            ("2023-05-01", "ମହାରାଷ୍ଟ୍ର ଦିବସ"),
+            ("2023-06-29", "ଈଦ୍-ଉଲ୍-ଜୁହା (ବକ୍ରିଦ୍)"),
+            ("2023-08-15", "ସ୍ୱାଧୀନତା ଦିବସ"),
+            ("2023-09-19", "ଗଣେଶ ଚତୁର୍ଥୀ"),
+            ("2023-10-02", "ମହାତ୍ମା ଗାନ୍ଧୀଙ୍କ ଜୟନ୍ତୀ"),
+            ("2023-10-24", "ଦଶହରା"),
+            ("2023-11-14", "ଦୀପାବଳି (ବଳି ପ୍ରତିପଦା)"),
+            ("2023-11-27", "ଗୁରୁ ନାନକଙ୍କ ଜୟନ୍ତୀ"),
+            ("2023-12-25", "ବଡ଼ଦିନ"),
         )
 
     def test_l10n_pa(self):

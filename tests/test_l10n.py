@@ -62,8 +62,8 @@ class TestLocalization(TestCase):
                 # Make sure no duplicated entries added.
                 if match := re.match(r"Entry (.*) already exists", str(e.__context__)):
                     self.assertEqual(
-                        0,
                         len(match.groups()),
+                        0,
                         f"Entry `{match.group(1)}` already exists in {po_path}. "
                         "Please remove the duplicate.",
                     )
@@ -119,8 +119,8 @@ class TestLocalization(TestCase):
             # Make sure no entries left unlocalized.
             coverage = po_file.percent_translated()
             self.assertEqual(
-                100,
                 coverage,
+                100,
                 f"The {entity_code} {language} localization is incomplete ({coverage}% < 100%)",
             )
 

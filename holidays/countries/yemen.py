@@ -45,7 +45,7 @@ class Yemen(ObservedHolidayBase, InternationalHolidays, IslamicHolidays):
     # The Republic of Yemen was declared on 22 May 1990.
     start_year = 1991
     supported_categories = (PUBLIC, SCHOOL, WORKDAY)
-    supported_languages = ("ar", "en_US", "hi")
+    supported_languages = ("ar", "en_US", "hi", "ur_PK")
     weekend = {FRI, SAT}
 
     def __init__(self, *args, islamic_show_estimated: bool = True, **kwargs):

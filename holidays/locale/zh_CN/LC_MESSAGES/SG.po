@@ -1,0 +1,107 @@
+#  holidays
+#  --------
+#  A fast, efficient Python library for generating country, province and state
+#  specific sets of holidays on the fly. It aims to make determining whether a
+#  specific date is a holiday as fast and flexible as possible.
+#
+#  Authors: Vacanza Team and individual contributors (see CONTRIBUTORS file)
+#           dr-prodigy <dr.prodigy.github@gmail.com> (c) 2017-2023
+#           ryanss <ryanssdev@icloud.com> (c) 2014-2017
+#  Website: https://github.com/vacanza/holidays
+#  License: MIT (see LICENSE file)
+#
+# Singapore holidays zh_CN localization.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Holidays 0.111\n"
+"Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
+"POT-Creation-Date: 2026-12-04 16:47+0000\n"
+"PO-Revision-Date: 2026-12-04 16:47+0000\n"
+"Last-Translator: Shikha Bhadoria <shikhabhadoria9@gmail.com>\n"
+"Language-Team: Holidays Localization Team\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Lingva 5.0.7\n"
+"X-Source-Language: en_SG\n"
+
+#. %s (estimated).
+#, c-format
+msgid "%s (estimated)"
+msgstr "%s（推定）"
+
+#. %s (observed, estimated).
+#, c-format
+msgid "%s (observed, estimated)"
+msgstr "%s（补假，推定）"
+
+#. %s (observed).
+#, c-format
+msgid "%s (observed)"
+msgstr "%s（补假）"
+
+#. New Year's Day.
+msgid "New Year's Day"
+msgstr "元旦"
+
+#. Chinese New Year.
+msgid "Chinese New Year"
+msgstr "农历新年"
+
+#. Eid al-Fitr.
+msgid "Hari Raya Puasa"
+msgstr "开斋节"
+
+#. Second Day of Eid al-Fitr.
+msgid "Second Day of Hari Raya Puasa"
+msgstr "开斋节第二天"
+
+#. Eid al-Adha.
+msgid "Hari Raya Haji"
+msgstr "哈芝节"
+
+#. Good Friday.
+msgid "Good Friday"
+msgstr "耶稣受难日"
+
+#. Holy Saturday.
+msgid "Holy Saturday"
+msgstr "圣周星期六"
+
+#. Easter Monday.
+msgid "Easter Monday"
+msgstr "复活节星期一"
+
+#. Labor Day.
+msgid "Labour Day"
+msgstr "劳动节"
+
+#. Vesak Day.
+msgid "Vesak Day"
+msgstr "卫塞节"
+
+#. National Day.
+msgid "National Day"
+msgstr "国庆日"
+
+#. Diwali.
+msgid "Deepavali"
+msgstr "屠妖节"
+
+#. Christmas Day.
+msgid "Christmas Day"
+msgstr "圣诞节"
+
+#. Boxing Day.
+msgid "Boxing Day"
+msgstr "节礼日"
+
+#. Polling Day.
+msgid "Polling Day"
+msgstr "投票日"
+
+#. SG50 Public Holiday.
+msgid "SG50 Public Holiday"
+msgstr "SG50公共假日"
