@@ -43,7 +43,7 @@ class NasdaqRiga(Latvia):
             self.pop(date(2023, MAY, 29), None)
 
         for dt in tuple(self.keys()):
-            if dt.year == self._year and self._is_weekend(dt):
+            if self._is_weekend(dt):
                 self.pop(dt)
 
         # Nasdaq Riga keeps national Saturday make-up workdays closed.
