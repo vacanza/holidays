@@ -594,7 +594,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Djibouti</td>
 <td>DJ</td>
 <td></td>
-<td>ar, en_US, <strong>fr</strong>, ur_PK</td>
+<td>ar, en_US, <strong>fr</strong>, hi, ur_PK</td>
 <td></td>
 </tr>
 <tr>
@@ -692,7 +692,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Fiji</td>
 <td>FJ</td>
 <td></td>
-<td><strong>en_FJ</strong>, en_US, hi, ur_PK</td>
+<td><strong>en_FJ</strong>, en_US, hi, kn, ur_PK</td>
 <td>WORKDAY</td>
 </tr>
 <tr>
@@ -839,7 +839,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Guyana</td>
 <td>GY</td>
 <td></td>
-<td><strong>en_GY</strong>, en_US, hi</td>
+<td><strong>en_GY</strong>, en_US, hi, kn</td>
 <td></td>
 </tr>
 <tr>
@@ -888,7 +888,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>India</td>
 <td>IN</td>
 <td>States: AN (Andaman and Nicobar Islands), AP (Andhra Pradesh), AR (Arunachal Pradesh, Arunāchal Pradesh), AS (Assam), BR (Bihar, Bihār), CG (Chhattisgarh, Chhattīsgarh), CH (Chandigarh, Chandīgarh), DH (Dadra and Nagar Haveli and Daman and Diu, Dādra and Nagar Haveli and Damān and Diu), DL (Delhi), GA (Goa), GJ (Gujarat, Gujarāt), HP (Himachal Pradesh, Himāchal Pradesh), HR (Haryana, Haryāna), JH (Jharkhand, Jhārkhand), JK (Jammu and Kashmir, Jammu and Kashmīr), KA (Karnataka, Karnātaka), KL (Kerala), LA (Ladakh, Ladākh), LD (Lakshadweep), MH (Maharashtra, Mahārāshtra), ML (Meghalaya, Meghālaya), MN (Manipur), MP (Madhya Pradesh), MZ (Mizoram), NL (Nagaland, Nāgāland), OD (Odisha), PB (Punjab), PY (Puducherry), RJ (Rajasthan, Rājasthān), SK (Sikkim), TN (Tamil Nadu, Tamil Nādu), TR (Tripura), TS (TG, Telangana, Telangāna), UK (Uttarakhand, Uttarākhand), UP (Uttar Pradesh), WB (West Bengal)</td>
-<td>bn, <strong>en_IN</strong>, en_US, gu, hi, kn, ml, mr, or, pa, ta, te, ur_PK</td>
+<td>as, bn, <strong>en_IN</strong>, en_US, gu, hi, kn, ml, mr, or, pa, ta, te, ur_PK</td>
 <td>GOVERNMENT, OPTIONAL, OPTIONAL_WOMEN</td>
 </tr>
 <tr>
@@ -909,7 +909,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Iraq</td>
 <td>IQ</td>
 <td></td>
-<td><strong>ar</strong>, en_US</td>
+<td><strong>ar</strong>, en_US, ur_PK</td>
 <td>CHRISTIAN, HEBREW, SABIAN, YAZIDI</td>
 </tr>
 <tr>
@@ -951,7 +951,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Jamaica</td>
 <td>JM</td>
 <td></td>
-<td><strong>en_JM</strong>, en_US, ur_PK</td>
+<td><strong>en_JM</strong>, en_US, hi, ur_PK</td>
 <td></td>
 </tr>
 <tr>
@@ -1007,7 +1007,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Kuwait</td>
 <td>KW</td>
 <td></td>
-<td><strong>ar</strong>, bn, en_US, hi, kn, ur_PK</td>
+<td><strong>ar</strong>, bn, en_US, hi, kn, ml, ur_PK</td>
 <td></td>
 </tr>
 <tr>
@@ -1574,7 +1574,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Singapore</td>
 <td>SG</td>
 <td></td>
-<td><strong>en_SG</strong>, en_US, hi, kn, ms, th, vi, zh_CN</td>
+<td><strong>en_SG</strong>, en_US, hi, kn, mr, ms, th, vi, zh_CN</td>
 <td></td>
 </tr>
 <tr>
@@ -1609,7 +1609,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Somalia</td>
 <td>SO</td>
 <td></td>
-<td>ar, en_US, <strong>so</strong>, ur_PK</td>
+<td>ar, en_US, hi, <strong>so</strong>, ur_PK</td>
 <td></td>
 </tr>
 <tr>
@@ -2060,6 +2060,13 @@ code when available. The following financial markets are available:
 <td></td>
 </tr>
 <tr>
+<td>Ho Chi Minh City Stock Exchange</td>
+<td>XSTC</td>
+<td>Ho Chi Minh City Stock Exchange (HOSE) market holidays</td>
+<td>en_US, th, <strong>vi</strong></td>
+<td></td>
+</tr>
+<tr>
 <td>Hong Kong Stock Exchange</td>
 <td>XHKG</td>
 <td>Hong Kong Stock Exchange (HKEX) securities market holidays</td>
@@ -2238,7 +2245,7 @@ code when available. The following financial markets are available:
 <td>Singapore Exchange</td>
 <td>XSES</td>
 <td>Singapore Exchange (SGX) market holidays</td>
-<td><strong>en_SG</strong>, en_US, hi, kn, ms, th, vi, zh_CN</td>
+<td><strong>en_SG</strong>, en_US, hi, kn, mr, ms, th, vi, zh_CN</td>
 <td>HALF_DAY</td>
 </tr>
 <tr>
