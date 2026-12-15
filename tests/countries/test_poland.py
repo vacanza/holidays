@@ -23,7 +23,6 @@ class TestPoland(CommonCountryTests, TestCase):
         super().setUpClass(
             Poland,
             with_subdiv_categories=True,
-            years=range(1925, 2050),
             years_all_subdivs=range(2018, 2050),
         )
 
@@ -31,7 +30,7 @@ class TestPoland(CommonCountryTests, TestCase):
         self.assertHoliday("2018-11-12")
 
     def test_new_years_day(self):
-        self.assertHolidayName("Nowy Rok", (f"{year}-01-01" for year in range(1925, 2050)))
+        self.assertHolidayName("Nowy Rok", (f"{year}-01-01" for year in self.full_range))
 
     def test_epiphany(self):
         name = "Święto Trzech Króli"
@@ -48,8 +47,9 @@ class TestPoland(CommonCountryTests, TestCase):
         self.assertNoHolidayName(name, range(1951, 2050))
 
     def test_easter_related(self):
-        self.assertHoliday(
-            # Niedziela Wielkanocna
+        # Niedziela Wielkanocna
+        self.assertHolidayName(
+            "Niedziela Wielkanocna",
             "2015-04-05",
             "2016-03-27",
             "2017-04-16",
@@ -59,7 +59,10 @@ class TestPoland(CommonCountryTests, TestCase):
             "2021-04-04",
             "2022-04-17",
             "2023-04-09",
-            # Poniedziałek Wielkanocny
+        )
+        # Poniedziałek Wielkanocny
+        self.assertHolidayName(
+            "Poniedziałek Wielkanocny",
             "2015-04-06",
             "2016-03-28",
             "2017-04-17",
@@ -69,7 +72,10 @@ class TestPoland(CommonCountryTests, TestCase):
             "2021-04-05",
             "2022-04-18",
             "2023-04-10",
-            # Zielone Świątki
+        )
+        # Zielone Świątki
+        self.assertHolidayName(
+            "Zielone Świątki",
             "2015-05-24",
             "2016-05-15",
             "2017-06-04",
@@ -79,7 +85,10 @@ class TestPoland(CommonCountryTests, TestCase):
             "2021-05-23",
             "2022-06-05",
             "2023-05-28",
-            # Dzień Bożego Ciała
+        )
+        # Dzień Bożego Ciała
+        self.assertHolidayName(
+            "Dzień Bożego Ciała",
             "2015-06-04",
             "2016-05-26",
             "2017-06-15",
@@ -163,7 +172,7 @@ class TestPoland(CommonCountryTests, TestCase):
 
     def test_all_saints_day(self):
         self.assertHolidayName(
-            "Uroczystość Wszystkich Świętych", (f"{year}-11-01" for year in range(1925, 2050))
+            "Uroczystość Wszystkich Świętych", (f"{year}-11-01" for year in self.full_range)
         )
 
     def test_national_independence_day(self):
@@ -188,66 +197,66 @@ class TestPoland(CommonCountryTests, TestCase):
 
     def test_christmas(self):
         self.assertHolidayName(
-            "Boże Narodzenie (pierwszy dzień)", (f"{year}-12-25" for year in range(1925, 2050))
+            "Boże Narodzenie (pierwszy dzień)", (f"{year}-12-25" for year in self.full_range)
         )
         self.assertHolidayName(
-            "Boże Narodzenie (drugi dzień)", (f"{year}-12-26" for year in range(1925, 2050))
+            "Boże Narodzenie (drugi dzień)", (f"{year}-12-26" for year in self.full_range)
         )
 
     def test_2017(self):
         # http://www.officeholidays.com/countries/poland/2017.php
-        self.assertHolidayDatesInYear(
+        self.assertHolidaysInYear(
             2017,
-            "2017-01-01",
-            "2017-01-06",
-            "2017-04-16",
-            "2017-04-17",
-            "2017-05-01",
-            "2017-05-03",
-            "2017-06-04",
-            "2017-06-15",
-            "2017-08-15",
-            "2017-11-01",
-            "2017-11-11",
-            "2017-12-25",
-            "2017-12-26",
+            ("2017-01-01", "Nowy Rok"),
+            ("2017-01-06", "Święto Trzech Króli"),
+            ("2017-04-16", "Niedziela Wielkanocna"),
+            ("2017-04-17", "Poniedziałek Wielkanocny"),
+            ("2017-05-01", "Święto Państwowe"),
+            ("2017-05-03", "Święto Narodowe Trzeciego Maja"),
+            ("2017-06-04", "Zielone Świątki"),
+            ("2017-06-15", "Dzień Bożego Ciała"),
+            ("2017-08-15", "Wniebowzięcie Najświętszej Marii Panny"),
+            ("2017-11-01", "Uroczystość Wszystkich Świętych"),
+            ("2017-11-11", "Narodowe Święto Niepodległości"),
+            ("2017-12-25", "Boże Narodzenie (pierwszy dzień)"),
+            ("2017-12-26", "Boże Narodzenie (drugi dzień)"),
         )
 
     def test_2022(self):
-        self.assertHolidayDatesInYear(
+        self.assertHolidaysInYear(
             2022,
-            "2022-01-01",
-            "2022-01-06",
-            "2022-04-17",
-            "2022-04-18",
-            "2022-05-01",
-            "2022-05-03",
-            "2022-06-05",
-            "2022-06-16",
-            "2022-08-15",
-            "2022-11-01",
-            "2022-11-11",
-            "2022-12-25",
-            "2022-12-26",
+            ("2022-01-01", "Nowy Rok"),
+            ("2022-01-06", "Święto Trzech Króli"),
+            ("2022-04-17", "Niedziela Wielkanocna"),
+            ("2022-04-18", "Poniedziałek Wielkanocny"),
+            ("2022-05-01", "Święto Państwowe"),
+            ("2022-05-03", "Święto Narodowe Trzeciego Maja"),
+            ("2022-06-05", "Zielone Świątki"),
+            ("2022-06-16", "Dzień Bożego Ciała"),
+            ("2022-08-15", "Wniebowzięcie Najświętszej Marii Panny"),
+            ("2022-11-01", "Uroczystość Wszystkich Świętych"),
+            ("2022-11-11", "Narodowe Święto Niepodległości"),
+            ("2022-12-25", "Boże Narodzenie (pierwszy dzień)"),
+            ("2022-12-26", "Boże Narodzenie (drugi dzień)"),
         )
 
     def test_2025(self):
-        self.assertHolidayDatesInYear(
+        self.assertHolidaysInYear(
             2025,
-            "2025-01-01",
-            "2025-01-06",
-            "2025-04-20",
-            "2025-04-21",
-            "2025-05-01",
-            "2025-05-03",
-            "2025-06-08",
-            "2025-06-19",
-            "2025-08-15",
-            "2025-11-01",
-            "2025-11-11",
-            "2025-12-24",
-            "2025-12-25",
-            "2025-12-26",
+            ("2025-01-01", "Nowy Rok"),
+            ("2025-01-06", "Święto Trzech Króli"),
+            ("2025-04-20", "Niedziela Wielkanocna"),
+            ("2025-04-21", "Poniedziałek Wielkanocny"),
+            ("2025-05-01", "Święto Państwowe"),
+            ("2025-05-03", "Święto Narodowe Trzeciego Maja"),
+            ("2025-06-08", "Zielone Świątki"),
+            ("2025-06-19", "Dzień Bożego Ciała"),
+            ("2025-08-15", "Wniebowzięcie Najświętszej Marii Panny"),
+            ("2025-11-01", "Uroczystość Wszystkich Świętych"),
+            ("2025-11-11", "Narodowe Święto Niepodległości"),
+            ("2025-12-24", "Wigilia Bożego Narodzenia"),
+            ("2025-12-25", "Boże Narodzenie (pierwszy dzień)"),
+            ("2025-12-26", "Boże Narodzenie (drugi dzień)"),
         )
 
     def test_school_christmas_break(self):
