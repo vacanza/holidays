@@ -272,6 +272,36 @@ class ChristianHolidays:
         """
         return self._add_holiday(name, _timedelta(self._easter_sunday, +60))
 
+    def _add_easter_holiday(
+        self,
+        name: str,
+        days: int = 0,
+        calendar: str | None = None,
+    ) -> date | None:
+        """Add a holiday relative to Easter Sunday.
+
+        Args:
+            name:
+                The holiday name.
+
+            days:
+                Signed day offset from Easter Sunday (positive for days past,
+                negative for days prior, `0` for Easter Sunday itself). Defaults to `0`.
+
+            calendar:
+                Optional calendar name (`GREGORIAN_CALENDAR`, `JULIAN_CALENDAR`, etc.).
+                Defaults to `None`, which uses `self._easter_sunday` (the instance's
+                configured calendar unless overridden by a subclass).
+
+        Returns:
+            The added holiday date, or `None` if it falls outside the current year
+            (or is skipped by a subclass).
+        """
+        easter_sunday = (
+            self._easter_sunday if calendar is None else self.__get_easter_sunday(calendar)
+        )
+        return self._add_holiday(name, _timedelta(easter_sunday, days))
+
     def _add_easter_monday(self, name, calendar=None) -> date:
         """
         Add Easter Monday (1 day after Easter Sunday).
