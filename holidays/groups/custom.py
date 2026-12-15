@@ -45,9 +45,7 @@ class StaticHolidays:
                     and (value := getattr(holiday_cls, attribute_name, None))
                     and isinstance(value, dict)
                 ):
-                    if attribute_name not in self.__dict__:
-                        setattr(self, attribute_name, dict(getattr(self, attribute_name, {})))
-                    special_holidays = self.__dict__[attribute_name]
+                    special_holidays = self.__dict__.setdefault(attribute_name, {})
 
                     for year, holidays_tuple in value.items():
                         entries = list(_normalize_tuple(special_holidays.get(year, ())))
