@@ -13,6 +13,11 @@
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:  # Static analysis only. Runtime names are loaded lazily below.
+    from holidays.financial.abu_dhabi_securities_exchange import (
+        AbuDhabiSecuritiesExchange,
+        XADS,
+        ADX,
+    )
     from holidays.financial.australian_securities_exchange import (
         AustralianSecuritiesExchange,
         XASX,
