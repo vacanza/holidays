@@ -1168,7 +1168,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Mexico</td>
 <td>MX</td>
 <td></td>
-<td>en_US, <strong>es</strong>, hi, uk</td>
+<td>en_US, <strong>es</strong>, hi, th, uk</td>
 <td></td>
 </tr>
 <tr>
@@ -1965,7 +1965,7 @@ code when available. The following financial markets are available:
 <td>Bolsa Mexicana de Valores</td>
 <td>XMEX</td>
 <td>Bolsa Mexicana de Valores (BMV) holidays</td>
-<td>en_US, <strong>es</strong>, uk</td>
+<td>en_US, <strong>es</strong>, hi, th, uk</td>
 <td></td>
 </tr>
 <tr>
