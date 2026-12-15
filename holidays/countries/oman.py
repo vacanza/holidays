@@ -159,8 +159,7 @@ class Oman(HolidayBase, IslamicHolidays, StaticHolidays):
             name,
             (
                 (dt, is_estimated)
-                for year in (self._year - 1, self._year)
-                for dt, is_estimated in eid_dates(year)
+                for dt, is_estimated in eid_dates(self._year)
                 if self._is_friday(dt)
             ),
             days_delta=+3,
