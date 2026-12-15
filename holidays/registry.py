@@ -314,6 +314,7 @@ FINANCIAL: RegistryDict = {
     "european_central_bank": ("EuropeanCentralBank", "XECB", "ECB", "TAR"),
     "federal_reserve": ("FederalReserve", "XFED", "FED", "USNY"),
     "germany_exchange": ("GermanyStockExchange", "XETR", "XFRA"),
+    "ho_chi_minh_city_stock_exchange": ("HoChiMinhCityStockExchange", "XSTC", "HOSE"),
     "hong_kong_stock_exchange": ("HongKongStockExchange", "XHKG", "HKEX", "SEHK"),
     "ice_futures_europe": ("IceFuturesEurope", "IFEU", "ICEFuturesEurope"),
     "indonesia_stock_exchange": ("IndonesiaStockExchange", "XIDX", "IDX"),

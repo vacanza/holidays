@@ -2060,6 +2060,13 @@ code when available. The following financial markets are available:
 <td></td>
 </tr>
 <tr>
+<td>Ho Chi Minh City Stock Exchange</td>
+<td>XSTC</td>
+<td>Ho Chi Minh City Stock Exchange (HOSE) market holidays</td>
+<td>en_US, th, <strong>vi</strong></td>
+<td></td>
+</tr>
+<tr>
 <td>Hong Kong Stock Exchange</td>
 <td>XHKG</td>
 <td>Hong Kong Stock Exchange (HKEX) securities market holidays</td>

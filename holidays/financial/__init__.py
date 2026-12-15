@@ -52,6 +52,11 @@ if TYPE_CHECKING:  # Static analysis only. Runtime names are loaded lazily below
     from holidays.financial.european_central_bank import EuropeanCentralBank, XECB, ECB, TAR
     from holidays.financial.federal_reserve import FederalReserve, XFED, FED, USNY
     from holidays.financial.germany_exchange import GermanyStockExchange, XETR, XFRA
+    from holidays.financial.ho_chi_minh_city_stock_exchange import (
+        HoChiMinhCityStockExchange,
+        XSTC,
+        HOSE,
+    )
     from holidays.financial.hong_kong_stock_exchange import HongKongStockExchange, XHKG, HKEX, SEHK
     from holidays.financial.ice_futures_europe import IceFuturesEurope, ICEFuturesEurope, IFEU
     from holidays.financial.indonesia_stock_exchange import IndonesiaStockExchange, XIDX, IDX
