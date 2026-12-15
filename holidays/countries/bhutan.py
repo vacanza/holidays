@@ -11,7 +11,7 @@
 #  License: MIT (see LICENSE file)
 
 from holidays.calendars import _CustomHinduHolidays, _CustomTibetanHolidays
-from holidays.calendars.gregorian import JAN, SEP, OCT
+from holidays.calendars.gregorian import JAN, JUL, SEP, OCT
 from holidays.groups import HinduCalendarHolidays, TibetanCalendarHolidays
 from holidays.helpers import tr
 from holidays.holiday_base import HolidayBase
@@ -220,16 +220,22 @@ class BhutanHinduHolidays(_CustomHinduHolidays):
         2024: (OCT, 12),
         2025: (OCT, 2),
         2026: (OCT, 21),
+        2027: (OCT, 10),
     }
 
 
 class BhutanTibetanHolidays(_CustomTibetanHolidays):
+    BIRTH_OF_GURU_RINPOCHE_DATES = {
+        2027: (JUL, 13),
+    }
+
     THIMPHU_DRUBCHEN_DATES = {
         2013: (SEP, 10),
         2014: (SEP, 29),
         2021: (SEP, 11),
         2022: (SEP, 30),
         2023: (SEP, 20),
+        2027: (OCT, 6),
     }
 
     THIMPHU_TSHECHU_DATES = {
