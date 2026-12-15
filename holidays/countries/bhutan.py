@@ -40,6 +40,7 @@ class Bhutan(HolidayBase, HinduCalendarHolidays, TibetanCalendarHolidays):
         * [2024](https://web.archive.org/web/20250407140158/https://www.moha.gov.bt/wp-content/uploads/2023/11/National-Holiday-List-for-2024-2-.pdf)
         * [2025](https://web.archive.org/web/20250703030226/https://www.moha.gov.bt/wp-content/uploads/2024/11/Calendar_2025.pdf)
         * [2026](https://web.archive.org/web/20251210152706/https://www.moha.gov.bt/wp-content/uploads/2025/11/calender-2026.pdf)
+        * [2027](https://web.archive.org/web/20261215153613/https://www.moha.gov.bt/wp-content/uploads/2026/11/Clender-for-Year-2027.pdf)
     """
 
     country = "BT"
