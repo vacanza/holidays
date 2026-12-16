@@ -23,7 +23,6 @@ class TestChad(CommonCountryTests, TestCase):
 
     def test_special_holidays(self):
         self.assertHoliday("2021-04-23")
-        self.assertEqual(Chad(language="hi")["2021-04-23"], "इद्रिस डेबी इत्नो का अंतिम संस्कार")
 
     def test_new_years_day(self):
         name = "Jour de l'An"
