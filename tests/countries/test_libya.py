@@ -250,14 +250,17 @@ class TestLibya(CommonCountryTests, TestCase):
         for dt in (
             "2011-01-07",  # FRI.
             "2012-01-06",  # FRI.
-            "2012-01-07",  # SAT.
+            "2012-08-03",  # FRI.
+            "2012-08-04",  # SAT.
+            "2013-01-05",  # SAT.
         ):
             self.assertTrue(self.holidays.is_weekend(dt))
 
         for dt in (
             "2011-01-08",  # SAT.
-            "2011-01-09",  # SUN.
-            "2012-01-08",  # SUN.
+            "2012-01-07",  # SAT.
+            "2012-08-02",  # THU.
+            "2012-08-05",  # SUN.
         ):
             self.assertFalse(self.holidays.is_weekend(dt))
 

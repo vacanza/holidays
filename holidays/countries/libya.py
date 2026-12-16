@@ -27,7 +27,7 @@ class Libya(HolidayBase, InternationalHolidays, IslamicHolidays, StaticHolidays)
         * [Law No. 4 of 1987](https://web.archive.org/web/20250629084625/https://lawsociety.ly/legislation/قانون-رقم-4-لسنة-1987-م-بشأن-العطلات-الرسمية/)
         * [Law No. 5 of 2012](https://web.archive.org/web/20250629084558/https://lawsociety.ly/legislation/القانون-رقم-5-لسنة-2012-م-بشأن-العطلات-الرسم/)
         * [National Environmental Sanitation Day](https://web.archive.org/web/20250629084547/https://lawsociety.ly/legislation/قرار-رقم-414-لسنة-2021-م-باعتبار-يوم-14-أغسطس-يو/)
-        * [Cabinet Decision No. 356 of 2012](https://lana.gov.ly/post.php?lang=ar&id=149105)
+        * [Cabinet Decision No. 356 of 2012](https://lawsociety.ly/legislation/%d9%82%d8%b1%d8%a7%d8%b1-%d8%b1%d9%82%d9%85-356-%d9%84%d8%b3%d9%86%d8%a9-2012-%d9%85-%d8%a8%d8%aa%d8%b9%d8%af%d9%8a%d9%84-%d9%82%d8%b1%d8%a7%d8%b1%d9%87-%d8%b1%d9%82%d9%85-10-%d9%84%d8%b3%d9%86%d8%a9/)
         * [Cabinet Decision No. 10 of 2012](https://security-legislation.ly/latest-laws/decree-no-10-of-2012-on-adopting-certain-provisions-on-official-hours/)
     """
 
@@ -38,6 +38,7 @@ class Libya(HolidayBase, InternationalHolidays, IslamicHolidays, StaticHolidays)
     start_year = 1988
     supported_categories = (PUBLIC, WORKDAY)
     supported_languages = ("ar", "en_US", "hi", "ur_PK")
+    weekend = {FRI, SAT}
 
     def __init__(self, *args, islamic_show_estimated: bool = True, **kwargs):
         """
@@ -54,9 +55,9 @@ class Libya(HolidayBase, InternationalHolidays, IslamicHolidays, StaticHolidays)
         super().__init__(*args, **kwargs)
 
     def _get_weekend(self, dt: date) -> set[int]:
-        # The weekly rest days are Friday and Saturday since the 2012 amendment
-        # of the official working hours; before that, Friday only.
-        return {FRI, SAT} if dt.year >= 2012 else {FRI}
+        # Friday and Saturday became the weekly rest days when the 2012 amendment
+        # of the official working hours was issued; before that, Friday only.
+        return {FRI, SAT} if dt >= date(2012, AUG, 3) else {FRI}
 
     def _populate_public_holidays(self):
         if self._year <= 2011:
