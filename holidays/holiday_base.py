@@ -20,7 +20,7 @@ from calendar import isleap
 from collections.abc import Iterable
 from datetime import UTC, date, datetime, timedelta
 from functools import cached_property
-from gettext import gettext, translation
+from gettext import NullTranslations, translation
 from pathlib import Path
 from typing import Any, Literal, Union, cast
 
@@ -750,10 +750,11 @@ class HolidayBase(dict[date, str]):
 
     def _init_translation(self) -> None:
         """Initialize translation function based on language settings."""
-        supported_languages = set(self.supported_languages)
-        if self._entity_code is not None:
-            fallback = self.language not in supported_languages
-            languages = [self.language] if self.language in supported_languages else None
+        if self._entity_code is not None and (
+            self.language is None or self.language in self.supported_languages
+        ):
+            fallback = self.language is None
+            languages = None if self.language is None else [self.language]
             locale_directory = str(Path(__file__).with_name("locale"))
 
             # Add entity native content translations.
@@ -776,7 +777,7 @@ class HolidayBase(dict[date, str]):
                 )
             self.tr = entity_translation.gettext
         else:
-            self.tr = gettext
+            self.tr = NullTranslations().gettext
 
     def _is_leap_year(self) -> bool:
         """Returns True if the year is leap. Returns False otherwise."""
