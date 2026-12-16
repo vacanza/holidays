@@ -46,6 +46,9 @@ class TestSeychelles(CommonCountryTests, TestCase):
         self.assertHolidayName(name, "2026-02-01")
         self.assertHolidayName(f"{name} (observed)", "2026-02-02")
         self.assertNoHolidayName(name, range(self.start_year, 2026), range(2027, self.end_year))
+        self.assertNoHolidayName(
+            f"{name} (observed)", range(self.start_year, 2026), range(2027, self.end_year)
+        )
 
     def test_new_years_day(self):
         self.assertHolidayName("New Year's Day", (f"{year}-01-01" for year in self.full_range))
