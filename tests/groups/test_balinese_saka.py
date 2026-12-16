@@ -20,7 +20,7 @@ class TestBalineseSakaCalendarHolidays(TestCase):
     def test_add_balinese_saka_calendar_holiday(self):
         # Check for out-of-range dates.
         class TestHolidays(HolidayBase, BalineseSakaCalendarHolidays):
-            end_year = 2051
+            end_year = 2101
 
             def __init__(self, *args, **kwargs):
                 BalineseSakaCalendarHolidays.__init__(self)
@@ -28,6 +28,6 @@ class TestBalineseSakaCalendarHolidays(TestCase):
 
         test_holidays = TestHolidays()
 
-        test_holidays._populate(2051)
+        test_holidays._populate(2101)
         test_holidays._add_nyepi("Day of Silence")
         self.assertEqual(0, len(test_holidays))

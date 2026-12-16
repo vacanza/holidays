@@ -32,7 +32,7 @@ msgstr "ईद-उल-फितर की छुट्टी"
 
 #. Eid al-Adha Holiday.
 msgid "عطلة عيد الأضحى"
-msgstr "ईद-उल-अज़हा की छुट्टी"
+msgstr "ईद-उल-ज़ुहा की छुट्टी"
 
 #. Qatar National Day.
 msgid "اليوم الوطني لقطر"

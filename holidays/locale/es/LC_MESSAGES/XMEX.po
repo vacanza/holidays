@@ -14,11 +14,11 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.100\n"
+"Project-Id-Version: Holidays 0.111\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2026-06-19 14:20+0000\n"
-"PO-Revision-Date: 2026-06-23 11:54+0530\n"
-"Last-Translator: Paresh Joshi <pareshjoshij@gmail.com>\n"
+"PO-Revision-Date: 2026-12-14 14:59+0800\n"
+"Last-Translator: PPsyrius <ppsyrius@ppsyrius.dev>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
@@ -26,18 +26,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Lingva 5.0.6\n"
 "X-Source-Language: es\n"
-
-#. New Year's Day.
-msgid "Año Nuevo"
-msgstr ""
-
-#. Constitution Day.
-msgid "Día de la Constitución"
-msgstr ""
-
-#. Benito Juárez's birthday.
-msgid "Natalicio de Benito Juárez"
-msgstr ""
 
 #. Maundy Thursday.
 msgid "Jueves Santo"
@@ -47,32 +35,12 @@ msgstr ""
 msgid "Viernes Santo"
 msgstr ""
 
-#. Labor Day.
-msgid "Día del Trabajo"
-msgstr ""
-
-#. Independence Day.
-msgid "Día de la Independencia"
-msgstr ""
-
-#. Change of Federal Government.
-msgid "Transmisión del Poder Ejecutivo Federal"
-msgstr ""
-
 #. Day of the Dead.
 msgid "Día de Muertos"
 msgstr ""
 
-#. Revolution Day.
-msgid "Día de la Revolución"
-msgstr ""
-
 #. Bank Employee Day.
 msgid "Día del Empleado Bancario"
-msgstr ""
-
-#. Christmas Day.
-msgid "Navidad"
 msgstr ""
 
 #. Bicentennial of Mexican Independence (Bridge day).

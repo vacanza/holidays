@@ -11,9 +11,10 @@
 #  License: MIT (see LICENSE file)
 
 from holidays.calendars import _CustomIslamicHolidays
-from holidays.calendars.gregorian import MAR, MAY, JUN, JUL, AUG
+from holidays.calendars.gregorian import MAR, APR, MAY, JUN, JUL, AUG
 from holidays.constants import ISLAMIC, PUBLIC
 from holidays.groups import ChristianHolidays, InternationalHolidays, IslamicHolidays
+from holidays.helpers import tr
 from holidays.holiday_base import HolidayBase
 
 
@@ -30,14 +31,24 @@ class SouthSudan(HolidayBase, ChristianHolidays, InternationalHolidays, IslamicH
         * [2021](https://web.archive.org/web/20250514045013/https://docs.southsudanngoforum.org/sites/default/files/2021-02/Public%20Holidays%20Calendar%202021.pdf)
         * [2022](https://web.archive.org/web/20250430165748/https://docs.southsudanngoforum.org/sites/default/files/2022-03/HRPublic%20Holidays%202022HR.pdf)
         * [2025](https://web.archive.org/web/20250426232710/https://www.netherlandsandyou.nl/web/south-sudan/about-us/closing-days)
+        * [Eid al-Fitr 2014](https://web.archive.org/web/20261122171504/https://www.radiotamazuj.org/en/news/article/south-sudan-government-announces-three-day-holiday)
+        * [Eid al-Fitr 2016](https://web.archive.org/web/20261122171502/https://eyeradio.org/police-deploy-muslim-eid-celebrations/)
+        * [Eid al-Fitr 2022](https://web.archive.org/web/20261123130835/https://eyeradio.org/islamic-council-hopes-ramadan-brings-peace-calls-for-unity/)
+        * [Eid al-Fitr 2024](https://web.archive.org/web/20261123132500/https://eyeradio.org/muslims-across-south-sudan-celebrate-eid-al-fitr/)
+        * [Eid al-Fitr 2024 holiday](https://web.archive.org/web/20261123130712/https://eyeradio.org/kiirs-message-to-muslims-as-they-celebrate-eid-al-fitr/)
+        * [Eid al-Adha 2018](https://web.archive.org/web/20261122171504/https://www.radiotamazuj.org/en/news/article/south-sudan-government-announces-eid-al-adha-holiday)
+        * [Eid al-Adha 2023](https://web.archive.org/web/20261122171504/https://www.sudanspost.com/govt-announces-eid-al-adha-holiday/)
+        * [Eid al-Adha 2024](https://web.archive.org/web/20261122171534/https://www.onecitizendaily.com/index.php/2024/06/14/govt-announces-3-day-eid-al-adha-holiday/)
     """
 
     country = "SS"
+    default_language = "en_SS"
     # %s (estimated).
-    estimated_label = "%s (estimated)"
+    estimated_label = tr("%s (estimated)")
     # South Sudan became independent on 9 July 2011.
     start_year = 2012
     supported_categories = (ISLAMIC, PUBLIC)
+    supported_languages = ("en_SS", "en_US", "ur_PK")
 
     def __init__(self, *args, islamic_show_estimated: bool = True, **kwargs):
         """
@@ -55,56 +66,60 @@ class SouthSudan(HolidayBase, ChristianHolidays, InternationalHolidays, IslamicH
 
     def _populate_public_holidays(self):
         # New Year's Day.
-        self._add_new_years_day("New Year's Day")
+        self._add_new_years_day(tr("New Year's Day"))
 
         # Peace Agreement Day.
-        self._add_holiday_jan_9("Peace Agreement Day")
+        self._add_holiday_jan_9(tr("Peace Agreement Day"))
 
         # Good Friday.
-        self._add_good_friday("Good Friday")
+        self._add_good_friday(tr("Good Friday"))
 
         # Holy Saturday.
-        self._add_holy_saturday("Holy Saturday")
+        self._add_holy_saturday(tr("Holy Saturday"))
 
         # Easter Sunday.
-        self._add_easter_sunday("Easter Sunday")
+        self._add_easter_sunday(tr("Easter Sunday"))
 
         # Easter Monday.
-        self._add_easter_monday("Easter Monday")
+        self._add_easter_monday(tr("Easter Monday"))
 
-        # International Labour Day.
-        self._add_labor_day("International Labour Day")
+        # International Labor Day.
+        self._add_labor_day(tr("International Labour Day"))
 
         # SPLA Day.
-        self._add_holiday_may_16("SPLA Day")
+        self._add_holiday_may_16(tr("SPLA Day"))
 
         # Independence Day.
-        self._add_holiday_jul_9("Independence Day")
+        self._add_holiday_jul_9(tr("Independence Day"))
 
         # Martyrs' Day.
-        self._add_holiday_jul_30("Martyrs' Day")
+        self._add_holiday_jul_30(tr("Martyrs' Day"))
 
         # Christmas Eve.
-        self._add_christmas_eve("Christmas Eve")
+        self._add_christmas_eve(tr("Christmas Eve"))
 
         # Christmas Day.
-        self._add_christmas_day("Christmas Day")
+        self._add_christmas_day(tr("Christmas Day"))
 
         # Second Day of Christmas.
-        self._add_christmas_day_two("Second Day of Christmas")
+        self._add_christmas_day_two(tr("Second Day of Christmas"))
 
         # Eid al-Fitr.
-        self._add_eid_al_fitr_day("Eid al-Fitr")
+        self._add_eid_al_fitr_day(tr("Eid al-Fitr"))
 
         # Eid al-Adha.
-        self._add_eid_al_adha_day("Eid al-Adha")
+        self._add_eid_al_adha_day(tr("Eid al-Adha"))
 
     def _populate_islamic_holidays(self):
         # Eid al-Fitr Holiday.
-        self._add_eid_al_fitr_day_two("Eid al-Fitr Holiday")
+        name = tr("Eid al-Fitr Holiday")
+        self._add_eid_al_fitr_day_two(name)
+        self._add_eid_al_fitr_day_three(name)
 
         # Eid al-Adha Holiday.
-        self._add_eid_al_adha_day_two("Eid al-Adha Holiday")
+        name = tr("Eid al-Adha Holiday")
+        self._add_eid_al_adha_day_two(name)
+        self._add_eid_al_adha_day_three(name)
 
 
 class SS(SouthSudan):
@@ -121,13 +136,18 @@ class SouthSudanIslamicHolidays(_CustomIslamicHolidays):
         2020: (JUL, 31),
         2021: (JUL, 18),
         2022: (JUL, 9),
+        2023: (JUN, 28),
+        2024: (JUN, 16),
         2025: (JUN, 6),
     }
 
     EID_AL_FITR_DATES = {
+        2014: (JUL, 28),
+        2016: (JUL, 6),
         2018: (JUN, 14),
         2020: (MAY, 22),
         2021: (MAY, 13),
-        2022: (MAY, 3),
+        2022: (MAY, 2),
+        2024: (APR, 10),
         2025: (MAR, 31),
     }
