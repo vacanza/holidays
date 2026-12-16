@@ -28,6 +28,7 @@ class TestMuscatStockExchange(CommonFinancialTests, TestCase):
     def test_special_holidays(self):
         self.assertHolidayName(
             "إغلاق السوق",
+            "2014-03-25",
             "2021-10-03",
             "2021-10-04",
             "2024-02-12",
@@ -35,6 +36,8 @@ class TestMuscatStockExchange(CommonFinancialTests, TestCase):
 
     def test_weekend_holidays_are_not_trading_days(self):
         self.assertNoHoliday(
+            "2018-06-15",
+            "2018-06-16",
             "2020-05-22",
             "2020-05-23",
             "2020-07-31",
@@ -55,6 +58,34 @@ class TestMuscatStockExchange(CommonFinancialTests, TestCase):
             "2026-03-20",
             "2026-03-21",
             "2026-05-29",
+        )
+
+    def test_historical_closures(self):
+        self.assertHolidayName("يوم وطني", "2014-11-27", "2016-11-23", "2017-12-03", "2018-11-21")
+        self.assertHolidayName("رأس السنة الهجرية", "2014-10-26")
+        self.assertHolidayName("الإسراء والمعراج", "2015-05-17")
+        self.assertNoHoliday("2014-07-23", "2015-10-14")
+        self.assertNoHoliday("2016-07-04", "2017-09-21", "2018-06-13", "2019-06-03")
+
+    def test_2019(self):
+        self.assertHolidaysInYear(
+            2019,
+            ("2019-04-03", "الإسراء والمعراج"),
+            ("2019-04-04", "الإسراء والمعراج"),
+            ("2019-04-11", "إغلاق السوق"),
+            ("2019-06-04", "عيد الفطر"),
+            ("2019-06-05", "عيد الفطر"),
+            ("2019-06-06", "عيد الفطر"),
+            ("2019-07-23", "يوم النهضة"),
+            ("2019-08-11", "عيد الأضحى"),
+            ("2019-08-12", "عيد الأضحى"),
+            ("2019-08-13", "عيد الأضحى"),
+            ("2019-08-14", "عيد الأضحى"),
+            ("2019-08-15", "عيد الأضحى"),
+            ("2019-09-01", "رأس السنة الهجرية"),
+            ("2019-11-10", "مولد النبي"),
+            ("2019-11-27", "يوم وطني"),
+            ("2019-11-28", "يوم وطني"),
         )
 
     def test_2024(self):

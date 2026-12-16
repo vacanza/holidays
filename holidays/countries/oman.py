@@ -124,12 +124,10 @@ class Oman(HolidayBase, IslamicHolidays, StaticHolidays):
             )
 
         if self._year <= 2019:
-            # Renaissance Day.
-            self._add_holiday_jul_23(tr("يوم النهضة"))
+            self._add_holiday_jul_23(OmanStaticHolidays.renaissance_day)
 
         if self._year >= 2020:
-            # National Day.
-            name = tr("يوم وطني")
+            name = OmanStaticHolidays.national_day
             dates_obs = {
                 2020: (NOV, 25),
                 2021: (NOV, 28),
@@ -141,23 +139,18 @@ class Oman(HolidayBase, IslamicHolidays, StaticHolidays):
             dt = self._add_holiday(name, dates_obs.get(self._year, (NOV, 20)))
             self._add_holiday(name, _timedelta(dt, +1))
 
-        # Islamic New Year.
-        self._add_islamic_new_year_day(tr("رأس السنة الهجرية"))
+        self._add_islamic_new_year_day(OmanStaticHolidays.islamic_new_year)
 
-        # Prophet's Birthday.
-        self._add_mawlid_day(tr("مولد النبي"))
+        self._add_mawlid_day(OmanStaticHolidays.mawlid)
 
-        # Isra' and Mi'raj.
-        self._add_isra_and_miraj_day(tr("الإسراء والمعراج"))
+        self._add_isra_and_miraj_day(OmanStaticHolidays.isra_and_miraj)
 
-        # Eid al-Fitr.
-        name = tr("عيد الفطر")
+        name = OmanStaticHolidays.eid_al_fitr
         self._add_eid_al_fitr_multiday(name, start_29_ramadan=True, fixed_end=True)
         if self._year >= 2020:
             self._add_eid_friday_compensation(name, self._islamic_calendar.eid_al_fitr_dates)
 
-        # Eid al-Adha.
-        name = tr("عيد الأضحى")
+        name = OmanStaticHolidays.eid_al_adha
         self._add_arafah_day(name)
         self._add_eid_al_adha_day(name)
         self._add_eid_al_adha_day_two(name)
@@ -249,6 +242,21 @@ class OmanStaticHolidays:
         * 2025:
             * [Eid al-Fitr](https://web.archive.org/web/20261213104811/https://timesofoman.com/article/156216-eid-holidays-announced-in-oman-5)
     """
+
+    # Renaissance Day.
+    renaissance_day = tr("يوم النهضة")
+
+    # National Day.
+    national_day = tr("يوم وطني")
+
+    # Islamic New Year.
+    islamic_new_year = tr("رأس السنة الهجرية")
+
+    # Prophet's Birthday.
+    mawlid = tr("مولد النبي")
+
+    # Isra' and Mi'raj.
+    isra_and_miraj = tr("الإسراء والمعراج")
 
     # Eid al-Fitr.
     eid_al_fitr = tr("عيد الفطر")

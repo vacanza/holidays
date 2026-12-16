@@ -10,9 +10,11 @@
 #  Website: https://github.com/vacanza/holidays
 #  License: MIT (see LICENSE file)
 
-from holidays.calendars.gregorian import FEB, OCT
+from datetime import date
+
+from holidays.calendars.gregorian import JAN, FEB, MAR, APR, MAY, JUN, JUL, AUG, SEP, OCT, NOV, DEC
 from holidays.constants import PUBLIC
-from holidays.countries.oman import Oman
+from holidays.countries.oman import Oman, OmanStaticHolidays
 from holidays.groups import StaticHolidays
 from holidays.helpers import tr
 
@@ -31,11 +33,20 @@ class MuscatStockExchange(Oman):
     market = "XMUS"
     parent_entity = Oman
     supported_categories = (PUBLIC,)  # type: ignore[assignment]
-    start_year = 2020
+    start_year = 2014
 
     def __init__(self, *args, **kwargs):
         StaticHolidays.__init__(self, MuscatStockExchangeStaticHolidays)
         super().__init__(*args, **kwargs)
+
+    def _get_weekend(self, dt: date) -> set[int]:
+        return self.weekend
+
+    def _populate_public_holidays(self):
+        super()._populate_public_holidays()
+
+        for month, day in MuscatStockExchangeStaticHolidays.trading_days.get(self._year, ()):
+            self.pop(date(self._year, month, day))
 
     def _populate_common_holidays(self):
         super()._populate_common_holidays()
@@ -65,7 +76,75 @@ class MuscatStockExchangeStaticHolidays:
     # Market Closure.
     market_closure = tr("إغلاق السوق")
 
+    trading_days = {
+        2014: ((JAN, 13), (MAY, 26), (JUL, 23)),
+        2015: ((SEP, 22), (OCT, 14), (DEC, 23)),
+        2016: ((MAY, 4), (JUL, 4), (OCT, 2), (DEC, 11)),
+        2017: ((APR, 24), (SEP, 21), (NOV, 30)),
+        2018: ((JUN, 13),),
+        2019: ((JUN, 3),),
+    }
+
     special_public_holidays = {
+        2014: (
+            (JAN, 14, OmanStaticHolidays.mawlid),
+            (MAR, 25, market_closure),
+            (MAY, 27, OmanStaticHolidays.isra_and_miraj),
+            (JUL, 24, OmanStaticHolidays.renaissance_day),
+            (JUL, 31, OmanStaticHolidays.eid_al_fitr),
+            (OCT, 7, OmanStaticHolidays.eid_al_adha),
+            (OCT, 8, OmanStaticHolidays.eid_al_adha),
+            (OCT, 9, OmanStaticHolidays.eid_al_adha),
+            (OCT, 26, OmanStaticHolidays.islamic_new_year),
+            (NOV, 26, OmanStaticHolidays.national_day),
+            (NOV, 27, OmanStaticHolidays.national_day),
+        ),
+        2015: (
+            (JAN, 4, OmanStaticHolidays.mawlid),
+            (JAN, 25, OmanStaticHolidays.official_mourning),
+            (MAY, 17, OmanStaticHolidays.isra_and_miraj),
+            (JUL, 20, OmanStaticHolidays.eid_al_fitr),
+            (OCT, 15, OmanStaticHolidays.islamic_new_year),
+            (DEC, 2, OmanStaticHolidays.national_day),
+            (DEC, 3, OmanStaticHolidays.national_day),
+            (DEC, 24, OmanStaticHolidays.mawlid),
+        ),
+        2016: (
+            (MAY, 5, OmanStaticHolidays.isra_and_miraj),
+            (JUL, 24, OmanStaticHolidays.renaissance_day),
+            (SEP, 14, OmanStaticHolidays.eid_al_adha),
+            (SEP, 15, OmanStaticHolidays.eid_al_adha),
+            (OCT, 3, OmanStaticHolidays.islamic_new_year),
+            (NOV, 23, OmanStaticHolidays.national_day),
+            (NOV, 24, OmanStaticHolidays.national_day),
+            (DEC, 12, OmanStaticHolidays.mawlid),
+        ),
+        2017: (
+            (APR, 25, OmanStaticHolidays.isra_and_miraj),
+            (JUN, 28, OmanStaticHolidays.eid_al_fitr),
+            (JUN, 29, OmanStaticHolidays.eid_al_fitr),
+            (SEP, 4, OmanStaticHolidays.eid_al_adha),
+            (SEP, 24, OmanStaticHolidays.islamic_new_year),
+            (DEC, 3, OmanStaticHolidays.national_day),
+            (DEC, 4, OmanStaticHolidays.national_day),
+            (DEC, 5, OmanStaticHolidays.mawlid),
+        ),
+        2018: (
+            (APR, 15, OmanStaticHolidays.isra_and_miraj),
+            (JUN, 18, OmanStaticHolidays.eid_al_fitr),
+            (AUG, 19, OmanStaticHolidays.eid_al_adha),
+            (NOV, 21, OmanStaticHolidays.national_day),
+            (NOV, 22, OmanStaticHolidays.national_day),
+        ),
+        2019: (
+            (APR, 4, OmanStaticHolidays.isra_and_miraj),
+            (APR, 11, market_closure),
+            (AUG, 14, OmanStaticHolidays.eid_al_adha),
+            (AUG, 15, OmanStaticHolidays.eid_al_adha),
+            (NOV, 10, OmanStaticHolidays.mawlid),
+            (NOV, 27, OmanStaticHolidays.national_day),
+            (NOV, 28, OmanStaticHolidays.national_day),
+        ),
         2021: (
             (OCT, 3, market_closure),
             (OCT, 4, market_closure),
