@@ -38,6 +38,11 @@ class Bangladesh(
         * <https://en.wikipedia.org/wiki/Public_holidays_in_Bangladesh>
         * <https://web.archive.org/web/20260427032339/https://cgbdsydney.gov.bd/about-us/holidays/>
         * <https://web.archive.org/web/20251118113843/https://publicholidays.com.bd/>
+        * [2014](https://web.archive.org/web/20190619183017/https://www.bb.org.bd/mediaroom/circulars/dos/nov132013dosl21e.pdf)
+        * [2015](https://web.archive.org/web/20150513124259/https://www.bb.org.bd/mediaroom/circulars/dos/nov192014dosl28e.pdf)
+        * [2016](https://web.archive.org/web/20190619213627/https://www.bb.org.bd/mediaroom/circulars/dos/nov252015dosl17e.pdf)
+        * [2017](https://www.bb.org.bd/mediaroom/circulars/dos/dec012016dosl27e.pdf)
+        * [2018](https://web.archive.org/web/20210619204421/https://publicholidays.com.bd/2018-dates/)
         * [2021](https://web.archive.org/web/20201205085334/https://www.bb.org.bd/mediaroom/circulars/dos/nov122020dosl36e.pdf)
         * [2022](https://web.archive.org/web/20220211000604/https://www.bb.org.bd/mediaroom/circulars/dos/nov082021dosl48e.pdf)
         * [2023](https://web.archive.org/web/20221114035315/https://www.bb.org.bd/mediaroom/circulars/dos/nov132022dosl36e.pdf)
@@ -167,8 +172,11 @@ class BGD(Bangladesh):
 
 
 class BangladeshHinduHolidays(_CustomHinduHolidays):
-    # Confirmed against Bangladesh Bank / MoPA holiday notifications (2019-2027).
+    # Confirmed against Bangladesh Bank / MoPA holiday notifications (2014-2027).
     BUDDHA_PURNIMA_DATES = {
+        2014: (MAY, 13),
+        2015: (MAY, 3),
+        2018: (APR, 29),
         2020: (MAY, 6),
         2022: (MAY, 15),
         2023: (MAY, 4),
@@ -177,6 +185,8 @@ class BangladeshHinduHolidays(_CustomHinduHolidays):
     }
 
     DUSSEHRA_DATES = {
+        2014: (OCT, 4),
+        2015: (OCT, 23),
         2020: (OCT, 26),
         2024: (OCT, 13),
         2026: (OCT, 21),
@@ -184,6 +194,9 @@ class BangladeshHinduHolidays(_CustomHinduHolidays):
     }
 
     JANMASHTAMI_DATES = {
+        2014: (AUG, 17),
+        2017: (AUG, 14),
+        2018: (SEP, 2),
         2019: (AUG, 23),
         2020: (AUG, 11),
         2022: (AUG, 18),
