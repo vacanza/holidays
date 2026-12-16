@@ -67,8 +67,11 @@ class BrasilBolsaBalcao(
         # B3 used to close on local + national holidays, but switched
         # to national only in 2022 (Ofício Circular 150/2020-PRE, de 17.11.2020).
         if 1986 <= self._year <= 2021:
-            # São Paulo City Anniversary.
-            self._add_holiday_jan_25(tr("Aniversário da Cidade de São Paulo"))
+            # In 1989, the holiday was moved to Monday, Jan 23: COTAHIST files show
+            # no trading session that day and a regular one on Jan 25.
+            if self._year != 1989:
+                # São Paulo City Anniversary.
+                self._add_holiday_jan_25(tr("Aniversário da Cidade de São Paulo"))
 
             # On the first COVID year, São Paulo moved the holidays of Jul 9 and Nov 20 to May
             # B3 traded on days that it would originally be closed (Ofício Circular 072/2020-PRE).

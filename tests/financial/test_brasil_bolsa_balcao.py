@@ -32,8 +32,12 @@ class TestBrasilBolsaBalcao(CommonFinancialTests, TestCase):
 
     def test_sao_paulo_city_anniversary(self):
         name = "Aniversário da Cidade de São Paulo"
-        self.assertHolidayName(name, (f"{year}-01-25" for year in range(1986, 2022)))
-        self.assertNoHolidayName(name, range(self.start_year, 1986), range(2022, self.end_year))
+        self.assertHolidayName(
+            name, (f"{year}-01-25" for year in range(1986, 2022) if year != 1989)
+        )
+        self.assertNoHolidayName(
+            name, range(self.start_year, 1986), 1989, range(2022, self.end_year)
+        )
 
     def test_carnival(self):
         name = "Carnaval"
