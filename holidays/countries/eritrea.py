@@ -35,7 +35,7 @@ class Eritrea(HolidayBase, ChristianHolidays, InternationalHolidays, IslamicHoli
 
     country = "ER"
     default_language = "ti"
-    supported_languages = ("ar", "en_US", "ti")
+    supported_languages = ("ar", "en_US", "ti", "ur_PK")
     # %s (estimated).
     estimated_label = tr("%s (ግምት)")
     # On 28 May 1993, Eritrea was admitted into the United Nations as the 182nd member state.
