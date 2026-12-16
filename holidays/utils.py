@@ -257,7 +257,7 @@ def CountryHoliday(  # noqa: N802
     return country_holidays(country, subdiv, years, expand, observed, prov, state)
 
 
-def _list_localized_entities(entity_codes: Iterable[str]) -> dict[str, list[str]]:
+def _list_localized_entities(entity_codes: Iterable[str]) -> dict[str, tuple[str, ...]]:
     """Get all localized entities and languages they support.
 
     Args:
@@ -265,7 +265,7 @@ def _list_localized_entities(entity_codes: Iterable[str]) -> dict[str, list[str]
             A list of entity codes.
 
     Returns:
-        A dictionary where key is an entity code and value is a list of supported
+        A dictionary where key is an entity code and value is a tuple of supported
         languages (either ISO 639-1 or a combination of ISO 639-1 and ISO 3166-1 codes joined
         with "_").
     """
@@ -276,12 +276,16 @@ def _list_localized_entities(entity_codes: Iterable[str]) -> dict[str, list[str]
         languages = getattr(holidays, entity_code).supported_languages
         if not languages:
             continue
-        localized_countries[entity_code] = sorted(languages)
+        localized_countries[entity_code] = tuple(sorted(languages))
 
     return localized_countries
 
 
 @cache
+def _list_localized_countries(include_aliases: bool = True) -> dict[str, tuple[str, ...]]:
+    return _list_localized_entities(EntityLoader.get_country_codes(include_aliases))
+
+
 def list_localized_countries(include_aliases: bool = True) -> dict[str, list[str]]:
     """Get all localized countries and languages they support.
 
@@ -294,10 +298,16 @@ def list_localized_countries(include_aliases: bool = True) -> dict[str, list[str
         list of supported languages (either ISO 639-1 or a combination of ISO 639-1
         and ISO 3166-1 codes joined with "_").
     """
-    return _list_localized_entities(EntityLoader.get_country_codes(include_aliases))
+    return {
+        code: list(langs) for code, langs in _list_localized_countries(include_aliases).items()
+    }
 
 
 @cache
+def _list_localized_financial(include_aliases: bool = True) -> dict[str, tuple[str, ...]]:
+    return _list_localized_entities(EntityLoader.get_financial_codes(include_aliases))
+
+
 def list_localized_financial(include_aliases: bool = True) -> dict[str, list[str]]:
     """Get all localized financial markets and languages they support.
 
@@ -309,10 +319,12 @@ def list_localized_financial(include_aliases: bool = True) -> dict[str, list[str
         A dictionary where key is a market code and value is a list of supported
         subdivision codes.
     """
-    return _list_localized_entities(EntityLoader.get_financial_codes(include_aliases))
+    return {
+        code: list(langs) for code, langs in _list_localized_financial(include_aliases).items()
+    }
 
 
-def _list_supported_entities(entity_codes: Iterable[str]) -> dict[str, list[str]]:
+def _list_supported_entities(entity_codes: Iterable[str]) -> dict[str, tuple[str, ...]]:
     """Get all supported entities and their subdivisions.
 
     Args:
@@ -320,18 +332,22 @@ def _list_supported_entities(entity_codes: Iterable[str]) -> dict[str, list[str]
             A list of entity codes.
 
     Returns:
-        A dictionary where key is an entity code and value is a list of supported
+        A dictionary where key is an entity code and value is a tuple of supported
         subdivision codes.
     """
     import holidays
 
     return {
-        country_code: list(getattr(holidays, country_code).subdivisions)
+        country_code: tuple(getattr(holidays, country_code).subdivisions)
         for country_code in entity_codes
     }
 
 
 @cache
+def _list_supported_countries(include_aliases: bool = True) -> dict[str, tuple[str, ...]]:
+    return _list_supported_entities(EntityLoader.get_country_codes(include_aliases))
+
+
 def list_supported_countries(include_aliases: bool = True) -> dict[str, list[str]]:
     """Get all supported countries and their subdivisions.
 
@@ -343,10 +359,16 @@ def list_supported_countries(include_aliases: bool = True) -> dict[str, list[str
         A dictionary where key is an ISO 3166-1 alpha-2 country code and value
         is a list of supported subdivision codes.
     """
-    return _list_supported_entities(EntityLoader.get_country_codes(include_aliases))
+    return {
+        code: list(subdivs) for code, subdivs in _list_supported_countries(include_aliases).items()
+    }
 
 
 @cache
+def _list_supported_financial(include_aliases: bool = True) -> dict[str, tuple[str, ...]]:
+    return _list_supported_entities(EntityLoader.get_financial_codes(include_aliases))
+
+
 def list_supported_financial(include_aliases: bool = True) -> dict[str, list[str]]:
     """Get all supported financial markets and their subdivisions.
 
@@ -358,7 +380,9 @@ def list_supported_financial(include_aliases: bool = True) -> dict[str, list[str
         A dictionary where key is a market code and value is a list of supported
         subdivision codes.
     """
-    return _list_supported_entities(EntityLoader.get_financial_codes(include_aliases))
+    return {
+        code: list(subdivs) for code, subdivs in _list_supported_financial(include_aliases).items()
+    }
 
 
 def list_long_breaks(
