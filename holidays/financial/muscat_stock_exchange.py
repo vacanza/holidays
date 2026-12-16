@@ -33,7 +33,7 @@ class MuscatStockExchange(Oman):
     market = "XMUS"
     parent_entity = Oman
     supported_categories = (PUBLIC,)  # type: ignore[assignment]
-    start_year = 2014
+    start_year = 2009
 
     def __init__(self, *args, **kwargs):
         StaticHolidays.__init__(self, MuscatStockExchangeStaticHolidays)
@@ -77,6 +77,11 @@ class MuscatStockExchangeStaticHolidays:
     market_closure = tr("إغلاق السوق")
 
     trading_days = {
+        2009: ((MAR, 9), (JUL, 23), (NOV, 26)),
+        2010: ((SEP, 8), (SEP, 9)),
+        2011: ((FEB, 15), (JUN, 29), (AUG, 29)),
+        2012: ((OCT, 25), (NOV, 15)),
+        2013: ((AUG, 6), (NOV, 4)),
         2014: ((JAN, 13), (MAY, 26), (JUL, 23)),
         2015: ((SEP, 22), (OCT, 14), (DEC, 23)),
         2016: ((MAY, 4), (JUL, 4), (OCT, 2), (DEC, 11)),
@@ -86,6 +91,54 @@ class MuscatStockExchangeStaticHolidays:
     }
 
     special_public_holidays = {
+        2009: (
+            (JAN, 1, OmanStaticHolidays.islamic_new_year),
+            (JAN, 18, market_closure),
+            (MAR, 12, market_closure),
+            (SEP, 23, OmanStaticHolidays.eid_al_fitr),
+            (SEP, 24, OmanStaticHolidays.eid_al_fitr),
+            (NOV, 30, OmanStaticHolidays.eid_al_adha),
+            (DEC, 1, OmanStaticHolidays.national_day),
+            (DEC, 2, OmanStaticHolidays.national_day),
+            (DEC, 3, OmanStaticHolidays.eid_al_adha),
+            (DEC, 17, market_closure),
+        ),
+        2010: (
+            (SEP, 13, OmanStaticHolidays.eid_al_fitr),
+            (SEP, 14, OmanStaticHolidays.eid_al_fitr),
+            (DEC, 8, market_closure),
+            (DEC, 9, market_closure),
+            (DEC, 26, market_closure),
+            (DEC, 27, market_closure),
+            (DEC, 28, market_closure),
+        ),
+        2011: (
+            (FEB, 17, OmanStaticHolidays.mawlid),
+            (JUN, 30, OmanStaticHolidays.isra_and_miraj),
+            (JUL, 21, OmanStaticHolidays.renaissance_day),
+            (SEP, 4, OmanStaticHolidays.eid_al_fitr),
+            (NOV, 9, market_closure),
+            (NOV, 10, market_closure),
+            (NOV, 27, OmanStaticHolidays.national_day),
+            (NOV, 28, OmanStaticHolidays.national_day),
+        ),
+        2012: (
+            (FEB, 5, OmanStaticHolidays.mawlid),
+            (AUG, 22, OmanStaticHolidays.eid_al_fitr),
+            (OCT, 29, OmanStaticHolidays.eid_al_adha),
+            (OCT, 30, OmanStaticHolidays.eid_al_adha),
+            (OCT, 31, OmanStaticHolidays.eid_al_adha),
+            (NOV, 28, OmanStaticHolidays.national_day),
+            (NOV, 29, OmanStaticHolidays.national_day),
+        ),
+        2013: (
+            (MAY, 2, market_closure),
+            (AUG, 11, OmanStaticHolidays.eid_al_fitr),
+            (AUG, 12, OmanStaticHolidays.eid_al_fitr),
+            (NOV, 5, market_closure),
+            (NOV, 27, OmanStaticHolidays.national_day),
+            (NOV, 28, OmanStaticHolidays.national_day),
+        ),
         2014: (
             (JAN, 14, OmanStaticHolidays.mawlid),
             (MAR, 25, market_closure),

@@ -61,10 +61,14 @@ class TestMuscatStockExchange(CommonFinancialTests, TestCase):
         )
 
     def test_historical_closures(self):
-        self.assertHolidayName("يوم وطني", "2014-11-27", "2016-11-23", "2017-12-03", "2018-11-21")
+        self.assertHolidayName(
+            "يوم وطني", "2012-11-29", "2014-11-27", "2016-11-23", "2017-12-03", "2018-11-21"
+        )
         self.assertHolidayName("رأس السنة الهجرية", "2014-10-26")
         self.assertHolidayName("الإسراء والمعراج", "2015-05-17")
-        self.assertNoHoliday("2014-07-23", "2015-10-14")
+        self.assertHolidayName("إغلاق السوق", "2009-01-18", "2013-05-02")
+        self.assertHolidayName("عيد الفطر", "2011-09-04", "2013-08-12")
+        self.assertNoHoliday("2009-07-23", "2012-11-15", "2013-11-07", "2014-07-23", "2015-10-14")
         self.assertNoHoliday("2016-07-04", "2017-09-21", "2018-06-13", "2019-06-03")
 
     def test_2019(self):
