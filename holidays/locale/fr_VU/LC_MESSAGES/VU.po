@@ -62,7 +62,7 @@ msgstr "Ascension"
 
 #. Children's Day.
 msgid "Children's Day"
-msgstr "Journée des enfants"
+msgstr "Journée Mondiale des Enfants"
 
 #. Independence Day.
 msgid "Independence Day"
@@ -86,7 +86,7 @@ msgstr "Fête de Noël"
 
 #. Family Day.
 msgid "Family Day"
-msgstr "Fête de la Famille"
+msgstr "Fête de Famille"
 
 #. Election Day.
 msgid "Election Day"
