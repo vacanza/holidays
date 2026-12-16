@@ -32,6 +32,18 @@ msgstr ""
 msgid "Año Nuevo"
 msgstr "Новий рік"
 
+#. Rubén Darío's Birthday.
+msgid "Natalicio de Rubén Darío"
+msgstr "День народження Рубена Даріо"
+
+#. National Day of Reconciliation and Peace.
+msgid "Día Nacional de la Reconciliación y la Paz"
+msgstr "Національний день примирення та миру"
+
+#. Anniversary of the Death of General Augusto C. Sandino.
+msgid "Tránsito a la Inmortalidad del General Augusto C. Sandino"
+msgstr "Річниця смерті генерала Аугусто С. Сандіно"
+
 #. Maundy Thursday.
 msgid "Jueves Santo"
 msgstr "Великий четвер"
@@ -59,6 +71,10 @@ msgstr "Річниця битви під Сан-Хасінто"
 #. Independence Day.
 msgid "Día de la Independencia"
 msgstr "День незалежності"
+
+#. Anniversary of the Death of Commander Carlos Fonseca Amador.
+msgid "Tránsito a la Inmortalidad del Comandante Carlos Fonseca Amador"
+msgstr "Річниця смерті команданте Карлоса Фонсеки Амадора"
 
 #. Immaculate Conception.
 msgid "Concepción de María"

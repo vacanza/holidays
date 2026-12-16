@@ -32,6 +32,18 @@ msgstr ""
 msgid "Año Nuevo"
 msgstr ""
 
+#. Rubén Darío's Birthday.
+msgid "Natalicio de Rubén Darío"
+msgstr ""
+
+#. National Day of Reconciliation and Peace.
+msgid "Día Nacional de la Reconciliación y la Paz"
+msgstr ""
+
+#. Anniversary of the Death of General Augusto C. Sandino.
+msgid "Tránsito a la Inmortalidad del General Augusto C. Sandino"
+msgstr ""
+
 #. Maundy Thursday.
 msgid "Jueves Santo"
 msgstr ""
@@ -58,6 +70,10 @@ msgstr ""
 
 #. Independence Day.
 msgid "Día de la Independencia"
+msgstr ""
+
+#. Anniversary of the Death of Commander Carlos Fonseca Amador.
+msgid "Tránsito a la Inmortalidad del Comandante Carlos Fonseca Amador"
 msgstr ""
 
 #. Immaculate Conception.
