@@ -246,6 +246,21 @@ class TestLibya(CommonCountryTests, TestCase):
             ("2024-12-24", "عيد الاستقلال"),
         )
 
+    def test_weekend(self):
+        for dt in (
+            "2011-01-07",  # FRI.
+            "2012-01-06",  # FRI.
+            "2012-01-07",  # SAT.
+        ):
+            self.assertTrue(self.holidays.is_weekend(dt))
+
+        for dt in (
+            "2011-01-08",  # SAT.
+            "2011-01-09",  # SUN.
+            "2012-01-08",  # SUN.
+        ):
+            self.assertFalse(self.holidays.is_weekend(dt))
+
     def test_l10n_default(self):
         self.assertLocalizedHolidays(
             ("2025-02-17", "ثورة 17 فبراير"),
