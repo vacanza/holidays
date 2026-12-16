@@ -14,11 +14,11 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.111\n"
+"Project-Id-Version: Holidays 0.112\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2026-12-06 01:58+0530\n"
-"PO-Revision-Date: 2026-12-07 03:41+0530\n"
-"Last-Translator: Nayan Sharma <nayansharma8123@gmail.com>\n"
+"PO-Revision-Date: 2026-12-16 23:52+0530\n"
+"Last-Translator: Farhan Mallik <farhanmallick2005@gmail.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: kn\n"
 "MIME-Version: 1.0\n"
@@ -71,6 +71,18 @@ msgstr "ವಿಜಯ ದಿನ"
 #. Christmas Day.
 msgid "বড়দিন"
 msgstr "ಕ್ರಿಸ್ಮಸ್ ದಿನ"
+
+#. Buddha Purnima.
+msgid "বুদ্ধ পূর্ণিমা"
+msgstr "ಬುದ್ಧ ಪೂರ್ಣಿಮೆ"
+
+#. Janmashtami.
+msgid "জন্মাষ্টমী"
+msgstr "ಜನ್ಮಾಷ್ಟಮಿ"
+
+#. Durga Puja (Bijoya Dashami).
+msgid "দুর্গাপূজা (বিজয়া দশমী)"
+msgstr "ದುರ್ಗಾ ಪೂಜೆ (ವಿಜಯದಶಮಿ)"
 
 #. Ashura.
 msgid "আশুরা"

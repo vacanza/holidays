@@ -10,10 +10,11 @@
 #  Website: https://github.com/vacanza/holidays
 #  License: MIT (see LICENSE file)
 
-from holidays.calendars import _CustomIslamicHolidays
-from holidays.calendars.gregorian import JAN, MAR, APR, AUG, SEP, FRI, SAT
+from holidays.calendars import _CustomHinduHolidays, _CustomIslamicHolidays
+from holidays.calendars.gregorian import JAN, MAR, APR, MAY, AUG, SEP, OCT, FRI, SAT
 from holidays.groups import (
     ChristianHolidays,
+    HinduCalendarHolidays,
     InternationalHolidays,
     IslamicHolidays,
     StaticHolidays,
@@ -23,7 +24,12 @@ from holidays.holiday_base import HolidayBase
 
 
 class Bangladesh(
-    HolidayBase, ChristianHolidays, InternationalHolidays, IslamicHolidays, StaticHolidays
+    HolidayBase,
+    ChristianHolidays,
+    HinduCalendarHolidays,
+    InternationalHolidays,
+    IslamicHolidays,
+    StaticHolidays,
 ):
     """Bangladesh holidays.
 
@@ -32,10 +38,15 @@ class Bangladesh(
         * <https://en.wikipedia.org/wiki/Public_holidays_in_Bangladesh>
         * <https://web.archive.org/web/20260427032339/https://cgbdsydney.gov.bd/about-us/holidays/>
         * <https://web.archive.org/web/20251118113843/https://publicholidays.com.bd/>
+        * [2021](https://web.archive.org/web/20201205085334/https://www.bb.org.bd/mediaroom/circulars/dos/nov122020dosl36e.pdf)
+        * [2022](https://web.archive.org/web/20220211000604/https://www.bb.org.bd/mediaroom/circulars/dos/nov082021dosl48e.pdf)
+        * [2023](https://web.archive.org/web/20221114035315/https://www.bb.org.bd/mediaroom/circulars/dos/nov132022dosl36e.pdf)
+        * [2024](https://web.archive.org/web/20231113121013/https://www.bb.org.bd/mediaroom/circulars/dos/nov122023dosl25e.pdf)
         * [2024 Aug 15 cancellation](https://web.archive.org/web/20260509172057/https://mopa.gov.bd/pages/public-holiday/১৫-আগস্ট-এর-সাধারণ-ছুটি-বাতিল-d058d4-694139b3a31054345f0e63ec)
         * [2025](https://web.archive.org/web/20260509170842/https://mopa.gov.bd/pages/public-holiday/২০২৫-খ্রিষ্টাব্দের-ছুটির-তালিকার-প্রজ্ঞাপন-db46da-694139b2a31054345f0e63a5)
         * [2025 Prophet's Birthday](https://web.archive.org/web/20260509171151/https://mopa.gov.bd/pages/public-holiday/পবিত্র-ঈদ-ই-মিলাদুন্নবী-সা-উপলক্ষ্যে-সাধারণ-ছুটির-নির্ধারিত-2540c3-694139b2a31054345f0e6348)
         * [2026](https://web.archive.org/web/20260509164251/https://mopa.gov.bd/pages/public-holiday/২০২৬-খ্রিষ্টাব্দের-ছুটির-তালিকার-প্রজ্ঞাপন-2c48e0-694139b2a31054345f0e6346)
+        * [2026 Daily Star](https://web.archive.org/web/20251203124458/https://www.thedailystar.net/news/bangladesh/news/govt-announces-official-list-public-holidays-2026-4031596)
         * [2026 National Revolution and Solidarity Day](https://web.archive.org/web/20261129141430/https://www.dhakatimes24.com/2026/10/07/414551)
         * [2026 National Revolution and Solidarity Day (MoPA notice, via Bangladesh Bank)](https://web.archive.org/web/20261129153800/https://www.bb.org.bd/mediaroom/circulars/fid/oct262026fcrpdl18.pdf)
         * [2027](https://web.archive.org/web/20261129141506/https://mopa.gov.bd/pages/public-holiday/২০২৭-খ্রিষ্টাব্দের-ছুটির-তালিকার-প্রজ্ঞাপন-tv7o3x-6aec334aa2673d4aaf272e04)
@@ -60,6 +71,7 @@ class Bangladesh(
         the corresponding dates in the Umm al-Qura calendar.
         """
         ChristianHolidays.__init__(self)
+        HinduCalendarHolidays.__init__(self, cls=BangladeshHinduHolidays)
         InternationalHolidays.__init__(self)
         IslamicHolidays.__init__(
             self,
@@ -105,6 +117,19 @@ class Bangladesh(
         # Christmas Day.
         self._add_christmas_day(tr("বড়দিন"))
 
+        # Buddhist holiday.
+
+        # Buddha Purnima.
+        self._add_buddha_purnima(tr("বুদ্ধ পূর্ণিমা"))
+
+        # Hindu holidays.
+
+        # Janmashtami.
+        self._add_janmashtami(tr("জন্মাষ্টমী"))
+
+        # Durga Puja (Bijoya Dashami).
+        self._add_dussehra(tr("দুর্গাপূজা (বিজয়া দশমী)"))
+
         # Ashura.
         self._add_ashura_day(tr("আশুরা"))
 
@@ -139,6 +164,31 @@ class BD(Bangladesh):
 
 class BGD(Bangladesh):
     pass
+
+
+class BangladeshHinduHolidays(_CustomHinduHolidays):
+    # Confirmed against Bangladesh Bank / MoPA holiday notifications (2019-2027).
+    BUDDHA_PURNIMA_DATES = {
+        2020: (MAY, 6),
+        2022: (MAY, 15),
+        2023: (MAY, 4),
+        2024: (MAY, 22),
+        2025: (MAY, 11),
+    }
+
+    DUSSEHRA_DATES = {
+        2020: (OCT, 26),
+        2024: (OCT, 13),
+        2026: (OCT, 21),
+        2027: (OCT, 10),
+    }
+
+    JANMASHTAMI_DATES = {
+        2019: (AUG, 23),
+        2020: (AUG, 11),
+        2022: (AUG, 18),
+        2023: (SEP, 6),
+    }
 
 
 class BangladeshIslamicHolidays(_CustomIslamicHolidays):
