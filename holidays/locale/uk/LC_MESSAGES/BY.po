@@ -17,7 +17,7 @@ msgstr ""
 "Project-Id-Version: Holidays 0.112\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2026-12-16 08:26+0000\n"
-"PO-Revision-Date: 2026-12-16 08:26+0000\n"
+"PO-Revision-Date: 2026-12-16 14:51+0000\n"
 "Last-Translator: Shikha Bhadoria <shikhabhadoria9@gmail.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: uk\n"
@@ -79,8 +79,7 @@ msgstr "Православний Великдень"
 msgid "Дзень памяці"
 msgstr "День памʼяті"
 
-#. Day of the Fatherland's Defenders and the Armed Forces of the Republic of
-#. Belarus.
+#. Day of the Fatherland's Defenders and the Armed Forces of the Republic of Belarus.
 msgid "Дзень абаронцаў Айчыны і Узброеных Сіл Рэспублікі Беларусь"
 msgstr "День захисників Вітчизни та Збройних Сил Республіки Білорусь"
 
@@ -88,15 +87,10 @@ msgstr "День захисників Вітчизни та Збройних С�
 msgid "Дзень яднання народаў Беларусі і Расіі"
 msgstr "День єднання народів Білорусі та Росії"
 
-#. Day of the National Coat of Arms of the Republic of Belarus, the National
-#. Flag of the Republic
+#. Day of the National Coat of Arms of the Republic of Belarus, the National Flag of the Republic
 #. of Belarus and the National Anthem of the Republic of Belarus.
-msgid ""
-"Дзень Дзяржаўнага сцяга, Дзяржаўнага герба і Дзяржаўнага гімна Рэспублікі "
-"Беларусь"
-msgstr ""
-"День Державного прапора, Державного герба та Державного гімну Республіки "
-"Білорусь"
+msgid "Дзень Дзяржаўнага сцяга, Дзяржаўнага герба і Дзяржаўнага гімна Рэспублікі Беларусь"
+msgstr "День Державного прапора, Державного герба та Державного гімну Республіки Білорусь"
 
 #. Day of People's Unity.
 msgid "Дзень народнага адзінства"
