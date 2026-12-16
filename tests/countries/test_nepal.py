@@ -517,6 +517,7 @@ class TestNepal(CommonCountryTests, TestCase):
             "2023-04-22",
             "2024-04-11",
             "2025-03-31",
+            "2026-03-21",
         )
         self.assertHolidayName(name, dt)
         self.assertHolidayName(name, self.no_estimated_holidays, range(2010, 2050))
@@ -531,6 +532,7 @@ class TestNepal(CommonCountryTests, TestCase):
             "2023-06-29",
             "2024-06-17",
             "2025-06-07",
+            "2026-05-28",
         )
         self.assertHolidayName(name, dt)
         self.assertHolidayName(name, self.no_estimated_holidays, range(2010, 2050))
@@ -703,7 +705,7 @@ class TestNepal(CommonCountryTests, TestCase):
             ("2024-04-11", "ಈದ್ ಅಲ್-ಫಿತರ್"),
             ("2024-04-13", "ನೇಪಾಳಿ ಹೊಸ ವರ್ಷ"),
             ("2024-04-17", "ರಾಮ ನವಮಿ"),
-            ("2024-05-01", "ಅಂತರರಾಷ್ಟ್ರೀಯ ಕಾರ್ಮಿಕ ದಿನ"),
+            ("2024-05-01", "ಅಂತರರಾಷ್ಟ್ರೀಯ ಕಾರ್ಮಿಕರ ದಿನ"),
             ("2024-05-23", "ಬುದ್ಧ ಜಯಂತಿ"),
             ("2024-05-28", "ಗಣರಾಜ್ಯ ದಿನ"),
             ("2024-06-17", "ಈದ್ ಅಲ್-ಅಧಾ"),

@@ -10,6 +10,8 @@
 #  Website: https://github.com/vacanza/holidays
 #  License: MIT (see LICENSE file)
 
+from datetime import date
+
 from holidays.calendars import _CustomHinduHolidays, _CustomIslamicHolidays
 from holidays.calendars.gregorian import JAN, FEB, APR, MAY, JUL, AUG, SEP
 from holidays.groups import (
@@ -21,11 +23,11 @@ from holidays.groups import (
     StaticHolidays,
 )
 from holidays.helpers import tr
-from holidays.holiday_base import HolidayBase
+from holidays.observed_holiday_base import ObservedHolidayBase, SUN_TO_NEXT_MON
 
 
 class Mauritius(
-    HolidayBase,
+    ObservedHolidayBase,
     ChineseCalendarHolidays,
     ChristianHolidays,
     HinduCalendarHolidays,
@@ -49,14 +51,20 @@ class Mauritius(
         * [2022](https://web.archive.org/web/20240703234017/https://mauritius-kualalumpur.govmu.org/Documents/Public%20Holiday/Public%20holidays%20-%202022.pdf)
         * [2024](https://web.archive.org/web/20240703233951/https://mauritius-paris.govmu.org/Documents/Public%20Holidays/Notice%20-%20Final%20Public%20holidays%20-%202024.pdf)
         * [2025](https://web.archive.org/web/20250113100149/https://pmo.govmu.org/Communique/Notice-Public_Holidays_2025.pdf)
+        * [The Economic and Financial Measures (Miscellaneous Provisions) Bill 2026](https://web.archive.org/web/20261031112209/https://mauritiusassembly.govmu.org/mauritiusassembly/wp-content/uploads/2026/07/bill1326.pdf)
+        * [Public Holiday on November 9, 2026](https://web.archive.org/web/20261110142327/https://pmo.govmu.org/Communique/Communiqu%C3%A9_PMO_Public%20Holiday.pdf)
     """
 
     country = "MU"
     default_language = "en_MU"
     # %s (estimated).
     estimated_label = tr("%s (estimated)")
+    # %s (observed, estimated).
+    observed_estimated_label = tr("%s (observed, estimated)")
+    # %s (observed).
+    observed_label = tr("%s (observed)")
     start_year = 1988
-    supported_languages = ("en_MU", "en_US")
+    supported_languages = ("en_MU", "en_US", "hi", "kn")
 
     def __init__(self, *args, islamic_show_estimated: bool = True, **kwargs):
         """
@@ -79,58 +87,68 @@ class Mauritius(
             calendar_delta_days=+1,
         )
         StaticHolidays.__init__(self, cls=MauritiusStaticHolidays)
+        kwargs.setdefault("observed_rule", SUN_TO_NEXT_MON)
         super().__init__(*args, **kwargs)
+
+    def _is_observed(self, dt: date) -> bool:
+        # As per section 46 of the Economic and Financial Measures (Miscellaneous Provisions)
+        # Act 2026, from 2026/8/13, when public holiday falls on Sunday,
+        # the following day is also a public holiday.
+        return dt >= date(2026, AUG, 13)
 
     def _populate_public_holidays(self):
         # New Year's Day.
-        self._add_new_years_day(tr("New Year's Day"))
+        self._add_observed(self._add_new_years_day(tr("New Year's Day")))
 
         # Day after New Year's Day.
-        self._add_new_years_day_two(tr("Day after New Year's Day"))
+        self._add_observed(self._add_new_years_day_two(tr("Day after New Year's Day")))
 
         # Abolition of Slavery.
-        self._add_holiday_feb_1(tr("Abolition of Slavery"))
+        self._add_observed(self._add_holiday_feb_1(tr("Abolition of Slavery")))
 
         # Independence and Republic Day.
-        self._add_holiday_mar_12(tr("Independence and Republic Day"))
+        self._add_observed(self._add_holiday_mar_12(tr("Independence and Republic Day")))
 
         # Labor Day.
-        self._add_labor_day(tr("Labour Day"))
+        self._add_observed(self._add_labor_day(tr("Labour Day")))
 
         if self._year >= 2016 and self._year % 2 == 0:
-            # Assumption Day.
-            self._add_assumption_of_mary_day(tr("Assumption of the Blessed Virgin Mary"))
+            self._add_observed(
+                # Assumption Day.
+                self._add_assumption_of_mary_day(tr("Assumption of the Blessed Virgin Mary"))
+            )
 
         if self._year <= 2015 or self._year % 2 != 0:
             # All Saints' Day.
-            self._add_all_saints_day(tr("All Saints' Day"))
+            self._add_observed(self._add_all_saints_day(tr("All Saints' Day")))
 
         # Arrival of Indentured Laborers.
-        self._add_holiday_nov_2(tr("Arrival of Indentured Labourers"))
+        self._add_observed(self._add_holiday_nov_2(tr("Arrival of Indentured Labourers")))
 
         # Christmas Day.
-        self._add_christmas_day(tr("Christmas Day"))
+        self._add_observed(self._add_christmas_day(tr("Christmas Day")))
 
         # Chinese Spring Festival.
-        self._add_chinese_new_years_day(tr("Chinese Spring Festival"))
+        self._add_observed(self._add_chinese_new_years_day(tr("Chinese Spring Festival")))
 
         # Eid al-Fitr.
-        self._add_eid_al_fitr_day(tr("Eid-ul-Fitr"))
+        for dt in self._add_eid_al_fitr_day(tr("Eid-ul-Fitr")):
+            self._add_observed(dt)
 
         # Thaipusam.
-        self._add_thaipusam(tr("Thaipoosam Cavadee"))
+        self._add_observed(self._add_thaipusam(tr("Thaipoosam Cavadee")))
 
         # Maha Shivaratri.
-        self._add_maha_shivaratri(tr("Maha Shivaratree"))
+        self._add_observed(self._add_maha_shivaratri(tr("Maha Shivaratree")))
 
         # Ugadi.
-        self._add_gudi_padwa(tr("Ougadi"))
+        self._add_observed(self._add_gudi_padwa(tr("Ougadi")))
 
         # Ganesh Chaturthi.
-        self._add_ganesh_chaturthi(tr("Ganesh Chaturthi"))
+        self._add_observed(self._add_ganesh_chaturthi(tr("Ganesh Chaturthi")))
 
         # Diwali.
-        self._add_diwali_india(tr("Divali"))
+        self._add_observed(self._add_diwali_india(tr("Divali")))
 
 
 class MU(Mauritius):

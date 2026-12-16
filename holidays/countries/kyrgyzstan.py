@@ -88,7 +88,7 @@ class Kyrgyzstan(
     # Kyrgyzstan declared its independence on Aug 31, 1991.
     start_year = 1992
     supported_categories = (PUBLIC, WORKDAY)
-    supported_languages = ("en_US", "ky", "ru_KG")
+    supported_languages = ("en_US", "ky", "ru_KG", "uk")
 
     def __init__(self, *args, islamic_show_estimated: bool = True, **kwargs):
         """

@@ -477,3 +477,38 @@ class TestDominica(CommonCountryTests, TestCase):
             ("2024-12-25", "Christmas Day"),
             ("2024-12-26", "Boxing Day"),
         )
+
+    def test_l10n_default(self):
+        self.assertLocalizedHolidays(
+            ("2024-01-01", "New Year's Day"),
+            ("2024-02-12", "Carnival Monday"),
+            ("2024-02-13", "Carnival Tuesday"),
+            ("2024-03-29", "Good Friday"),
+            ("2024-04-01", "Easter Monday"),
+            ("2024-05-06", "Labour Day"),
+            ("2024-05-20", "Whit Monday"),
+            ("2024-08-05", "Emancipation Day"),
+            ("2024-11-03", "Independence Day"),
+            ("2024-11-04", "National Day of Community Service"),
+            ("2024-11-05", "Independence Day (observed)"),
+            ("2024-12-25", "Christmas Day"),
+            ("2024-12-26", "Boxing Day"),
+        )
+
+    def test_l10n_en_us(self):
+        self.assertLocalizedHolidays(
+            "en_US",
+            ("2024-01-01", "New Year's Day"),
+            ("2024-02-12", "Carnival Monday"),
+            ("2024-02-13", "Carnival Tuesday"),
+            ("2024-03-29", "Good Friday"),
+            ("2024-04-01", "Easter Monday"),
+            ("2024-05-06", "Labor Day"),
+            ("2024-05-20", "Pentecost Monday"),
+            ("2024-08-05", "Emancipation Day"),
+            ("2024-11-03", "Independence Day"),
+            ("2024-11-04", "National Day of Community Service"),
+            ("2024-11-05", "Independence Day (observed)"),
+            ("2024-12-25", "Christmas Day"),
+            ("2024-12-26", "Boxing Day"),
+        )

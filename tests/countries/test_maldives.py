@@ -19,24 +19,171 @@ from tests.common import CommonCountryTests
 class TestMaldives(CommonCountryTests, TestCase):
     @classmethod
     def setUpClass(cls):
-        super().setUpClass(Maldives, years=range(1950, 2050))
+        super().setUpClass(Maldives)
 
     def test_new_years_day(self):
-        self.assertHolidayName("މީލާދީ އާ އަހަރު ފެށޭ ދުވަސް", (f"{year}-01-01" for year in range(1950, 2050)))
+        self.assertHolidayName("މީލާދީ އާ އަހަރު ފެށޭ ދުވަސް", (f"{year}-01-01" for year in self.full_range))
 
-    def test_labor_day(self):
+    def test_international_workers_day(self):
         self.assertHolidayName(
-            "ބައިނަލްއަޤްވާމީ މަސައްކަތްތެރިންގެ ދުވަސް", (f"{year}-05-01" for year in range(1950, 2050))
+            "ބައިނަލްއަޤްވާމީ މަސައްކަތްތެރިންގެ ދުވަސް",
+            (f"{year}-05-01" for year in self.full_range),
         )
 
     def test_independence_day(self):
-        self.assertHolidayName("މިނިވަން ދުވަސް", (f"{year}-07-26" for year in range(1950, 2050)))
+        self.assertHolidayName("މިނިވަން ދުވަސް", (f"{year}-07-26" for year in self.full_range))
 
     def test_victory_day(self):
-        self.assertHolidayName("ނަޞްރުގެ ދުވަސް", (f"{year}-11-03" for year in range(1950, 2050)))
+        self.assertHolidayName("ނަޞްރުގެ ދުވަސް", (f"{year}-11-03" for year in self.full_range))
 
     def test_republic_day(self):
-        self.assertHolidayName("ޖުމްހޫރީ ދުވަސް", (f"{year}-11-11" for year in range(1950, 2050)))
+        self.assertHolidayName("ޖުމްހޫރީ ދުވަސް", (f"{year}-11-11" for year in self.full_range))
+
+    def test_first_day_of_ramadan(self):
+        name = "ރަމަޟާން މަސް ފެށޭ ދުވަސް"
+        self.assertIslamicNoEstimatedHolidayName(
+            name,
+            "2020-04-24",
+            "2021-04-13",
+            "2022-04-02",
+            "2023-03-23",
+            "2024-03-11",
+            "2025-03-01",
+        )
+        self.assertIslamicNoEstimatedHolidayName(name, self.full_range)
+
+    def test_eid_al_fitr(self):
+        name = "ފިޠުރުޢީދު"
+        name_holiday = f"{name}ގެ މުނާސަބަތުގައި"
+        self.assertIslamicNoEstimatedHolidayName(
+            f"{name} ދުވަސް",
+            "2020-05-24",
+            "2021-05-13",
+            "2022-05-02",
+            "2023-04-21",
+            "2024-04-10",
+            "2025-03-30",
+        )
+        self.assertIslamicNoEstimatedHolidayName(f"{name} ދުވަސް", self.full_range)
+
+        self.assertIslamicNoEstimatedHolidayName(
+            name_holiday,
+            "2020-05-25",
+            "2020-05-26",
+            "2021-05-14",
+            "2021-05-15",
+            "2022-05-03",
+            "2022-05-04",
+            "2023-04-22",
+            "2023-04-23",
+            "2024-04-11",
+            "2024-04-12",
+            "2025-03-31",
+            "2025-04-01",
+        )
+        self.assertIslamicNoEstimatedHolidayName(name_holiday, self.full_range)
+
+    def test_day_of_arafah(self):
+        name = "ޙައްޖުދުވަސް"
+        self.assertIslamicNoEstimatedHolidayName(
+            name,
+            "2020-07-30",
+            "2021-07-19",
+            "2022-07-08",
+            "2023-06-27",
+            "2024-06-15",
+            "2025-06-05",
+        )
+        self.assertIslamicNoEstimatedHolidayName(name, self.full_range)
+
+    def test_eid_al_adha(self):
+        name = "އަޟްޙާޢީދު"
+        name_holiday = f"{name}ގެ މުނާސަބަތުގައި"
+        self.assertIslamicNoEstimatedHolidayName(
+            f"{name} ދުވަސް",
+            "2020-07-31",
+            "2021-07-20",
+            "2022-07-09",
+            "2023-06-28",
+            "2024-06-16",
+            "2025-06-06",
+        )
+        self.assertIslamicNoEstimatedHolidayName(f"{name} ދުވަސް", self.full_range)
+
+        self.assertIslamicNoEstimatedHolidayName(
+            name_holiday,
+            "2020-08-01",
+            "2020-08-02",
+            "2020-08-03",
+            "2021-07-21",
+            "2021-07-22",
+            "2021-07-23",
+            "2022-07-10",
+            "2022-07-11",
+            "2022-07-12",
+            "2023-06-29",
+            "2023-06-30",
+            "2023-07-01",
+            "2024-06-17",
+            "2024-06-18",
+            "2024-06-19",
+            "2025-06-07",
+            "2025-06-08",
+            "2025-06-09",
+        )
+        self.assertIslamicNoEstimatedHolidayName(name_holiday, self.full_range)
+
+    def test_islamic_new_year(self):
+        name = "ހިޖުރީ އާ އަހަރު ފެށޭ ދުވަސް"
+        self.assertIslamicNoEstimatedHolidayName(
+            name,
+            "2020-08-20",
+            "2021-08-09",
+            "2022-07-30",
+            "2023-07-19",
+            "2024-07-07",
+            "2025-06-26",
+        )
+        self.assertIslamicNoEstimatedHolidayName(name, self.full_range)
+
+    def test_national_day(self):
+        name = "ޤައުމީ ދުވަސް"
+        self.assertIslamicNoEstimatedHolidayName(
+            name,
+            "2020-10-18",
+            "2021-10-07",
+            "2022-09-27",
+            "2023-09-16",
+            "2024-09-04",
+            "2025-08-24",
+        )
+        self.assertIslamicNoEstimatedHolidayName(name, self.full_range)
+
+    def test_prophets_birthday(self):
+        name = "ކީރިތި ރަސޫލާގެ ޢީދުމީލާދު"
+        self.assertIslamicNoEstimatedHolidayName(
+            name,
+            "2020-10-29",
+            "2021-10-18",
+            "2022-10-08",
+            "2023-09-27",
+            "2024-09-15",
+            "2025-09-04",
+        )
+        self.assertIslamicNoEstimatedHolidayName(name, self.full_range)
+
+    def test_the_day_maldives_embraced_islam(self):
+        name = "ރާއްޖެ އިސްލާމްވީ ދުވަސް"
+        self.assertIslamicNoEstimatedHolidayName(
+            name,
+            "2020-11-16",
+            "2021-11-06",
+            "2022-10-26",
+            "2023-10-16",
+            "2024-10-04",
+            "2025-09-23",
+        )
+        self.assertIslamicNoEstimatedHolidayName(name, self.full_range)
 
     def test_2018(self):
         self.assertHolidaysInYear(
@@ -127,4 +274,73 @@ class TestMaldives(CommonCountryTests, TestCase):
             ("2024-10-04", "The Day Maldives Embraced Islam (estimated)"),
             ("2024-11-03", "Victory Day"),
             ("2024-11-11", "Republic Day"),
+        )
+
+    def test_l10n_hi(self):
+        self.assertLocalizedHolidays(
+            "hi",
+            ("2024-01-01", "नए साल का दिन"),
+            ("2024-03-11", "रमज़ान का पहला दिन (अनुमानित)"),
+            ("2024-04-10", "ईद-उल-फितर (अनुमानित)"),
+            ("2024-04-11", "ईद-उल-फितर की छुट्टी (अनुमानित)"),
+            ("2024-04-12", "ईद-उल-फितर की छुट्टी (अनुमानित)"),
+            ("2024-05-01", "अंतरराष्ट्रीय मजदूर दिवस"),
+            ("2024-06-15", "अरफ़ा का दिन (अनुमानित)"),
+            ("2024-06-16", "ईद-उल-ज़ुहा (अनुमानित)"),
+            ("2024-06-17", "ईद-उल-ज़ुहा की छुट्टी (अनुमानित)"),
+            ("2024-06-18", "ईद-उल-ज़ुहा की छुट्टी (अनुमानित)"),
+            ("2024-06-19", "ईद-उल-ज़ुहा की छुट्टी (अनुमानित)"),
+            ("2024-07-07", "इस्लामी नव वर्ष (अनुमानित)"),
+            ("2024-07-26", "स्वतंत्रता दिवस"),
+            ("2024-09-04", "राष्ट्रीय दिवस (अनुमानित)"),
+            ("2024-09-15", "मिलाद-उन-नबी (अनुमानित)"),
+            ("2024-10-04", "मालदीव के इस्लाम अपनाने का दिन (अनुमानित)"),
+            ("2024-11-03", "विजय दिवस"),
+            ("2024-11-11", "गणतंत्र दिवस"),
+        )
+
+    def test_l10n_kn(self):
+        self.assertLocalizedHolidays(
+            "kn",
+            ("2024-01-01", "ಹೊಸ ವರ್ಷದ ದಿನ"),
+            ("2024-03-11", "ರಮಝಾನ್ ಆರಂಭದ ದಿನ (ಅಂದಾಜು)"),
+            ("2024-04-10", "ಈದ್ ಅಲ್-ಫಿತರ್ (ಅಂದಾಜು)"),
+            ("2024-04-11", "ಈದ್ ಅಲ್-ಫಿತರ್ ರಜೆ (ಅಂದಾಜು)"),
+            ("2024-04-12", "ಈದ್ ಅಲ್-ಫಿತರ್ ರಜೆ (ಅಂದಾಜು)"),
+            ("2024-05-01", "ಅಂತರರಾಷ್ಟ್ರೀಯ ಕಾರ್ಮಿಕರ ದಿನ"),
+            ("2024-06-15", "ಅರಫಾ ದಿನ (ಅಂದಾಜು)"),
+            ("2024-06-16", "ಈದ್ ಅಲ್-ಅಧಾ (ಅಂದಾಜು)"),
+            ("2024-06-17", "ಈದ್ ಅಲ್-ಅಧಾ ರಜೆ (ಅಂದಾಜು)"),
+            ("2024-06-18", "ಈದ್ ಅಲ್-ಅಧಾ ರಜೆ (ಅಂದಾಜು)"),
+            ("2024-06-19", "ಈದ್ ಅಲ್-ಅಧಾ ರಜೆ (ಅಂದಾಜು)"),
+            ("2024-07-07", "ಇಸ್ಲಾಮಿಕ್ ಹೊಸ ವರ್ಷ (ಅಂದಾಜು)"),
+            ("2024-07-26", "ಸ್ವಾತಂತ್ರ್ಯ ದಿನಾಚರಣೆ"),
+            ("2024-09-04", "ರಾಷ್ಟ್ರೀಯ ದಿನ (ಅಂದಾಜು)"),
+            ("2024-09-15", "ಈದ್ ಮಿಲಾದ್-ಉನ್-ನಬಿ (ಅಂದಾಜು)"),
+            ("2024-10-04", "ಮಾಲ್ಡೀವ್ಸ್ ಇಸ್ಲಾಂ ಸ್ವೀಕರಿಸಿದ ದಿನ (ಅಂದಾಜು)"),
+            ("2024-11-03", "ವಿಜಯ ದಿನ"),
+            ("2024-11-11", "ಗಣರಾಜ್ಯೋತ್ಸವ"),
+        )
+
+    def test_l10n_ur_pk(self):
+        self.assertLocalizedHolidays(
+            "ur_PK",
+            ("2024-01-01", "نئے سال کا دن"),
+            ("2024-03-11", "یکم رمضان (اندازاً)"),
+            ("2024-04-10", "عید الفطر (اندازاً)"),
+            ("2024-04-11", "عید الفطر کی تعطیل (اندازاً)"),
+            ("2024-04-12", "عید الفطر کی تعطیل (اندازاً)"),
+            ("2024-05-01", "مزدوروں کا عالمی دن"),
+            ("2024-06-15", "یوم عرفہ (اندازاً)"),
+            ("2024-06-16", "عید الاضحی (اندازاً)"),
+            ("2024-06-17", "عید الاضحی کی تعطیل (اندازاً)"),
+            ("2024-06-18", "عید الاضحی کی تعطیل (اندازاً)"),
+            ("2024-06-19", "عید الاضحی کی تعطیل (اندازاً)"),
+            ("2024-07-07", "اسلامی نیا سال (اندازاً)"),
+            ("2024-07-26", "یوم آزادی"),
+            ("2024-09-04", "قومی دن (اندازاً)"),
+            ("2024-09-15", "عید میلاد النبی (اندازاً)"),
+            ("2024-10-04", "مالدیپ کے قبول اسلام کا دن (اندازاً)"),
+            ("2024-11-03", "یوم فتح"),
+            ("2024-11-11", "یوم جمہوریہ"),
         )

@@ -1,0 +1,97 @@
+#  holidays
+#  --------
+#  A fast, efficient Python library for generating country, province and state
+#  specific sets of holidays on the fly. It aims to make determining whether a
+#  specific date is a holiday as fast and flexible as possible.
+#
+#  Authors: Vacanza Team and individual contributors (see CONTRIBUTORS file)
+#           dr-prodigy <dr.prodigy.github@gmail.com> (c) 2017-2023
+#           ryanss <ryanssdev@icloud.com> (c) 2014-2017
+#  Website: https://github.com/vacanza/holidays
+#  License: MIT (see LICENSE file)
+#
+# Syrian Arab Republic holidays ur_PK localization.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Holidays 0.111\n"
+"Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
+"POT-Creation-Date: 2026-10-04 15:17+0500\n"
+"PO-Revision-Date: 2026-12-06 17:43+0500\n"
+"Last-Translator: Syed Ahmer Shah <syedahmershahofficial@gmail.com>\n"
+"Language-Team: Holidays Localization Team\n"
+"Language: ur_PK\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Lingva 5.0.7\n"
+"X-Source-Language: ar\n"
+
+#. %s (estimated).
+#, c-format
+msgid "%s (تقديري)"
+msgstr "%s (اندازاً)"
+
+#. New Year's Day.
+msgid "عيد رأس السنة الميلادية"
+msgstr "نئے سال کا دن"
+
+#. Revolution Day.
+msgid "الثورة السورية"
+msgstr "شامی انقلاب"
+
+#. Mother's Day.
+msgid "عيد الأم"
+msgstr "ماں کا دن"
+
+#. Gregorian Easter Sunday.
+msgid "عيد الفصح حسب التقويم الغربي"
+msgstr "مغربی تقویم کے مطابق ایسٹر"
+
+#. Julian Easter Sunday.
+msgid "عيد الفصح حسب التقويم الشرقي"
+msgstr "مشرقی تقویم کے مطابق ایسٹر"
+
+#. Independence Day.
+msgid "عيد الاستقلال"
+msgstr "یوم آزادی"
+
+#. Labor Day.
+msgid "عيد العمال"
+msgstr "یوم مزدور"
+
+#. Martyrs' Day.
+msgid "عيد الشهداء"
+msgstr "شہداء کا دن"
+
+#. Tishreen Liberation War Day.
+msgid "ذكرى حرب تشرين التحريرية"
+msgstr "تشرین کی جنگ آزادی کی یاد"
+
+#. Liberation Day.
+msgid "عيد التحرير"
+msgstr "یوم نجات"
+
+#. Christmas Day.
+msgid "عيد الميلاد"
+msgstr "کرسمس کا دن"
+
+#. Boxing Day.
+msgid "يوم الصناديق"
+msgstr "باکسنگ ڈے"
+
+#. Islamic New Year.
+msgid "رأس السنة الهجرية"
+msgstr "اسلامی نیا سال"
+
+#. Prophet's Birthday.
+msgid "عيد المولد النبوي الشريف"
+msgstr "عید میلاد النبی"
+
+#. Eid al-Fitr.
+msgid "عيد الفطر"
+msgstr "عید الفطر"
+
+#. Eid al-Adha.
+msgid "عيد الأضحى"
+msgstr "عید الاضحی"
