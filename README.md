@@ -314,7 +314,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Belarus</td>
 <td>BY</td>
 <td></td>
-<td><strong>be</strong>, en_US, ru, th</td>
+<td><strong>be</strong>, en_US, ru, th, uk</td>
 <td>WORKDAY</td>
 </tr>
 <tr>
