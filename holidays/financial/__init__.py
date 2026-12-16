@@ -65,6 +65,7 @@ if TYPE_CHECKING:  # Static analysis only. Runtime names are loaded lazily below
     from holidays.financial.korea_exchange import KoreaExchange, KRX, XKRX
     from holidays.financial.ljubljana_stock_exchange import LjubljanaStockExchange, XLJU, LJSE
     from holidays.financial.london_stock_exchange import LondonStockExchange, XLON, LSE
+    from holidays.financial.luxembourg_stock_exchange import LuxembourgStockExchange, XLUX, LuxSE
     from holidays.financial.muscat_stock_exchange import MuscatStockExchange, XMUS, MSX
     from holidays.financial.nasdaq import NASDAQ, XNAS
     from holidays.financial.nasdaq_copenhagen import NasdaqCopenhagen, XCSE

@@ -2123,6 +2123,13 @@ code when available. The following financial markets are available:
 <td>HALF_DAY</td>
 </tr>
 <tr>
+<td>Luxembourg Stock Exchange</td>
+<td>XLUX</td>
+<td>Luxembourg Stock Exchange (LuxSE) market holidays</td>
+<td>de, en_US, fr, <strong>lb</strong>, uk</td>
+<td>HALF_DAY</td>
+</tr>
+<tr>
 <td>Muscat Stock Exchange</td>
 <td>XMUS</td>
 <td>Muscat Stock Exchange (MSX) holidays</td>

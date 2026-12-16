@@ -323,6 +323,7 @@ FINANCIAL: RegistryDict = {
     "korea_exchange": ("KoreaExchange", "XKRX", "KRX"),
     "ljubljana_stock_exchange": ("LjubljanaStockExchange", "XLJU", "LJSE"),
     "london_stock_exchange": ("LondonStockExchange", "XLON", "LSE"),
+    "luxembourg_stock_exchange": ("LuxembourgStockExchange", "XLUX", "LuxSE"),
     "muscat_stock_exchange": ("MuscatStockExchange", "XMUS", "MSX"),
     "nasdaq": ("NASDAQ", "XNAS"),
     "nasdaq_copenhagen": ("NasdaqCopenhagen", "XCSE"),
