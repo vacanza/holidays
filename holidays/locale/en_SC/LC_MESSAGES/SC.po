@@ -116,3 +116,11 @@ msgstr ""
 #. Funeral of the Former President France Albert René.
 msgid "Funeral of the Former President France Albert René"
 msgstr ""
+
+#. Abolition of Slavery Day.
+msgid "Abolition of Slavery Day"
+msgstr ""
+
+#. 50th Anniversary of Independence.
+msgid "50th Anniversary of Independence"
+msgstr ""
