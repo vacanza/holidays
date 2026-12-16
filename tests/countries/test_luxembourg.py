@@ -246,7 +246,7 @@ class TestLuxembourg(CommonCountryTests, TestCase):
             ("2022-04-15", "Vendredi Saint"),
             ("2022-04-18", "Lundi de Pâques"),
             ("2022-05-01", "Fête du Travail"),
-            ("2022-05-09", "Jour de l'Europe"),
+            ("2022-05-09", "Journée de l'Europe"),
             ("2022-05-26", "Ascension"),
             ("2022-06-06", "Lundi de Pentecôte"),
             ("2022-06-23", "Fête nationale"),

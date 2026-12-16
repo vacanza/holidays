@@ -89,7 +89,7 @@ msgstr "Naissance du Prophète"
 
 #. Eid al-Fitr.
 msgid "عيد الفطر المبارك"
-msgstr "Aïd-Al-Fitr"
+msgstr "Aïd el-Fitr"
 
 #. Day of Arafah.
 msgid "وقفة عيد الأضحى المبارك"
@@ -97,7 +97,7 @@ msgstr "Le jour d'Arafat"
 
 #. Eid al-Adha.
 msgid "عيد الأضحى المبارك"
-msgstr "Aïd Al-Adha"
+msgstr "Aïd el-Adha"
 
 #. Taba Liberation Day.
 msgid "عيد تحرير طابا"

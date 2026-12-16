@@ -79,7 +79,7 @@ msgstr "Jour de l'Armistice"
 
 #. Victoria Day.
 msgid "Victoria Day"
-msgstr "Fête de la Reine"
+msgstr "Fête de Victoria"
 
 #. Family Day.
 msgid "Family Day"
@@ -95,7 +95,7 @@ msgstr "Fête du Patrimoine"
 
 #. British Columbia Day.
 msgid "British Columbia Day"
-msgstr "Jour de la Colombie Britannique"
+msgstr "Jour de la Colombie-Britannique"
 
 #. Louis Riel Day.
 msgid "Louis Riel Day"
@@ -111,7 +111,7 @@ msgstr "Congé civique"
 
 #. New Brunswick Day.
 msgid "New Brunswick Day"
-msgstr "Jour du Nouveau Brunswick"
+msgstr "Jour du Nouveau-Brunswick"
 
 #. Memorial Day.
 msgid "Memorial Day"
@@ -159,7 +159,7 @@ msgstr "Fête nationale du Québec"
 
 #. Saskatchewan Day.
 msgid "Saskatchewan Day"
-msgstr "Jour du Saskatchewan"
+msgstr "Jour de la Saskatchewan"
 
 #. Funeral of Queen Elizabeth II.
 msgid "Funeral of Her Majesty the Queen Elizabeth II"
