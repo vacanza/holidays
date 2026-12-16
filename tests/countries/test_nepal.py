@@ -25,6 +25,15 @@ class TestNepal(CommonCountryTests, TestCase):
         cls.no_estimated_holidays = Nepal(years=years, islamic_show_estimated=False)
         cls.workday_holidays = Nepal(categories=WORKDAY, years=years)
 
+    def test_weekend(self):
+        for dt in ("2022-05-14", "2022-05-15", "2022-06-12", "2026-04-11", "2026-04-12"):
+            self.assertTrue(self.holidays.is_weekend(dt), dt)
+
+        for dt in ("2022-05-08", "2022-06-19", "2025-06-01", "2026-04-05", "2026-04-06"):
+            self.assertFalse(self.holidays.is_weekend(dt), dt)
+
+        self.assertTrue(self.holidays.is_working_day("2025-06-01"))
+
     def test_special_holidays(self):
         name_day_of_national_mourning = "राष्ट्रिय शोक दिवस"
         name_tihar_holiday = "तिहार बिदा"
