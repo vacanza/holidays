@@ -74,6 +74,11 @@ class TestBangladesh(CommonCountryTests, TestCase):
         name = "বুদ্ধ পূর্ণিমা"
         self.assertHolidayName(
             name,
+            "2014-05-13",
+            "2015-05-03",
+            "2016-05-21",
+            "2017-05-10",
+            "2018-04-29",
             "2019-05-18",
             "2020-05-06",
             "2021-05-26",
@@ -92,6 +97,11 @@ class TestBangladesh(CommonCountryTests, TestCase):
         name = "জন্মাষ্টমী"
         self.assertHolidayName(
             name,
+            "2014-08-17",
+            "2015-09-05",
+            "2016-08-25",
+            "2017-08-14",
+            "2018-09-02",
             "2019-08-23",
             "2020-08-11",
             "2021-08-30",
@@ -109,6 +119,11 @@ class TestBangladesh(CommonCountryTests, TestCase):
         name = "দুর্গাপূজা (বিজয়া দশমী)"
         self.assertHolidayName(
             name,
+            "2014-10-04",
+            "2015-10-23",
+            "2016-10-11",
+            "2017-09-30",
+            "2018-10-19",
             "2019-10-08",
             "2020-10-26",
             "2021-10-15",
