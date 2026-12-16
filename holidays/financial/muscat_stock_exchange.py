@@ -26,6 +26,7 @@ class MuscatStockExchange(Oman):
     from Sunday to Thursday.
 
     References:
+        * [Sunday-Thursday trading week](https://web.archive.org/web/20261216164159id_/https://www.khaleejtimes.com/business/working-week-in-oman-in-line-with-global-markets)
         * [Trading Info](https://web.archive.org/web/20261213124529/https://www.msx.om/page.aspx?b1=Trading&b2=Trading-Info&mi=3&ti=Trading-Info)
     """
 
@@ -68,6 +69,9 @@ class MuscatStockExchangeStaticHolidays:
     """Muscat Stock Exchange (MSX) special holidays.
 
     References:
+        * [2009 trading-day total](https://web.archive.org/web/20240807195138id_/https://menafatf.org/sites/default/files/Mutual_Evaluation_Report_of_the_Sultanate_of_Oman.pdf#page=23)
+        * [2012-2016 trading-day totals](https://web.archive.org/web/20240713121903id_/https://cbo.gov.om/sites/assets/Documents/English/Publications/AnnualReports/AnnualReport2016.pdf#page=88)
+        * [April 2019 trading cancellation](https://web.archive.org/web/20261216152508id_/https://www.omanobserver.om/ampArticle/33867)
         * [Cyclone Shaheen 2021](https://web.archive.org/web/20261213124308/https://timesofoman.com/article/107442-cyclone-shaheen-two-days-holiday-declared-in-oman)
         * [MSX Closure 2021](https://web.archive.org/web/20261213124302/https://www.mubasher.info/news/21256293/)
         * [Weather 2024](https://web.archive.org/web/20261213124306/https://www.omanobserver.om/article/1149504/oman/weather/monday-declared-official-holiday-due-to-weather-conditions)
