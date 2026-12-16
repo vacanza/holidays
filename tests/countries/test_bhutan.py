@@ -130,8 +130,10 @@ class TestBhutan(CommonCountryTests, TestCase):
             "2023-06-28",
             "2024-06-16",
             "2025-07-05",
+            "2027-07-13",
         )
-        self.assertHolidayName(name, range(self.start_year, 2027), range(2028, self.end_year))
+        self.assertHolidayName(name, self.full_range)
+        self.assertNoHoliday("2027-06-13")
 
     def test_first_sermon_lord_buddha(self):
         name = "སྟོན་པ་མཆོག་ཝ་ར་ན་སིར་བདེན་བཞིའི་ཆོས་འཁོར་བསྐོར་བའི་དུས་ཆེན་ངལ་གསོ།"
@@ -174,8 +176,10 @@ class TestBhutan(CommonCountryTests, TestCase):
             "2023-10-24",
             "2024-10-12",
             "2025-10-02",
+            "2027-10-10",
         )
         self.assertHolidayName(name, (*range(self.start_year, 2012), *range(2014, 2025)))
+        self.assertNoHoliday("2027-10-09")
 
     def test_descending_day_lord_buddha(self):
         name = "རྒྱལ་བ་ལྷ་ལས་བབས་པའི་དུས་ཆེན་ངལ་གསོ།"
@@ -204,8 +208,10 @@ class TestBhutan(CommonCountryTests, TestCase):
                     "2023-09-20",
                     "2024-09-09",
                     "2025-09-28",
+                    "2027-10-06",
                 )
                 self.assertHolidayName(name, holidays, self.full_range)
+                self.assertNoHoliday(holidays, "2027-10-05")
             else:
                 self.assertNoHolidayName(name, holidays)
 
@@ -237,6 +243,8 @@ class TestBhutan(CommonCountryTests, TestCase):
                     "2025-10-04",
                 )
                 self.assertHolidayNameCount(name, 3, holidays, self.full_range)
+                self.assertHolidayName(name, holidays, "2027-10-10")
+                self.assertHolidayName("ལྷོ་མཚམས་ད་སའིན་ངལ་གསོ།", holidays, "2027-10-10")
             else:
                 self.assertNoHolidayName(name, holidays)
 
