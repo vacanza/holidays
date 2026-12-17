@@ -64,7 +64,7 @@ msgstr "ദേശീയ ദിനം"
 
 #. King Abdullah's Return from Medical Treatment Abroad.
 msgid "عطلة رسمية بمناسبة عودة الملك عبد الله"
-msgstr "വിദേശ ചികിത്സയ്ക്ക് ശേഷമുള്ള അബ്ദുല്ല രാജാവിന്റെ മടങ്ങിവരവ്"
+msgstr "വിദേശ ചികിത്സയ്ക്ക് ശേഷമുള്ള അബ്ദുല്ല രാജാവിന്റെ മടങ്ങിവരവിനോടനുബന്ധിച്ചുള്ള ഔദ്യോഗിക അവധി"
 
 #. Day of Mourning for King Abdullah.
 msgid "يوم حداد على الملك عبد الله"

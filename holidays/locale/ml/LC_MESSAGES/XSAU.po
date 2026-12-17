@@ -48,7 +48,7 @@ msgstr "സ്ഥാപക ദിനം"
 
 #. Eid al-Fitr Holiday.
 msgid "عطلة عيد الفطر"
-msgstr "ബലിപെരുന്നാൾ അവധി"
+msgstr "ചെറിയ പെരുന്നാൾ അവധി"
 
 #. Day of Arafah.
 msgid "يوم عرفة"
