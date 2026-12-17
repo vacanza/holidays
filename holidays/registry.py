@@ -299,6 +299,7 @@ FINANCIAL: RegistryDict = {
     "bursa_malaysia": ("BursaMalaysia", "XKLS", "MYX"),
     "chicago_mercantile_exchange": ("ChicagoMercantileExchange", "XCME", "CME"),
     "dubai_financial_market": ("DubaiFinancialMarket", "XDFM", "DFM"),
+    "egyptian_exchange": ("EgyptianExchange", "XCAI", "EGX"),
     "euronext": (
         "Euronext",
         "ENX",
