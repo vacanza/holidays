@@ -2128,6 +2128,8 @@ code when available. The following financial markets are available:
 <td>Multi Commodity Exchange of India (MCX) market holidays</td>
 <td><strong>en_IN</strong>, en_US, hi</td>
 <td>HALF_DAY</td>
+</tr>
+<tr>
 <td>Muscat Stock Exchange</td>
 <td>XMUS</td>
 <td>Muscat Stock Exchange (MSX) holidays</td>

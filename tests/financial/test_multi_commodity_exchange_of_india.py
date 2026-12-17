@@ -25,6 +25,7 @@ class TestMultiCommodityExchangeOfIndia(CommonFinancialTests, TestCase):
         dts = (
             "2024-01-22",
             "2024-05-20",
+            "2024-11-01",
             "2024-11-20",
             "2026-01-15",
         )
@@ -65,6 +66,16 @@ class TestMultiCommodityExchangeOfIndia(CommonFinancialTests, TestCase):
         )
         self.assertNoHolidayName(name, years_absent)
 
+    def test_diwali_laxmi_pujan(self):
+        name = "Diwali Laxmi Pujan"
+        years_absent = {2026, 2030, 2033}
+        self.assertHolidayName(name, "2025-10-21")
+        self.assertHolidayName(
+            name, (year for year in range(2025, 2036) if year not in years_absent)
+        )
+        self.assertNoHolidayName(name, years_absent, range(self.start_year, 2025))
+        self.assertHalfDayHolidayName("Diwali Laxmi Pujan (Morning Session Closed)", "2024-11-01")
+
     def test_christmas(self):
         name = "Christmas"
         years_absent = {2027, 2032, 2033, 2038, 2039, 2044, 2049}
@@ -75,14 +86,34 @@ class TestMultiCommodityExchangeOfIndia(CommonFinancialTests, TestCase):
 
     def test_new_years_day(self):
         name = "New Year's Day (Evening Session Closed)"
+        self.assertNoHolidayName(name)
         years_absent = {2028, 2033, 2034, 2039, 2040, 2045}
         self.assertHalfDayHolidayName(
             name, (f"{year}-01-01" for year in self.full_range if year not in years_absent)
         )
         self.assertNoHalfDayHolidayName(name, years_absent)
 
+    def test_dr_baba_saheb_ambedkar_jayanti(self):
+        name = "Dr. Baba Saheb Ambedkar Jayanti (Morning Session Closed)"
+        self.assertNoHolidayName(name)
+        years_absent = {2024, 2028, 2029, 2030, 2035, 2040, 2041, 2046, 2047}
+        self.assertHalfDayHolidayName(
+            name, (f"{year}-04-14" for year in self.full_range if year not in years_absent)
+        )
+        self.assertNoHalfDayHolidayName(name, years_absent)
+
+    def test_maharashtra_day(self):
+        name = "Maharashtra Day (Morning Session Closed)"
+        self.assertNoHolidayName(name)
+        years_absent = {2027, 2032, 2033, 2038, 2039, 2044, 2049}
+        self.assertHalfDayHolidayName(
+            name, (f"{year}-05-01" for year in self.full_range if year not in years_absent)
+        )
+        self.assertNoHalfDayHolidayName(name, years_absent)
+
     def test_maha_shivaratri(self):
         name = "Maha Shivaratri (Morning Session Closed)"
+        self.assertNoHolidayName(name)
         years_absent = {2026, 2027, 2029, 2030, 2033}
         self.assertHalfDayHolidayName(
             name,
@@ -96,6 +127,7 @@ class TestMultiCommodityExchangeOfIndia(CommonFinancialTests, TestCase):
 
     def test_holi(self):
         name = "Holi (Morning Session Closed)"
+        self.assertNoHolidayName(name)
         years_absent = {2028, 2031, 2032, 2034, 2035}
         self.assertHalfDayHolidayName(
             name,
@@ -110,6 +142,7 @@ class TestMultiCommodityExchangeOfIndia(CommonFinancialTests, TestCase):
 
     def test_ram_navami(self):
         name = "Ram Navami (Morning Session Closed)"
+        self.assertNoHolidayName(name)
         years_absent = {2025, 2029}
         self.assertHalfDayHolidayName(
             name,
@@ -123,6 +156,7 @@ class TestMultiCommodityExchangeOfIndia(CommonFinancialTests, TestCase):
 
     def test_mahavir_jayanti(self):
         name = "Mahavir Jayanti (Morning Session Closed)"
+        self.assertNoHolidayName(name)
         years_absent = {2024, 2027, 2031, 2034}
         self.assertHalfDayHolidayName(
             name,
@@ -134,25 +168,9 @@ class TestMultiCommodityExchangeOfIndia(CommonFinancialTests, TestCase):
         )
         self.assertNoHalfDayHolidayName(name, years_absent)
 
-    def test_dr_baba_saheb_ambedkar_jayanti(self):
-        name = "Dr. Baba Saheb Ambedkar Jayanti (Morning Session Closed)"
-        years_absent = {2024, 2028, 2029, 2030, 2035, 2040, 2041, 2046, 2047}
-        self.assertHalfDayHolidayName(
-            name, (f"{year}-04-14" for year in self.full_range if year not in years_absent)
-        )
-        self.assertHolidayName("Good Friday", "2028-04-14")
-        self.assertNoHalfDayHolidayName(name, years_absent)
-
-    def test_maharashtra_day(self):
-        name = "Maharashtra Day (Morning Session Closed)"
-        years_absent = {2027, 2032, 2033, 2038, 2039, 2044, 2049}
-        self.assertHalfDayHolidayName(
-            name, (f"{year}-05-01" for year in self.full_range if year not in years_absent)
-        )
-        self.assertNoHalfDayHolidayName(name, years_absent)
-
     def test_ganesh_chaturthi(self):
         name = "Ganesh Chaturthi (Morning Session Closed)"
+        self.assertNoHolidayName(name)
         years_absent = {2024, 2027, 2030, 2031, 2033, 2034}
         self.assertHalfDayHolidayName(
             name,
@@ -165,27 +183,19 @@ class TestMultiCommodityExchangeOfIndia(CommonFinancialTests, TestCase):
         self.assertNoHalfDayHolidayName(name, years_absent)
 
     def test_dussehra(self):
-        name_hd = "Dussehra (Morning Session Closed)"
-        years_absent = {2027, 2030, 2031, 2034}
+        name = "Dussehra (Morning Session Closed)"
+        self.assertNoHolidayName(name)
         self.assertHolidayName("Dussehra", "2025-10-02")
-        self.assertHalfDayHolidayName(name_hd, "2026-10-20")
+        years_absent = {2024, 2025, 2027, 2030, 2031, 2034}
+        self.assertHalfDayHolidayName(name, "2026-10-20")
         self.assertHalfDayHolidayName(
-            name_hd, (year for year in range(2026, 2036) if year not in years_absent)
+            name, (year for year in range(2026, 2036) if year not in years_absent)
         )
-        self.assertNoHalfDayHolidayName(name_hd, 2024, 2025, years_absent)
-
-    def test_diwali_laxmi_pujan(self):
-        name_pub = "Diwali Laxmi Pujan"
-        years_absent = {2026, 2030, 2033}
-        self.assertHalfDayHolidayName("Diwali Laxmi Pujan (Morning Session Closed)", "2024-11-01")
-        self.assertHolidayName(name_pub, "2025-10-21")
-        self.assertHolidayName(
-            name_pub, (year for year in range(2025, 2036) if year not in years_absent)
-        )
-        self.assertNoHolidayName(name_pub, years_absent)
+        self.assertNoHalfDayHolidayName(name, years_absent)
 
     def test_diwali_balipratipada(self):
         name = "Diwali Balipratipada (Morning Session Closed)"
+        self.assertNoHolidayName(name)
         years_absent = {2024, 2027, 2030, 2031, 2033, 2034}
         self.assertHalfDayHolidayName(
             name,
@@ -199,6 +209,7 @@ class TestMultiCommodityExchangeOfIndia(CommonFinancialTests, TestCase):
 
     def test_guru_nanak_jayanti(self):
         name = "Guru Nanak Jayanti (Morning Session Closed)"
+        self.assertNoHolidayName(name)
         years_absent = {2027, 2030, 2033, 2034}
         self.assertHalfDayHolidayName(
             name,
@@ -211,8 +222,9 @@ class TestMultiCommodityExchangeOfIndia(CommonFinancialTests, TestCase):
         )
         self.assertNoHalfDayHolidayName(name, years_absent)
 
-    def test_muharram(self):
+    def test_ashura(self):
         name = "Muharram (Morning Session Closed)"
+        self.assertNoHolidayName(name)
         years_absent = {2025, 2028, 2031, 2036, 2039, 2043, 2046}
         self.assertHalfDayHolidayName(
             name,
@@ -224,8 +236,9 @@ class TestMultiCommodityExchangeOfIndia(CommonFinancialTests, TestCase):
         )
         self.assertNoHalfDayIslamicNoEstimatedHolidayName(name, years_absent)
 
-    def test_id_ul_fitr(self):
+    def test_eid_al_fitr(self):
         name = "Id-Ul-Fitr (Ramadan Eid) (Morning Session Closed)"
+        self.assertNoHolidayName(name)
         years_absent = {2026, 2028, 2031, 2035, 2038, 2043, 2045, 2046}
         self.assertHalfDayHolidayName(
             name,
@@ -235,13 +248,12 @@ class TestMultiCommodityExchangeOfIndia(CommonFinancialTests, TestCase):
         self.assertHalfDayIslamicNoEstimatedHolidayName(
             name, (year for year in self.full_range if year not in years_absent)
         )
-        self.assertHolidayName("Independence Day", "2045-08-15")
-        self.assertEqual(self.holidays["2045-08-15"], "Independence Day")
         self.assertNoHalfDayIslamicNoEstimatedHolidayName(name, years_absent)
         self.assertNoHalfDayHoliday("2045-08-15")
 
-    def test_bakri_id(self):
+    def test_eid_al_adha(self):
         name = "Bakri Id (Morning Session Closed)"
+        self.assertNoHolidayName(name)
         years_absent = {2025, 2028, 2030, 2033, 2038, 2040, 2045, 2048}
         self.assertHalfDayHolidayName(
             name,

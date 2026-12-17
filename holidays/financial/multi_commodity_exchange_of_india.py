@@ -35,8 +35,8 @@ class MultiCommodityExchangeOfIndia(
     while single-session closures (morning or evening session closed) are HALF_DAY holidays.
 
     References:
-        * <https://www.mcxindia.com/market-operations/trading-surveillance/trading-holidays>
-        * <https://www.mcxindia.com/circulars/all-circulars>
+        * <https://web.archive.org/web/20261027115048/https://www.mcxindia.com/market-operations/trading-surveillance/trading-holidays>
+        * <https://web.archive.org/web/20251031083835/https://www.mcxindia.com/circulars/all-circulars>
     """
 
     market = "XIMC"
@@ -99,36 +99,11 @@ class MultiCommodityExchangeOfIndia(
     def _populate_half_day_holidays(self):
         # %s (Evening Session Closed).
         evening_closed_label = tr("%s (Evening Session Closed)")
+
         # %s (Morning Session Closed).
         morning_closed_label = tr("%s (Morning Session Closed)")
 
-        self._add_holiday_jan_1(
-            # New Year's Day.
-            self._format_holiday_name(evening_closed_label, tr("New Year's Day"))
-        )
-
-        self._add_maha_shivaratri(
-            # Maha Shivaratri.
-            self._format_holiday_name(morning_closed_label, tr("Maha Shivaratri"))
-        )
-
-        self._add_holi(
-            # Holi.
-            self._format_holiday_name(morning_closed_label, tr("Holi"))
-        )
-
-        self._add_ram_navami(
-            # Ram Navami.
-            self._format_holiday_name(morning_closed_label, tr("Ram Navami"))
-        )
-
-        self._add_mahavir_jayanti(
-            # Mahavir Jayanti.
-            self._format_holiday_name(morning_closed_label, tr("Mahavir Jayanti"))
-        )
-
         full_closure_dates = {
-            date(self._year, JAN, 26),
             _timedelta(self._easter_sunday, -2),
             date(self._year, AUG, 15),
             date(self._year, OCT, 2),
@@ -136,12 +111,14 @@ class MultiCommodityExchangeOfIndia(
         }
         existing_full_closures = {dt: self[dt] for dt in full_closure_dates if dt in self}
 
+        self._add_holiday_jan_1(
+            # New Year's Day.
+            self._format_holiday_name(evening_closed_label, tr("New Year's Day"))
+        )
+
         self._add_holiday_apr_14(
-            self._format_holiday_name(
-                morning_closed_label,
-                # Dr. B. R. Ambedkar Jayanti.
-                tr("Dr. Baba Saheb Ambedkar Jayanti"),
-            )
+            # Dr. B. R. Ambedkar Jayanti.
+            self._format_holiday_name(morning_closed_label, tr("Dr. Baba Saheb Ambedkar Jayanti"))
         )
 
         self._add_holiday_may_1(
@@ -149,15 +126,29 @@ class MultiCommodityExchangeOfIndia(
             self._format_holiday_name(morning_closed_label, tr("Maharashtra Day"))
         )
 
+        self._add_maha_shivaratri(
+            # Maha Shivaratri.
+            self._format_holiday_name(morning_closed_label, tr("Maha Shivaratri"))
+        )
+
+        # Holi.
+        self._add_holi(self._format_holiday_name(morning_closed_label, tr("Holi")))
+
+        # Ram Navami.
+        self._add_ram_navami(self._format_holiday_name(morning_closed_label, tr("Ram Navami")))
+
+        self._add_mahavir_jayanti(
+            # Mahavir Jayanti.
+            self._format_holiday_name(morning_closed_label, tr("Mahavir Jayanti"))
+        )
+
         self._add_ganesh_chaturthi(
             # Ganesh Chaturthi.
             self._format_holiday_name(morning_closed_label, tr("Ganesh Chaturthi"))
         )
 
-        self._add_dussehra(
-            # Dussehra.
-            self._format_holiday_name(morning_closed_label, tr("Dussehra"))
-        )
+        # Dussehra.
+        self._add_dussehra(self._format_holiday_name(morning_closed_label, tr("Dussehra")))
 
         self._add_govardhan_puja(
             # Diwali Balipratipada.
@@ -169,20 +160,16 @@ class MultiCommodityExchangeOfIndia(
             self._format_holiday_name(morning_closed_label, tr("Guru Nanak Jayanti"))
         )
 
-        self._add_ashura_day(
-            # Ashura.
-            self._format_holiday_name(morning_closed_label, tr("Muharram"))
-        )
+        # Ashura.
+        self._add_ashura_day(self._format_holiday_name(morning_closed_label, tr("Muharram")))
 
         self._add_eid_al_fitr_day(
             # Eid al-Fitr.
             self._format_holiday_name(morning_closed_label, tr("Id-Ul-Fitr (Ramadan Eid)"))
         )
 
-        self._add_eid_al_adha_day(
-            # Eid al-Adha.
-            self._format_holiday_name(morning_closed_label, tr("Bakri Id"))
-        )
+        # Eid al-Adha.
+        self._add_eid_al_adha_day(self._format_holiday_name(morning_closed_label, tr("Bakri Id")))
 
         for dt in full_closure_dates:
             self.pop(dt, False)

@@ -14,7 +14,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.111\n"
+"Project-Id-Version: Holidays 0.112\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2026-12-14 23:38+0530\n"
 "PO-Revision-Date: 2026-12-14 23:39+0530\n"
@@ -70,6 +70,14 @@ msgstr "%s (Morning Session Closed)"
 msgid "New Year's Day"
 msgstr "New Year's Day"
 
+#. Dr. B. R. Ambedkar Jayanti.
+msgid "Dr. Baba Saheb Ambedkar Jayanti"
+msgstr "Dr. B. R. Ambedkar Jayanti"
+
+#. Maharashtra Day.
+msgid "Maharashtra Day"
+msgstr "Maharashtra Day"
+
 #. Maha Shivaratri.
 msgid "Maha Shivaratri"
 msgstr "Maha Shivaratri"
@@ -85,14 +93,6 @@ msgstr "Ram Navami"
 #. Mahavir Jayanti.
 msgid "Mahavir Jayanti"
 msgstr "Mahavir Jayanti"
-
-#. Dr. B. R. Ambedkar Jayanti.
-msgid "Dr. Baba Saheb Ambedkar Jayanti"
-msgstr "Dr. B. R. Ambedkar Jayanti"
-
-#. Maharashtra Day.
-msgid "Maharashtra Day"
-msgstr "Maharashtra Day"
 
 #. Ganesh Chaturthi.
 msgid "Ganesh Chaturthi"
