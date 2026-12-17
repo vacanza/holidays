@@ -30,12 +30,12 @@ msgstr ""
 #. %s (estimated).
 #, c-format
 msgid "%s (estimated)"
-msgstr "%s (ഏകദേശമായി)"
+msgstr "%s (ഏകദേശം)"
 
 #. %s (observed, estimated).
 #, c-format
 msgid "%s (observed, estimated)"
-msgstr "%s (ആചരിച്ചതും ഏകദേശമായി കണക്കാക്കിയതും)"
+msgstr "%s (ആചരിച്ചത്, ഏകദേശം)"
 
 #. %s (observed).
 #, c-format
@@ -52,15 +52,15 @@ msgstr "ചൈനീസ് പുതുവത്സര ദിനം"
 
 #. Eid al-Fitr.
 msgid "Hari Raya Puasa"
-msgstr "ഹരി റായ പുവാസ"
+msgstr "ചെറിയ പെരുന്നാൾ"
 
 #. Second Day of Eid al-Fitr.
 msgid "Second Day of Hari Raya Puasa"
-msgstr "ഹരി റായ പുവാസയുടെ രണ്ടാം ദിവസം"
+msgstr "ചെറിയ പെരുന്നാളിന്റെ രണ്ടാം ദിവസം"
 
 #. Eid al-Adha.
 msgid "Hari Raya Haji"
-msgstr "ഹരി റായ ഹാജി"
+msgstr "ബലിപെരുന്നാൾ"
 
 #. Good Friday.
 msgid "Good Friday"
