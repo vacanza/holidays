@@ -1261,8 +1261,15 @@ class India(
         # Ayyankali's Birthday.
         self._add_holiday_aug_28(tr("Ayyankali's Jayanti"))
 
+        narayana_guru_death_anniversary_dates = {
+            2027: (SEP, 22),
+        }
         # Shri Narayana Guru's Death Anniversary.
-        self._add_holiday_sep_21(tr("Shri Narayana Guru's Death Anniversary"))
+        name = tr("Shri Narayana Guru's Death Anniversary")
+        if dt := narayana_guru_death_anniversary_dates.get(self._year):
+            self._add_holiday(name, dt)
+        else:
+            self._add_holiday_sep_21(name)
 
         # Hindu holidays.
 
@@ -1306,6 +1313,7 @@ class India(
 
         mahanavami_dates = {
             2026: (OCT, 20),
+            2027: (OCT, 9),
         }
         # Mahanavami.
         name = tr("Mahanavami")

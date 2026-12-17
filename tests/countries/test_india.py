@@ -314,6 +314,11 @@ class TestIndia(CommonCountryTests, TestCase):
             else:
                 self.assertNoHolidayName(name_vijayadashami, holidays)
 
+    def test_kerala_mahanavami_and_vijayadashami_overrides(self):
+        holidays = self.subdiv_holidays["KL"]
+        self.assertHolidayName("Mahanavami", holidays, "2026-10-20", "2027-10-09")
+        self.assertHolidayName("Vijayadashami", holidays, "2026-10-21", "2027-10-10")
+
     def test_diwali(self):
         name = "Diwali (Deepavali)"
         dts = (
@@ -2291,7 +2296,10 @@ class TestIndia(CommonCountryTests, TestCase):
         for subdiv, holidays in self.subdiv_holidays.items():
             if subdiv == "KL":
                 self.assertHolidayName(
-                    name, holidays, (f"{year}-09-21" for year in self.full_range)
+                    name,
+                    holidays,
+                    (f"{year}-09-21" for year in self.full_range if year != 2027),
+                    "2027-09-22",
                 )
             else:
                 self.assertNoHolidayName(name, holidays)
