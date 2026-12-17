@@ -13,7 +13,7 @@
 from datetime import date
 
 from holidays.calendars import _CustomHinduHolidays, _CustomIslamicHolidays
-from holidays.calendars.gregorian import JAN, MAR, APR, MAY, AUG, OCT, NOV, DEC, _timedelta
+from holidays.calendars.gregorian import JAN, MAR, MAY, AUG, OCT, NOV, DEC, _timedelta
 from holidays.constants import HALF_DAY, PUBLIC
 from holidays.groups import (
     ChristianHolidays,
@@ -31,8 +31,8 @@ class MultiCommodityExchangeOfIndia(
     """Multi Commodity Exchange of India (MCX) holidays.
 
     MCX trades in two sessions: Morning Session (09:00-17:00 IST) and Evening Session
-    (17:00-23:30/23:55 IST). Full-day closures (both sessions closed) are mapped to `PUBLIC`,
-    while single-session closures (morning or evening session closed) are mapped to `HALF_DAY`.
+    (17:00-23:30/23:55 IST). Full-day closures (both sessions closed) are PUBLIC holidays,
+    while single-session closures (morning or evening session closed) are HALF_DAY holidays.
 
     References:
         * <https://www.mcxindia.com/market-operations/trading-surveillance/trading-holidays>
@@ -127,15 +127,22 @@ class MultiCommodityExchangeOfIndia(
             self._format_holiday_name(morning_closed_label, tr("Mahavir Jayanti"))
         )
 
-        good_friday = _timedelta(self._easter_sunday, -2)
-        if (good_friday.month, good_friday.day) != (APR, 14):
-            self._add_holiday_apr_14(
-                self._format_holiday_name(
-                    morning_closed_label,
-                    # Dr. B. R. Ambedkar Jayanti.
-                    tr("Dr. Baba Saheb Ambedkar Jayanti"),
-                )
+        full_closure_dates = {
+            date(self._year, JAN, 26),
+            _timedelta(self._easter_sunday, -2),
+            date(self._year, AUG, 15),
+            date(self._year, OCT, 2),
+            date(self._year, DEC, 25),
+        }
+        existing_full_closures = {dt: self[dt] for dt in full_closure_dates if dt in self}
+
+        self._add_holiday_apr_14(
+            self._format_holiday_name(
+                morning_closed_label,
+                # Dr. B. R. Ambedkar Jayanti.
+                tr("Dr. Baba Saheb Ambedkar Jayanti"),
             )
+        )
 
         self._add_holiday_may_1(
             # Maharashtra Day.
@@ -147,11 +154,10 @@ class MultiCommodityExchangeOfIndia(
             self._format_holiday_name(morning_closed_label, tr("Ganesh Chaturthi"))
         )
 
-        if self._year != 2025:
-            self._add_dussehra(
-                # Dussehra.
-                self._format_holiday_name(morning_closed_label, tr("Dussehra"))
-            )
+        self._add_dussehra(
+            # Dussehra.
+            self._format_holiday_name(morning_closed_label, tr("Dussehra"))
+        )
 
         self._add_govardhan_puja(
             # Diwali Balipratipada.
@@ -162,15 +168,6 @@ class MultiCommodityExchangeOfIndia(
             # Guru Nanak Jayanti.
             self._format_holiday_name(morning_closed_label, tr("Guru Nanak Jayanti"))
         )
-
-        full_closure_dates = {
-            date(self._year, JAN, 26),
-            good_friday,
-            date(self._year, AUG, 15),
-            date(self._year, OCT, 2),
-            date(self._year, DEC, 25),
-        }
-        existing_full_closures = {dt: self[dt] for dt in full_closure_dates if dt in self}
 
         self._add_ashura_day(
             # Ashura.
