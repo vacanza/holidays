@@ -415,6 +415,13 @@ class TestListLongBreaks(TestCase):
         cs5 = CountryStub5(years=2021)
         self.assertLongBreaksEqual(cs5, [[date(2021, 12, 31), date(2022, 1, 1), date(2022, 1, 2)]])
 
+    def test_long_break_repeated_calls(self):
+        for expand in (True, False):
+            holidays = country_holidays("US", years=2024, expand=expand)
+            breaks = list_long_breaks(holidays)
+            self.assertEqual(list_long_breaks(holidays), breaks)
+            self.assertEqual(holidays.years, {2024})
+
     def test_long_break_real_country_holidays_data(self):
         self.assertEqual(
             list_long_breaks(country_holidays("AU", subdiv="NSW", years=2024)),
