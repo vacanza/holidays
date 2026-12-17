@@ -14,11 +14,11 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.110\n"
+"Project-Id-Version: Holidays 0.111\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2023-06-27 13:17+0300\n"
-"PO-Revision-Date: 2026-11-28 10:40+0100\n"
-"Last-Translator: ~Jhellico <jhellico@gmail.com>\n"
+"PO-Revision-Date: 2026-12-03 23:13+0530\n"
+"Last-Translator: Yash Goyal <yg364550@gmail.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: sl\n"
 "MIME-Version: 1.0\n"
@@ -122,6 +122,30 @@ msgstr ""
 
 #. Rudolf Maister Day.
 msgid "dan Rudolfa Maistra"
+msgstr ""
+
+#. New Year Break.
+msgid "novoletne počitnice"
+msgstr ""
+
+#. Winter Break.
+msgid "zimske počitnice"
+msgstr ""
+
+#. May Day Break.
+msgid "prvomajske počitnice"
+msgstr ""
+
+#. Summer Break.
+msgid "poletne počitnice"
+msgstr ""
+
+#. Autumn Break.
+msgid "jesenske počitnice"
+msgstr ""
+
+#. School-Free Day.
+msgid "pouka prost dan"
 msgstr ""
 
 #. Solidarity Day.
