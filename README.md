@@ -314,7 +314,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Belarus</td>
 <td>BY</td>
 <td></td>
-<td><strong>be</strong>, en_US, ru, th</td>
+<td><strong>be</strong>, en_US, ru, th, uk</td>
 <td>WORKDAY</td>
 </tr>
 <tr>
@@ -594,7 +594,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Djibouti</td>
 <td>DJ</td>
 <td></td>
-<td>ar, en_US, <strong>fr</strong>, ur_PK</td>
+<td>ar, en_US, <strong>fr</strong>, hi, ur_PK</td>
 <td></td>
 </tr>
 <tr>
@@ -692,7 +692,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Fiji</td>
 <td>FJ</td>
 <td></td>
-<td><strong>en_FJ</strong>, en_US, hi, ur_PK</td>
+<td><strong>en_FJ</strong>, en_US, hi, kn, ur_PK</td>
 <td>WORKDAY</td>
 </tr>
 <tr>
@@ -839,7 +839,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Guyana</td>
 <td>GY</td>
 <td></td>
-<td><strong>en_GY</strong>, en_US, hi</td>
+<td><strong>en_GY</strong>, en_US, hi, kn</td>
 <td></td>
 </tr>
 <tr>
@@ -888,7 +888,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>India</td>
 <td>IN</td>
 <td>States: AN (Andaman and Nicobar Islands), AP (Andhra Pradesh), AR (Arunachal Pradesh, Arunāchal Pradesh), AS (Assam), BR (Bihar, Bihār), CG (Chhattisgarh, Chhattīsgarh), CH (Chandigarh, Chandīgarh), DH (Dadra and Nagar Haveli and Daman and Diu, Dādra and Nagar Haveli and Damān and Diu), DL (Delhi), GA (Goa), GJ (Gujarat, Gujarāt), HP (Himachal Pradesh, Himāchal Pradesh), HR (Haryana, Haryāna), JH (Jharkhand, Jhārkhand), JK (Jammu and Kashmir, Jammu and Kashmīr), KA (Karnataka, Karnātaka), KL (Kerala), LA (Ladakh, Ladākh), LD (Lakshadweep), MH (Maharashtra, Mahārāshtra), ML (Meghalaya, Meghālaya), MN (Manipur), MP (Madhya Pradesh), MZ (Mizoram), NL (Nagaland, Nāgāland), OD (Odisha), PB (Punjab), PY (Puducherry), RJ (Rajasthan, Rājasthān), SK (Sikkim), TN (Tamil Nadu, Tamil Nādu), TR (Tripura), TS (TG, Telangana, Telangāna), UK (Uttarakhand, Uttarākhand), UP (Uttar Pradesh), WB (West Bengal)</td>
-<td>bn, <strong>en_IN</strong>, en_US, gu, hi, kn, ml, mr, or, pa, ta, te, ur_PK</td>
+<td>as, bn, <strong>en_IN</strong>, en_US, gu, hi, kn, ml, mr, or, pa, ta, te, ur_PK</td>
 <td>GOVERNMENT, OPTIONAL, OPTIONAL_WOMEN</td>
 </tr>
 <tr>
@@ -909,7 +909,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Iraq</td>
 <td>IQ</td>
 <td></td>
-<td><strong>ar</strong>, en_US</td>
+<td><strong>ar</strong>, en_US, hi, ur_PK</td>
 <td>CHRISTIAN, HEBREW, SABIAN, YAZIDI</td>
 </tr>
 <tr>
@@ -951,7 +951,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Jamaica</td>
 <td>JM</td>
 <td></td>
-<td><strong>en_JM</strong>, en_US, ur_PK</td>
+<td><strong>en_JM</strong>, en_US, hi, ur_PK</td>
 <td></td>
 </tr>
 <tr>
@@ -1007,14 +1007,14 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Kuwait</td>
 <td>KW</td>
 <td></td>
-<td><strong>ar</strong>, bn, en_US, hi, kn, ur_PK</td>
+<td><strong>ar</strong>, bn, en_US, hi, kn, ml, ur_PK</td>
 <td></td>
 </tr>
 <tr>
 <td>Kyrgyzstan</td>
 <td>KG</td>
 <td></td>
-<td>en_US, <strong>ky</strong>, ru_KG, uk</td>
+<td>en_US, <strong>ky</strong>, ru_KG, tr, uk</td>
 <td>WORKDAY</td>
 </tr>
 <tr>
@@ -1168,7 +1168,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Mexico</td>
 <td>MX</td>
 <td></td>
-<td>en_US, <strong>es</strong>, hi, uk</td>
+<td>en_US, <strong>es</strong>, hi, th, uk</td>
 <td></td>
 </tr>
 <tr>
@@ -1434,7 +1434,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Qatar</td>
 <td>QA</td>
 <td></td>
-<td><strong>ar_QA</strong>, en_US, hi, ur_PK</td>
+<td><strong>ar_QA</strong>, en_US, hi, ml, ur_PK</td>
 <td>BANK</td>
 </tr>
 <tr>
@@ -1574,7 +1574,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Singapore</td>
 <td>SG</td>
 <td></td>
-<td><strong>en_SG</strong>, en_US, hi, kn, ms, th, zh_CN</td>
+<td><strong>en_SG</strong>, en_US, hi, kn, mr, ms, th, zh_CN</td>
 <td></td>
 </tr>
 <tr>
@@ -1609,7 +1609,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Somalia</td>
 <td>SO</td>
 <td></td>
-<td>ar, en_US, <strong>so</strong>, ur_PK</td>
+<td>ar, en_US, hi, <strong>so</strong>, ur_PK</td>
 <td></td>
 </tr>
 <tr>
@@ -1812,7 +1812,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>United Arab Emirates</td>
 <td>AE</td>
 <td></td>
-<td><strong>ar</strong>, en_US, hi, kn, th, ur_PK</td>
+<td><strong>ar</strong>, en_US, hi, kn, ml, th, ur_PK</td>
 <td>GOVERNMENT, OPTIONAL</td>
 </tr>
 <tr>
@@ -1903,7 +1903,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Yemen</td>
 <td>YE</td>
 <td></td>
-<td><strong>ar</strong>, en_US, hi, ur_PK</td>
+<td><strong>ar</strong>, bn, en_US, hi, ur_PK</td>
 <td>SCHOOL, WORKDAY</td>
 </tr>
 <tr>
@@ -1965,7 +1965,7 @@ code when available. The following financial markets are available:
 <td>Bolsa Mexicana de Valores</td>
 <td>XMEX</td>
 <td>Bolsa Mexicana de Valores (BMV) holidays</td>
-<td>en_US, <strong>es</strong>, uk</td>
+<td>en_US, <strong>es</strong>, hi, th, uk</td>
 <td></td>
 </tr>
 <tr>
@@ -2028,21 +2028,21 @@ code when available. The following financial markets are available:
 <td>Dubai Financial Market</td>
 <td>XDFM</td>
 <td>Dubai Financial Market (DFM) holidays</td>
-<td><strong>ar</strong>, en_US, hi, kn, th, ur_PK</td>
+<td><strong>ar</strong>, en_US, hi, kn, ml, th, ur_PK</td>
 <td></td>
 </tr>
 <tr>
 <td>Euronext</td>
 <td>ENX</td>
 <td>Euronext (Amsterdam, Athens, Brussels, Dublin, Lisbon, Milan, Oslo and Paris) market holidays</td>
-<td>el, <strong>en_GB</strong>, en_US, fr, it, nl, no, pt_PT, uk</td>
+<td>el, <strong>en_GB</strong>, en_US, fr, it, nl, no, pt_PT, uk, zh_CN</td>
 <td>HALF_DAY</td>
 </tr>
 <tr>
 <td>European Central Bank</td>
 <td>XECB</td>
 <td>Trans-European Automated Real-time Gross Settlement (TARGET2)</td>
-<td>de, <strong>en_GB</strong>, en_US, es, fr, it, uk</td>
+<td>de, <strong>en_GB</strong>, en_US, es, fr, it, uk, zh_CN</td>
 <td></td>
 </tr>
 <tr>
@@ -2057,6 +2057,13 @@ code when available. The following financial markets are available:
 <td>XETR</td>
 <td>Deutsche Börse Cash Market (Frankfurt Stock Exchange and Xetra) holidays</td>
 <td><strong>de</strong>, en_US, kn, th, uk</td>
+<td></td>
+</tr>
+<tr>
+<td>Ho Chi Minh City Stock Exchange</td>
+<td>XSTC</td>
+<td>Ho Chi Minh City Stock Exchange (HOSE) market holidays</td>
+<td>en_US, th, <strong>vi</strong></td>
 <td></td>
 </tr>
 <tr>
@@ -2121,6 +2128,11 @@ code when available. The following financial markets are available:
 <td>Multi Commodity Exchange of India (MCX) market holidays</td>
 <td><strong>en_IN</strong>, en_US, hi</td>
 <td>HALF_DAY</td>
+<td>Muscat Stock Exchange</td>
+<td>XMUS</td>
+<td>Muscat Stock Exchange (MSX) holidays</td>
+<td><strong>ar</strong>, en_US, hi, kn, ml, ur_PK</td>
+<td></td>
 </tr>
 <tr>
 <td>NASDAQ</td>
@@ -2210,7 +2222,7 @@ code when available. The following financial markets are available:
 <td>Qatar Stock Exchange</td>
 <td>DSMD</td>
 <td>Qatar Stock Exchange (QSE) holidays</td>
-<td><strong>ar_QA</strong>, en_US, hi, ur_PK</td>
+<td><strong>ar_QA</strong>, en_US, hi, ml, ur_PK</td>
 <td></td>
 </tr>
 <tr>
@@ -2245,7 +2257,7 @@ code when available. The following financial markets are available:
 <td>Singapore Exchange</td>
 <td>XSES</td>
 <td>Singapore Exchange (SGX) market holidays</td>
-<td><strong>en_SG</strong>, en_US, hi, kn, ms, th, zh_CN</td>
+<td><strong>en_SG</strong>, en_US, hi, kn, mr, ms, th, zh_CN</td>
 <td>HALF_DAY</td>
 </tr>
 <tr>
@@ -2253,6 +2265,13 @@ code when available. The following financial markets are available:
 <td>XSWX</td>
 <td>SIX Swiss Exchange market holidays</td>
 <td><strong>de</strong>, en_US, fr, it, th, uk</td>
+<td></td>
+</tr>
+<tr>
+<td>Stock Exchange of Thailand</td>
+<td>XBKK</td>
+<td>Stock Exchange of Thailand (SET) market holidays</td>
+<td>en_US, <strong>th</strong>, uk</td>
 <td></td>
 </tr>
 <tr>
