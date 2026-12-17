@@ -14,11 +14,11 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.106\n"
+"Project-Id-Version: Holidays 0.112\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2026-10-05 05:05+0500\n"
-"PO-Revision-Date: 2026-10-05 05:05+0500\n"
-"Last-Translator: Syed Ahmer Shah <syedahmershahofficial@gmail.com>\n"
+"PO-Revision-Date: 2026-12-17 14:02+0000\n"
+"Last-Translator: Kush Choudhary <41824020+searchformyusername@users.noreply.github.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: ur_PK\n"
 "MIME-Version: 1.0\n"
@@ -75,3 +75,15 @@ msgstr "عید الاضحی"
 #. Eid al-Adha Holiday.
 msgid "عطلة عيد الأضحى"
 msgstr "عید الاضحی کی تعطیل"
+
+#. Official Mourning.
+msgid "حداد رسمي"
+msgstr "سرکاری سوگ"
+
+#. National Assembly Election Day.
+msgid "يوم انتخابات مجلس الأمة"
+msgstr "قومی اسمبلی کے انتخابات کا دن"
+
+#. Gulf Cooperation Council Summit.
+msgid "القمة الخليجية"
+msgstr "خلیج تعاون کونسل کا سربراہی اجلاس"
