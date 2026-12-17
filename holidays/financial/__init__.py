@@ -72,6 +72,7 @@ if TYPE_CHECKING:  # Static analysis only. Runtime names are loaded lazily below
     from holidays.financial.nasdaq_iceland import NasdaqIceland, XICE
     from holidays.financial.nasdaq_stockholm import NasdaqStockholm, XSTO
     from holidays.financial.nasdaq_tallinn import NasdaqTallinn, XTAL
+    from holidays.financial.nasdaq_vilnius import NasdaqVilnius, XLIT
     from holidays.financial.national_stock_exchange_of_india import (
         NationalStockExchangeOfIndia,
         XNSE,

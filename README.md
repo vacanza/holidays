@@ -2172,6 +2172,13 @@ code when available. The following financial markets are available:
 <td></td>
 </tr>
 <tr>
+<td>Nasdaq Vilnius</td>
+<td>XLIT</td>
+<td>Nasdaq Vilnius market holidays</td>
+<td>en_US, <strong>lt</strong>, uk</td>
+<td></td>
+</tr>
+<tr>
 <td>National Stock Exchange of India</td>
 <td>XNSE</td>
 <td>National Stock Exchange of India market holidays</td>
