@@ -1,0 +1,105 @@
+#  holidays
+#  --------
+#  A fast, efficient Python library for generating country, province and state
+#  specific sets of holidays on the fly. It aims to make determining whether a
+#  specific date is a holiday as fast and flexible as possible.
+#
+#  Authors: Vacanza Team and individual contributors (see CONTRIBUTORS file)
+#           dr-prodigy <dr.prodigy.github@gmail.com> (c) 2017-2023
+#           ryanss <ryanssdev@icloud.com> (c) 2014-2017
+#  Website: https://github.com/vacanza/holidays
+#  License: MIT (see LICENSE file)
+#
+# Bangladesh holidays hi localization.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Holidays 0.111\n"
+"Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
+"POT-Creation-Date: 2026-12-08 07:10+0000\n"
+"PO-Revision-Date: 2026-12-10 03:27+0000\n"
+"Last-Translator: Shikha Bhadoria <shikhabhadoria9@gmail.com>\n"
+"Language-Team: Holidays Localization Team\n"
+"Language: hi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Lingva 5.0.7\n"
+"X-Source-Language: bn\n"
+
+#. %s (estimated).
+#, c-format
+msgid "%s (আনুমানিক)"
+msgstr "%s (अनुमानित)"
+
+#. Martyrs' Day and International Mother Language Day.
+msgid "শহীদ দিবস ও আন্তর্জাতিক মাতৃভাষা দিবস"
+msgstr "शहीद दिवस और अंतर्राष्ट्रीय मातृभाषा दिवस"
+
+#. Sheikh Mujibur Rahman's Birthday.
+msgid "জাতির পিতা বঙ্গবন্ধু শেখ মুজিবুর রহমান এর জন্মদিবস"
+msgstr "शेख मुजीबुर रहमान का जन्मदिन"
+
+#. Independence Day.
+msgid "স্বাধীনতা দিবস"
+msgstr "स्वतंत्रता दिवस"
+
+#. Bengali New Year's Day.
+msgid "পহেলা বৈশাখ"
+msgstr "पोहेला बोइशाख"
+
+#. May Day.
+msgid "মে দিবস"
+msgstr "मई दिवस"
+
+#. July Mass Uprising Day.
+msgid "জুলাই গণ-অভ্যুত্থান দিবস"
+msgstr "जुलाई जन-विद्रोह दिवस"
+
+#. National Mourning Day.
+msgid "জাতীয় শোক দিবস"
+msgstr "राष्ट्रीय शोक दिवस"
+
+#. National Revolution and Solidarity Day.
+msgid "জাতীয় বিপ্লব ও সংহতি দিবস"
+msgstr "राष्ट्रीय क्रांति और एकजुटता दिवस"
+
+#. Victory Day.
+msgid "বিজয় দিবস"
+msgstr "विजय दिवस"
+
+#. Christmas Day.
+msgid "বড়দিন"
+msgstr "क्रिसमस"
+
+#. Ashura.
+msgid "আশুরা"
+msgstr "मुहर्रम"
+
+#. Prophet's Birthday.
+msgid "ঈদে মিলাদুন্নবী"
+msgstr "मिलाद-उन-नबी"
+
+#. Mid-Sha'ban.
+msgid "শবে বরাত"
+msgstr "शब-ए-बारात"
+
+#. Laylat al-Qadr.
+msgid "শবে কদর"
+msgstr "शब-ए-कद्र"
+
+#. Jumu'atul-Wida.
+msgid "জুমাতুল বিদা"
+msgstr "जमात-उल-विदा"
+
+#. Eid al-Fitr.
+msgid "ঈদুল ফিতর"
+msgstr "ईद-उल-फितर"
+
+#. Eid al-Adha.
+msgid "ঈদুল আজহা"
+msgstr "ईद-उल-ज़ुहा"
+
+#. Public Holiday.
+msgid "সাধারণ ছুটি"
+msgstr "सार्वजनिक अवकाश"
