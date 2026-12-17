@@ -27,6 +27,7 @@ class SantiagoStockExchange(Chile):
 
     References:
         * <https://www.bolsadesantiago.com/>
+        * [Law 21.791 (Dec 31 bank holiday)](https://web.archive.org/web/20251219021727/https://www.bcn.cl/leychile/navegar?idNorma=1219578&idVersion=2025-12-17)
     """
 
     country = None  # type: ignore[assignment]
@@ -38,6 +39,9 @@ class SantiagoStockExchange(Chile):
     supported_categories = (HALF_DAY, PUBLIC)
     start_year = 2017
 
+    def _populate_subdiv_holidays(self):
+        pass
+
     def _populate_public_holidays(self):
         super()._populate_public_holidays()
 
@@ -45,7 +49,7 @@ class SantiagoStockExchange(Chile):
         self._add_holiday_dec_31(tr("Feriado bancario"))
 
         for dt in tuple(self.keys()):
-            if self._is_weekend(dt):
+            if dt.year == self._year and self._is_weekend(dt):
                 self.pop(dt)
 
     def _populate_half_day_holidays(self):
@@ -57,7 +61,7 @@ class SantiagoStockExchange(Chile):
             self._format_holiday_name(early_close_label, tr("Jueves Santo"))
         )
 
-        if date(self._year, SEP, 17).weekday() in {TUE, WED, THU}:
+        if self.observed and date(self._year, SEP, 17).weekday() in {TUE, WED, THU}:
             self._add_holiday_sep_17(
                 self._format_holiday_name(
                     early_close_label,
