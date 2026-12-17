@@ -97,7 +97,7 @@ class TestDeHolidays(CommonCountryTests, TestCase):
         self.assertHoliday("1990-10-03")
 
     def test_heilige_drei_koenige(self):
-        provinces_that_have = {"BW", "BY", "BYP", "ST"}
+        provinces_that_have = {"BW", "BY", "ST"}
         provinces_that_dont = set(DeHolidays.subdivisions) - provinces_that_have
 
         for province in provinces_that_have:
@@ -272,7 +272,7 @@ class TestDeHolidays(CommonCountryTests, TestCase):
             "2023-06-08",
             "2024-05-30",
         )
-        provinces_that_have = {"BW", "BY", "BYP", "HE", "NW", "RP", "SL"}
+        provinces_that_have = {"BW", "BY", "HE", "NW", "RP", "SL"}
         provinces_that_dont = set(DeHolidays.subdivisions) - provinces_that_have
 
         for province in provinces_that_have:
@@ -320,7 +320,7 @@ class TestDeHolidays(CommonCountryTests, TestCase):
             )
 
     def test_allerheiligen(self):
-        provinces_that_have = {"BW", "BY", "BYP", "NW", "RP", "SL"}
+        provinces_that_have = {"BW", "BY", "NW", "RP", "SL"}
         provinces_that_dont = set(DeHolidays.subdivisions) - provinces_that_have
 
         for province in provinces_that_have:
@@ -353,3 +353,7 @@ class TestDeHolidays(CommonCountryTests, TestCase):
             self.assertHoliday(self.prov_hols[province], known_good)
         for province in provinces_that_dont:
             self.assertNoHoliday(self.prov_hols[province], known_good)
+
+    def test_unsupported_subdivisions(self):
+        with self.assertRaises(NotImplementedError):
+            DeHolidays(subdiv="BYP")

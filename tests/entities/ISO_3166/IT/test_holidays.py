@@ -156,7 +156,6 @@ class TestItHolidays(CommonCountryTests, TestCase):
             "AG": ("2017-02-25",),
             "AL": ("2017-11-10",),
             "AN": ("2017-05-04",),
-            "AO": ("2017-09-07",),
             "AP": ("2017-08-05",),
             "AQ": ("2017-06-10",),
             "AR": ("2017-08-07",),
@@ -171,9 +170,6 @@ class TestItHolidays(CommonCountryTests, TestCase):
             "BR": ("2017-09-03",),
             "BS": ("2017-02-15",),
             "BT": ("2017-05-03", "2017-09-17", "2017-12-30"),
-            "Barletta": ("2017-12-30",),
-            "Andria": ("2017-09-17",),
-            "Trani": ("2017-05-03",),
             "BZ": ("2017-06-05", "2017-08-15"),
             "CA": ("2017-10-30",),
             "CB": ("2017-04-23",),
@@ -188,8 +184,6 @@ class TestItHolidays(CommonCountryTests, TestCase):
             "CZ": ("2017-07-16",),
             "EN": ("2017-07-02",),
             "FC": ("2017-02-04", "2017-06-24"),
-            "Forli": ("2017-02-04",),
-            "Cesena": ("2017-06-24",),
             "FE": ("2017-04-23",),
             "FG": ("2017-03-22",),
             "FI": ("2017-06-24",),
@@ -230,8 +224,6 @@ class TestItHolidays(CommonCountryTests, TestCase):
             "PR": ("2017-01-13",),
             "PT": ("2017-07-25",),
             "PU": ("2017-06-01", "2017-09-24"),
-            "Pesaro": ("2017-09-24",),
-            "Urbino": ("2017-06-01",),
             "PV": ("2017-12-09",),
             "PZ": ("2017-05-30",),
             "RA": ("2017-07-23",),
@@ -270,3 +262,17 @@ class TestItHolidays(CommonCountryTests, TestCase):
         }
         for subdiv, holidays in subdiv_holidays.items():
             self.assertHoliday(ItHolidays(subdiv=subdiv, years=2017), holidays)
+
+    def test_unsupported_subdivisions(self):
+        for subdiv in (
+            "AO",
+            "Andria",
+            "Barletta",
+            "Cesena",
+            "Forli",
+            "Pesaro",
+            "Trani",
+            "Urbino",
+        ):
+            with self.assertRaises(NotImplementedError):
+                ItHolidays(subdiv=subdiv)

@@ -34,7 +34,6 @@ class ItHolidays(
         "AG",  # Agrigento.
         "AL",  # Alessandria.
         "AN",  # Ancona.
-        "AO",  # Aosta (deprecated).
         "AP",  # Ascoli Piceno.
         "AQ",  # L'Aquila.
         "AR",  # Arezzo.
@@ -139,13 +138,6 @@ class ItHolidays(
         "VT",  # Viterbo.
         "VV",  # Vibo Valentia.
         # Cities.
-        "Andria",
-        "Barletta",
-        "Cesena",
-        "Forli",
-        "Pesaro",
-        "Trani",
-        "Urbino",
     )
 
     def __init__(self, *args, **kwargs):
@@ -220,9 +212,6 @@ class ItHolidays(
 
     def _populate_subdiv_an_public_holidays(self):
         self._add_holiday_may_4("San Ciriaco")
-
-    def _populate_subdiv_ao_public_holidays(self):
-        self._add_holiday_sep_7("San Grato")
 
     def _populate_subdiv_ap_public_holidays(self):
         self._add_holiday_aug_5("Sant'Emidio")
@@ -547,28 +536,6 @@ class ItHolidays(
 
     def _populate_subdiv_vv_public_holidays(self):
         self._add_holiday_mar_1("San Leoluca")
-
-    def _populate_subdiv_andria_public_holidays(self):
-        self._add_holiday_3rd_sun_of_sep("San Riccardo di Andria")
-
-    def _populate_subdiv_barletta_public_holidays(self):
-        self._add_holiday_dec_30("San Ruggero")
-
-    def _populate_subdiv_cesena_public_holidays(self):
-        self._add_saint_johns_day("San Giovanni Battista")
-
-    def _populate_subdiv_forli_public_holidays(self):
-        self._add_holiday_feb_4("Madonna del Fuoco")
-
-    def _populate_subdiv_pesaro_public_holidays(self):
-        self._add_holiday_sep_24("San Terenzio di Pesaro")
-
-    def _populate_subdiv_trani_public_holidays(self):
-        self._add_holiday_may_3("San Nicola Pellegrino")
-
-    def _populate_subdiv_urbino_public_holidays(self):
-        self._add_holiday_jun_1("San Crescentino")
-
 
 class ItStaticHolidays:
     # Anniversary of the Unification of Italy.
