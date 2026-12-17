@@ -31,6 +31,13 @@ class EgyptianExchange(Egypt):
     supported_categories = (PUBLIC,)  # type: ignore[assignment]
     start_year = 2020
 
+    def _populate_common_holidays(self):
+        super()._populate_common_holidays()
+
+        for dt in tuple(self.keys()):
+            if self._is_weekend(dt):
+                self.pop(dt)
+
     def _populate_public_holidays(self):
         super()._populate_public_holidays()
 
@@ -39,10 +46,6 @@ class EgyptianExchange(Egypt):
 
         # Coptic Easter Sunday.
         self._add_easter_sunday(tr("عيد القيامة المجيد"))
-
-        for dt in tuple(self.keys()):
-            if self._is_weekend(dt):
-                self.pop(dt)
 
 
 class XCAI(EgyptianExchange):

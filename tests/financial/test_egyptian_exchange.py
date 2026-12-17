@@ -46,6 +46,7 @@ class TestEgyptianExchange(CommonFinancialTests, TestCase):
     def test_weekend_holidays_are_not_trading_days(self):
         self.assertNoHoliday(
             "2021-01-01",
+            "2021-07-17",
             "2022-01-01",
             "2026-04-25",
             "2027-01-01",
