@@ -120,7 +120,7 @@ class TestBangladesh(CommonCountryTests, TestCase):
         self.assertHolidayName(
             name,
             "2014-10-04",
-            "2015-10-23",
+            "2015-10-22",
             "2016-10-11",
             "2017-09-30",
             "2018-10-19",
