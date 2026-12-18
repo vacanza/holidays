@@ -1,0 +1,111 @@
+#  holidays
+#  --------
+#  A fast, efficient Python library for generating country, province and state
+#  specific sets of holidays on the fly. It aims to make determining whether a
+#  specific date is a holiday as fast and flexible as possible.
+#
+#  Authors: Vacanza Team and individual contributors (see CONTRIBUTORS file)
+#           dr-prodigy <dr.prodigy.github@gmail.com> (c) 2017-2023
+#           ryanss <ryanssdev@icloud.com> (c) 2014-2017
+#  Website: https://github.com/vacanza/holidays
+#  License: MIT (see LICENSE file)
+#
+# Guyana holidays kn localization.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Holidays 0.111\n"
+"Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
+"POT-Creation-Date: 2026-10-30 20:31+0530\n"
+"PO-Revision-Date: 2026-12-13 21:25+0530\n"
+"Last-Translator: Nayan Sharma <nayansharma8123@gmail.com>\n"
+"Language-Team: Holidays Localization Team\n"
+"Language: kn\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Lingva 5.0.7\n"
+"X-Source-Language: en_GY\n"
+
+#. %s (estimated).
+#, c-format
+msgid "%s (estimated)"
+msgstr "%s (ಅಂದಾಜು)"
+
+#. %s (observed).
+#, c-format
+msgid "%s (observed)"
+msgstr "%s (ಆಚರಿಸಲಾಗಿದೆ)"
+
+#. %s (observed, estimated).
+#, c-format
+msgid "%s (observed, estimated)"
+msgstr "%s (ಆಚರಿಸಲಾಗಿದೆ, ಅಂದಾಜು)"
+
+#. New Year's Day.
+msgid "New Year's Day"
+msgstr "ಹೊಸ ವರ್ಷದ ದಿನ"
+
+#. Independence Day.
+msgid "Independence Day"
+msgstr "ಸ್ವಾತಂತ್ರ್ಯ ದಿನಾಚರಣೆ"
+
+#. Republic Day.
+msgid "Republic Day"
+msgstr "ಗಣರಾಜ್ಯೋತ್ಸವ"
+
+#. Good Friday.
+msgid "Good Friday"
+msgstr "ಗುಡ್ ಫ್ರೈಡೆ"
+
+#. Easter Monday.
+msgid "Easter Monday"
+msgstr "ಈಸ್ಟರ್ ಸೋಮವಾರ"
+
+#. Labor Day.
+msgid "Labour Day"
+msgstr "ಕಾರ್ಮಿಕರ ದಿನ"
+
+#. Arrival Day.
+msgid "Arrival Day"
+msgstr "ಆಗಮನ ದಿನ"
+
+#. CARICOM Day.
+msgid "CARICOM Day"
+msgstr "ಕ್ಯಾರಿಕಾಂ ದಿನ"
+
+#. Emancipation Day.
+msgid "Emancipation Day"
+msgstr "ವಿಮೋಚನಾ ದಿನ"
+
+#. Commonwealth Day.
+msgid "Commonwealth Day"
+msgstr "ಕಾಮನ್‌ವೆಲ್ತ್ ದಿನ"
+
+#. Christmas Day.
+msgid "Christmas Day"
+msgstr "ಕ್ರಿಸ್ಮಸ್ ದಿನ"
+
+#. Day After Christmas.
+msgid "Day After Christmas"
+msgstr "ಕ್ರಿಸ್ಮಸ್ ನಂತರದ ದಿನ"
+
+#. Holi.
+msgid "Phagwah"
+msgstr "ಹೋಳಿ"
+
+#. Diwali.
+msgid "Deepavali"
+msgstr "ದೀಪಾವಳಿ"
+
+#. Prophet's Birthday.
+msgid "Youman Nabi"
+msgstr "ಈದ್ ಮಿಲಾದ್-ಉನ್-ನಬಿ"
+
+#. Eid al-Adha.
+msgid "Eid-Ul-Azha"
+msgstr "ಈದ್ ಅಲ್-ಅಧಾ"
+
+#. Public Holiday.
+msgid "Public Holiday"
+msgstr "ಸಾರ್ವಜನಿಕ ರಜೆ"
