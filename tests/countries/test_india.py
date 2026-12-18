@@ -30,6 +30,9 @@ class TestIndia(CommonCountryTests, TestCase):
         cls.hindu_end_year = 2035
         cls.hindu_full_range = range(cls.hindu_start_year, cls.hindu_end_year + 1)
         super().setUpClass(India, with_subdiv_categories=True)
+        # Jharkhand was created on November 15, 2000.
+        cls.jh_range = range(2001, cls.end_year)
+        cls.no_jh_range = range(cls.start_year, 2001)
 
     def setUp(self):
         super().setUp()
@@ -182,6 +185,8 @@ class TestIndia(CommonCountryTests, TestCase):
         )
         # SUBDIVS.
         self.assertSubdivApGovernmentHolidayName(name, dts)
+        self.assertSubdivJhHolidayName(name, dts, "2026-02-15")
+        self.assertSubdivJhHolidayName(name, self.hindu_full_range)
 
     def test_holi(self):
         name = "Holi"
@@ -480,7 +485,8 @@ class TestIndia(CommonCountryTests, TestCase):
         self._assertHinduHolidayHelper(name, dts, category=OPTIONAL)
         # SUBDIVS.
         self.assertSubdivApGovernmentHolidayName(name, dts)
-        self.assertSubdivJhGovernmentHolidayName(name, dts)
+        self.assertSubdivJhGovernmentHolidayName(name, dts, "2027-01-14")
+        self.assertNoSubdivJhGovernmentHoliday("2027-01-15")
         self._assertHinduHolidayHelper(name, dts, subdivs={"DH", "KA", "LD", "SK"})
         self._assertHinduHolidayHelper(name_gj, dts, subdivs={"GJ"})
 
@@ -535,6 +541,7 @@ class TestIndia(CommonCountryTests, TestCase):
         self.assertNoHolidayName("Basant Panchami")
         # SUBDIVS.
         self._assertHinduHolidayHelper("Sir Chottu Ram's Jayanti", dts, subdivs={"HR"})
+        self.assertSubdivJhGovernmentHolidayName("Basant Panchami", dts)
         self._assertHinduHolidayHelper(
             "Satguru Ram Singh's Jayanti", dts, category=OPTIONAL, subdivs={"PB"}
         )
@@ -552,6 +559,7 @@ class TestIndia(CommonCountryTests, TestCase):
         self._assertHinduHolidayHelper(name, dts, category=OPTIONAL)
         # SUBDIVS.
         self._assertHinduHolidayHelper(name, dts, subdivs={"HP"})
+        self.assertSubdivJhGovernmentHolidayName(name, dts)
 
     def test_chhatrapati_shivaji_maharaj_jayanti(self):
         name = "Shivaji's Jayanti"
@@ -595,7 +603,7 @@ class TestIndia(CommonCountryTests, TestCase):
             name_dolyatra, dts, category=OPTIONAL, skip_years={2012, 2013, 2014, 2015}
         )
         # SUBDIVS.
-        self._assertHinduHolidayHelper(name_holika_dahan, dts, subdivs={"RJ", "UK"})
+        self._assertHinduHolidayHelper(name_holika_dahan, dts, subdivs={"JH", "RJ", "UK"})
         self.assertSubdivMnGovernmentHolidayName(name_holika_dahan, dts)
         self.assertSubdivOdGovernmentHolidayName("Dola Purnima", dts)
 
@@ -776,6 +784,7 @@ class TestIndia(CommonCountryTests, TestCase):
         # SUBDIVS.
         self.assertSubdivCgGovernmentHolidayName(name, dts)
         self.assertSubdivHpOptionalWomenHolidayName(name, dts)
+        self.assertSubdivJhGovernmentHolidayName(name, dts)
         self.assertSubdivMpGovernmentHolidayName(name, dts)
         self._assertHinduHolidayHelper(
             name, dts, subdivs={"DH", "GJ", "HR", "MP", "RJ", "UK", "UP"}
@@ -899,6 +908,7 @@ class TestIndia(CommonCountryTests, TestCase):
         self.assertNoSubdivMhHoliday(dts_vinayak)
         self.assertNoSubdivMhOptionalHoliday(dts_vinayak)
         self.assertSubdivApGovernmentHolidayName(name_ganesh, dts_common)
+        self.assertSubdivJhGovernmentHolidayName(name_ganesh, dts_common)
         self.assertSubdivOdGovernmentHolidayName(name_ganesh, dts_common)
         self.assertSubdivTsGovernmentHolidayName(name_ganesh, dts_common)
         dts = (
@@ -925,6 +935,7 @@ class TestIndia(CommonCountryTests, TestCase):
         # SUBDIVS.
         self._assertHinduHolidayHelper(name_mahasaptami, dts, subdivs={"TR", "WB"})
         self.assertSubdivBrGovernmentHolidayName(name_mahasaptami, dts)
+        self.assertSubdivJhGovernmentHolidayName(name_mahasaptami, dts)
         self.assertSubdivOdGovernmentHolidayName(name_mahasaptami, dts)
 
     def test_dussehra_mahashtami(self):
@@ -942,7 +953,7 @@ class TestIndia(CommonCountryTests, TestCase):
         self._assertHinduHolidayHelper(name, dts, category=OPTIONAL)
         # SUBDIVS.
         self._assertHinduHolidayHelper(name_durgashtami, dts, subdivs={"RJ"})
-        self._assertHinduHolidayHelper(name_mahashtami, dts, subdivs={"AR", "TR", "WB"})
+        self._assertHinduHolidayHelper(name_mahashtami, dts, subdivs={"AR", "JH", "TR", "WB"})
         self.assertSubdivApGovernmentHolidayName(name_durgashtami, dts)
         self.assertSubdivOdGovernmentHolidayName(name_mahashtami, dts)
 
@@ -963,7 +974,9 @@ class TestIndia(CommonCountryTests, TestCase):
         )
         self._assertHinduHolidayHelper(name, dts, category=OPTIONAL, skip_years={2002})
         # SUBDIVS.
-        self._assertHinduHolidayHelper(name_mahavanami, dts, subdivs={"JK", "KL", "WB"})
+        self._assertHinduHolidayHelper(name_mahavanami, dts, subdivs={"JH", "JK", "KL", "WB"})
+        self.assertSubdivJhHolidayName(name_mahavanami, "2026-10-20")
+        self.assertNoSubdivJhHolidayName(name_mahavanami, "2026-10-19")
         self._assertHinduHolidayHelper("Ayudha Puja", dts, subdivs={"PY", "TN"})
         self.assertSubdivOdGovernmentHolidayName(name_mahavanami, dts)
 
@@ -1057,7 +1070,8 @@ class TestIndia(CommonCountryTests, TestCase):
         self._assertHinduHolidayHelper(name, dts, subdivs={"DH", "MP", "UP", "RJ"})
         self._assertHinduHolidayHelper("Diwali (Bali Pratipada)", dts, subdivs={"MH"})
         self._assertHinduHolidayHelper("Vishwakarma Day", dts, subdivs={"HR", "PB"})
-        self.assertSubdivJhGovernmentHolidayName(name, dts)
+        self.assertSubdivJhGovernmentHolidayName(name, dts, "2026-11-09")
+        self.assertNoSubdivJhGovernmentHolidayName(name, "2026-11-10")
         self.assertSubdivMpGovernmentHolidayName(name, dts)
 
     def test_vikram_samvat_new_year(self):
@@ -1086,7 +1100,8 @@ class TestIndia(CommonCountryTests, TestCase):
         self._assertHinduHolidayHelper(name, dts, subdivs={"GJ", "UP", "RJ", "WB"})
         self._assertHinduHolidayHelper("Chitragupt's Jayanti", dts, subdivs={"UP"})
         self.assertSubdivHpOptionalWomenHolidayName(name, dts)
-        self.assertSubdivJhGovernmentHolidayName(name, dts)
+        self.assertSubdivJhGovernmentHolidayName(name, dts, "2026-11-11")
+        self.assertSubdivJhGovernmentHolidayName("Chitragupt's Jayanti", dts, "2026-11-11")
 
     def test_chhath_puja(self):
         name = "Pratihar Shashthi or Surya Shashthi (Chhath Puja)"
@@ -1105,6 +1120,20 @@ class TestIndia(CommonCountryTests, TestCase):
         # SUBDIVS.
         self._assertHinduHolidayHelper(name, dts, subdivs={"DH"})
         self._assertHinduHolidayHelper(name_subdiv, dts, subdivs={"JH", "WB"})
+        self._assertHinduHolidayHelper(
+            "Chhath Puja (Morning Arghya)",
+            (
+                "2020-11-21",
+                "2021-11-11",
+                "2022-10-31",
+                "2023-11-20",
+                "2024-11-08",
+                "2025-10-29",
+                "2026-11-16",
+                "2027-11-05",
+            ),
+            subdivs={"JH"},
+        )
         self._assertHinduHolidayHelper(name_subdiv, dts, category=OPTIONAL, subdivs={"SK"})
         self.assertSubdivBrGovernmentHolidayName(name_subdiv, dts)
         self.assertSubdivCgGovernmentHolidayName(name_subdiv, dts)
@@ -1381,9 +1410,8 @@ class TestIndia(CommonCountryTests, TestCase):
             else:
                 self.assertNoHolidayName(name, holidays)
         self.assertSubdivCgOptionalHolidayName(name, (f"{year}-01-23" for year in self.full_range))
-        self.assertSubdivJhGovernmentHolidayName(
-            name, (f"{year}-01-23" for year in self.full_range)
-        )
+        self.assertSubdivJhGovernmentHolidayName(name, (f"{year}-01-23" for year in self.jh_range))
+        self.assertNoSubdivJhGovernmentHolidayName(name, self.no_jh_range)
         self.assertSubdivOdGovernmentHolidayName(
             name, (f"{year}-01-23" for year in self.full_range)
         )
@@ -1457,6 +1485,8 @@ class TestIndia(CommonCountryTests, TestCase):
                 self.assertNoHolidayName(name, holidays, range(self.start_year, 1987))
             else:
                 self.assertNoHolidayName(name, holidays)
+        self.assertSubdivJhGovernmentHolidayName(name, (f"{year}-11-15" for year in self.jh_range))
+        self.assertNoSubdivJhGovernmentHolidayName(name, self.no_jh_range)
 
     def test_me_dam_me_phi(self):
         name = "Me-Dam-Me-Phi"
@@ -1842,8 +1872,9 @@ class TestIndia(CommonCountryTests, TestCase):
             name, (f"{year}-05-01" for year in self.full_range)
         )
         self.assertSubdivJhGovernmentHolidayName(
-            name_majdoor_divas, (f"{year}-05-01" for year in self.full_range)
+            name_majdoor_divas, (f"{year}-05-01" for year in self.jh_range)
         )
+        self.assertNoSubdivJhGovernmentHolidayName(name_majdoor_divas, self.no_jh_range)
 
     def test_kesari_chand_martyrdom_day(self):
         name = "Veer Kesari Chand's Shaheedi Diwas"
@@ -1981,11 +2012,64 @@ class TestIndia(CommonCountryTests, TestCase):
         self.assertNoHolidayName(name)
         for subdiv, holidays in self.subdiv_government_holidays.items():
             if subdiv == "JH":
-                self.assertHolidayName(
-                    name, holidays, (f"{year}-06-30" for year in self.full_range)
-                )
+                self.assertHolidayName(name, holidays, (f"{year}-06-30" for year in self.jh_range))
+                self.assertNoHolidayName(name, holidays, self.no_jh_range)
             else:
                 self.assertNoHolidayName(name, holidays)
+
+    def test_sarhul(self):
+        dts = (
+            "2020-03-27",
+            "2021-04-15",
+            "2022-04-04",
+            "2023-03-24",
+            "2024-04-11",
+            "2025-04-01",
+            "2026-03-21",
+            "2027-04-09",
+        )
+        self._assertHinduHolidayHelper("Sarhul", dts, subdivs={"JH"})
+        self.assertSubdivJhGovernmentHolidayName(
+            "Sarhul (Phulkhonsi)",
+            "2020-03-28",
+            "2021-04-16",
+            "2022-04-05",
+            "2023-03-25",
+            "2024-04-12",
+            "2025-04-02",
+            "2026-03-22",
+            "2027-04-10",
+        )
+
+    def test_sohrai(self):
+        for name, day in (("Sohrai", 12), ("Sohrai (Khuntav)", 13)):
+            self.assertNoHolidayName(name)
+            self.assertSubdivJhGovernmentHolidayName(
+                name, (f"{year}-01-{day}" for year in range(2026, self.end_year))
+            )
+            self.assertNoSubdivJhGovernmentHolidayName(name, range(self.start_year, 2026))
+
+    def test_pandit_raghunath_murmu_jayanti(self):
+        dts = (
+            "2020-05-07",
+            "2021-05-26",
+            "2022-05-16",
+            "2023-05-05",
+            "2024-05-23",
+            "2025-05-12",
+            "2026-05-01",
+            "2027-05-20",
+        )
+        self._assertHinduHolidayHelper("Pandit Raghunath Murmu's Jayanti", dts, subdivs={"JH"})
+
+    def test_jh_holidays_before_statehood(self):
+        def before_2001(holidays):
+            return {dt: name for dt, name in holidays.items() if dt.year < 2001}
+
+        national = before_2001(self.holidays)
+        self.assertTrue(national)
+        self.assertEqual(national, before_2001(self.subdiv_holidays["JH"]))
+        self.assertEqual(national, before_2001(self.subdiv_government_holidays["JH"]))
 
     def test_bonalu(self):
         name = "Bonalu"
@@ -2232,6 +2316,17 @@ class TestIndia(CommonCountryTests, TestCase):
         )
         self._assertHinduHolidayHelper("Dol Gyaras", dts, category=OPTIONAL, subdivs={"MP"})
         self._assertHinduHolidayHelper("Karma Puja", dts, subdivs={"JH"})
+        self.assertSubdivJhGovernmentHolidayName(
+            "Karma Puja (Phulkhonsi)",
+            "2020-08-30",
+            "2021-09-18",
+            "2022-09-07",
+            "2023-09-26",
+            "2024-09-15",
+            "2025-09-04",
+            "2026-09-23",
+            "2027-09-12",
+        )
 
     def test_indigenous_peoples_day(self):
         name = "International Day of Adivasi Peoples"
@@ -2239,6 +2334,8 @@ class TestIndia(CommonCountryTests, TestCase):
         self.assertSubdivCgGovernmentHolidayName(
             name, (f"{year}-08-09" for year in self.full_range)
         )
+        self.assertSubdivJhGovernmentHolidayName(name, (f"{year}-08-09" for year in self.jh_range))
+        self.assertNoSubdivJhGovernmentHolidayName(name, self.no_jh_range)
         for subdiv, holidays in self.subdiv_holidays.items():
             if subdiv == "RJ":
                 self.assertHolidayName(
@@ -2335,6 +2432,10 @@ class TestIndia(CommonCountryTests, TestCase):
         )
         self.assertNoHolidayName(name_mera_chaoren_houba)
         self.assertSubdivMnGovernmentHolidayName(name_mera_chaoren_houba, dts)
+        self.assertSubdivJhGovernmentHolidayName(
+            "Sharad Navratri", dts, "2026-10-11", "2027-10-01"
+        )
+        self.assertNoSubdivJhGovernmentHoliday("2027-09-30")
 
     def test_bathukamma_festival(self):
         dts = (
@@ -2445,6 +2546,8 @@ class TestIndia(CommonCountryTests, TestCase):
                 )
             else:
                 self.assertNoHolidayName(name, holidays)
+        self.assertSubdivJhGovernmentHolidayName(name, (f"{year}-11-15" for year in self.jh_range))
+        self.assertNoSubdivJhGovernmentHolidayName(name, self.no_jh_range)
 
     def test_janjatiya_gaurav_divas(self):
         name = "Janjatiya Gaurav Divas"
@@ -2828,8 +2931,8 @@ class TestIndia(CommonCountryTests, TestCase):
             ("2018-01-21", "Hemu Kalani's Shaheedi Diwas"),
             (
                 "2018-01-22",
-                "Basant Panchami / Shri Panchami; Satguru Ram Singh's Jayanti; Sir Chottu Ram's "
-                "Jayanti",
+                "Basant Panchami; Basant Panchami / Shri Panchami; Satguru Ram Singh's Jayanti; "
+                "Sir Chottu Ram's Jayanti",
             ),
             ("2018-01-23", "Netaji Subhas Chandra Bose's Jayanti"),
             ("2018-01-24", "Karpuri Thakur's Jayanti"),
@@ -2848,8 +2951,11 @@ class TestIndia(CommonCountryTests, TestCase):
             ("2018-03-02", "Chapchar Kut; Hola Mohalla; Holi"),
             ("2018-03-08", "International Women's Day"),
             ("2018-03-18", "1st Navratra; Chaitra Sukladi; Cheti Chand; Gudi Padwa; Ugadi"),
-            ("2018-03-20", "Bhagvan Meenesh's Jayanti; Veerangana Avantibai's Shaheedi Diwas"),
-            ("2018-03-21", "Nauroz"),
+            (
+                "2018-03-20",
+                "Bhagvan Meenesh's Jayanti; Sarhul; Veerangana Avantibai's Shaheedi Diwas",
+            ),
+            ("2018-03-21", "Nauroz; Sarhul (Phulkhonsi)"),
             ("2018-03-23", "Shaheed-e-Azam Bhagat Singh, Sukhdev and Rajguru's Shaheedi Diwas"),
             ("2018-03-25", "Ram Navami"),
             ("2018-03-29", "Mahavir Jayanti; Maundy Thursday"),
@@ -2882,7 +2988,7 @@ class TestIndia(CommonCountryTests, TestCase):
             ("2018-04-20", "Adi Shankaracharya's Jayanti"),
             ("2018-04-21", "Garia Puja; Sati Sadhani Divas"),
             ("2018-04-23", "Khongjom Day"),
-            ("2018-04-30", "Buddha Purnima"),
+            ("2018-04-30", "Buddha Purnima; Pandit Raghunath Murmu's Jayanti"),
             ("2018-05-01", "Maharashtra Day; Majdoor Diwas; May Day"),
             ("2018-05-03", "Veer Kesari Chand's Shaheedi Diwas"),
             ("2018-05-09", "Guru Rabindranath's Jayanti; Rabindranath Tagore's Jayanti"),
@@ -2931,7 +3037,10 @@ class TestIndia(CommonCountryTests, TestCase):
             ("2018-09-14", "Ganesh Chaturthi (Day 2); Samvatsari Day"),
             ("2018-09-17", "Vishwakarma Puja"),
             ("2018-09-20", "Dol Gyaras; Karma Puja"),
-            ("2018-09-21", "Muharram; Shri Narayana Guru's Death Anniversary"),
+            (
+                "2018-09-21",
+                "Karma Puja (Phulkhonsi); Muharram; Shri Narayana Guru's Death Anniversary",
+            ),
             ("2018-09-23", "Haryana War Heroes' Shaheedi Diwas; Maharaja Hari Singh's Jayanti"),
             ("2018-09-24", "Anant Chaturdashi"),
             ("2018-09-28", "Bhagat Singh's Jayanti"),
@@ -2969,7 +3078,8 @@ class TestIndia(CommonCountryTests, TestCase):
             ),
             ("2018-11-09", "Bhai Duj; Chitragupt's Jayanti; Wangala Festival"),
             ("2018-11-13", "Chhath Puja; Pratihar Shashthi or Surya Shashthi (Chhath Puja)"),
-            ("2018-11-15", "Birsa Munda's Jayanti; Janjatiya Gaurav Divas"),
+            ("2018-11-14", "Chhath Puja (Morning Arghya)"),
+            ("2018-11-15", "Birsa Munda's Jayanti; Janjatiya Gaurav Divas; Statehood Day"),
             (
                 "2018-11-16",
                 "Kartar Singh Sarabha's Shaheedi Diwas; Veerangana Uda Devi's Shaheedi Diwas",
@@ -3029,7 +3139,10 @@ class TestIndia(CommonCountryTests, TestCase):
             ("2018-01-18", "ছোনাম লোছাৰ"),
             ("2018-01-20", "গেণ্ড সিঙৰ শ্বহীদ দিৱস"),
             ("2018-01-21", "হেমু কালানীৰ শ্বহীদ দিৱস"),
-            ("2018-01-22", "ছাৰ ছোটু ৰামৰ জয়ন্তী; বসন্ত পঞ্চমী / শ্ৰী পঞ্চমী; সৎগুৰু ৰাম সিঙৰ জয়ন্তী"),
+            (
+                "2018-01-22",
+                "ছাৰ ছোটু ৰামৰ জয়ন্তী; বসন্ত পঞ্চমী; বসন্ত পঞ্চমী / শ্ৰী পঞ্চমী; সৎগুৰু ৰাম সিঙৰ জয়ন্তী",
+            ),
             ("2018-01-23", "নেতাজী সুভাষ চন্দ্ৰ বসুৰ জয়ন্তী"),
             ("2018-01-24", "কৰ্পূৰী ঠাকুৰৰ জয়ন্তী"),
             ("2018-01-25", "ৰাজ্য প্ৰতিষ্ঠা দিৱস"),
@@ -3047,8 +3160,8 @@ class TestIndia(CommonCountryTests, TestCase):
             ("2018-03-02", "চাপচাৰ কুট; ফাকুৱা (হোলী); হোলা মহল্লা"),
             ("2018-03-08", "আন্তঃৰাষ্ট্ৰীয় নাৰী দিৱস"),
             ("2018-03-18", "উগাদি; গুড়ি পাডৱা; চেতী চান্দ; চৈত্ৰ শুক্লাদি; প্ৰথম নৱৰাত্ৰি"),
-            ("2018-03-20", "বীৰাংগনা অৱন্তীবাইৰ শ্বহীদ দিৱস; ভগৱান মীনেশৰ জয়ন্তী"),
-            ("2018-03-21", "নৱৰোজ"),
+            ("2018-03-20", "ছৰহুল; বীৰাংগনা অৱন্তীবাইৰ শ্বহীদ দিৱস; ভগৱান মীনেশৰ জয়ন্তী"),
+            ("2018-03-21", "ছৰহুল (ফুলখোঁছি); নৱৰোজ"),
             ("2018-03-23", "শ্বহীদ-এ-আজম ভগত সিং, সুখদেৱ আৰু ৰাজগুৰুৰ শ্বহীদ দিৱস"),
             ("2018-03-25", "ৰাম নৱমী"),
             ("2018-03-29", "মণ্ডি বৃহস্পতিবাৰ; মহাবীৰ জয়ন্তী"),
@@ -3072,7 +3185,7 @@ class TestIndia(CommonCountryTests, TestCase):
             ("2018-04-20", "আদি শংকৰাচাৰ্যৰ জয়ন্তী"),
             ("2018-04-21", "গৰিয়া পূজা; সতী সাধনী দিৱস"),
             ("2018-04-23", "খংজম দিৱস"),
-            ("2018-04-30", "বুদ্ধ পূৰ্ণিমা"),
+            ("2018-04-30", "পণ্ডিত ৰঘুনাথ মুৰ্মুৰ জয়ন্তী; বুদ্ধ পূৰ্ণিমা"),
             ("2018-05-01", "মহাৰাষ্ট্ৰ দিৱস; মে' দিৱস; শ্ৰমিক দিৱস"),
             ("2018-05-03", "বীৰ কেশৰী চান্দৰ শ্বহীদ দিৱস"),
             ("2018-05-09", "গুৰু ৰবীন্দ্ৰনাথ জয়ন্তী; ৰবীন্দ্ৰনাথ ঠাকুৰৰ জয়ন্তী"),
@@ -3121,7 +3234,7 @@ class TestIndia(CommonCountryTests, TestCase):
             ("2018-09-14", "গণেশ চতুৰ্থী (দ্বিতীয় দিন); সংবৎসৰী দিৱস"),
             ("2018-09-17", "বিশ্বকৰ্মা পূজা"),
             ("2018-09-20", "কৰম পূজা; দৌল গ্যাৰস"),
-            ("2018-09-21", "মহৰম; শ্ৰী নাৰায়ণ গুৰুৰ মৃত্যু বাৰ্ষিকী"),
+            ("2018-09-21", "কৰম পূজা (ফুলখোঁছি); মহৰম; শ্ৰী নাৰায়ণ গুৰুৰ মৃত্যু বাৰ্ষিকী"),
             ("2018-09-23", "মহাৰাজা হৰি সিঙৰ জয়ন্তী; হাৰিয়ানাৰ যুদ্ধ বীৰসকলৰ শ্বহীদ দিৱস"),
             ("2018-09-24", "অনন্ত চতুৰ্দশী"),
             ("2018-09-28", "ভগত সিঙৰ জয়ন্তী"),
@@ -3147,7 +3260,8 @@ class TestIndia(CommonCountryTests, TestCase):
             ("2018-11-08", "গোৱৰ্ধন পূজা; দীপাৱলী (বলি প্ৰতিপদা); বিক্ৰম সংবৎ নৱবৰ্ষ; বিশ্বকৰ্মা দিৱস"),
             ("2018-11-09", "চিত্ৰগুপ্ত জয়ন্তী; ভাতৃ-দ্বিতীয়া; ৱাংগালা উৎসৱ"),
             ("2018-11-13", "ছট পূজা; প্ৰতিহাৰ ষষ্ঠী বা সূৰ্য ষষ্ঠী (ছট পূজা)"),
-            ("2018-11-15", "জনজাতীয় গৌৰৱ দিৱস; বিৰছা মুণ্ডাৰ জয়ন্তী"),
+            ("2018-11-14", "ছট পূজা (পুৱাৰ অৰ্ঘ্য)"),
+            ("2018-11-15", "জনজাতীয় গৌৰৱ দিৱস; বিৰছা মুণ্ডাৰ জয়ন্তী; ৰাজ্য প্ৰতিষ্ঠা দিৱস"),
             ("2018-11-16", "কৰতাৰ সিং সৰাভাৰ শ্বহীদ দিৱস; বীৰাংগনা উদা দেৱীৰ শ্বহীদ দিৱস"),
             ("2018-11-21", "মিলাদ-উন-নবী"),
             ("2018-11-22", "দেৱ দীপাৱলী"),
@@ -3200,7 +3314,8 @@ class TestIndia(CommonCountryTests, TestCase):
             ("2018-01-21", "হেমু কালানির শহীদ দিবস"),
             (
                 "2018-01-22",
-                "বসন্ত পঞ্চমী / শ্রী পঞ্চমী; সতগুরু রাম সিংয়ের জন্মজয়ন্তী; স্যার ছোট্টু রামের জন্মজয়ন্তী",
+                "বসন্ত পঞ্চমী; বসন্ত পঞ্চমী / শ্রী পঞ্চমী; সতগুরু রাম সিংয়ের জন্মজয়ন্তী; "
+                "স্যার ছোট্টু রামের জন্মজয়ন্তী",
             ),
             ("2018-01-23", "নেতাজি সুভাষচন্দ্র বসু জয়ন্তী"),
             ("2018-01-24", "কর্পূরী ঠাকুর জয়ন্তী"),
@@ -3219,8 +3334,8 @@ class TestIndia(CommonCountryTests, TestCase):
             ("2018-03-02", "চাপচার কুট; হোলা মোহল্লা; হোলি"),
             ("2018-03-08", "আন্তর্জাতিক নারী দিবস"),
             ("2018-03-18", "উগাদি; গুড়ি পাড়ওয়া; চেতি চাঁদ; চৈত্র শুক্লাদি; নবরাত্রির প্রথম দিন"),
-            ("2018-03-20", "বীরাঙ্গনা অবন্তীবাইয়ের শহীদ দিবস; ভগবান মীনেশ জয়ন্তী"),
-            ("2018-03-21", "নওরোজ"),
+            ("2018-03-20", "বীরাঙ্গনা অবন্তীবাইয়ের শহীদ দিবস; ভগবান মীনেশ জয়ন্তী; সরহুল"),
+            ("2018-03-21", "নওরোজ; সরহুল (ফুলখোঁসি)"),
             ("2018-03-23", "শহীদ-এ-আজম ভগত সিং, সুখদেব ও রাজগুরুর শহীদ দিবস"),
             ("2018-03-25", "রাম নবমী"),
             ("2018-03-29", "মন্ডি বৃহস্পতিবার; মহাবীর জয়ন্তী"),
@@ -3244,7 +3359,7 @@ class TestIndia(CommonCountryTests, TestCase):
             ("2018-04-20", "আদি শঙ্করাচার্য জয়ন্তী"),
             ("2018-04-21", "গড়িয়া পূজা; সতী সাধনী দিবস"),
             ("2018-04-23", "খোংজোম দিবস"),
-            ("2018-04-30", "বুদ্ধ পূর্ণিমা"),
+            ("2018-04-30", "পণ্ডিত রঘুনাথ মুর্মুর জন্মজয়ন্তী; বুদ্ধ পূর্ণিমা"),
             ("2018-05-01", "মহারাষ্ট্র দিবস; মে দিবস; শ্রমিক দিবস"),
             ("2018-05-03", "বীর কেশরী চাঁদের শহীদ দিবস"),
             ("2018-05-09", "গুরু রবীন্দ্রনাথের জয়ন্তী; রবীন্দ্রনাথ ঠাকুরের জন্মজয়ন্তী"),
@@ -3293,7 +3408,7 @@ class TestIndia(CommonCountryTests, TestCase):
             ("2018-09-14", "গণেশ চতুর্থী (দ্বিতীয় দিন); সংবৎসরী দিবস"),
             ("2018-09-17", "বিশ্বকর্মা পূজা"),
             ("2018-09-20", "করম পূজা; ডোল গিয়ারস"),
-            ("2018-09-21", "মহরম; শ্রী নারায়ণ গুরুর মৃত্যুবার্ষিকী"),
+            ("2018-09-21", "করম পূজা (ফুলখোঁসি); মহরম; শ্রী নারায়ণ গুরুর মৃত্যুবার্ষিকী"),
             ("2018-09-23", "মহারাজা হরি সিংয়ের জন্মজয়ন্তী; হরিয়ানার যুদ্ধবীরদের শহীদ দিবস"),
             ("2018-09-24", "অনন্ত চতুর্দশী"),
             ("2018-09-28", "ভগত সিংয়ের জন্মজয়ন্তী"),
@@ -3319,7 +3434,8 @@ class TestIndia(CommonCountryTests, TestCase):
             ("2018-11-08", "গুজরাটি নববর্ষ; গোবর্ধন পূজা; দীপাবলি (বলি প্রতিপদা); বিশ্বকর্মা দিবস"),
             ("2018-11-09", "ওয়াংলা উৎসব; চিত্রগুপ্ত জয়ন্তী; ভাই দুজ"),
             ("2018-11-13", "ছঠ পূজা; প্রতিহার ষষ্ঠী বা সূর্য ষষ্ঠী (ছট পূজা)"),
-            ("2018-11-15", "জনজাতীয় গৌরব দিবস; বীরসা মুন্ডার জন্মজয়ন্তী"),
+            ("2018-11-14", "ছঠ পূজা (প্রাতঃকালীন অর্ঘ্য)"),
+            ("2018-11-15", "জনজাতীয় গৌরব দিবস; বীরসা মুন্ডার জন্মজয়ন্তী; রাজ্য প্রতিষ্ঠা দিবস"),
             ("2018-11-16", "কর্তার সিং সারাভার শহীদ দিবস; বীরাঙ্গনা ঊদা দেবীর শহীদ দিবস"),
             ("2018-11-21", "মিলাদ-উন-নবী"),
             ("2018-11-22", "দেব দীপাবলি"),
@@ -3375,7 +3491,7 @@ class TestIndia(CommonCountryTests, TestCase):
             ("2018-01-21", "Hemu Kalani's Martyrdom Day"),
             (
                 "2018-01-22",
-                "Basant Panchami / Shri Panchami; Satguru Ram Singh's Birthday; "
+                "Basant Panchami; Basant Panchami / Shri Panchami; Satguru Ram Singh's Birthday; "
                 "Sir Chottu Ram's Birthday",
             ),
             ("2018-01-23", "Netaji Subhas Chandra Bose's Birthday"),
@@ -3395,8 +3511,11 @@ class TestIndia(CommonCountryTests, TestCase):
             ("2018-03-02", "Chapchar Kut; Hola Mohalla; Holi"),
             ("2018-03-08", "International Women's Day"),
             ("2018-03-18", "1st Navratra; Chaitra Sukladi; Cheti Chand; Gudi Padwa; Ugadi"),
-            ("2018-03-20", "Lord Meenesh's Birthday; Veerangana Avantibai's Martyrdom Day"),
-            ("2018-03-21", "Nowruz"),
+            (
+                "2018-03-20",
+                "Lord Meenesh's Birthday; Sarhul; Veerangana Avantibai's Martyrdom Day",
+            ),
+            ("2018-03-21", "Nowruz; Sarhul (Phulkhonsi)"),
             ("2018-03-23", "Shaheed-e-Azam Bhagat Singh, Sukhdev and Rajguru's Martyrdom Day"),
             ("2018-03-25", "Ram Navami"),
             ("2018-03-29", "Mahavira's Birthday; Maundy Thursday"),
@@ -3432,7 +3551,7 @@ class TestIndia(CommonCountryTests, TestCase):
             ("2018-04-20", "Adi Shankaracharya's Birthday"),
             ("2018-04-21", "Garia Puja; Sati Sadhani Day"),
             ("2018-04-23", "Khongjom Day"),
-            ("2018-04-30", "Buddha Purnima"),
+            ("2018-04-30", "Buddha Purnima; Pandit Raghunath Murmu's Birthday"),
             ("2018-05-01", "Labor Day; Maharashtra Day; May Day"),
             ("2018-05-03", "Veer Kesari Chand's Martyrdom Day"),
             ("2018-05-09", "Guru Rabindranath's Birthday; Rabindranath Tagore's Birthday"),
@@ -3481,7 +3600,10 @@ class TestIndia(CommonCountryTests, TestCase):
             ("2018-09-14", "Ganesh Chaturthi (Day 2); Samvatsari Day"),
             ("2018-09-17", "Vishwakarma Puja"),
             ("2018-09-20", "Dol Gyaras; Karma Puja"),
-            ("2018-09-21", "Ashura; Shri Narayana Guru's Death Anniversary"),
+            (
+                "2018-09-21",
+                "Ashura; Karma Puja (Phulkhonsi); Shri Narayana Guru's Death Anniversary",
+            ),
             ("2018-09-23", "Haryana War Heroes' Martyrdom Day; Maharaja Hari Singh's Birthday"),
             ("2018-09-24", "Anant Chaturdashi"),
             ("2018-09-28", "Bhagat Singh's Birthday"),
@@ -3519,7 +3641,8 @@ class TestIndia(CommonCountryTests, TestCase):
             ),
             ("2018-11-09", "Bhai Duj; Chitragupt's Birthday; Wangala Festival"),
             ("2018-11-13", "Chhath Puja; Pratihar Shashthi or Surya Shashthi (Chhath Puja)"),
-            ("2018-11-15", "Birsa Munda's Birthday; Tribal Pride Day"),
+            ("2018-11-14", "Chhath Puja (Morning Offering)"),
+            ("2018-11-15", "Birsa Munda's Birthday; Statehood Day; Tribal Pride Day"),
             (
                 "2018-11-16",
                 "Kartar Singh Sarabha's Martyrdom Day; Veerangana Uda Devi's Martyrdom Day",
@@ -3580,7 +3703,10 @@ class TestIndia(CommonCountryTests, TestCase):
             ("2018-01-18", "સોનમ લોસાર"),
             ("2018-01-20", "ગેંદ સિંહ શહીદી દિવસ"),
             ("2018-01-21", "હેમુ કલાણી શહીદી દિવસ"),
-            ("2018-01-22", "વસંત પંચમી / શ્રી પંચમી; સતગુરુ રામ સિંહ જયંતિ; સર છોટુ રામ જયંતિ"),
+            (
+                "2018-01-22",
+                "વસંત પંચમી; વસંત પંચમી / શ્રી પંચમી; સતગુરુ રામ સિંહ જયંતિ; સર છોટુ રામ જયંતિ",
+            ),
             ("2018-01-23", "નેતાજી સુભાષચંદ્ર બોઝ જયંતિ"),
             ("2018-01-24", "કર્પૂરી ઠાકુર જયંતિ"),
             ("2018-01-25", "રાજ્ય સ્થાપના દિવસ"),
@@ -3598,8 +3724,8 @@ class TestIndia(CommonCountryTests, TestCase):
             ("2018-03-02", "ચાપચર કુટ; હોળા મોહલ્લા; હોળી"),
             ("2018-03-08", "આંતરરાષ્ટ્રીય મહિલા દિવસ"),
             ("2018-03-18", "ઉગાડી; ગુડી પડવો; ચેતી ચંદ; ચૈત્ર શુક્લાડી; પ્રથમ નવરાત્રી"),
-            ("2018-03-20", "ભગવાન મીનેશ જયંતિ; વીરાંગના અવંતીબાઈ શહીદી દિવસ"),
-            ("2018-03-21", "નવરોઝ"),
+            ("2018-03-20", "ભગવાન મીનેશ જયંતિ; વીરાંગના અવંતીબાઈ શહીદી દિવસ; સરહુલ"),
+            ("2018-03-21", "નવરોઝ; સરહુલ (ફુલખોંસી)"),
             ("2018-03-23", "શહીદ-એ-આઝમ ભગત સિંહ, સુખદેવ અને રાજગુરુનો શહીદી દિવસ"),
             ("2018-03-25", "રામ નવમી"),
             ("2018-03-29", "મહાવીર જયંતિ; મોન્ડી ગુરુવાર"),
@@ -3623,7 +3749,7 @@ class TestIndia(CommonCountryTests, TestCase):
             ("2018-04-20", "આદિ શંકરાચાર્ય જયંતિ"),
             ("2018-04-21", "ગડિયા પૂજા; સતી સાધની દિવસ"),
             ("2018-04-23", "ખોંગજોમ દિવસ"),
-            ("2018-04-30", "બુદ્ધ પૂર્ણિમા"),
+            ("2018-04-30", "પંડિત રઘુનાથ મુર્મુ જયંતી; બુદ્ધ પૂર્ણિમા"),
             ("2018-05-01", "મજૂર દિવસ; મહારાષ્ટ્ર દિવસ; મે દિવસ"),
             ("2018-05-03", "વીર કેસરી ચંદનો શહીદી દિવસ"),
             ("2018-05-09", "ગુરુ રવીન્દ્રનાથ જયંતિ; રવીન્દ્રનાથ ટાગોર જયંતી"),
@@ -3672,7 +3798,7 @@ class TestIndia(CommonCountryTests, TestCase):
             ("2018-09-14", "ગણેશ ચતુર્થી (બીજો દિવસ); સંવત્સરી દિવસ"),
             ("2018-09-17", "વિશ્વકર્મા પૂજા"),
             ("2018-09-20", "કર્મ પૂજા; ડોલ ગ્યારસ"),
-            ("2018-09-21", "મોહરમ; શ્રી નારાયણ ગુરુની પુણ્યતિથિ"),
+            ("2018-09-21", "કર્મ પૂજા (ફુલખોંસી); મોહરમ; શ્રી નારાયણ ગુરુની પુણ્યતિથિ"),
             ("2018-09-23", "મહારાજા હરિ સિંહ જયંતિ; હરિયાણાના યુદ્ધવીરોનો શહીદી દિવસ"),
             ("2018-09-24", "અનંત ચતુર્દશી"),
             ("2018-09-28", "ભગત સિંહ જયંતિ"),
@@ -3698,7 +3824,8 @@ class TestIndia(CommonCountryTests, TestCase):
             ("2018-11-08", "ગોવર્ધન પૂજા; દિવાળી (બલિ પ્રતિપદા); વિક્રમ સંવત નૂતન વર્ષ; વિશ્વકર્મા દિવસ"),
             ("2018-11-09", "ચિત્રગુપ્ત જયંતિ; ભાઈ દૂજ; વાંગલા ઉત્સવ"),
             ("2018-11-13", "છઠ પૂજા; પ્રતિહાર ષષ્ઠી અથવા સૂર્ય ષષ્ઠી (છઠ પૂજા)"),
-            ("2018-11-15", "જનજાતીય ગૌરવ દિવસ; બિરસા મુંડા જયંતી"),
+            ("2018-11-14", "છઠ પૂજા (સવારનો અર્ઘ્ય)"),
+            ("2018-11-15", "જનજાતીય ગૌરવ દિવસ; બિરસા મુંડા જયંતી; રાજ્ય સ્થાપના દિવસ"),
             ("2018-11-16", "કરતાર સિંહ સરાભાનો શહીદી દિવસ; વીરાંગના ઊદા દેવી શહીદી દિવસ"),
             ("2018-11-21", "મિલાદ-ઉન-નબી"),
             ("2018-11-22", "દેવ દિવાળી"),
@@ -3749,7 +3876,10 @@ class TestIndia(CommonCountryTests, TestCase):
             ("2018-01-18", "सोनम लोछार"),
             ("2018-01-20", "गेंद सिंह शहीदी दिवस"),
             ("2018-01-21", "हेमू कालाणी शहीदी दिवस"),
-            ("2018-01-22", "बसंत पंचमी / श्री पंचमी; सतगुरु राम सिंह जयंती; सर छोटू राम जयंती"),
+            (
+                "2018-01-22",
+                "बसंत पंचमी; बसंत पंचमी / श्री पंचमी; सतगुरु राम सिंह जयंती; सर छोटू राम जयंती",
+            ),
             ("2018-01-23", "नेताजी सुभाष चंद्र बोस जयंती"),
             ("2018-01-24", "कर्पूरी ठाकुर जयंती"),
             ("2018-01-25", "राज्य स्थापना दिवस"),
@@ -3767,8 +3897,8 @@ class TestIndia(CommonCountryTests, TestCase):
             ("2018-03-02", "चापचर कुट; होला मोहल्ला; होली"),
             ("2018-03-08", "अंतर्राष्ट्रीय महिला दिवस"),
             ("2018-03-18", "उगादि; गुड़ी पड़वा; चेटी चंड; चैत्र शुक्लादि; प्रथम नवरात्र"),
-            ("2018-03-20", "भगवान मीनेश जयंती; वीरांगना अवंतीबाई शहीदी दिवस"),
-            ("2018-03-21", "नौरोज़"),
+            ("2018-03-20", "भगवान मीनेश जयंती; वीरांगना अवंतीबाई शहीदी दिवस; सरहुल"),
+            ("2018-03-21", "नौरोज़; सरहुल (फुलखोंसी)"),
             ("2018-03-23", "शहीद-ए-आज़म भगत सिंह, सुखदेव और राजगुरु शहीदी दिवस"),
             ("2018-03-25", "रामनवमी"),
             ("2018-03-29", "महावीर जयंती; मॉन्डी गुरुवार"),
@@ -3792,7 +3922,7 @@ class TestIndia(CommonCountryTests, TestCase):
             ("2018-04-20", "आदि शंकराचार्य जयंती"),
             ("2018-04-21", "गारिया पूजा; सती साधनी दिवस"),
             ("2018-04-23", "खोंगजोम दिवस"),
-            ("2018-04-30", "बुद्ध पूर्णिमा"),
+            ("2018-04-30", "पंडित रघुनाथ मुर्मू जयंती; बुद्ध पूर्णिमा"),
             ("2018-05-01", "मई दिवस; मजदूर दिवस; महाराष्ट्र दिवस"),
             ("2018-05-03", "वीर केसरी चंद शहीदी दिवस"),
             ("2018-05-09", "गुरु रवींद्रनाथ जयंती; रवींद्रनाथ टैगोर जयंती"),
@@ -3841,7 +3971,7 @@ class TestIndia(CommonCountryTests, TestCase):
             ("2018-09-14", "गणेश चतुर्थी (दूसरा दिन); संवत्सरी दिवस"),
             ("2018-09-17", "विश्वकर्मा पूजा"),
             ("2018-09-20", "करमा पूजा; डोल ग्यारस"),
-            ("2018-09-21", "मुहर्रम; श्री नारायण गुरु की पुण्यतिथि"),
+            ("2018-09-21", "करमा पूजा (फुलखोंसी); मुहर्रम; श्री नारायण गुरु की पुण्यतिथि"),
             ("2018-09-23", "महाराजा हरि सिंह जयंती; हरियाणा के युद्ध वीरों का शहीदी दिवस"),
             ("2018-09-24", "अनंत चतुर्दशी"),
             ("2018-09-28", "भगत सिंह जयंती"),
@@ -3870,7 +4000,8 @@ class TestIndia(CommonCountryTests, TestCase):
             ("2018-11-08", "गुजराती नव वर्ष; गोवर्धन पूजा; दीवाली (बलि प्रतिपदा); विश्वकर्मा दिवस"),
             ("2018-11-09", "चित्रगुप्त जयंती; भाई दूज; वांगला उत्सव"),
             ("2018-11-13", "छठ पूजा; प्रतिहार षष्ठी या सूर्य षष्ठी (छठ पूजा)"),
-            ("2018-11-15", "जनजातीय गौरव दिवस; बिरसा मुंडा जयंती"),
+            ("2018-11-14", "छठ पूजा (प्रातः अर्घ्य)"),
+            ("2018-11-15", "जनजातीय गौरव दिवस; बिरसा मुंडा जयंती; राज्य स्थापना दिवस"),
             ("2018-11-16", "करतार सिंह सराभा शहीदी दिवस; वीरांगना ऊदा देवी शहीदी दिवस"),
             ("2018-11-21", "मिलाद-उन-नबी"),
             ("2018-11-22", "देव दीपावली"),
@@ -3921,7 +4052,10 @@ class TestIndia(CommonCountryTests, TestCase):
             ("2018-01-18", "ಸೋನಂ ಲೋಛಾರ್"),
             ("2018-01-20", "ಗೆಂದ್ ಸಿಂಗ್ ಶಹೀದಿ ದಿನ"),
             ("2018-01-21", "ಹೇಮು ಕಲಾನಿ ಶಹೀದಿ ದಿನ"),
-            ("2018-01-22", "ವಸಂತ ಪಂಚಮಿ / ಶ್ರೀ ಪಂಚಮಿ; ಸತ್ಗುರು ರಾಮ್ ಸಿಂಗ್ ಜಯಂತಿ; ಸರ್ ಛೋಟು ರಾಮ್ ಜಯಂತಿ"),
+            (
+                "2018-01-22",
+                "ವಸಂತ ಪಂಚಮಿ; ವಸಂತ ಪಂಚಮಿ / ಶ್ರೀ ಪಂಚಮಿ; ಸತ್ಗುರು ರಾಮ್ ಸಿಂಗ್ ಜಯಂತಿ; ಸರ್ ಛೋಟು ರಾಮ್ ಜಯಂತಿ",
+            ),
             ("2018-01-23", "ನೇತಾಜಿ ಸುಭಾಷ್ ಚಂದ್ರ ಬೋಸ್ ಜಯಂತಿ"),
             ("2018-01-24", "ಕರ್ಪೂರಿ ಠಾಕೂರ್ ಜಯಂತಿ"),
             ("2018-01-25", "ರಾಜ್ಯ ಸ್ಥಾಪನಾ ದಿನ"),
@@ -3939,8 +4073,8 @@ class TestIndia(CommonCountryTests, TestCase):
             ("2018-03-02", "ಚಾಪ್ಚರ್ ಕುಟ್; ಹೋಲಾ ಮೊಹಲ್ಲಾ; ಹೋಳಿ ಹಬ್ಬ"),
             ("2018-03-08", "ಅಂತರರಾಷ್ಟ್ರೀಯ ಮಹಿಳಾ ದಿನ"),
             ("2018-03-18", "ಗುಡಿ ಪಾಡ್ವ; ಚೇಟಿ ಚಂದ್; ಚೈತ್ರ ಸುಕ್ಲಾಡಿ; ಮೊದಲ ನವರಾತ್ರಿ; ಯುಗಾದಿ ಹಬ್ಬ"),
-            ("2018-03-20", "ಭಗವಾನ್ ಮೀನೇಶ್ ಜಯಂತಿ; ವೀರಾಂಗನಾ ಅವಂತಿಬಾಯಿ ಶಹೀದಿ ದಿನ"),
-            ("2018-03-21", "ನೌರೋಜ್"),
+            ("2018-03-20", "ಭಗವಾನ್ ಮೀನೇಶ್ ಜಯಂತಿ; ವೀರಾಂಗನಾ ಅವಂತಿಬಾಯಿ ಶಹೀದಿ ದಿನ; ಸರ್ಹುಲ್"),
+            ("2018-03-21", "ನೌರೋಜ್; ಸರ್ಹುಲ್ (ಫುಲ್ಖೋಂಸಿ)"),
             ("2018-03-23", "ಶಹೀದ್-ಎ-ಆಝಂ ಭಗತ್ ಸಿಂಗ್, ಸುಖದೇವ್ ಮತ್ತು ರಾಜಗುರು ಶಹೀದಿ ದಿನ"),
             ("2018-03-25", "ಶ್ರೀ ರಾಮನವಮಿ"),
             ("2018-03-29", "ಮಹಾವೀರ ಜಯಂತಿ; ಮಾಂಡಿ ಗುರುವಾರ"),
@@ -3964,7 +4098,7 @@ class TestIndia(CommonCountryTests, TestCase):
             ("2018-04-20", "ಆದಿ ಶಂಕರಾಚಾರ್ಯ ಜಯಂತಿ"),
             ("2018-04-21", "ಗಾರಿಯಾ ಪೂಜೆ; ಸತಿ ಸಾಧನಿ ದಿನ"),
             ("2018-04-23", "ಖೋಂಗ್ಜೋಮ್ ದಿನ"),
-            ("2018-04-30", "ಬುದ್ಧ ಪೂರ್ಣಿಮೆ"),
+            ("2018-04-30", "ಪಂಡಿತ್ ರಘುನಾಥ್ ಮುರ್ಮು ಜಯಂತಿ; ಬುದ್ಧ ಪೂರ್ಣಿಮೆ"),
             ("2018-05-01", "ಕಾರ್ಮಿಕರ ದಿನ; ಮಹಾರಾಷ್ಟ್ರ ದಿನೋತ್ಸವ; ಮೇ ದಿನ"),
             ("2018-05-03", "ವೀರ ಕೇಸರಿ ಚಂದ್ ಶಹೀದಿ ದಿನ"),
             ("2018-05-09", "ಗುರು ರವೀಂದ್ರನಾಥ್ ಜಯಂತಿ; ರವೀಂದ್ರನಾಥ ಟ್ಯಾಗೋರ್ ಜಯಂತಿ"),
@@ -4013,7 +4147,7 @@ class TestIndia(CommonCountryTests, TestCase):
             ("2018-09-14", "ಗಣೇಶ ಚತುರ್ಥಿ (ಎರಡನೇ ದಿನ); ಸಂವತ್ಸರಿ ದಿನ"),
             ("2018-09-17", "ವಿಶ್ವಕರ್ಮ ಪೂಜೆ"),
             ("2018-09-20", "ಕರ್ಮ ಪೂಜೆ; ಡೋಲ್ ಗ್ಯಾರಸ್"),
-            ("2018-09-21", "ಮೊಹರಂ; ಶ್ರೀ ನಾರಾಯಣ ಗುರುಗಳ ಪುಣ್ಯತಿಥಿ"),
+            ("2018-09-21", "ಕರ್ಮ ಪೂಜೆ (ಫುಲ್ಖೋಂಸಿ); ಮೊಹರಂ; ಶ್ರೀ ನಾರಾಯಣ ಗುರುಗಳ ಪುಣ್ಯತಿಥಿ"),
             ("2018-09-23", "ಮಹಾರಾಜ ಹರಿ ಸಿಂಗ್ ಜಯಂತಿ; ಹರಿಯಾಣದ ಯುದ್ಧ ವೀರರ ಶಹೀದಿ ದಿನ"),
             ("2018-09-24", "ಅನಂತ ಚತುರ್ಧಶಿ"),
             ("2018-09-28", "ಭಗತ್ ಸಿಂಗ್ ಜಯಂತಿ"),
@@ -4039,7 +4173,8 @@ class TestIndia(CommonCountryTests, TestCase):
             ("2018-11-08", "ಗುಜರಾತಿ ಹೊಸ ವರ್ಷ; ಗೋವರ್ಧನ ಪೂಜೆ; ದೀಪಾವಳಿ (ಬಲಿ ಪಾಡ್ಯಮಿ); ವಿಶ್ವಕರ್ಮ ದಿನ"),
             ("2018-11-09", "ಚಿತ್ರಗುಪ್ತ ಜಯಂತಿ; ಭಾಯಿ ದೂಜ್; ವಾಂಗಲಾ ಹಬ್ಬ"),
             ("2018-11-13", "ಛಠ್ ಪೂಜೆ; ಪ್ರತಿಹಾರ ಷಷ್ಠಿ ಅಥವಾ ಸೂರ್ಯ ಷಷ್ಠಿ (ಛಠ್ ಪೂಜೆ)"),
-            ("2018-11-15", "ಆದಿವಾಸಿ ಗೌರವ ದಿನ; ಬಿರ್ಸಾ ಮುಂಡಾ ಜಯಂತಿ"),
+            ("2018-11-14", "ಛಠ್ ಪೂಜೆ (ಬೆಳಗಿನ ಅರ್ಘ್ಯ)"),
+            ("2018-11-15", "ಆದಿವಾಸಿ ಗೌರವ ದಿನ; ಬಿರ್ಸಾ ಮುಂಡಾ ಜಯಂತಿ; ರಾಜ್ಯ ಸ್ಥಾಪನಾ ದಿನ"),
             ("2018-11-16", "ಕರ್ತಾರ್ ಸಿಂಗ್ ಸರಾಭಾ ಶಹೀದಿ ದಿನ; ವೀರಾಂಗನಾ ಊದಾ ದೇವಿ ಶಹೀದಿ ದಿನ"),
             ("2018-11-21", "ಈದ್-ಮಿಲಾದ್"),
             ("2018-11-22", "ದೇವ ದೀಪಾವಳಿ"),
@@ -4090,7 +4225,10 @@ class TestIndia(CommonCountryTests, TestCase):
             ("2018-01-18", "സോനം ലോഛാർ"),
             ("2018-01-20", "ഗേന്ദ് സിംഗിന്റെ ശഹീദ് ദിനം"),
             ("2018-01-21", "ഹേമു കലാനിയുടെ ശഹീദ് ദിനം"),
-            ("2018-01-22", "വസന്ത പഞ്ചമി / ശ്രീ പഞ്ചമി; സത്ഗുരു റാം സിംഗ് ജയന്തി; സർ ഛോട്ടു റാം ജയന്തി"),
+            (
+                "2018-01-22",
+                "വസന്ത പഞ്ചമി; വസന്ത പഞ്ചമി / ശ്രീ പഞ്ചമി; സത്ഗുരു റാം സിംഗ് ജയന്തി; സർ ഛോട്ടു റാം ജയന്തി",
+            ),
             ("2018-01-23", "നേതാജി സുഭാഷ് ചന്ദ്ര ബോസ് ജയന്തി"),
             ("2018-01-24", "കർപൂരി ഠാക്കൂർ ജയന്തി"),
             ("2018-01-25", "സംസ്ഥാന രൂപീകരണ ദിനം"),
@@ -4108,8 +4246,8 @@ class TestIndia(CommonCountryTests, TestCase):
             ("2018-03-02", "ചാപ്ചർ കുട്ട്; ഹോലാ മൊഹല്ലാ; ഹോളി"),
             ("2018-03-08", "അന്താരാഷ്ട്ര വനിതാ ദിനം"),
             ("2018-03-18", "ആദ്യ നവരാത്രി; ഉഗാദി; ഗുഡി പദ്വ; ചേതി ചന്ദ്; ചൈത്ര ശുക്ലദി"),
-            ("2018-03-20", "ഭഗവാൻ മീനേഷ് ജയന്തി; വീരാംഗന അവന്തിബായിയുടെ ശഹീദ് ദിനം"),
-            ("2018-03-21", "നൗറോസ്"),
+            ("2018-03-20", "ഭഗവാൻ മീനേഷ് ജയന്തി; വീരാംഗന അവന്തിബായിയുടെ ശഹീദ് ദിനം; സർഹുൽ"),
+            ("2018-03-21", "നൗറോസ്; സർഹുൽ (ഫുൽഖോംസി)"),
             ("2018-03-23", "ഷഹീദ്-എ-ആസം ഭഗത് സിംഗ്, സുഖ്ദേവ്, രാജ്ഗുരു എന്നിവരുടെ ശഹീദ് ദിനം"),
             ("2018-03-25", "രാമ നവമി"),
             ("2018-03-29", "പെസഹാ വ്യാഴം; മഹാവീർ ജയന്തി"),
@@ -4133,7 +4271,7 @@ class TestIndia(CommonCountryTests, TestCase):
             ("2018-04-20", "ആദി ശങ്കരാചാര്യ ജയന്തി"),
             ("2018-04-21", "ഗാരിയ പൂജ; സതി സാധനി ദിനം"),
             ("2018-04-23", "ഖോങ്ജോം ദിനം"),
-            ("2018-04-30", "ബുദ്ധ പൂർണ്ണിമ"),
+            ("2018-04-30", "പണ്ഡിറ്റ് രഘുനാഥ് മുർമു ജയന്തി; ബുദ്ധ പൂർണ്ണിമ"),
             ("2018-05-01", "തൊഴിലാളി ദിനം; മഹാരാഷ്ട്ര ദിനം; മേയ് ദിനം"),
             ("2018-05-03", "വീർ കേസരി ചന്ദിന്റെ ശഹീദ് ദിനം"),
             ("2018-05-09", "ഗുരു രവീന്ദ്രനാഥ് ജയന്തി; രവീന്ദ്രനാഥ ടാഗോറിന്റെ ജയന്തി"),
@@ -4182,7 +4320,7 @@ class TestIndia(CommonCountryTests, TestCase):
             ("2018-09-14", "ഗണേശ ചതുർത്ഥി (രണ്ടാം ദിവസം); സംവത്സരി ദിനം"),
             ("2018-09-17", "വിശ്വകർമ പൂജ"),
             ("2018-09-20", "കർമ പൂജ; ഡോൾ ഗ്യാരസ്"),
-            ("2018-09-21", "മുഹറം; ശ്രീ നാരായണ ഗുരുവിന്റെ സമാധി ദിനം"),
+            ("2018-09-21", "കർമ പൂജ (ഫുൽഖോംസി); മുഹറം; ശ്രീ നാരായണ ഗുരുവിന്റെ സമാധി ദിനം"),
             ("2018-09-23", "മഹാരാജാ ഹരി സിംഗ് ജയന്തി; ഹരിയാനയിലെ യുദ്ധവീരരുടെ ശഹീദ് ദിനം"),
             ("2018-09-24", "അനന്ത ചതുർദശി"),
             ("2018-09-28", "ഭഗത് സിംഗ് ജയന്തി"),
@@ -4208,7 +4346,8 @@ class TestIndia(CommonCountryTests, TestCase):
             ("2018-11-08", "ഗുജറാത്തി പുതുവർഷം; ഗോവർധന പൂജ; ദീപാവലി (ബലി പ്രതിപദ); വിശ്വകർമ ദിനം"),
             ("2018-11-09", "ചിത്രഗുപ്ത ജയന്തി; ഭായ് ദൂജ്; വാംഗല ഉത്സവം"),
             ("2018-11-13", "ഛഠ് പൂജ; പ്രതിഹാര ഷഷ്ഠി അഥവാ സൂര്യ ഷഷ്ഠി (ഛഠ് പൂജ)"),
-            ("2018-11-15", "ആദിവാസി അഭിമാന ദിനം; ബിർസ മുണ്ട ജയന്തി"),
+            ("2018-11-14", "ഛഠ് പൂജ (പ്രഭാത അർഘ്യം)"),
+            ("2018-11-15", "ആദിവാസി അഭിമാന ദിനം; ബിർസ മുണ്ട ജയന്തി; സംസ്ഥാന രൂപീകരണ ദിനം"),
             ("2018-11-16", "കർത്താർ സിംഗ് സരാഭയുടെ ശഹീദ് ദിനം; വീരാംഗന ഊദാ ദേവിയുടെ ശഹീദ് ദിനം"),
             ("2018-11-21", "മിലാദ്-ഉന്നബി"),
             ("2018-11-22", "ദേവ ദീപാവലി"),
@@ -4262,7 +4401,10 @@ class TestIndia(CommonCountryTests, TestCase):
             ("2018-01-18", "सोनम लोछार"),
             ("2018-01-20", "गेंद सिंह शहीद दिन"),
             ("2018-01-21", "हेमू कलानी शहीद दिन"),
-            ("2018-01-22", "बसंत पंचमी / श्री पंचमी; सतगुरू राम सिंह जयंती; सर छोटू राम जयंती"),
+            (
+                "2018-01-22",
+                "बसंत पंचमी; बसंत पंचमी / श्री पंचमी; सतगुरू राम सिंह जयंती; सर छोटू राम जयंती",
+            ),
             ("2018-01-23", "नेताजी सुभाषचंद्र बोस जयंती"),
             ("2018-01-24", "कर्पुरी ठाकूर जयंती"),
             ("2018-01-25", "राज्य स्थापना दिवस"),
@@ -4280,8 +4422,8 @@ class TestIndia(CommonCountryTests, TestCase):
             ("2018-03-02", "चापचर कुट; होला मोहल्ला; होळी"),
             ("2018-03-08", "आंतरराष्ट्रीय महिला दिन"),
             ("2018-03-18", "उगाडी; गुढीपाडवा; चेटी चंड; चैत्र शुक्लादि; पहिली नवरात्र"),
-            ("2018-03-20", "भगवान मीनेश जयंती; वीरांगना अवंतीबाई शहीद दिन"),
-            ("2018-03-21", "नौरोज"),
+            ("2018-03-20", "भगवान मीनेश जयंती; वीरांगना अवंतीबाई शहीद दिन; सरहुल"),
+            ("2018-03-21", "नौरोज; सरहुल (फुलखोंसी)"),
             ("2018-03-23", "शहीद-ए-आझम भगतसिंह, सुखदेव आणि राजगुरू शहीद दिन"),
             ("2018-03-25", "रामनवमी"),
             ("2018-03-29", "महावीर जन्म कल्याणक; मॉंडी गुरुवार"),
@@ -4305,7 +4447,7 @@ class TestIndia(CommonCountryTests, TestCase):
             ("2018-04-20", "आदि शंकराचार्य जयंती"),
             ("2018-04-21", "गारिया पूजा; सती साधनी दिन"),
             ("2018-04-23", "खोंगजोम दिन"),
-            ("2018-04-30", "बुद्ध पौर्णिमा"),
+            ("2018-04-30", "पंडित रघुनाथ मुर्मू जयंती; बुद्ध पौर्णिमा"),
             ("2018-05-01", "कामगार दिन; महाराष्ट्र दिन; मे दिन"),
             ("2018-05-03", "वीर केसरी चंद शहीद दिन"),
             ("2018-05-09", "गुरू रवींद्रनाथ जयंती; रवींद्रनाथ टागोर जयंती"),
@@ -4354,7 +4496,7 @@ class TestIndia(CommonCountryTests, TestCase):
             ("2018-09-14", "गणेश चतुर्थी (दुसरा दिवस); संवत्सरी दिन"),
             ("2018-09-17", "विश्वकर्मा पूजा"),
             ("2018-09-20", "करमा पूजा; डोल ग्यारस"),
-            ("2018-09-21", "मोहरम; श्री नारायण गुरु पुण्यतिथी"),
+            ("2018-09-21", "करमा पूजा (फुलखोंसी); मोहरम; श्री नारायण गुरु पुण्यतिथी"),
             ("2018-09-23", "महाराजा हरि सिंह जयंती; हरियाणाच्या युद्धवीरांचा शहीद दिन"),
             ("2018-09-24", "अनंत चतुर्दशी"),
             ("2018-09-28", "भगतसिंह जयंती"),
@@ -4380,7 +4522,8 @@ class TestIndia(CommonCountryTests, TestCase):
             ("2018-11-08", "गुजराती नववर्ष; गोवर्धन पूजा; दिवाळी (बलिप्रतिपदा); विश्वकर्मा दिन"),
             ("2018-11-09", "चित्रगुप्त जयंती; भाई दूज; वांगला उत्सव"),
             ("2018-11-13", "छठ पूजा; प्रतिहार षष्ठी किंवा सूर्य षष्ठी (छठ पूजा)"),
-            ("2018-11-15", "जनजातीय गौरव दिवस; बिरसा मुंडा जयंती"),
+            ("2018-11-14", "छठ पूजा (सकाळचे अर्घ्य)"),
+            ("2018-11-15", "जनजातीय गौरव दिवस; बिरसा मुंडा जयंती; राज्य स्थापना दिवस"),
             ("2018-11-16", "करतार सिंह सराभा शहीद दिन; वीरांगना ऊदा देवी शहीद दिन"),
             ("2018-11-21", "ईद-ए-मिलाद"),
             ("2018-11-22", "देव दिवाळी"),
@@ -4431,7 +4574,10 @@ class TestIndia(CommonCountryTests, TestCase):
             ("2018-01-18", "ସୋନମ ଲୋଛାର"),
             ("2018-01-20", "ଗେଣ୍ଡ ସିଂହଙ୍କ ଶହୀଦୀ ଦିବସ"),
             ("2018-01-21", "ହେମୁ କଳାଣୀଙ୍କ ଶହୀଦୀ ଦିବସ"),
-            ("2018-01-22", "ବସନ୍ତ ପଞ୍ଚମୀ / ଶ୍ରୀ ପଞ୍ଚମୀ; ସତ୍ଗୁରୁ ରାମ ସିଂହଙ୍କ ଜୟନ୍ତୀ; ସାର୍ ଛୋଟୁ ରାମଙ୍କ ଜୟନ୍ତୀ"),
+            (
+                "2018-01-22",
+                "ବସନ୍ତ ପଞ୍ଚମୀ; ବସନ୍ତ ପଞ୍ଚମୀ / ଶ୍ରୀ ପଞ୍ଚମୀ; ସତ୍ଗୁରୁ ରାମ ସିଂହଙ୍କ ଜୟନ୍ତୀ; ସାର୍ ଛୋଟୁ ରାମଙ୍କ ଜୟନ୍ତୀ",
+            ),
             ("2018-01-23", "ନେତାଜୀ ସୁଭାଷ ଚନ୍ଦ୍ର ବୋଷଙ୍କ ଜୟନ୍ତୀ"),
             ("2018-01-24", "କର୍ପୁରୀ ଠାକୁରଙ୍କ ଜୟନ୍ତୀ"),
             ("2018-01-25", "ରାଜ୍ୟ ପ୍ରତିଷ୍ଠା ଦିବସ"),
@@ -4449,8 +4595,8 @@ class TestIndia(CommonCountryTests, TestCase):
             ("2018-03-02", "ଚାପଚାର କୁଟ; ହୋଲା ମହଲ୍ଲା; ହୋଲି"),
             ("2018-03-08", "ଅନ୍ତର୍ଜାତୀୟ ମହିଳା ଦିବସ"),
             ("2018-03-18", "ଉଗାଦି; ଗୁଡ଼ି ପଡ଼ୱା; ଚେଟୀ ଚାଣ୍ଡ; ଚୈତ୍ର ଶୁକ୍ଲାଦି; ପ୍ରଥମ ନବରାତ୍ର"),
-            ("2018-03-20", "ବୀରାଙ୍ଗନା ଅବନ୍ତୀବାଈଙ୍କ ଶହୀଦୀ ଦିବସ; ଭଗବାନ ମୀନେଶଙ୍କ ଜୟନ୍ତୀ"),
-            ("2018-03-21", "ନୌରୋଜ"),
+            ("2018-03-20", "ବୀରାଙ୍ଗନା ଅବନ୍ତୀବାଈଙ୍କ ଶହୀଦୀ ଦିବସ; ଭଗବାନ ମୀନେଶଙ୍କ ଜୟନ୍ତୀ; ସରହୁଲ"),
+            ("2018-03-21", "ନୌରୋଜ; ସରହୁଲ (ଫୁଲଖୋଁସି)"),
             ("2018-03-23", "ଶହୀଦ-ଏ-ଆଜମ ଭଗତ ସିଂହ, ସୁଖଦେବ ଓ ରାଜଗୁରୁଙ୍କ ଶହୀଦୀ ଦିବସ"),
             ("2018-03-25", "ରାମ ନବମୀ"),
             ("2018-03-29", "ମହାବୀର ଜୟନ୍ତୀ; ମାଣ୍ଡି ଗୁରୁବାର"),
@@ -4474,7 +4620,7 @@ class TestIndia(CommonCountryTests, TestCase):
             ("2018-04-20", "ଆଦି ଶଙ୍କରାଚାର୍ଯ୍ୟଙ୍କ ଜୟନ୍ତୀ"),
             ("2018-04-21", "ଗରିଆ ପୂଜା; ସତୀ ସାଧନୀ ଦିବସ"),
             ("2018-04-23", "ଖୋଙ୍ଗଜମ ଦିବସ"),
-            ("2018-04-30", "ବୁଦ୍ଧ ପୂର୍ଣ୍ଣିମା"),
+            ("2018-04-30", "ପଣ୍ଡିତ ରଘୁନାଥ ମୁର୍ମୁଙ୍କ ଜୟନ୍ତୀ; ବୁଦ୍ଧ ପୂର୍ଣ୍ଣିମା"),
             ("2018-05-01", "ମହାରାଷ୍ଟ୍ର ଦିବସ; ମେ ଦିବସ; ଶ୍ରମିକ ଦିବସ"),
             ("2018-05-03", "ବୀର କେଶରୀ ଚାନ୍ଦଙ୍କ ଶହୀଦୀ ଦିବସ"),
             ("2018-05-09", "ଗୁରୁ ରବୀନ୍ଦ୍ରନାଥଙ୍କ ଜୟନ୍ତୀ; ରବୀନ୍ଦ୍ରନାଥ ଠାକୁରଙ୍କ ଜୟନ୍ତୀ"),
@@ -4523,7 +4669,7 @@ class TestIndia(CommonCountryTests, TestCase):
             ("2018-09-14", "ଗଣେଶ ଚତୁର୍ଥୀ (ଦ୍ୱିତୀୟ ଦିନ); ସମ୍ବତ୍ସରୀ ଦିବସ"),
             ("2018-09-17", "ବିଶ୍ୱକର୍ମା ପୂଜା"),
             ("2018-09-20", "କର୍ମା ପୂଜା; ଡୋଲ ଗ୍ୟାରସ"),
-            ("2018-09-21", "ମହରମ; ଶ୍ରୀ ନାରାୟଣ ଗୁରୁଙ୍କ ଦେହାନ୍ତ ବାର୍ଷିକୀ"),
+            ("2018-09-21", "କର୍ମା ପୂଜା (ଫୁଲଖୋଁସି); ମହରମ; ଶ୍ରୀ ନାରାୟଣ ଗୁରୁଙ୍କ ଦେହାନ୍ତ ବାର୍ଷିକୀ"),
             ("2018-09-23", "ମହାରାଜା ହରି ସିଂହଙ୍କ ଜୟନ୍ତୀ; ହରିୟାଣା ଯୁଦ୍ଧ ବୀରମାନଙ୍କ ଶହୀଦୀ ଦିବସ"),
             ("2018-09-24", "ଅନନ୍ତ ଚତୁର୍ଦ୍ଦଶୀ"),
             ("2018-09-28", "ଭଗତ ସିଂହଙ୍କ ଜୟନ୍ତୀ"),
@@ -4552,7 +4698,8 @@ class TestIndia(CommonCountryTests, TestCase):
             ("2018-11-08", "ଗୋବର୍ଦ୍ଧନ ପୂଜା; ଦୀପାବଳି (ବଳି ପ୍ରତିପଦା); ବିକ୍ରମ ସମ୍ବତ୍ ନବବର୍ଷ; ବିଶ୍ୱକର୍ମା ଦିବସ"),
             ("2018-11-09", "ଚିତ୍ରଗୁପ୍ତଙ୍କ ଜୟନ୍ତୀ; ଭାଇ ଦୂଜ; ୱାଙ୍ଗାଲା ପର୍ବ"),
             ("2018-11-13", "ଛଠ ପୂଜା; ପ୍ରତିହାର ଷଷ୍ଠୀ ବା ସୂର୍ଯ୍ୟ ଷଷ୍ଠୀ (ଛଠ ପୂଜା)"),
-            ("2018-11-15", "ଜନଜାତୀୟ ଗୌରବ ଦିବସ; ବିରସା ମୁଣ୍ଡାଙ୍କ ଜୟନ୍ତୀ"),
+            ("2018-11-14", "ଛଠ ପୂଜା (ପ୍ରାତଃ ଅର୍ଘ୍ୟ)"),
+            ("2018-11-15", "ଜନଜାତୀୟ ଗୌରବ ଦିବସ; ବିରସା ମୁଣ୍ଡାଙ୍କ ଜୟନ୍ତୀ; ରାଜ୍ୟ ପ୍ରତିଷ୍ଠା ଦିବସ"),
             ("2018-11-16", "କର୍ତ୍ତାର ସିଂହ ସରାଭାଙ୍କ ଶହୀଦୀ ଦିବସ; ବୀରାଙ୍ଗନା ଉଦା ଦେବୀଙ୍କ ଶହୀଦୀ ଦିବସ"),
             ("2018-11-21", "ମିଲାଦ୍-ଉନ୍-ନବୀ"),
             ("2018-11-22", "ଦେବ ଦୀପାବଳି"),
@@ -4605,7 +4752,8 @@ class TestIndia(CommonCountryTests, TestCase):
             ("2018-01-21", "ਹੇਮੂ ਕਲਾਣੀ ਦਾ ਸ਼ਹੀਦੀ ਦਿਹਾੜਾ"),
             (
                 "2018-01-22",
-                "ਬਸੰਤ ਪੰਚਮੀ / ਸ੍ਰੀ ਪੰਚਮੀ; ਸਤਿਗੁਰੂ ਰਾਮ ਸਿੰਘ ਜੀ ਦਾ ਜਨਮ ਦਿਹਾੜਾ; ਸਰ ਛੋਟੂ ਰਾਮ ਜੀ ਦਾ ਜਨਮ ਦਿਹਾੜਾ",
+                "ਬਸੰਤ ਪੰਚਮੀ; ਬਸੰਤ ਪੰਚਮੀ / ਸ੍ਰੀ ਪੰਚਮੀ; ਸਤਿਗੁਰੂ ਰਾਮ ਸਿੰਘ ਜੀ ਦਾ ਜਨਮ ਦਿਹਾੜਾ; "
+                "ਸਰ ਛੋਟੂ ਰਾਮ ਜੀ ਦਾ ਜਨਮ ਦਿਹਾੜਾ",
             ),
             ("2018-01-23", "ਨੇਤਾਜੀ ਸੁਭਾਸ਼ ਚੰਦਰ ਬੋਸ ਜਯੰਤੀ"),
             ("2018-01-24", "ਕਰਪੂਰੀ ਠਾਕੁਰ ਜਯੰਤੀ"),
@@ -4624,8 +4772,8 @@ class TestIndia(CommonCountryTests, TestCase):
             ("2018-03-02", "ਚਾਪਚਰ ਕੁਟ; ਹੋਲਾ ਮੁਹੱਲਾ; ਹੋਲੀ"),
             ("2018-03-08", "ਅੰਤਰਰਾਸ਼ਟਰੀ ਮਹਿਲਾ ਦਿਵਸ"),
             ("2018-03-18", "ਉਗਾਦੀ; ਗੁੜੀ ਪਦਵਾ; ਚੇਤੀ ਚੰਦ; ਚੈਤਰਾ ਸ਼ੁਕਲਦੀ; ਪਹਿਲਾ ਨਵਰਾਤਰਾ"),
-            ("2018-03-20", "ਭਗਵਾਨ ਮੀਨੇਸ਼ ਜਯੰਤੀ; ਵੀਰਾਂਗਨਾ ਅਵੰਤੀਬਾਈ ਦਾ ਸ਼ਹੀਦੀ ਦਿਹਾੜਾ"),
-            ("2018-03-21", "ਨੌਰੋਜ਼"),
+            ("2018-03-20", "ਭਗਵਾਨ ਮੀਨੇਸ਼ ਜਯੰਤੀ; ਵੀਰਾਂਗਨਾ ਅਵੰਤੀਬਾਈ ਦਾ ਸ਼ਹੀਦੀ ਦਿਹਾੜਾ; ਸਰਹੁਲ"),
+            ("2018-03-21", "ਨੌਰੋਜ਼; ਸਰਹੁਲ (ਫੁਲਖੋਂਸੀ)"),
             ("2018-03-23", "ਸ਼ਹੀਦ-ਏ-ਆਜ਼ਮ ਭਗਤ ਸਿੰਘ, ਸੁਖਦੇਵ ਅਤੇ ਰਾਜਗੁਰੂ ਦਾ ਸ਼ਹੀਦੀ ਦਿਹਾੜਾ"),
             ("2018-03-25", "ਰਾਮ ਨੌਮੀ"),
             ("2018-03-29", "ਮਹਾਵੀਰ ਜੈਯੰਤੀ; ਮੌਂਡੀ ਵੀਰਵਾਰ"),
@@ -4652,7 +4800,7 @@ class TestIndia(CommonCountryTests, TestCase):
             ("2018-04-20", "ਆਦਿ ਸ਼ੰਕਰਾਚਾਰਯ ਜਯੰਤੀ"),
             ("2018-04-21", "ਗੜੀਆ ਪੂਜਾ; ਸਤੀ ਸਾਧਨੀ ਦਿਵਸ"),
             ("2018-04-23", "ਖੋਂਗਜੋਮ ਦਿਵਸ"),
-            ("2018-04-30", "ਬੁੱਧ ਪੂਰਨਿਮਾ"),
+            ("2018-04-30", "ਪੰਡਿਤ ਰਘੁਨਾਥ ਮੁਰਮੂ ਜਯੰਤੀ; ਬੁੱਧ ਪੂਰਨਿਮਾ"),
             ("2018-05-01", "ਮਈ ਦਿਵਸ; ਮਜ਼ਦੂਰ ਦਿਵਸ; ਮਹਾਰਾਸ਼ਟਰ ਦਿਵਸ"),
             ("2018-05-03", "ਵੀਰ ਕੇਸਰੀ ਚੰਦ ਦਾ ਸ਼ਹੀਦੀ ਦਿਹਾੜਾ"),
             ("2018-05-09", "ਗੁਰੂ ਰਬਿੰਦਰਨਾਥ ਜਯੰਤੀ; ਰਬਿੰਦਰਨਾਥ ਟੈਗੋਰ ਜਯੰਤੀ"),
@@ -4701,7 +4849,7 @@ class TestIndia(CommonCountryTests, TestCase):
             ("2018-09-14", "ਗਣੇਸ਼ ਚਤੁਰਥੀ (ਦੂਜਾ ਦਿਨ); ਸੰਵਤਸਰੀ ਦਿਵਸ"),
             ("2018-09-17", "ਵਿਸ਼ਵਕਰਮਾ ਪੂਜਾ"),
             ("2018-09-20", "ਕਰਮਾ ਪੂਜਾ; ਡੋਲ ਗਿਆਰਸ"),
-            ("2018-09-21", "ਮੁਹੱਰਮ; ਸ੍ਰੀ ਨਾਰਾਇਣ ਗੁਰੂ ਦੀ ਬਰਸੀ"),
+            ("2018-09-21", "ਕਰਮਾ ਪੂਜਾ (ਫੁਲਖੋਂਸੀ); ਮੁਹੱਰਮ; ਸ੍ਰੀ ਨਾਰਾਇਣ ਗੁਰੂ ਦੀ ਬਰਸੀ"),
             ("2018-09-23", "ਮਹਾਰਾਜਾ ਹਰੀ ਸਿੰਘ ਜੀ ਦਾ ਜਨਮ ਦਿਹਾੜਾ; ਹਰਿਆਣਾ ਦੇ ਯੁੱਧ ਵੀਰਾਂ ਦਾ ਸ਼ਹੀਦੀ ਦਿਹਾੜਾ"),
             ("2018-09-24", "ਅਨੰਤ ਚਤੁਰਦਸ਼ੀ"),
             ("2018-09-28", "ਸ਼ਹੀਦ ਭਗਤ ਸਿੰਘ ਜੀ ਦਾ ਜਨਮ ਦਿਹਾੜਾ"),
@@ -4730,7 +4878,8 @@ class TestIndia(CommonCountryTests, TestCase):
             ("2018-11-08", "ਗੁਜਰਾਤੀ ਨਵਾਂ ਸਾਲ; ਗੋਵਰਧਨ ਪੂਜਾ; ਦੀਵਾਲੀ (ਬਲੀ ਪ੍ਰਤਿਪਦਾ); ਵਿਸ਼ਵਕਰਮਾ ਦਿਵਸ"),
             ("2018-11-09", "ਚਿਤਰਗੁਪਤ ਜਯੰਤੀ; ਭਾਈ ਦੂਜ; ਵਾਂਗਲਾ ਤਿਉਹਾਰ"),
             ("2018-11-13", "ਛੱਠ ਪੂਜਾ; ਪ੍ਰਤਿਹਾਰ ਸ਼ਸ਼ਠੀ ਜਾਂ ਸੂਰਜ ਸ਼ਸ਼ਠੀ (ਛੱਠ ਪੂਜਾ)"),
-            ("2018-11-15", "ਜਨਜਾਤੀਯ ਗੌਰਵ ਦਿਵਸ; ਬਿਰਸਾ ਮੁੰਡਾ ਜਯੰਤੀ"),
+            ("2018-11-14", "ਛੱਠ ਪੂਜਾ (ਸਵੇਰ ਦਾ ਅਰਘ)"),
+            ("2018-11-15", "ਜਨਜਾਤੀਯ ਗੌਰਵ ਦਿਵਸ; ਬਿਰਸਾ ਮੁੰਡਾ ਜਯੰਤੀ; ਰਾਜ ਸਥਾਪਨਾ ਦਿਵਸ"),
             ("2018-11-16", "ਕਰਤਾਰ ਸਿੰਘ ਸਰਾਭਾ ਜੀ ਦਾ ਸ਼ਹੀਦੀ ਦਿਹਾੜਾ; ਵੀਰਾਂਗਨਾ ਊਦਾ ਦੇਵੀ ਦਾ ਸ਼ਹੀਦੀ ਦਿਹਾੜਾ"),
             ("2018-11-21", "ਮਿਲਾਦ-ਉੱਨ-ਨਬੀ"),
             ("2018-11-22", "ਦੇਵ ਦੀਵਾਲੀ"),
@@ -4784,7 +4933,10 @@ class TestIndia(CommonCountryTests, TestCase):
             ("2018-01-18", "சோனம் லோச்சார்"),
             ("2018-01-20", "கேந்த் சிங்கின் ஷஹீதி தினம்"),
             ("2018-01-21", "ஹேமு கலானியின் ஷஹீதி தினம்"),
-            ("2018-01-22", "சத்குரு ராம் சிங் ஜெயந்தி; சர் சோட்டு ராம் ஜெயந்தி; வசந்த பஞ்சமி / ஸ்ரீ பஞ்சமி"),
+            (
+                "2018-01-22",
+                "சத்குரு ராம் சிங் ஜெயந்தி; சர் சோட்டு ராம் ஜெயந்தி; வசந்த பஞ்சமி; வசந்த பஞ்சமி / ஸ்ரீ பஞ்சமி",
+            ),
             ("2018-01-23", "நேதாஜி சுபாஷ் சந்திர போஸ் ஜெயந்தி"),
             ("2018-01-24", "கர்பூரி தாக்கூர் ஜெயந்தி"),
             ("2018-01-25", "மாநில உருவாக்க நாள்"),
@@ -4802,8 +4954,8 @@ class TestIndia(CommonCountryTests, TestCase):
             ("2018-03-02", "சாப்சர் குட்; ஹோலா மொஹல்லா; ஹோலி"),
             ("2018-03-08", "சர்வதேச மகளிர் தினம்"),
             ("2018-03-18", "உகாதி; குடி பாத்வா; செட்டி சந்த்; சைத்ரா சுக்லாடி; முதல் நவராத்திரி"),
-            ("2018-03-20", "பகவான் மீனேஷ் ஜெயந்தி; வீராங்கனை அவந்திபாயின் ஷஹீதி தினம்"),
-            ("2018-03-21", "நவ்ரோஸ்"),
+            ("2018-03-20", "சர்ஹுல்; பகவான் மீனேஷ் ஜெயந்தி; வீராங்கனை அவந்திபாயின் ஷஹீதி தினம்"),
+            ("2018-03-21", "சர்ஹுல் (புல்கோன்சி); நவ்ரோஸ்"),
             ("2018-03-23", "ஷஹீத்-எ-ஆசம் பகத் சிங், சுக்தேவ் மற்றும் ராஜ்குருவின் ஷஹீதி தினம்"),
             ("2018-03-25", "ராம நவமி"),
             ("2018-03-29", "புனித வியாழன்; மகாவீர் ஜெயந்தி"),
@@ -4828,7 +4980,7 @@ class TestIndia(CommonCountryTests, TestCase):
             ("2018-04-20", "ஆதி சங்கராச்சாரியார் ஜெயந்தி"),
             ("2018-04-21", "காரியா பூஜை; சதி சதானி தினம்"),
             ("2018-04-23", "கொங்ஜோம் தினம்"),
-            ("2018-04-30", "புத்தர் பௌர்ணமி"),
+            ("2018-04-30", "பண்டித் ரகுநாத் முர்மு ஜெயந்தி; புத்தர் பௌர்ணமி"),
             ("2018-05-01", "தொழிலாளர் தினம்; மகாராஷ்டிரா நாள்; மே தினம்"),
             ("2018-05-03", "வீர கேசரி சந்தின் ஷஹீதி தினம்"),
             ("2018-05-09", "குரு ரவீந்திரநாத் ஜெயந்தி; ரவீந்திரநாத் தாகூர் ஜெயந்தி"),
@@ -4877,7 +5029,7 @@ class TestIndia(CommonCountryTests, TestCase):
             ("2018-09-14", "சம்வத்சரி தினம்; விநாயகர் சதுர்த்தி (இரண்டாம் நாள்)"),
             ("2018-09-17", "விஸ்வகர்மா பூஜை"),
             ("2018-09-20", "கர்மா பூஜை; டோல் கியாரஸ்"),
-            ("2018-09-21", "முஹர்ரம்; ஸ்ரீ நாராயண குருவின் நினைவு நாள்"),
+            ("2018-09-21", "கர்மா பூஜை (புல்கோன்சி); முஹர்ரம்; ஸ்ரீ நாராயண குருவின் நினைவு நாள்"),
             ("2018-09-23", "மகாராஜா ஹரி சிங் ஜெயந்தி; ஹரியானா போர்வீரர்களின் ஷஹீதி தினம்"),
             ("2018-09-24", "அனந்த சதுர்த்தசி"),
             ("2018-09-28", "பகத் சிங் ஜெயந்தி"),
@@ -4903,7 +5055,11 @@ class TestIndia(CommonCountryTests, TestCase):
             ("2018-11-08", "குஜராத்தி புத்தாண்டு; கோவர்தன் பூஜை; தீபாவளி (பலி பிரதிபதா); விஸ்வகர்மா தினம்"),
             ("2018-11-09", "சித்ரகுப்தர் ஜெயந்தி; பாய் தூஜ்; வாங்கலா திருவிழா"),
             ("2018-11-13", "சத் பூஜை; பிரதிஹார சஷ்டி அல்லது சூரிய சஷ்டி (சட் பூஜை)"),
-            ("2018-11-15", "பழங்குடியினர் பெருமை நாள்; பிர்சா முண்டா ஜெயந்தி"),
+            ("2018-11-14", "சத் பூஜை (காலை அர்க்கியம்)"),
+            (
+                "2018-11-15",
+                "பழங்குடியினர் பெருமை நாள்; பிர்சா முண்டா ஜெயந்தி; மாநில உருவாக்க நாள்",
+            ),
             ("2018-11-16", "கர்தார் சிங் சராபாவின் ஷஹீதி தினம்; வீராங்கனை ஊதா தேவியின் ஷஹீதி தினம்"),
             ("2018-11-21", "மீலாது உல் நபி"),
             ("2018-11-22", "தேவ தீபாவளி"),
@@ -4960,7 +5116,10 @@ class TestIndia(CommonCountryTests, TestCase):
             ("2018-01-18", "సోనం లోఛార్"),
             ("2018-01-20", "గేంద్ సింగ్ షహీది దినం"),
             ("2018-01-21", "హేము కలానీ షహీది దినం"),
-            ("2018-01-22", "వసంత పంచమి / శ్రీ పంచమి; సత్గురు రామ్ సింగ్ జయంతి; సర్ చోటూ రామ్ జయంతి"),
+            (
+                "2018-01-22",
+                "వసంత పంచమి; వసంత పంచమి / శ్రీ పంచమి; సత్గురు రామ్ సింగ్ జయంతి; సర్ చోటూ రామ్ జయంతి",
+            ),
             ("2018-01-23", "నేతాజీ సుభాష్ చంద్ర బోస్ జయంతి"),
             ("2018-01-24", "కర్పూరి ఠాకూర్ జయంతి"),
             ("2018-01-25", "రాష్ట్ర అవతరణ దినోత్సవం"),
@@ -4978,8 +5137,8 @@ class TestIndia(CommonCountryTests, TestCase):
             ("2018-03-02", "చాప్చర్ కుట్; హోలా మొహల్లా; హోలీ"),
             ("2018-03-08", "అంతర్జాతీయ మహిళా దినోత్సవం"),
             ("2018-03-18", "ఉగాది; గుడి పడ్వా; చెట్టి చంద్; చైత్ర శుక్లాది; మొదటి నవరాత్రి"),
-            ("2018-03-20", "భగవాన్ మీనేశ్ జయంతి; వీరాంగన అవంతిబాయి షహీది దినం"),
-            ("2018-03-21", "నౌరోజ్"),
+            ("2018-03-20", "భగవాన్ మీనేశ్ జయంతి; వీరాంగన అవంతిబాయి షహీది దినం; సర్హుల్"),
+            ("2018-03-21", "నౌరోజ్; సర్హుల్ (ఫుల్ఖోంసి)"),
             ("2018-03-23", "షహీద్-ఎ-ఆజమ్ భగత్ సింగ్, సుఖ్దేవ్ మరియు రాజ్గురు షహీది దినం"),
             ("2018-03-25", "శ్రీరామనవమి"),
             ("2018-03-29", "మహావీర్ జయంతి; మాండీ గురువారం"),
@@ -5003,7 +5162,7 @@ class TestIndia(CommonCountryTests, TestCase):
             ("2018-04-20", "ఆది శంకరాచార్య జయంతి"),
             ("2018-04-21", "గారియా పూజ; సతీ సాధని దినోత్సవం"),
             ("2018-04-23", "ఖోంగ్జోమ్ దినోత్సవం"),
-            ("2018-04-30", "బుద్ధ పూర్ణిమ"),
+            ("2018-04-30", "పండిత్ రఘునాథ్ ముర్ము జయంతి; బుద్ధ పూర్ణిమ"),
             ("2018-05-01", "కార్మికుల దినోత్సవం; మహారాష్ట్ర దినోత్సవం; మే దినోత్సవం"),
             ("2018-05-03", "వీర్ కేసరి చంద్ షహీది దినం"),
             ("2018-05-09", "గురు రవీంద్రనాథ్ జయంతి; రవీంద్రనాథ్ ఠాగూర్ జయంతి"),
@@ -5052,7 +5211,7 @@ class TestIndia(CommonCountryTests, TestCase):
             ("2018-09-14", "వినాయక చవితి (రెండవ రోజు); సంవత్సరి దినం"),
             ("2018-09-17", "విశ్వకర్మ పూజ"),
             ("2018-09-20", "కర్మ పూజ; డోల్ గ్యారస్"),
-            ("2018-09-21", "మొహర్రం; శ్రీ నారాయణ గురు వర్ధంతి"),
+            ("2018-09-21", "కర్మ పూజ (ఫుల్ఖోంసి); మొహర్రం; శ్రీ నారాయణ గురు వర్ధంతి"),
             ("2018-09-23", "మహారాజా హరి సింగ్ జయంతి; హర్యానా యుద్ధ వీరుల షహీది దినం"),
             ("2018-09-24", "అనంత చతుర్దశి"),
             ("2018-09-28", "భగత్ సింగ్ జయంతి"),
@@ -5078,7 +5237,8 @@ class TestIndia(CommonCountryTests, TestCase):
             ("2018-11-08", "గుజరాతీ నూతన సంవత్సరం; గోవర్ధన పూజ; దీపావళి (బలి పాడ్యమి); విశ్వకర్మ దినం"),
             ("2018-11-09", "చిత్రగుప్త జయంతి; భాయ్ దూజ్; వాంగాలా పండుగ"),
             ("2018-11-13", "ఛఠ్ పూజ; ప్రతిహార షష్ఠి లేదా సూర్య షష్ఠి (ఛఠ్ పూజ)"),
-            ("2018-11-15", "ఆదివాసీ గౌరవ దినోత్సవం; బిర్సా ముండా జయంతి"),
+            ("2018-11-14", "ఛఠ్ పూజ (ఉదయ అర్ఘ్యం)"),
+            ("2018-11-15", "ఆదివాసీ గౌరవ దినోత్సవం; బిర్సా ముండా జయంతి; రాష్ట్ర అవతరణ దినోత్సవం"),
             ("2018-11-16", "కర్తార్ సింగ్ సరాభా షహీది దినం; వీరాంగన ఊదా దేవి షహీది దినం"),
             ("2018-11-21", "మిలాద్-ఉన్-నబీ"),
             ("2018-11-22", "దేవ దీపావళి"),
@@ -5130,7 +5290,8 @@ class TestIndia(CommonCountryTests, TestCase):
             ("2018-01-21", "ہیمو کالانی کا یوم شہادت"),
             (
                 "2018-01-22",
-                "بسنت پنچمی / شری پنچمی; ستگرو رام سنگھ کی جینتی; سر چھوٹو رام کی جینتی",
+                "بسنت پنچمی; بسنت پنچمی / شری پنچمی; ستگرو رام سنگھ کی جینتی; "
+                "سر چھوٹو رام کی جینتی",
             ),
             ("2018-01-23", "نیتا جی سبھاش چندر بوس کی جینتی"),
             ("2018-01-24", "کرپوری ٹھاکر کی جینتی"),
@@ -5149,8 +5310,8 @@ class TestIndia(CommonCountryTests, TestCase):
             ("2018-03-02", "چاپچر کٹ; ہولا محلہ; ہولی"),
             ("2018-03-08", "خواتین کا عالمی دن"),
             ("2018-03-18", "اوگادی; پہلا نوراتری; چیترا شکلادی; چیٹی چاند; گڈی پڑوا"),
-            ("2018-03-20", "بھگوان مینیش کی جینتی; ویرانگنا اونتی بائی کا یوم شہادت"),
-            ("2018-03-21", "نوروز"),
+            ("2018-03-20", "بھگوان مینیش کی جینتی; سرہل; ویرانگنا اونتی بائی کا یوم شہادت"),
+            ("2018-03-21", "سرہل (پھول کھونسی); نوروز"),
             ("2018-03-23", "شہید اعظم بھگت سنگھ، سکھ دیو اور راج گرو کا یوم شہادت"),
             ("2018-03-25", "رام نومی"),
             ("2018-03-29", "مقدس جمعرات; مہاویر جینتی"),
@@ -5180,7 +5341,7 @@ class TestIndia(CommonCountryTests, TestCase):
             ("2018-04-20", "آدی شنکراچاریہ کی جینتی"),
             ("2018-04-21", "گاریا پوجا; یوم ستی سادھنی"),
             ("2018-04-23", "یوم کھونگجوم"),
-            ("2018-04-30", "بدھ پورنیما"),
+            ("2018-04-30", "بدھ پورنیما; پنڈت رگھوناتھ مرمو کی جینتی"),
             ("2018-05-01", "یوم مئی; یوم مزدور; یوم مہاراشٹر"),
             ("2018-05-03", "ویر کیسری چند کا یوم شہادت"),
             ("2018-05-09", "رابندر ناتھ ٹیگور کی جینتی; گرو رابندر ناتھ کی جینتی"),
@@ -5229,7 +5390,7 @@ class TestIndia(CommonCountryTests, TestCase):
             ("2018-09-14", "سمواتسری کا دن; گنیش چتورتھی (دوسرا دن)"),
             ("2018-09-17", "وشوکرما پوجا"),
             ("2018-09-20", "ڈول گیارس; کرما پوجا"),
-            ("2018-09-21", "شری نارائن گرو کی برسی; محرم"),
+            ("2018-09-21", "شری نارائن گرو کی برسی; محرم; کرما پوجا (پھول کھونسی)"),
             ("2018-09-23", "مہاراجہ ہری سنگھ کی جینتی; ہریانہ کے جنگی ہیروز کا یوم شہادت"),
             ("2018-09-24", "اننت چتردشی"),
             ("2018-09-28", "بھگت سنگھ کی جینتی"),
@@ -5259,7 +5420,8 @@ class TestIndia(CommonCountryTests, TestCase):
             ("2018-11-08", "دیوالی (بلی پرتیپدا); وکرم سموت نیا سال; گووردھن پوجا; یوم وشوکرما"),
             ("2018-11-09", "بھائی دوج; وانگالا تہوار; چترگپت کی جینتی"),
             ("2018-11-13", "پرتیہار ششٹھی یا سوریہ ششٹھی (چھٹھ پوجا); چھٹھ پوجا"),
-            ("2018-11-15", "برسا منڈا کی جینتی; یوم جن جاتیہ گورو"),
+            ("2018-11-14", "چھٹھ پوجا (صبح کا ارگھ)"),
+            ("2018-11-15", "برسا منڈا کی جینتی; یوم تاسیس ریاست; یوم جن جاتیہ گورو"),
             ("2018-11-16", "ویرانگنا اودا دیوی کا یوم شہادت; کرتار سنگھ سرابھا کا یوم شہادت"),
             ("2018-11-21", "عید میلاد النبی"),
             ("2018-11-22", "دیو دیوالی"),

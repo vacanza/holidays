@@ -652,9 +652,29 @@ msgstr "மகா நவமி"
 msgid "Nauroz"
 msgstr "நவ்ரோஸ்"
 
+#. Sarhul.
+msgid "Sarhul"
+msgstr "சர்ஹுல்"
+
+#. Pandit Raghunath Murmu's Birthday.
+msgid "Pandit Raghunath Murmu's Jayanti"
+msgstr "பண்டித் ரகுநாத் முர்மு ஜெயந்தி"
+
 #. Karma Puja.
 msgid "Karma Puja"
 msgstr "கர்மா பூஜை"
+
+#. Chhath Puja (Morning Arghya).
+msgid "Chhath Puja (Morning Arghya)"
+msgstr "சத் பூஜை (காலை அர்க்கியம்)"
+
+#. Sohrai.
+msgid "Sohrai"
+msgstr "சோஹ்ராய்"
+
+#. Sohrai (Khuntav).
+msgid "Sohrai (Khuntav)"
+msgstr "சோஹ்ராய் (குண்டாவ்)"
 
 #. Labor Day.
 msgid "Majdoor Diwas"
@@ -663,6 +683,30 @@ msgstr "தொழிலாளர் தினம்"
 #. Hul Diwas.
 msgid "Hul Diwas"
 msgstr "ஹுள் தினம்"
+
+#. Birsa Munda's Birthday.
+msgid "Birsa Munda's Jayanti"
+msgstr "பிர்சா முண்டா ஜெயந்தி"
+
+#. Basant Panchami.
+msgid "Basant Panchami"
+msgstr "வசந்த பஞ்சமி"
+
+#. Sarhul (Phulkhonsi).
+msgid "Sarhul (Phulkhonsi)"
+msgstr "சர்ஹுல் (புல்கோன்சி)"
+
+#. Karma Puja (Phulkhonsi).
+msgid "Karma Puja (Phulkhonsi)"
+msgstr "கர்மா பூஜை (புல்கோன்சி)"
+
+#. Sharad Navratri.
+msgid "Sharad Navratri"
+msgstr "சாரத நவராத்திரி"
+
+#. Chitragupt's Birthday.
+msgid "Chitragupt's Jayanti"
+msgstr "சித்ரகுப்தர் ஜெயந்தி"
 
 #. Karnataka Rajyotsava.
 msgid "Karnataka Rajyotsava"
@@ -948,10 +992,6 @@ msgstr "நிர்ஜலா ஏகாதசி"
 msgid "Khejarli's Shaheedi Diwas"
 msgstr "கேஜர்லி ஷஹீதி தினம்"
 
-#. Sharad Navratri.
-msgid "Sharad Navratri"
-msgstr "சாரத நவராத்திரி"
-
 #. Gadge Maharaj's Birthday.
 msgid "Gadge Maharaj's Jayanti"
 msgstr "காட்கே மகாராஜ் ஜெயந்தி"
@@ -1044,10 +1084,6 @@ msgstr "ஈஸ்டர் திங்கட்கிழமை"
 msgid "Veer Kesari Chand's Shaheedi Diwas"
 msgstr "வீர கேசரி சந்தின் ஷஹீதி தினம்"
 
-#. Chitragupt's Birthday.
-msgid "Chitragupt's Jayanti"
-msgstr "சித்ரகுப்தர் ஜெயந்தி"
-
 #. Maharishi Kashyap and Maharaj Nishad Raj's Graha Birthday.
 msgid "Maharshi Kashyap and Maharaj Nishad Raj's Graha Jayanti"
 msgstr "மகரிஷி கஷ்யப் மற்றும் மகாராஜ் நிஷாத் ராஜ் கிரக ஜெயந்தி"
@@ -1076,17 +1112,9 @@ msgstr "சுவாமி விவேகானந்தர் ஜெயந்�
 msgid "Rabindranath Tagore's Jayanti"
 msgstr "ரவீந்திரநாத் தாகூர் ஜெயந்தி"
 
-#. Birsa Munda's Birthday.
-msgid "Birsa Munda's Jayanti"
-msgstr "பிர்சா முண்டா ஜெயந்தி"
-
 #. Kali Puja.
 msgid "Kali Puja"
 msgstr "காளி பூஜை"
-
-#. Basant Panchami.
-msgid "Basant Panchami"
-msgstr "வசந்த பஞ்சமி"
 
 #. Shri Panchami.
 msgid "Shri Panchami"

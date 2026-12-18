@@ -653,9 +653,29 @@ msgstr "महानवमी"
 msgid "Nauroz"
 msgstr "नौरोज़"
 
+#. Sarhul.
+msgid "Sarhul"
+msgstr "सरहुल"
+
+#. Pandit Raghunath Murmu's Birthday.
+msgid "Pandit Raghunath Murmu's Jayanti"
+msgstr "पंडित रघुनाथ मुर्मू जयंती"
+
 #. Karma Puja.
 msgid "Karma Puja"
 msgstr "करमा पूजा"
+
+#. Chhath Puja (Morning Arghya).
+msgid "Chhath Puja (Morning Arghya)"
+msgstr "छठ पूजा (प्रातः अर्घ्य)"
+
+#. Sohrai.
+msgid "Sohrai"
+msgstr "सोहराय"
+
+#. Sohrai (Khuntav).
+msgid "Sohrai (Khuntav)"
+msgstr "सोहराय (खुन्टाव)"
 
 #. Labor Day.
 msgid "Majdoor Diwas"
@@ -664,6 +684,30 @@ msgstr "मजदूर दिवस"
 #. Hul Diwas.
 msgid "Hul Diwas"
 msgstr "हुल दिवस"
+
+#. Birsa Munda's Birthday.
+msgid "Birsa Munda's Jayanti"
+msgstr "बिरसा मुंडा जयंती"
+
+#. Basant Panchami.
+msgid "Basant Panchami"
+msgstr "बसंत पंचमी"
+
+#. Sarhul (Phulkhonsi).
+msgid "Sarhul (Phulkhonsi)"
+msgstr "सरहुल (फुलखोंसी)"
+
+#. Karma Puja (Phulkhonsi).
+msgid "Karma Puja (Phulkhonsi)"
+msgstr "करमा पूजा (फुलखोंसी)"
+
+#. Sharad Navratri.
+msgid "Sharad Navratri"
+msgstr "शारदीय नवरात्रि"
+
+#. Chitragupt's Birthday.
+msgid "Chitragupt's Jayanti"
+msgstr "चित्रगुप्त जयंती"
 
 #. Karnataka Rajyotsava.
 msgid "Karnataka Rajyotsava"
@@ -949,10 +993,6 @@ msgstr "निर्जला एकादशी"
 msgid "Khejarli's Shaheedi Diwas"
 msgstr "खेजड़ली शहीदी दिवस"
 
-#. Sharad Navratri.
-msgid "Sharad Navratri"
-msgstr "शारदीय नवरात्रि"
-
 #. Gadge Maharaj's Birthday.
 msgid "Gadge Maharaj's Jayanti"
 msgstr "गाडगे महाराज जयंती"
@@ -1045,10 +1085,6 @@ msgstr "ईस्टर सोमवार"
 msgid "Veer Kesari Chand's Shaheedi Diwas"
 msgstr "वीर केसरी चंद शहीदी दिवस"
 
-#. Chitragupt's Birthday.
-msgid "Chitragupt's Jayanti"
-msgstr "चित्रगुप्त जयंती"
-
 #. Maharishi Kashyap and Maharaj Nishad Raj's Graha Birthday.
 msgid "Maharshi Kashyap and Maharaj Nishad Raj's Graha Jayanti"
 msgstr "महर्षि कश्यप और महाराज निषाद राज गुह जयंती"
@@ -1077,17 +1113,9 @@ msgstr "स्वामी विवेकानंद जयंती"
 msgid "Rabindranath Tagore's Jayanti"
 msgstr "रवींद्रनाथ टैगोर जयंती"
 
-#. Birsa Munda's Birthday.
-msgid "Birsa Munda's Jayanti"
-msgstr "बिरसा मुंडा जयंती"
-
 #. Kali Puja.
 msgid "Kali Puja"
 msgstr "काली पूजा"
-
-#. Basant Panchami.
-msgid "Basant Panchami"
-msgstr "बसंत पंचमी"
 
 #. Shri Panchami.
 msgid "Shri Panchami"
