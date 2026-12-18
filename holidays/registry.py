@@ -287,6 +287,7 @@ COUNTRIES: RegistryDict = {
 }
 
 FINANCIAL: RegistryDict = {
+    "abu_dhabi_securities_exchange": ("AbuDhabiSecuritiesExchange", "XADS", "ADX"),
     "australian_securities_exchange": ("AustralianSecuritiesExchange", "XASX", "ASX"),
     "bolsa_de_valores_de_colombia": ("BolsaDeValoresDeColombia", "XBOG", "BVC"),
     "bolsa_mexicana_de_valores": ("BolsaMexicanaDeValores", "XMEX", "BMV"),
