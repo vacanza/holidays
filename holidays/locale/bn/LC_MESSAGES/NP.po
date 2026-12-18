@@ -126,7 +126,7 @@ msgstr "মহা অষ্টমী"
 
 #. Maha Navami.
 msgid "महा नवमी"
-msgstr "মহা নবমী"
+msgstr "মহানবমী"
 
 #. Bijaya Dashami.
 msgid "विजया दशमी"
