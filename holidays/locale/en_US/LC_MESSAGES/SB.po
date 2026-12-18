@@ -1,0 +1,113 @@
+#  holidays
+#  --------
+#  A fast, efficient Python library for generating country, province and state
+#  specific sets of holidays on the fly. It aims to make determining whether a
+#  specific date is a holiday as fast and flexible as possible.
+#
+#  Authors: Vacanza Team and individual contributors (see CONTRIBUTORS file)
+#           dr-prodigy <dr.prodigy.github@gmail.com> (c) 2017-2023
+#           ryanss <ryanssdev@icloud.com> (c) 2014-2017
+#  Website: https://github.com/vacanza/holidays
+#  License: MIT (see LICENSE file)
+#
+# Solomon Islands holidays en_US localization.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Holidays 0.111\n"
+"Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
+"POT-Creation-Date: 2026-12-04 17:08+0500\n"
+"PO-Revision-Date: 2026-12-04 17:08+0500\n"
+"Last-Translator: Syed Ahmer Shah <syedahmershahofficial@gmail.com>\n"
+"Language-Team: Holidays Localization Team\n"
+"Language: en_US\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Lingva 5.0.7\n"
+"X-Source-Language: en_SB\n"
+
+#. %s (observed).
+#, c-format
+msgid "%s (observed)"
+msgstr "%s (observed)"
+
+#. New Year's Day.
+msgid "New Year's Day"
+msgstr "New Year's Day"
+
+#. Good Friday.
+msgid "Good Friday"
+msgstr "Good Friday"
+
+#. Holy Saturday.
+msgid "Holy Saturday"
+msgstr "Holy Saturday"
+
+#. Easter Monday.
+msgid "Easter Monday"
+msgstr "Easter Monday"
+
+#. Pentecost Monday.
+msgid "Whit Monday"
+msgstr "Pentecost Monday"
+
+#. King's Birthday.
+msgid "King's Birthday"
+msgstr "King's Birthday"
+
+#. Queen's Birthday.
+msgid "Queen's Birthday"
+msgstr "Queen's Birthday"
+
+#. Independence Day.
+msgid "Independence Day"
+msgstr "Independence Day"
+
+#. Christmas Day.
+msgid "Christmas Day"
+msgstr "Christmas Day"
+
+#. National Day of Thanksgiving.
+msgid "National Day of Thanksgiving"
+msgstr "National Day of Thanksgiving"
+
+#. Central Province Day.
+msgid "Central Province Day"
+msgstr "Central Province Day"
+
+#. Choiseul Province Day.
+msgid "Choiseul Province Day"
+msgstr "Choiseul Province Day"
+
+#. Guadalcanal Province Day.
+msgid "Guadalcanal Province Day"
+msgstr "Guadalcanal Province Day"
+
+#. Isabel Province Day.
+msgid "Isabel Province Day"
+msgstr "Isabel Province Day"
+
+#. Makira-Ulawa Province Day.
+msgid "Makira-Ulawa Province Day"
+msgstr "Makira-Ulawa Province Day"
+
+#. Malaita Province Day.
+msgid "Malaita Province Day"
+msgstr "Malaita Province Day"
+
+#. Rennell and Bellona Province Day.
+msgid "Rennell and Bellona Province Day"
+msgstr "Rennell and Bellona Province Day"
+
+#. Temotu Province Day.
+msgid "Temotu Province Day"
+msgstr "Temotu Province Day"
+
+#. Western Province Day.
+msgid "Western Province Day"
+msgstr "Western Province Day"
+
+#. Public Holiday.
+msgid "Public Holiday"
+msgstr "Public Holiday"

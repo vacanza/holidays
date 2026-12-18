@@ -4,7 +4,8 @@ span.rst-current-version{
 
 td{
 	white-space: normal !important;
-	word-break: break-word !important;
+	word-break: normal !important;
+	overflow-wrap: anywhere !important;
 }
 
 .rst-content .highlight,

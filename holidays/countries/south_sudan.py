@@ -14,6 +14,7 @@ from holidays.calendars import _CustomIslamicHolidays
 from holidays.calendars.gregorian import MAR, APR, MAY, JUN, JUL, AUG
 from holidays.constants import ISLAMIC, PUBLIC
 from holidays.groups import ChristianHolidays, InternationalHolidays, IslamicHolidays
+from holidays.helpers import tr
 from holidays.holiday_base import HolidayBase
 
 
@@ -41,11 +42,13 @@ class SouthSudan(HolidayBase, ChristianHolidays, InternationalHolidays, IslamicH
     """
 
     country = "SS"
+    default_language = "en_SS"
     # %s (estimated).
-    estimated_label = "%s (estimated)"
+    estimated_label = tr("%s (estimated)")
     # South Sudan became independent on 9 July 2011.
     start_year = 2012
     supported_categories = (ISLAMIC, PUBLIC)
+    supported_languages = ("en_SS", "en_US", "ur_PK")
 
     def __init__(self, *args, islamic_show_estimated: bool = True, **kwargs):
         """
@@ -63,58 +66,58 @@ class SouthSudan(HolidayBase, ChristianHolidays, InternationalHolidays, IslamicH
 
     def _populate_public_holidays(self):
         # New Year's Day.
-        self._add_new_years_day("New Year's Day")
+        self._add_new_years_day(tr("New Year's Day"))
 
         # Peace Agreement Day.
-        self._add_holiday_jan_9("Peace Agreement Day")
+        self._add_holiday_jan_9(tr("Peace Agreement Day"))
 
         # Good Friday.
-        self._add_good_friday("Good Friday")
+        self._add_good_friday(tr("Good Friday"))
 
         # Holy Saturday.
-        self._add_holy_saturday("Holy Saturday")
+        self._add_holy_saturday(tr("Holy Saturday"))
 
         # Easter Sunday.
-        self._add_easter_sunday("Easter Sunday")
+        self._add_easter_sunday(tr("Easter Sunday"))
 
         # Easter Monday.
-        self._add_easter_monday("Easter Monday")
+        self._add_easter_monday(tr("Easter Monday"))
 
-        # International Labour Day.
-        self._add_labor_day("International Labour Day")
+        # International Labor Day.
+        self._add_labor_day(tr("International Labour Day"))
 
         # SPLA Day.
-        self._add_holiday_may_16("SPLA Day")
+        self._add_holiday_may_16(tr("SPLA Day"))
 
         # Independence Day.
-        self._add_holiday_jul_9("Independence Day")
+        self._add_holiday_jul_9(tr("Independence Day"))
 
         # Martyrs' Day.
-        self._add_holiday_jul_30("Martyrs' Day")
+        self._add_holiday_jul_30(tr("Martyrs' Day"))
 
         # Christmas Eve.
-        self._add_christmas_eve("Christmas Eve")
+        self._add_christmas_eve(tr("Christmas Eve"))
 
         # Christmas Day.
-        self._add_christmas_day("Christmas Day")
+        self._add_christmas_day(tr("Christmas Day"))
 
         # Second Day of Christmas.
-        self._add_christmas_day_two("Second Day of Christmas")
+        self._add_christmas_day_two(tr("Second Day of Christmas"))
 
         # Eid al-Fitr.
-        self._add_eid_al_fitr_day("Eid al-Fitr")
+        self._add_eid_al_fitr_day(tr("Eid al-Fitr"))
 
         # Eid al-Adha.
-        self._add_eid_al_adha_day("Eid al-Adha")
+        self._add_eid_al_adha_day(tr("Eid al-Adha"))
 
     def _populate_islamic_holidays(self):
         # Eid al-Fitr Holiday.
-        name = "Eid al-Fitr Holiday"
+        name = tr("Eid al-Fitr Holiday")
         self._add_eid_al_fitr_day_two(name)
         self._add_eid_al_fitr_day_three(name)
 
         # Eid al-Adha Holiday.
-        name = "Eid al-Adha Holiday"
+        name = tr("Eid al-Adha Holiday")
         self._add_eid_al_adha_day_two(name)
         self._add_eid_al_adha_day_three(name)
 

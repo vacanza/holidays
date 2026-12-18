@@ -12,6 +12,7 @@
 
 from holidays.calendars.gregorian import JAN, JUL
 from holidays.groups import ChristianHolidays, InternationalHolidays, StaticHolidays
+from holidays.helpers import tr
 from holidays.observed_holiday_base import (
     ObservedHolidayBase,
     MON_TO_NEXT_TUE,
@@ -34,9 +35,12 @@ class Barbados(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, St
     """
 
     country = "BB"
-    observed_label = "%s (observed)"
+    default_language = "en_BB"
+    # %s (observed).
+    observed_label = tr("%s (observed)")
     # Public Holidays Act Cap.352, 1968-12-30
     start_year = 1969
+    supported_languages = ("en_BB", "en_US", "ur_PK")
 
     def __init__(self, *args, **kwargs):
         ChristianHolidays.__init__(self)
@@ -46,45 +50,45 @@ class Barbados(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, St
         super().__init__(*args, **kwargs)
 
     def _populate_public_holidays(self):
-        # New Year's Day
-        self._add_observed(self._add_new_years_day("New Year's Day"))
+        # New Year's Day.
+        self._add_observed(self._add_new_years_day(tr("New Year's Day")))
 
-        # Errol Barrow Day
         if self._year >= 1989:
-            self._add_observed(self._add_holiday_jan_21("Errol Barrow Day"))
+            # Errol Barrow Day.
+            self._add_observed(self._add_holiday_jan_21(tr("Errol Barrow Day")))
 
-        # Good Friday
-        self._add_good_friday("Good Friday")
+        # Good Friday.
+        self._add_good_friday(tr("Good Friday"))
 
-        # Easter Monday
-        self._add_easter_monday("Easter Monday")
+        # Easter Monday.
+        self._add_easter_monday(tr("Easter Monday"))
 
-        # National Heroes Day
         if self._year >= 1998:
-            self._add_observed(self._add_holiday_apr_28("National Heroes Day"))
+            # National Heroes Day.
+            self._add_observed(self._add_holiday_apr_28(tr("National Heroes Day")))
 
-        # May Day
-        self._add_observed(self._add_labor_day("May Day"))
+        # May Day.
+        self._add_observed(self._add_labor_day(tr("May Day")))
 
-        # Whit Monday
-        self._add_pentecost_monday("Whit Monday")
+        # Pentecost Monday.
+        self._add_pentecost_monday(tr("Whit Monday"))
 
-        # Emancipation Day
-        name = "Emancipation Day"
+        # Emancipation Day.
+        name = tr("Emancipation Day")
         # If Aug 1 is Kadooment Day (i.e. Monday), observed on Tuesday.
         self._add_observed(self._add_holiday_aug_1(name), rule=SUN_TO_NEXT_TUE + MON_TO_NEXT_TUE)
 
-        # Kadooment Day
-        self._add_holiday_1st_mon_of_aug("Kadooment Day")
+        # Kadooment Day.
+        self._add_holiday_1st_mon_of_aug(tr("Kadooment Day"))
 
-        # Independence Day
-        self._add_observed(self._add_holiday_nov_30("Independence Day"))
+        # Independence Day.
+        self._add_observed(self._add_holiday_nov_30(tr("Independence Day")))
 
-        # Christmas
-        self._add_observed(self._add_christmas_day("Christmas Day"), rule=SUN_TO_NEXT_TUE)
+        # Christmas Day.
+        self._add_observed(self._add_christmas_day(tr("Christmas Day")), rule=SUN_TO_NEXT_TUE)
 
-        # Boxing Day
-        self._add_observed(self._add_christmas_day_two("Boxing Day"))
+        # Boxing Day.
+        self._add_observed(self._add_christmas_day_two(tr("Boxing Day")))
 
 
 class BB(Barbados):
@@ -96,12 +100,20 @@ class BRB(Barbados):
 
 
 class BarbadosStaticHolidays:
+    """Barbados special holidays.
+
+    References:
+        * [50th Anniversary of CARICOM Holiday](https://web.archive.org/web/20240805050828/https://gisbarbados.gov.bb/blog/one-off-bank-holiday-for-caricoms-50th-anniversary-celebrations/)
+    """
+
+    # Public Holiday.
+    name_public_holiday = tr("Public Holiday")
+
     special_public_holidays = {
         2021: (
-            (JAN, 4, "Public Holiday"),
-            (JAN, 5, "Public Holiday"),
+            (JAN, 4, name_public_holiday),
+            (JAN, 5, name_public_holiday),
         ),
-        # One off 50th Anniversary of CARICOM Holiday.
-        # See https://web.archive.org/web/20240805050828/https://gisbarbados.gov.bb/blog/one-off-bank-holiday-for-caricoms-50th-anniversary-celebrations/
-        2023: (JUL, 31, "50th Anniversary of CARICOM Holiday"),
+        # 50th Anniversary of CARICOM Holiday.
+        2023: (JUL, 31, tr("50th Anniversary of CARICOM Holiday")),
     }

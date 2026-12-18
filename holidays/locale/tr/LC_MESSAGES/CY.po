@@ -14,11 +14,11 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.110\n"
+"Project-Id-Version: Holidays 0.111\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2026-11-28 09:58+0530\n"
-"PO-Revision-Date: 2026-11-28 09:58+0530\n"
-"Last-Translator: Yash Goyal <yg364550@gmail.com>\n"
+"PO-Revision-Date: 2026-11-30 19:00+0200\n"
+"Last-Translator: Hasan Kumbur <hasan.kmbr@gmail.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: tr\n"
 "MIME-Version: 1.0\n"
@@ -45,7 +45,7 @@ msgstr "Yunanistan Bağımsızlık Günü"
 
 #. Cyprus National Day.
 msgid "Εθνική Ημέρα Κύπρου"
-msgstr "Kıbrıs Millî Günü"
+msgstr "Kıbrıs Ulusal Günü"
 
 #. Good Friday.
 msgid "Μεγάλη Παρασκευή"
@@ -85,7 +85,7 @@ msgstr "Noel"
 
 #. Day After Christmas.
 msgid "Επομένη Χριστουγέννων"
-msgstr "Noel'in Ertesi Günü"
+msgstr "Noel'den Sonraki Gün"
 
 #. Easter Tuesday.
 msgid "Τρίτη της Διακαινησίμου"

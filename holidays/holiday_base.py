@@ -22,7 +22,7 @@ from datetime import UTC, date, datetime, timedelta
 from functools import cached_property
 from gettext import gettext, translation
 from pathlib import Path
-from typing import Any, Literal, Union, cast
+from typing import Any, Literal, cast
 
 from dateutil.parser import parse
 
@@ -195,10 +195,16 @@ class HolidayBase(dict[date, str]):
 
         subdivision_aliases = tuple(self.subdivisions_aliases)
         supported_subdivisions = set(
-            self.subdivisions
-            + subdivision_aliases
-            + self._deprecated_subdivisions
-            + (self.parent_entity.subdivisions if self.parent_entity else ())
+            (
+                self.subdivisions + subdivision_aliases + self._deprecated_subdivisions
+                if self.subdivisions
+                else ()
+            )
+            + (
+                self.parent_entity.subdivisions
+                if self.parent_entity and hasattr(self, "parent_entity_subdivision_code")
+                else ()
+            )
         )
 
         # Unsupported subdivisions.
@@ -337,9 +343,7 @@ class HolidayBase(dict[date, str]):
 
         self._initialized = True
 
-    def __add__(
-        self, other: Union[int, "HolidayBase", "HolidaySum"]
-    ) -> "HolidayBase | HolidaySum":
+    def __add__(self, other: "int | HolidayBase | HolidaySum") -> "HolidayBase | HolidaySum":
         """Add another holidays object creating a
         [`HolidaySum`][holidays.holiday_base.HolidaySum] object.
 
@@ -409,7 +413,7 @@ class HolidayBase(dict[date, str]):
             # This part is responsible for _add_holiday_* syntactic sugar support.
             add_holiday_prefix = "_add_holiday_"
             # Raise early if prefix doesn't match to avoid patterns checks.
-            if name[: len(add_holiday_prefix)] != add_holiday_prefix:
+            if not name.startswith(add_holiday_prefix):
                 raise e
 
             tokens = name.split("_")
@@ -513,7 +517,7 @@ class HolidayBase(dict[date, str]):
 
     def __getitem__(self, key: DateLike) -> Any:
         if isinstance(key, slice):
-            if not key.start or not key.stop:
+            if key.start is None or key.stop is None:
                 raise ValueError("Both start and stop must be given.")
 
             start = self.__keytransform__(key.start)
@@ -1107,9 +1111,7 @@ class HolidayBase(dict[date, str]):
         elif lookup == "contains":
             return [dt for dt, name in holiday_name_dates if holiday_name in name]
         elif lookup == "startswith":
-            return [
-                dt for dt, name in holiday_name_dates if holiday_name == name[: len(holiday_name)]
-            ]
+            return [dt for dt, name in holiday_name_dates if name.startswith(holiday_name)]
         elif lookup == "iexact":
             holiday_name_lower = holiday_name.lower()
             return [dt for dt, name in holiday_name_dates if holiday_name_lower == name.lower()]
@@ -1341,12 +1343,41 @@ class HolidayBase(dict[date, str]):
                 holiday_names = [name for name in holiday_names if holiday_name != name]
             else:  # startswith
                 holiday_names = [
-                    name for name in holiday_names if holiday_name != name[: len(holiday_name)]
+                    name for name in holiday_names if not name.startswith(holiday_name)
                 ]
             if holiday_names:
                 self[dt] = HOLIDAY_NAME_DELIMITER.join(holiday_names)
 
         return popped
+
+    def setdefault(  # type: ignore[override]
+        self, key: DateLike, default: str | None = None
+    ) -> str | None:
+        """Return the holiday name for a given date, adding `default` if it's not a holiday.
+
+        The key is normalized (and, with `expand=True`, its year is populated)
+        before the lookup, so the result doesn't depend on whether the year
+        has already been populated.
+
+        Args:
+            key:
+                The date expressed in one of the following types:
+
+                * `datetime.date`
+                * `datetime.datetime`
+                * `float` or `int` (Unix timestamp)
+                * `str` of any format recognized by `dateutil.parser.parse()`
+
+            default:
+                The holiday name to set if the date is not a holiday. If omitted or
+                `None`, nothing is stored, as a `None` holiday name would break
+                other methods (e.g. `get_list()`).
+
+        Returns:
+            The existing holiday name(s) for the date, otherwise `default`.
+        """
+        key = self.__keytransform__(key)
+        return dict.get(self, key) if default is None else dict.setdefault(self, key, default)
 
     def update(  # type: ignore[override]
         self, *args: dict[DateLike, str] | list[DateLike] | DateLike
@@ -1403,9 +1434,7 @@ class HolidaySum(HolidayBase):
     years: set[int]
     """The years calculated."""
 
-    def __init__(
-        self, h1: Union[HolidayBase, "HolidaySum"], h2: Union[HolidayBase, "HolidaySum"]
-    ) -> None:
+    def __init__(self, h1: "HolidayBase | HolidaySum", h2: "HolidayBase | HolidaySum") -> None:
         """
         Args:
             h1:

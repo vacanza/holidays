@@ -32,7 +32,7 @@ class FaroeIslands(HolidayBase, ChristianHolidays, InternationalHolidays):
     # Denmark granted home rule to the Faroe Islands on 30 March 1948.
     start_year = 1949
     supported_categories = (HALF_DAY, PUBLIC)
-    supported_languages = ("da", "en_US", "fo", "is", "no", "sv")
+    supported_languages = ("da", "en_US", "fo", "is", "no", "sv", "uk")
 
     def __init__(self, *args, **kwargs):
         ChristianHolidays.__init__(self)

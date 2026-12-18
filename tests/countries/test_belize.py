@@ -239,3 +239,40 @@ class TestBelize(CommonCountryTests, TestCase):
             ("2022-12-25", "Christmas Day"),
             ("2022-12-26", "Boxing Day"),
         )
+
+    def test_l10n_default(self):
+        self.assertLocalizedHolidays(
+            ("2022-01-01", "New Year's Day"),
+            ("2022-01-15", "George Price Day"),
+            ("2022-03-07", "National Heroes and Benefactors Day (observed)"),
+            ("2022-04-15", "Good Friday"),
+            ("2022-04-16", "Holy Saturday"),
+            ("2022-04-18", "Easter Monday"),
+            ("2022-05-02", "Labour Day (observed)"),
+            ("2022-08-01", "Emancipation Day"),
+            ("2022-09-10", "Saint George's Caye Day"),
+            ("2022-09-21", "Independence Day"),
+            ("2022-10-10", "Indigenous Peoples' Resistance Day (observed)"),
+            ("2022-11-19", "Garifuna Settlement Day"),
+            ("2022-12-25", "Christmas Day"),
+            ("2022-12-26", "Boxing Day"),
+        )
+
+    def test_l10n_en_us(self):
+        self.assertLocalizedHolidays(
+            "en_US",
+            ("2022-01-01", "New Year's Day"),
+            ("2022-01-15", "George Price Day"),
+            ("2022-03-07", "National Heroes and Benefactors Day (observed)"),
+            ("2022-04-15", "Good Friday"),
+            ("2022-04-16", "Holy Saturday"),
+            ("2022-04-18", "Easter Monday"),
+            ("2022-05-02", "Labor Day (observed)"),
+            ("2022-08-01", "Emancipation Day"),
+            ("2022-09-10", "Saint George's Caye Day"),
+            ("2022-09-21", "Independence Day"),
+            ("2022-10-10", "Indigenous Peoples' Resistance Day (observed)"),
+            ("2022-11-19", "Garifuna Settlement Day"),
+            ("2022-12-25", "Christmas Day"),
+            ("2022-12-26", "Boxing Day"),
+        )
