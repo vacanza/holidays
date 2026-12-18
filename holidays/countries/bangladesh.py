@@ -192,11 +192,12 @@ class BangladeshHinduHolidays(_CustomHinduHolidays):
     }
 
     # Official BB circulars (2005-2024) and MoPA notifications (2020, 2025-2027).
-    # 2015 was amended from Oct 23 to Oct 22 via DOS Circular Letter No. 16/2015.
     DUSSEHRA_DATES = {
         2005: (OCT, 13),
         2013: (OCT, 14),
         2014: (OCT, 4),
+        # Amended from Oct 23 to Oct 22 via DOS Circular Letter No. 16/2015.
+        2015: (OCT, 22),
         2020: (OCT, 26),
         2024: (OCT, 13),
         2026: (OCT, 21),
