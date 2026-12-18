@@ -258,10 +258,16 @@ class HolidayBase(dict[date, str]):
 
             subdivision_aliases = tuple(self.subdivisions_aliases)
             supported_subdivisions = set(
-                self.subdivisions
-                + subdivision_aliases
-                + self._deprecated_subdivisions
-                + (self.parent_entity.subdivisions if self.parent_entity else ())
+                (
+                    self.subdivisions + subdivision_aliases + self._deprecated_subdivisions
+                    if self.subdivisions
+                    else ()
+                )
+                + (
+                    self.parent_entity.subdivisions
+                    if self.parent_entity and hasattr(self, "parent_entity_subdivision_code")
+                    else ()
+                )
             )
 
             # Unsupported subdivisions.

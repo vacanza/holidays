@@ -1,0 +1,135 @@
+#  holidays
+#  --------
+#  A fast, efficient Python library for generating country, province and state
+#  specific sets of holidays on the fly. It aims to make determining whether a
+#  specific date is a holiday as fast and flexible as possible.
+#
+#  Authors: Vacanza Team and individual contributors (see CONTRIBUTORS file)
+#           dr-prodigy <dr.prodigy.github@gmail.com> (c) 2017-2023
+#           ryanss <ryanssdev@icloud.com> (c) 2014-2017
+#  Website: https://github.com/vacanza/holidays
+#  License: MIT (see LICENSE file)
+#
+# Kyrgyzstan holidays tr localization.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Holidays 0.112\n"
+"Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
+"POT-Creation-Date: 2026-12-13 20:44+0200\n"
+"PO-Revision-Date: 2026-12-13 20:44+0200\n"
+"Last-Translator: Hasan Kumbur <hasan.kmbr@gmail.com>\n"
+"Language-Team: Holidays Localization Team\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Source-Language: ky\n"
+
+#. %s (estimated).
+#, c-format
+msgid "%s (болжолдуу)"
+msgstr "%s (tahmini)"
+
+#. %s (observed).
+#, c-format
+msgid "%s (көрүлгөн күнү)"
+msgstr "%s (ertelenen tatil günü)"
+
+#. %s (observed, estimated).
+#, c-format
+msgid "%s (көрүлгөн күнү, болжолдуу)"
+msgstr "%s (ertelenen tatil günü, tahmini)"
+
+#. New Year's Day.
+msgid "Жаңы жыл"
+msgstr "Yılbaşı"
+
+#. New Year Holidays.
+msgid "Жаңы жылдык каникулдар"
+msgstr "Yılbaşı Tatilleri"
+
+#. Christmas Day.
+msgid "Ыйса Пайгамбардын туулган күнү"
+msgstr "Noel"
+
+#. Fatherland Defender's Day.
+msgid "Ата-Журтту коргоонун күнү"
+msgstr "Vatanı Savunma Günü"
+
+#. International Women's Day.
+msgid "Аялдардын эл аралык күнү"
+msgstr "Uluslararası Kadınlar Günü"
+
+#. Women's Day.
+msgid "Аялдар күнү"
+msgstr "Kadınlar Günü"
+
+#. Nooruz Holiday.
+msgid "Элдик Нооруз майрамы"
+msgstr "Nevruz Bayramı"
+
+#. Day of the People's Revolution.
+msgid "Элдик революция күнү"
+msgstr "Halk Devrimi Günü"
+
+#. Day of the People's April Revolution.
+msgid "Элдик Апрель революциясы күнү"
+msgstr "Halk Nisan Devrimi Günü"
+
+#. Labor Day.
+msgid "Эмгек майрамы"
+msgstr "Emek Bayramı"
+
+#. International Workers' Solidarity Day.
+msgid "Эмгекчилердин эл аралык тилектештик күнү"
+msgstr "Uluslararası Emekçilerin Dayanışma Günü"
+
+#. Constitution Day.
+msgid "Кыргыз Республикасынын Конституция күнү"
+msgstr "Kırgız Cumhuriyeti Anayasa Günü"
+
+#. May Holidays.
+msgid "Май каникулдары"
+msgstr "Mayıs Tatilleri"
+
+#. Victory Day.
+msgid "Жеңиш күнү"
+msgstr "Zafer Günü"
+
+#. Independence Day.
+msgid "Кыргыз Республикасынын Көз карандысыздыгынын күнү"
+msgstr "Kırgız Cumhuriyeti Bağımsızlık Günü"
+
+#. Days of History and Commemoration of Ancestors.
+msgid "Тарых жана ата-бабаларды эскерүү күндөрү"
+msgstr "Tarih ve Ataları Anma Günleri"
+
+#. Day of the Great October Socialist Revolution.
+msgid "Улуу Октябрь социалисттик революциясынын күнү"
+msgstr "Büyük Ekim Sosyalist Devrimi Günü"
+
+#. Eid al-Fitr.
+msgid "Орозо айт"
+msgstr "Ramazan Bayramı"
+
+#. Eid al-Adha.
+msgid "Курман айт"
+msgstr "Kurban Bayramı"
+
+#. Fatherland Defender's Day.
+msgid "Мекенди коргоочулардын күнү"
+msgstr "Vatan Savunucuları Günü"
+
+#. Substituted date format.
+msgid "%d.%m.%Y"
+msgstr "%d.%m.%Y"
+
+#. Day off (substituted from %s).
+#, c-format
+msgid "Эс алуу күнү (%s күнүнөн которулган)"
+msgstr "Tatil günü (%s tarihinden kaydırıldı)"
+
+#. Additional public holiday.
+msgid "Кошумча эс алуу күнү"
+msgstr "Ek tatil günü"
