@@ -22,7 +22,7 @@ class Nicaragua(HolidayBase, ChristianHolidays, InternationalHolidays):
         * <https://en.wikipedia.org/wiki/Public_holidays_in_Nicaragua>
         * <https://web.archive.org/web/20241102092432/http://legislacion.asamblea.gob.ni/Normaweb.nsf/($All)/FA251B3C54F5BAEF062571C40055736C?OpenDocument>
         * <https://web.archive.org/web/20250427125556/http://legislacion.asamblea.gob.ni/normaweb.nsf/($All)/3B28EC51ABE2787706258848005ADBB0?OpenDocument>
-        * [Law No. 1272 of Jan 19, 2026](http://legislacion.asamblea.gob.ni/SILEG/Gacetas.nsf/15a7e7ceb5efa9c6062576eb0060b321/4aa0914f0a235df506258d85005e1f35)
+        * [Law No. 1272 of Jan 19, 2026](https://archive.org/details/ley-n.-1272-ley-que-declara-el-18-de-ene-02-de-feb-21-de-feb-y-08-de-nov-feriados-nacionales)
     """
 
     country = "NI"
