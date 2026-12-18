@@ -17,7 +17,7 @@ msgstr ""
 "Project-Id-Version: Holidays 0.112\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2024-03-01 11:00+0700\n"
-"PO-Revision-Date: 2026-12-15 21:02-0500\n"
+"PO-Revision-Date: 2026-12-18 05:23-0500\n"
 "Last-Translator: PPsyrius <ppsyrius@ppsyrius.dev>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: en_SC\n"
@@ -113,12 +113,12 @@ msgstr ""
 msgid "General Election Day"
 msgstr ""
 
-#. Funeral of the Former President France Albert René.
-msgid "Funeral of the Former President France Albert René"
-msgstr ""
-
 #. Abolition of Slavery Day.
 msgid "Abolition of Slavery Day"
+msgstr ""
+
+#. Funeral of the Former President France Albert René.
+msgid "Funeral of the Former President France Albert René"
 msgstr ""
 
 #. 50th Anniversary of Independence.

@@ -155,6 +155,9 @@ class SeychellesStaticHolidays:
     # General Election Day.
     general_election_day = tr("General Election Day")
 
+    # Abolition of Slavery Day.
+    name_abolition_of_slavery_day = tr("Abolition of Slavery Day")
+
     special_public_holidays = {
         2007: (MAY, 12, presidential_election_day),
         2011: (
@@ -180,14 +183,12 @@ class SeychellesStaticHolidays:
             (OCT, 27, bridge_public_holiday),
         ),
         2026: (
-            # Abolition of Slavery Day.
-            (FEB, 1, tr("Abolition of Slavery Day")),
+            (FEB, 1, name_abolition_of_slavery_day),
             # 50th Anniversary of Independence.
             (JUN, 30, tr("50th Anniversary of Independence")),
         ),
     }
 
     special_public_holidays_observed = {
-        # Abolition of Slavery Day.
-        2026: (FEB, 2, tr("Abolition of Slavery Day")),
+        2026: (FEB, 2, name_abolition_of_slavery_day),
     }

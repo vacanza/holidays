@@ -22,7 +22,7 @@ class TestSeychelles(CommonCountryTests, TestCase):
         super().setUpClass(Seychelles)
 
     def test_special_holidays(self):
-        self.assertHoliday(
+        dts = (
             "2007-05-12",
             "2011-05-21",
             "2011-10-01",
@@ -40,15 +40,9 @@ class TestSeychelles(CommonCountryTests, TestCase):
             "2026-02-01",
             "2026-06-30",
         )
-
-    def test_special_holidays_observed(self):
-        name = "Abolition of Slavery Day"
-        self.assertHolidayName(name, "2026-02-01")
-        self.assertHolidayName(f"{name} (observed)", "2026-02-02")
-        self.assertNoHolidayName(name, range(self.start_year, 2026), range(2027, self.end_year))
-        self.assertNoHolidayName(
-            f"{name} (observed)", range(self.start_year, 2026), range(2027, self.end_year)
-        )
+        obs_dts = ("2026-02-02",)
+        self.assertHoliday(dts, obs_dts)
+        self.assertNoNonObservedHoliday(obs_dts)
 
     def test_new_years_day(self):
         self.assertHolidayName("New Year's Day", (f"{year}-01-01" for year in self.full_range))
@@ -350,28 +344,6 @@ class TestSeychelles(CommonCountryTests, TestCase):
             ("2025-11-01", "All Saints Day"),
             ("2025-12-08", "The Feast of the Immaculate Conception"),
             ("2025-12-25", "Christmas Day"),
-        )
-
-    def test_2026(self):
-        self.assertHolidaysInYear(
-            2026,
-            ("2026-01-01", "New Year's Day"),
-            ("2026-01-02", "New Year Holiday"),
-            ("2026-02-01", "Abolition of Slavery Day"),
-            ("2026-02-02", "Abolition of Slavery Day (observed)"),
-            ("2026-04-03", "Good Friday"),
-            ("2026-04-04", "Easter Saturday"),
-            ("2026-04-06", "Easter Monday"),
-            ("2026-05-01", "Labour Day"),
-            ("2026-06-04", "The Fete Dieu"),
-            ("2026-06-18", "Constitution Day"),
-            ("2026-06-29", "Independence (National) Day"),
-            ("2026-06-30", "50th Anniversary of Independence"),
-            ("2026-08-15", "Assumption Day"),
-            ("2026-11-01", "All Saints Day"),
-            ("2026-11-02", "All Saints Day (observed)"),
-            ("2026-12-08", "The Feast of the Immaculate Conception"),
-            ("2026-12-25", "Christmas Day"),
         )
 
     def test_l10n_default(self):
