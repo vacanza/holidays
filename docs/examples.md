@@ -173,6 +173,13 @@ True
 True
 ```
 
+> [!note]
+>
+> If a date string is incomplete, `dateutil.parser.parse()` fills in the missing components
+> from the current local date. For example, `"2024"` is parsed as today's month and day in
+> 2024, and `"December"` as today's day of the month in December of the current year. Use
+> complete dates to get consistent results.
+
 Show the holiday's name:
 
 ```pycon

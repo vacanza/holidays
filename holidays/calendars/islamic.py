@@ -4752,8 +4752,10 @@ class _IslamicLunar:
         treated as confirmed within the specified year ranges without requiring
         explicit entries for every year.
 
-        Since holidays based on the Islamic calendar can fall into the previous
-        Gregorian year, dates from both `year - 1` and `year` are considered.
+        Since a shifted holiday can cross the Gregorian year boundary in either
+        direction (e.g. the day before a January 1 holiday falls on December 31
+        of the previous year), dates from `year - 1`, `year` and `year + 1` are
+        considered.
 
         For unconfirmed dates, a calendar delta may be applied when
         `use_shift` is `True`. This is used by countries where the majority of
@@ -4785,7 +4787,7 @@ class _IslamicLunar:
         estimated_dates = getattr(self, f"{holiday}_DATES", {})
         calendar_delta_days = self.__calendar_delta_days
 
-        for check_year in (year - 1, year):
+        for check_year in (year - 1, year, year + 1):
             is_confirmed_year = check_year in confirmed_dates
             for dt in _normalize_tuple(
                 confirmed_dates.get(check_year, estimated_dates.get(check_year, ()))
