@@ -1238,7 +1238,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Namibia</td>
 <td>NA</td>
 <td></td>
-<td><strong>en_NA</strong>, en_US, uk</td>
+<td><strong>en_NA</strong>, en_US, kn, uk</td>
 <td></td>
 </tr>
 <tr>
