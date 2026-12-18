@@ -146,6 +146,7 @@ LANGUAGES = {
     # --- Base Languages ---
     "am": "Amharic",
     "ar": "Arabic",
+    "as": "Assamese",
     "az": "Azerbaijani",
     "be": "Belarusian",
     "bg": "Bulgarian",

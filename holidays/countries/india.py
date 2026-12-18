@@ -266,6 +266,7 @@ class India(
     }
     supported_categories = (GOVERNMENT, OPTIONAL, OPTIONAL_WOMEN, PUBLIC)
     supported_languages = (
+        "as",
         "bn",
         "en_IN",
         "en_US",
