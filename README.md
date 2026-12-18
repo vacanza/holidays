@@ -1539,7 +1539,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Saudi Arabia</td>
 <td>SA</td>
 <td></td>
-<td><strong>ar</strong>, bn, en_US, hi, ur_PK</td>
+<td><strong>ar</strong>, bn, en_US, hi, ml, ur_PK</td>
 <td></td>
 </tr>
 <tr>
@@ -2231,7 +2231,7 @@ code when available. The following financial markets are available:
 <td>Saudi Exchange</td>
 <td>XSAU</td>
 <td>Saudi Exchange (Tadawul) market holidays</td>
-<td><strong>ar</strong>, bn, en_US, hi, mr, ur_PK</td>
+<td><strong>ar</strong>, bn, en_US, hi, ml, mr, ur_PK</td>
 <td></td>
 </tr>
 <tr>
