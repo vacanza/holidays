@@ -10,7 +10,7 @@
 #  Website: https://github.com/vacanza/holidays
 #  License: MIT (see LICENSE file)
 
-from holidays.calendars.gregorian import MAY
+from holidays.calendars.gregorian import MAY, SEP, OCT
 from holidays.groups import ChristianHolidays, InternationalHolidays, StaticHolidays
 from holidays.helpers import tr
 from holidays.holiday_base import HolidayBase
@@ -90,7 +90,18 @@ class LSO(Lesotho):
 
 
 class LesothoStaticHolidays:
+    """Lesotho special holidays.
+
+    References:
+        * [2022 General Election Day](https://web.archive.org/web/20260610033247/https://www.gov.ls/download/7th-october-2022-is-a-public-holiday-home-affairs/)
+        * [2023 Local Government Election Day](https://web.archive.org/web/20260711020808/https://www.lena.gov.ls/local-govt-day-appointed-public-holiday/)
+    """
+
     special_public_holidays = {
         # Africa Day.
         2002: (MAY, 25, tr("Africa Day")),
+        # General Election Day.
+        2022: (OCT, 7, tr("General Election Day")),
+        # Local Government Election Day.
+        2023: (SEP, 29, tr("Local Government Election Day")),
     }
