@@ -10,13 +10,13 @@
 #  Website: https://github.com/vacanza/holidays
 #  License: MIT (see LICENSE file)
 
+from datetime import date
 
-from holidays.calendars.gregorian import JAN, APR, SEP
+from holidays.calendars.gregorian import JAN, APR, DEC
 from holidays.constants import HALF_DAY, PUBLIC, RESTRICTED_SETTLEMENT
-from holidays.groups import ChristianHolidays, InternationalHolidays, StaticHolidays
+from holidays.countries.australia import Australia
 from holidays.helpers import tr
 from holidays.observed_holiday_base import (
-    ObservedHolidayBase,
     SAT_SUN_TO_NONE,
     SAT_SUN_TO_NEXT_MON,
     SAT_SUN_TO_NEXT_MON_TUE,
@@ -24,9 +24,7 @@ from holidays.observed_holiday_base import (
 )
 
 
-class AustralianSecuritiesExchange(
-    ObservedHolidayBase, ChristianHolidays, InternationalHolidays, StaticHolidays
-):
+class AustralianSecuritiesExchange(Australia):
     """Australian Securities Exchange (ASX) holidays.
 
     Restricted settlement holidays:
@@ -64,53 +62,39 @@ class AustralianSecuritiesExchange(
         * [2026](https://web.archive.org/web/20260421234335/https://www.asx.com.au/markets/market-resources/trading-hours-calendar/cash-market-trading-hours/trading-calendar)
     """
 
+    country = None  # type: ignore[assignment]
     market = "XASX"
-    default_language = "en_AU"
-    supported_languages = ("en_AU", "en_US", "th", "uk")
-    supported_categories = (HALF_DAY, PUBLIC, RESTRICTED_SETTLEMENT)
+    parent_entity = Australia
+    subdivisions = ()  # type: ignore[assignment]
+    subdivisions_aliases = {}  # type: ignore[assignment]
+    supported_categories = (HALF_DAY, PUBLIC, RESTRICTED_SETTLEMENT)  # type: ignore[assignment]
     start_year = 2000
 
     def __init__(self, *args, **kwargs):
-        ChristianHolidays.__init__(self)
-        InternationalHolidays.__init__(self)
-        StaticHolidays.__init__(self, AustralianSecuritiesExchangeStaticHolidays)
-        super().__init__(*args, **kwargs)
+        super().__init__(
+            *args, static_holidays_classes=(AustralianSecuritiesExchangeStaticHolidays,), **kwargs
+        )
 
     def _populate_public_holidays(self):
+        super()._populate_public_holidays()
+
         # New Year's Day.
-        self._move_holiday(self._add_new_years_day(tr("New Year's Day")), rule=SAT_SUN_TO_NEXT_MON)
+        self._move_holiday(date(self._year, JAN, 1), rule=SAT_SUN_TO_NEXT_MON)
 
         # Australia Day.
-        self._move_holiday(self._add_holiday_jan_26(tr("Australia Day")), rule=SAT_SUN_TO_NEXT_MON)
-
-        # Good Friday.
-        self._add_good_friday(tr("Good Friday"))
-
-        # Easter Monday.
-        self._add_easter_monday(tr("Easter Monday"))
+        self._move_holiday(date(self._year, JAN, 26), rule=SAT_SUN_TO_NEXT_MON)
 
         # ANZAC Day.
-        self._move_holiday(self._add_anzac_day(tr("ANZAC Day")), rule=SAT_SUN_TO_NONE)
+        self._move_holiday(date(self._year, APR, 25), rule=SAT_SUN_TO_NONE)
 
-        self._add_holiday_2nd_mon_of_jun(
-            # King's Birthday.
-            tr("King's Birthday")
-            if self._year >= 2023
-            # Queen's Birthday.
-            else tr("Queen's Birthday")
-        )
+        # Sovereign's Birthday.
+        self._add_holiday_2nd_mon_of_jun(self.sovereign_birthday)
 
-        self._move_holiday(
-            # Christmas Day.
-            self._add_christmas_day(tr("Christmas Day")),
-            rule=SAT_SUN_TO_NEXT_MON_TUE,
-        )
+        # Christmas Day.
+        self._move_holiday(date(self._year, DEC, 25), rule=SAT_SUN_TO_NEXT_MON_TUE)
 
-        self._move_holiday(
-            # Boxing Day.
-            self._add_christmas_day_two(tr("Boxing Day")),
-            rule=SAT_SUN_TO_NEXT_MON_TUE,
-        )
+        # Boxing Day.
+        self._move_holiday(date(self._year, DEC, 26), rule=SAT_SUN_TO_NEXT_MON_TUE)
 
     def _populate_half_day_holidays(self):
         # %s (markets close early).
@@ -120,6 +104,7 @@ class AustralianSecuritiesExchange(
             # Easter Thursday.
             self._add_holy_thursday(self._format_holiday_name(pause_label, tr("Easter Thursday")))
 
+        rule = SAT_SUN_TO_NONE if self._year >= 2022 else SAT_SUN_TO_PREV_FRI
         self._move_holiday_forced(
             self._add_christmas_eve(
                 self._format_holiday_name(
@@ -128,7 +113,7 @@ class AustralianSecuritiesExchange(
                     tr("Last Business Day before Christmas Day"),
                 )
             ),
-            rule=SAT_SUN_TO_NONE if self._year >= 2022 else SAT_SUN_TO_PREV_FRI,
+            rule=rule,
         )
 
         self._move_holiday_forced(
@@ -136,7 +121,7 @@ class AustralianSecuritiesExchange(
                 # Last Business Day of the Year.
                 self._format_holiday_name(pause_label, tr("Last Business Day of the Year"))
             ),
-            rule=SAT_SUN_TO_NONE if self._year >= 2022 else SAT_SUN_TO_PREV_FRI,
+            rule=rule,
         )
 
     def _populate_restricted_settlement_holidays(self):
@@ -189,8 +174,6 @@ class AustralianSecuritiesExchangeStaticHolidays:
         2010: (APR, 26, name_anzac_day),
         # Easter Tuesday / Public Holiday.
         2011: (APR, 26, tr("Easter Tuesday / Public Holiday")),
-        # National Day of Mourning for Queen Elizabeth II.
-        2022: (SEP, 22, tr("National Day of Mourning for Queen Elizabeth II")),
     }
 
     special_half_day_holidays = {

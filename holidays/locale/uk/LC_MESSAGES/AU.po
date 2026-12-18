@@ -1,0 +1,199 @@
+#  holidays
+#  --------
+#  A fast, efficient Python library for generating country, province and state
+#  specific sets of holidays on the fly. It aims to make determining whether a
+#  specific date is a holiday as fast and flexible as possible.
+#
+#  Authors: Vacanza Team and individual contributors (see CONTRIBUTORS file)
+#           dr-prodigy <dr.prodigy.github@gmail.com> (c) 2017-2023
+#           ryanss <ryanssdev@icloud.com> (c) 2014-2017
+#  Website: https://github.com/vacanza/holidays
+#  License: MIT (see LICENSE file)
+#
+# Australia holidays uk localization.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Holidays 0.111\n"
+"Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
+"POT-Creation-Date: 2024-09-05 12:21+0700\n"
+"PO-Revision-Date: 2026-12-15 01:36+0800\n"
+"Last-Translator: PPsyrius <ppsyrius@ppsyrius.dev>\n"
+"Language-Team: Holidays Localization Team\n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Lingva 5.0.7\n"
+"X-Source-Language: en_AU\n"
+
+#. %s (observed).
+#, c-format
+msgid "%s (observed)"
+msgstr "%s (вихідний)"
+
+#. %s (from 6pm).
+#, c-format
+msgid "%s (from 6pm)"
+msgstr "%s (з 18:00)"
+
+#. %s (from 7pm).
+#, c-format
+msgid "%s (from 7pm)"
+msgstr "%s (з 19:00)"
+
+#. King's Birthday.
+msgid "King's Birthday"
+msgstr "День народження короля"
+
+#. Queen's Birthday.
+msgid "Queen's Birthday"
+msgstr "День народження королеви"
+
+#. Australia Day.
+msgid "Australia Day"
+msgstr "День Австралії"
+
+#. Anniversary Day.
+msgid "Anniversary Day"
+msgstr "Річниця заснування колонії"
+
+#. Term 1 school holidays.
+msgid "Term 1 school holidays"
+msgstr "Канікули після 1-ї чверті"
+
+#. Term 2 school holidays.
+msgid "Term 2 school holidays"
+msgstr "Канікули після 2-ї чверті"
+
+#. Term 3 school holidays.
+msgid "Term 3 school holidays"
+msgstr "Канікули після 3-ї чверті"
+
+#. Summer school holidays.
+msgid "Summer school holidays"
+msgstr "Літні канікули"
+
+#. Good Friday.
+msgid "Good Friday"
+msgstr "Страсна пʼятниця"
+
+#. Easter Monday.
+msgid "Easter Monday"
+msgstr "Великодній понеділок"
+
+#. New Year's Day.
+msgid "New Year's Day"
+msgstr "Новий рік"
+
+#. ANZAC Day.
+msgid "ANZAC Day"
+msgstr "День АНЗАК"
+
+#. Christmas Day.
+msgid "Christmas Day"
+msgstr "Різдво Христове"
+
+#. Boxing Day.
+msgid "Boxing Day"
+msgstr "День подарунків"
+
+#. Canberra Day.
+msgid "Canberra Day"
+msgstr "День Канберри"
+
+#. Easter Saturday.
+msgid "Easter Saturday"
+msgstr "Велика субота"
+
+#. Easter Sunday.
+msgid "Easter Sunday"
+msgstr "Великдень"
+
+#. Reconciliation Day.
+msgid "Reconciliation Day"
+msgstr "День примирення"
+
+#. Family & Community Day.
+msgid "Family & Community Day"
+msgstr "День родини та громади"
+
+#. Labor Day.
+msgid "Labour Day"
+msgstr "День праці"
+
+#. Eight Hours Day.
+msgid "Eight Hours Day"
+msgstr "День восьмигодинного робочого дня"
+
+#. Bank Holiday.
+msgid "Bank Holiday"
+msgstr "Банківський вихідний"
+
+#. May Day.
+msgid "May Day"
+msgstr "День праці"
+
+#. Picnic Day.
+msgid "Picnic Day"
+msgstr "День пікніка"
+
+#. Christmas Eve.
+msgid "Christmas Eve"
+msgstr "Святий вечір"
+
+#. New Year's Eve.
+msgid "New Year's Eve"
+msgstr "Переддень Нового року"
+
+#. The Royal Queensland Show.
+msgid "The Royal Queensland Show"
+msgstr "Королівська виставка Квінсленду"
+
+#. Adelaide Cup Day.
+msgid "Adelaide Cup Day"
+msgstr "День Кубка Аделаїди"
+
+#. Proclamation Day.
+msgid "Proclamation Day"
+msgstr "День проголошення"
+
+#. Easter Tuesday.
+msgid "Easter Tuesday"
+msgstr "Великодній вівторок"
+
+#. Friday before the AFL Grand Final.
+msgid "Friday before the AFL Grand Final"
+msgstr "Пʼятниця перед фіналом AFL"
+
+#. Melbourne Cup Day.
+msgid "Melbourne Cup Day"
+msgstr "День Кубка Мельбурна"
+
+#. Western Australia Day.
+msgid "Western Australia Day"
+msgstr "День Західної Австралії"
+
+#. Foundation Day.
+msgid "Foundation Day"
+msgstr "День заснування"
+
+#. Special Public Holiday.
+msgid "Special Public Holiday"
+msgstr "Спеціальний вихідний день"
+
+#. National Day of Mourning for Queen Elizabeth II.
+msgid "National Day of Mourning for Queen Elizabeth II"
+msgstr "Національний день жалоби за королевою Єлизаветою II"
+
+#. Declared Public Holiday.
+msgid "Declared Public Holiday"
+msgstr "Оголошений вихідний день"
+
+#. Additional Public Holiday.
+msgid "Additional Public Holiday"
+msgstr "Додатковий вихідний день"
+
+#. Queen's Diamond Jubilee.
+msgid "Queen's Diamond Jubilee"
+msgstr "Діамантовий ювілей королеви"

@@ -145,6 +145,7 @@ lint.allowed-confusables = [
   "০",  # Bengali Digit Zero (U+09E6)
   "৭",  # Bengali Digit Seven (U+09ED)
   "а",  # Cyrillic Small Letter A (U+0430)
+  "А",  # Cyrillic Capital Letter A (U+0410)
   "б",  # Cyrillic Small Letter Be (U+0431)
   "е",  # Cyrillic Small Letter Ie (U+0435)
   "г",  # Cyrillic Small Letter Ghe (U+0433)
