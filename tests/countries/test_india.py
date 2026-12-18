@@ -2286,6 +2286,7 @@ class TestIndia(CommonCountryTests, TestCase):
             "2024-09-13",
             "2025-09-02",
             "2026-09-21",
+            "2027-09-10",
         )
         self.assertNoHolidayName(name)
         self._assertHinduHolidayHelper(name, dts, subdivs={"RJ"})

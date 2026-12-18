@@ -2723,6 +2723,7 @@ class _HinduLunisolar:
     # notification No. P.6(1)Sa.Pra.Vi./6/2022-2480, public holiday no. 22 (no direct link).
     # [2025](https://gad.rajasthan.gov.in/writereaddata/OrdersCirculars/202411211241335328466Holidayorder-2025.pdf)
     # [2026](https://gad.rajasthan.gov.in/writereaddata/OrdersCirculars/202510160241503725523NotificationRegardingPublicandRestrictedHolidaysfortheyear2026.pdf)
+    # [2027](https://gad.rajasthan.gov.in/writereaddata/OrdersCirculars/202612040240009977110Holidayorder-2027.pdf)
     TEJA_DASHMI_DATES = {
         2001: (AUG, 28),
         2002: (SEP, 16),
