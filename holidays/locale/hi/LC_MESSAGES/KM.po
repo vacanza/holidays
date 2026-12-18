@@ -38,7 +38,7 @@ msgstr "नए साल का दिन"
 
 #. National Reconciliation Day.
 msgid "Jour de la Réconciliation nationale"
-msgstr "राष्ट्रीय सुलह दिवस"
+msgstr "राष्ट्रीय मेल-मिलाप दिवस"
 
 #. Cheikh al Maarouf Day.
 msgid "Journée Cheikh Al Maarouf"
