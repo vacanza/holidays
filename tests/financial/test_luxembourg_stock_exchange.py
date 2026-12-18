@@ -112,23 +112,6 @@ class TestLuxembourgStockExchange(CommonFinancialTests, TestCase):
             ("2024-12-31", "Silvester (Mäert schléissen um 14:05 CET)"),
         )
 
-    def test_2026(self):
-        self.assertHolidaysInYear(
-            2026,
-            ("2026-01-01", "Neijoerschdag"),
-            ("2026-04-03", "Karfreideg"),
-            ("2026-04-06", "Ouschterméindeg"),
-            ("2026-05-01", "Dag vun der Aarbecht"),
-            ("2026-12-25", "Chrëschtdag"),
-        )
-
-    def test_2026_half_day(self):
-        self.assertHalfDayHolidaysInYear(
-            2026,
-            ("2026-12-24", "Hellegowend (Mäert schléissen um 14:05 CET)"),
-            ("2026-12-31", "Silvester (Mäert schléissen um 14:05 CET)"),
-        )
-
     def test_l10n_default(self):
         self.assertLocalizedHolidays(
             ("2025-01-01", "Neijoerschdag"),

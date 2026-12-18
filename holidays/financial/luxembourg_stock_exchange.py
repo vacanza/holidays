@@ -78,10 +78,8 @@ class LuxembourgStockExchange(HolidayBase, ChristianHolidays, InternationalHolid
             self._format_holiday_name(self.begin_time_label, tr("Hellegowend"))
         )
 
-        self._add_new_years_eve(
-            # New Year's Eve.
-            self._format_holiday_name(self.begin_time_label, tr("Silvester"))
-        )
+        # New Year's Eve.
+        self._add_new_years_eve(self._format_holiday_name(self.begin_time_label, tr("Silvester")))
 
 
 class XLUX(LuxembourgStockExchange):
