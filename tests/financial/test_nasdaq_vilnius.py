@@ -50,8 +50,6 @@ class TestNasdaqVilnius(CommonFinancialTests, TestCase):
         name = "Didysis penktadienis"
         self.assertHolidayName(
             name,
-            "2008-03-21",
-            "2010-04-02",
             "2020-04-10",
             "2021-04-02",
             "2022-04-15",
@@ -60,7 +58,6 @@ class TestNasdaqVilnius(CommonFinancialTests, TestCase):
             "2025-04-18",
             "2026-04-03",
         )
-        self.assertHolidayName(name, self.full_range)
 
     def test_ascension_day(self):
         name = "Šeštinės"

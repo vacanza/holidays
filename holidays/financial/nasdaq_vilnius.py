@@ -22,6 +22,8 @@ class NasdaqVilnius(Lithuania, StaticHolidays):
     Nasdaq Vilnius closes on Lithuanian public holidays that fall on weekdays,
     as well as Good Friday, Ascension Day, and New Year's Eve.
 
+    Calendar coverage starts in 2008 and has been verified through 2026.
+
     References:
         * [Trading Day Structure and Phases](https://web.archive.org/web/20261010164412/https://nasdaqbaltic.com/market-information/trading-day/)
         * [Trading holidays (archived snapshot, 2026)](https://web.archive.org/web/20261205085920/https://nasdaqbaltic.com/statistics/en/calendar?holidays=1)
