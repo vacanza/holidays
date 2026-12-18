@@ -383,7 +383,7 @@ def list_long_breaks(
         A list of consecutive holidays longer than or equal to the specified minimum length.
     """
     # Finding the surrounding working days can populate adjacent years.
-    if instance.expand:
+    if instance and instance.expand:
         instance = deepcopy(instance)
 
     long_breaks = []
