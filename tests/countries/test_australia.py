@@ -2390,42 +2390,43 @@ class TestAustralia(CommonCountryTests, TestCase):
             ("2022-12-31", "Переддень Нового року (з 19:00)"),
         )
 
+    def _assert_school_l10n(self, language, *expected):
+        holidays = Australia(subdiv="VIC", years=2026, language=language, categories=SCHOOL)
+        for dt, name in expected:
+            self.assertHolidayName(name, holidays, dt)
+
     def test_l10n_default_school(self):
-        default_holidays = Australia(subdiv="VIC", years=2026, categories=SCHOOL)
-        for dt, name in (
+        self._assert_school_l10n(
+            None,
             ("2026-04-03", "Term 1 school holidays"),
             ("2026-06-27", "Term 2 school holidays"),
             ("2026-09-19", "Term 3 school holidays"),
             ("2026-12-19", "Summer school holidays"),
-        ):
-            self.assertHolidayName(name, default_holidays, dt)
+        )
 
     def test_l10n_en_us_school(self):
-        en_us_holidays = Australia(subdiv="VIC", years=2026, language="en_US", categories=SCHOOL)
-        for dt, name in (
+        self._assert_school_l10n(
+            "en_US",
             ("2026-04-03", "Term 1 school holidays"),
             ("2026-06-27", "Term 2 school holidays"),
             ("2026-09-19", "Term 3 school holidays"),
             ("2026-12-19", "Summer school holidays"),
-        ):
-            self.assertHolidayName(name, en_us_holidays, dt)
+        )
 
     def test_l10n_th_school(self):
-        th_holidays = Australia(subdiv="VIC", years=2026, language="th", categories=SCHOOL)
-        for dt, name in (
+        self._assert_school_l10n(
+            "th",
             ("2026-04-03", "วันหยุดภาคเรียนที่ 1"),
             ("2026-06-27", "วันหยุดภาคเรียนที่ 2"),
             ("2026-09-19", "วันหยุดภาคเรียนที่ 3"),
             ("2026-12-19", "วันหยุดภาคฤดูร้อน"),
-        ):
-            self.assertHolidayName(name, th_holidays, dt)
+        )
 
     def test_l10n_uk_school(self):
-        uk_holidays = Australia(subdiv="VIC", years=2026, language="uk", categories=SCHOOL)
-        for dt, name in (
+        self._assert_school_l10n(
+            "uk",
             ("2026-04-03", "Канікули після 1-ї чверті"),
             ("2026-06-27", "Канікули після 2-ї чверті"),
             ("2026-09-19", "Канікули після 3-ї чверті"),
             ("2026-12-19", "Літні канікули"),
-        ):
-            self.assertHolidayName(name, uk_holidays, dt)
+        )
