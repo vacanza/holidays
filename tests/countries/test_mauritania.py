@@ -54,19 +54,16 @@ class TestMauritania(CommonCountryTests, TestCase):
 
     def test_weekend(self):
         for dt in (
-            "2013-01-04",  # FRI.
-            "2013-01-05",  # SAT.
             "2014-09-26",  # FRI.
-            "2015-01-03",  # SAT.
-            "2015-01-04",  # SUN.
+            "2014-09-27",  # SAT.
+            "2014-10-04",  # SAT.
+            "2014-10-05",  # SUN.
         ):
             self.assertTrue(self.holidays.is_weekend(dt))
 
         for dt in (
-            "2013-01-06",  # SUN.
+            "2014-09-28",  # SUN.
             "2014-10-03",  # FRI.
-            "2015-01-02",  # FRI.
-            "2015-01-05",  # MON.
         ):
             self.assertFalse(self.holidays.is_weekend(dt))
 

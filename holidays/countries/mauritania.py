@@ -26,7 +26,7 @@ class Mauritania(HolidayBase, InternationalHolidays, IslamicHolidays):
         * <https://web.archive.org/web/20250408205543/https://www.timeanddate.com/holidays/mauritania/>
         * <https://web.archive.org/web/20261130042809/https://www.mauritanie.fr/culture/jours-feries.html>
         * <https://web.archive.org/web/20260606111703/https://www.comptoirdesvoyages.fr/guide/mauritanie/quand-partir-en-mauritanie/les-jours-feries-en-mauritanie/4830>
-        * [Weekend change, September 2014](https://www.voaafrique.com/a/en-mauritanie-le-weekend-va-changer/2447189.html)
+        * [Weekend change, September 2014](https://web.archive.org/web/20261218111512/https://www.voaafrique.com/a/en-mauritanie-le-weekend-va-changer/2447189.html)
     """
 
     country = "MR"
