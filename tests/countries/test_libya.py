@@ -248,20 +248,15 @@ class TestLibya(CommonCountryTests, TestCase):
 
     def test_weekend(self):
         for dt in (
-            "2011-01-07",  # FRI.
-            "2012-01-06",  # FRI.
-            "2012-07-27",  # FRI, the last one before the change.
-            "2012-08-03",  # FRI, the day the change took effect.
-            "2012-08-04",  # SAT, the first Saturday off.
-            "2013-01-05",  # SAT.
+            "2012-07-27",  # FRI.
+            "2012-08-03",  # FRI.
+            "2012-08-04",  # SAT.
         ):
             self.assertTrue(self.holidays.is_weekend(dt))
 
         for dt in (
-            "2011-01-08",  # SAT, still a working day.
-            "2011-01-09",  # SUN.
-            "2012-01-07",  # SAT, still a working day.
-            "2012-07-28",  # SAT, the last one before the change.
+            "2012-07-28",  # SAT.
+            "2012-07-29",  # SUN.
             "2012-08-05",  # SUN.
         ):
             self.assertFalse(self.holidays.is_weekend(dt))

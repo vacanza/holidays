@@ -27,8 +27,8 @@ class Libya(HolidayBase, InternationalHolidays, IslamicHolidays, StaticHolidays)
         * [Law No. 4 of 1987](https://web.archive.org/web/20250629084625/https://lawsociety.ly/legislation/قانون-رقم-4-لسنة-1987-م-بشأن-العطلات-الرسمية/)
         * [Law No. 5 of 2012](https://web.archive.org/web/20250629084558/https://lawsociety.ly/legislation/القانون-رقم-5-لسنة-2012-م-بشأن-العطلات-الرسم/)
         * [National Environmental Sanitation Day](https://web.archive.org/web/20250629084547/https://lawsociety.ly/legislation/قرار-رقم-414-لسنة-2021-م-باعتبار-يوم-14-أغسطس-يو/)
-        * [Cabinet Decision No. 356 of 2012](https://lawsociety.ly/legislation/%d9%82%d8%b1%d8%a7%d8%b1-%d8%b1%d9%82%d9%85-356-%d9%84%d8%b3%d9%86%d8%a9-2012-%d9%85-%d8%a8%d8%aa%d8%b9%d8%af%d9%8a%d9%84-%d9%82%d8%b1%d8%a7%d8%b1%d9%87-%d8%b1%d9%82%d9%85-10-%d9%84%d8%b3%d9%86%d8%a9/)
-        * [Cabinet Decision No. 10 of 2012](https://security-legislation.ly/latest-laws/decree-no-10-of-2012-on-adopting-certain-provisions-on-official-hours/)
+        * [Cabinet Decision No. 356 of 2012](https://web.archive.org/web/20261218112057/https://lawsociety.ly/legislation/قرار-رقم-356-لسنة-2012-م-بتعديل-قراره-رقم-10-لسنة/)
+        * [Cabinet Decision No. 10 of 2012](https://web.archive.org/web/20261218112133/https://security-legislation.ly/latest-laws/decree-no-10-of-2012-on-adopting-certain-provisions-on-official-hours/)
     """
 
     country = "LY"
