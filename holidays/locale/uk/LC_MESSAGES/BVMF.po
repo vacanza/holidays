@@ -14,11 +14,11 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.109\n"
+"Project-Id-Version: Holidays 0.111\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2024-10-15 20:48+0300\n"
-"PO-Revision-Date: 2026-11-11 12:13+0530\n"
-"Last-Translator: Ananya Patel <ananya.patel@iitgn.ac.in>\n"
+"PO-Revision-Date: 2026-12-14 09:18-0300\n"
+"Last-Translator: Caio Castro <caio.castro@gscap.com.br>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: uk\n"
 "MIME-Version: 1.0\n"
@@ -32,9 +32,25 @@ msgstr ""
 msgid "Confraternização Universal"
 msgstr "День всесвітнього братання"
 
+#. São Paulo City Anniversary.
+msgid "Aniversário da Cidade de São Paulo"
+msgstr "Річниця міста Сан-Паулу"
+
+#. Constitutionalist Revolution.
+msgid "Revolução Constitucionalista"
+msgstr "День Конституціоналістської революції"
+
+#. Black Awareness Day.
+msgid "Consciência Negra"
+msgstr "День свідомості темношкірих"
+
 #. Carnival.
 msgid "Carnaval"
 msgstr "Карнавал"
+
+#. Ash Wednesday.
+msgid "Quarta-feira de Cinzas"
+msgstr "Попільна середа"
 
 #. Holy Thursday.
 msgid "Quinta-feira Santa"
@@ -76,14 +92,26 @@ msgstr "День проголошення республіки"
 msgid "Dia Nacional de Zumbi e da Consciência Negra"
 msgstr "Національний день Зумбі та свідомості темношкірих"
 
-#. Christmas Eve.
-msgid "Véspera de Natal"
-msgstr "Святий вечір"
-
 #. Christmas Day.
 msgid "Natal"
 msgstr "Різдво Христове"
 
+#. Christmas Eve.
+msgid "Véspera de Natal"
+msgstr "Святий вечір"
+
 #. Last Business Day of the Year.
 msgid "Último dia útil do ano"
 msgstr "Останній робочий день року"
+
+#. General Election Day.
+msgid "Dia de eleições gerais"
+msgstr "День загальних виборів"
+
+#. Municipal Election Day.
+msgid "Dia de eleições municipais"
+msgstr "День місцевих виборів"
+
+#. FIFA World Cup 2014 Opening Match.
+msgid "Jogo de abertura da Copa do Mundo FIFA 2014"
+msgstr "Матч відкриття Чемпіонату світу з футболу 2014"
