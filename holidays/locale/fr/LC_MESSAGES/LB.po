@@ -124,11 +124,11 @@ msgstr "Naissance du Prophète"
 
 #. Eid al-Fitr.
 msgid "عيد الفطر"
-msgstr "Eid El Fitr"
+msgstr "Aïd el-Fitr"
 
 #. Eid al-Adha.
 msgid "عيد الأضحى"
-msgstr "Adha"
+msgstr "Aïd el-Adha"
 
 #. Rafik Hariri Memorial Day.
 msgid "يوم ذكرى رفيق الحريري"
