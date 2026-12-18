@@ -39,6 +39,7 @@ class Uruguay(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, Sta
         * [Decree Law #15535](https://web.archive.org/web/20210519002815/https://www.impo.com.uy/bases/decretos-ley/15535-1984/)
         * [Law #16805](https://web.archive.org/web/20241121064154/https://parlamento.gub.uy/documentosyleyes/leyes/ley/16805)
         * [Law #17414](https://web.archive.org/web/20241121064131/https://parlamento.gub.uy/documentosyleyes/leyes/ley/17414)
+        * [Decree #120/985](https://www.impo.com.uy/bases/decretos/120-1985)
     """
 
     country = "UY"
@@ -177,4 +178,5 @@ class UruguayStaticHolidays:
         2010: (MAR, 1, presidential_inauguration_day),
         2015: (MAR, 1, presidential_inauguration_day),
         2020: (MAR, 1, presidential_inauguration_day),
+        2025: (MAR, 1, presidential_inauguration_day),
     }
