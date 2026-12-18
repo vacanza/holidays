@@ -86,7 +86,7 @@ msgstr "ಪವಿತ್ರ ಸ್ನಾನದ ದಿನ"
 
 #. Dassain.
 msgid "ལྷོ་མཚམས་ད་སའིན་ངལ་གསོ།"
-msgstr "ದಶೈನ್"
+msgstr "ದಸರಾ"
 
 #. Descending Day of Lord Buddha.
 msgid "རྒྱལ་བ་ལྷ་ལས་བབས་པའི་དུས་ཆེན་ངལ་གསོ།"
@@ -94,7 +94,7 @@ msgstr "ಭಗವಾನ್ ಬುದ್ಧರು ಸ್ವರ್ಗದಿಂದ 
 
 #. Thimphu Drubchoe.
 msgid "ཐིམ་རྫོང་ལྷ་མོའི་དངོས་འཆམ་མཇལ་རྒྱུའི་ངལ་གསོ།"
-msgstr "ಥಿಂಪು ದುಬ್ಚೋ"
+msgstr "ಥಿಂಪು ಡ್ರುಬ್ಚೋ"
 
 #. Thimphu Tshechu.
 msgid "ཐིམ་ཕུ་ཚེས་བཅུའི་ངལ་གསོ།"
