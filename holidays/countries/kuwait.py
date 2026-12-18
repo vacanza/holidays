@@ -160,8 +160,10 @@ class KuwaitStaticHolidays:
     References:
         * 2020:
             * <https://web.archive.org/web/20191223065910/http://www.arabtimesonline.com/news/jan-1st-to-4th-new-year-holidays-in-kuwait/>
+            * <https://web.archive.org/web/20200808123803/https://indiansinkuwait.com/news/print/54965>
             * <https://web.archive.org/web/20221216225124/http://www.arabtimesonline.com/news/5-days-holiday-in-kuwait-25th-feb-to-29th-feb/>
             * <https://web.archive.org/web/20220522170636/https://gulfnews.com/world/gulf/kuwait/eid-al-adha-kuwait-announces-five-day-holiday-1.72729134>
+            * <https://web.archive.org/web/20201020205649/https://www.thenationalnews.com/world/gcc/kuwait-s-emir-sheikh-sabah-dies-at-91-1.1085588>
         * 2021:
             * <https://web.archive.org/web/20201224145052/https://www.kuna.net.kw/ArticleDetails.aspx?id=2949349>
             * <https://web.archive.org/web/20240415082910/https://kuwaittimes.com/public-sector-holiday-on-feb-25-28/>
@@ -173,14 +175,22 @@ class KuwaitStaticHolidays:
             * <https://web.archive.org/web/20251208191719/https://www.arabtimesonline.com/news/9-days-national-holidays-from-feb-25-till-mar-25/>
             * <https://web.archive.org/web/20220302154013/https://gulfnews.com/world/gulf/kuwait/kuwait-9-day-holiday-declared-for-public-sector-1.1643660212269>
             * <https://web.archive.org/web/20260719215818/https://www.thenationalnews.com/gulf-news/2022/04/15/kuwait-gives-week-long-eid-holiday-for-government-employees>
+            * <https://web.archive.org/web/20220515063632/https://www.mubasher.info/news/3956057/%D8%A8%D9%88%D8%B1%D8%B5%D8%A9-%D8%A7%D9%84%D9%83%D9%88%D9%8A%D8%AA-%D8%AA%D8%B9%D8%B7%D9%84-%D8%A3%D8%B9%D9%85%D8%A7%D9%84%D9%87%D8%A7-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%AD%D8%AF%D8%A7%D8%AF%D8%A7-%D8%B9%D9%84%D9%89-%D9%88%D9%81%D8%A7%D8%A9-%D8%B1%D8%A6%D9%8A%D8%B3-%D8%AF%D9%88%D9%84%D8%A9-%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA/>
+            * <https://web.archive.org/web/20220711034200/https://www.cbk.gov.kw/en/cbk-news/announcements-and-press-releases/announcements/2022/05/202205131607-in-observance-of-the-passing-of-hh-sheikh-khalifa-bin-zayed-al-nahyan-president>
             * <https://web.archive.org/web/20250722050014/https://www.thenationalnews.com/gulf-news/2022/06/14/eid-al-adha-2022-kuwait-announces-a-nine-day-holiday>
+            * <https://web.archive.org/web/20220831165159/http://www.arabtimesonline.com/news/cabinet-continues-preparations-for-assembly-poll/>
         * 2023:
             * <https://web.archive.org/web/20230320191537/https://timeskuwait.com/news/kuwait-sets-feb-19-26-27-as-public-holidays-for-al-israa-wal-miraj-national-day-festivities/>
             * <https://web.archive.org/web/20260610031317/https://www.moroccoworldnews.com/2023/04/34270/kuwait-announces-friday-as-eid-al-fitr-2023/>
+            * <https://web.archive.org/web/20230505041159/https://www.aljarida.com/article/22995>
             * <https://web.archive.org/web/20250912212848/https://gulfnews.com/world/gulf/kuwait/eid-al-adha-2023-kuwait-announces-six-day-holiday-for-public-sector-1.96255315>
             * <https://web.archive.org/web/20260610125520/https://gulfnews.com/world/gulf/kuwait/kuwaitis-will-have-4-day-long-weekend-to-celebrate-islamic-new-year-1.96898604>
+            * <https://web.archive.org/web/20231216140557/https://www.arabtimesonline.com/news/civil-service-announces-ministry-work-suspension-from-tomorrow/>
             * <https://web.archive.org/web/20260415105140/https://www.arabtimesonline.com/news/civil-service-commission-announces-year-end-break-and-new-year-holiday/>
-        * [2024](https://web.archive.org/web/20260516203315/https://www.arabtimesonline.com/news/eid-al-fitr-holiday-from-april-9th-work-to-begin-on-14th/)
+        * 2024:
+            * <https://web.archive.org/web/20240403143111/https://www.arabtimesonline.com/news/ministries-agencies-banks-to-close-thursday/>
+            * <https://web.archive.org/web/20260516203315/https://www.arabtimesonline.com/news/eid-al-fitr-holiday-from-april-9th-work-to-begin-on-14th/>
+            * <https://web.archive.org/web/20241105083354/https://www.aljarida.com/article/80171>
         * 2025:
             * <https://web.archive.org/web/20250725001511/https://www.arabtimesonline.com/news/kuwait-declares-jan-1-2-new-year-holiday/>
             * <https://web.archive.org/web/20260307054321/https://www.arabtimesonline.com/news/feb-25-to-27-public-holiday/>
@@ -205,11 +215,23 @@ class KuwaitStaticHolidays:
     # Islamic New Year.
     islamic_new_year = tr("رأس السنة الهجرية")
 
+    # Official Mourning.
+    official_mourning = tr("حداد رسمي")
+
+    # National Assembly Election Day.
+    election_day = tr("يوم انتخابات مجلس الأمة")
+
     special_public_holidays = {
         2020: (
             (JAN, 2, new_years_day),
+            (JAN, 11, official_mourning),
+            (JAN, 12, official_mourning),
+            (JAN, 13, official_mourning),
             (FEB, 27, national_day),
             (AUG, 3, eid_al_adha_holiday),
+            (SEP, 29, official_mourning),
+            (SEP, 30, official_mourning),
+            (OCT, 1, official_mourning),
         ),
         2021: (
             (JAN, 3, new_years_day),
@@ -227,19 +249,32 @@ class KuwaitStaticHolidays:
             (MAR, 3, national_day),
             (MAY, 1, eid_al_fitr_holiday),
             (MAY, 5, eid_al_fitr_holiday),
+            (MAY, 13, official_mourning),
+            (MAY, 14, official_mourning),
+            (MAY, 15, official_mourning),
             (JUL, 12, eid_al_adha_holiday),
             (JUL, 13, eid_al_adha_holiday),
             (JUL, 14, eid_al_adha_holiday),
+            (SEP, 29, election_day),
         ),
         2023: (
             (FEB, 27, national_day),
             (APR, 24, eid_al_fitr_holiday),
             (APR, 25, eid_al_fitr_holiday),
+            (JUN, 6, election_day),
             (JUL, 2, eid_al_adha_holiday),
             (JUL, 20, islamic_new_year),
+            (DEC, 17, official_mourning),
+            (DEC, 18, official_mourning),
+            (DEC, 19, official_mourning),
             (DEC, 31, new_years_day),
         ),
-        2024: (APR, 9, eid_al_fitr_holiday),
+        2024: (
+            (APR, 4, election_day),
+            (APR, 9, eid_al_fitr_holiday),
+            # Gulf Cooperation Council Summit.
+            (DEC, 1, tr("القمة الخليجية")),
+        ),
         2025: (
             (JAN, 2, new_years_day),
             (FEB, 27, national_day),
