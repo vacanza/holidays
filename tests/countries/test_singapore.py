@@ -571,6 +571,26 @@ class TestSingapore(CommonCountryTests, TestCase):
             ("2023-12-25", "วันคริสต์มาส"),
         )
 
+    def test_l10n_vi(self):
+        self.assertLocalizedHolidays(
+            "vi",
+            ("2023-01-01", "Tết Dương lịch"),
+            ("2023-01-02", "Tết Dương lịch (nghỉ bù)"),
+            ("2023-01-22", "Tết Nguyên Đán"),
+            ("2023-01-23", "Tết Nguyên Đán"),
+            ("2023-01-24", "Tết Nguyên Đán (nghỉ bù)"),
+            ("2023-04-07", "Thứ Sáu Tuần Thánh"),
+            ("2023-04-22", "Lễ Eid al-Fitr"),
+            ("2023-05-01", "Ngày Quốc tế Lao động"),
+            ("2023-06-02", "Lễ Phật Đản"),
+            ("2023-06-29", "Lễ Eid al-Adha"),
+            ("2023-08-09", "Quốc khánh"),
+            ("2023-09-01", "Ngày Bầu cử"),
+            ("2023-11-12", "Lễ hội Diwali"),
+            ("2023-11-13", "Lễ hội Diwali (nghỉ bù)"),
+            ("2023-12-25", "Lễ Giáng Sinh"),
+        )
+
     def test_l10n_zh_cn(self):
         self.assertLocalizedHolidays(
             "zh_CN",

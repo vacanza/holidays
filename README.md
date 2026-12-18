@@ -314,7 +314,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Belarus</td>
 <td>BY</td>
 <td></td>
-<td><strong>be</strong>, en_US, ru, th</td>
+<td><strong>be</strong>, en_US, ru, th, uk</td>
 <td>WORKDAY</td>
 </tr>
 <tr>
@@ -909,7 +909,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Iraq</td>
 <td>IQ</td>
 <td></td>
-<td><strong>ar</strong>, en_US, ur_PK</td>
+<td><strong>ar</strong>, en_US, hi, ur_PK</td>
 <td>CHRISTIAN, HEBREW, SABIAN, YAZIDI</td>
 </tr>
 <tr>
@@ -1014,7 +1014,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Kyrgyzstan</td>
 <td>KG</td>
 <td></td>
-<td>en_US, <strong>ky</strong>, ru_KG, uk</td>
+<td>en_US, <strong>ky</strong>, ru_KG, tr, uk</td>
 <td>WORKDAY</td>
 </tr>
 <tr>
@@ -1168,7 +1168,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Mexico</td>
 <td>MX</td>
 <td></td>
-<td>en_US, <strong>es</strong>, hi, uk</td>
+<td>en_US, <strong>es</strong>, hi, th, uk</td>
 <td></td>
 </tr>
 <tr>
@@ -1434,7 +1434,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Qatar</td>
 <td>QA</td>
 <td></td>
-<td><strong>ar_QA</strong>, en_US, hi, ur_PK</td>
+<td><strong>ar_QA</strong>, en_US, hi, ml, ur_PK</td>
 <td>BANK</td>
 </tr>
 <tr>
@@ -1574,7 +1574,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Singapore</td>
 <td>SG</td>
 <td></td>
-<td><strong>en_SG</strong>, en_US, hi, kn, ml, mr, ms, th, zh_CN</td>
+<td><strong>en_SG</strong>, en_US, hi, kn, ml, mr, ms, th, vi, zh_CN</td>
 <td></td>
 </tr>
 <tr>
@@ -1903,7 +1903,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Yemen</td>
 <td>YE</td>
 <td></td>
-<td><strong>ar</strong>, en_US, hi, ur_PK</td>
+<td><strong>ar</strong>, bn, en_US, hi, ur_PK</td>
 <td>SCHOOL, WORKDAY</td>
 </tr>
 <tr>
@@ -1965,7 +1965,7 @@ code when available. The following financial markets are available:
 <td>Bolsa Mexicana de Valores</td>
 <td>XMEX</td>
 <td>Bolsa Mexicana de Valores (BMV) holidays</td>
-<td>en_US, <strong>es</strong>, uk</td>
+<td>en_US, <strong>es</strong>, hi, th, uk</td>
 <td></td>
 </tr>
 <tr>
@@ -2035,14 +2035,14 @@ code when available. The following financial markets are available:
 <td>Euronext</td>
 <td>ENX</td>
 <td>Euronext (Amsterdam, Athens, Brussels, Dublin, Lisbon, Milan, Oslo and Paris) market holidays</td>
-<td>el, <strong>en_GB</strong>, en_US, fr, it, nl, no, pt_PT, uk</td>
+<td>el, <strong>en_GB</strong>, en_US, fr, it, nl, no, pt_PT, uk, zh_CN</td>
 <td>HALF_DAY</td>
 </tr>
 <tr>
 <td>European Central Bank</td>
 <td>XECB</td>
 <td>Trans-European Automated Real-time Gross Settlement (TARGET2)</td>
-<td>de, <strong>en_GB</strong>, en_US, es, fr, it, uk</td>
+<td>de, <strong>en_GB</strong>, en_US, es, fr, it, uk, zh_CN</td>
 <td></td>
 </tr>
 <tr>
@@ -2121,6 +2121,13 @@ code when available. The following financial markets are available:
 <td>London Stock Exchange (LSE) market holidays</td>
 <td><strong>en_GB</strong>, en_US, th, ur_PK</td>
 <td>HALF_DAY</td>
+</tr>
+<tr>
+<td>Muscat Stock Exchange</td>
+<td>XMUS</td>
+<td>Muscat Stock Exchange (MSX) holidays</td>
+<td><strong>ar</strong>, en_US, hi, kn, ml, ur_PK</td>
+<td></td>
 </tr>
 <tr>
 <td>NASDAQ</td>
@@ -2210,7 +2217,7 @@ code when available. The following financial markets are available:
 <td>Qatar Stock Exchange</td>
 <td>DSMD</td>
 <td>Qatar Stock Exchange (QSE) holidays</td>
-<td><strong>ar_QA</strong>, en_US, hi, ur_PK</td>
+<td><strong>ar_QA</strong>, en_US, hi, ml, ur_PK</td>
 <td></td>
 </tr>
 <tr>
@@ -2245,7 +2252,7 @@ code when available. The following financial markets are available:
 <td>Singapore Exchange</td>
 <td>XSES</td>
 <td>Singapore Exchange (SGX) market holidays</td>
-<td><strong>en_SG</strong>, en_US, hi, kn, ml, mr, ms, th, zh_CN</td>
+<td><strong>en_SG</strong>, en_US, hi, kn, ml, mr, ms, th, vi, zh_CN</td>
 <td>HALF_DAY</td>
 </tr>
 <tr>
