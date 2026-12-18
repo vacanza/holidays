@@ -58,7 +58,7 @@ msgstr "ऑर्थोडॉक्स ईस्टर"
 
 #. International Workers' Day.
 msgid "ዓለማዊ መዓልቲ ሰራሕተኛታት"
-msgstr "अंतर्राष्ट्रीय श्रम दिवस"
+msgstr "अंतर्राष्ट्रीय श्रमिक दिवस"
 
 #. Independence Day.
 msgid "መዓልቲ ናጽነት"
