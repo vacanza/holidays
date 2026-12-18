@@ -39,8 +39,8 @@ msgstr "ക്രിസ്മസ് തലേന്ന്"
 
 #. New Year's Eve.
 msgid "New Year's Eve"
-msgstr "പുതുവത്സര തലേന്ന്"
+msgstr "പുതുവത്സരത്തലേന്ന്"
 
 #. Chinese New Year's Eve.
 msgid "Chinese New Year's Eve"
-msgstr "ചൈനീസ് പുതുവത്സര തലേന്ന്"
+msgstr "ചൈനീസ് പുതുവത്സരത്തലേന്ന്"
