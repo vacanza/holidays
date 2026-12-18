@@ -653,6 +653,32 @@ class TestKyrgyzstan(CommonCountryTests, WorkingDayTests, TestCase):
             ("2024-11-08", "Дни истории и памяти предков"),
         )
 
+    def test_l10n_tr(self):
+        self.assertLocalizedHolidays(
+            "tr",
+            ("2024-01-01", "Yılbaşı"),
+            ("2024-01-02", "Tatil günü (08.01.2024 tarihinden kaydırıldı)"),
+            ("2024-01-03", "Tatil günü (27.01.2024 tarihinden kaydırıldı)"),
+            ("2024-01-04", "Tatil günü (02.03.2024 tarihinden kaydırıldı)"),
+            ("2024-01-05", "Tatil günü (02.09.2024 tarihinden kaydırıldı)"),
+            ("2024-01-07", "Noel"),
+            ("2024-02-23", "Vatanı Savunma Günü"),
+            ("2024-03-08", "Uluslararası Kadınlar Günü"),
+            ("2024-03-21", "Nevruz Bayramı"),
+            ("2024-03-22", "Tatil günü (08.04.2024 tarihinden kaydırıldı)"),
+            ("2024-04-07", "Halk Nisan Devrimi Günü"),
+            ("2024-04-10", "Ramazan Bayramı"),
+            ("2024-05-01", "Emek Bayramı"),
+            ("2024-05-02", "Tatil günü (06.05.2024 tarihinden kaydırıldı)"),
+            ("2024-05-03", "Tatil günü (11.05.2024 tarihinden kaydırıldı)"),
+            ("2024-05-05", "Kırgız Cumhuriyeti Anayasa Günü"),
+            ("2024-05-09", "Zafer Günü"),
+            ("2024-06-17", "Kurban Bayramı"),
+            ("2024-08-31", "Kırgız Cumhuriyeti Bağımsızlık Günü"),
+            ("2024-11-07", "Tarih ve Ataları Anma Günleri"),
+            ("2024-11-08", "Tarih ve Ataları Anma Günleri"),
+        )
+
     def test_l10n_uk(self):
         self.assertLocalizedHolidays(
             "uk",

@@ -1,0 +1,106 @@
+#  holidays
+#  --------
+#  A fast, efficient Python library for generating country, province and state
+#  specific sets of holidays on the fly. It aims to make determining whether a
+#  specific date is a holiday as fast and flexible as possible.
+#
+#  Authors: Vacanza Team and individual contributors (see CONTRIBUTORS file)
+#           dr-prodigy <dr.prodigy.github@gmail.com> (c) 2017-2023
+#           ryanss <ryanssdev@icloud.com> (c) 2014-2017
+#  Website: https://github.com/vacanza/holidays
+#  License: MIT (see LICENSE file)
+#
+# Belarus holidays uk localization.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Holidays 0.112\n"
+"Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
+"POT-Creation-Date: 2026-12-16 08:26+0000\n"
+"PO-Revision-Date: 2026-12-16 14:51+0000\n"
+"Last-Translator: Shikha Bhadoria <shikhabhadoria9@gmail.com>\n"
+"Language-Team: Holidays Localization Team\n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Lingva 5.0.7\n"
+"X-Source-Language: be\n"
+
+#. New Year's Day.
+msgid "Новы год"
+msgstr "Новий рік"
+
+#. Orthodox Christmas Day.
+msgid "Нараджэнне Хрыстова (праваслаўнае Раство)"
+msgstr "Різдво Христове (православне Різдво)"
+
+#. Women's Day.
+msgid "Дзень жанчын"
+msgstr "День жінок"
+
+#. Constitution Day.
+msgid "Дзень Канстытуцыі"
+msgstr "День Конституції"
+
+#. Labor Day.
+msgid "Свята працы"
+msgstr "Свято праці"
+
+#. Victory Day.
+msgid "Дзень Перамогі"
+msgstr "День Перемоги"
+
+#. Radunitsa (Day of Rejoicing).
+msgid "Радаўніца"
+msgstr "Радуниця"
+
+#. Independence Day of the Republic of Belarus (Day of the Republic).
+msgid "Дзень Незалежнасці Рэспублікі Беларусь (Дзень Рэспублікі)"
+msgstr "День Незалежності Республіки Білорусь (День Республіки)"
+
+#. October Revolution Day.
+msgid "Дзень Кастрычніцкай рэвалюцыі"
+msgstr "День Жовтневої революції"
+
+#. Catholic Christmas Day.
+msgid "Нараджэнне Хрыстова (каталіцкае Раство)"
+msgstr "Різдво Христове (католицьке Різдво)"
+
+#. Catholic Easter.
+msgid "Каталіцкі Вялікдзень"
+msgstr "Католицький Великдень"
+
+#. Orthodox Easter.
+msgid "Праваслаўны Вялікдзень"
+msgstr "Православний Великдень"
+
+#. Dzyady (All Souls' Day).
+msgid "Дзень памяці"
+msgstr "День памʼяті"
+
+#. Day of the Fatherland's Defenders and the Armed Forces of the Republic of Belarus.
+msgid "Дзень абаронцаў Айчыны і Узброеных Сіл Рэспублікі Беларусь"
+msgstr "День захисників Вітчизни та Збройних Сил Республіки Білорусь"
+
+#. Day of Unity of the Peoples of Belarus and Russia.
+msgid "Дзень яднання народаў Беларусі і Расіі"
+msgstr "День єднання народів Білорусі та Росії"
+
+#. Day of the National Coat of Arms of the Republic of Belarus, the National Flag of the Republic
+#. of Belarus and the National Anthem of the Republic of Belarus.
+msgid "Дзень Дзяржаўнага сцяга, Дзяржаўнага герба і Дзяржаўнага гімна Рэспублікі Беларусь"
+msgstr "День Державного прапора, Державного герба та Державного гімну Республіки Білорусь"
+
+#. Day of People's Unity.
+msgid "Дзень народнага адзінства"
+msgstr "День народної єдності"
+
+#. Substituted date format.
+msgid "%d.%m.%Y"
+msgstr "%d.%m.%Y"
+
+#. Day off (substituted from %s).
+#, c-format
+msgid "Выходны (перанесены з %s)"
+msgstr "Вихідний день (перенесено з %s)"

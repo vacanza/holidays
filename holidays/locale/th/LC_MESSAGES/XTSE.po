@@ -14,11 +14,11 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.100\n"
+"Project-Id-Version: Holidays 0.111\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2026-07-01 16:06+0000\n"
-"PO-Revision-Date: 2026-07-07 05:26+0000\n"
-"Last-Translator: Paresh Joshi <pareshjoshij@gmail.com>\n"
+"PO-Revision-Date: 2026-12-14 17:06+0800\n"
+"Last-Translator: PPsyrius <ppsyrius@ppsyrius.dev>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: th\n"
 "MIME-Version: 1.0\n"
@@ -70,7 +70,7 @@ msgstr "วันคริสต์มาส"
 #. %s (markets close at 1:00 p.m. ET).
 #, c-format
 msgid "%s (markets close at 1:00 p.m. ET)"
-msgstr "%s (ตลาดปิดเวลา 13:00 น. ตามเวลา ET)"
+msgstr "%s (ตลาดปิดเวลา 13:00 น. ET)"
 
 #. Christmas Eve.
 msgid "Christmas Eve"
