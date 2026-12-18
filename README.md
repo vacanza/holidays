@@ -2004,6 +2004,13 @@ code when available. The following financial markets are available:
 <td></td>
 </tr>
 <tr>
+<td>Bucharest Stock Exchange</td>
+<td>XBSE</td>
+<td>Bucharest Stock Exchange (BVB) holidays</td>
+<td>en_US, <strong>ro</strong>, uk</td>
+<td></td>
+</tr>
+<tr>
 <td>Budapest Stock Exchange</td>
 <td>XBUD</td>
 <td>Budapest Stock Exchange (BÉT) holidays</td>
