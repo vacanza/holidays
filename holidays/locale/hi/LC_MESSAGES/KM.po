@@ -90,4 +90,4 @@ msgstr "राष्ट्रीय अवकाश"
 
 #. Election Partial Day Holiday.
 msgid "Journée chômée partielle d'élection"
-msgstr "आंशिक चुनाव के लिए अवकाश"
+msgstr "पुनर्मतदान के लिए अवकाश"

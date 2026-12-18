@@ -282,6 +282,10 @@ class TestComoros(CommonCountryTests, TestCase):
             ("2026-11-12", "संयुक्त राष्ट्र में कोमोरोस के प्रवेश का दिन"),
         )
 
+        holidays = Comoros(language="hi")
+        self.assertHolidayName("राष्ट्रीय अवकाश", holidays, "2024-04-13")
+        self.assertHolidayName("पुनर्मतदान के लिए अवकाश", holidays, "2025-01-30")
+
     def test_l10n_ur_pk(self):
         self.assertLocalizedHolidays(
             "ur_PK",
