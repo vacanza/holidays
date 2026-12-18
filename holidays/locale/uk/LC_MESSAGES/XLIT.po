@@ -38,3 +38,7 @@ msgstr "Вознесіння Господнє"
 #. New Year's Eve.
 msgid "Naujųjų metų išvakarės"
 msgstr "Переддень Нового року"
+
+#. Non-trading day.
+msgid "Neprekybos diena"
+msgstr "День без торгів"
