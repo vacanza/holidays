@@ -188,6 +188,18 @@ class HinduCalendarHolidays(EasternCalendarHolidays):
             name, self._hindu_calendar.chhath_puja_date(self._year)
         )
 
+    def _add_chhath_puja_day_two(self, name) -> date | None:
+        """
+        Add Chhath Puja (Day 2).
+
+        The day after Chhath Puja, when the morning offering (Usha Arghya)
+        is made to the rising Sun.
+        https://en.wikipedia.org/wiki/Chhath
+        """
+        return self._add_hindu_calendar_holiday(
+            name, self._hindu_calendar.chhath_puja_date(self._year), days_delta=+1
+        )
+
     def _add_dattatreya_jayanti(self, name) -> date | None:
         """
         Add Dattatreya Jayanti.
@@ -892,6 +904,22 @@ class HinduCalendarHolidays(EasternCalendarHolidays):
             self._hindu_calendar.parivartini_ekadashi_date(self._year),
         )
 
+    def _add_parivartini_ekadashi_day_two(self, name) -> date | None:
+        """
+        Add the day after Parivartini Ekadashi.
+
+        The twelfth day (Dwadashi) of the bright fortnight of the Hindu month
+        of Bhadrapada (August/September). In Jharkhand, the Karma festival is
+        celebrated on Parivartini Ekadashi and ends the next day with Phulkhonsi.
+
+        https://en.wikipedia.org/wiki/Karma_(festival)
+        """
+        return self._add_hindu_calendar_holiday(
+            name,
+            self._hindu_calendar.parivartini_ekadashi_date(self._year),
+            days_delta=+1,
+        )
+
     def _add_gaan_ngai(self, name) -> set[date]:
         """
         Add Gaan-Ngai.
@@ -1026,6 +1054,32 @@ class HinduCalendarHolidays(EasternCalendarHolidays):
         """
         return self._add_hindu_calendar_holiday(
             name, self._hindu_calendar.samvatsari_parva_date(self._year)
+        )
+
+    def _add_sarhul(self, name) -> date | None:
+        """
+        Add Sarhul.
+
+        Sarhul is the spring festival of the Oraon, Munda and Ho peoples of
+        Jharkhand, celebrating the flowering of the sal tree. It is observed
+        on the third day (Tritiya) of the bright half of the Hindu month of
+        Chaitra (March/April).
+        https://en.wikipedia.org/wiki/Sarhul
+        """
+        return self._add_hindu_calendar_holiday(
+            name, self._hindu_calendar.gudi_padwa_date(self._year), days_delta=+2
+        )
+
+    def _add_sarhul_day_two(self, name) -> date | None:
+        """
+        Add the day after Sarhul.
+
+        Sarhul ends the next day with Phulkhonsi, when sal flowers are
+        placed in homes and fields.
+        https://en.wikipedia.org/wiki/Sarhul
+        """
+        return self._add_hindu_calendar_holiday(
+            name, self._hindu_calendar.gudi_padwa_date(self._year), days_delta=+3
         )
 
     def _add_sati_sadhani_divas(self, name: str) -> None:

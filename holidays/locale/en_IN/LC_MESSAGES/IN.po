@@ -653,8 +653,28 @@ msgstr ""
 msgid "Nauroz"
 msgstr ""
 
+#. Sarhul.
+msgid "Sarhul"
+msgstr ""
+
+#. Pandit Raghunath Murmu's Birthday.
+msgid "Pandit Raghunath Murmu's Jayanti"
+msgstr ""
+
 #. Karma Puja.
 msgid "Karma Puja"
+msgstr ""
+
+#. Chhath Puja (Morning Arghya).
+msgid "Chhath Puja (Morning Arghya)"
+msgstr ""
+
+#. Sohrai.
+msgid "Sohrai"
+msgstr ""
+
+#. Sohrai (Khuntav).
+msgid "Sohrai (Khuntav)"
 msgstr ""
 
 #. Labor Day.
@@ -663,6 +683,30 @@ msgstr ""
 
 #. Hul Diwas.
 msgid "Hul Diwas"
+msgstr ""
+
+#. Birsa Munda's Birthday.
+msgid "Birsa Munda's Jayanti"
+msgstr ""
+
+#. Basant Panchami.
+msgid "Basant Panchami"
+msgstr ""
+
+#. Sarhul (Phulkhonsi).
+msgid "Sarhul (Phulkhonsi)"
+msgstr ""
+
+#. Karma Puja (Phulkhonsi).
+msgid "Karma Puja (Phulkhonsi)"
+msgstr ""
+
+#. Sharad Navratri.
+msgid "Sharad Navratri"
+msgstr ""
+
+#. Chitragupt's Birthday.
+msgid "Chitragupt's Jayanti"
 msgstr ""
 
 #. Karnataka Rajyotsava.
@@ -949,10 +993,6 @@ msgstr ""
 msgid "Khejarli's Shaheedi Diwas"
 msgstr ""
 
-#. Sharad Navratri.
-msgid "Sharad Navratri"
-msgstr ""
-
 #. Gadge Maharaj's Birthday.
 msgid "Gadge Maharaj's Jayanti"
 msgstr ""
@@ -1045,10 +1085,6 @@ msgstr ""
 msgid "Veer Kesari Chand's Shaheedi Diwas"
 msgstr ""
 
-#. Chitragupt's Birthday.
-msgid "Chitragupt's Jayanti"
-msgstr ""
-
 #. Maharishi Kashyap and Maharaj Nishad Raj's Graha Birthday.
 msgid "Maharshi Kashyap and Maharaj Nishad Raj's Graha Jayanti"
 msgstr ""
@@ -1077,16 +1113,8 @@ msgstr ""
 msgid "Rabindranath Tagore's Jayanti"
 msgstr ""
 
-#. Birsa Munda's Birthday.
-msgid "Birsa Munda's Jayanti"
-msgstr ""
-
 #. Kali Puja.
 msgid "Kali Puja"
-msgstr ""
-
-#. Basant Panchami.
-msgid "Basant Panchami"
 msgstr ""
 
 #. Shri Panchami.
