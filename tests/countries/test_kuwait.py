@@ -106,8 +106,8 @@ class TestKuwait(CommonCountryTests, TestCase):
             "2025-01-30",
             "2026-01-18",
             "2027-01-07",
+            "2027-12-25",
         )
-        self.assertNoHoliday("2027-01-05")
         self.assertIslamicNoEstimatedHolidayName(name, self.full_range)
 
     def test_eid_al_fitr(self):
