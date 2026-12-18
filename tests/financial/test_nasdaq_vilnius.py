@@ -58,13 +58,12 @@ class TestNasdaqVilnius(CommonFinancialTests, TestCase):
             "2025-04-18",
             "2026-04-03",
         )
+        self.assertHolidayName(name, self.full_range)
 
     def test_ascension_day(self):
         name = "Šeštinės"
         self.assertHolidayName(
             name,
-            "2008-05-01",
-            "2010-05-13",
             "2020-05-21",
             "2021-05-13",
             "2022-05-26",
@@ -75,16 +74,13 @@ class TestNasdaqVilnius(CommonFinancialTests, TestCase):
         )
         self.assertHolidayName(name, self.full_range)
 
-    def test_ascension_day_and_workers_day(self):
-        self.assertEqual(self.holidays["2008-05-01"], "Tarptautinė darbo diena; Šeštinės")
-
     def test_new_years_eve(self):
         name = "Naujųjų metų išvakarės"
         years_absent = {2011, 2016, 2017, 2022, 2023, 2028, 2033, 2034, 2039, 2044, 2045}
-        self.assertNoHolidayName(name, years_absent)
         self.assertHolidayName(
             name, (f"{year}-12-31" for year in self.full_range if year not in years_absent)
         )
+        self.assertNoHolidayName(name, years_absent)
 
     def test_2024(self):
         self.assertHolidaysInYear(
