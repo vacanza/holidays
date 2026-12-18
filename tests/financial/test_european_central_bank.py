@@ -171,11 +171,11 @@ class TestEuropeanCentralBank(CommonFinancialTests, TestCase):
         self.assertLocalizedHolidays(
             "nl",
             ("2001-01-01", "Nieuwjaarsdag"),
-            ("2001-04-13", "Goede Vrijdag"),
+            ("2001-04-13", "Goede vrijdag"),
             ("2001-04-16", "Paasmaandag"),
             ("2001-05-01", "Dag van de Arbeid"),
-            ("2001-12-25", "Eerste Kerstdag"),
-            ("2001-12-26", "Tweede Kerstdag"),
+            ("2001-12-25", "Eerste kerstdag"),
+            ("2001-12-26", "Tweede kerstdag"),
             ("2001-12-31", "Extra sluitingsdag"),
         )
 

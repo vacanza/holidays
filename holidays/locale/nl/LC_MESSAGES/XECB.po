@@ -33,11 +33,11 @@ msgstr "Nieuwjaarsdag"
 
 #. Christmas Day.
 msgid "Christmas Day"
-msgstr "Eerste Kerstdag"
+msgstr "Eerste kerstdag"
 
 #. Good Friday.
 msgid "Good Friday"
-msgstr "Goede Vrijdag"
+msgstr "Goede vrijdag"
 
 #. Easter Monday.
 msgid "Easter Monday"
@@ -49,7 +49,7 @@ msgstr "Dag van de Arbeid"
 
 #. Christmas Holiday.
 msgid "Christmas Holiday"
-msgstr "Tweede Kerstdag"
+msgstr "Tweede kerstdag"
 
 #. Additional closing day.
 msgid "Additional closing day"
