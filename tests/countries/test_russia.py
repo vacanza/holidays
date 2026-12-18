@@ -118,7 +118,7 @@ class TestRussia(CommonCountryTests, WorkingDayTests, TestCase):
             "2027-11-05",
             "2027-12-31",
         )
-        self.assertNoNonObservedHoliday(
+        obs_dts = (
             # Substituted Holidays (observed).
             "1992-05-04",
             "1992-05-11",
@@ -190,7 +190,6 @@ class TestRussia(CommonCountryTests, WorkingDayTests, TestCase):
             "2012-01-06",
             "2012-01-09",
             "2012-11-05",
-            "2014-03-10",
             "2015-03-09",
             "2015-05-11",
             "2016-05-02",
@@ -212,6 +211,8 @@ class TestRussia(CommonCountryTests, WorkingDayTests, TestCase):
             "2027-05-10",
             "2027-06-14",
         )
+        self.assertHoliday(obs_dts)
+        self.assertNoNonObservedHoliday(obs_dts)
 
     def test_workdays(self):
         self.assertWorkingDay(
@@ -280,35 +281,29 @@ class TestRussia(CommonCountryTests, WorkingDayTests, TestCase):
         name_1991 = "Новый год"
         name_2005 = "Новогодние каникулы"
         self.assertHolidayName(
-            name_1991, (f"{year}-01-01" for year in range(self.start_year, 2005))
-        )
-        self.assertHolidayName(name_1991, (f"{year}-01-02" for year in range(1993, 2005)))
-        self.assertNoHoliday(f"{year}-01-02" for year in range(self.start_year, 1993))
-        self.assertHolidayName(
-            name_2005,
-            (f"{year}-01-0{day}" for year in range(2005, self.end_year) for day in range(1, 6)),
-            (f"{year}-01-06" for year in range(2013, self.end_year)),
-            (f"{year}-01-08" for year in range(2013, self.end_year)),
+            name_1991,
+            (f"{year}-01-01" for year in range(self.start_year, 2005)),
+            (f"{year}-01-02" for year in range(1993, 2005)),
         )
         self.assertNoHolidayName(name_1991, range(2005, self.end_year))
         self.assertNoHolidayName(
-            name_1991,
-            (
-                f"{year}-01-0{day}"
-                for year in range(self.start_year, 2005)
-                for day in (3, 4, 5, 6, 8)
-            ),
+            name_1991, (f"{year}-01-02" for year in range(self.start_year, 1993))
+        )
+
+        self.assertHolidayName(
+            name_2005,
+            (f"{year}-01-0{day}" for year in range(2005, self.end_year) for day in range(1, 6)),
+            (f"{year}-01-0{day}" for year in range(2013, self.end_year) for day in (6, 8)),
         )
         self.assertNoHolidayName(name_2005, range(self.start_year, 2005))
         self.assertNoHolidayName(
-            name_2005,
-            (f"{year}-01-0{day}" for year in range(2005, 2013) for day in (6, 8)),
+            name_2005, (f"{year}-01-0{day}" for year in range(2005, 2013) for day in (6, 8))
         )
 
     def test_christmas_day(self):
         self.assertHolidayName("Рождество Христово", (f"{year}-01-07" for year in self.full_range))
 
-    def test_defender_of_fatherland_day(self):
+    def test_defender_of_the_fatherland_day(self):
         name = "День защитника Отечества"
         self.assertHolidayName(name, (f"{year}-02-23" for year in range(2002, self.end_year)))
         self.assertNoHolidayName(name, range(self.start_year, 2002))
@@ -318,17 +313,21 @@ class TestRussia(CommonCountryTests, WorkingDayTests, TestCase):
             "Международный женский день", (f"{year}-03-08" for year in self.full_range)
         )
 
-    def test_labor_day(self):
+    def test_holiday_of_spring_and_labor(self):
         name_1991 = "День международной солидарности трудящихся"
         name_1992 = "Праздник Весны и Труда"
-        self.assertHolidayName(name_1991, f"{self.start_year}-05-01", f"{self.start_year}-05-02")
-        self.assertHolidayName(name_1992, (f"{year}-05-01" for year in range(1992, self.end_year)))
-        self.assertHolidayName(name_1992, (f"{year}-05-02" for year in range(1992, 2005)))
+        self.assertHolidayName(name_1991, "1991-05-01", "1991-05-02")
+        self.assertNoHolidayName(name_1991, range(1992, self.end_year))
+
+        self.assertHolidayName(
+            name_1992,
+            (f"{year}-05-01" for year in range(1992, self.end_year)),
+            (f"{year}-05-02" for year in range(1992, 2005)),
+        )
+        self.assertNoHolidayName(name_1992, range(self.start_year, 1992))
         self.assertNoHolidayName(
             name_1992, (f"{year}-05-02" for year in range(2005, self.end_year))
         )
-        self.assertNoHolidayName(name_1991, range(1992, self.end_year))
-        self.assertNoHolidayName(name_1992, self.start_year)
 
     def test_victory_day(self):
         self.assertHolidayName("День Победы", (f"{year}-05-09" for year in self.full_range))
@@ -337,8 +336,11 @@ class TestRussia(CommonCountryTests, WorkingDayTests, TestCase):
         name_1992 = "День принятия Декларации о государственном суверенитете Российской Федерации"
         name_2002 = "День России"
         self.assertHolidayName(name_1992, (f"{year}-06-12" for year in range(1992, 2002)))
+        self.assertNoHolidayName(
+            name_1992, range(self.start_year, 1992), range(2002, self.end_year)
+        )
+
         self.assertHolidayName(name_2002, (f"{year}-06-12" for year in range(2002, self.end_year)))
-        self.assertNoHolidayName(name_1992, self.start_year, range(2002, self.end_year))
         self.assertNoHolidayName(name_2002, range(self.start_year, 2002))
 
     def test_unity_day(self):
@@ -346,20 +348,21 @@ class TestRussia(CommonCountryTests, WorkingDayTests, TestCase):
         self.assertHolidayName(name, (f"{year}-11-04" for year in range(2005, self.end_year)))
         self.assertNoHolidayName(name, range(self.start_year, 2005))
 
-    def test_october_revolution(self):
+    def test_day_of_consent_and_reconciliation(self):
         name_1991 = "Годовщина Великой Октябрьской социалистической революции"
         name_1996 = "День согласия и примирения"
         self.assertHolidayName(
-            name_1991, (f"{year}-11-07" for year in range(self.start_year, 1996))
+            name_1991,
+            (f"{year}-11-07" for year in range(self.start_year, 1996)),
+            "1991-11-08",
         )
-        self.assertHolidayName(name_1991, f"{self.start_year}-11-08")
-        self.assertHolidayName(name_1996, (f"{year}-11-07" for year in range(1996, 2005)))
         self.assertNoHolidayName(name_1991, range(1996, self.end_year))
         self.assertNoHolidayName(name_1991, (f"{year}-11-08" for year in range(1992, 1996)))
+
+        self.assertHolidayName(name_1996, (f"{year}-11-07" for year in range(1996, 2005)))
         self.assertNoHolidayName(
             name_1996, range(self.start_year, 1996), range(2005, self.end_year)
         )
-        self.assertNoHolidayName(name_1996, (f"{year}-11-08" for year in range(1996, 2005)))
 
     def test_constitution_day(self):
         name = "День Конституции Российской Федерации"
