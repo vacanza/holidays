@@ -23,9 +23,10 @@ class StaticHolidays:
     external classes.
 
     When multiple classes are provided, `special_*` dictionaries are merged by
-    year (entries are appended). Each dictionary is shallow-copied onto the
-    instance so the source class attributes are never mutated.
-    `weekend_workdays` is derived once after all sources have been loaded.
+    year (entries are appended). A `(month, day, None)` entry removes earlier
+    entries for that date from the same dictionary, but not regular holidays.
+    Source dictionaries are copied onto the instance and never mutated.
+    `weekend_workdays` is derived after all sources have been merged.
     """
 
     def __init__(self, cls: type | Iterable[type]) -> None:
@@ -44,13 +45,20 @@ class StaticHolidays:
                     and (value := getattr(holiday_cls, attribute_name, None))
                     and isinstance(value, dict)
                 ):
-                    if special_holidays := getattr(self, attribute_name, None):
-                        for year, holidays_tuple in value.items():
-                            special_holidays[year] = _normalize_tuple(
-                                special_holidays.get(year, ())
-                            ) + _normalize_tuple(holidays_tuple)
-                    else:
-                        setattr(self, attribute_name, dict(value))
+                    special_holidays = self.__dict__.setdefault(attribute_name, {})
+
+                    for year, holidays_tuple in value.items():
+                        entries = list(_normalize_tuple(special_holidays.get(year, ())))
+                        for entry in _normalize_tuple(holidays_tuple):
+                            if len(entry) == 3 and entry[2] is None:
+                                entries = [item for item in entries if item[:2] != entry[:2]]
+                            else:
+                                entries.append(entry)
+
+                        if entries:
+                            special_holidays[year] = tuple(entries)
+                        else:
+                            special_holidays.pop(year, None)
 
                     self.has_special_holidays = True
 
@@ -60,9 +68,7 @@ class StaticHolidays:
                 ):
                     setattr(self, attribute_name, value)
 
-        # Populate substituted holidays from adjacent years.
-        # Always rebuild from special_public_holidays (full scan below); prior
-        # values are not preserved because they are fully reconstructible here.
+        # Derive weekend workdays after merging and filtering all sources.
         self.weekend_workdays: set[date] = set()
         for special_public_holidays in getattr(self, "special_public_holidays", {}).values():
             for special_public_holiday in _normalize_tuple(special_public_holidays):
