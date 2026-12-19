@@ -2032,6 +2032,13 @@ code when available. The following financial markets are available:
 <td></td>
 </tr>
 <tr>
+<td>Egyptian Exchange</td>
+<td>XCAI</td>
+<td>The Egyptian Exchange (EGX) holidays</td>
+<td><strong>ar_EG</strong>, en_US, fr, hi, ur_PK</td>
+<td></td>
+</tr>
+<tr>
 <td>Euronext</td>
 <td>ENX</td>
 <td>Euronext (Amsterdam, Athens, Brussels, Dublin, Lisbon, Milan, Oslo and Paris) market holidays</td>
