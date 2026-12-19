@@ -1,0 +1,199 @@
+#  holidays
+#  --------
+#  A fast, efficient Python library for generating country, province and state
+#  specific sets of holidays on the fly. It aims to make determining whether a
+#  specific date is a holiday as fast and flexible as possible.
+#
+#  Authors: Vacanza Team and individual contributors (see CONTRIBUTORS file)
+#           dr-prodigy <dr.prodigy.github@gmail.com> (c) 2017-2023
+#           ryanss <ryanssdev@icloud.com> (c) 2014-2017
+#  Website: https://github.com/vacanza/holidays
+#  License: MIT (see LICENSE file)
+#
+# Indonesia holidays kn localization.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Holidays 0.112\n"
+"Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
+"POT-Creation-Date: 2026-12-09 11:24+0530\n"
+"PO-Revision-Date: 2026-12-19 13:01+0530\n"
+"Last-Translator: Nayan Sharma <nayansharma8123@gmail.com>\n"
+"Language-Team: Holidays Localization Team\n"
+"Language: kn\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Lingva 5.0.7\n"
+"X-Source-Language: id\n"
+
+#. %s (estimated).
+#, c-format
+msgid "%s (perkiraan)"
+msgstr "%s (ಅಂದಾಜು)"
+
+#. %s (observed).
+#, c-format
+msgid "Pegangti %s"
+msgstr "ಆಚರಿಸಲಾಗಿದೆ %s"
+
+#. %s (observed, estimated).
+#, c-format
+msgid "Pegangti %s (perkiraan)"
+msgstr "ಆಚರಿಸಲಾಗಿದೆ %s (ಅಂದಾಜು)"
+
+#. New Year's Day.
+msgid "Tahun Baru Masehi"
+msgstr "ಹೊಸ ವರ್ಷದ ದಿನ"
+
+#. Independence Day.
+msgid "Hari Kemerdekaan Republik Indonesia"
+msgstr "ಇಂಡೋನೇಷ್ಯಾ ಗಣರಾಜ್ಯದ ಸ್ವಾತಂತ್ರ್ಯ ದಿನ"
+
+#. Armed Forces Day.
+msgid "Hari Angkatan Perang"
+msgstr "ಸಶಸ್ತ್ರ ಪಡೆಗಳ ದಿನ"
+
+#. Heroes' Day.
+msgid "Hari Pahlawan"
+msgstr "ವೀರರ ದಿನ"
+
+#. Christmas Day.
+msgid "Hari Raya Natal"
+msgstr "ಕ್ರಿಸ್‌ಮಸ್ ದಿನ"
+
+#. Eid al-Fitr.
+msgid "Hari Raya Idul Fitri"
+msgstr "ಈದ್ ಅಲ್-ಫಿತರ್"
+
+#. Eid al-Fitr Second Day.
+msgid "Hari kedua dari Hari Raya Idul Fitri"
+msgstr "ಈದ್ ಅಲ್-ಫಿತರ್ ಎರಡನೇ ದಿನ"
+
+#. Eid al-Adha.
+msgid "Hari Raya Idul Adha"
+msgstr "ಈದ್ ಅಲ್-ಅದ್ಹಾ"
+
+#. Easter Monday.
+msgid "Hari kedua Paskah"
+msgstr "ಈಸ್ಟರ್ ಸೋಮವಾರ"
+
+#. Pentecost Monday.
+msgid "Hari kedua Pentakosta"
+msgstr "ಪೆಂಟೆಕೋಸ್ಟ್ ಸೋಮವಾರ"
+
+#. Nuzul Al Quran.
+msgid "Nuzululqur'an"
+msgstr "ನುಝೂಲುಲ್ ಖುರ್‌ಆನ್"
+
+#. Isra' and Mi'raj.
+msgid "Isra Mikraj Nabi Muhammad"
+msgstr "ಇಸ್ರಾ ಮತ್ತು ಮಿಅರಾಜ್"
+
+#. Ascension Day.
+msgid "Kenaikan Yesus Kristus"
+msgstr "ಯೇಸು ಕ್ರಿಸ್ತರ ಸ್ವರ್ಗಾರೋಹಣ"
+
+#. Islamic New Year.
+msgid "Tahun Baru Islam"
+msgstr "ಇಸ್ಲಾಮಿಕ್ ಹೊಸ ವರ್ಷ"
+
+#. Prophet's Birthday.
+msgid "Maulid Nabi Muhammad"
+msgstr "ಈದ್ ಮಿಲಾದ್ ಉನ್ ನಬಿ"
+
+#. Assumption Day.
+msgid "Mikraj Santa Maria"
+msgstr "ಮೇರಿ ಮಾತೆಯ ಸ್ವರ್ಗಾರೋಹಣ"
+
+#. Good Friday.
+msgid "Wafat Yesus Kristus"
+msgstr "ಗುಡ್ ಫ್ರೈಡೆ"
+
+#. Day of Silence.
+msgid "Hari Suci Nyepi"
+msgstr "ನೈಪಿಯ ಪವಿತ್ರ ದಿನ"
+
+#. Vesak Day.
+msgid "Hari Raya Waisak"
+msgstr "ಬುದ್ಧ ಪೂರ್ಣಿಮೆ"
+
+#. Lunar New Year.
+msgid "Tahun Baru Imlek"
+msgstr "ಚೀನೀ ಹೊಸ ವರ್ಷದ ದಿನ"
+
+#. International Labor Day.
+msgid "Hari Buruh Internasional"
+msgstr "ಅಂತರರಾಷ್ಟ್ರೀಯ ಕಾರ್ಮಿಕರ ದಿನ"
+
+#. Pancasila Day.
+msgid "Hari Lahir Pancasila"
+msgstr "ಪಂಚಶೀಲ ದಿನ"
+
+#. Easter Sunday.
+msgid "Kebangkitan Yesus Kristus"
+msgstr "ಈಸ್ಟರ್ ಭಾನುವಾರ"
+
+#. General Election Day.
+msgid "Hari Pemilihan Umum"
+msgstr "ಸಾರ್ವತ್ರಿಕ ಚುನಾವಣಾ ದಿನ"
+
+#. Presidential Election Day.
+msgid "Hari Pemilihan Presiden"
+msgstr "ಅಧ್ಯಕ್ಷೀಯ ಚುನಾವಣಾ ದಿನ"
+
+#. Legislative Election Day.
+msgid "Hari Pemilihan Legislatif"
+msgstr "ಶಾಸಕಾಂಗ ಚುನಾವಣಾ ದಿನ"
+
+#. Local Election Day.
+msgid "Hari Pemilihan Kepala Daerah"
+msgstr "ಸ್ಥಳೀಯ ಆಡಳಿತ ಮುಖ್ಯಸ್ಥರ ಚುನಾವಣಾ ದಿನ"
+
+#. Eid al-Fitr Joint Holiday.
+msgid "Cuti Bersama Hari Raya Idul Fitri"
+msgstr "ಈದ್ ಅಲ್-ಫಿತರ್ ಸಾಮೂಹಿಕ ರಜೆ"
+
+#. Eid al-Adha Joint Holiday.
+msgid "Cuti Bersama Hari Raya Idul Adha"
+msgstr "ಈದ್ ಅಲ್-ಅದ್ಹಾ ಸಾಮೂಹಿಕ ರಜೆ"
+
+#. Prophet's Birthday Joint Holiday.
+msgid "Cuti Bersama Maulid Nabi Muhammad"
+msgstr "ಈದ್ ಮಿಲಾದ್ ಉನ್ ನಬಿಯ ಸಾಮೂಹಿಕ ರಜೆ"
+
+#. Islamic New Year Joint Holiday.
+msgid "Cuti Bersama Tahun Baru Islam"
+msgstr "ಇಸ್ಲಾಮಿಕ್ ಹೊಸ ವರ್ಷದ ಸಾಮೂಹಿಕ ರಜೆ"
+
+#. Ascension Joint Holiday.
+msgid "Cuti Bersama Kenaikan Yesus Kristus"
+msgstr "ಯೇಸು ಕ್ರಿಸ್ತರ ಸ್ವರ್ಗಾರೋಹಣದ ಸಾಮೂಹಿಕ ರಜೆ"
+
+#. Christmas Joint Holiday.
+msgid "Cuti Bersama Hari Raya Natal"
+msgstr "ಕ್ರಿಸ್‌ಮಸ್ ಸಾಮೂಹಿಕ ರಜೆ"
+
+#. Lunar New Year Joint Holiday.
+msgid "Cuti Bersama Tahun Baru Imlek"
+msgstr "ಚೀನೀ ಹೊಸ ವರ್ಷದ ಸಾಮೂಹಿಕ ರಜೆ"
+
+#. Day of Silence Joint Holiday.
+msgid "Cuti Bersama Hari Suci Nyepi"
+msgstr "ನೈಪಿಯ ಪವಿತ್ರ ದಿನದ ಸಾಮೂಹಿಕ ರಜೆ"
+
+#. Vesak Joint Holiday.
+msgid "Cuti Bersama Hari Raya Waisak"
+msgstr "ಬುದ್ಧ ಪೂರ್ಣಿಮೆಯ ಸಾಮೂಹಿಕ ರಜೆ"
+
+#. New Year's Joint Holiday.
+msgid "Cuti Bersama Tahun Baru Masehi"
+msgstr "ಹೊಸ ವರ್ಷದ ಸಾಮೂಹಿಕ ರಜೆ"
+
+#. Independence Day Joint Holiday.
+msgid "Cuti Bersama Hari Kemerdekaan Republik Indonesia"
+msgstr "ಇಂಡೋನೇಷ್ಯಾ ಗಣರಾಜ್ಯದ ಸ್ವಾತಂತ್ರ್ಯ ದಿನದ ಸಾಮೂಹಿಕ ರಜೆ"
+
+#. Good Friday Joint Holiday.
+msgid "Cuti Bersama Wafat Yesus Kristus"
+msgstr "ಗುಡ್ ಫ್ರೈಡೆಯ ಸಾಮೂಹಿಕ ರಜೆ"
