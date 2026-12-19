@@ -48,7 +48,7 @@ msgstr "ಹೊಸ ವರ್ಷದ ದಿನ"
 
 #. Summer Day.
 msgid "Dita e Verës"
-msgstr "ವಸಂತ ದಿನ"
+msgstr "ಬೇಸಿಗೆ ದಿನ"
 
 #. Nowruz Day.
 msgid "Dita e Nevruzit"
