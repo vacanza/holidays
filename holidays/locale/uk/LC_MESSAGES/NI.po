@@ -42,7 +42,7 @@ msgstr "Національний день примирення та миру"
 
 #. Anniversary of the Death of General Augusto C. Sandino.
 msgid "Tránsito a la Inmortalidad del General Augusto C. Sandino"
-msgstr "Річниця смерті генерала Аугусто С. Сандіно"
+msgstr "Річниця смерті генерала Августо Сесара Сандіно"
 
 #. Maundy Thursday.
 msgid "Jueves Santo"
