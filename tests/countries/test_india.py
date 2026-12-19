@@ -965,7 +965,7 @@ class TestIndia(CommonCountryTests, TestCase):
         self._assertHinduHolidayHelper(name, dts, category=OPTIONAL, skip_years={2002})
         # SUBDIVS.
         self._assertHinduHolidayHelper(name_mahavanami, dts, subdivs={"JK", "KL", "WB"})
-        self.assertHolidayName(name_mahavanami, self.subdiv_holidays["KL"], "2027-10-09")
+        self.assertSubdivKlHolidayName(name_mahavanami, "2027-10-09")
         self._assertHinduHolidayHelper("Ayudha Puja", dts, subdivs={"PY", "TN"})
         self.assertSubdivOdGovernmentHolidayName(name_mahavanami, dts)
 
