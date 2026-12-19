@@ -603,50 +603,51 @@ class TestGermany(CommonCountryTests, TestCase):
             categories=(CATHOLIC, PUBLIC),
         )
 
+    def _assert_school_l10n(self, language, *expected):
+        holidays = Germany(subdiv="BB", years=2025, language=language, categories=SCHOOL)
+        for dt, name in expected:
+            self.assertHolidayName(name, holidays, dt)
+
     def test_l10n_default_school(self):
-        default_holidays = Germany(subdiv="BB", years=2025, categories=SCHOOL)
-        for dt, name in (
+        self._assert_school_l10n(
+            None,
             ("2025-02-03", "Winterferien"),
             ("2025-04-14", "Oster-/Frühjahrsferien"),
             ("2025-06-10", "Himmelfahrts-/Pfingstferien"),
             ("2025-07-24", "Sommerferien"),
             ("2025-10-20", "Herbstferien"),
             ("2025-12-22", "Weihnachtsferien"),
-        ):
-            self.assertHolidayName(name, default_holidays, dt)
+        )
 
     def test_l10n_en_us_school(self):
-        en_us_holidays = Germany(subdiv="BB", years=2025, language="en_US", categories=SCHOOL)
-        for dt, name in (
+        self._assert_school_l10n(
+            "en_US",
             ("2025-02-03", "Winter Break"),
             ("2025-04-14", "Easter/Spring Break"),
             ("2025-06-10", "Ascension/Whit Break"),
             ("2025-07-24", "Summer Break"),
             ("2025-10-20", "Autumn Break"),
             ("2025-12-22", "Christmas Break"),
-        ):
-            self.assertHolidayName(name, en_us_holidays, dt)
+        )
 
     def test_l10n_th_school(self):
-        th_holidays = Germany(subdiv="BB", years=2025, language="th", categories=SCHOOL)
-        for dt, name in (
+        self._assert_school_l10n(
+            "th",
             ("2025-02-03", "ปิดเทอมฤดูหนาว"),
             ("2025-04-14", "ปิดเทอมอีสเตอร์/ฤดูใบไม้ผลิ"),
             ("2025-06-10", "ปิดเทอมวันสมโภชพระเยซูเจ้าเสด็จสู่สวรรค์/เพ็นเทคอสต์"),
             ("2025-07-24", "ปิดเทอมฤดูร้อน"),
             ("2025-10-20", "ปิดเทอมฤดูใบไม้ร่วง"),
             ("2025-12-22", "ปิดเทอมคริสต์มาส"),
-        ):
-            self.assertHolidayName(name, th_holidays, dt)
+        )
 
     def test_l10n_uk_school(self):
-        uk_holidays = Germany(subdiv="BB", years=2025, language="uk", categories=SCHOOL)
-        for dt, name in (
+        self._assert_school_l10n(
+            "uk",
             ("2025-02-03", "Зимові канікули"),
             ("2025-04-14", "Великодні/весняні канікули"),
             ("2025-06-10", "Канікули на Вознесіння/Трійцю"),
             ("2025-07-24", "Літні канікули"),
             ("2025-10-20", "Осінні канікули"),
             ("2025-12-22", "Різдвяні канікули"),
-        ):
-            self.assertHolidayName(name, uk_holidays, dt)
+        )
