@@ -86,11 +86,17 @@ The project provides automated style, tests and coverage checks:
     .\make check
     ```
 
-    Before pushing from PowerShell, run this from the repository root so the pre-push hook can find
-    `make.cmd`:
+    Before pushing, run this from the repository root so the pre-push hook can find `make.cmd`.
+    In PowerShell:
 
     ```powershell
     $env:PATH = "$PWD;$env:PATH"
+    ```
+
+    In CMD:
+
+    ```shell
+    set "PATH=%CD%;%PATH%"
     ```
 
 You can run them separately:
