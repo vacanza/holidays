@@ -74,7 +74,7 @@ class Fiji(
     observed_estimated_label = tr("%s (observed, estimated)")
     # Act No. 13 of 2015
     start_year = 2016
-    supported_languages = ("en_FJ", "en_US", "hi", "kn", "ur_PK")
+    supported_languages = ("en_FJ", "en_US", "hi", "kn", "ta", "ur_PK")
 
     def __init__(self, *args, islamic_show_estimated: bool = True, **kwargs):
         """
