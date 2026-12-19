@@ -117,7 +117,7 @@ msgstr "ಚಕ್ರವರ್ತಿ ಶೋವಾ ಅವರ ರಾಜ್ಯ ಅ�
 
 #. Enthronement ceremony.
 msgid "即位礼正殿の儀"
-msgstr "ಪಟ್ಟಾಭಿಷೇಕ ಸಮಾರಂಭ"
+msgstr "ಪಟ್ಟಾಭಿಷೇಕ ಸಮಾರಂಭ ನಡೆಯುವ ದಿನ"
 
 #. Enthronement day.
 msgid "天皇の即位の日"
@@ -125,4 +125,4 @@ msgstr "ಪಟ್ಟಾಭಿಷೇಕ ದಿನ"
 
 #. Enthronement ceremony.
 msgid "即位礼正殿の儀が行われる日"
-msgstr "ಪಟ್ಟಾಭಿಷೇಕ ಸಮಾರಂಭ"
+msgstr "ಪಟ್ಟಾಭಿಷೇಕ ಸಮಾರಂಭ ನಡೆಯುವ ದಿನ"
