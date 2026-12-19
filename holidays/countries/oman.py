@@ -294,7 +294,6 @@ class OmanIslamicHolidays(_CustomIslamicHolidays):
     RAMADAN_BEGINNING_DATES_CONFIRMED_YEARS = (2023, 2026)
     RAMADAN_BEGINNING_DATES = {
         2014: (JUN, 29),
-        2015: (JUN, 18),
         2016: (JUN, 7),
         2018: (MAY, 17),
         2019: (MAY, 7),
