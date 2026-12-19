@@ -895,7 +895,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Indonesia</td>
 <td>ID</td>
 <td></td>
-<td>en_US, <strong>id</strong>, th, uk</td>
+<td>en_US, <strong>id</strong>, kn, th, uk</td>
 <td>GOVERNMENT</td>
 </tr>
 <tr>
@@ -2084,7 +2084,7 @@ code when available. The following financial markets are available:
 <td>Indonesia Stock Exchange</td>
 <td>XIDX</td>
 <td>Indonesia Stock Exchange (IDX) market holidays</td>
-<td>en_US, <strong>id</strong>, th, uk</td>
+<td>en_US, <strong>id</strong>, kn, th, uk</td>
 <td></td>
 </tr>
 <tr>
