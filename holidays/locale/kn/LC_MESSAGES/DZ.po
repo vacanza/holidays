@@ -1,0 +1,109 @@
+#  holidays
+#  --------
+#  A fast, efficient Python library for generating country, province and state
+#  specific sets of holidays on the fly. It aims to make determining whether a
+#  specific date is a holiday as fast and flexible as possible.
+#
+#  Authors: Vacanza Team and individual contributors (see CONTRIBUTORS file)
+#           dr-prodigy <dr.prodigy.github@gmail.com> (c) 2017-2023
+#           ryanss <ryanssdev@icloud.com> (c) 2014-2017
+#  Website: https://github.com/vacanza/holidays
+#  License: MIT (see LICENSE file)
+#
+# Algeria holidays kn localization.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Holidays 0.112\n"
+"Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
+"POT-Creation-Date: 2026-10-30 20:31+0530\n"
+"PO-Revision-Date: 2026-12-19 14:51+0530\n"
+"Last-Translator: Nayan Sharma <nayansharma8123@gmail.com>\n"
+"Language-Team: Holidays Localization Team\n"
+"Language: kn\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Lingva 5.0.7\n"
+"X-Source-Language: ar\n"
+
+#. %s (estimated).
+#, c-format
+msgid "%s (تقديري)"
+msgstr "%s (ಅಂದಾಜು)"
+
+#. New Year's Day.
+msgid "رأس السنة الميلادية"
+msgstr "ಹೊಸ ವರ್ಷದ ದಿನ"
+
+#. Amazigh New Year.
+msgid "رأس السنة الأمازيغية"
+msgstr "ಅಮಾಜಿಘ್ ಹೊಸ ವರ್ಷದ ದಿನ"
+
+#. Labor Day.
+msgid "عيد العمال"
+msgstr "ಕಾರ್ಮಿಕರ ದಿನ"
+
+#. Independence Day.
+msgid "عيد الاستقلال"
+msgstr "ಸ್ವಾತಂತ್ರ್ಯ ದಿನ"
+
+#. Independence and National Liberation Front Day.
+msgid "عيد الاستقلال وجبهة التحرير الوطني"
+msgstr "ಸ್ವಾತಂತ್ರ್ಯ ಮತ್ತು ರಾಷ್ಟ್ರೀಯ ವಿಮೋಚನಾ ರಂಗದ ದಿನ"
+
+#. Revolution Day.
+msgid "عيد الثورة"
+msgstr "ಕ್ರಾಂತಿ ದಿನ"
+
+#. Islamic New Year.
+msgid "رأس السنة الهجرية"
+msgstr "ಇಸ್ಲಾಮಿಕ್ ಹೊಸ ವರ್ಷದ ದಿನ"
+
+#. Ashura.
+msgid "عاشورة"
+msgstr "ಆಶೂರಾ"
+
+#. Prophet's Birthday.
+msgid "عيد المولد النبوي"
+msgstr "ಈದ್ ಮಿಲಾದ್-ಉನ್-ನಬಿ"
+
+#. Eid al-Fitr.
+msgid "عيد الفطر"
+msgstr "ಈದ್ ಅಲ್-ಫಿತರ್"
+
+#. Eid al-Adha.
+msgid "عيد الأضحى"
+msgstr "ಈದ್ ಅಲ್-ಅಧಾ"
+
+#. Easter Monday.
+msgid "إثنين الفصح"
+msgstr "ಈಸ್ಟರ್ ಸೋಮವಾರ"
+
+#. Ascension Day.
+msgid "عيد الصعود"
+msgstr "ಯೇಸುವಿನ ಸ್ವರ್ಗಾರೋಹಣ ದಿನ"
+
+#. Pentecost Monday.
+msgid "إثنين العنصرة"
+msgstr "ಪೆಂಟೆಕೋಸ್ಟ್ ಸೋಮವಾರ"
+
+#. Assumption Day.
+msgid "عيد انتقال السيدة العذراء"
+msgstr "ಸ್ವರ್ಗಾರೋಹಣ ದಿನ"
+
+#. Christmas Day.
+msgid "عيد الميلاد"
+msgstr "ಕ್ರಿಸ್ಮಸ್ ದಿನ"
+
+#. Rosh Hashanah.
+msgid "رأس السنة العبرية"
+msgstr "ಯಹೂದಿ ಹೊಸ ವರ್ಷದ ದಿನ"
+
+#. Yom Kippur.
+msgid "عيد الغفران"
+msgstr "ಪ್ರಾಯಶ್ಚಿತ್ತ ದಿನ"
+
+#. Pesach.
+msgid "عيد الفصح اليهودي"
+msgstr "ಯಹೂದಿ ಪಾಸೋವರ್ ಹಬ್ಬ"
