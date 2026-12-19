@@ -312,6 +312,8 @@ class HolidayBase(dict[date, str]):
         self.observed = observed
         self.subdiv = subdiv
         self.weekend_workdays = getattr(self, "weekend_workdays", set())
+        if isinstance(years, bool):
+            raise TypeError("`years` must not be a boolean.")
         self.years = _normalize_arguments(int, years)
 
         # Configure l10n related attributes.
@@ -651,6 +653,8 @@ class HolidayBase(dict[date, str]):
         if key == "categories":
             value = self._normalize_categories(value)
         elif key == "years":
+            if isinstance(value, bool):
+                raise TypeError("`years` must not be a boolean.")
             value = _normalize_arguments(int, value)
 
         dict.__setattr__(self, key, value)

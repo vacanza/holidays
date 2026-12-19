@@ -264,6 +264,12 @@ class TestArgs(TestCase):
         self.assertSetEqual(HolidayBase(years=(2013.0, 2015.0, 2015.0)).years, {2013, 2015})
         self.assertSetEqual(HolidayBase(years=2015).years, {2015})
         self.assertSetEqual(HolidayBase(years=2015.0).years, {2015})
+        for value in (True, False):
+            with self.assertRaises(TypeError):
+                HolidayBase(years=value)
+
+            with self.assertRaises(TypeError):
+                hb.years = value
 
 
 class TestCategories(TestCase):
