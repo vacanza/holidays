@@ -1350,7 +1350,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Pakistan</td>
 <td>PK</td>
 <td></td>
-<td><strong>en_PK</strong>, en_US, ur_PK</td>
+<td><strong>en_PK</strong>, en_US, hi, ur_PK</td>
 <td></td>
 </tr>
 <tr>
@@ -2203,7 +2203,7 @@ code when available. The following financial markets are available:
 <td>Pakistan Stock Exchange</td>
 <td>XKAR</td>
 <td>Pakistan Stock Exchange (PSX) market holidays</td>
-<td><strong>en_PK</strong>, en_US, ur_PK</td>
+<td><strong>en_PK</strong>, en_US, hi, ur_PK</td>
 <td></td>
 </tr>
 <tr>
