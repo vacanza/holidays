@@ -594,7 +594,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Djibouti</td>
 <td>DJ</td>
 <td></td>
-<td>ar, en_US, <strong>fr</strong>, hi, ur_PK</td>
+<td>ar, bn, en_US, <strong>fr</strong>, hi, ur_PK</td>
 <td></td>
 </tr>
 <tr>
@@ -1147,7 +1147,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Mauritania</td>
 <td>MR</td>
 <td></td>
-<td><strong>ar</strong>, en_US, fr, hi, ur_PK</td>
+<td><strong>ar</strong>, bn, en_US, fr, hi, ur_PK</td>
 <td></td>
 </tr>
 <tr>
@@ -1574,7 +1574,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Singapore</td>
 <td>SG</td>
 <td></td>
-<td><strong>en_SG</strong>, en_US, hi, kn, mr, ms, th, vi, zh_CN</td>
+<td><strong>en_SG</strong>, en_US, hi, kn, ml, mr, ms, th, vi, zh_CN</td>
 <td></td>
 </tr>
 <tr>
@@ -2042,7 +2042,7 @@ code when available. The following financial markets are available:
 <td>European Central Bank</td>
 <td>XECB</td>
 <td>Trans-European Automated Real-time Gross Settlement (TARGET2)</td>
-<td>de, <strong>en_GB</strong>, en_US, es, fr, it, uk, zh_CN</td>
+<td>de, <strong>en_GB</strong>, en_US, es, fr, it, nl, uk, zh_CN</td>
 <td></td>
 </tr>
 <tr>
@@ -2259,7 +2259,7 @@ code when available. The following financial markets are available:
 <td>Singapore Exchange</td>
 <td>XSES</td>
 <td>Singapore Exchange (SGX) market holidays</td>
-<td><strong>en_SG</strong>, en_US, hi, kn, mr, ms, th, vi, zh_CN</td>
+<td><strong>en_SG</strong>, en_US, hi, kn, ml, mr, ms, th, vi, zh_CN</td>
 <td>HALF_DAY</td>
 </tr>
 <tr>
