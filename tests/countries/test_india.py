@@ -313,7 +313,7 @@ class TestIndia(CommonCountryTests, TestCase):
                 self.assertHolidayName(name_vijayadashami, holidays, dts)
             else:
                 self.assertNoHolidayName(name_vijayadashami, holidays)
-        self.assertHolidayName(name_vijayadashami, self.subdiv_holidays["KL"], "2027-10-10")
+        self.assertSubdivKlHolidayName(name_vijayadashami, "2027-10-10")
 
     def test_diwali(self):
         name = "Diwali (Deepavali)"
