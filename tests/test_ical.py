@@ -17,7 +17,7 @@ from unittest import TestCase
 from unittest.mock import patch, MagicMock
 
 from holidays import country_holidays, financial_holidays
-from holidays.constants import HALF_DAY, PUBLIC, SCHOOL, UNOFFICIAL
+from holidays.constants import BANK, HALF_DAY, PUBLIC, SCHOOL, UNOFFICIAL
 from holidays.groups import ChristianHolidays, InternationalHolidays
 from holidays.holiday_base import HolidayBase
 from holidays.ical import (
@@ -547,6 +547,17 @@ class TestIcalExporter(TestCase):
 
         self.assertEqual(calendar_name(MockGroupedHolidays()), "Public Holidays [en]")
         self.assertEqual(ICalExporter(MockGroupedHolidays()).entity_name, "")
+
+    def test_export_after_category_change(self):
+        holidays = country_holidays("BE", years=2025, language="en_US")
+        exporter = ICalExporter(holidays)
+        exporter.generate()
+
+        holidays.categories = BANK
+        fresh = ICalExporter(holidays)
+        output = exporter.generate()
+        self.assertIn(f"X-WR-CALNAME:{fresh.calendar_name}\r\n", output)
+        self.assertEqual(self._get_uids(output), self._get_uids(fresh.generate()))
 
     def test_calendar_name_property(self):
         output = self.th_exporter.generate()
