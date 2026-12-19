@@ -142,6 +142,7 @@ class India(
             * <https://web.archive.org/web/20260216022835/https://punjab.gov.in/wp-content/uploads/2025/12/Calender-2026.pdf>
         * Rajasthan:
             * <https://web.archive.org/web/20260718191708/https://rajasthancalendar.co.in/wp-content/uploads/2025/12/Rajasthan-Govt-Calendar-2026.pdf>
+            * <https://gad.rajasthan.gov.in/writereaddata/OrdersCirculars/202510160241503725523NotificationRegardingPublicandRestrictedHolidaysfortheyear2026.pdf>
         * Sikkim:
             * <https://web.archive.org/web/20260827185054/https://only30sec.com/wp-content/uploads/2025/11/Sikkim-state-Govt.-2026-holidays-list-pdf-Bank-General-Public-Restricted-holidays.pdf>
         * Tamil Nadu:
@@ -1908,7 +1909,7 @@ class India(
         self._add_holiday_aug_9(tr("International Day of Adivasi Peoples"))
 
         # Khejarli's Martyrdom Day.
-        self._add_holiday_sep_11(tr("Khejarli's Shaheedi Diwas"))
+        self._add_teja_dashmi(tr("Khejarli's Shaheedi Diwas"))
 
         # Hindu Holidays.
 

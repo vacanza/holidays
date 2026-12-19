@@ -81,6 +81,7 @@ SHRI_VALLABHACHARYA_JAYANTI = "SHRI_VALLABHACHARYA_JAYANTI"
 SONAM_LOSAR = "SONAM_LOSAR"
 SWAMI_DAYANAND_SARASWATI_JAYANTI = "SWAMI_DAYANAND_SARASWATI_JAYANTI"
 TAMU_LOSAR = "TAMU_LOSAR"
+TEJA_DASHMI = "TEJA_DASHMI"
 THAIPUSAM = "THAIPUSAM"
 TULSIDAS_JAYANTI = "TULSIDAS_JAYANTI"
 VAISAKHI = "VAISAKHI"
@@ -2704,6 +2705,63 @@ class _HinduLunisolar:
         2032: (DEC, 30),
     }
 
+    # Teja Dashmi: Bhadrapada Shukla Dashami. In Rajasthan it is a public holiday that is
+    # shared with Ramdev Jayanti (and, from 2021, Khejarli Shaheedi Diwas).
+    # Dates with a source link below are taken from the official Rajasthan General
+    # Administration (Group-6) public holiday notifications. The other dates are calculated
+    # as the day on which Dashami prevails at local sunrise.
+    # 2013: Dashami begins after sunrise and ends before the next one, so the day it begins
+    # is used.
+    # 2017: Dashami covers two sunrises (31 Aug and 1 Sep), the first one is used.
+    # [2018](https://web.archive.org/web/20251213153439/https://gad.rajasthan.gov.in/writereaddata/OLDWEBDATA/PDF/Govt_Holidays_2018_25102017.pdf)
+    # [2019](https://web.archive.org/web/20251213151532/https://gad.rajasthan.gov.in/writereaddata/OLDWEBDATA/PDF/Govt_Holidays_2019_02112018.pdf)
+    # [2020](https://web.archive.org/web/20251213151547/https://gad.rajasthan.gov.in/writereaddata/OLDWEBDATA/PDF/Govt_Holidays_2020_22112019.pdf)
+    # [2021](https://web.archive.org/web/20251213151616/https://gad.rajasthan.gov.in/writereaddata/OLDWEBDATA/PDF/holiday_calender_2021_gr6_26102020.pdf)
+    # [2022](https://web.archive.org/web/20251213151608/https://gad.rajasthan.gov.in/writereaddata/OLDWEBDATA/PDF/Govt_holidays_list_21_10_2021.pdf)
+    # [2023](https://web.archive.org/web/20251213151559/https://gad.rajasthan.gov.in/writereaddata/OLDWEBDATA/PDF/Govt_holidays_list_16_11_2022.pdf)
+    # 2024: Rajasthan Gazette (Extraordinary), 10 October 2023, Part 1(A), page 83,
+    # notification No. P.6(1)Sa.Pra.Vi./6/2022-2480, public holiday no. 22 (no direct link).
+    # [2025](https://gad.rajasthan.gov.in/writereaddata/OrdersCirculars/202411211241335328466Holidayorder-2025.pdf)
+    # [2026](https://gad.rajasthan.gov.in/writereaddata/OrdersCirculars/202510160241503725523NotificationRegardingPublicandRestrictedHolidaysfortheyear2026.pdf)
+    # [2027](https://gad.rajasthan.gov.in/writereaddata/OrdersCirculars/202612040240009977110Holidayorder-2027.pdf)
+    TEJA_DASHMI_DATES = {
+        2001: (AUG, 28),
+        2002: (SEP, 16),
+        2003: (SEP, 5),
+        2004: (SEP, 23),
+        2005: (SEP, 13),
+        2006: (SEP, 3),
+        2007: (SEP, 22),
+        2008: (SEP, 10),
+        2009: (AUG, 30),
+        2010: (SEP, 17),
+        2011: (SEP, 7),
+        2012: (SEP, 25),
+        2013: (SEP, 14),
+        2014: (SEP, 4),
+        2015: (SEP, 23),
+        2016: (SEP, 12),
+        2017: (AUG, 31),
+        2018: (SEP, 19),
+        2019: (SEP, 8),
+        2020: (AUG, 28),
+        2021: (SEP, 16),
+        2022: (SEP, 5),
+        2023: (SEP, 25),
+        2024: (SEP, 13),
+        2025: (SEP, 2),
+        2026: (SEP, 21),
+        2027: (SEP, 10),
+        2028: (AUG, 29),
+        2029: (SEP, 17),
+        2030: (SEP, 7),
+        2031: (SEP, 26),
+        2032: (SEP, 15),
+        2033: (SEP, 4),
+        2034: (SEP, 23),
+        2035: (SEP, 12),
+    }
+
     THAIPUSAM_DATES = {
         1901: (FEB, 3),
         1902: (JAN, 24),
@@ -3345,6 +3403,9 @@ class _HinduLunisolar:
 
     def tamu_losar_date(self, year: int) -> tuple[date | None, bool]:
         return self._get_holiday(TAMU_LOSAR, year)
+
+    def teja_dashmi_date(self, year: int) -> tuple[date | None, bool]:
+        return self._get_holiday(TEJA_DASHMI, year)
 
     def thaipusam_date(self, year: int) -> tuple[date | None, bool]:
         return self._get_holiday(THAIPUSAM, year)
