@@ -1267,9 +1267,11 @@ class India(
             2023: (SEP, 22),
             2027: (SEP, 22),
         }
-        # Shri Narayana Guru's Death Anniversary.
-        name = tr("Shri Narayana Guru's Death Anniversary")
-        self._add_holiday(name, narayana_guru_samadhi_dates.get(self._year, (SEP, 21)))
+        self._add_holiday(
+            # Shri Narayana Guru's Death Anniversary.
+            tr("Shri Narayana Guru's Death Anniversary"),
+            narayana_guru_samadhi_dates.get(self._year, (SEP, 21)),
+        )
 
         # Hindu holidays.
 
