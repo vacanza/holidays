@@ -1,3 +1,13 @@
+#  holidays
+#  --------
+#  A fast, efficient Python library for generating country, project and specific
+#  government holidays on the fly.
+#
+#  Authors: Vacanza Team and contributors (see AUTHORS file)
+#  Copyright 2026 Vacanza Team and contributors
+#  Distributed under the MIT software license, see accompanying file
+#  LICENSE or https://opensource.org/license/mit.
+
 from datetime import date
 from unittest import TestCase
 
