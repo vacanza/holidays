@@ -60,34 +60,32 @@ def _load_lazily(
     scope["__getattr__"] = load_attribute
 
 
-def _normalize_arguments(cls, value):
+def _normalize_arguments(convert, value):
     """Normalize arguments.
 
-    :param cls:
-        A type of arguments to normalize.
+    :param convert:
+        A callable that converts each item before it is added to the set.
 
     :param value:
-        Either a single item or an iterable of `cls` type.
+        A single item, an iterable of items, or None. A string is treated as a
+        single item, and None returns an empty set.
 
     :return:
-        A set created from `value` argument.
+        A set of converted items.
 
     """
     if value is None:
         return set()
 
     if isinstance(value, str):
-        return {cls(value)}
+        return {convert(value)}
 
     try:
-        items = tuple(value)
+        items = iter(value)
     except TypeError:  # non-iterable
-        items = (value,)
+        return {convert(value)}
 
-    if cls is int and any(isinstance(v, bool) for v in items):
-        raise TypeError("years must be int, an iterable of int, or None; got bool")
-
-    return {cls(v) for v in items}
+    return {convert(item) for item in items}
 
 
 def _normalize_tuple(value):
