@@ -592,7 +592,7 @@ class TestGermany(CommonCountryTests, TestCase):
             ("2022-06-06", "Pentekost Pazartesisi"),
             ("2022-06-16", "İsa'nın Bedeni ve Kanı Bayramı"),
             ("2022-08-08", "Augsburg Barış Bayramı"),
-            ("2022-08-15", "Meryem Ana'nın Göğe Yükselişi"),
+            ("2022-08-15", "Meryem Ana'nın Göğe Alınması"),
             ("2022-09-20", "Dünya Çocuk Günü"),
             ("2022-10-03", "Alman Birliği Günü"),
             ("2022-10-31", "Reform Günü"),
@@ -602,6 +602,23 @@ class TestGermany(CommonCountryTests, TestCase):
             ("2022-12-26", "Noel'in İkinci Günü"),
             categories=(CATHOLIC, PUBLIC),
         )
+
+    def test_l10n_tr_berlin(self):
+        berlin = Germany(subdiv="BE", language="tr")
+        for dt, name in (
+            (
+                "2020-05-08",
+                "Nazizmden Kurtuluşun ve Avrupa'da İkinci Dünya Savaşı'nın "
+                "Sona Erişinin 75. Yıl Dönümü",
+            ),
+            (
+                "2025-05-08",
+                "Nazizmden Kurtuluşun ve Avrupa'da İkinci Dünya Savaşı'nın "
+                "Sona Erişinin 80. Yıl Dönümü",
+            ),
+            ("2028-06-17", "Doğu Almanya'daki 17 Haziran 1953 Ayaklanması'nın 75. Yıl Dönümü"),
+        ):
+            self.assertHolidayName(name, berlin, dt)
 
     def test_l10n_uk(self):
         self.assertLocalizedHolidays(

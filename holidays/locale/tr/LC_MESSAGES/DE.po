@@ -121,7 +121,7 @@ msgstr "Tüm Azizler Günü"
 
 #. Assumption Day.
 msgid "Mariä Himmelfahrt"
-msgstr "Meryem Ana'nın Göğe Yükselişi"
+msgstr "Meryem Ana'nın Göğe Alınması"
 
 #. World Children's Day.
 msgid "Weltkindertag"
