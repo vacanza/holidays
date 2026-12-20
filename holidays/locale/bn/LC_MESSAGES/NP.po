@@ -122,7 +122,7 @@ msgstr "ফুলপাতি"
 
 #. Maha Ashtami.
 msgid "महा अष्टमी"
-msgstr "মহা অষ্টমী"
+msgstr "মহাষ্টমী"
 
 #. Maha Navami.
 msgid "महा नवमी"
