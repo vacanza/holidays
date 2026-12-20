@@ -14,6 +14,7 @@ from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:  # Static analysis only. Runtime names are loaded lazily below.
     from holidays.calendars.balinese_saka import _BalineseSakaLunar
+    from holidays.calendars.bengali import _BengaliBanglaAcademy
     from holidays.calendars.buddhist import _BuddhistLunisolar, _CustomBuddhistHolidays
     from holidays.calendars.burmese import _BurmeseLunisolar
     from holidays.calendars.chinese import _ChineseLunisolar, _CustomChineseHolidays
@@ -41,6 +42,7 @@ else:
         globals(),
         {
             "balinese_saka": ("_BalineseSakaLunar",),
+            "bengali": ("_BengaliBanglaAcademy",),
             "buddhist": ("_BuddhistLunisolar", "_CustomBuddhistHolidays"),
             "burmese": ("_BurmeseLunisolar",),
             "chinese": ("_ChineseLunisolar", "_CustomChineseHolidays"),
