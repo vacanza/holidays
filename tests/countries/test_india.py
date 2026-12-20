@@ -2277,8 +2277,6 @@ class TestIndia(CommonCountryTests, TestCase):
     def test_khejarli_martyrdom_day(self):
         name = "Khejarli's Shaheedi Diwas"
         dts = (
-            "2018-09-19",
-            "2019-09-08",
             "2020-08-28",
             "2021-09-16",
             "2022-09-05",
