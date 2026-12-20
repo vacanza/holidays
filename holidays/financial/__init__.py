@@ -65,6 +65,11 @@ if TYPE_CHECKING:  # Static analysis only. Runtime names are loaded lazily below
     from holidays.financial.korea_exchange import KoreaExchange, KRX, XKRX
     from holidays.financial.ljubljana_stock_exchange import LjubljanaStockExchange, XLJU, LJSE
     from holidays.financial.london_stock_exchange import LondonStockExchange, XLON, LSE
+    from holidays.financial.multi_commodity_exchange_of_india import (
+        MultiCommodityExchangeOfIndia,
+        XIMC,
+        MCX,
+    )
     from holidays.financial.muscat_stock_exchange import MuscatStockExchange, XMUS, MSX
     from holidays.financial.nasdaq import NASDAQ, XNAS
     from holidays.financial.nasdaq_copenhagen import NasdaqCopenhagen, XCSE
@@ -72,6 +77,7 @@ if TYPE_CHECKING:  # Static analysis only. Runtime names are loaded lazily below
     from holidays.financial.nasdaq_iceland import NasdaqIceland, XICE
     from holidays.financial.nasdaq_stockholm import NasdaqStockholm, XSTO
     from holidays.financial.nasdaq_tallinn import NasdaqTallinn, XTAL
+    from holidays.financial.nasdaq_vilnius import NasdaqVilnius, XLIT
     from holidays.financial.national_stock_exchange_of_india import (
         NationalStockExchangeOfIndia,
         XNSE,

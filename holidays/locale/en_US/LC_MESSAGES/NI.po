@@ -14,10 +14,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.58\n"
+"Project-Id-Version: Holidays 0.112\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2023-03-05 12:23+0200\n"
-"PO-Revision-Date: 2024-09-21 17:40+0300\n"
+"PO-Revision-Date: 2026-12-15 21:03-0500\n"
 "Last-Translator: ~Jhellico <jhellico@gmail.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: en_US\n"
@@ -31,6 +31,18 @@ msgstr ""
 #. New Year's Day.
 msgid "Año Nuevo"
 msgstr "New Year's Day"
+
+#. Rubén Darío's Birthday.
+msgid "Natalicio de Rubén Darío"
+msgstr "Rubén Darío's Birthday"
+
+#. National Day of Reconciliation and Peace.
+msgid "Día Nacional de la Reconciliación y la Paz"
+msgstr "National Day of Reconciliation and Peace"
+
+#. Anniversary of the Death of General Augusto C. Sandino.
+msgid "Tránsito a la Inmortalidad del General Augusto C. Sandino"
+msgstr "Anniversary of the Death of General Augusto C. Sandino"
 
 #. Maundy Thursday.
 msgid "Jueves Santo"
@@ -59,6 +71,10 @@ msgstr "Battle of San Jacinto Day"
 #. Independence Day.
 msgid "Día de la Independencia"
 msgstr "Independence Day"
+
+#. Anniversary of the Death of Commander Carlos Fonseca Amador.
+msgid "Tránsito a la Inmortalidad del Comandante Carlos Fonseca Amador"
+msgstr "Anniversary of the Death of Commander Carlos Fonseca Amador"
 
 #. Immaculate Conception.
 msgid "Concepción de María"
