@@ -92,4 +92,4 @@ msgstr "பாக்சிங் தினம்"
 
 #. Prophet's Birthday.
 msgid "Prophet Mohammed's Birthday"
-msgstr "நபிகள் நாயகம் பிறந்தநாள்"
+msgstr "மீலாது உல் நபி"
