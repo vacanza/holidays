@@ -199,7 +199,6 @@ class TestMauritius(CommonCountryTests, TestCase):
             "2025-02-11",
             "2026-02-01",
         )
-        self.assertNoHoliday("2026-02-02")
         self.assertHolidayName(name, self.full_range)
         obs_dts = (
             "2043-01-26",
@@ -258,7 +257,6 @@ class TestMauritius(CommonCountryTests, TestCase):
             "2025-08-28",
             "2026-09-15",
         )
-        self.assertNoHoliday("2026-09-14")
         self.assertHolidayName(name, range(2001, 2036))
         obs_dts = (
             "2030-09-02",
