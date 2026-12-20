@@ -303,9 +303,10 @@ class Australia(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, S
 
         if self._year >= 1921:
             # ANZAC Day.
-            dt = self._add_anzac_day(tr("ANZAC Day"))
+            name = tr("ANZAC Day")
+            dt = self._add_anzac_day(name)
             if 2026 <= self._year <= 2027:
-                self._add_observed(dt)
+                self._add_observed(dt, name=name)
             elif self._year >= 1959:
                 self._move_holiday(dt, rule=SUN_TO_NEXT_MON)
 
