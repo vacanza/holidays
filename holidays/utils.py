@@ -23,6 +23,7 @@ __all__ = (
 
 import warnings
 from collections.abc import Iterable
+from copy import deepcopy
 from datetime import date
 from functools import cache
 from typing import Any
@@ -381,6 +382,10 @@ def list_long_breaks(
     Returns:
         A list of consecutive holidays longer than or equal to the specified minimum length.
     """
+    # Finding the surrounding working days can populate adjacent years.
+    if instance and instance.expand:
+        instance = deepcopy(instance)
+
     long_breaks = []
     seen_dates = set()
 

@@ -195,7 +195,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Algeria</td>
 <td>DZ</td>
 <td></td>
-<td><strong>ar</strong>, en_US, fr, hi, kab</td>
+<td><strong>ar</strong>, en_US, fr, hi, kab, ur_PK</td>
 <td>CHRISTIAN, HEBREW</td>
 </tr>
 <tr>
@@ -293,14 +293,14 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Bahrain</td>
 <td>BH</td>
 <td></td>
-<td><strong>ar</strong>, en_US, hi, kn, ur_PK</td>
+<td><strong>ar</strong>, bn, en_US, hi, kn, ml, ur_PK</td>
 <td></td>
 </tr>
 <tr>
 <td>Bangladesh</td>
 <td>BD</td>
 <td></td>
-<td>ar, <strong>bn</strong>, en_BD, en_US, ur_PK</td>
+<td>ar, <strong>bn</strong>, en_BD, en_US, hi, kn, ur_PK</td>
 <td></td>
 </tr>
 <tr>
@@ -314,7 +314,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Belarus</td>
 <td>BY</td>
 <td></td>
-<td><strong>be</strong>, en_US, ru, th</td>
+<td><strong>be</strong>, en_US, ru, th, uk</td>
 <td>WORKDAY</td>
 </tr>
 <tr>
@@ -349,7 +349,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Bhutan</td>
 <td>BT</td>
 <td>Administrative Subdivisions: 11 (Paro), 12 (Chhukha), 13 (Haa), 14 (Samtse), 15 (Thimphu), 21 (Tsirang), 22 (Dagana), 23 (Punakha), 24 (Wangdue Phodrang), 31 (Sarpang), 32 (Trongsa), 33 (Bumthang), 34 (Zhemgang), 41 (Trashigang), 42 (Monggar), 43 (Pema Gatshel), 44 (Lhuentse), 45 (Samdrup Jongkhar), GA (Gasa), TY (Trashi Yangtse)</td>
-<td><strong>dz</strong>, en_US</td>
+<td><strong>dz</strong>, en_US, kn</td>
 <td></td>
 </tr>
 <tr>
@@ -447,7 +447,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Cambodia</td>
 <td>KH</td>
 <td></td>
-<td>en_US, <strong>km</strong>, th</td>
+<td>en_US, <strong>km</strong>, kn, th</td>
 <td></td>
 </tr>
 <tr>
@@ -482,7 +482,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Chad</td>
 <td>TD</td>
 <td></td>
-<td>ar, en_US, <strong>fr</strong></td>
+<td>ar, en_US, <strong>fr</strong>, hi, ur_PK</td>
 <td></td>
 </tr>
 <tr>
@@ -496,7 +496,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>China</td>
 <td>CN</td>
 <td></td>
-<td>en_US, th, <strong>zh_CN</strong>, zh_TW</td>
+<td>en_US, ko, th, <strong>zh_CN</strong>, zh_TW</td>
 <td>HALF_DAY</td>
 </tr>
 <tr>
@@ -524,7 +524,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Comoros</td>
 <td>KM</td>
 <td></td>
-<td>ar, en_US, <strong>fr</strong></td>
+<td>ar, en_US, <strong>fr</strong>, ur_PK</td>
 <td></td>
 </tr>
 <tr>
@@ -594,7 +594,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Djibouti</td>
 <td>DJ</td>
 <td></td>
-<td>ar, en_US, <strong>fr</strong></td>
+<td>ar, bn, en_US, <strong>fr</strong>, hi, ur_PK</td>
 <td></td>
 </tr>
 <tr>
@@ -650,7 +650,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Eritrea</td>
 <td>ER</td>
 <td></td>
-<td>ar, en_US, <strong>ti</strong></td>
+<td>ar, en_US, hi, <strong>ti</strong>, ur_PK</td>
 <td>GOVERNMENT</td>
 </tr>
 <tr>
@@ -692,7 +692,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Fiji</td>
 <td>FJ</td>
 <td></td>
-<td><strong>en_FJ</strong>, en_US, ur_PK</td>
+<td><strong>en_FJ</strong>, en_US, hi, kn, ur_PK</td>
 <td>WORKDAY</td>
 </tr>
 <tr>
@@ -839,7 +839,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Guyana</td>
 <td>GY</td>
 <td></td>
-<td><strong>en_GY</strong>, en_US, hi</td>
+<td><strong>en_GY</strong>, en_US, hi, kn</td>
 <td></td>
 </tr>
 <tr>
@@ -888,7 +888,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>India</td>
 <td>IN</td>
 <td>States: AN (Andaman and Nicobar Islands), AP (Andhra Pradesh), AR (Arunachal Pradesh, Arunāchal Pradesh), AS (Assam), BR (Bihar, Bihār), CG (Chhattisgarh, Chhattīsgarh), CH (Chandigarh, Chandīgarh), DH (Dadra and Nagar Haveli and Daman and Diu, Dādra and Nagar Haveli and Damān and Diu), DL (Delhi), GA (Goa), GJ (Gujarat, Gujarāt), HP (Himachal Pradesh, Himāchal Pradesh), HR (Haryana, Haryāna), JH (Jharkhand, Jhārkhand), JK (Jammu and Kashmir, Jammu and Kashmīr), KA (Karnataka, Karnātaka), KL (Kerala), LA (Ladakh, Ladākh), LD (Lakshadweep), MH (Maharashtra, Mahārāshtra), ML (Meghalaya, Meghālaya), MN (Manipur), MP (Madhya Pradesh), MZ (Mizoram), NL (Nagaland, Nāgāland), OD (Odisha), PB (Punjab), PY (Puducherry), RJ (Rajasthan, Rājasthān), SK (Sikkim), TN (Tamil Nadu, Tamil Nādu), TR (Tripura), TS (TG, Telangana, Telangāna), UK (Uttarakhand, Uttarākhand), UP (Uttar Pradesh), WB (West Bengal)</td>
-<td>bn, <strong>en_IN</strong>, en_US, gu, hi, kn, ml, mr, or, pa, ta, te, ur_PK</td>
+<td>as, bn, <strong>en_IN</strong>, en_US, gu, hi, kn, ml, mr, or, pa, ta, te, ur_PK</td>
 <td>GOVERNMENT, OPTIONAL, OPTIONAL_WOMEN</td>
 </tr>
 <tr>
@@ -902,14 +902,14 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Iran</td>
 <td>IR</td>
 <td></td>
-<td>en_US, <strong>fa_IR</strong></td>
+<td>en_US, <strong>fa_IR</strong>, ur_PK</td>
 <td></td>
 </tr>
 <tr>
 <td>Iraq</td>
 <td>IQ</td>
 <td></td>
-<td><strong>ar</strong>, en_US</td>
+<td><strong>ar</strong>, en_US, hi, ur_PK</td>
 <td>CHRISTIAN, HEBREW, SABIAN, YAZIDI</td>
 </tr>
 <tr>
@@ -951,14 +951,14 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Jamaica</td>
 <td>JM</td>
 <td></td>
-<td><strong>en_JM</strong>, en_US, ur_PK</td>
+<td><strong>en_JM</strong>, en_US, hi, ur_PK</td>
 <td></td>
 </tr>
 <tr>
 <td>Japan</td>
 <td>JP</td>
 <td></td>
-<td>en_US, <strong>ja</strong>, th</td>
+<td>en_US, <strong>ja</strong>, ko, th</td>
 <td>BANK</td>
 </tr>
 <tr>
@@ -972,7 +972,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Jordan</td>
 <td>JO</td>
 <td></td>
-<td><strong>ar</strong>, en_US, hi, ur_PK</td>
+<td><strong>ar</strong>, bn, en_US, hi, ur_PK</td>
 <td></td>
 </tr>
 <tr>
@@ -986,7 +986,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Kenya</td>
 <td>KE</td>
 <td></td>
-<td><strong>en_KE</strong>, en_US, sw</td>
+<td><strong>en_KE</strong>, en_US, kn, sw</td>
 <td>HINDU, ISLAMIC</td>
 </tr>
 <tr>
@@ -1007,21 +1007,21 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Kuwait</td>
 <td>KW</td>
 <td></td>
-<td><strong>ar</strong>, en_US, hi, ur_PK</td>
+<td><strong>ar</strong>, bn, en_US, hi, kn, ml, ur_PK</td>
 <td></td>
 </tr>
 <tr>
 <td>Kyrgyzstan</td>
 <td>KG</td>
 <td></td>
-<td>en_US, <strong>ky</strong>, ru_KG</td>
+<td>en_US, <strong>ky</strong>, ru_KG, tr, uk</td>
 <td>WORKDAY</td>
 </tr>
 <tr>
 <td>Laos</td>
 <td>LA</td>
 <td></td>
-<td>en_US, <strong>lo</strong>, th</td>
+<td>en_US, kn, <strong>lo</strong>, th</td>
 <td>BANK, SCHOOL, WORKDAY</td>
 </tr>
 <tr>
@@ -1035,7 +1035,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Lebanon</td>
 <td>LB</td>
 <td></td>
-<td><strong>ar</strong>, en_US, fr</td>
+<td><strong>ar</strong>, en_US, fr, ur_PK</td>
 <td>BANK, GOVERNMENT</td>
 </tr>
 <tr>
@@ -1056,7 +1056,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Libya</td>
 <td>LY</td>
 <td></td>
-<td><strong>ar</strong>, en_US</td>
+<td><strong>ar</strong>, en_US, hi, ur_PK</td>
 <td>WORKDAY</td>
 </tr>
 <tr>
@@ -1112,7 +1112,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Maldives</td>
 <td>MV</td>
 <td></td>
-<td><strong>dv</strong>, en_US</td>
+<td><strong>dv</strong>, en_US, hi, kn, ur_PK</td>
 <td></td>
 </tr>
 <tr>
@@ -1147,14 +1147,14 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Mauritania</td>
 <td>MR</td>
 <td></td>
-<td><strong>ar</strong>, en_US, fr</td>
+<td><strong>ar</strong>, bn, en_US, fr, hi, ur_PK</td>
 <td></td>
 </tr>
 <tr>
 <td>Mauritius</td>
 <td>MU</td>
 <td></td>
-<td><strong>en_MU</strong>, en_US, hi</td>
+<td><strong>en_MU</strong>, en_US, hi, kn</td>
 <td></td>
 </tr>
 <tr>
@@ -1168,7 +1168,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Mexico</td>
 <td>MX</td>
 <td></td>
-<td>en_US, <strong>es</strong>, hi, uk</td>
+<td>en_US, <strong>es</strong>, hi, th, uk</td>
 <td></td>
 </tr>
 <tr>
@@ -1217,7 +1217,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Morocco</td>
 <td>MA</td>
 <td></td>
-<td><strong>ar</strong>, en_US, es, fr, zgh</td>
+<td><strong>ar</strong>, en_US, es, fr, hi, ur_PK, zgh</td>
 <td>GOVERNMENT</td>
 </tr>
 <tr>
@@ -1238,7 +1238,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Namibia</td>
 <td>NA</td>
 <td></td>
-<td><strong>en_NA</strong>, en_US, uk</td>
+<td><strong>en_NA</strong>, en_US, kn, uk</td>
 <td></td>
 </tr>
 <tr>
@@ -1252,7 +1252,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Nepal</td>
 <td>NP</td>
 <td></td>
-<td>en_US, hi, kn, mr, <strong>ne</strong></td>
+<td>en_US, gu, hi, kn, mr, <strong>ne</strong></td>
 <td>WORKDAY</td>
 </tr>
 <tr>
@@ -1343,7 +1343,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Oman</td>
 <td>OM</td>
 <td></td>
-<td><strong>ar</strong>, en_US, hi, ur_PK</td>
+<td><strong>ar</strong>, en_US, hi, kn, ml, ur_PK</td>
 <td></td>
 </tr>
 <tr>
@@ -1364,7 +1364,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Palestine</td>
 <td>PS</td>
 <td></td>
-<td><strong>ar</strong>, en_US</td>
+<td><strong>ar</strong>, en_US, ur_PK</td>
 <td>CATHOLIC, ORTHODOX</td>
 </tr>
 <tr>
@@ -1399,7 +1399,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Philippines</td>
 <td>PH</td>
 <td></td>
-<td><strong>en_PH</strong>, en_US, fil, th</td>
+<td><strong>en_PH</strong>, en_US, fil, kn, th</td>
 <td>WORKDAY</td>
 </tr>
 <tr>
@@ -1434,7 +1434,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Qatar</td>
 <td>QA</td>
 <td></td>
-<td><strong>ar_QA</strong>, en_US, hi, ur_PK</td>
+<td><strong>ar_QA</strong>, en_US, hi, kn, ml, ur_PK</td>
 <td>BANK</td>
 </tr>
 <tr>
@@ -1574,7 +1574,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Singapore</td>
 <td>SG</td>
 <td></td>
-<td><strong>en_SG</strong>, en_US, hi, ms, th, zh_CN</td>
+<td><strong>en_SG</strong>, en_US, hi, kn, ml, mr, ms, th, vi, zh_CN</td>
 <td></td>
 </tr>
 <tr>
@@ -1609,14 +1609,14 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Somalia</td>
 <td>SO</td>
 <td></td>
-<td>ar, en_US, <strong>so</strong></td>
+<td>ar, en_US, hi, <strong>so</strong>, ur_PK</td>
 <td></td>
 </tr>
 <tr>
 <td>South Africa</td>
 <td>ZA</td>
 <td></td>
-<td>en_US, <strong>en_ZA</strong>, hi, ur_PK</td>
+<td>en_US, <strong>en_ZA</strong>, hi, kn, ur_PK</td>
 <td></td>
 </tr>
 <tr>
@@ -1658,7 +1658,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Sudan</td>
 <td>SD</td>
 <td></td>
-<td><strong>ar_SD</strong>, en_US, hi</td>
+<td><strong>ar_SD</strong>, en_US, hi, ur_PK</td>
 <td></td>
 </tr>
 <tr>
@@ -1693,28 +1693,28 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Syrian Arab Republic</td>
 <td>SY</td>
 <td></td>
-<td><strong>ar</strong>, en_US</td>
+<td><strong>ar</strong>, en_US, hi, ur_PK</td>
 <td></td>
 </tr>
 <tr>
 <td>Taiwan</td>
 <td>TW</td>
 <td></td>
-<td>en_US, th, zh_CN, <strong>zh_TW</strong></td>
+<td>en_US, ko, th, zh_CN, <strong>zh_TW</strong></td>
 <td>GOVERNMENT, OPTIONAL, SCHOOL, WORKDAY</td>
 </tr>
 <tr>
 <td>Tajikistan</td>
 <td>TJ</td>
 <td></td>
-<td>en_US, ru, <strong>tg</strong></td>
+<td>en_US, ru, <strong>tg</strong>, uk</td>
 <td></td>
 </tr>
 <tr>
 <td>Tanzania</td>
 <td>TZ</td>
 <td></td>
-<td>en_US, <strong>sw</strong></td>
+<td>en_US, kn, <strong>sw</strong></td>
 <td>BANK</td>
 </tr>
 <tr>
@@ -1763,7 +1763,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Tunisia</td>
 <td>TN</td>
 <td></td>
-<td><strong>ar</strong>, en_US, fr_TN, hi</td>
+<td><strong>ar</strong>, en_US, fr_TN, hi, ur_PK</td>
 <td></td>
 </tr>
 <tr>
@@ -1777,7 +1777,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Turkmenistan</td>
 <td>TM</td>
 <td></td>
-<td>en_US, ru, <strong>tk</strong></td>
+<td>en_US, ru, <strong>tk</strong>, uk</td>
 <td></td>
 </tr>
 <tr>
@@ -1812,7 +1812,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>United Arab Emirates</td>
 <td>AE</td>
 <td></td>
-<td><strong>ar</strong>, en_US, hi, th, ur_PK</td>
+<td><strong>ar</strong>, en_US, hi, kn, ml, th, ur_PK</td>
 <td>GOVERNMENT, OPTIONAL</td>
 </tr>
 <tr>
@@ -1896,14 +1896,14 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Western Sahara</td>
 <td>EH</td>
 <td></td>
-<td><strong>ar</strong>, en_US, es, fr</td>
+<td><strong>ar</strong>, en_US, es, fr, ur_PK</td>
 <td></td>
 </tr>
 <tr>
 <td>Yemen</td>
 <td>YE</td>
 <td></td>
-<td><strong>ar</strong>, en_US, hi</td>
+<td><strong>ar</strong>, bn, en_US, hi, kn, ur_PK</td>
 <td>SCHOOL, WORKDAY</td>
 </tr>
 <tr>
@@ -1965,7 +1965,7 @@ code when available. The following financial markets are available:
 <td>Bolsa Mexicana de Valores</td>
 <td>XMEX</td>
 <td>Bolsa Mexicana de Valores (BMV) holidays</td>
-<td>en_US, <strong>es</strong>, uk</td>
+<td>en_US, <strong>es</strong>, hi, th, uk</td>
 <td></td>
 </tr>
 <tr>
@@ -2011,6 +2011,13 @@ code when available. The following financial markets are available:
 <td></td>
 </tr>
 <tr>
+<td>Bursa Malaysia</td>
+<td>XKLS</td>
+<td>Bursa Malaysia (MYX) market holidays</td>
+<td>en_US, <strong>ms_MY</strong>, th</td>
+<td></td>
+</tr>
+<tr>
 <td>Chicago Mercantile Exchange</td>
 <td>XCME</td>
 <td>Chicago Mercantile Exchange market holidays</td>
@@ -2021,28 +2028,28 @@ code when available. The following financial markets are available:
 <td>Dubai Financial Market</td>
 <td>XDFM</td>
 <td>Dubai Financial Market (DFM) holidays</td>
-<td><strong>ar</strong>, en_US, hi, th, ur_PK</td>
+<td><strong>ar</strong>, en_US, hi, kn, ml, th, ur_PK</td>
 <td></td>
 </tr>
 <tr>
 <td>Euronext</td>
 <td>ENX</td>
 <td>Euronext (Amsterdam, Athens, Brussels, Dublin, Lisbon, Milan, Oslo and Paris) market holidays</td>
-<td>el, <strong>en_GB</strong>, en_US, fr, it, nl, no, pt_PT, uk</td>
+<td>el, <strong>en_GB</strong>, en_US, fr, it, nl, no, pt_PT, uk, zh_CN</td>
 <td>HALF_DAY</td>
 </tr>
 <tr>
 <td>European Central Bank</td>
 <td>XECB</td>
 <td>Trans-European Automated Real-time Gross Settlement (TARGET2)</td>
-<td>de, <strong>en_GB</strong>, en_US, es, fr, it, uk</td>
+<td>de, <strong>en_GB</strong>, en_US, es, fr, it, nl, pt_PT, uk, zh_CN</td>
 <td></td>
 </tr>
 <tr>
 <td>Federal Reserve</td>
 <td>XFED</td>
 <td>Federal Reserve Banks holidays</td>
-<td><strong>en_US</strong>, th, uk</td>
+<td><strong>en_US</strong>, hi, th, uk</td>
 <td></td>
 </tr>
 <tr>
@@ -2050,6 +2057,13 @@ code when available. The following financial markets are available:
 <td>XETR</td>
 <td>Deutsche Börse Cash Market (Frankfurt Stock Exchange and Xetra) holidays</td>
 <td><strong>de</strong>, en_US, kn, th, uk</td>
+<td></td>
+</tr>
+<tr>
+<td>Ho Chi Minh City Stock Exchange</td>
+<td>XSTC</td>
+<td>Ho Chi Minh City Stock Exchange (HOSE) market holidays</td>
+<td>en_US, th, <strong>vi</strong></td>
 <td></td>
 </tr>
 <tr>
@@ -2077,14 +2091,14 @@ code when available. The following financial markets are available:
 <td>Japan Exchange</td>
 <td>XJPX</td>
 <td>Japan Exchange Group (JPX) market holidays</td>
-<td>en_US, <strong>ja</strong>, th</td>
+<td>en_US, <strong>ja</strong>, ko, th</td>
 <td>HALF_DAY</td>
 </tr>
 <tr>
 <td>Johannesburg Stock Exchange</td>
 <td>XJSE</td>
 <td>Johannesburg Stock Exchange (JSE) market holidays</td>
-<td>en_US, <strong>en_ZA</strong>, hi, ur_PK</td>
+<td>en_US, <strong>en_ZA</strong>, hi, kn, ur_PK</td>
 <td>HALF_DAY</td>
 </tr>
 <tr>
@@ -2095,11 +2109,32 @@ code when available. The following financial markets are available:
 <td></td>
 </tr>
 <tr>
+<td>Ljubljana Stock Exchange</td>
+<td>XLJU</td>
+<td>Ljubljana Stock Exchange (LJSE) market holidays</td>
+<td>en_US, <strong>sl</strong>, uk</td>
+<td></td>
+</tr>
+<tr>
 <td>London Stock Exchange</td>
 <td>XLON</td>
 <td>London Stock Exchange (LSE) market holidays</td>
 <td><strong>en_GB</strong>, en_US, th, ur_PK</td>
 <td>HALF_DAY</td>
+</tr>
+<tr>
+<td>Multi Commodity Exchange of India</td>
+<td>XIMC</td>
+<td>Multi Commodity Exchange of India (MCX) market holidays</td>
+<td><strong>en_IN</strong>, en_US, hi</td>
+<td>HALF_DAY</td>
+</tr>
+<tr>
+<td>Muscat Stock Exchange</td>
+<td>XMUS</td>
+<td>Muscat Stock Exchange (MSX) holidays</td>
+<td><strong>ar</strong>, en_US, hi, kn, ml, ur_PK</td>
+<td></td>
 </tr>
 <tr>
 <td>NASDAQ</td>
@@ -2123,11 +2158,25 @@ code when available. The following financial markets are available:
 <td></td>
 </tr>
 <tr>
+<td>Nasdaq Iceland</td>
+<td>XICE</td>
+<td>Nasdaq Iceland market holidays</td>
+<td>en_US, <strong>is</strong>, uk</td>
+<td></td>
+</tr>
+<tr>
 <td>Nasdaq Stockholm</td>
 <td>XSTO</td>
 <td>Nasdaq Stockholm market holidays</td>
 <td>en_US, <strong>sv</strong>, th, uk</td>
 <td>HALF_DAY</td>
+</tr>
+<tr>
+<td>Nasdaq Tallinn</td>
+<td>XTAL</td>
+<td>Nasdaq Tallinn market holidays</td>
+<td>en_US, <strong>et</strong>, uk</td>
+<td></td>
 </tr>
 <tr>
 <td>National Stock Exchange of India</td>
@@ -2161,7 +2210,7 @@ code when available. The following financial markets are available:
 <td>Philippine Stock Exchange</td>
 <td>XPHS</td>
 <td>Philippine Stock Exchange (PSE) market holidays</td>
-<td><strong>en_PH</strong>, en_US, fil, th</td>
+<td><strong>en_PH</strong>, en_US, fil, kn, th</td>
 <td>HALF_DAY</td>
 </tr>
 <tr>
@@ -2175,7 +2224,7 @@ code when available. The following financial markets are available:
 <td>Qatar Stock Exchange</td>
 <td>DSMD</td>
 <td>Qatar Stock Exchange (QSE) holidays</td>
-<td><strong>ar_QA</strong>, en_US, hi, ur_PK</td>
+<td><strong>ar_QA</strong>, en_US, hi, kn, ml, ur_PK</td>
 <td></td>
 </tr>
 <tr>
@@ -2189,28 +2238,28 @@ code when available. The following financial markets are available:
 <td>Shanghai Stock Exchange</td>
 <td>XSHG</td>
 <td>Shanghai Stock Exchange (SSE) market holidays</td>
-<td>en_US, th, <strong>zh_CN</strong>, zh_TW</td>
+<td>en_US, ko, th, <strong>zh_CN</strong>, zh_TW</td>
 <td></td>
 </tr>
 <tr>
 <td>Shenzhen Stock Exchange</td>
 <td>XSHE</td>
 <td>Shenzhen Stock Exchange (SZSE) market holidays</td>
-<td>en_US, th, <strong>zh_CN</strong>, zh_TW</td>
+<td>en_US, ko, th, <strong>zh_CN</strong>, zh_TW</td>
 <td></td>
 </tr>
 <tr>
 <td>SIFMA</td>
 <td>XSIF</td>
 <td>Securities Industry and Financial Markets Association (SIFMA) holidays</td>
-<td><strong>en_US</strong>, th</td>
+<td><strong>en_US</strong>, hi, th</td>
 <td>HALF_DAY</td>
 </tr>
 <tr>
 <td>Singapore Exchange</td>
 <td>XSES</td>
 <td>Singapore Exchange (SGX) market holidays</td>
-<td><strong>en_SG</strong>, en_US, hi, ms, th, zh_CN</td>
+<td><strong>en_SG</strong>, en_US, hi, kn, ml, mr, ms, th, vi, zh_CN</td>
 <td>HALF_DAY</td>
 </tr>
 <tr>
@@ -2221,10 +2270,17 @@ code when available. The following financial markets are available:
 <td></td>
 </tr>
 <tr>
+<td>Stock Exchange of Thailand</td>
+<td>XBKK</td>
+<td>Stock Exchange of Thailand (SET) market holidays</td>
+<td>en_US, <strong>th</strong>, uk</td>
+<td></td>
+</tr>
+<tr>
 <td>Taiwan Stock Exchange</td>
 <td>XTAI</td>
 <td>Taiwan Stock Exchange market holidays</td>
-<td>en_US, th, zh_CN, <strong>zh_TW</strong></td>
+<td>en_US, ko, th, zh_CN, <strong>zh_TW</strong></td>
 <td></td>
 </tr>
 <tr>
@@ -2268,3 +2324,13 @@ requests](https://github.com/vacanza/holidays/pulls) are always welcome. Please 
 
 Code and documentation are available according to the MIT License (see
 [LICENSE](https://github.com/vacanza/holidays/blob/dev/LICENSE)).
+
+## Supporters
+
+Thank you to our supporters.
+
+We run our GitHub Actions CI on
+[Blacksmith](https://www.blacksmith.sh/pricing#oss) runners across Linux,
+macOS, and Windows.
+
+<a href="https://www.blacksmith.sh/pricing#oss"><img src="https://raw.githubusercontent.com/vacanza/holidays/dev/docs/img/logo/blacksmith.png" alt="Blacksmith" width="300"></a>

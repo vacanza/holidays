@@ -32,7 +32,7 @@ class Jamaica(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, Sta
     default_language = "en_JM"
     # %s (observed).
     observed_label = tr("%s (observed)")
-    supported_languages = ("en_JM", "en_US", "ur_PK")
+    supported_languages = ("en_JM", "en_US", "hi", "ur_PK")
 
     def __init__(self, *args, **kwargs):
         ChristianHolidays.__init__(self)

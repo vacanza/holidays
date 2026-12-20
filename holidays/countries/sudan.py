@@ -33,7 +33,7 @@ class Sudan(HolidayBase, ChristianHolidays, IslamicHolidays):
     default_language = "ar_SD"
     # %s (estimated).
     estimated_label = tr("%s (تقديري)")
-    supported_languages = ("ar_SD", "en_US", "hi")
+    supported_languages = ("ar_SD", "en_US", "hi", "ur_PK")
     start_year = 1985
     weekend = {FRI, SAT}
 
