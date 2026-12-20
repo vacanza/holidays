@@ -43,7 +43,7 @@ class Cambodia(HolidayBase, InternationalHolidays, StaticHolidays, ThaiCalendarH
 
     country = "KH"
     default_language = "km"
-    supported_languages = ("en_US", "km", "th")
+    supported_languages = ("en_US", "km", "kn", "th")
     # Available post-Independence from 1993 afterwards
     start_year = 1993
 

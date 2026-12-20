@@ -10,6 +10,7 @@
 #  Website: https://github.com/vacanza/holidays
 #  License: MIT (see LICENSE file)
 
+from datetime import date
 from unittest import TestCase
 
 from holidays.constants import GOVERNMENT, SCHOOL
@@ -594,6 +595,15 @@ class TestTaiwan(CommonCountryTests, WorkingDayTests, TestCase):
         self.assertNoWorkdayHolidayName(
             name, range(self.start_year, 2000), range(2025, self.end_year)
         )
+
+    def test_observed_dates_do_not_depend_on_language(self):
+        for year in (2020, 2037, 2048, 2054, 2065, 2076, 2082, 2093, 2099):
+            expected = Taiwan(years=year, language="en_US")
+            for language in Taiwan.supported_languages:
+                with self.subTest(year=year, language=language):
+                    actual = Taiwan(years=year, language=language)
+                    self.assertEqual(actual.keys(), expected.keys())
+                    self.assertIn(date(year, 4, 2), actual)
 
     def test_1998(self):
         self.assertHolidaysInYear(
@@ -1223,6 +1233,37 @@ class TestTaiwan(CommonCountryTests, WorkingDayTests, TestCase):
             ("2022-10-25", "Taiwan Retrocession Day"),
             ("2022-11-12", "Chinese Cultural Renaissance Day; Dr. Sun Yat-sen's Birthday"),
             ("2022-12-25", "Constitution Day"),
+        )
+
+    def test_l10n_ko(self):
+        self.assertLocalizedHolidays(
+            "ko",
+            ("2022-01-01", "개국기념일"),
+            ("2022-01-31", "춘절 전날"),
+            ("2022-02-01", "도교절; 춘절"),
+            ("2022-02-02", "춘절"),
+            ("2022-02-03", "춘절"),
+            ("2022-02-04", "휴무일 (2022-01-22 대체 근무)"),
+            ("2022-02-28", "화평기념일"),
+            ("2022-03-08", "여성의 날"),
+            ("2022-03-12", "식목일; 쑨원 서거 기념일"),
+            ("2022-03-14", "반침략의 날"),
+            ("2022-03-29", "청년절; 혁명 선열 기념일"),
+            ("2022-04-04", "아동절"),
+            ("2022-04-05", "청명절"),
+            ("2022-05-01", "노동절"),
+            ("2022-05-08", "석가탄신일"),
+            ("2022-06-03", "단오절"),
+            ("2022-07-15", "계엄 해제 기념일"),
+            ("2022-09-03", "군인절"),
+            ("2022-09-09", "중추절 대체 휴일"),
+            ("2022-09-10", "중추절"),
+            ("2022-09-28", "공자 탄신 기념일; 교사절"),
+            ("2022-10-10", "국경일"),
+            ("2022-10-24", "대만 유엔의 날"),
+            ("2022-10-25", "대만 광복절"),
+            ("2022-11-12", "쑨원 탄신 기념일; 중화문화 부흥절"),
+            ("2022-12-25", "헌법 시행 기념일"),
         )
 
     def test_l10n_th(self):

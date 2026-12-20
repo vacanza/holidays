@@ -18,11 +18,11 @@ import warnings
 from bisect import bisect_left, bisect_right
 from calendar import isleap
 from collections.abc import Iterable
-from datetime import date, datetime, timedelta, timezone
+from datetime import UTC, date, datetime, timedelta
 from functools import cached_property
 from gettext import gettext, translation
 from pathlib import Path
-from typing import Any, Literal, Union, cast
+from typing import Any, Literal, cast
 
 from dateutil.parser import parse
 
@@ -78,68 +78,13 @@ class HolidayBase(dict[date, str]):
     To maximize performance, the holiday list is lazily populated one year at a time.
     On instantiation, the object is empty. Once a date is accessed, the full calendar
     year for that date is generated, unless `expand` is set to `False`. To pre-populate
-    holidays, instantiate the class with the `years` argument:
-
-        us_holidays = holidays.US(years=2020)
+    holidays, instantiate the class with the `years` argument.
 
     It is recommended to use the
     [country_holidays()][holidays.utils.country_holidays] function for instantiation.
 
-    Example usage:
-
-        >>> from holidays import country_holidays
-        >>> us_holidays = country_holidays('US')
-        # For a specific subdivisions (e.g. state or province):
-        >>> california_holidays = country_holidays('US', subdiv='CA')
-
-    The below will cause 2015 holidays to be calculated on the fly:
-
-        >>> from datetime import date
-        >>> assert date(2015, 1, 1) in us_holidays
-
-    This will be faster because 2015 holidays are already calculated:
-
-        >>> assert date(2015, 1, 2) not in us_holidays
-
     The [`HolidayBase`][holidays.holiday_base.HolidayBase] class also recognizes strings
-    of many formats and numbers representing a POSIX timestamp:
-
-        >>> assert '2014-01-01' in us_holidays
-        >>> assert '1/1/2014' in us_holidays
-        >>> assert 1388597445 in us_holidays
-
-    Show the holiday's name:
-
-        >>> us_holidays.get('2014-01-01')
-        "New Year's Day"
-
-    Check a range:
-
-        >>> us_holidays['2014-01-01': '2014-01-03']
-        [datetime.date(2014, 1, 1)]
-
-    List all 2020 holidays:
-
-        >>> us_holidays = country_holidays('US', years=2020)
-        >>> for day in sorted(us_holidays.items()):
-        ...     print(day)
-        (datetime.date(2020, 1, 1), "New Year's Day")
-        (datetime.date(2020, 1, 20), 'Martin Luther King Jr. Day')
-        (datetime.date(2020, 2, 17), "Washington's Birthday")
-        (datetime.date(2020, 5, 25), 'Memorial Day')
-        (datetime.date(2020, 7, 3), 'Independence Day (observed)')
-        (datetime.date(2020, 7, 4), 'Independence Day')
-        (datetime.date(2020, 9, 7), 'Labor Day')
-        (datetime.date(2020, 10, 12), 'Columbus Day')
-        (datetime.date(2020, 11, 11), 'Veterans Day')
-        (datetime.date(2020, 11, 26), 'Thanksgiving Day')
-        (datetime.date(2020, 12, 25), 'Christmas Day')
-
-    Some holidays are only present in parts of a country:
-
-        >>> us_pr_holidays = country_holidays('US', subdiv='PR')
-        >>> assert '2018-01-06' not in us_holidays
-        >>> assert '2018-01-06' in us_pr_holidays
+    of many formats and numbers representing a POSIX timestamp.
 
     Append custom holiday dates by passing one of the following:
 
@@ -149,41 +94,10 @@ class HolidayBase(dict[date, str]):
     * A single date value of any of the supported types above; 'Holiday' will be used as
       the default name.
 
-    ```python
-    >>> custom_holidays = country_holidays('US', years=2015)
-    >>> custom_holidays.update({'2015-01-01': "New Year's Day"})
-    >>> custom_holidays.update(['2015-07-01', '07/04/2015'])
-    >>> custom_holidays.update(date(2015, 12, 25))
-    >>> assert date(2015, 1, 1) in custom_holidays
-    >>> assert date(2015, 1, 2) not in custom_holidays
-    >>> assert '12/25/2015' in custom_holidays
-    ```
-
-    For special (one-off) country-wide holidays handling use
-    `special_public_holidays`:
-
-        special_public_holidays = {
-            1977: ((JUN, 7, "Silver Jubilee of Elizabeth II"),),
-            1981: ((JUL, 29, "Wedding of Charles and Diana"),),
-            1999: ((DEC, 31, "Millennium Celebrations"),),
-            2002: ((JUN, 3, "Golden Jubilee of Elizabeth II"),),
-            2011: ((APR, 29, "Wedding of William and Catherine"),),
-            2012: ((JUN, 5, "Diamond Jubilee of Elizabeth II"),),
-            2022: (
-                (JUN, 3, "Platinum Jubilee of Elizabeth II"),
-                (SEP, 19, "State Funeral of Queen Elizabeth II"),
-            ),
-        }
-
-        def _populate(self, year):
-            super()._populate(year)
-
-            ...
-
     For more complex logic, like 4th Monday of January, you can inherit the
-    [`HolidayBase`][holidays.holiday_base.HolidayBase] class and define your own `_populate()`
-    method.
-    See documentation for examples.
+    [`HolidayBase`][holidays.holiday_base.HolidayBase] class and define your own
+    `_populate_public_holidays()` method.
+    See [documentation](examples.md) for examples.
     """
 
     country: str
@@ -231,6 +145,33 @@ class HolidayBase(dict[date, str]):
     parent_entity: type["HolidayBase"] | None = None
     """Optional parent entity to reference as a base."""
 
+    def _normalize_categories(self, categories: CategoryArg | None) -> set[str]:
+        """Normalize and validate the given holiday categories.
+
+        Args:
+            categories:
+                Requested holiday categories.
+
+        Returns:
+            The normalized categories.
+
+        Raises:
+            ValueError:
+                If no category is given while `default_category` is not set, or if
+                one of the given categories is not supported by this entity.
+        """
+        normalized = _normalize_arguments(str, categories)
+        if not normalized:
+            if not self.default_category:
+                raise ValueError("Categories cannot be empty if `default_category` is not set.")
+
+            normalized = {self.default_category}
+
+        if unknown_categories := normalized.difference(self.supported_categories):
+            raise ValueError(f"Category is not supported: {', '.join(unknown_categories)}.")
+
+        return normalized
+
     def __init__(
         self,
         years: YearArg | None = None,
@@ -245,14 +186,14 @@ class HolidayBase(dict[date, str]):
         """
         Args:
             years:
-                The year(s) to pre-calculate public holidays for at instantiation.
+                The year(s) to pre-calculate holidays for at instantiation.
 
             expand:
                 Whether the entire year is calculated when one date from that year
                 is requested.
 
             observed:
-                Whether to include the dates when public holiday are observed
+                Whether to include the dates when holidays are observed
                 (e.g. a holiday falling on a Sunday being observed the
                 following Monday). This doesn't work for all countries.
 
@@ -308,14 +249,7 @@ class HolidayBase(dict[date, str]):
         if self.default_category and self.default_category not in self.supported_categories:
             raise ValueError("The default category must be listed in supported categories.")
 
-        if not self.default_category and not categories:
-            raise ValueError("Categories cannot be empty if `default_category` is not set.")
-
-        categories = _normalize_arguments(str, categories) or {self.default_category}
-        if unknown_categories := categories.difference(  # type: ignore[union-attr]
-            self.supported_categories
-        ):
-            raise ValueError(f"Category is not supported: {', '.join(unknown_categories)}.")
+        categories = self._normalize_categories(categories)
 
         # Subdivision validation.
         if subdiv := subdiv or prov or state:
@@ -325,10 +259,16 @@ class HolidayBase(dict[date, str]):
 
             subdivision_aliases = tuple(self.subdivisions_aliases)
             supported_subdivisions = set(
-                self.subdivisions
-                + subdivision_aliases
-                + self._deprecated_subdivisions
-                + (self.parent_entity.subdivisions if self.parent_entity else ())
+                (
+                    self.subdivisions + subdivision_aliases + self._deprecated_subdivisions
+                    if self.subdivisions
+                    else ()
+                )
+                + (
+                    self.parent_entity.subdivisions
+                    if self.parent_entity and hasattr(self, "parent_entity_subdivision_code")
+                    else ()
+                )
             )
 
             # Unsupported subdivisions.
@@ -387,15 +327,15 @@ class HolidayBase(dict[date, str]):
         for year in self.years:
             self._populate(year)
 
-    def __add__(
-        self, other: Union[int, "HolidayBase", "HolidaySum"]
-    ) -> "HolidayBase | HolidaySum":
-        """Add another dictionary of public holidays creating a
+        self._initialized = True
+
+    def __add__(self, other: "int | HolidayBase | HolidaySum") -> "HolidayBase | HolidaySum":
+        """Add another holidays object creating a
         [`HolidaySum`][holidays.holiday_base.HolidaySum] object.
 
         Args:
             other:
-                The dictionary of public holiday to be added.
+                The `HolidayBase` or `HolidaySum` object to be added..
 
         Returns:
             A [`HolidaySum`][holidays.holiday_base.HolidaySum]
@@ -459,7 +399,7 @@ class HolidayBase(dict[date, str]):
             # This part is responsible for _add_holiday_* syntactic sugar support.
             add_holiday_prefix = "_add_holiday_"
             # Raise early if prefix doesn't match to avoid patterns checks.
-            if name[: len(add_holiday_prefix)] != add_holiday_prefix:
+            if not name.startswith(add_holiday_prefix):
                 raise e
 
             tokens = name.split("_")
@@ -563,7 +503,7 @@ class HolidayBase(dict[date, str]):
 
     def __getitem__(self, key: DateLike) -> Any:
         if isinstance(key, slice):
-            if not key.start or not key.stop:
+            if key.start is None or key.stop is None:
                 raise ValueError("Both start and stop must be given.")
 
             start = self.__keytransform__(key.start)
@@ -656,7 +596,7 @@ class HolidayBase(dict[date, str]):
 
         # Key is `float` or `int` instance.
         elif isinstance(key, (float, int)):
-            dt = datetime.fromtimestamp(key, timezone.utc).date()
+            dt = datetime.fromtimestamp(key, UTC).date()
 
         # Key is not supported.
         else:
@@ -714,11 +654,19 @@ class HolidayBase(dict[date, str]):
         return "holidays.HolidayBase()"
 
     def __setattr__(self, key: str, value: Any) -> None:
+        if key == "categories":
+            value = self._normalize_categories(value)
+        elif key == "years":
+            value = _normalize_arguments(int, value)
+
         dict.__setattr__(self, key, value)
 
-        if self and key in {"categories", "observed"}:
+        # Re-populate the holidays for the attributes the constructor accepts,
+        # as if they had been given to it. Skipped while the object is still
+        # being built, where __init__ populates them itself.
+        if getattr(self, "_initialized", False) and key in {"categories", "observed", "years"}:
             self.clear()
-            for year in self.years:  # Re-populate holidays for each year.
+            for year in tuple(self.years):  # Re-populate holidays for each year.
                 self._populate(year)
 
     def __setitem__(self, key: DateLike, value: str) -> None:
@@ -734,6 +682,8 @@ class HolidayBase(dict[date, str]):
     def __setstate__(self, state: dict[str, Any]) -> None:
         """Restore the object's state after deserialization."""
         self.__dict__.update(state)
+        # States serialized before the attribute existed are already populated.
+        self._initialized = True
         self._init_translation()
 
     def __str__(self) -> str:
@@ -788,6 +738,25 @@ class HolidayBase(dict[date, str]):
             subdivision_aliases[subdivision].append(alias)
 
         return subdivision_aliases
+
+    @classmethod
+    def get_supported_options(cls) -> dict[str, Any]:
+        """Get entity-specific options.
+
+        These are the keyword-only arguments an entity accepts in addition to the
+        common ones (e.g. `include_sundays` for Sweden). They can also be passed to
+        [country_holidays()][holidays.utils.country_holidays] and
+        [financial_holidays()][holidays.utils.financial_holidays].
+
+        Returns:
+            A dictionary mapping option names to their default values.
+        """
+        options: dict[str, Any] = {}
+        for entity_cls in reversed(cls.__mro__):
+            if issubclass(entity_cls, HolidayBase) and (init := vars(entity_cls).get("__init__")):
+                options.update(init.__kwdefaults__ or {})
+
+        return options
 
     def _init_translation(self) -> None:
         """Initialize translation function based on language settings."""
@@ -1125,9 +1094,7 @@ class HolidayBase(dict[date, str]):
         elif lookup == "contains":
             return [dt for dt, name in holiday_name_dates if holiday_name in name]
         elif lookup == "startswith":
-            return [
-                dt for dt, name in holiday_name_dates if holiday_name == name[: len(holiday_name)]
-            ]
+            return [dt for dt, name in holiday_name_dates if name.startswith(holiday_name)]
         elif lookup == "iexact":
             holiday_name_lower = holiday_name.lower()
             return [dt for dt, name in holiday_name_dates if holiday_name_lower == name.lower()]
@@ -1136,7 +1103,7 @@ class HolidayBase(dict[date, str]):
             return [
                 dt
                 for dt, name in holiday_name_dates
-                if holiday_name_lower == name[: len(holiday_name)].lower()
+                if name[: len(holiday_name)].lower().startswith(holiday_name_lower)
             ]
 
         raise AttributeError(f"Unknown lookup type: {lookup}")
@@ -1166,7 +1133,7 @@ class HolidayBase(dict[date, str]):
         if direction not in {"backward", "forward"}:
             raise AttributeError(f"Unknown direction: {direction}")
 
-        dt = self.__keytransform__(target_date or datetime.now().date())
+        dt = self.__keytransform__(datetime.now().date() if target_date is None else target_date)
         if self.expand:
             if direction == "forward" and (next_year := dt.year + 1) not in self.years:
                 self.years.add(next_year)
@@ -1328,7 +1295,7 @@ class HolidayBase(dict[date, str]):
             raise KeyError(holiday_name)
 
         popped = []
-        for dt in dts:
+        for dt in dict.fromkeys(dts):
             holiday_names = self[dt].split(HOLIDAY_NAME_DELIMITER)
             self.pop(dt)
             popped.append(dt)
@@ -1351,7 +1318,7 @@ class HolidayBase(dict[date, str]):
                 holiday_names = [
                     name
                     for name in holiday_names
-                    if holiday_name_lower != name[: len(holiday_name)].lower()
+                    if not name[: len(holiday_name)].lower().startswith(holiday_name_lower)
                 ]
             elif lookup == "contains":
                 holiday_names = [name for name in holiday_names if holiday_name not in name]
@@ -1359,12 +1326,41 @@ class HolidayBase(dict[date, str]):
                 holiday_names = [name for name in holiday_names if holiday_name != name]
             else:  # startswith
                 holiday_names = [
-                    name for name in holiday_names if holiday_name != name[: len(holiday_name)]
+                    name for name in holiday_names if not name.startswith(holiday_name)
                 ]
             if holiday_names:
                 self[dt] = HOLIDAY_NAME_DELIMITER.join(holiday_names)
 
         return popped
+
+    def setdefault(  # type: ignore[override]
+        self, key: DateLike, default: str | None = None
+    ) -> str | None:
+        """Return the holiday name for a given date, adding `default` if it's not a holiday.
+
+        The key is normalized (and, with `expand=True`, its year is populated)
+        before the lookup, so the result doesn't depend on whether the year
+        has already been populated.
+
+        Args:
+            key:
+                The date expressed in one of the following types:
+
+                * `datetime.date`
+                * `datetime.datetime`
+                * `float` or `int` (Unix timestamp)
+                * `str` of any format recognized by `dateutil.parser.parse()`
+
+            default:
+                The holiday name to set if the date is not a holiday. If omitted or
+                `None`, nothing is stored, as a `None` holiday name would break
+                other methods (e.g. `get_list()`).
+
+        Returns:
+            The existing holiday name(s) for the date, otherwise `default`.
+        """
+        key = self.__keytransform__(key)
+        return dict.get(self, key) if default is None else dict.setdefault(self, key, default)
 
     def update(  # type: ignore[override]
         self, *args: dict[DateLike, str] | list[DateLike] | DateLike
@@ -1421,9 +1417,7 @@ class HolidaySum(HolidayBase):
     years: set[int]
     """The years calculated."""
 
-    def __init__(
-        self, h1: Union[HolidayBase, "HolidaySum"], h2: Union[HolidayBase, "HolidaySum"]
-    ) -> None:
+    def __init__(self, h1: "HolidayBase | HolidaySum", h2: "HolidayBase | HolidaySum") -> None:
         """
         Args:
             h1:
@@ -1431,25 +1425,6 @@ class HolidaySum(HolidayBase):
 
             h2:
                 The other HolidayBase object to add.
-
-        Example:
-
-            >>> from holidays import country_holidays
-            >>> nafta_holidays = country_holidays('US', years=2020) + \
-    country_holidays('CA') + country_holidays('MX')
-            >>> dates = sorted(nafta_holidays.items(), key=lambda x: x[0])
-            >>> from pprint import pprint
-            >>> pprint(dates[:10], width=72)
-            [(datetime.date(2020, 1, 1), "Año Nuevo; New Year's Day"),
-             (datetime.date(2020, 1, 20), 'Martin Luther King Jr. Day'),
-             (datetime.date(2020, 2, 3), 'Día de la Constitución'),
-             (datetime.date(2020, 2, 17), "Washington's Birthday"),
-             (datetime.date(2020, 3, 16), 'Natalicio de Benito Juárez'),
-             (datetime.date(2020, 4, 10), 'Good Friday'),
-             (datetime.date(2020, 5, 1), 'Día del Trabajo'),
-             (datetime.date(2020, 5, 25), 'Memorial Day'),
-             (datetime.date(2020, 7, 1), 'Canada Day'),
-             (datetime.date(2020, 7, 3), 'Independence Day (observed)')]
         """
         # Store originals in the holidays attribute.
         self.holidays = []
@@ -1503,5 +1478,7 @@ class HolidaySum(HolidayBase):
 
     def _populate(self, year):
         for operand in self.holidays:
-            operand._populate(year)
+            if year not in operand.years:
+                operand.years.add(year)
+                operand._populate(year)
             self.update(cast("dict[DateLike, str]", operand))

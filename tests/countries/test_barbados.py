@@ -214,3 +214,53 @@ class TestBarbados(CommonCountryTests, TestCase):
             ("2023-12-25", "Christmas Day"),
             ("2023-12-26", "Boxing Day"),
         )
+
+    def test_l10n_default(self):
+        self.assertLocalizedHolidays(
+            ("2026-01-01", "New Year's Day"),
+            ("2026-01-21", "Errol Barrow Day"),
+            ("2026-04-03", "Good Friday"),
+            ("2026-04-06", "Easter Monday"),
+            ("2026-04-28", "National Heroes Day"),
+            ("2026-05-01", "May Day"),
+            ("2026-05-25", "Whit Monday"),
+            ("2026-08-01", "Emancipation Day"),
+            ("2026-08-03", "Kadooment Day"),
+            ("2026-11-30", "Independence Day"),
+            ("2026-12-25", "Christmas Day"),
+            ("2026-12-26", "Boxing Day"),
+        )
+
+    def test_l10n_en_us(self):
+        self.assertLocalizedHolidays(
+            "en_US",
+            ("2026-01-01", "New Year's Day"),
+            ("2026-01-21", "Errol Barrow Day"),
+            ("2026-04-03", "Good Friday"),
+            ("2026-04-06", "Easter Monday"),
+            ("2026-04-28", "National Heroes Day"),
+            ("2026-05-01", "May Day"),
+            ("2026-05-25", "Pentecost Monday"),
+            ("2026-08-01", "Emancipation Day"),
+            ("2026-08-03", "Kadooment Day"),
+            ("2026-11-30", "Independence Day"),
+            ("2026-12-25", "Christmas Day"),
+            ("2026-12-26", "Boxing Day"),
+        )
+
+    def test_l10n_ur_pk(self):
+        self.assertLocalizedHolidays(
+            "ur_PK",
+            ("2026-01-01", "نئے سال کا دن"),
+            ("2026-01-21", "ایرول بیرو کا دن"),
+            ("2026-04-03", "گڈ فرائیڈے"),
+            ("2026-04-06", "ایسٹر پیر"),
+            ("2026-04-28", "ہیروز کا قومی دن"),
+            ("2026-05-01", "یوم مئی"),
+            ("2026-05-25", "وائٹ پیر"),
+            ("2026-08-01", "یوم نجات غلاماں"),
+            ("2026-08-03", "کڈومنٹ ڈے"),
+            ("2026-11-30", "یوم آزادی"),
+            ("2026-12-25", "کرسمس کا دن"),
+            ("2026-12-26", "باکسنگ ڈے"),
+        )

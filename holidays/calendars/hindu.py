@@ -30,6 +30,7 @@ DEV_DIWALI = "DEV_DIWALI"
 DIWALI = "DIWALI"
 DIWALI_INDIA = "DIWALI_INDIA"
 DUSSEHRA = "DUSSEHRA"
+GAAN_NGAI = "GAAN_NGAI"
 GANESH_CHATURTHI = "GANESH_CHATURTHI"
 GOVARDHAN_PUJA = "GOVARDHAN_PUJA"
 GUDI_PADWA = "GUDI_PADWA"
@@ -47,6 +48,7 @@ HOLA_MOHOLLA = "HOLA_MOHOLLA"
 HOLI = "HOLI"
 JANMASHTAMI = "JANMASHTAMI"
 KABIR_JAYANTI = "KABIR_JAYANTI"
+KALI_PUJA = "KALI_PUJA"
 KARWA_CHAUTH = "KARWA_CHAUTH"
 KER_PUJA = "KER_PUJA"
 KHARCHI_PUJA = "KHARCHI_PUJA"
@@ -66,7 +68,9 @@ ONAM = "ONAM"
 PARSHURAM_JAYANTI = "PARSHURAM_JAYANTI"
 PARIVARTINI_EKADASHI = "PARIVARTINI_EKADASHI"
 PITRA_MOKSH_AMAVASYA = "PITRA_MOKSH_AMAVASYA"
+POHELA_BOISHAKH = "POHELA_BOISHAKH"
 PONGAL = "PONGAL"
+PUTHANDU = "PUTHANDU"
 RAKSHA_BANDHAN = "RAKSHA_BANDHAN"
 RAM_NAVAMI = "RAM_NAVAMI"
 RATH_YATRA = "RATH_YATRA"
@@ -741,6 +745,41 @@ class _HinduLunisolar:
         2035: (OCT, 11),
     }
 
+    GAAN_NGAI_DATES = {
+        2001: (JAN, 8),
+        2002: (JAN, 27),
+        2003: (JAN, 16),
+        2004: (JAN, 5),
+        2005: (JAN, 23),
+        2006: (JAN, 12),
+        2007: (JAN, 1),
+        2008: (JAN, 20),
+        2009: ((JAN, 9), (DEC, 30)),
+        2011: (JAN, 18),
+        2012: (JAN, 7),
+        2013: (JAN, 24),
+        2014: (JAN, 13),
+        2015: (JAN, 3),
+        2016: (JAN, 22),
+        2017: ((JAN, 10), (DEC, 31)),
+        2019: (JAN, 19),
+        2020: (JAN, 8),
+        2021: (JAN, 26),
+        2022: (JAN, 15),
+        2023: (JAN, 4),
+        2024: (JAN, 23),
+        2025: (JAN, 12),
+        2026: (JAN, 1),
+        2027: (JAN, 20),
+        2028: ((JAN, 10), (DEC, 29)),
+        2030: (JAN, 17),
+        2031: (JAN, 6),
+        2032: (JAN, 25),
+        2033: (JAN, 13),
+        2034: (JAN, 2),
+        2035: (JAN, 22),
+    }
+
     # https://web.archive.org/web/20250219062212/https://www.timeanddate.com/holidays/india/ganesh-chaturthi
     GANESH_CHATURTHI_DATES = {
         2001: (AUG, 22),
@@ -1395,6 +1434,45 @@ class _HinduLunisolar:
         2035: (JUN, 20),
     }
 
+    # https://web.archive.org/web/20250911083610/https://www.drikpanchang.com/diwali/kali-puja/bengal-kalipuja-date-time.html
+    KALI_PUJA_DATES = {
+        2001: (NOV, 14),
+        2002: (NOV, 4),
+        2003: (OCT, 24),
+        2004: (NOV, 11),
+        2005: (NOV, 1),
+        2006: (OCT, 21),
+        2007: (NOV, 9),
+        2008: (OCT, 28),
+        2009: (OCT, 17),
+        2010: (NOV, 5),
+        2011: (OCT, 26),
+        2012: (NOV, 13),
+        2013: (NOV, 2),
+        2014: (OCT, 23),
+        2015: (NOV, 10),
+        2016: (OCT, 29),
+        2017: (OCT, 19),
+        2018: (NOV, 6),
+        2019: (OCT, 27),
+        2020: (NOV, 14),
+        2021: (NOV, 4),
+        2022: (OCT, 24),
+        2023: (NOV, 12),
+        2024: (OCT, 31),
+        2025: (OCT, 20),
+        2026: (NOV, 8),
+        2027: (OCT, 28),
+        2028: (OCT, 17),
+        2029: (NOV, 5),
+        2030: (OCT, 26),
+        2031: (NOV, 14),
+        2032: (NOV, 2),
+        2033: (OCT, 22),
+        2034: (NOV, 10),
+        2035: (OCT, 30),
+    }
+
     # https://web.archive.org/web/20260123230237/https://www.timeanddate.com/holidays/india/karaka-chaturthi
     KARWA_CHAUTH_DATES = {
         2001: (NOV, 4),
@@ -2000,12 +2078,12 @@ class _HinduLunisolar:
         2010: (AUG, 23),
         2011: (SEP, 9),
         2012: (AUG, 29),
-        2013: (AUG, 20),
-        2014: (SEP, 6),
+        2013: (SEP, 16),
+        2014: (SEP, 7),
         2015: (AUG, 28),
-        2016: (SEP, 13),
+        2016: (SEP, 14),
         2017: (SEP, 4),
-        2018: (AUG, 24),
+        2018: (AUG, 25),
         2019: (SEP, 11),
         2020: (AUG, 31),
         2021: (AUG, 21),
@@ -2142,6 +2220,45 @@ class _HinduLunisolar:
         2035: (OCT, 1),
     }
 
+    # https://web.archive.org/web/20260924233328/https://www.drikpanchang.com/festivals/pohela-boishakh/pohela-boishakh-date-time.html
+    POHELA_BOISHAKH_DATES = {
+        2001: (APR, 14),
+        2002: (APR, 15),
+        2003: (APR, 15),
+        2004: (APR, 14),
+        2005: (APR, 14),
+        2006: (APR, 15),
+        2007: (APR, 15),
+        2008: (APR, 14),
+        2009: (APR, 15),
+        2010: (APR, 15),
+        2011: (APR, 15),
+        2012: (APR, 14),
+        2013: (APR, 15),
+        2014: (APR, 15),
+        2015: (APR, 15),
+        2016: (APR, 14),
+        2017: (APR, 15),
+        2018: (APR, 15),
+        2019: (APR, 15),
+        2020: (APR, 14),
+        2021: (APR, 15),
+        2022: (APR, 15),
+        2023: (APR, 15),
+        2024: (APR, 14),
+        2025: (APR, 15),
+        2026: (APR, 15),
+        2027: (APR, 15),
+        2028: (APR, 14),
+        2029: (APR, 15),
+        2030: (APR, 15),
+        2031: (APR, 15),
+        2032: (APR, 14),
+        2033: (APR, 15),
+        2034: (APR, 15),
+        2035: (APR, 15),
+    }
+
     PONGAL_DATES = {
         2001: (JAN, 14),
         2002: (JAN, 14),
@@ -2178,6 +2295,45 @@ class _HinduLunisolar:
         2033: (JAN, 14),
         2034: (JAN, 14),
         2035: (JAN, 15),
+    }
+
+    # https://web.archive.org/web/20250630095732/https://www.drikpanchang.com/festivals/puthandu/tamil-newyear-date-time.html
+    PUTHANDU_DATES = {
+        2001: (APR, 14),
+        2002: (APR, 14),
+        2003: (APR, 14),
+        2004: (APR, 13),
+        2005: (APR, 14),
+        2006: (APR, 14),
+        2007: (APR, 14),
+        2008: (APR, 13),
+        2009: (APR, 14),
+        2010: (APR, 14),
+        2011: (APR, 14),
+        2012: (APR, 14),
+        2013: (APR, 14),
+        2014: (APR, 14),
+        2015: (APR, 14),
+        2016: (APR, 14),
+        2017: (APR, 14),
+        2018: (APR, 14),
+        2019: (APR, 14),
+        2020: (APR, 14),
+        2021: (APR, 14),
+        2022: (APR, 14),
+        2023: (APR, 14),
+        2024: (APR, 14),
+        2025: (APR, 14),
+        2026: (APR, 14),
+        2027: (APR, 14),
+        2028: (APR, 14),
+        2029: (APR, 14),
+        2030: (APR, 14),
+        2031: (APR, 14),
+        2032: (APR, 14),
+        2033: (APR, 14),
+        2034: (APR, 14),
+        2035: (APR, 14),
     }
 
     # https://web.archive.org/web/20240720191148/https://www.timeanddate.com/holidays/india/raksha-bandhan
@@ -3088,6 +3244,9 @@ class _HinduLunisolar:
     def kabir_jayanti_date(self, year: int) -> tuple[date | None, bool]:
         return self._get_holiday(KABIR_JAYANTI, year)
 
+    def kali_puja_date(self, year: int) -> tuple[date | None, bool]:
+        return self._get_holiday(KALI_PUJA, year)
+
     def karwa_chauth_date(self, year: int) -> tuple[date | None, bool]:
         return self._get_holiday(KARWA_CHAUTH, year)
 
@@ -3142,11 +3301,20 @@ class _HinduLunisolar:
     def parivartini_ekadashi_date(self, year: int) -> tuple[date | None, bool]:
         return self._get_holiday(PARIVARTINI_EKADASHI, year)
 
+    def gaan_ngai_date(self, year: int) -> Iterable[tuple[date, bool]]:
+        return self._get_holiday_set(GAAN_NGAI, year)
+
     def pitra_moksh_amavasya_date(self, year: int) -> tuple[date | None, bool]:
         return self._get_holiday(PITRA_MOKSH_AMAVASYA, year)
 
+    def pohela_boishakh_date(self, year: int) -> tuple[date | None, bool]:
+        return self._get_holiday(POHELA_BOISHAKH, year)
+
     def pongal_date(self, year: int) -> tuple[date | None, bool]:
         return self._get_holiday(PONGAL, year)
+
+    def puthandu_date(self, year: int) -> tuple[date | None, bool]:
+        return self._get_holiday(PUTHANDU, year)
 
     def raksha_bandhan_date(self, year: int) -> tuple[date | None, bool]:
         return self._get_holiday(RAKSHA_BANDHAN, year)

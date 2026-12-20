@@ -44,6 +44,7 @@ class TestKenya(CommonCountryTests, TestCase):
             "2023-11-13",
             "2024-05-10",
             "2024-11-01",
+            "2025-10-17",
         )
 
     def test_new_years_day(self):
@@ -197,7 +198,7 @@ class TestKenya(CommonCountryTests, TestCase):
 
     def test_eid_al_fitr(self):
         name = "Idd-ul-Fitr"
-        self.assertIslamicNoEstimatedHolidayName(
+        self.assertHolidayName(
             name,
             "2019-06-05",
             "2020-05-25",
@@ -205,6 +206,8 @@ class TestKenya(CommonCountryTests, TestCase):
             "2022-05-03",
             "2023-04-21",
             "2024-04-10",
+            "2025-03-31",
+            "2026-03-20",
         )
         self.assertIslamicNoEstimatedHolidayName(name, self.full_range)
         obs_dts = (
@@ -212,7 +215,6 @@ class TestKenya(CommonCountryTests, TestCase):
             "2004-11-15",
             "2009-09-21",
             "2012-08-20",
-            "2025-03-31",
         )
         self.assertIslamicNoEstimatedHolidayName(f"{name} (observed)", obs_dts)
         self.assertNoIslamicNoEstimatedNonObservedHoliday(obs_dts)
@@ -235,7 +237,7 @@ class TestKenya(CommonCountryTests, TestCase):
     def test_eid_al_adha(self):
         name = "Idd-ul-Azha"
         self.assertNoHolidayName(name)
-        self.assertIslamicIslamicNoEstimatedHolidayName(
+        self.assertIslamicHolidayName(
             name,
             "2019-08-12",
             "2020-07-31",
@@ -243,6 +245,8 @@ class TestKenya(CommonCountryTests, TestCase):
             "2022-07-11",
             "2023-06-28",
             "2024-06-17",
+            "2025-06-06",
+            "2026-05-27",
         )
         self.assertIslamicIslamicNoEstimatedHolidayName(name, self.full_range)
 
@@ -342,6 +346,27 @@ class TestKenya(CommonCountryTests, TestCase):
             ("2024-12-12", "Jamhuri Day"),
             ("2024-12-25", "Christmas Day"),
             ("2024-12-26", "Boxing Day"),
+        )
+
+    def test_l10n_kn(self):
+        self.assertLocalizedHolidays(
+            "kn",
+            ("2024-01-01", "ಹೊಸ ವರ್ಷದ ದಿನ"),
+            ("2024-03-29", "ಗುಡ್ ಫ್ರೈಡೆ"),
+            ("2024-04-01", "ಈಸ್ಟರ್ ಸೋಮವಾರ"),
+            ("2024-04-10", "ಈದ್ ಅಲ್-ಫಿತರ್"),
+            ("2024-05-01", "ಕಾರ್ಮಿಕರ ದಿನ"),
+            ("2024-05-10", "ರಾಷ್ಟ್ರೀಯ ಮರ ಬೆಳೆಸುವ ದಿನ"),
+            ("2024-06-01", "ಮದರಕ ದಿನ"),
+            ("2024-06-17", "ಈದ್ ಅಲ್-ಅಧಾ"),
+            ("2024-10-10", "ಉತಮದುನಿ ದಿನ"),
+            ("2024-10-20", "ಮಶುಜಾ ದಿನ"),
+            ("2024-10-21", "ಮಶುಜಾ ದಿನ (ಆಚರಿಸಲಾಗಿದೆ)"),
+            ("2024-10-31", "ದೀಪಾವಳಿ"),
+            ("2024-11-01", "ಪದಗ್ರಹಣ ದಿನ"),
+            ("2024-12-12", "ಜಮ್ಹುರಿ ದಿನ"),
+            ("2024-12-25", "ಕ್ರಿಸ್ಮಸ್ ದಿನ"),
+            ("2024-12-26", "ಬಾಕ್ಸಿಂಗ್ ಡೇ"),
         )
 
     def test_l10n_sw(self):

@@ -29,7 +29,7 @@ class GermanyStockExchange(HolidayBase, ChristianHolidays, InternationalHolidays
 
     market = "XETR"
     default_language = "de"
-    supported_languages = ("de", "en_US", "th", "uk")
+    supported_languages = ("de", "en_US", "kn", "th", "uk")
     start_year = 2016
 
     def __init__(self, *args, **kwargs) -> None:
@@ -37,6 +37,12 @@ class GermanyStockExchange(HolidayBase, ChristianHolidays, InternationalHolidays
         InternationalHolidays.__init__(self)
         StaticHolidays.__init__(self, GermanyStockExchangeStaticHolidays)
         super().__init__(*args, **kwargs)
+
+    def _add_holiday(self, name, *args):
+        if self._is_weekend(*args):
+            return None
+
+        return super()._add_holiday(name, *args)
 
     def _populate_public_holidays(self):
         # New Year's Day.

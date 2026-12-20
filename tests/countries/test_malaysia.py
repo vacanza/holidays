@@ -484,6 +484,8 @@ class TestMalaysia(CommonCountryTests, TestCase):
             "2023-06-28",
             "2024-06-16",
             "2025-06-06",
+            # Eid al-Adha falls on 2072-01-01.
+            "2071-12-31",
         )
         for subdiv, holidays in self.subdiv_islamic_no_estimated_holidays.items():
             match subdiv:

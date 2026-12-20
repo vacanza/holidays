@@ -39,8 +39,8 @@ class Sweden(HolidayBase, ChristianHolidays, InternationalHolidays):
         * [Bank Holidays 2025](https://web.archive.org/web/20250811112642/https://www.riksbank.se/sv/press-och-publicerat/kalender/helgdagar-2025/)
         * [Swedish Annual Leave Law (SFS 1977:480)](https://web.archive.org/web/20260106114757/https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/semesterlag-1977480_sfs-1977-480/)
 
-    In Sweden, ALL sundays are considered a holiday.
-    Initialize this class with `include_sundays=False` to not include sundays as a holiday.
+    In Sweden, all Sundays are considered holidays.
+    Initialize this class with `include_sundays=True` to include Sundays as holidays.
 
     Supported holiday categories:
 
@@ -73,11 +73,11 @@ class Sweden(HolidayBase, ChristianHolidays, InternationalHolidays):
     supported_categories = (BANK, DE_FACTO, OPTIONAL, PUBLIC)
     supported_languages = ("en_US", "sv", "th", "uk")
 
-    def __init__(self, *args, include_sundays: bool = True, **kwargs):
+    def __init__(self, *args, include_sundays: bool = False, **kwargs):
         """
         Args:
             include_sundays:
-                Whether to consider sundays as a holiday (which they are in Sweden)
+                Whether to include Sundays as holidays.
         """
         self.include_sundays = include_sundays
         ChristianHolidays.__init__(self)
@@ -142,11 +142,14 @@ class Sweden(HolidayBase, ChristianHolidays, InternationalHolidays):
         # Second Day of Christmas.
         self._add_christmas_day_two(tr("Annandag jul"))
 
-        # Optionally add all Sundays of the year.
-        if self.include_sundays:
+    def _populate_common_holidays(self):
+        super()._populate_common_holidays()
+
+        if self.include_sundays and PUBLIC in self.categories:
             for dt in _get_all_sundays(self._year):
-                # Sunday.
-                self._add_holiday(tr("Söndag"), dt)
+                if dt not in self:
+                    # Sunday.
+                    self._add_holiday(tr("Söndag"), dt)
 
     def _populate_de_facto_holidays(self):
         # Midsummer Eve.

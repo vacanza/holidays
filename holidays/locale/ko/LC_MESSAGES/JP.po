@@ -1,0 +1,128 @@
+#  holidays
+#  --------
+#  A fast, efficient Python library for generating country, province and state
+#  specific sets of holidays on the fly. It aims to make determining whether a
+#  specific date is a holiday as fast and flexible as possible.
+#
+#  Authors: Vacanza Team and individual contributors (see CONTRIBUTORS file)
+#           dr-prodigy <dr.prodigy.github@gmail.com> (c) 2017-2023
+#           ryanss <ryanssdev@icloud.com> (c) 2014-2017
+#  Website: https://github.com/vacanza/holidays
+#  License: MIT (see LICENSE file)
+#
+# Japan holidays ko localization.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Holidays 0.111\n"
+"Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
+"POT-Creation-Date: 2023-07-23 15:45+0300\n"
+"PO-Revision-Date: 2026-12-07 13:00+0900\n"
+"Last-Translator: Baek Seunghyeon <hyunever100@gmail.com>\n"
+"Language-Team: Holidays Localization Team\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Lingua 4.15.0\n"
+"X-Source-Language: ja\n"
+
+#. Substitute Holiday.
+msgid "振替休日"
+msgstr "대체 휴일"
+
+#. National Holiday.
+msgid "国民の休日"
+msgstr "국민의 휴일"
+
+#. New Year's Day.
+msgid "元日"
+msgstr "새해 첫날"
+
+#. Coming of Age Day.
+msgid "成人の日"
+msgstr "성인의 날"
+
+#. Foundation Day.
+msgid "建国記念の日"
+msgstr "건국기념일"
+
+#. Emperor's Birthday.
+msgid "天皇誕生日"
+msgstr "천황탄생일"
+
+#. Vernal Equinox Day.
+msgid "春分の日"
+msgstr "춘분의 날"
+
+#. Showa Day.
+msgid "昭和の日"
+msgstr "쇼와의 날"
+
+#. Constitution Day.
+msgid "憲法記念日"
+msgstr "헌법 기념일"
+
+#. Greenery Day.
+msgid "みどりの日"
+msgstr "녹색의 날"
+
+#. Children's Day.
+msgid "こどもの日"
+msgstr "어린이날"
+
+#. Marine Day.
+msgid "海の日"
+msgstr "바다의 날"
+
+#. Mountain Day.
+msgid "山の日"
+msgstr "산의 날"
+
+#. Respect for the Aged Day.
+msgid "敬老の日"
+msgstr "경로의 날"
+
+#. Autumnal Equinox Day.
+msgid "秋分の日"
+msgstr "추분의 날"
+
+#. Sports Day.
+msgid "スポーツの日"
+msgstr "스포츠의 날"
+
+#. Physical Education Day.
+msgid "体育の日"
+msgstr "체육의 날"
+
+#. Culture Day.
+msgid "文化の日"
+msgstr "문화의 날"
+
+#. Labor Thanksgiving Day.
+msgid "勤労感謝の日"
+msgstr "근로감사의 날"
+
+#. Bank Holiday.
+msgid "銀行休業日"
+msgstr "은행 휴무일"
+
+#. The Crown Prince marriage ceremony.
+msgid "結婚の儀"
+msgstr "황태자 결혼식"
+
+#. State Funeral of Emperor Shōwa.
+msgid "大喪の礼"
+msgstr "쇼와 천황 장례식"
+
+#. Enthronement ceremony.
+msgid "即位礼正殿の儀"
+msgstr "즉위례 정전의 의"
+
+#. Enthronement day.
+msgid "天皇の即位の日"
+msgstr "천황 즉위일"
+
+#. Enthronement ceremony.
+msgid "即位礼正殿の儀が行われる日"
+msgstr "즉위례 정전의 의가 열리는 날"

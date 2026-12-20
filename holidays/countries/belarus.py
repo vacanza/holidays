@@ -37,7 +37,7 @@ class Belarus(HolidayBase, ChristianHolidays, InternationalHolidays, StaticHolid
     country = "BY"
     default_language = "be"
     supported_categories = (PUBLIC, WORKDAY)
-    supported_languages = ("be", "en_US", "ru", "th")
+    supported_languages = ("be", "en_US", "ru", "th", "uk")
     # Declaration of State Sovereignty of the BSSR.
     start_year = 1991
 
@@ -89,11 +89,11 @@ class Belarus(HolidayBase, ChristianHolidays, InternationalHolidays, StaticHolid
 
         if self._year >= 1992:
             # Catholic Easter.
-            name_catholic = tr("Каталiцкi Вялiкдзень")
+            name_catholic = tr("Каталіцкі Вялікдзень")
             self._add_easter_sunday(name_catholic, GREGORIAN_CALENDAR)
 
             # Orthodox Easter.
-            name_orthodox = tr("Праваслаўны Вялiкдзень")
+            name_orthodox = tr("Праваслаўны Вялікдзень")
             self._add_easter_sunday(name_orthodox)
 
             if self._year <= 1997:
@@ -150,6 +150,7 @@ class BelarusStaticHolidays:
         * [2024](https://web.archive.org/web/20241005054448/https://belarusbank.by/en/financial-institutions/11151)
         * [2025](https://web.archive.org/web/20241210150222/https://belarusbank.by/en/financial-institutions/11160)
         * [2026](https://web.archive.org/web/20251230174418/https://belarusbank.by/en/financial-institutions/11163)
+        * [2027](https://web.archive.org/web/20261006162139/https://etalonline.by/document/?regnum=c22600499)
     """
 
     # Substituted date format.
@@ -301,4 +302,5 @@ class BelarusStaticHolidays:
             (DEC, 26, DEC, 20),
         ),
         2026: (APR, 20, APR, 25),
+        2027: (MAY, 10, MAY, 8),
     }

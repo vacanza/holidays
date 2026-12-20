@@ -74,6 +74,7 @@ class UnitedStates(
         * [Public Law 89-554](https://web.archive.org/web/20250512204449/https://www.govinfo.gov/content/pkg/STATUTE-80/pdf/STATUTE-80-Pg378.pdf)
         * [E.O. 11582 of February 11th, 1971](https://web.archive.org/web/20250326234305/https://www.archives.gov/federal-register/codification/executive-order/11582.html)
         * [CA Diwali state holiday (AB 268, 2025-2026)](https://web.archive.org/web/20251223175415if_/https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260AB268)
+        * [VA legal holidays (Va. Code § 2.2-3300)](https://web.archive.org/web/20250309075526/https://law.lis.virginia.gov/vacode/title2.2/chapter33/section2.2-3300/)
         * Washington's Birthday:
             * [AK](https://web.archive.org/web/20250306070343/https://doa.alaska.gov/calendar/)
             * [AL](https://web.archive.org/web/20250125202410/https://admincode.legislature.state.al.us/administrative-code/670-X-12-.01)
@@ -101,7 +102,6 @@ class UnitedStates(
             * [TN](https://web.archive.org/web/20250404130210/https://www.tn.gov/about-tn/state-holidays.html)
             * [TX](https://web.archive.org/web/20250314100137/http://www.tsl.texas.gov/ref/abouttx/holidays)
             * [UT](https://web.archive.org/web/20250312095206/https://le.utah.gov/xcode/Title63G/Chapter1/63G-1-S301.html)
-            * [VA](https://web.archive.org/web/20250309075526/https://law.lis.virginia.gov/vacode/title2.2/chapter33/section2.2-3300/)
             * [VT](https://web.archive.org/web/20250415013508/https://legislature.vermont.gov/statutes/section/01/007/00371)
             * [WA](https://web.archive.org/web/20250414010238/https://app.leg.wa.gov/RCW/default.aspx?cite=1.16.050)
             * [WV](https://web.archive.org/web/20250328050144/http://code.wvlegislature.gov/2-2-1/)
@@ -116,6 +116,7 @@ class UnitedStates(
         * Northern Mariana Islands (subdivision MP):
             * <https://web.archive.org/web/20240727045236/https://governor.gov.mp/archived-news/executive-actions-archive/memorandum-2022-legal-holidays/>
             * <https://web.archive.org/web/20250429140158/https://governor.gov.mp/archived-news/executive-actions-archive/memorandum-2022-legal-holidays/>
+            * [2022 Runoff Election Day](https://web.archive.org/web/20251006174500/https://governor.gov.mp/archived-news/memo-runoff-election-day-holiday/)
         * Alaska:
             * [Proclamation 3269 - Admission of the State of Alaska Into the Union](https://web.archive.org/web/20250613173049/https://www.presidency.ucsb.edu/documents/proclamation-3269-admission-the-state-alaska-into-the-union)
             * [Alaska Statutes, Sec. 44.12.010](https://web.archive.org/web/20251014215648/https://www.akleg.gov/basis/statutes.asp#44.12.010)
@@ -1471,6 +1472,14 @@ class UnitedStates(
                 else tr("Columbus Day")
             )
 
+        if self._year >= 2020:
+            # Election Day.
+            self._add_holiday_1_day_past_1st_mon_of_nov(tr("Election Day"))
+
+        if self._year >= 1975:
+            # Day After Thanksgiving.
+            self._add_holiday_1_day_past_4th_thu_of_nov(tr("Day After Thanksgiving"))
+
     def _populate_subdiv_vi_public_holidays(self):
         # Three Kings Day.
         self._add_epiphany_day(tr("Three Kings Day"))
@@ -1691,7 +1700,8 @@ class UnitedStatesStaticHolidays(StaticHolidays):
         * [2020, EO 13965](https://web.archive.org/web/20250212090335/https://www.federalregister.gov/documents/2020/12/16/2020-27807/providing-for-the-closing-of-executive-departments-and-agencies-of-the-federal-government-on)
         * [2024, EO 14129](https://web.archive.org/web/20250219155414/https://www.federalregister.gov/documents/2024/12/26/2024-31143/providing-for-the-closing-of-executive-departments-and-agencies-of-the-federal-government-on)
         * [2025, EO 14133](https://web.archive.org/web/20250218220403/https://www.federalregister.gov/documents/2025/01/03/2024-31766/providing-for-the-closing-of-executive-departments-and-agencies-of-the-federal-government-on-january)
-        * [2025, EO 14371](https://web.archive.org/web/20251219180805/https://www.whitehouse.gov/presidential-actions/2025/12/providing-for-the-closure-of-executive-departments-and-agencies-of-the-federal-government-on-december-24-2025-and-december-26-2025/)
+        * [2025, EO 14371](https://web.archive.org/web/20261102041956/https://www.federalregister.gov/documents/2025/12/23/2025-23847/providing-for-the-closing-of-executive-departments-and-agencies-of-the-federal-government-on)
+        * [2026](https://web.archive.org/web/20261212032859/https://www.whitehouse.gov/presidential-actions/2026/12/providing-for-the-closing-of-executive-departments-and-agencies-of-the-federal-government-on-december-24-2026/)
 
 
     Pre-1971 Inauguration Day observances have been moved here.
@@ -1757,6 +1767,12 @@ class UnitedStatesStaticHolidays(StaticHolidays):
             (DEC, 24, christmas_eve_name),
             (DEC, 26, day_after_christmas_name),
         ),
+        2026: (DEC, 24, christmas_eve_name),
+    }
+
+    special_mp_public_holidays = {
+        # Election Day.
+        2022: (NOV, 25, tr("Election Day")),
     }
 
     # Pre-1953 Inauguration Day observances.
