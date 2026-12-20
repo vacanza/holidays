@@ -143,6 +143,16 @@ class India(
         * Rajasthan:
             * <https://web.archive.org/web/20260718191708/https://rajasthancalendar.co.in/wp-content/uploads/2025/12/Rajasthan-Govt-Calendar-2026.pdf>
             * <https://gad.rajasthan.gov.in/writereaddata/OrdersCirculars/202510160241503725523NotificationRegardingPublicandRestrictedHolidaysfortheyear2026.pdf>
+            * <https://web.archive.org/web/20251213153439/https://gad.rajasthan.gov.in/writereaddata/OLDWEBDATA/PDF/Govt_Holidays_2018_25102017.pdf>
+            * <https://web.archive.org/web/20251213151532/https://gad.rajasthan.gov.in/writereaddata/OLDWEBDATA/PDF/Govt_Holidays_2019_02112018.pdf>
+            * <https://web.archive.org/web/20251213151547/https://gad.rajasthan.gov.in/writereaddata/OLDWEBDATA/PDF/Govt_Holidays_2020_22112019.pdf>
+            * <https://web.archive.org/web/20251213151616/https://gad.rajasthan.gov.in/writereaddata/OLDWEBDATA/PDF/holiday_calender_2021_gr6_26102020.pdf>
+            * <https://web.archive.org/web/20251213151608/https://gad.rajasthan.gov.in/writereaddata/OLDWEBDATA/PDF/Govt_holidays_list_21_10_2021.pdf>
+            * <https://web.archive.org/web/20251213151559/https://gad.rajasthan.gov.in/writereaddata/OLDWEBDATA/PDF/Govt_holidays_list_16_11_2022.pdf>
+            * Rajasthan Gazette (Extraordinary), 10 October 2023, Part 1(A), page 83,
+              notification No. P.6(1)Sa.Pra.Vi./6/2022-2480 (2024 public holidays).
+            * <https://gad.rajasthan.gov.in/writereaddata/OrdersCirculars/202411211241335328466Holidayorder-2025.pdf>
+            * <https://gad.rajasthan.gov.in/writereaddata/OrdersCirculars/202612040240009977110Holidayorder-2027.pdf>
         * Sikkim:
             * <https://web.archive.org/web/20260827185054/https://only30sec.com/wp-content/uploads/2025/11/Sikkim-state-Govt.-2026-holidays-list-pdf-Bank-General-Public-Restricted-holidays.pdf>
         * Tamil Nadu:
@@ -1908,7 +1918,7 @@ class India(
         self._add_holiday_aug_9(tr("International Day of Adivasi Peoples"))
 
         # Khejarli's Martyrdom Day.
-        self._add_teja_dashmi(tr("Khejarli's Shaheedi Diwas"))
+        self._add_teja_dashami(tr("Khejarli's Shaheedi Diwas"))
 
         # Hindu Holidays.
 

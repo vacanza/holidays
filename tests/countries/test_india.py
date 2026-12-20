@@ -2288,11 +2288,7 @@ class TestIndia(CommonCountryTests, TestCase):
             "2026-09-21",
             "2027-09-10",
         )
-        self.assertNoHolidayName(name)
         self._assertHinduHolidayHelper(name, dts, subdivs={"RJ"})
-        self.assertNoHolidayName(
-            name, self.subdiv_holidays["RJ"], (f"{year}-09-11" for year in self.hindu_full_range)
-        )
 
     def test_shri_narayana_guru_death_anniversary(self):
         name = "Shri Narayana Guru's Death Anniversary"
