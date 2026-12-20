@@ -84,7 +84,7 @@ msgstr "சீன வசந்த விழா"
 
 #. Eid al-Fitr.
 msgid "Eid-ul-Fitr"
-msgstr "ஈத்-உல்-பித்ர்"
+msgstr "ஈத் உல்-பித்ர்"
 
 #. Thaipusam.
 msgid "Thaipoosam Cavadee"
