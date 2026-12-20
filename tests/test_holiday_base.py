@@ -839,6 +839,14 @@ class TestHolidaySum(TestCase):
         self.assertListEqual((self.hb_2 + self.hb_1).subdiv, ["Subdiv-3", "Subdiv 1"])
         self.assertEqual((self.hb_1 + self.hb_3).subdiv, "Subdiv 1")
 
+        self.assertSetEqual(
+            (CountryStub1(categories=SCHOOL) + CountryStub1(categories=SCHOOL)).categories,
+            {SCHOOL},
+        )
+        self.assertSetEqual(
+            (CountryStub1(categories=SCHOOL) + self.hb_2).categories, {PUBLIC, SCHOOL}
+        )
+
         self.assertTrue((self.hb_2 + self.hb_3).expand)
         self.assertSetEqual((self.hb_2 + self.hb_3).years, {2014, 2015})
         self.assertSetEqual((self.hb_3 + self.hb_2).years, {2014, 2015})

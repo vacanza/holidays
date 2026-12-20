@@ -1384,6 +1384,7 @@ class HolidaySum(HolidayBase):
     * The `holidays` attribute stores the original holiday collections as a list.
     * The `country` and `subdiv` attributes are combined from all operands and
       may become lists.
+    * The `categories` attribute is the union of all operands' categories.
     * If multiple holidays fall on the same date, their names are merged.
     * Holidays are generated (expanded) for all years included in the operands.
     """
@@ -1416,8 +1417,12 @@ class HolidaySum(HolidayBase):
             else:
                 self.holidays.append(operand)
 
-        # Join years, expand and observed.
+        # Join categories, years, expand and observed.
+        self.supported_categories = tuple(
+            sorted(set(h1.supported_categories).union(h2.supported_categories))
+        )
         kwargs: dict[str, Any] = {
+            "categories": h1.categories | h2.categories,
             "expand": h1.expand or h2.expand,
             "observed": h1.observed or h2.observed,
             "years": h1.years | h2.years,
