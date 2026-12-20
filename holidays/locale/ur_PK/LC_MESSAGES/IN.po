@@ -1012,14 +1012,6 @@ msgstr "بونالو"
 msgid "Bathukamma"
 msgstr "بتھوکما"
 
-#. Following day of Vijaya Dasami.
-msgid "Following day of Vijaya Dasami"
-msgstr ""
-
-#. Following day of Ramzan.
-msgid "Following day of Ramzan"
-msgstr ""
-
 #. Maharaja Bir Bikram Kishore Manikya Bahadur's Birthday.
 msgid "Maharaja Bir Bikram Kishore Manikya Bahadur's Jayanti"
 msgstr "مہاراجہ بیر بکرم کشور مانکیہ بہادر کی جینتی"
