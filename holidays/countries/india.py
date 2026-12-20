@@ -148,6 +148,10 @@ class India(
             * [Tamil Monthly Calendar](https://web.archive.org/web/20231228103352/https://www.tamildailycalendar.com/tamil_monthly_calendar.php)
             * [Tamil Calendar](https://web.archive.org/web/20250429125140/https://www.prokerala.com/general/calendar/tamilcalendar.php)
             * <https://web.archive.org/web/20260827191227/https://only30sec.com/wp-content/uploads/2025/11/Tamil-Nadu-state-Govt.-2026-holidays-list-pdf-Bank-General-Public-Restricted-holidays.pdf>
+            * [Thai Poosam 2021](https://web.archive.org/web/20261220102334/https://www.dtnext.in/tamilnadu/2021/01/05/tamil-nadu-government-declares-thaipoosam-festival-as-public-holiday)
+            * [2022](https://web.archive.org/web/20220630184837/http://www.stationeryprinting.tn.gov.in/extraordinary/2021/525_Ex_II_1.pdf)
+            * [2025](https://web.archive.org/web/20241212031029/https://cms.tn.gov.in/cms_migrated/document/GO/public_e_792_2024.pdf)
+            * [2027](https://web.archive.org/web/20261219202404/https://www.stationeryprinting.tn.gov.in/extraordinary/2026/437_Ex_II_1_2026.pdf)
         * Telangana:
             * <https://web.archive.org/web/20260224050455/https://transport.telangana.gov.in/html/registration-districtcodes.html>
             * <https://web.archive.org/web/20250219131214/https://www.thehindu.com/news/national/telangana/cm-firm-on-having-states-identity-as-tg-not-ts/article68187923.ece>
@@ -385,8 +389,9 @@ class India(
             # Dussehra.
             self._add_dussehra(tr("Dussehra"))
 
-        # Diwali.
-        self._add_diwali_india(tr("Diwali (Deepavali)"))
+        if self._normalized_subdiv != "TN":
+            # Diwali.
+            self._add_diwali_india(tr("Diwali (Deepavali)"))
 
         # Guru Nanak's Birthday.
         self._add_guru_nanak_jayanti(tr("Guru Nanak's Jayanti"))
@@ -2007,6 +2012,9 @@ class India(
 
     # Tamil Nadu.
     def _populate_subdiv_tn_public_holidays(self):
+        # New Year's Day.
+        self._add_new_years_day(tr("New Year's Day"))
+
         # May Day.
         self._add_labor_day(tr("May Day"))
 
@@ -2030,6 +2038,13 @@ class India(
             # Uzhavar Thirunal.
             self._add_holiday(tr("Uzhavar Thirunal"), _timedelta(pongal_dt, +2))
 
+        if self._year >= 2021:
+            # Thaipusam.
+            self._add_thaipusam(tr("Thai Poosam"))
+
+        # Ugadi.
+        self._add_gudi_padwa(tr("Ugadi"))
+
         # Tamil New Year.
         self._add_puthandu(tr("Puthandu"))
 
@@ -2038,6 +2053,16 @@ class India(
 
         # Ayudha Puja.
         self._add_maha_navami(tr("Ayudha Puja"))
+
+        diwali_dates = {
+            2027: (OCT, 28),
+        }
+        # Diwali.
+        name = tr("Diwali (Deepavali)")
+        if dt := diwali_dates.get(self._year):
+            self._add_holiday(name, dt)
+        else:
+            self._add_diwali_india(name)
 
     # Telangana.
     def _populate_subdiv_ts_public_holidays(self):
@@ -2291,6 +2316,13 @@ class IndiaHinduHolidays(_CustomHinduHolidays):
 
     MAHAVIR_JAYANTI_DATES = {
         2027: (APR, 19),
+    }
+
+    THAIPUSAM_DATES = {
+        2021: (JAN, 28),
+        2022: (JAN, 18),
+        2025: (FEB, 11),
+        2026: (FEB, 1),
     }
 
 
