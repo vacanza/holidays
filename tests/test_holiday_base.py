@@ -846,6 +846,8 @@ class TestHolidaySum(TestCase):
         self.assertSetEqual(
             (CountryStub1(categories=SCHOOL) + self.hb_2).categories, {PUBLIC, SCHOOL}
         )
+        ccc = TestCategories.CustomCategoryClass
+        self.assertSetEqual((ccc() + ccc(categories="CC_1")).categories, {"CC", "CC_1"})
 
         self.assertTrue((self.hb_2 + self.hb_3).expand)
         self.assertSetEqual((self.hb_2 + self.hb_3).years, {2014, 2015})

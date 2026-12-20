@@ -1418,6 +1418,7 @@ class HolidaySum(HolidayBase):
                 self.holidays.append(operand)
 
         # Join categories, years, expand and observed.
+        self.default_category = h1.default_category
         self.supported_categories = tuple(
             sorted(set(h1.supported_categories).union(h2.supported_categories))
         )
