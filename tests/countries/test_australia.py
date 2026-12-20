@@ -758,11 +758,11 @@ class TestAustralia(CommonCountryTests, TestCase):
         self.assertSubdivActHolidayName(name, mov_dts)
         self.assertNoSubdivActNonObservedHoliday(mov_dts)
 
-        obs_dts = ("2026-04-27",)
+        obs_dts = ("2026-04-27", "2027-04-26")
         self.assertSubdivActHolidayName(name_observed, obs_dts)
         self.assertNoSubdivActNonObservedHoliday(obs_dts)
         self.assertNoSubdivActHolidayName(
-            name_observed, range(self.start_year, 2026), range(2027, self.end_year)
+            name_observed, range(self.start_year, 2026), range(2028, self.end_year)
         )
 
     def test_anzac_day_nsw(self):
