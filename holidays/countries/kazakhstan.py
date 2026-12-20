@@ -36,6 +36,8 @@ class Kazakhstan(
 
     Islamic holidays:
         * [2025](https://web.archive.org/web/20250429084936/https://qazinform.com/news/first-day-of-ramadan-to-fall-on-march-1-2025-ca393f)
+        * [2026](https://web.archive.org/web/20260427031514/https://kazpravda.kz/n/dumk-obyavilo-daty-musulmanskih-prazdnikov-na-2026-god/)
+        * [2027](https://web.archive.org/web/20261217011156/https://bes.media/news/v-kazahstane-utverdili-kalendar-religioznyh-prazdnikov-na-2027-god/)
     """
 
     country = "KZ"
@@ -46,7 +48,7 @@ class Kazakhstan(
     observed_label = tr("%s (қайта белгіленген демалыс)")
     # %s (observed, estimated).
     observed_estimated_label = tr("%s (қайта белгіленген демалыс, бағаланған)")
-    supported_languages = ("en_US", "kk", "uk")
+    supported_languages = ("en_US", "kk", "ru_KZ", "uk")
     # Kazakhstan declared its sovereignty on 25 October 1990.
     start_year = 1991
 
@@ -152,7 +154,7 @@ class KAZ(Kazakhstan):
 
 
 class KazakhstanIslamicHolidays(_CustomIslamicHolidays):
-    EID_AL_ADHA_DATES_CONFIRMED_YEARS = (2006, 2025)
+    EID_AL_ADHA_DATES_CONFIRMED_YEARS = (2006, 2027)
     EID_AL_ADHA_DATES = {
         2006: (JAN, 10),
         2015: (SEP, 24),

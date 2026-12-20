@@ -25,17 +25,18 @@ from holidays.calendars.gregorian import (
     SEP,
     OCT,
     NOV,
+    DEC,
     THU,
     FRI,
     SAT,
     _timedelta,
 )
-from holidays.groups import IslamicHolidays
+from holidays.groups import IslamicHolidays, StaticHolidays
 from holidays.helpers import tr
 from holidays.holiday_base import HolidayBase
 
 
-class Oman(HolidayBase, IslamicHolidays):
+class Oman(HolidayBase, IslamicHolidays, StaticHolidays):
     """Oman holidays.
 
     References:
@@ -52,8 +53,14 @@ class Oman(HolidayBase, IslamicHolidays):
             * [2023](https://web.archive.org/web/20231119124812/https://timesofoman.com/article/138473-53rd-national-day-holidays-announced-in-oman)
             * [2024](https://web.archive.org/web/20241112225931/https://timesofoman.com/article/151930-holiday-declared-in-oman-for-national-day)
             * [2025](https://web.archive.org/web/20251215170354/https://timesofoman.com/article/164821-national-day-holidays-announced-in-oman-2)
+        * 2020:
+            * [Islamic New Year](https://web.archive.org/web/20261213115715/https://timesofoman.com/article/90788-muharram-holiday-announced-in-oman)
         * 2021:
             * [Eid al-Fitr](https://web.archive.org/web/20210520163344/https://www.omanobserver.om/article/1100376/oman/community/eid-al-fitr-holidays-announced-in-oman)
+        * 2022:
+            * [Islamic New Year](https://web.archive.org/web/20261213115717/https://www.omanobserver.om/article/1122522/oman/community/holy-prophet-hijra-holiday-on-july-31)
+        * 2023:
+            * [Accession Day](https://web.archive.org/web/20261213115717/https://www.omanobserver.om/article/1130767/oman/his-majesty/hm-the-sultans-accession-day-holiday-declared-in-oman)
         * 2025:
             * [Accession Day](https://web.archive.org/web/20250720023522/https://www.omanobserver.om/article/1164410/oman/his-majesty/holiday-for-hms-accession-day-announced-in-oman)
             * [Isra' and Mi'raj](https://web.archive.org/web/20250120105626/https://gulfnews.com/world/gulf/oman/isra-wal-miraj-oman-announces-holiday-for-public-private-sectors-1.500019263)
@@ -71,7 +78,7 @@ class Oman(HolidayBase, IslamicHolidays):
     # %s (estimated).
     estimated_label = tr("%s (تقديري)")
     start_year = 1970
-    supported_languages = ("ar", "en_US", "ur_PK")
+    supported_languages = ("ar", "en_US", "hi", "kn", "ml", "ur_PK")
     weekend = {FRI, SAT}
 
     def __init__(self, *args, islamic_show_estimated: bool = True, **kwargs):
@@ -84,15 +91,29 @@ class Oman(HolidayBase, IslamicHolidays):
         IslamicHolidays.__init__(
             self, cls=OmanIslamicHolidays, show_estimated=islamic_show_estimated
         )
+        StaticHolidays.__init__(self, OmanStaticHolidays)
         super().__init__(*args, **kwargs)
+
+    def _add_eid_friday_compensation(self, name, eid_dates):
+        # Friday is compensated if it falls on the first day of either Eid.
+        self._add_islamic_calendar_holiday_set(
+            name,
+            (
+                (dt, is_estimated)
+                for dt, is_estimated in eid_dates(self._year)
+                if self._is_friday(dt)
+            ),
+            days_delta=+3,
+        )
 
     def _get_weekend(self, dt: date) -> set[int]:
         # Oman switches from THU-FRI to FRI-SAT on May 1, 2013.
         return {FRI, SAT} if dt >= date(2013, MAY, 1) else {THU, FRI}
 
     def _populate_public_holidays(self):
-        if self._year >= 2020:
+        if self._year >= 2023:
             dates_obs = {
+                2023: (JAN, 12),
                 2025: (JAN, 12),
                 2026: (JAN, 15),
             }
@@ -130,7 +151,10 @@ class Oman(HolidayBase, IslamicHolidays):
         self._add_isra_and_miraj_day(tr("الإسراء والمعراج"))
 
         # Eid al-Fitr.
-        self._add_eid_al_fitr_multiday(tr("عيد الفطر"), start_29_ramadan=True, fixed_end=True)
+        name = tr("عيد الفطر")
+        self._add_eid_al_fitr_multiday(name, start_29_ramadan=True, fixed_end=True)
+        if self._year >= 2020:
+            self._add_eid_friday_compensation(name, self._islamic_calendar.eid_al_fitr_dates)
 
         # Eid al-Adha.
         name = tr("عيد الأضحى")
@@ -138,6 +162,8 @@ class Oman(HolidayBase, IslamicHolidays):
         self._add_eid_al_adha_day(name)
         self._add_eid_al_adha_day_two(name)
         self._add_eid_al_adha_day_three(name)
+        if self._year >= 2020:
+            self._add_eid_friday_compensation(name, self._islamic_calendar.eid_al_adha_dates)
 
 
 class OM(Oman):
@@ -153,8 +179,9 @@ class OmanIslamicHolidays(_CustomIslamicHolidays):
     HIJRI_NEW_YEAR_DATES_CONFIRMED_YEARS = (2018, 2026)
     HIJRI_NEW_YEAR_DATES = {
         2019: (SEP, 1),
-        2020: (AUG, 21),
+        2020: (AUG, 23),
         2021: (AUG, 10),
+        2022: (JUL, 31),
         2023: (JUL, 20),
         2025: (JUN, 29),
         2026: (JUN, 18),
@@ -196,6 +223,64 @@ class OmanIslamicHolidays(_CustomIslamicHolidays):
     RAMADAN_BEGINNING_DATES_CONFIRMED_YEARS = (2023, 2026)
     RAMADAN_BEGINNING_DATES = {
         2021: (APR, 14),
+        2022: (APR, 3),
         2024: (MAR, 12),
         2026: (FEB, 19),
+    }
+
+
+class OmanStaticHolidays:
+    """Oman special holidays.
+
+    References:
+        * 2020:
+            * [Official Mourning](https://web.archive.org/web/20261213122352/https://timesofoman.com/article/84029-government-issues-statement-on-official-mourning-in-oman-1)
+            * [Eid al-Adha](https://web.archive.org/web/20261213104707/https://timesofoman.com/article/92636-hm-greets-people-on-eid-al-adha-extends-holidays-in-oman)
+            * [Official Mourning](https://web.archive.org/web/20261213122354/https://www.omanobserver.om/article/9679/1/as-per-royal-orders-of-hm-sultanate-declares-three-day-mourning)
+        * 2021:
+            * [Eid al-Adha](https://web.archive.org/web/20261213115717/https://www.omanobserver.om/article/1103690/oman/community/eid-al-adha-1442-ah-holiday-for-public-private-sectors-announced)
+        * 2022:
+            * [Eid al-Fitr](https://web.archive.org/web/20261213104728/https://timesofoman.com/article/115960-eid-holidays-announced-in-oman-3)
+            * [Eid al-Adha](https://web.archive.org/web/20261213115732/https://www.omanobserver.om/article/1121576/oman/community/eid-al-adha-holiday-announced-in-oman)
+        * 2024:
+            * [Eid al-Adha](https://web.archive.org/web/20261213104749/https://timesofoman.com/article/146466-eid-al-adha-holidays-announced-in-oman-3)
+        * 2023:
+            * [Official Mourning](https://web.archive.org/web/20261213122352/https://timesofoman.com/article/139808-government-private-offices-to-remain-closed-during-mourning-period-for-kuwati-emir)
+        * 2025:
+            * [Eid al-Fitr](https://web.archive.org/web/20261213104811/https://timesofoman.com/article/156216-eid-holidays-announced-in-oman-5)
+    """
+
+    # Eid al-Fitr.
+    eid_al_fitr = tr("عيد الفطر")
+
+    # Eid al-Adha.
+    eid_al_adha = tr("عيد الأضحى")
+
+    # Official Mourning.
+    official_mourning = tr("حداد رسمي")
+
+    special_public_holidays = {
+        2020: (
+            (JAN, 12, official_mourning),
+            (JAN, 13, official_mourning),
+            (JAN, 14, official_mourning),
+            (AUG, 4, eid_al_adha),
+            (AUG, 5, eid_al_adha),
+            (AUG, 6, eid_al_adha),
+            (SEP, 30, official_mourning),
+            (OCT, 1, official_mourning),
+            (OCT, 2, official_mourning),
+        ),
+        2021: (JUL, 18, eid_al_adha),
+        2022: (
+            (MAY, 5, eid_al_fitr),
+            (JUL, 12, eid_al_adha),
+        ),
+        2023: (
+            (DEC, 16, official_mourning),
+            (DEC, 17, official_mourning),
+            (DEC, 18, official_mourning),
+        ),
+        2024: (JUN, 20, eid_al_adha),
+        2025: (APR, 3, eid_al_fitr),
     }

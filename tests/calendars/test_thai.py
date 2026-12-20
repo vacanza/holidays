@@ -31,6 +31,9 @@ class TestThaiLunisolarCalendar(TestCase):
         asarnha_bucha_year_date = {
             self.calendar.START_YEAR - 1: None,
             self.calendar.END_YEAR + 1: None,
+            2005: date(2005, JUL, 21),
+            2006: date(2006, JUL, 10),
+            2007: date(2007, JUL, 29),
             2010: date(2010, JUL, 26),
             2011: date(2011, JUL, 15),
             2012: date(2012, AUG, 2),
@@ -73,6 +76,9 @@ class TestThaiLunisolarCalendar(TestCase):
         atthami_bucha_year_date = {
             self.calendar.START_YEAR - 1: None,
             self.calendar.END_YEAR + 1: None,
+            2005: date(2005, MAY, 30),
+            2006: date(2006, MAY, 20),
+            2007: date(2007, JUN, 8),
             2022: date(2022, MAY, 23),
             2023: date(2023, JUN, 11),
             2024: date(2024, MAY, 30),
@@ -322,6 +328,9 @@ class TestThaiLunisolarCalendar(TestCase):
         khao_phansa_year_date = {
             self.calendar.START_YEAR - 1: None,
             self.calendar.END_YEAR + 1: None,
+            2005: date(2005, JUL, 22),
+            2006: date(2006, JUL, 11),
+            2007: date(2007, JUL, 30),
             2010: date(2010, JUL, 27),
             2011: date(2011, JUL, 16),
             2012: date(2012, AUG, 3),
@@ -363,6 +372,9 @@ class TestThaiLunisolarCalendar(TestCase):
         loy_krathong_year_date = {
             self.calendar.START_YEAR - 1: None,
             self.calendar.END_YEAR + 1: None,
+            2005: date(2005, NOV, 16),
+            2006: date(2006, NOV, 5),
+            2007: date(2007, NOV, 24),
             2015: date(2015, NOV, 25),
             2016: date(2016, NOV, 14),
             2017: date(2017, NOV, 3),
@@ -396,6 +408,9 @@ class TestThaiLunisolarCalendar(TestCase):
         makha_bucha_year_date = {
             self.calendar.START_YEAR - 1: None,
             self.calendar.END_YEAR + 1: None,
+            2005: date(2005, FEB, 23),
+            2006: date(2006, FEB, 13),
+            2007: date(2007, MAR, 3),
             2010: date(2010, FEB, 28),
             2011: date(2011, FEB, 18),
             2012: date(2012, MAR, 7),
@@ -455,6 +470,9 @@ class TestThaiLunisolarCalendar(TestCase):
         ok_phansa_year_date = {
             self.calendar.START_YEAR - 1: None,
             self.calendar.END_YEAR + 1: None,
+            2005: date(2005, OCT, 18),
+            2006: date(2006, OCT, 7),
+            2007: date(2007, OCT, 26),
             2022: date(2022, OCT, 10),
             2023: date(2023, OCT, 29),
             2024: date(2024, OCT, 17),
@@ -499,6 +517,7 @@ class TestThaiLunisolarCalendar(TestCase):
         preah_neangkoal_year_date = {
             self.calendar.START_YEAR - 1: None,
             self.calendar.END_YEAR + 1: None,
+            2006: date(2006, MAY, 16),
             2015: date(2015, MAY, 6),
             2016: date(2016, MAY, 24),
             2017: date(2017, MAY, 14),
@@ -521,6 +540,9 @@ class TestThaiLunisolarCalendar(TestCase):
         visakha_bucha_year_date = {
             self.calendar.START_YEAR - 1: None,
             self.calendar.END_YEAR + 1: None,
+            2005: date(2005, MAY, 22),
+            2006: date(2006, MAY, 12),
+            2007: date(2007, MAY, 31),
             2010: date(2010, MAY, 28),
             2011: date(2011, MAY, 17),
             2012: date(2012, JUN, 4),
@@ -561,6 +583,7 @@ class TestThaiLunisolarCalendar(TestCase):
         visaka_bochea_year_date = {
             self.calendar.START_YEAR - 1: None,
             self.calendar.END_YEAR + 1: None,
+            2006: date(2006, MAY, 12),
             2015: date(2015, MAY, 2),
             2016: date(2016, MAY, 20),
             2017: date(2017, MAY, 10),

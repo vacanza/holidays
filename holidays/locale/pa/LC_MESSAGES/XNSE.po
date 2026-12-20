@@ -14,11 +14,11 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.110\n"
+"Project-Id-Version: Holidays 0.111\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2026-11-18 15:25+0000\n"
-"PO-Revision-Date: 2026-11-18 15:25+0000\n"
-"Last-Translator: Shikha Bhadoria <shikhabhadoria9@gmail.com>\n"
+"PO-Revision-Date: 2026-12-03 18:39+0200\n"
+"Last-Translator: ~Jhellico <jhellico@gmail.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: pa\n"
 "MIME-Version: 1.0\n"
@@ -127,3 +127,7 @@ msgstr "ਬਕਰੀਦ"
 #. New Year's Day.
 msgid "New Year"
 msgstr "ਨਵੇਂ ਸਾਲ ਦਾ ਦਿਨ"
+
+#. Municipal Corporation Election.
+msgid "Municipal Corporation Election"
+msgstr "ਨਗਰ ਨਿਗਮ ਚੋਣ"

@@ -175,16 +175,39 @@ def setUpClass(cls):
     super().setUpClass(Argentina)
 ```
 
-## Build ProperDocs documentation
+## Build MkDocs NG documentation
 
-The project provides ProperDocs documentation under `./docs`, published online on
+The project provides MkDocs NG documentation under `./docs`, published online on
 [readthedocs.io](https://holidays.readthedocs.io/).
 
-Great documentation is absolutely key in any project. ProperDocs is a fork of MkDocs,
-so if you are not familiar with writing Markdown for ProperDocs, here you can read a
-[ProperDocs Primer](https://properdocs.org/user-guide/writing-your-docs/).
+Great documentation is absolutely key in any project. MkDocs NG is a fork of MkDocs,
+so if you are not familiar with writing Markdown for MkDocs NG, here you can read a
+[MkDocs NG Primer](https://mkdocs-ng.org/user-guide/writing-your-docs/).
 
 ## GitHub Actions
+
+CI chooses runners in `.github/workflows/resolve-runners.yml` via the
+`platform` input (`blacksmith` or `github`; default `blacksmith`).
+[Blacksmith](https://www.blacksmith.sh/) is used only when
+`github.repository` is `vacanza/holidays`.
+
+- **Fork repositories** (testing before opening a PR into main): always
+  GitHub-hosted. Your fork is not `vacanza/holidays`, so Blacksmith is
+  never selected.
+- **Pull requests into `vacanza/holidays`**: after maintainers approve
+  workflow runs, jobs use Blacksmith when `platform` defaults to
+  `blacksmith`. The same applies to pushes and other workflows on the
+  main repository.
+
+To force GitHub-hosted runners for all `vacanza/holidays` runs (including
+PRs from forks), set the `platform` default in `resolve-runners.yml` to
+`github`. Repository Actions variables are unavailable to fork PRs, so
+the platform toggle lives in YAML rather than a variable.
+
+Entry workflows (`ci.yml`, `ci-previous-os.yml`, `publish-release.yml`,
+etc.) call `resolve-runners` once and pass `platform` / runs-on labels
+into reusable workflows. Reusable `run-*.yml` workflows require those
+inputs and never resolve runners themselves.
 
 All new GitHub actions must use commit SHAs instead of version tags. When updating an action,
 contributors should explicitly use the commit SHA from the latest release, with the version

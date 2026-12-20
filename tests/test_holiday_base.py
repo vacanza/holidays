@@ -13,11 +13,12 @@
 import pickle
 from datetime import date, datetime, timedelta
 from unittest import TestCase
+from unittest.mock import patch
 
 from holidays.calendars.gregorian import JAN, FEB, OCT, DEC, MON, TUE, SAT, SUN
 from holidays.constants import HOLIDAY_NAME_DELIMITER, OPTIONAL, PUBLIC, SCHOOL
-from holidays.countries import HK, JP, NO, SA, SJ, UA, US
-from holidays.financial import XSAU
+from holidays.countries import HK, IM, JP, NO, SA, SJ, UA, US
+from holidays.financial import XSAU, XWAR
 from holidays.groups.christian import ChristianHolidays
 from holidays.groups.custom import StaticHolidays
 from holidays.holiday_base import HolidayBase
@@ -165,8 +166,8 @@ class MarketStub2(EntityStub):
 
 class TestArgs(TestCase):
     def test_categories(self):
-        self.assertEqual({PUBLIC}, CountryStub1(categories=PUBLIC).categories)
-        self.assertEqual({PUBLIC, SCHOOL}, CountryStub1(categories=(PUBLIC, SCHOOL)).categories)
+        self.assertEqual(CountryStub1(categories=PUBLIC).categories, {PUBLIC})
+        self.assertEqual(CountryStub1(categories=(PUBLIC, SCHOOL)).categories, {PUBLIC, SCHOOL})
 
         self.assertRaises(ValueError, lambda: CountryStub1(categories=OPTIONAL))
         self.assertRaises(ValueError, lambda: CountryStub1(categories="UNSUPPORTED"))
@@ -207,6 +208,12 @@ class TestArgs(TestCase):
     def test_subdivision(self):
         self.assertEqual(CountryStub1(subdiv="Subdiv 1").subdiv, "Subdiv 1")
         self.assertEqual(CountryStub1(subdiv=3).subdiv, "3")
+        # Preserve ChildEntity subdivision mapping.
+        self.assertEqual(SJ().subdiv, "21")
+        # Translation fallback must not enable parent subdivisions.
+        self.assertRaises(NotImplementedError, lambda: IM(subdiv="ENG"))
+        self.assertRaises(NotImplementedError, lambda: IM(subdiv="UK"))
+        self.assertRaises(NotImplementedError, lambda: XWAR(subdiv="MZ"))
 
     def test_subdivisions_aliases(self):
         subdivisions_aliases = {
@@ -300,8 +307,8 @@ class TestCategories(TestCase):
         for name in ("CC1 Holiday", "CC2 Holiday", "SD_1 CC_1 Holiday"):
             self.assertFalse(ccc_sd2.get_named(name, lookup="exact"), name)
 
+    @patch.object(CustomCategoryClass, "default_category", None)
     def test_no_default_category(self):
-        TestCategories.CustomCategoryClass.default_category = None
         self.assertRaises(ValueError, lambda: TestCategories.CustomCategoryClass(years=2024))
         self.assertRaises(
             ValueError, lambda: TestCategories.CustomCategoryClass(years=2024, subdiv="SD_1")
@@ -618,6 +625,23 @@ class TestGetNamed(TestCase):
             hb.get_named("independence day", lookup="istartswith"), [date(2022, 7, 4)]
         )
         self.assertSetEqual(hb.years, {2022})
+
+    def test_istartswith_unicode_lowercase_expansion(self):
+        hb = HolidayBase()
+        hb[date(2026, 5, 1)] = "İşçi ve Emekçiler Bayramı"
+        for name in ("i", "i\u0307", "i\u0307ş", "İş"):
+            with self.subTest(name=name):
+                self.assertListEqual(hb.get_named(name, lookup="istartswith"), [date(2026, 5, 1)])
+        self.assertListEqual(hb.get_named("ix", lookup="istartswith"), [])
+
+    def test_istartswith_contextual_lowercase(self):
+        hb = HolidayBase()
+        dt = date(2026, 1, 1)
+        for name, prefix in (("ΟΣΑ", "ΟΣ"), ("İΣΑ", "İΣ")):
+            with self.subTest(name=name):
+                hb[dt] = name
+                self.assertListEqual(hb.get_named(prefix, lookup="istartswith"), [dt])
+                del hb[dt]
 
     def test_startswith(self):
         hb = CountryStub1(years=2022)
@@ -1102,6 +1126,46 @@ class TestPopNamed(TestCase):
         self.assertNotIn("2022-12-25", self.hb)
         self.assertNotIn("2022-12-26", self.hb)
 
+    def test_istartswith_unicode_lowercase_expansion(self):
+        dt = date(2026, 5, 1)
+        for query in ("i", "i\u0307", "i\u0307ş", "İş"):
+            for remaining in (None, "Other holiday"):
+                with self.subTest(query=query, remaining=remaining):
+                    hb = HolidayBase()
+                    hb[dt] = "İşçi"
+                    if remaining:
+                        hb[dt] = remaining
+                    self.assertEqual(hb.pop_named(query, lookup="istartswith"), [dt])
+                    if remaining:
+                        self.assertEqual(hb[dt], remaining)
+                    else:
+                        self.assertNotIn(dt, hb)
+
+    def test_istartswith_contextual_lowercase(self):
+        dt = date(2026, 5, 1)
+        for name, query in (("ΟΣΑ", "ΟΣ"), ("İΣΑ", "İΣ")):
+            with self.subTest(name=name, query=query):
+                hb = HolidayBase()
+                hb[dt] = name
+                self.assertEqual(hb.pop_named(query, lookup="istartswith"), [dt])
+                self.assertNotIn(dt, hb)
+
+    def test_multiple_matching_names(self):
+        dt = date(2026, 5, 1)
+        for names, query in ((("İşçi", "İzin"), "i"), (("Holiday A", "Holiday B"), "h")):
+            for remaining in (None, "Other holiday"):
+                with self.subTest(names=names, remaining=remaining):
+                    hb = HolidayBase()
+                    for name in names:
+                        hb[dt] = name
+                    if remaining:
+                        hb[dt] = remaining
+                    self.assertEqual(hb.pop_named(query, lookup="istartswith"), [dt])
+                    if remaining:
+                        self.assertEqual(hb[dt], remaining)
+                    else:
+                        self.assertNotIn(dt, hb)
+
 
 class TestRepr(TestCase):
     def test_base(self):
@@ -1368,8 +1432,43 @@ class TestStandardMethods(TestCase):
             ],
         )
 
+    def test_getitem_timestamp_zero(self):
+        hb = CountryStub3()
+        hb["1970-01-01"] = "First Day"
+        hb["1970-01-02"] = "Second Day"
+        for zero in (0, 0.0):
+            with self.subTest(timestamp=repr(zero)):
+                self.assertListEqual(hb[zero:86400], [date(1970, 1, 1)])
+                self.assertListEqual(hb[zero:172800], [date(1970, 1, 1), date(1970, 1, 2)])
+                self.assertListEqual(hb[86400:zero], [date(1970, 1, 2)])
+                self.assertListEqual(hb[zero:zero], [])
+
     def test_radd(self):
         self.assertRaises(TypeError, lambda: 1 + CountryStub1())
+
+    def test_setdefault(self):
+        day = date(2026, 1, 1)
+
+        hb = CountryStub1()
+        self.assertEqual(hb.setdefault(day, "Fallback"), "New Year's Day")
+        self.assertEqual(hb[day], "New Year's Day")
+        self.assertEqual(hb.setdefault("2026-01-01", "Fallback"), "New Year's Day")
+
+        hb = CountryStub1(years=2026)
+        self.assertEqual(hb.setdefault(day, "Fallback"), "New Year's Day")
+        self.assertEqual(hb[day], "New Year's Day")
+
+        self.assertEqual(hb.setdefault("2026-01-02", "Custom"), "Custom")
+        self.assertEqual(hb[date(2026, 1, 2)], "Custom")
+
+        self.assertIsNone(hb.setdefault("2026-01-03"))
+        self.assertIsNone(hb.setdefault("2026-01-03", None))
+        self.assertNotIn(date(2026, 1, 3), hb)
+        self.assertEqual(hb.setdefault(day), "New Year's Day")
+
+        hb = CountryStub1(expand=False)
+        self.assertEqual(hb.setdefault(day, "Fallback"), "Fallback")
+        self.assertEqual(hb.years, set())
 
     def test_setitem(self):
         self.assertEqual(len(self.hb), 0)
@@ -1632,6 +1731,15 @@ class TestClosestHoliday(TestCase):
                 (date(self.current_year, 5, 1), "Custom May 1st Holiday"),
             ],
         )
+
+    def test_get_closest_holiday_timestamp_zero(self):
+        us = US(years=1970)
+        next_holiday = (date(1970, 2, 22), "Washington's Birthday")
+        prev_holiday = (date(1969, 12, 25), "Christmas Day")
+        self.assertEqual(us.get_closest_holiday(0), next_holiday)
+        self.assertEqual(us.get_closest_holiday(0.0), next_holiday)
+        self.assertEqual(us.get_closest_holiday(0, direction="backward"), prev_holiday)
+        self.assertEqual(us.get_closest_holiday(0.0, direction="backward"), prev_holiday)
 
     def test_get_closest_holiday_corner_cases(self):
         us = US()
