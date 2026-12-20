@@ -160,7 +160,7 @@ class ICalExporter:
 
         # Skip subdiv when it duplicates the entity code (e.g. MP, VI territories).
         if (subdiv := self.holidays.subdiv) and subdiv != self.holidays._entity_code:
-            parts.append(f"({', '.join(subdiv) if isinstance(subdiv, list) else subdiv})")
+            parts.append(f"({', '.join(subdiv) if isinstance(subdiv, (list, tuple)) else subdiv})")
 
         parts.append(
             ", ".join(
@@ -182,7 +182,7 @@ class ICalExporter:
         return "|".join(
             (
                 ",".join(codes) if isinstance(codes, list) else codes or "",
-                ",".join(subdiv) if isinstance(subdiv, list) else subdiv or "",
+                ",".join(subdiv) if isinstance(subdiv, (list, tuple)) else subdiv or "",
                 self.language or "",
                 ",".join(sorted(self.holidays.categories)),
             )

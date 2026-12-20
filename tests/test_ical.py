@@ -476,6 +476,7 @@ class TestIcalExporter(TestCase):
 
         new_years_day_uid = first_uid()
         self.assertNotEqual(new_years_day_uid, first_uid(subdiv="CA"))
+        self.assertNotEqual(first_uid(subdiv="CA"), first_uid(subdiv=("CA", "NY")))
         self.assertNotEqual(new_years_day_uid, first_uid(categories=(PUBLIC, UNOFFICIAL)))
         self.assertNotEqual(new_years_day_uid, first_uid(language="th"))
         self.assertEqual(
@@ -512,6 +513,10 @@ class TestIcalExporter(TestCase):
         self.assertEqual(
             calendar_name(country_holidays("US", years=2024, subdiv="CA")),
             "United States of America (CA) Public Holidays [en-US]",
+        )
+        self.assertEqual(
+            calendar_name(country_holidays("US", years=2024, subdiv=("CA", "NY"))),
+            "United States of America (CA, NY) Public Holidays [en-US]",
         )
         self.assertEqual(
             calendar_name(country_holidays("MP", years=2024)),
