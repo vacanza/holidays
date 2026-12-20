@@ -78,7 +78,7 @@ msgstr "নেপালি নববর্ষ"
 
 #. International Labor Day.
 msgid "अन्तर्राष्ट्रिय श्रम दिवस"
-msgstr "আন্তর্জাতিক শ্রম দিবস"
+msgstr "আন্তর্জাতিক শ্রমিক দিবস"
 
 #. Constitution Day.
 msgid "संविधान दिवस"
