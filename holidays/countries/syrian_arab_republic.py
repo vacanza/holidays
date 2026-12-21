@@ -35,7 +35,6 @@ class SyrianArabRepublic(
         * [Christmas and Boxing Day](https://web.archive.org/web/20250414224148/https://en.royanews.tv/news/56308)
         * [Decree No. 188/2025](https://web.archive.org/web/20251005121434/https://sana.sy/presidency/2299819/)
         * [Decree No. 13/2026](https://web.archive.org/web/20260116195454/https://sana.sy/presidency/2376054/)
-        * [Public institutions closure, March 18-23, 2026](https://web.archive.org/web/20260312153955/https://sana.sy/locals/2424525/)
     """
 
     country = "SY"
