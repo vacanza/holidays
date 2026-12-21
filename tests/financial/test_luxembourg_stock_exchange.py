@@ -12,7 +12,6 @@
 
 from unittest import TestCase
 
-from holidays.constants import HALF_DAY, PUBLIC
 from holidays.financial.luxembourg_stock_exchange import LuxembourgStockExchange
 from tests.common import CommonFinancialTests
 
@@ -122,7 +121,6 @@ class TestLuxembourgStockExchange(CommonFinancialTests, TestCase):
             ("2025-12-25", "Chrëschtdag"),
             ("2025-12-26", "Stiefesdag"),
             ("2025-12-31", "Silvester (Mäert schléissen um 14:05 CET)"),
-            categories=(HALF_DAY, PUBLIC),
         )
 
     def test_l10n_de(self):
@@ -136,7 +134,6 @@ class TestLuxembourgStockExchange(CommonFinancialTests, TestCase):
             ("2025-12-25", "Weihnachten"),
             ("2025-12-26", "Zweiter Weihnachtsfeiertag"),
             ("2025-12-31", "Silvester (Märkte schließen um 14:05 Uhr CET)"),
-            categories=(HALF_DAY, PUBLIC),
         )
 
     def test_l10n_en_us(self):
@@ -150,7 +147,6 @@ class TestLuxembourgStockExchange(CommonFinancialTests, TestCase):
             ("2025-12-25", "Christmas Day"),
             ("2025-12-26", "Saint Stephen's Day"),
             ("2025-12-31", "New Year's Eve (markets close at 14:05 CET)"),
-            categories=(HALF_DAY, PUBLIC),
         )
 
     def test_l10n_fr(self):
@@ -164,7 +160,6 @@ class TestLuxembourgStockExchange(CommonFinancialTests, TestCase):
             ("2025-12-25", "Noël"),
             ("2025-12-26", "Saint-Étienne"),
             ("2025-12-31", "Saint-Sylvestre (fermeture des marchés à 14h05 CET)"),
-            categories=(HALF_DAY, PUBLIC),
         )
 
     def test_l10n_uk(self):
@@ -178,5 +173,4 @@ class TestLuxembourgStockExchange(CommonFinancialTests, TestCase):
             ("2025-12-25", "Різдво Христове"),
             ("2025-12-26", "День Святого Стефана"),
             ("2025-12-31", "Переддень Нового року (закриття ринків о 14:05 CET)"),
-            categories=(HALF_DAY, PUBLIC),
         )
