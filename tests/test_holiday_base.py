@@ -1465,6 +1465,18 @@ class TestStandardMethods(TestCase):
             ["Another Custom Holiday", "Custom Holiday", "Custom Holiday 2", "Custom Holiday 3"],
         )
 
+        # Mappings without `items()` are supported as well.
+        class KeysOnlyMapping:
+            def keys(self):
+                return ("2026-03-02",)
+
+            def __getitem__(self, key):
+                return "Custom Holiday"
+
+        hb = CountryStub1(years=2026)
+        hb |= KeysOnlyMapping()
+        self.assertEqual(hb[custom_day], "Custom Holiday")
+
         hb = CountryStub1(years=2026)
         hb |= CountryStub1(years=2027)
         self.assertIn(new_year, hb)

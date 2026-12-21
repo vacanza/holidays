@@ -546,9 +546,9 @@ class HolidayBase(dict[date, str]):
     def __ior__(self, other: Any) -> Self:  # type: ignore[override, misc]
         """Update the object in place with `|=`.
 
-        Works the same way as [update()][holidays.holiday_base.HolidayBase.update]:
-        the keys are converted to `datetime.date` and the names of holidays falling
-        on the same date are merged.
+        Like in [update()][holidays.holiday_base.HolidayBase.update], the keys are
+        converted to `datetime.date` and the names of holidays falling on the same
+        date are merged.
 
         Args:
             other:
@@ -558,7 +558,8 @@ class HolidayBase(dict[date, str]):
         Returns:
             The updated object.
         """
-        pairs = other.items() if hasattr(other, "keys") else other
+        # Not every mapping has `items()` (e.g. `sqlite3.Row`), so convert it to `dict` first.
+        pairs = dict(other).items() if hasattr(other, "keys") else other
         for key, value in pairs:
             self[key] = value
         return self
