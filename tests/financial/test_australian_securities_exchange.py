@@ -21,6 +21,10 @@ class TestAustralianSecuritiesExchange(CommonFinancialTests, TestCase):
     def setUpClass(cls):
         super().setUpClass(AustralianSecuritiesExchange)
 
+    def test_code(self):
+        self.assertTrue(hasattr(self.holidays, "market"))
+        self.assertIsNone(getattr(self.holidays, "country", None))
+
     def test_special_holidays(self):
         self.assertHoliday(
             "2010-04-26",
@@ -67,34 +71,6 @@ class TestAustralianSecuritiesExchange(CommonFinancialTests, TestCase):
             "2020-01-26",
             "2025-01-26",
         )
-
-    def test_good_friday(self):
-        name = "Good Friday"
-        self.assertHolidayName(
-            name,
-            "2020-04-10",
-            "2021-04-02",
-            "2022-04-15",
-            "2023-04-07",
-            "2024-03-29",
-            "2025-04-18",
-            "2026-04-03",
-        )
-        self.assertHolidayName(name, self.full_range)
-
-    def test_easter_monday(self):
-        name = "Easter Monday"
-        self.assertHolidayName(
-            name,
-            "2020-04-13",
-            "2021-04-05",
-            "2022-04-18",
-            "2023-04-10",
-            "2024-04-01",
-            "2025-04-21",
-            "2026-04-06",
-        )
-        self.assertHolidayName(name, self.full_range)
 
     def test_anzac_day(self):
         name = "ANZAC Day"

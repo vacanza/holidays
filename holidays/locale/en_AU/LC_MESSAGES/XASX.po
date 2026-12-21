@@ -14,11 +14,11 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.104\n"
+"Project-Id-Version: Holidays 0.111\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2026-08-03 15:45+0000\n"
-"PO-Revision-Date: 2026-08-26 08:43+0000\n"
-"Last-Translator: Paresh Joshi <pareshjoshij@gmail.com>\n"
+"PO-Revision-Date: 2026-12-15 01:36+0800\n"
+"Last-Translator: PPsyrius <ppsyrius@ppsyrius.dev>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: en_AU\n"
 "MIME-Version: 1.0\n"
@@ -26,42 +26,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Lingva 5.0.6\n"
 "X-Source-Language: en_AU\n"
-
-#. New Year's Day.
-msgid "New Year's Day"
-msgstr ""
-
-#. Australia Day.
-msgid "Australia Day"
-msgstr ""
-
-#. Good Friday.
-msgid "Good Friday"
-msgstr ""
-
-#. Easter Monday.
-msgid "Easter Monday"
-msgstr ""
-
-#. ANZAC Day.
-msgid "ANZAC Day"
-msgstr ""
-
-#. King's Birthday.
-msgid "King's Birthday"
-msgstr ""
-
-#. Queen's Birthday.
-msgid "Queen's Birthday"
-msgstr ""
-
-#. Christmas Day.
-msgid "Christmas Day"
-msgstr ""
-
-#. Boxing Day.
-msgid "Boxing Day"
-msgstr ""
 
 #. %s (markets close early).
 #, c-format
@@ -97,12 +61,12 @@ msgstr ""
 msgid "Melbourne Cup Day"
 msgstr ""
 
-#. Easter Tuesday / Public Holiday.
-msgid "Easter Tuesday / Public Holiday"
+#. ANZAC Day.
+msgid "ANZAC Day"
 msgstr ""
 
-#. National Day of Mourning for Queen Elizabeth II.
-msgid "National Day of Mourning for Queen Elizabeth II"
+#. Easter Tuesday / Public Holiday.
+msgid "Easter Tuesday / Public Holiday"
 msgstr ""
 
 #. Day following New Year's Day.

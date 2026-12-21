@@ -2351,32 +2351,82 @@ class TestAustralia(CommonCountryTests, TestCase):
             ("2022-12-31", "วันสิ้นปี (ตั้งแต่ 19:00 น.)"),
         )
 
+    def test_l10n_uk(self):
+        self.assertLocalizedHolidays(
+            "uk",
+            ("2022-01-01", "Новий рік"),
+            ("2022-01-03", "Новий рік; Новий рік (вихідний)"),
+            ("2022-01-26", "День Австралії"),
+            ("2022-03-07", "День праці"),
+            (
+                "2022-03-14",
+                "День Канберри; День Кубка Аделаїди; День восьмигодинного робочого дня; "
+                "День праці",
+            ),
+            ("2022-04-15", "Страсна пʼятниця"),
+            ("2022-04-16", "Велика субота"),
+            ("2022-04-17", "Великдень"),
+            ("2022-04-18", "Великодній понеділок"),
+            ("2022-04-25", "День АНЗАК"),
+            ("2022-05-02", "День праці"),
+            ("2022-05-30", "День примирення"),
+            ("2022-06-06", "День Західної Австралії"),
+            ("2022-06-13", "День народження королеви"),
+            ("2022-08-01", "Банківський вихідний; День пікніка"),
+            ("2022-08-10", "Королівська виставка Квінсленду"),
+            ("2022-09-22", "Національний день жалоби за королевою Єлизаветою II"),
+            ("2022-09-23", "Пʼятниця перед фіналом AFL"),
+            ("2022-09-26", "День народження королеви"),
+            ("2022-10-03", "День народження королеви; День праці"),
+            ("2022-11-01", "День Кубка Мельбурна"),
+            ("2022-12-24", "Святий вечір (з 18:00); Святий вечір (з 19:00)"),
+            ("2022-12-25", "Різдво Христове"),
+            ("2022-12-26", "День подарунків; День проголошення; Різдво Христове (вихідний)"),
+            (
+                "2022-12-27",
+                "День подарунків; День подарунків (вихідний); День проголошення (вихідний); "
+                "Різдво Христове (вихідний)",
+            ),
+            ("2022-12-31", "Переддень Нового року (з 19:00)"),
+        )
+
+    def _assert_school_l10n(self, language, *expected):
+        holidays = Australia(subdiv="VIC", years=2026, language=language, categories=SCHOOL)
+        for dt, name in expected:
+            self.assertHolidayName(name, holidays, dt)
+
     def test_l10n_default_school(self):
-        default_holidays = Australia(subdiv="VIC", years=2026, categories=SCHOOL)
-        for dt, name in (
+        self._assert_school_l10n(
+            None,
             ("2026-04-03", "Term 1 school holidays"),
             ("2026-06-27", "Term 2 school holidays"),
             ("2026-09-19", "Term 3 school holidays"),
             ("2026-12-19", "Summer school holidays"),
-        ):
-            self.assertHolidayName(name, default_holidays, dt)
+        )
 
     def test_l10n_en_us_school(self):
-        en_us_holidays = Australia(subdiv="VIC", years=2026, language="en_US", categories=SCHOOL)
-        for dt, name in (
+        self._assert_school_l10n(
+            "en_US",
             ("2026-04-03", "Term 1 school holidays"),
             ("2026-06-27", "Term 2 school holidays"),
             ("2026-09-19", "Term 3 school holidays"),
             ("2026-12-19", "Summer school holidays"),
-        ):
-            self.assertHolidayName(name, en_us_holidays, dt)
+        )
 
     def test_l10n_th_school(self):
-        th_holidays = Australia(subdiv="VIC", years=2026, language="th", categories=SCHOOL)
-        for dt, name in (
+        self._assert_school_l10n(
+            "th",
             ("2026-04-03", "วันหยุดภาคเรียนที่ 1"),
             ("2026-06-27", "วันหยุดภาคเรียนที่ 2"),
             ("2026-09-19", "วันหยุดภาคเรียนที่ 3"),
             ("2026-12-19", "วันหยุดภาคฤดูร้อน"),
-        ):
-            self.assertHolidayName(name, th_holidays, dt)
+        )
+
+    def test_l10n_uk_school(self):
+        self._assert_school_l10n(
+            "uk",
+            ("2026-04-03", "Канікули після 1-ї чверті"),
+            ("2026-06-27", "Канікули після 2-ї чверті"),
+            ("2026-09-19", "Канікули після 3-ї чверті"),
+            ("2026-12-19", "Літні канікули"),
+        )

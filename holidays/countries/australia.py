@@ -131,7 +131,7 @@ class Australia(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, S
         "City of Brisbane": "Brisbane",
     }
     supported_categories = (BANK, HALF_DAY, PUBLIC, SCHOOL)
-    supported_languages = ("en_AU", "en_US", "th")
+    supported_languages = ("en_AU", "en_US", "th", "uk")
 
     # %s (from 6pm).
     begin_6pm_label = tr("%s (from 6pm)")
@@ -164,7 +164,9 @@ class Australia(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, S
     def __init__(self, *args, **kwargs):
         ChristianHolidays.__init__(self)
         InternationalHolidays.__init__(self)
-        StaticHolidays.__init__(self, AustraliaStaticHolidays)
+        StaticHolidays.__init__(
+            self, (AustraliaStaticHolidays, *kwargs.pop("static_holidays_classes", ()))
+        )
         kwargs.setdefault("observed_rule", SAT_SUN_TO_NEXT_MON)
         super().__init__(*args, **kwargs)
 
@@ -176,7 +178,9 @@ class Australia(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, S
         force_observed: bool = False,
         show_observed_label: bool = True,
     ) -> tuple[bool, date | None]:
-        return super()._move_holiday(dt, rule=rule, show_observed_label=False)
+        return super()._move_holiday(
+            dt, rule=rule, force_observed=force_observed, show_observed_label=False
+        )
 
     @staticmethod
     def _get_school_holiday_names() -> dict[int, str]:
