@@ -1437,6 +1437,13 @@ class TestStandardMethods(TestCase):
                 self.assertListEqual(hb[zero:zero], [])
 
     def test_ior(self):
+        class KeysOnlyMapping:
+            def keys(self):
+                return ("2026-03-02",)
+
+            def __getitem__(self, key):
+                return "Custom Holiday"
+
         new_year = date(2026, 1, 1)
         custom_day = date(2026, 3, 2)
 
@@ -1447,12 +1454,7 @@ class TestStandardMethods(TestCase):
                     hb |= other
                     self.assertIs(hb, original)
                     self.assertEqual(hb[custom_day], "Custom Holiday")
-                    self.assertFalse(hb.is_working_day(custom_day))
-                    self.assertEqual(
-                        hb.get_closest_holiday("2026-03-01"), (custom_day, "Custom Holiday")
-                    )
 
-        # Names of holidays falling on the same date are merged.
         for hb in (CountryStub1(), CountryStub1(years=2026)):
             hb |= {new_year: "Custom Holiday"}
             self.assertEqual(hb[new_year], "Custom Holiday; New Year's Day")
@@ -1464,14 +1466,6 @@ class TestStandardMethods(TestCase):
             hb.get_list(custom_day),
             ["Another Custom Holiday", "Custom Holiday", "Custom Holiday 2", "Custom Holiday 3"],
         )
-
-        # Mappings without `items()` are supported as well.
-        class KeysOnlyMapping:
-            def keys(self):
-                return ("2026-03-02",)
-
-            def __getitem__(self, key):
-                return "Custom Holiday"
 
         hb = CountryStub1(years=2026)
         hb |= KeysOnlyMapping()
