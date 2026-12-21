@@ -54,7 +54,7 @@ msgstr "ग्रीष्म ऋतु के अंत का बैंक अ
 
 #. Pentecost Monday.
 msgid "Whit Monday"
-msgstr "पेंटेकोस्ट सोमवार"
+msgstr "पेंतेकोस्त सोमवार"
 
 #. New Year's Day.
 msgid "New Year's Day"
