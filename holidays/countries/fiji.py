@@ -61,6 +61,7 @@ class Fiji(
          * [2024](https://web.archive.org/web/20250121185434/https://www.fiji.gov.fj/About-Fiji/Public-Holidays)
          * [2025](https://web.archive.org/web/20250318092311/https://www.fiji.gov.fj/About-Fiji/Public-Holidays)
          * [2026](https://web.archive.org/web/20260411180504/https://www.fiji.gov.fj/About-Fiji/Public-Holidays)
+         * [2027](https://www.fiji.gov.fj/Public-Holidays/)
     """
 
     country = "FJ"
@@ -119,6 +120,8 @@ class Fiji(
             name = tr("Girmit Day")
             if self._year == 2026:
                 self._add_holiday_may_15(name)
+            elif self._year == 2027:
+                self._add_holiday_may_14(name)
             else:
                 self._move_holiday_forced(self._add_holiday_may_14(name), rule=ALL_TO_NEAREST_MON)
 
@@ -179,11 +182,12 @@ class FijiHinduHolidays(_CustomHinduHolidays):
         2024: (NOV, 1),
         2025: (OCT, 21),
         2026: (NOV, 8),
+        2027: (OCT, 29),
     }
 
 
 class FijiIslamicHolidays(_CustomIslamicHolidays):
-    MAWLID_DATES_CONFIRMED_YEARS = (2016, 2026)
+    MAWLID_DATES_CONFIRMED_YEARS = (2016, 2027)
     MAWLID_DATES = {
         2016: (DEC, 12),
         2017: (DEC, 2),
@@ -194,6 +198,7 @@ class FijiIslamicHolidays(_CustomIslamicHolidays):
         2024: (SEP, 16),
         2025: (SEP, 6),
         2026: (AUG, 24),
+        2027: (AUG, 16),
     }
 
 
@@ -207,4 +212,5 @@ class FijiStaticHolidays:
     special_public_holidays_observed = {
         # Fiji Day.
         2026: (OCT, 12, tr("Fiji Day")),
+        2027: (OCT, 11, tr("Fiji Day")),
     }
