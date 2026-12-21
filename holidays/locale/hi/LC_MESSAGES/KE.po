@@ -44,7 +44,7 @@ msgstr "%s (मनाया गया, अनुमानित)"
 
 #. New Year's Day.
 msgid "New Year's Day"
-msgstr "नववर्ष दिवस"
+msgstr "नए साल का दिन"
 
 #. Good Friday.
 msgid "Good Friday"
@@ -56,7 +56,7 @@ msgstr "ईस्टर सोमवार"
 
 #. Labor Day.
 msgid "Labour Day"
-msgstr "श्रमिक दिवस"
+msgstr "मजदूर दिवस"
 
 #. Madaraka Day.
 msgid "Madaraka Day"
@@ -100,7 +100,7 @@ msgstr "बॉक्सिंग डे"
 
 #. Eid al-Fitr.
 msgid "Idd-ul-Fitr"
-msgstr "ईद-उल-फ़ित्र"
+msgstr "ईद-उल-फितर"
 
 #. Diwali.
 msgid "Diwali"
