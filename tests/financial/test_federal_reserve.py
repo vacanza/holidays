@@ -250,6 +250,22 @@ class TestFederalReserve(CommonFinancialTests, TestCase):
             ("2023-12-25", "Christmas Day"),
         )
 
+    def test_l10n_es(self):
+        self.assertLocalizedHolidays(
+            "es",
+            ("2023-01-02", "Año Nuevo (observado)"),
+            ("2023-01-16", "Natalicio de Martin Luther King, Jr."),
+            ("2023-02-20", "Natalicio de Washington"),
+            ("2023-05-29", "Día de los Caídos"),
+            ("2023-06-19", "Día de la Independencia Nacional Juneteenth"),
+            ("2023-07-04", "Día de la Independencia"),
+            ("2023-09-04", "Día del Trabajo"),
+            ("2023-10-09", "Día de Colón"),
+            ("2023-11-11", "Día de los Veteranos"),
+            ("2023-11-23", "Día de Acción de Gracias"),
+            ("2023-12-25", "Navidad"),
+        )
+
     def test_l10n_hi(self):
         self.assertLocalizedHolidays(
             "hi",
