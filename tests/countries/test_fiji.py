@@ -360,7 +360,7 @@ class TestFiji(CommonCountryTests, TestCase):
         )
 
     def test_2027(self):
-        # https://www.fiji.gov.fj/Public-Holidays/
+        # https://web.archive.org/web/20261221091351/https://www.fiji.gov.fj/Public-Holidays/
         self.assertHolidaysInYear(
             2027,
             ("2027-01-01", "New Year's Day"),

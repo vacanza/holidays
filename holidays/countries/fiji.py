@@ -61,7 +61,7 @@ class Fiji(
          * [2024](https://web.archive.org/web/20250121185434/https://www.fiji.gov.fj/About-Fiji/Public-Holidays)
          * [2025](https://web.archive.org/web/20250318092311/https://www.fiji.gov.fj/About-Fiji/Public-Holidays)
          * [2026](https://web.archive.org/web/20260411180504/https://www.fiji.gov.fj/About-Fiji/Public-Holidays)
-         * [2027](https://www.fiji.gov.fj/Public-Holidays/)
+         * [2027](https://web.archive.org/web/20261221091351/https://www.fiji.gov.fj/Public-Holidays/)
     """
 
     country = "FJ"
@@ -209,8 +209,10 @@ class FijiStaticHolidays:
         * [Gazette Notice No. 95 of 2026](https://web.archive.org/web/20261108131146/https://www.parliament.gov.fj/wp-content/uploads/2026/10/GN-95-Declaration-of-Public-Holidays-for-2026-.pdf)
     """
 
+    # Fiji Day.
+    name_fiji_day = tr("Fiji Day")
+
     special_public_holidays_observed = {
-        # Fiji Day.
-        2026: (OCT, 12, tr("Fiji Day")),
-        2027: (OCT, 11, tr("Fiji Day")),
+        2026: (OCT, 12, name_fiji_day),
+        2027: (OCT, 11, name_fiji_day),
     }
