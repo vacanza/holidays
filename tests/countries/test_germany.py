@@ -595,7 +595,7 @@ class TestGermany(CommonCountryTests, TestCase):
             ("2022-08-15", "Meryem Ana'nın Göğe Alınması"),
             ("2022-09-20", "Dünya Çocuk Günü"),
             ("2022-10-03", "Alman Birliği Günü"),
-            ("2022-10-31", "Reform Günü"),
+            ("2022-10-31", "Reformasyon Günü"),
             ("2022-11-01", "Tüm Azizler Günü"),
             ("2022-11-16", "Tövbe ve Dua Günü"),
             ("2022-12-25", "Noel'in İlk Günü"),

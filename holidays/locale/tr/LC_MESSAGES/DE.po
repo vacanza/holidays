@@ -101,7 +101,7 @@ msgstr "Pentekost Pazarı"
 
 #. Reformation Day.
 msgid "Reformationstag"
-msgstr "Reform Günü"
+msgstr "Reformasyon Günü"
 
 #. Women's Day.
 msgid "Frauentag"
