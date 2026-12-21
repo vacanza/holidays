@@ -17,7 +17,7 @@ msgstr ""
 "Project-Id-Version: Holidays 0.112\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2026-10-04 15:17+0500\n"
-"PO-Revision-Date: 2026-12-21 10:37+0000\n"
+"PO-Revision-Date: 2026-12-21 15:36+0000\n"
 "Last-Translator: muin-s <muin-s@users.noreply.github.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: ur_PK\n"
@@ -36,13 +36,13 @@ msgstr "%s (اندازاً)"
 msgid "عيد رأس السنة الميلادية"
 msgstr "نئے سال کا دن"
 
-#. Revolution Day.
-msgid "الثورة السورية"
-msgstr "شامی انقلاب"
-
 #. Syrian Revolution Day.
 msgid "عيد الثورة السورية"
 msgstr "شامی انقلاب کا دن"
+
+#. Revolution Day.
+msgid "الثورة السورية"
+msgstr "شامی انقلاب"
 
 #. Mother's Day.
 msgid "عيد الأم"
@@ -59,6 +59,10 @@ msgstr "مغربی تقویم کے مطابق ایسٹر"
 #. Julian Easter Sunday.
 msgid "عيد الفصح حسب التقويم الشرقي"
 msgstr "مشرقی تقویم کے مطابق ایسٹر"
+
+#. Evacuation Day.
+msgid "عيد الجلاء"
+msgstr "انخلا کا دن"
 
 #. Independence Day.
 msgid "عيد الاستقلال"

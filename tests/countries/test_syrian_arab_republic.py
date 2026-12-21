@@ -71,7 +71,14 @@ class TestSyrianArabRepublic(CommonCountryTests, TestCase):
         self.assertHolidayName(name, self.full_range)
 
     def test_independence_day(self):
-        self.assertHolidayName("عيد الاستقلال", (f"{year}-04-17" for year in self.full_range))
+        name = "عيد الاستقلال"
+        self.assertHolidayName(name, (f"{year}-04-17" for year in range(self.start_year, 2026)))
+        self.assertNoHolidayName(name, range(2026, self.end_year))
+
+    def test_evacuation_day(self):
+        name = "عيد الجلاء"
+        self.assertHolidayName(name, (f"{year}-04-17" for year in range(2026, self.end_year)))
+        self.assertNoHolidayName(name, range(self.start_year, 2026))
 
     def test_labor_day(self):
         self.assertHolidayName("عيد العمال", (f"{year}-05-01" for year in self.full_range))
@@ -196,7 +203,7 @@ class TestSyrianArabRepublic(CommonCountryTests, TestCase):
             ("2026-03-22", "عيد الفطر (تقديري)"),
             ("2026-04-05", "عيد الفصح حسب التقويم الغربي"),
             ("2026-04-12", "عيد الفصح حسب التقويم الشرقي"),
-            ("2026-04-17", "عيد الاستقلال"),
+            ("2026-04-17", "عيد الجلاء"),
             ("2026-05-01", "عيد العمال"),
             ("2026-05-26", "عيد الأضحى (تقديري)"),
             ("2026-05-27", "عيد الأضحى (تقديري)"),
@@ -218,7 +225,7 @@ class TestSyrianArabRepublic(CommonCountryTests, TestCase):
             ("2026-03-22", "Eid al-Fitr (estimated)"),
             ("2026-04-05", "Gregorian Easter Sunday"),
             ("2026-04-12", "Julian Easter Sunday"),
-            ("2026-04-17", "Independence Day"),
+            ("2026-04-17", "Evacuation Day"),
             ("2026-05-01", "Labor Day"),
             ("2026-05-26", "Eid al-Adha (estimated)"),
             ("2026-05-27", "Eid al-Adha (estimated)"),
@@ -240,7 +247,7 @@ class TestSyrianArabRepublic(CommonCountryTests, TestCase):
             ("2026-03-22", "ईद-उल-फितर (अनुमानित)"),
             ("2026-04-05", "ग्रेगोरियन ईस्टर रविवार"),
             ("2026-04-12", "जूलियन ईस्टर रविवार"),
-            ("2026-04-17", "स्वतंत्रता दिवस"),
+            ("2026-04-17", "सेना वापसी दिवस"),
             ("2026-05-01", "मजदूर दिवस"),
             ("2026-05-26", "ईद-उल-ज़ुहा (अनुमानित)"),
             ("2026-05-27", "ईद-उल-ज़ुहा (अनुमानित)"),
@@ -262,7 +269,7 @@ class TestSyrianArabRepublic(CommonCountryTests, TestCase):
             ("2026-03-22", "عید الفطر (اندازاً)"),
             ("2026-04-05", "مغربی تقویم کے مطابق ایسٹر"),
             ("2026-04-12", "مشرقی تقویم کے مطابق ایسٹر"),
-            ("2026-04-17", "یوم آزادی"),
+            ("2026-04-17", "انخلا کا دن"),
             ("2026-05-01", "یوم مزدور"),
             ("2026-05-26", "عید الاضحی (اندازاً)"),
             ("2026-05-27", "عید الاضحی (اندازاً)"),

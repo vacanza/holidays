@@ -67,12 +67,12 @@ class SyrianArabRepublic(
         self._add_new_years_day(tr("عيد رأس السنة الميلادية"))
 
         # Decree No. 188/2025 (October 5, 2025).
-        if self._year <= 2025:
-            # Revolution Day.
-            self._add_holiday_mar_8(tr("الثورة السورية"))
-        else:
+        if self._year >= 2026:
             # Syrian Revolution Day.
             self._add_holiday_mar_18(tr("عيد الثورة السورية"))
+        else:
+            # Revolution Day.
+            self._add_holiday_mar_8(tr("الثورة السورية"))
 
         # Mother's Day.
         self._add_holiday_mar_21(tr("عيد الأم"))
@@ -88,8 +88,14 @@ class SyrianArabRepublic(
         # Julian Easter Sunday.
         self._add_easter_sunday(tr("عيد الفصح حسب التقويم الشرقي"))
 
-        # Independence Day.
-        self._add_holiday_apr_17(tr("عيد الاستقلال"))
+        # Renamed by Decree No. 188/2025.
+        self._add_holiday_apr_17(
+            # Evacuation Day.
+            tr("عيد الجلاء")
+            if self._year >= 2026
+            # Independence Day.
+            else tr("عيد الاستقلال")
+        )
 
         # Labor Day.
         self._add_labor_day(tr("عيد العمال"))
