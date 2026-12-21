@@ -125,6 +125,18 @@ class TestIreland(CommonCountryTests, TestCase):
         self.assertHolidayName(name, range(self.start_year, 1973))
         self.assertNoHolidayName(name, range(1973, self.end_year))
 
+    def test_whit_monday_l10n_hi(self):
+        self.assertLocalizedHolidays(
+            "hi",
+            ("1972-03-17", "सेंट पैट्रिक दिवस"),
+            ("1972-03-31", "गुड फ्राइडे"),
+            ("1972-04-03", "ईस्टर सोमवार"),
+            ("1972-05-22", "पेंतेकोस्त सोमवार"),
+            ("1972-08-07", "अगस्त बैंक अवकाश"),
+            ("1972-12-25", "क्रिसमस दिवस"),
+            ("1972-12-26", "सेंट स्टीफन दिवस"),
+        )
+
     def test_august_bank_holiday(self):
         name = "August Bank Holiday"
         self.assertHolidayName(

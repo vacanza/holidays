@@ -53,7 +53,7 @@ msgstr "जून बैंक अवकाश"
 
 #. Pentecost Monday.
 msgid "Whit Monday"
-msgstr "व्हिट सोमवार"
+msgstr "पेंतेकोस्त सोमवार"
 
 #. August Bank Holiday.
 msgid "August Bank Holiday"
