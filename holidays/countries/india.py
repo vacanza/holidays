@@ -106,6 +106,7 @@ class India(
             * <https://web.archive.org/web/20260329164551/https://kerala.gov.in/showcalendar/2026>
             * <https://web.archive.org/web/20260827190400/https://only30sec.com/wp-content/uploads/2025/11/Kerala-state-Govt.-2026-holidays-list-pdf-Bank-General-Public-Restricted-holidays.pdf>
             * <https://web.archive.org/web/20260506024417/https://www.ceo.kerala.gov.in/ceokerala/pdf/govt_orders/legislative-assembly-2026/government-orders/paid-holiday.pdf>
+            * <https://web.archive.org/web/20261219134054/https://gad.kerala.gov.in/sites/default/files/inline-files/diary27.pdf>
         * Ladakh:
             * <https://web.archive.org/web/20260627104706/https://www.veerayeehr.com/wp-content/uploads/2025/12/Ladakh-state-list-of-holidays-2026.pdf>
         * Lakshadweep:
