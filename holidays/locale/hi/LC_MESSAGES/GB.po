@@ -62,7 +62,7 @@ msgstr "नए साल का दिन"
 
 #. Christmas Day.
 msgid "Christmas Day"
-msgstr "क्रिसमस डे"
+msgstr "क्रिसमस"
 
 #. Boxing Day.
 msgid "Boxing Day"
@@ -126,4 +126,4 @@ msgstr "चार्ल्स तृतीय का राज्याभिष
 
 #. Scotland's participation in the FIFA World Cup final.
 msgid "Scotland's participation in the FIFA World Cup final"
-msgstr "फीफा विश्व कप फाइनल में स्कॉटलैंड की भागीदारी"
+msgstr "फीफा विश्व कप में स्कॉटलैंड की भागीदारी"
