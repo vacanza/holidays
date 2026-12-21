@@ -179,6 +179,18 @@ class TestEuropeanCentralBank(CommonFinancialTests, TestCase):
             ("2001-12-31", "Extra sluitingsdag"),
         )
 
+    def test_l10n_pt_pt(self):
+        self.assertLocalizedHolidays(
+            "pt_PT",
+            ("2001-01-01", "Dia de Ano Novo"),
+            ("2001-04-13", "Sexta-feira Santa"),
+            ("2001-04-16", "Segunda-feira de Páscoa"),
+            ("2001-05-01", "Dia do Trabalhador"),
+            ("2001-12-25", "Dia de Natal"),
+            ("2001-12-26", "Dia a seguir ao Natal"),
+            ("2001-12-31", "Dia de encerramento adicional"),
+        )
+
     def test_l10n_uk(self):
         self.assertLocalizedHolidays(
             "uk",

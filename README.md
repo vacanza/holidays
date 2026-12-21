@@ -293,7 +293,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Bahrain</td>
 <td>BH</td>
 <td></td>
-<td><strong>ar</strong>, bn, en_US, hi, kn, ur_PK</td>
+<td><strong>ar</strong>, bn, en_US, hi, kn, ml, ur_PK</td>
 <td></td>
 </tr>
 <tr>
@@ -692,7 +692,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Fiji</td>
 <td>FJ</td>
 <td></td>
-<td><strong>en_FJ</strong>, en_US, hi, kn, ur_PK</td>
+<td><strong>en_FJ</strong>, en_US, hi, kn, ta, ur_PK</td>
 <td>WORKDAY</td>
 </tr>
 <tr>
@@ -1154,7 +1154,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Mauritius</td>
 <td>MU</td>
 <td></td>
-<td><strong>en_MU</strong>, en_US, hi, kn</td>
+<td><strong>en_MU</strong>, en_US, hi, kn, ta</td>
 <td></td>
 </tr>
 <tr>
@@ -1252,7 +1252,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Nepal</td>
 <td>NP</td>
 <td></td>
-<td>en_US, hi, kn, mr, <strong>ne</strong></td>
+<td>en_US, gu, hi, kn, mr, <strong>ne</strong></td>
 <td>WORKDAY</td>
 </tr>
 <tr>
@@ -1294,7 +1294,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Nigeria</td>
 <td>NG</td>
 <td></td>
-<td><strong>en_NG</strong>, en_US</td>
+<td><strong>en_NG</strong>, en_US, kn</td>
 <td></td>
 </tr>
 <tr>
@@ -2042,7 +2042,7 @@ code when available. The following financial markets are available:
 <td>European Central Bank</td>
 <td>XECB</td>
 <td>Trans-European Automated Real-time Gross Settlement (TARGET2)</td>
-<td>de, <strong>en_GB</strong>, en_US, es, fr, it, nl, uk, zh_CN</td>
+<td>de, <strong>en_GB</strong>, en_US, es, fr, it, nl, pt_PT, uk, zh_CN</td>
 <td></td>
 </tr>
 <tr>
@@ -2179,6 +2179,13 @@ code when available. The following financial markets are available:
 <td></td>
 </tr>
 <tr>
+<td>Nasdaq Vilnius</td>
+<td>XLIT</td>
+<td>Nasdaq Vilnius market holidays</td>
+<td>en_US, <strong>lt</strong>, uk</td>
+<td></td>
+</tr>
+<tr>
 <td>National Stock Exchange of India</td>
 <td>XNSE</td>
 <td>National Stock Exchange of India market holidays</td>
@@ -2252,7 +2259,7 @@ code when available. The following financial markets are available:
 <td>SIFMA</td>
 <td>XSIF</td>
 <td>Securities Industry and Financial Markets Association (SIFMA) holidays</td>
-<td><strong>en_US</strong>, th</td>
+<td><strong>en_US</strong>, hi, th</td>
 <td>HALF_DAY</td>
 </tr>
 <tr>
