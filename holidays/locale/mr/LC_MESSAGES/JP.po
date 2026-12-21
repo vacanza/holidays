@@ -38,7 +38,7 @@ msgstr "राष्ट्रीय सुट्टी"
 
 #. New Year's Day.
 msgid "元日"
-msgstr "नववर्ष दिन"
+msgstr "नवीन वर्षाचा दिवस"
 
 #. Coming of Age Day.
 msgid "成人の日"
@@ -114,7 +114,7 @@ msgstr "युवराजाचा विवाह सोहळा"
 
 #. State Funeral of Emperor Shōwa.
 msgid "大喪の礼"
-msgstr "सम्राट शोवा यांचा अंत्यसंस्कार सोहळा"
+msgstr "सम्राट शोवा यांचे शासकीय इतमामात अंत्यसंस्कार"
 
 #. Enthronement ceremony.
 msgid "即位礼正殿の儀"
