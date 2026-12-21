@@ -1458,6 +1458,14 @@ class TestStandardMethods(TestCase):
             self.assertEqual(hb[new_year], "Custom Holiday; New Year's Day")
 
         hb = CountryStub1(years=2026)
+        hb |= [(custom_day, "Custom Holiday"), ("2026-03-02", "Another Custom Holiday")]
+        hb |= [(custom_day, "Custom Holiday 2"), (custom_day, "Custom Holiday 3")]
+        self.assertEqual(
+            hb.get_list(custom_day),
+            ["Another Custom Holiday", "Custom Holiday", "Custom Holiday 2", "Custom Holiday 3"],
+        )
+
+        hb = CountryStub1(years=2026)
         hb |= CountryStub1(years=2027)
         self.assertIn(new_year, hb)
         self.assertIn(date(2027, 1, 1), hb)

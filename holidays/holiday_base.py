@@ -558,7 +558,9 @@ class HolidayBase(dict[date, str]):
         Returns:
             The updated object.
         """
-        self.update(dict(other))
+        pairs = other.items() if hasattr(other, "keys") else other
+        for key, value in pairs:
+            self[key] = value
         return self
 
     def __keytransform__(self, key: DateLike) -> date:
