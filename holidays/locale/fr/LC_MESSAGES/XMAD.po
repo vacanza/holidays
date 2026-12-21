@@ -54,7 +54,7 @@ msgstr "Saint-Étienne"
 #. %s (markets close at 14:00 CET).
 #, c-format
 msgid "%s (los mercados cierran a las 14:00 CET)"
-msgstr "%s (fermeture des marchés à 14h00 CET)"
+msgstr "%s (fermeture des marchés à 14h00 HEC)"
 
 #. Christmas Eve.
 msgid "Nochebuena"
