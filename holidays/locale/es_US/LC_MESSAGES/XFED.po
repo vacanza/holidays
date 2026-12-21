@@ -10,7 +10,7 @@
 #  Website: https://github.com/vacanza/holidays
 #  License: MIT (see LICENSE file)
 #
-# Federal Reserve holidays es localization.
+# Federal Reserve holidays es_US localization.
 #
 msgid ""
 msgstr ""
@@ -20,7 +20,7 @@ msgstr ""
 "PO-Revision-Date: 2026-12-21 16:03+0000\n"
 "Last-Translator: Yash Goyal <yg364550@gmail.com>\n"
 "Language-Team: Holidays Localization Team\n"
-"Language: es\n"
+"Language: es_US\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -38,7 +38,7 @@ msgstr "Año Nuevo"
 
 #. Birthday of Martin Luther King, Jr.
 msgid "Birthday of Martin Luther King, Jr."
-msgstr "Natalicio de Martin Luther King, Jr."
+msgstr "Natalicio de Martin Luther King Jr."
 
 #. Washington's Birthday.
 msgid "Washington's Birthday"
@@ -50,7 +50,7 @@ msgstr "Día de los Caídos"
 
 #. Juneteenth National Independence Day.
 msgid "Juneteenth National Independence Day"
-msgstr "Día de la Independencia Nacional Juneteenth"
+msgstr "Día Nacional de la Independencia de Juneteenth"
 
 #. Independence Day.
 msgid "Independence Day"
