@@ -69,4 +69,4 @@ msgstr "नव वर्ष की पूर्व संध्या"
 
 #. Reformation Day.
 msgid "Reformationstag"
-msgstr "सुधार दिवस"
+msgstr "धर्मसुधार दिवस"
