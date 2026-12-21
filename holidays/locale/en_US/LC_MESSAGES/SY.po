@@ -17,7 +17,7 @@ msgstr ""
 "Project-Id-Version: Holidays 0.112\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2025-08-10 07:14+0500\n"
-"PO-Revision-Date: 2026-12-21 08:07+0000\n"
+"PO-Revision-Date: 2026-12-21 10:37+0000\n"
 "Last-Translator: muin-s <muin-s@users.noreply.github.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: en_US\n"
@@ -84,10 +84,6 @@ msgstr "Liberation Day"
 msgid "عيد الميلاد"
 msgstr "Christmas Day"
 
-#. Boxing Day.
-msgid "يوم الصناديق"
-msgstr "Boxing Day"
-
 #. Islamic New Year.
 msgid "رأس السنة الهجرية"
 msgstr "Islamic New Year"
@@ -103,3 +99,7 @@ msgstr "Eid al-Fitr"
 #. Eid al-Adha.
 msgid "عيد الأضحى"
 msgstr "Eid al-Adha"
+
+#. Boxing Day.
+msgid "يوم الصناديق"
+msgstr "Boxing Day"

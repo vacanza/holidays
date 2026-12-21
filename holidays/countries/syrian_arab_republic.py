@@ -11,14 +11,21 @@
 #  License: MIT (see LICENSE file)
 
 from holidays.calendars import _CustomIslamicHolidays
-from holidays.calendars.gregorian import GREGORIAN_CALENDAR, MAR, OCT, FRI, SAT
+from holidays.calendars.gregorian import GREGORIAN_CALENDAR, MAR, OCT, DEC, FRI, SAT
 from holidays.calendars.julian import JULIAN_CALENDAR
-from holidays.groups import ChristianHolidays, InternationalHolidays, IslamicHolidays
+from holidays.groups import (
+    ChristianHolidays,
+    InternationalHolidays,
+    IslamicHolidays,
+    StaticHolidays,
+)
 from holidays.helpers import tr
 from holidays.holiday_base import HolidayBase
 
 
-class SyrianArabRepublic(HolidayBase, ChristianHolidays, InternationalHolidays, IslamicHolidays):
+class SyrianArabRepublic(
+    HolidayBase, ChristianHolidays, InternationalHolidays, IslamicHolidays, StaticHolidays
+):
     """Syrian Arab Republic holidays.
 
     References:
@@ -52,6 +59,7 @@ class SyrianArabRepublic(HolidayBase, ChristianHolidays, InternationalHolidays, 
         IslamicHolidays.__init__(
             self, cls=SyriaIslamicHolidays, show_estimated=islamic_show_estimated
         )
+        StaticHolidays.__init__(self, cls=SyrianArabRepublicStaticHolidays)
         super().__init__(*args, **kwargs)
 
     def _populate_public_holidays(self):
@@ -104,10 +112,6 @@ class SyrianArabRepublic(HolidayBase, ChristianHolidays, InternationalHolidays, 
             # Christmas Day.
             self._add_christmas_day(tr("عيد الميلاد"), calendar=GREGORIAN_CALENDAR)
 
-        if self._year == 2024:
-            # Boxing Day.
-            self._add_christmas_day_two(tr("يوم الصناديق"), calendar=GREGORIAN_CALENDAR)
-
         # Islamic New Year.
         self._add_islamic_new_year_day(tr("رأس السنة الهجرية"))
 
@@ -154,3 +158,10 @@ class SyriaIslamicHolidays(_CustomIslamicHolidays):
 
     # https://web.archive.org/web/20250126132002/https://www.timeanddate.com/holidays/syria/eid-al-adha
     EID_AL_ADHA_DATES_CONFIRMED_YEARS = (2020, 2025)
+
+
+class SyrianArabRepublicStaticHolidays:
+    special_public_holidays = {
+        # Boxing Day.
+        2024: (DEC, 26, tr("يوم الصناديق")),
+    }
