@@ -14,11 +14,11 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.94\n"
+"Project-Id-Version: Holidays 0.112\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2025-08-10 07:14+0500\n"
-"PO-Revision-Date: 2026-03-24 15:13+0300\n"
-"Last-Translator: Muhannad Ebraheem <muhannadebraheem13@gmail.com>\n"
+"PO-Revision-Date: 2026-12-21 08:07+0000\n"
+"Last-Translator: muin-s <muin-s@users.noreply.github.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: ar\n"
 "MIME-Version: 1.0\n"
@@ -40,8 +40,16 @@ msgstr ""
 msgid "الثورة السورية"
 msgstr ""
 
+#. Syrian Revolution Day.
+msgid "عيد الثورة السورية"
+msgstr ""
+
 #. Mother's Day.
 msgid "عيد الأم"
+msgstr ""
+
+#. Nowruz.
+msgid "عيد النوروز"
 msgstr ""
 
 #. Gregorian Easter Sunday.

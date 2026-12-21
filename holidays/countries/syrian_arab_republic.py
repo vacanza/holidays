@@ -26,6 +26,9 @@ class SyrianArabRepublic(HolidayBase, ChristianHolidays, InternationalHolidays, 
         * <https://en.wikipedia.org/wiki/Liberation_Day_(Syria)>
         * [Central Bank of Syria - Public Holidays 2024](https://web.archive.org/web/20250813035705/https://cb.gov.sy/index.php?lang=1&dir=html&ex=1&page=holidays&act=598-)
         * [Christmas and Boxing Day](https://web.archive.org/web/20250414224148/https://en.royanews.tv/news/56308)
+        * [Decree No. 188/2025](https://web.archive.org/web/20251005121434/https://sana.sy/presidency/2299819/)
+        * [Decree No. 13/2026](https://web.archive.org/web/20260116195454/https://sana.sy/presidency/2376054/)
+        * [Public institutions closure, March 18-23, 2026](https://web.archive.org/web/20260312153955/https://sana.sy/locals/2424525/)
     """
 
     country = "SY"
@@ -55,11 +58,21 @@ class SyrianArabRepublic(HolidayBase, ChristianHolidays, InternationalHolidays, 
         # New Year's Day.
         self._add_new_years_day(tr("عيد رأس السنة الميلادية"))
 
-        # Revolution Day.
-        self._add_holiday_mar_8(tr("الثورة السورية"))
+        # Decree No. 188/2025 (October 5, 2025).
+        if self._year <= 2025:
+            # Revolution Day.
+            self._add_holiday_mar_8(tr("الثورة السورية"))
+        else:
+            # Syrian Revolution Day.
+            self._add_holiday_mar_18(tr("عيد الثورة السورية"))
 
         # Mother's Day.
         self._add_holiday_mar_21(tr("عيد الأم"))
+
+        # Decree No. 13/2026.
+        if self._year >= 2026:
+            # Nowruz.
+            self._add_holiday_mar_21(tr("عيد النوروز"))
 
         # Gregorian Easter Sunday.
         self._add_easter_sunday(tr("عيد الفصح حسب التقويم الغربي"), calendar=GREGORIAN_CALENDAR)
@@ -73,11 +86,15 @@ class SyrianArabRepublic(HolidayBase, ChristianHolidays, InternationalHolidays, 
         # Labor Day.
         self._add_labor_day(tr("عيد العمال"))
 
-        # Martyrs' Day.
-        self._add_holiday_may_6(tr("عيد الشهداء"))
+        # Abolished by Decree No. 188/2025.
+        if self._year <= 2025:
+            # Martyrs' Day.
+            self._add_holiday_may_6(tr("عيد الشهداء"))
 
-        # Tishreen Liberation War Day.
-        self._add_holiday_oct_6(tr("ذكرى حرب تشرين التحريرية"))
+        # Abolished by Decree No. 188/2025.
+        if self._year <= 2024:
+            # Tishreen Liberation War Day.
+            self._add_holiday_oct_6(tr("ذكرى حرب تشرين التحريرية"))
 
         if self._year >= 2025:
             # Liberation Day.
@@ -87,6 +104,7 @@ class SyrianArabRepublic(HolidayBase, ChristianHolidays, InternationalHolidays, 
             # Christmas Day.
             self._add_christmas_day(tr("عيد الميلاد"), calendar=GREGORIAN_CALENDAR)
 
+        if self._year == 2024:
             # Boxing Day.
             self._add_christmas_day_two(tr("يوم الصناديق"), calendar=GREGORIAN_CALENDAR)
 
