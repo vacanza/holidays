@@ -17,7 +17,7 @@ msgstr ""
 "Project-Id-Version: Holidays 0.112\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2026-12-15 13:18+0400\n"
-"PO-Revision-Date: 2026-12-17 18:27+0400\n"
+"PO-Revision-Date: 2026-12-21 11:06+0530\n"
 "Last-Translator: Sachin Saji <sachintrinityuse@gmail.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: ml\n"
@@ -35,12 +35,12 @@ msgstr "%s (ഏകദേശം)"
 #. %s (observed).
 #, c-format
 msgid "%s (يوم تعويضي)"
-msgstr "%s (ആചരിക്കുന്നത്)"
+msgstr "%s (പകരം അവധി)"
 
 #. %s (observed, estimated).
 #, c-format
 msgid "%s (يوم تعويضي تقديري)"
-msgstr "%s (ഏകദേശം, ആചരിക്കുന്നത്)"
+msgstr "%s (ഏകദേശം, ഏകദേശം)"
 
 #. Eid al-Fitr Holiday.
 msgid "عطلة عيد الفطر"
