@@ -70,7 +70,7 @@ msgstr "क्रिसमस दिवस"
 #. %s (markets close at 1:00 p.m. ET).
 #, c-format
 msgid "%s (markets close at 1:00 p.m. ET)"
-msgstr "%s (बाज़ार दोपहर 1:00 बजे ET बंद होते हैं)"
+msgstr "%s (बाज़ार पूर्वी समयानुसार दोपहर 1:00 बजे बंद होते हैं)"
 
 #. Christmas Eve.
 msgid "Christmas Eve"
