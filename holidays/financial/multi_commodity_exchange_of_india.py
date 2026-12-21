@@ -44,7 +44,7 @@ class MultiCommodityExchangeOfIndia(
     # %s (estimated).
     estimated_label = tr("%s (estimated)")
     supported_categories = (HALF_DAY, PUBLIC)
-    supported_languages = ("en_IN", "en_US", "hi")
+    supported_languages = ("en_IN", "en_US", "hi", "mr")
     start_year = 2024
 
     def __init__(self, *args, islamic_show_estimated: bool = True, **kwargs):
