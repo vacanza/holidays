@@ -477,6 +477,7 @@ class TestIcalExporter(TestCase):
         new_years_day_uid = first_uid()
         self.assertNotEqual(new_years_day_uid, first_uid(subdiv="CA"))
         self.assertNotEqual(first_uid(subdiv="CA"), first_uid(subdiv=("CA", "NY")))
+        self.assertEqual(first_uid(subdiv=("CA", "NY")), first_uid(subdiv=("NY", "CA")))
         self.assertNotEqual(new_years_day_uid, first_uid(categories=(PUBLIC, UNOFFICIAL)))
         self.assertNotEqual(new_years_day_uid, first_uid(language="th"))
         self.assertEqual(

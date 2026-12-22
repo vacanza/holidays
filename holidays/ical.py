@@ -179,10 +179,12 @@ class ICalExporter:
         """Entity-specific part of the event UID key."""
         codes = self.holidays._entity_code
         subdiv = self.holidays.subdiv
+        if isinstance(subdiv, tuple):
+            subdiv = ",".join(sorted(subdiv))
         return "|".join(
             (
                 ",".join(codes) if isinstance(codes, list) else codes or "",
-                ",".join(subdiv) if isinstance(subdiv, (list, tuple)) else subdiv or "",
+                ",".join(subdiv) if isinstance(subdiv, list) else subdiv or "",
                 self.language or "",
                 ",".join(sorted(self.holidays.categories)),
             )
