@@ -758,11 +758,40 @@ class TestAustralia(CommonCountryTests, TestCase):
         self.assertSubdivActHolidayName(name, mov_dts)
         self.assertNoSubdivActNonObservedHoliday(mov_dts)
 
-        obs_dts = ("2026-04-27", "2027-04-26")
+        # From 2026: SAT, SUN - add MON.
+        wknd_dts = (
+            "2026-04-25",
+            "2027-04-25",
+            "2032-04-25",
+            "2037-04-25",
+            "2038-04-25",
+            "2043-04-25",
+            "2048-04-25",
+            "2049-04-25",
+        )
+        self.assertSubdivActNonObservedHolidayName(name, wknd_dts)
+
+        obs_dts = (
+            "2026-04-27",
+            "2027-04-26",
+            "2032-04-26",
+            "2037-04-27",
+            "2043-04-27",
+            "2048-04-27",
+            "2049-04-26",
+        )
         self.assertSubdivActHolidayName(name_observed, obs_dts)
         self.assertNoSubdivActNonObservedHoliday(obs_dts)
+
+        # Easter Monday also falls on 2038-04-26.
+        self.assertSubdivActHolidayName(name_observed, "2038-04-26")
         self.assertNoSubdivActHolidayName(
-            name_observed, range(self.start_year, 2026), range(2028, self.end_year)
+            name_observed,
+            range(self.start_year, 2026),
+            range(2028, 2032),
+            range(2033, 2037),
+            range(2039, 2043),
+            range(2044, 2048),
         )
 
     def test_anzac_day_nsw(self):
