@@ -297,7 +297,7 @@ class Australia(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, S
             else:
                 self._add_holiday_2nd_mon_of_mar(name)
 
-                # ANZAC Day.
+        # ANZAC Day.
         # 1959-2025: SUN - move to MON.
         # from 2026: SAT, SUN - add MON.
 
