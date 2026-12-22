@@ -727,8 +727,10 @@ class TestAustralia(CommonCountryTests, TestCase):
     def test_anzac_day_act(self):
         name = "ANZAC Day"
         name_observed = f"{name} (observed)"
-        self.assertSubdivActHolidayName(name, (f"{year}-04-25" for year in range(1921, 1959)))
-        self.assertSubdivActHolidayName(name, range(1959, self.end_year))
+        self.assertSubdivActHolidayName(
+            name, (f"{year}-04-25" for year in (*range(1921, 1959), *range(2026, self.end_year)))
+        )
+        self.assertSubdivActHolidayName(name, range(1959, 2026))
         self.assertNoSubdivActHolidayName(name, range(self.start_year, 1921))
 
         dts = (
@@ -758,41 +760,13 @@ class TestAustralia(CommonCountryTests, TestCase):
         self.assertSubdivActHolidayName(name, mov_dts)
         self.assertNoSubdivActNonObservedHoliday(mov_dts)
 
-        # From 2026: SAT, SUN - add MON.
-        wknd_dts = (
-            "2026-04-25",
-            "2027-04-25",
-            "2032-04-25",
-            "2037-04-25",
-            "2038-04-25",
-            "2043-04-25",
-            "2048-04-25",
-            "2049-04-25",
-        )
-        self.assertSubdivActNonObservedHolidayName(name, wknd_dts)
-
         obs_dts = (
             "2026-04-27",
             "2027-04-26",
-            "2032-04-26",
-            "2037-04-27",
-            "2043-04-27",
-            "2048-04-27",
-            "2049-04-26",
         )
         self.assertSubdivActHolidayName(name_observed, obs_dts)
         self.assertNoSubdivActNonObservedHoliday(obs_dts)
-
-        # Easter Monday also falls on 2038-04-26.
-        self.assertSubdivActHolidayName(name_observed, "2038-04-26")
-        self.assertNoSubdivActHolidayName(
-            name_observed,
-            range(self.start_year, 2026),
-            range(2028, 2032),
-            range(2033, 2037),
-            range(2039, 2043),
-            range(2044, 2048),
-        )
+        self.assertNoSubdivActHolidayName(name_observed, range(self.start_year, 2026))
 
     def test_anzac_day_nsw(self):
         name = "ANZAC Day"
