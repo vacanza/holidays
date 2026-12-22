@@ -40,7 +40,7 @@ class NewZealand(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, 
         "CIT",  # Chatham Islands Territory (Wharekauri).
         "GIS",  # Gisborne (Te Tairāwhiti).
         "HKB",  # Hawke's Bay (Te Matau-a-Māui).
-        "MBH",  # Marlborough (Manawatū-Whanganui).
+        "MBH",  # Marlborough.
         "MWT",  # Manawatū-Whanganui (Manawatū Whanganui).
         "NSN",  # Nelson (Whakatū).
         "NTL",  # Northland (Te Taitokerau).

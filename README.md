@@ -293,7 +293,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Bahrain</td>
 <td>BH</td>
 <td></td>
-<td><strong>ar</strong>, bn, en_US, hi, kn, ur_PK</td>
+<td><strong>ar</strong>, bn, en_US, hi, kn, ml, ur_PK</td>
 <td></td>
 </tr>
 <tr>
@@ -692,7 +692,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Fiji</td>
 <td>FJ</td>
 <td></td>
-<td><strong>en_FJ</strong>, en_US, hi, kn, ur_PK</td>
+<td><strong>en_FJ</strong>, en_US, hi, kn, ta, ur_PK</td>
 <td>WORKDAY</td>
 </tr>
 <tr>
@@ -923,7 +923,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Isle of Man</td>
 <td>IM</td>
 <td></td>
-<td><strong>en_GB</strong>, en_US, th, ur_PK</td>
+<td><strong>en_GB</strong>, en_US, hi, th, ur_PK</td>
 <td></td>
 </tr>
 <tr>
@@ -1154,7 +1154,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Mauritius</td>
 <td>MU</td>
 <td></td>
-<td><strong>en_MU</strong>, en_US, hi, kn</td>
+<td><strong>en_MU</strong>, en_US, hi, kn, ta</td>
 <td></td>
 </tr>
 <tr>
@@ -1252,7 +1252,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Nepal</td>
 <td>NP</td>
 <td></td>
-<td>en_US, hi, kn, mr, <strong>ne</strong></td>
+<td>en_US, gu, hi, kn, mr, <strong>ne</strong></td>
 <td>WORKDAY</td>
 </tr>
 <tr>
@@ -1294,7 +1294,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Nigeria</td>
 <td>NG</td>
 <td></td>
-<td><strong>en_NG</strong>, en_US</td>
+<td><strong>en_NG</strong>, en_US, kn</td>
 <td></td>
 </tr>
 <tr>
@@ -1819,7 +1819,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>United Kingdom</td>
 <td>GB</td>
 <td>Subdivisions: ENG (England), NIR (Northern Ireland), SCT (Scotland), WLS (Wales)</td>
-<td><strong>en_GB</strong>, en_US, th, ur_PK</td>
+<td><strong>en_GB</strong>, en_US, hi, th, ur_PK</td>
 <td></td>
 </tr>
 <tr>
@@ -2119,7 +2119,14 @@ code when available. The following financial markets are available:
 <td>London Stock Exchange</td>
 <td>XLON</td>
 <td>London Stock Exchange (LSE) market holidays</td>
-<td><strong>en_GB</strong>, en_US, th, ur_PK</td>
+<td><strong>en_GB</strong>, en_US, hi, th, ur_PK</td>
+<td>HALF_DAY</td>
+</tr>
+<tr>
+<td>Luxembourg Stock Exchange</td>
+<td>XLUX</td>
+<td>Luxembourg Stock Exchange (LuxSE) market holidays</td>
+<td>de, en_US, fr, <strong>lb</strong>, uk</td>
 <td>HALF_DAY</td>
 </tr>
 <tr>
@@ -2176,6 +2183,13 @@ code when available. The following financial markets are available:
 <td>XTAL</td>
 <td>Nasdaq Tallinn market holidays</td>
 <td>en_US, <strong>et</strong>, uk</td>
+<td></td>
+</tr>
+<tr>
+<td>Nasdaq Vilnius</td>
+<td>XLIT</td>
+<td>Nasdaq Vilnius market holidays</td>
+<td>en_US, <strong>lt</strong>, uk</td>
 <td></td>
 </tr>
 <tr>
@@ -2252,7 +2266,7 @@ code when available. The following financial markets are available:
 <td>SIFMA</td>
 <td>XSIF</td>
 <td>Securities Industry and Financial Markets Association (SIFMA) holidays</td>
-<td><strong>en_US</strong>, th</td>
+<td><strong>en_US</strong>, hi, th</td>
 <td>HALF_DAY</td>
 </tr>
 <tr>
