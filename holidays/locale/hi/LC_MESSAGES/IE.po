@@ -33,11 +33,11 @@ msgstr "नए साल का दिन"
 
 #. Saint Brigid's Day.
 msgid "Saint Brigid's Day"
-msgstr "सेंट ब्रिगिड दिवस"
+msgstr "संत ब्रिगिड दिवस"
 
 #. Saint Patrick's Day.
 msgid "Saint Patrick's Day"
-msgstr "सेंट पैट्रिक दिवस"
+msgstr "संत पैट्रिक दिवस"
 
 #. Easter Monday.
 msgid "Easter Monday"
@@ -69,7 +69,7 @@ msgstr "क्रिसमस दिवस"
 
 #. Saint Stephen's Day.
 msgid "Saint Stephen's Day"
-msgstr "सेंट स्टीफन दिवस"
+msgstr "संत स्टीफन दिवस"
 
 #. Good Friday.
 msgid "Good Friday"
