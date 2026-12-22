@@ -21,7 +21,19 @@ from holidays.calendars.australia_school import (
     TERM_2_HOLIDAYS,
     TERM_3_HOLIDAYS,
 )
-from holidays.calendars.gregorian import JAN, APR, JUN, AUG, SEP, OCT, DEC
+from holidays.calendars.gregorian import (
+    JAN,
+    MAR,
+    APR,
+    JUN,
+    AUG,
+    SEP,
+    OCT,
+    DEC,
+    MON,
+    SAT,
+    _get_nth_weekday_of_month,
+)
 from holidays.constants import BANK, HALF_DAY, PUBLIC, SCHOOL
 from holidays.groups import ChristianHolidays, InternationalHolidays, StaticHolidays
 from holidays.helpers import tr
@@ -89,7 +101,10 @@ class Australia(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, S
             * [WA Bank Holidays Amendment Act 1921](https://web.archive.org/web/20241103185610/https://www.legislation.wa.gov.au/legislation/prod/filestore.nsf/FileURL/mrdoc_13231.pdf/$FILE/Bank%20Holidays%20Amendment%20Act%201921%20-%20%5B00-00-00%5D.pdf)
             * [WA Bank Holidays Act Amendment Act 1948](https://web.archive.org/web/20241104061936/https://www.legislation.wa.gov.au/legislation/prod/filestore.nsf/FileURL/mrdoc_11806.pdf/$FILE/Bank%20Holidays%20Act%20Amendment%20Act%201948%20-%20%5B00-00-00%5D.pdf)
             * [WA Public and Bank Holidays Act 1972](https://web.archive.org/web/20241106220940/https://www.legislation.wa.gov.au/legislation/statutes.nsf/law_a639.html)
+            * [WA Public and Bank Holidays Amendment Act 2026](https://www.legislation.wa.gov.au/legislation/prod/filestore.nsf/FileURL/mrdoc_49945.pdf/$FILE/Public%20and%20Bank%20Holidays%20Amendment%20Act%202026%20-%20%5B00-00-00%5D.pdf)
+            * [WA Electoral Act 1907, s 71(5)(a)](https://www.legislation.wa.gov.au/legislation/prod/filestore.nsf/FileURL/mrdoc_29498.pdf/$FILE/Electoral%20Act%201907%20-%20%5B17-a0-06%5D.pdf)
             * [WA 2019-2023](https://web.archive.org/web/20240805123535/https://www.commerce.wa.gov.au/labour-relations/previous-years-public-holiday-dates)
+            * [WA 2026-2029](https://web.archive.org/web/20261216164928/https://www.wa.gov.au/service/employment/workplace-arrangements/public-holidays-western-australia)
 
     Notes:
         The Royal Queensland Show (Ekka) is a public holiday in the City of Brisbane only
@@ -977,13 +992,28 @@ class Australia(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, S
         # Established as the 1st day of May by WA Bank Holidays Amendment Act 1921.
         # Moved to the 1st day of March by WA Bank Holidays Act Amendment Act 1948.
         # (Observed on the following Monday by WA Bank Holidays Amendment Act 1899).
+        # Moved to the 2nd Monday in March by WA Public and Bank Holidays Amendment Act 2026,
+        # or to the 3rd Monday if the 2nd one directly follows the State general election
+        # (held every 4 years on the 2nd Saturday in March).
         if self._year >= 1922:
             # Labor Day.
             name = tr("Labour Day")
-            if self._year >= 1949:
+            if self._year >= 2028:
+                election_day = _get_nth_weekday_of_month(2, SAT, MAR, self._year)
+                second_monday = _get_nth_weekday_of_month(2, MON, MAR, self._year)
+                if self._year % 4 == 1 and election_day < second_monday:
+                    self._add_holiday_3rd_mon_of_mar(name)
+                else:
+                    self._add_holiday_2nd_mon_of_mar(name)
+            elif self._year >= 1949:
                 self._add_holiday_1st_mon_of_mar(name)
             else:
                 self._add_holiday_1st_mon_of_may(name)
+
+        # Added by WA Public and Bank Holidays Amendment Act 2026.
+        if self._year >= 2028:
+            # Easter Saturday.
+            self._add_holy_saturday(tr("Easter Saturday"))
 
         if self._year >= 2022:
             # Easter Sunday.
@@ -995,18 +1025,26 @@ class Australia(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, S
             if self._year >= 1973:
                 self._add_observed(dt)
 
+        # Moved to the 2nd Monday in November by WA Public and Bank Holidays Amendment Act 2026.
         if self._year >= 1833:
-            self._add_holiday_1st_mon_of_jun(
+            name = (
                 # Western Australia Day.
                 tr("Western Australia Day")
                 if self._year >= 2012
                 # Foundation Day.
                 else tr("Foundation Day")
             )
+            if self._year >= 2028:
+                self._add_holiday_2nd_mon_of_nov(name)
+            else:
+                self._add_holiday_1st_mon_of_jun(name)
 
         # Sovereign's Birthday.
         if self._year >= 1936:
-            if self._year >= 1984:
+            # Fixed to the 2nd Monday in June by WA Public and Bank Holidays Amendment Act 2026.
+            if self._year >= 2028:
+                self._add_holiday_2nd_mon_of_jun(self.sovereign_birthday)
+            elif self._year >= 1984:
                 # Celebration Day for the Anniversary of the Birthday of the Reigning Sovereign
                 # to be appointed for each year by proclamation published in the Government Gazette
                 sovereign_birthday_dates = {
@@ -1020,6 +1058,17 @@ class Australia(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, S
                     self._add_holiday_last_mon_of_sep(self.sovereign_birthday)
             else:
                 self._add_holiday_2nd_mon_of_oct(self.sovereign_birthday)
+
+        # Added by WA Public and Bank Holidays Amendment Act 2026.
+        # The day is appointed for each year by proclamation published in the Government Gazette;
+        # these are the dates announced by the WA Government ahead of the proclamation.
+        show_day_dates = {
+            2028: (SEP, 25),
+            2029: (SEP, 24),
+        }
+        if dt := show_day_dates.get(self._year):
+            # Show Day.
+            self._add_holiday(tr("Show Day"), dt)
 
         # Boxing Day.
         # 1972-1975: SAT - add MON, SUN - add TUE.

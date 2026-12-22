@@ -14,11 +14,11 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.106\n"
+"Project-Id-Version: Holidays 0.111\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2024-09-05 12:21+0700\n"
-"PO-Revision-Date: 2026-09-23 16:58+0500\n"
-"Last-Translator: Syed Ahmer Shah <syedahmershahofficial@gmail.com>\n"
+"PO-Revision-Date: 2026-12-22 15:15+0900\n"
+"Last-Translator: Baek Seunghyeon <hyunever100@gmail.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: en_US\n"
 "MIME-Version: 1.0\n"
@@ -178,6 +178,10 @@ msgstr "Western Australia Day"
 #. Foundation Day.
 msgid "Foundation Day"
 msgstr "Foundation Day"
+
+#. Show Day.
+msgid "Show Day"
+msgstr "Show Day"
 
 #. Special Public Holiday.
 msgid "Special Public Holiday"
