@@ -174,3 +174,30 @@ class TestJapanExchange(CommonFinancialTests, TestCase):
             ("2008-12-30", "วันทำการซื้อขายวันสุดท้ายของปี"),
             ("2008-12-31", "วันหยุดธนาคาร"),
         )
+
+    def test_l10n_vi(self):
+        self.assertLocalizedHolidays(
+            "vi",
+            ("2008-01-01", "Ngày nghỉ ngân hàng; Tết Dương lịch"),
+            ("2008-01-02", "Ngày nghỉ ngân hàng"),
+            ("2008-01-03", "Ngày nghỉ ngân hàng"),
+            ("2008-01-04", "Ngày giao dịch đầu tiên của năm"),
+            ("2008-01-14", "Ngày Thành nhân"),
+            ("2008-02-11", "Ngày Kỷ niệm thành lập đất nước"),
+            ("2008-03-20", "Ngày Xuân phân"),
+            ("2008-04-29", "Ngày Showa"),
+            ("2008-05-03", "Ngày Hiến pháp"),
+            ("2008-05-04", "Ngày Xanh"),
+            ("2008-05-05", "Ngày Thiếu nhi"),
+            ("2008-05-06", "Ngày nghỉ bù"),
+            ("2008-07-21", "Ngày của Biển"),
+            ("2008-09-15", "Ngày Kính lão"),
+            ("2008-09-23", "Ngày Thu phân"),
+            ("2008-10-13", "Ngày Thể dục"),
+            ("2008-11-03", "Ngày Văn hóa"),
+            ("2008-11-23", "Ngày Cảm tạ Lao động"),
+            ("2008-11-24", "Ngày nghỉ bù"),
+            ("2008-12-23", "Sinh nhật Nhật hoàng"),
+            ("2008-12-30", "Ngày giao dịch cuối cùng của năm"),
+            ("2008-12-31", "Ngày nghỉ ngân hàng"),
+        )

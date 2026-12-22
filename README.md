@@ -958,7 +958,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Japan</td>
 <td>JP</td>
 <td></td>
-<td>en_US, <strong>ja</strong>, ko, th</td>
+<td>en_US, <strong>ja</strong>, ko, th, vi</td>
 <td>BANK</td>
 </tr>
 <tr>
@@ -2091,7 +2091,7 @@ code when available. The following financial markets are available:
 <td>Japan Exchange</td>
 <td>XJPX</td>
 <td>Japan Exchange Group (JPX) market holidays</td>
-<td>en_US, <strong>ja</strong>, ko, th</td>
+<td>en_US, <strong>ja</strong>, ko, th, vi</td>
 <td>HALF_DAY</td>
 </tr>
 <tr>
