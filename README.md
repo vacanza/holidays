@@ -1979,7 +1979,7 @@ code when available. The following financial markets are available:
 <td>Bolsas y Mercados Españoles</td>
 <td>XMAD</td>
 <td>Bolsas y Mercados Españoles (BME) holidays</td>
-<td>ca, en_US, <strong>es</strong>, th, uk</td>
+<td>ca, en_US, <strong>es</strong>, fr, th, uk</td>
 <td>HALF_DAY</td>
 </tr>
 <tr>
@@ -2077,7 +2077,7 @@ code when available. The following financial markets are available:
 <td>ICE Futures Europe</td>
 <td>IFEU</td>
 <td>A London-based Investment Exchange holidays</td>
-<td><strong>en_GB</strong>, en_US, th, uk, ur_PK</td>
+<td><strong>en_GB</strong>, en_US, hi, th, uk, ur_PK</td>
 <td></td>
 </tr>
 <tr>
@@ -2301,7 +2301,7 @@ code when available. The following financial markets are available:
 <td>Toronto Stock Exchange</td>
 <td>XTSE</td>
 <td>Toronto Stock Exchange (TSX) market holidays</td>
-<td>ar, <strong>en_CA</strong>, en_US, fr, th, uk</td>
+<td>ar, <strong>en_CA</strong>, en_US, fr, hi, th, uk</td>
 <td>HALF_DAY</td>
 </tr>
 <tr>

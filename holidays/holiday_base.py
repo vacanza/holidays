@@ -22,7 +22,7 @@ from datetime import UTC, date, datetime, timedelta
 from functools import cached_property
 from gettext import gettext, translation
 from pathlib import Path
-from typing import Any, Literal, cast
+from typing import Any, Literal, Self, cast
 
 from dateutil.parser import parse
 
@@ -562,6 +562,30 @@ class HolidayBase(dict[date, str]):
         state = self.__dict__.copy()
         state.pop("tr", None)
         return state
+
+    def __ior__(self, other: Any) -> Self:  # type: ignore[override, misc]
+        """Update the object in place with `|=`.
+
+        Like in [update()][holidays.holiday_base.HolidayBase.update], the keys are
+        converted to `datetime.date` and the names of holidays falling on the same
+        date are merged.
+
+        Args:
+            other:
+                A dictionary (or an iterable of key/value pairs) where keys are dates
+                and values are holiday names.
+
+        Returns:
+            The updated object.
+        """
+
+        if hasattr(other, "keys"):
+            for key in other.keys():  # noqa: SIM118
+                self[key] = other[key]
+        else:
+            for key, value in other:
+                self[key] = value
+        return self
 
     def __keytransform__(self, key: DateLike) -> date:
         """Convert various date-like formats to `datetime.date`.
