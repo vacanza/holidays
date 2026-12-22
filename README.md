@@ -461,7 +461,8 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Canada</td>
 <td>CA</td>
 <td>Provinces and territories: AB (Alberta), BC (British Columbia, Colombie-Britannique), MB (Manitoba), NB (New Brunswick, Nouveau-Brunswick), NL (Newfoundland and Labrador, Terre-Neuve-et-Labrador), NS (Nova Scotia, Nouvelle-Écosse), NT (Northwest Territories, Territoires du Nord-Ouest), NU (Nunavut), ON (Ontario), PE (Prince Edward Island, Île-du-Prince-Édouard), QC (Quebec, Québec), SK (Saskatchewan), YT (Yukon)</td>
-<td>ar, <strong>en_CA</strong>, en_US, fr, th</td>
+<td>ar, <strong>en_CA</strong>, en_US, fr, hi, th</td>
+
 <td>GOVERNMENT, OPTIONAL</td>
 </tr>
 <tr>
