@@ -27,10 +27,22 @@ class TestSyrianArabRepublic(CommonCountryTests, TestCase):
         )
 
     def test_revolution_day(self):
-        self.assertHolidayName("الثورة السورية", (f"{year}-03-08" for year in self.full_range))
+        name = "الثورة السورية"
+        self.assertHolidayName(name, (f"{year}-03-08" for year in range(self.start_year, 2026)))
+        self.assertNoHolidayName(name, range(2026, self.end_year))
+
+    def test_syrian_revolution_day(self):
+        name = "عيد الثورة السورية"
+        self.assertHolidayName(name, (f"{year}-03-18" for year in range(2026, self.end_year)))
+        self.assertNoHolidayName(name, range(self.start_year, 2026))
 
     def test_mothers_day(self):
         self.assertHolidayName("عيد الأم", (f"{year}-03-21" for year in self.full_range))
+
+    def test_nowruz(self):
+        name = "عيد النوروز"
+        self.assertHolidayName(name, (f"{year}-03-21" for year in range(2026, self.end_year)))
+        self.assertNoHolidayName(name, range(self.start_year, 2026))
 
     def test_gregorian_easter_sunday(self):
         name = "عيد الفصح حسب التقويم الغربي"
@@ -59,18 +71,27 @@ class TestSyrianArabRepublic(CommonCountryTests, TestCase):
         self.assertHolidayName(name, self.full_range)
 
     def test_independence_day(self):
-        self.assertHolidayName("عيد الاستقلال", (f"{year}-04-17" for year in self.full_range))
+        name = "عيد الاستقلال"
+        self.assertHolidayName(name, (f"{year}-04-17" for year in range(self.start_year, 2026)))
+        self.assertNoHolidayName(name, range(2026, self.end_year))
+
+    def test_evacuation_day(self):
+        name = "عيد الجلاء"
+        self.assertHolidayName(name, (f"{year}-04-17" for year in range(2026, self.end_year)))
+        self.assertNoHolidayName(name, range(self.start_year, 2026))
 
     def test_labor_day(self):
         self.assertHolidayName("عيد العمال", (f"{year}-05-01" for year in self.full_range))
 
     def test_martyrs_day(self):
-        self.assertHolidayName("عيد الشهداء", (f"{year}-05-06" for year in self.full_range))
+        name = "عيد الشهداء"
+        self.assertHolidayName(name, (f"{year}-05-06" for year in range(self.start_year, 2026)))
+        self.assertNoHolidayName(name, range(2026, self.end_year))
 
     def test_tishreen_liberation_war_day(self):
-        self.assertHolidayName(
-            "ذكرى حرب تشرين التحريرية", (f"{year}-10-06" for year in self.full_range)
-        )
+        name = "ذكرى حرب تشرين التحريرية"
+        self.assertHolidayName(name, (f"{year}-10-06" for year in range(self.start_year, 2025)))
+        self.assertNoHolidayName(name, range(2025, self.end_year))
 
     def test_liberation_day(self):
         name = "عيد التحرير"
@@ -84,8 +105,8 @@ class TestSyrianArabRepublic(CommonCountryTests, TestCase):
 
     def test_boxing_day(self):
         name = "يوم الصناديق"
-        self.assertHolidayName(name, (f"{year}-12-26" for year in range(2024, self.end_year)))
-        self.assertNoHolidayName(name, range(self.start_year, 2024))
+        self.assertHolidayName(name, "2024-12-26")
+        self.assertNoHolidayName(name, range(self.start_year, 2024), range(2025, self.end_year))
 
     def test_hijri_new_year(self):
         name = "رأس السنة الهجرية"
@@ -175,99 +196,87 @@ class TestSyrianArabRepublic(CommonCountryTests, TestCase):
 
     def test_l10n_default(self):
         self.assertLocalizedHolidays(
-            ("2024-01-01", "عيد رأس السنة الميلادية"),
-            ("2024-03-08", "الثورة السورية"),
-            ("2024-03-21", "عيد الأم"),
-            ("2024-03-31", "عيد الفصح حسب التقويم الغربي"),
-            ("2024-04-10", "عيد الفطر"),
-            ("2024-04-11", "عيد الفطر"),
-            ("2024-04-12", "عيد الفطر"),
-            ("2024-04-17", "عيد الاستقلال"),
-            ("2024-05-01", "عيد العمال"),
-            ("2024-05-05", "عيد الفصح حسب التقويم الشرقي"),
-            ("2024-05-06", "عيد الشهداء"),
-            ("2024-06-15", "عيد الأضحى"),
-            ("2024-06-16", "عيد الأضحى"),
-            ("2024-06-17", "عيد الأضحى"),
-            ("2024-06-18", "عيد الأضحى"),
-            ("2024-07-07", "رأس السنة الهجرية"),
-            ("2024-09-15", "عيد المولد النبوي الشريف"),
-            ("2024-10-06", "ذكرى حرب تشرين التحريرية"),
-            ("2024-12-25", "عيد الميلاد"),
-            ("2024-12-26", "يوم الصناديق"),
+            ("2026-01-01", "عيد رأس السنة الميلادية"),
+            ("2026-03-18", "عيد الثورة السورية"),
+            ("2026-03-20", "عيد الفطر (تقديري)"),
+            ("2026-03-21", "عيد الأم; عيد الفطر (تقديري); عيد النوروز"),
+            ("2026-03-22", "عيد الفطر (تقديري)"),
+            ("2026-04-05", "عيد الفصح حسب التقويم الغربي"),
+            ("2026-04-12", "عيد الفصح حسب التقويم الشرقي"),
+            ("2026-04-17", "عيد الجلاء"),
+            ("2026-05-01", "عيد العمال"),
+            ("2026-05-26", "عيد الأضحى (تقديري)"),
+            ("2026-05-27", "عيد الأضحى (تقديري)"),
+            ("2026-05-28", "عيد الأضحى (تقديري)"),
+            ("2026-05-29", "عيد الأضحى (تقديري)"),
+            ("2026-06-16", "رأس السنة الهجرية (تقديري)"),
+            ("2026-08-25", "عيد المولد النبوي الشريف (تقديري)"),
+            ("2026-12-08", "عيد التحرير"),
+            ("2026-12-25", "عيد الميلاد"),
         )
 
     def test_l10n_en_us(self):
         self.assertLocalizedHolidays(
             "en_US",
-            ("2024-01-01", "New Year's Day"),
-            ("2024-03-08", "Revolution Day"),
-            ("2024-03-21", "Mother's Day"),
-            ("2024-03-31", "Gregorian Easter Sunday"),
-            ("2024-04-10", "Eid al-Fitr"),
-            ("2024-04-11", "Eid al-Fitr"),
-            ("2024-04-12", "Eid al-Fitr"),
-            ("2024-04-17", "Independence Day"),
-            ("2024-05-01", "Labor Day"),
-            ("2024-05-05", "Julian Easter Sunday"),
-            ("2024-05-06", "Martyrs' Day"),
-            ("2024-06-15", "Eid al-Adha"),
-            ("2024-06-16", "Eid al-Adha"),
-            ("2024-06-17", "Eid al-Adha"),
-            ("2024-06-18", "Eid al-Adha"),
-            ("2024-07-07", "Islamic New Year"),
-            ("2024-09-15", "Prophet's Birthday"),
-            ("2024-10-06", "Tishreen Liberation War Day"),
-            ("2024-12-25", "Christmas Day"),
-            ("2024-12-26", "Boxing Day"),
+            ("2026-01-01", "New Year's Day"),
+            ("2026-03-18", "Syrian Revolution Day"),
+            ("2026-03-20", "Eid al-Fitr (estimated)"),
+            ("2026-03-21", "Eid al-Fitr (estimated); Mother's Day; Nowruz"),
+            ("2026-03-22", "Eid al-Fitr (estimated)"),
+            ("2026-04-05", "Gregorian Easter Sunday"),
+            ("2026-04-12", "Julian Easter Sunday"),
+            ("2026-04-17", "Evacuation Day"),
+            ("2026-05-01", "Labor Day"),
+            ("2026-05-26", "Eid al-Adha (estimated)"),
+            ("2026-05-27", "Eid al-Adha (estimated)"),
+            ("2026-05-28", "Eid al-Adha (estimated)"),
+            ("2026-05-29", "Eid al-Adha (estimated)"),
+            ("2026-06-16", "Islamic New Year (estimated)"),
+            ("2026-08-25", "Prophet's Birthday (estimated)"),
+            ("2026-12-08", "Liberation Day"),
+            ("2026-12-25", "Christmas Day"),
         )
 
     def test_l10n_hi(self):
         self.assertLocalizedHolidays(
             "hi",
-            ("2024-01-01", "नए साल का दिन"),
-            ("2024-03-08", "क्रांति दिवस"),
-            ("2024-03-21", "मातृ दिवस"),
-            ("2024-03-31", "ग्रेगोरियन ईस्टर रविवार"),
-            ("2024-04-10", "ईद-उल-फितर"),
-            ("2024-04-11", "ईद-उल-फितर"),
-            ("2024-04-12", "ईद-उल-फितर"),
-            ("2024-04-17", "स्वतंत्रता दिवस"),
-            ("2024-05-01", "मजदूर दिवस"),
-            ("2024-05-05", "जूलियन ईस्टर रविवार"),
-            ("2024-05-06", "शहीद दिवस"),
-            ("2024-06-15", "ईद-उल-ज़ुहा"),
-            ("2024-06-16", "ईद-उल-ज़ुहा"),
-            ("2024-06-17", "ईद-उल-ज़ुहा"),
-            ("2024-06-18", "ईद-उल-ज़ुहा"),
-            ("2024-07-07", "इस्लामी नव वर्ष"),
-            ("2024-09-15", "मिलाद-उन-नबी"),
-            ("2024-10-06", "तिशरीन मुक्ति युद्ध दिवस"),
-            ("2024-12-25", "क्रिसमस"),
-            ("2024-12-26", "बॉक्सिंग डे"),
+            ("2026-01-01", "नए साल का दिन"),
+            ("2026-03-18", "सीरियाई क्रांति दिवस"),
+            ("2026-03-20", "ईद-उल-फितर (अनुमानित)"),
+            ("2026-03-21", "ईद-उल-फितर (अनुमानित); नौरोज़; मातृ दिवस"),
+            ("2026-03-22", "ईद-उल-फितर (अनुमानित)"),
+            ("2026-04-05", "ग्रेगोरियन ईस्टर रविवार"),
+            ("2026-04-12", "जूलियन ईस्टर रविवार"),
+            ("2026-04-17", "सेना वापसी दिवस"),
+            ("2026-05-01", "मजदूर दिवस"),
+            ("2026-05-26", "ईद-उल-ज़ुहा (अनुमानित)"),
+            ("2026-05-27", "ईद-उल-ज़ुहा (अनुमानित)"),
+            ("2026-05-28", "ईद-उल-ज़ुहा (अनुमानित)"),
+            ("2026-05-29", "ईद-उल-ज़ुहा (अनुमानित)"),
+            ("2026-06-16", "इस्लामी नव वर्ष (अनुमानित)"),
+            ("2026-08-25", "मिलाद-उन-नबी (अनुमानित)"),
+            ("2026-12-08", "मुक्ति दिवस"),
+            ("2026-12-25", "क्रिसमस"),
         )
 
     def test_l10n_ur_pk(self):
         self.assertLocalizedHolidays(
             "ur_PK",
-            ("2024-01-01", "نئے سال کا دن"),
-            ("2024-03-08", "شامی انقلاب"),
-            ("2024-03-21", "ماں کا دن"),
-            ("2024-03-31", "مغربی تقویم کے مطابق ایسٹر"),
-            ("2024-04-10", "عید الفطر"),
-            ("2024-04-11", "عید الفطر"),
-            ("2024-04-12", "عید الفطر"),
-            ("2024-04-17", "یوم آزادی"),
-            ("2024-05-01", "یوم مزدور"),
-            ("2024-05-05", "مشرقی تقویم کے مطابق ایسٹر"),
-            ("2024-05-06", "شہداء کا دن"),
-            ("2024-06-15", "عید الاضحی"),
-            ("2024-06-16", "عید الاضحی"),
-            ("2024-06-17", "عید الاضحی"),
-            ("2024-06-18", "عید الاضحی"),
-            ("2024-07-07", "اسلامی نیا سال"),
-            ("2024-09-15", "عید میلاد النبی"),
-            ("2024-10-06", "تشرین کی جنگ آزادی کی یاد"),
-            ("2024-12-25", "کرسمس کا دن"),
-            ("2024-12-26", "باکسنگ ڈے"),
+            ("2026-01-01", "نئے سال کا دن"),
+            ("2026-03-18", "شامی انقلاب کا دن"),
+            ("2026-03-20", "عید الفطر (اندازاً)"),
+            ("2026-03-21", "عید الفطر (اندازاً); ماں کا دن; نوروز"),
+            ("2026-03-22", "عید الفطر (اندازاً)"),
+            ("2026-04-05", "مغربی تقویم کے مطابق ایسٹر"),
+            ("2026-04-12", "مشرقی تقویم کے مطابق ایسٹر"),
+            ("2026-04-17", "انخلا کا دن"),
+            ("2026-05-01", "یوم مزدور"),
+            ("2026-05-26", "عید الاضحی (اندازاً)"),
+            ("2026-05-27", "عید الاضحی (اندازاً)"),
+            ("2026-05-28", "عید الاضحی (اندازاً)"),
+            ("2026-05-29", "عید الاضحی (اندازاً)"),
+            ("2026-06-16", "اسلامی نیا سال (اندازاً)"),
+            ("2026-08-25", "عید میلاد النبی (اندازاً)"),
+            ("2026-12-08", "یوم نجات"),
+            ("2026-12-25", "کرسمس کا دن"),
         )
