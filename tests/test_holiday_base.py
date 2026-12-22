@@ -1398,6 +1398,17 @@ class TestStandardMethods(TestCase):
         self.assertRaises(ValueError, lambda: self.hb["2014-01-01":])
         self.assertRaises(ValueError, lambda: self.hb[:"2014-01-01"])
         self.assertRaises(TypeError, lambda: self.hb["2014-01-01":"2014-01-02":""])
+
+    def test_getitem_invalid_slice_does_not_populate(self):
+        for key, exception in (
+            (slice("2024-01-01", "2026-01-01", 0), ValueError),
+            (slice("2024-01-01", "invalid"), ValueError),
+            (slice("2024-01-01", "2024-02-01", ""), TypeError),
+        ):
+            hb = US()
+            self.assertRaises(exception, lambda: hb[key])
+            self.assertEqual(0, len(hb))
+            self.assertEqual(set(), hb.years)
         self.assertRaises(ValueError, lambda: self.hb["2014-01-01":"2014-01-02":0])
         self.assertRaises(
             ValueError, lambda: self.hb["2014-01-01" : "2014-01-02" : timedelta(hours=12)]
