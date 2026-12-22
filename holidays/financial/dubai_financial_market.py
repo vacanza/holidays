@@ -43,7 +43,7 @@ class DubaiFinancialMarket(UnitedArabEmirates):
         super()._populate_public_holidays()
 
         for dt in tuple(self.keys()):
-            if self._is_weekend(dt):
+            if dt.year == self._year and self._is_weekend(dt):
                 self.pop(dt)
 
 

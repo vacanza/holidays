@@ -752,6 +752,28 @@ class CommonFinancialTests(CommonTests):
         """Validate entity aliases."""
         self.check_aliases(FINANCIAL, "financial")
 
+    def test_populate_keeps_other_years(self):
+        """Populating a year must not remove holidays from the already populated ones."""
+        year = max(self.test_class.start_year, 2000)
+        holidays = self.test_class(
+            categories=self.test_class.supported_categories, years=(year, year + 1)
+        )
+        self.assertEqual(
+            {dt: name for dt, name in holidays.items() if dt.year == year},
+            dict(self.test_class(categories=self.test_class.supported_categories, years=year)),
+        )
+
+        weekend_date = next(
+            dt
+            for day in range(1, 32)
+            if holidays.is_weekend(dt := date(year, 1, day)) and dt not in holidays
+        )
+        holidays[weekend_date] = "Custom Holiday"
+        self.assertNotIn(year + 2, holidays.years)
+        holidays.get(date(year + 2, 1, 1))
+        self.assertIn(year + 2, holidays.years)
+        self.assertEqual(holidays.get(weekend_date), "Custom Holiday")
+
 
 class SundayHolidays(TestCase):
     """Common class to test countries with Sundays as a holidays."""

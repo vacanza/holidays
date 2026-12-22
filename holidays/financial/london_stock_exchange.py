@@ -43,7 +43,7 @@ class LondonStockExchange(ChildEntity, UnitedKingdom):
         super()._populate_subdiv_holidays()
 
         for dt in tuple(self.keys()):
-            if self._is_weekend(dt):
+            if dt.year == self._year and self._is_weekend(dt):
                 self.pop(dt)
 
     def _populate_half_day_holidays(self) -> None:

@@ -10,6 +10,9 @@
 #  Website: https://github.com/vacanza/holidays
 #  License: MIT (see LICENSE file)
 
+from datetime import date
+
+from holidays.calendars.gregorian import JAN
 from holidays.constants import HALF_DAY, PUBLIC
 from holidays.countries.south_africa import SouthAfrica
 from holidays.helpers import tr
@@ -37,11 +40,19 @@ class JohannesburgStockExchange(SouthAfrica):
     start_year = 2000
     observed_label = "%s"
 
+    def _populate_common_holidays(self):
+        super()._populate_common_holidays()
+
+        # Special holidays are added after the weekend dates have been removed.
+        if self._year == 2000 and PUBLIC in self.categories:
+            # Y2K Changeover (Sunday).
+            self.pop(date(2000, JAN, 2))
+
     def _populate_public_holidays(self):
         super()._populate_public_holidays()
 
         for dt in tuple(self.keys()):
-            if self._is_weekend(dt):
+            if dt.year == self._year and self._is_weekend(dt):
                 self.pop(dt)
 
     def _populate_half_day_holidays(self):

@@ -25,6 +25,12 @@ class TestJohannesburgStockExchange(CommonFinancialTests, TestCase):
         self.assertTrue(hasattr(self.holidays, "market"))
         self.assertIsNone(getattr(self.holidays, "country", None))
 
+    def test_weekends_excluded(self):
+        for years in (2000, range(2000, 2003)):
+            holidays = JohannesburgStockExchange(years=years)
+            self.assertNoHoliday(holidays, "2000-01-02")
+            self.assertHoliday(holidays, "2000-01-03")
+
     def test_christmas_eve(self):
         name = "Christmas Eve (markets close at 12:00 p.m. SAST)"
         self.assertNoHolidayName(name)

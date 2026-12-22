@@ -56,7 +56,7 @@ class BorsaIstanbul(Turkey):
     def _populate_common_holidays(self):
         super()._populate_common_holidays()
         for dt in tuple(self.keys()):
-            if self._is_weekend(dt):
+            if dt.year == self._year and self._is_weekend(dt):
                 self.pop(dt)
 
 
