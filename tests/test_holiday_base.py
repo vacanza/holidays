@@ -1436,6 +1436,50 @@ class TestStandardMethods(TestCase):
                 self.assertListEqual(hb[86400:zero], [date(1970, 1, 2)])
                 self.assertListEqual(hb[zero:zero], [])
 
+    def test_ior(self):
+        class KeysOnlyMapping:
+            def keys(self):
+                return ("2026-03-02",)
+
+            def __getitem__(self, key):
+                return "Custom Holiday"
+
+        new_year = date(2026, 1, 1)
+        custom_day = date(2026, 3, 2)
+
+        for key in (custom_day, datetime(2026, 3, 2, 12), "2026-03-02", 1772409600):
+            for other in ({key: "Custom Holiday"}, [(key, "Custom Holiday")]):
+                with self.subTest(other=other):
+                    hb = original = CountryStub1(years=2026)
+                    hb |= other
+                    self.assertIs(hb, original)
+                    self.assertEqual(hb[custom_day], "Custom Holiday")
+
+        for hb in (CountryStub1(), CountryStub1(years=2026)):
+            hb |= {new_year: "Custom Holiday"}
+            self.assertEqual(hb[new_year], "Custom Holiday; New Year's Day")
+
+        hb = CountryStub1(years=2026)
+        hb |= [(custom_day, "Custom Holiday"), ("2026-03-02", "Another Custom Holiday")]
+        hb |= [(custom_day, "Custom Holiday 2"), (custom_day, "Custom Holiday 3")]
+        self.assertEqual(
+            hb.get_list(custom_day),
+            ["Another Custom Holiday", "Custom Holiday", "Custom Holiday 2", "Custom Holiday 3"],
+        )
+
+        hb = CountryStub1(years=2026)
+        hb |= KeysOnlyMapping()
+        self.assertEqual(hb[custom_day], "Custom Holiday")
+
+        hb = CountryStub1(years=2026)
+        hb |= CountryStub1(years=2027)
+        self.assertIn(new_year, hb)
+        self.assertIn(date(2027, 1, 1), hb)
+        self.assertEqual(hb.years, {2026, 2027})
+
+        with self.assertRaises(TypeError):
+            hb |= 1
+
     def test_radd(self):
         self.assertRaises(TypeError, lambda: 1 + CountryStub1())
 
