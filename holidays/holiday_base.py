@@ -500,9 +500,6 @@ class HolidayBase(dict[date, str]):
             if key.start is None or key.stop is None:
                 raise ValueError("Both start and stop must be given.")
 
-            start = self.__keytransform__(key.start)
-            stop = self.__keytransform__(key.stop)
-
             if key.step is None:
                 step = 1
             elif isinstance(key.step, int):
@@ -514,6 +511,12 @@ class HolidayBase(dict[date, str]):
 
             if step == 0:
                 raise ValueError("Step value must not be zero.")
+
+            # Convert both ends without populating the calendar, so that an
+            # invalid slice leaves the calendar unchanged instead of loading
+            # holidays for the years it managed to parse before raising.
+            start = self.__keytransform__(key.start, populate=False)
+            stop = self.__keytransform__(key.stop, populate=False)
 
             diff_days = (stop - start).days
             if diff_days < 0 <= step or diff_days >= 0 > step:
@@ -543,7 +546,7 @@ class HolidayBase(dict[date, str]):
         state.pop("tr", None)
         return state
 
-    def __keytransform__(self, key: DateLike) -> date:
+    def __keytransform__(self, key: DateLike, populate: bool = True) -> date:
         """Convert various date-like formats to `datetime.date`.
 
         The method supports the following input types:
@@ -556,6 +559,10 @@ class HolidayBase(dict[date, str]):
         Args:
             key:
                 The date-like object to convert.
+            populate:
+                Whether to populate the calendar for the year of the converted
+                date when ``expand`` is enabled. Pass ``False`` to validate a
+                key without changing the calendar.
 
         Returns:
             The corresponding `datetime.date` representation.
@@ -597,7 +604,7 @@ class HolidayBase(dict[date, str]):
             raise TypeError(f"Cannot convert type '{type(key)}' to date.")
 
         # Automatically expand for `expand=True` cases.
-        if self.expand and dt.year not in self.years:
+        if populate and self.expand and dt.year not in self.years:
             self.years.add(dt.year)
             self._populate(dt.year)
 
