@@ -519,11 +519,11 @@ msgstr "ગ્રાઉન્ડહોગ દિવસ"
 
 #. Fasting and Humiliation Day.
 msgid "Fasting and Humiliation Day"
-msgstr "ઉપવાસ અને નમ્રતાનો દિવસ"
+msgstr "ઉપવાસ અને અપમાનનો દિવસ"
 
 #. Public Humiliation and Prayer Day.
 msgid "Public Humiliation and Prayer Day"
-msgstr "જાહેર નમ્રતા અને પ્રાર્થનાનો દિવસ"
+msgstr "જાહેર અપમાન અને પ્રાર્થનાનો દિવસ"
 
 #. Public Thanksgiving and Prayer Day.
 msgid "Public Thanksgiving and Prayer Day"
