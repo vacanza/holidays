@@ -390,6 +390,8 @@ class TestGermany(CommonCountryTests, TestCase):
         self.assertSubdivBySchoolHolidayName(
             "Sommerferien",
             "2025-08-01",
+            "2025-08-02",
+            "2025-08-03",
             "2025-08-31",
         )
         self.assertSubdivBySchoolHolidayName(
