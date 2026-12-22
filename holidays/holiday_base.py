@@ -1385,7 +1385,7 @@ class HolidaySum(HolidayBase):
     * The `country` and `subdiv` attributes are combined from all operands and
       may become lists.
     * The `categories` attribute is the union of all operands' categories and
-      can't be changed afterwards.
+      can't be reassigned to different ones.
     * If multiple holidays fall on the same date, their names are merged.
     * Holidays are generated (expanded) for all years included in the operands.
     """
