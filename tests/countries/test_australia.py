@@ -2126,6 +2126,7 @@ class TestAustralia(CommonCountryTests, TestCase):
             if subdiv == "WA":
                 self.assertHolidayName(name, holidays, "2028-09-25", "2029-09-24")
                 self.assertNoHolidayName(name, holidays, range(self.start_year, 2028))
+                self.assertNoHolidayName(name, holidays, range(2030, self.end_year))
             else:
                 self.assertNoHolidayName(name, holidays)
 
