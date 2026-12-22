@@ -61,7 +61,7 @@ msgstr "Lunes de Pentecostés"
 
 #. Assumption Day.
 msgid "Assumpció"
-msgstr "Asunción"
+msgstr "Asunción de la Virgen"
 
 #. Our Lady of Meritxell.
 msgid "Nostra Senyora de Meritxell"
@@ -109,7 +109,7 @@ msgstr "Fiesta Mayor de Sant Julià de Lòria"
 
 #. Andorra la Vella Festival.
 msgid "Festa Major d'Andorra la Vella"
-msgstr "Fiesta Mayor de Andorra la Vieja"
+msgstr "Fiesta Mayor de Andorra la Vella"
 
 #. Saint Michael of Engolasters' Day.
 msgid "Sant Miquel d'Engolasters"
