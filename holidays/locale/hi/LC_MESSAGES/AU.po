@@ -56,7 +56,7 @@ msgstr "ऑस्ट्रेलिया दिवस"
 
 #. Anniversary Day.
 msgid "Anniversary Day"
-msgstr "स्थापना दिवस"
+msgstr "वर्षगांठ दिवस"
 
 #. Term 1 school holidays.
 msgid "Term 1 school holidays"
