@@ -14,11 +14,11 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.111\n"
+"Project-Id-Version: Holidays 0.112\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2025-04-03 09:48+0500\n"
 "PO-Revision-Date: 2026-12-20 00:00+0600\n"
-"Last-Translator: XD4RK-W4RR10R\n"
+"Last-Translator: XD Jibon Mahmud <hmsumonrezajibon@gmail.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: bn\n"
 "MIME-Version: 1.0\n"
