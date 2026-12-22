@@ -321,7 +321,7 @@ class TestBhutan(CommonCountryTests, TestCase):
     def test_l10n_hi(self):
         self.assertLocalizedHolidays(
             "hi",
-            ("2024-01-02", "शीतकालीन संक्रांति"),
+            ("2024-01-02", "शीतकालीन अयनांत"),
             ("2024-01-12", "पारंपरिक अर्पण दिवस"),
             ("2024-02-10", "लोसार"),
             ("2024-02-11", "लोसार"),

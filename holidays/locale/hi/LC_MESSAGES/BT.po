@@ -14,7 +14,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.95\n"
+"Project-Id-Version: Holidays 0.112\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2026-03-25 21:20+0530\n"
 "PO-Revision-Date: 2026-12-20 10:15+0530\n"
@@ -54,7 +54,7 @@ msgstr "राष्ट्रीय दिवस"
 
 #. Winter Solstice.
 msgid "དགུན་ཉི་ལྡོག་གི་ངལ་གསོལ།"
-msgstr "शीतकालीन संक्रांति"
+msgstr "शीतकालीन अयनांत"
 
 #. Traditional Day of Offering.
 msgid "སྔར་སྲོལ་འབུལ་བའི་ལོ་གསར་གྱི་ངལ་གསོལ།"
