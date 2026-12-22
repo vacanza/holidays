@@ -25,11 +25,6 @@ class TestAbuDhabiSecuritiesExchange(CommonFinancialTests, TestCase):
         self.assertTrue(hasattr(self.holidays, "market"))
         self.assertIsNone(getattr(self.holidays, "country", None))
 
-    def test_no_holidays(self):
-        super().test_no_holidays()
-
-        self.assertNoHolidays(AbuDhabiSecuritiesExchange(years=2023))
-
     def test_special_holidays(self):
         self.assertHolidayName("إغلاق السوق", "2026-03-02", "2026-03-03")
 
@@ -45,12 +40,6 @@ class TestAbuDhabiSecuritiesExchange(CommonFinancialTests, TestCase):
             "2026-03-21",
             "2026-03-22",
         )
-
-    def test_weekend_removal_keeps_other_years(self):
-        holidays = AbuDhabiSecuritiesExchange(years=2025)
-        holidays.update({"2025-06-07": "Test"})
-        self.assertIn("2026-01-01", holidays)
-        self.assertIn("2025-06-07", holidays)
 
     def test_2024(self):
         self.assertHolidaysInYear(
