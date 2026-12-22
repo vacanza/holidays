@@ -30,7 +30,7 @@ msgstr ""
 #. Business Day Prior to %s (markets close at 13:30 NZDT).
 #, c-format
 msgid "Business Day Prior to %s (markets close at 13:30 NZDT)"
-msgstr "%s (पिछला कार्य दिवस, बाज़ार 13:30 बजे NZDT बंद होते हैं)"
+msgstr "%s से पहले का कार्य दिवस (बाज़ार 13:30 बजे NZDT बंद होते हैं)"
 
 #. Christmas Day.
 msgid "Christmas Day"
