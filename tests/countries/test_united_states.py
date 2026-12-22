@@ -12,7 +12,7 @@
 
 from unittest import TestCase
 
-from holidays.countries.united_states import UnitedStates
+from holidays.countries.united_states import USA, US, UnitedStates
 from tests.common import CommonCountryTests
 
 
@@ -2413,6 +2413,11 @@ class TestUnitedStates(CommonCountryTests, TestCase):
             ("2022-12-30", "New Year's Eve (observed)"),
             ("2022-12-31", "New Year's Eve"),
         )
+
+    def test_supported_languages(self):
+        self.assertIn("gu", US.supported_languages)
+        self.assertIn("gu", USA.supported_languages)
+        self.assertNotIn("gu", UnitedStates.supported_languages)
 
     def test_l10n_gu(self):
         self.assertLocalizedHolidays(
