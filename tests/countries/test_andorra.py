@@ -412,6 +412,43 @@ class TestAndorra(CommonCountryTests, TestCase):
             ("2024-12-31", "New Year's Eve (from 1pm)"),
         )
 
+    def test_l10n_es(self):
+        self.assertLocalizedHolidays(
+            "es",
+            ("2024-01-01", "Año Nuevo"),
+            ("2024-01-05", "Víspera de Reyes (a partir de las 13:00)"),
+            ("2024-01-06", "Día de Reyes"),
+            ("2024-01-07", "San Julián"),
+            ("2024-01-17", "San Antonio"),
+            ("2024-02-12", "Carnaval"),
+            ("2024-03-14", "Día de la Constitución"),
+            ("2024-03-28", "Jueves Santo (a partir de las 13:00)"),
+            ("2024-03-29", "Viernes Santo"),
+            ("2024-04-01", "Lunes de Pascua"),
+            ("2024-05-01", "Fiesta del Trabajo"),
+            ("2024-05-07", "San Miguel de Engolasters"),
+            ("2024-05-20", "Lunes de Pentecostés"),
+            ("2024-05-25", "Día de Canòlich"),
+            ("2024-06-16", "Día de la creación de la parroquia"),
+            ("2024-06-29", "San Pedro"),
+            ("2024-07-25", "Fiesta Mayor de Escaldes-Engordany"),
+            ("2024-07-26", "Fiesta Mayor de Escaldes-Engordany"),
+            ("2024-07-29", "Fiesta Mayor de Sant Julià de Lòria"),
+            ("2024-07-30", "Fiesta Mayor de Sant Julià de Lòria"),
+            ("2024-08-03", "Fiesta Mayor de Andorra la Vella"),
+            ("2024-08-04", "Fiesta Mayor de Andorra la Vella"),
+            ("2024-08-05", "Fiesta Mayor de Andorra la Vella"),
+            ("2024-08-15", "Asunción de la Virgen"),
+            ("2024-08-16", "San Roque"),
+            ("2024-09-08", "Nuestra Señora de Meritxell"),
+            ("2024-11-01", "Todos los Santos"),
+            ("2024-12-08", "Inmaculada Concepción"),
+            ("2024-12-24", "Nochebuena (a partir de las 13:00)"),
+            ("2024-12-25", "Navidad"),
+            ("2024-12-26", "San Esteban"),
+            ("2024-12-31", "Nochevieja (a partir de las 13:00)"),
+        )
+
     def test_l10n_uk(self):
         self.assertLocalizedHolidays(
             "uk",
