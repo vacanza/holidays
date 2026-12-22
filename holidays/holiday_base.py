@@ -500,8 +500,8 @@ class HolidayBase(dict[date, str]):
             if key.start is None or key.stop is None:
                 raise ValueError("Both start and stop must be given.")
 
-            start = self.__keytransform__(key.start)
-            stop = self.__keytransform__(key.stop)
+            start = self._parse_date(key.start)
+            stop = self._parse_date(key.stop)
 
             if key.step is None:
                 step = 1
@@ -520,7 +520,9 @@ class HolidayBase(dict[date, str]):
                 step = -step
 
             if self.expand:
-                for year in range(min(start.year, stop.year), max(start.year, stop.year) + 1):
+                # Preserve the original expansion order: endpoints first, then intervening years.
+                first, last = sorted((start.year, stop.year))
+                for year in (start.year, stop.year, *range(first + 1, last)):
                     if year not in self.years:
                         self.years.add(year)
                         self._populate(year)
@@ -543,7 +545,8 @@ class HolidayBase(dict[date, str]):
         state.pop("tr", None)
         return state
 
-    def __keytransform__(self, key: DateLike) -> date:
+    @staticmethod
+    def _parse_date(key: DateLike) -> date:
         """Convert various date-like formats to `datetime.date`.
 
         The method supports the following input types:
@@ -596,7 +599,11 @@ class HolidayBase(dict[date, str]):
         else:
             raise TypeError(f"Cannot convert type '{type(key)}' to date.")
 
-        # Automatically expand for `expand=True` cases.
+        return dt
+
+    def __keytransform__(self, key: DateLike) -> date:
+        """Convert a date-like key and expand the calendar if needed."""
+        dt = self._parse_date(key)
         if self.expand and dt.year not in self.years:
             self.years.add(dt.year)
             self._populate(dt.year)
