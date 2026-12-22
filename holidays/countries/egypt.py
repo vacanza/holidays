@@ -39,6 +39,9 @@ class Egypt(
         * [National Holidays (French)](https://web.archive.org/web/20250608173134/https://www.presidency.eg/fr/مصر/العطلات-الرسمية/)
         * [Ministerial Decision 1193](https://web.archive.org/web/20250423073350/https://manshurat.org/node/44922)
         * [2026 Eid al-Fitr](https://web.archive.org/web/20260331062747/https://sis.gov.eg/en/media-center/news/dar-al-ifta-announces-friday-as-the-first-day-of-eidul-fitr/)
+        * [2026 Eid al-Adha](https://web.archive.org/web/20261222205250/https://www.cairo.gov.eg/en/news/2026/may/19-2026/d1c50de4c7d743e9b9bcd7f5971a4e6b)
+        * [2026 Islamic New Year](https://web.archive.org/web/20261222205316/https://www.cairo.gov.eg/en/news/2026/june/9_june/de4fb420b9864472ae90cbef4d019f05)
+        * [2026 Prophet's Birthday](https://web.archive.org/web/20261222205223/https://www.cairo.gov.eg/en/news/2026/august/18/de610148a17d4867b142201cdca78d7e)
     """
 
     country = "EG"
@@ -98,7 +101,7 @@ class Egypt(
         self._add_easter_monday(tr("عيد شم النسيم"))
 
         # Labor Day.
-        if self._year != 2024:
+        if self._year not in {2024, 2026}:
             self._move_holiday(self._add_labor_day(tr("عيد العمال")))
 
         if self._year >= 2014:
@@ -167,7 +170,7 @@ class EGY(Egypt):
 
 
 class EgyptIslamicHolidays(_CustomIslamicHolidays):
-    EID_AL_ADHA_DATES_CONFIRMED_YEARS = (2020, 2025)
+    EID_AL_ADHA_DATES_CONFIRMED_YEARS = (2020, 2026)
     EID_AL_ADHA_DATES = {
         2022: (JUL, 10),
     }
@@ -177,14 +180,15 @@ class EgyptIslamicHolidays(_CustomIslamicHolidays):
         2022: (MAY, 1),
     }
 
-    HIJRI_NEW_YEAR_DATES_CONFIRMED_YEARS = (2020, 2025)
+    HIJRI_NEW_YEAR_DATES_CONFIRMED_YEARS = (2020, 2026)
     HIJRI_NEW_YEAR_DATES = {
         2021: (AUG, 11),
     }
 
-    MAWLID_DATES_CONFIRMED_YEARS = (2020, 2025)
+    MAWLID_DATES_CONFIRMED_YEARS = (2020, 2026)
     MAWLID_DATES = {
         2023: (SEP, 28),
+        2026: (AUG, 27),
     }
 
 
@@ -193,6 +197,7 @@ class EgyptStaticHolidays:
 
     References:
         * [2022 Coptic Christmas](https://web.archive.org/web/20240227004025/https://english.ahram.org.eg/NewsContent/1/2/454491/Egypt/Society/Thursday-paid-day-off-at-public-sector-in-Egypt-fo.aspx)
+        * [2026 Labor Day](https://web.archive.org/web/20261222205154/https://www.cairo.gov.eg/en/news/news-eng/2026/fda45a85d7f446c1b4cd55e0f8259f4e)
     """
 
     # Coptic Christmas Day.
@@ -204,6 +209,9 @@ class EgyptStaticHolidays:
     # Eid al-Fitr.
     eid_al_fitr = tr("عيد الفطر المبارك")
 
+    # Labor Day.
+    labor_day = tr("عيد العمال")
+
     special_public_holidays = {
         2021: (
             (JUL, 17, eid_al_adha),
@@ -213,6 +221,7 @@ class EgyptStaticHolidays:
             (JUL, 13, eid_al_adha),
             (JUL, 14, eid_al_adha),
         ),
+        2026: (MAY, 31, eid_al_adha),
     }
 
     special_public_holidays_observed = {
@@ -227,6 +236,6 @@ class EgyptStaticHolidays:
             (JUL, 2, tr("عيد ثورة ٣٠ يونيو")),
             (JUL, 3, eid_al_adha),
         ),
-        # Labor Day.
-        2024: (MAY, 5, tr("عيد العمال")),
+        2024: (MAY, 5, labor_day),
+        2026: (MAY, 7, labor_day),
     }
