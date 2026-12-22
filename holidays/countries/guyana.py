@@ -43,8 +43,8 @@ class Guyana(
         * [Public Holidays Amendment Act 1969](https://web.archive.org/web/20250424211718/https://parliament.gov.gy/documents/bills/11891-bill_26_of_1969_1.pdf)
         * [Public Holidays Act Consolidated as of 2012](https://web.archive.org/web/20250608202320/https://mola.gov.gy/laws/Volume%206%20Cap.%2018.01%20-%2023.011696968337.pdf)
         * [2021-2025](https://web.archive.org/web/20250614200338/https://moha.gov.gy/public-holidays/)
-        * [2026 Eid-Ul-Azha](https://officialegazette.gov.gy/api/pdf/55f4ee2b-0150-486c-b4ee-2b0150a86c57.pdf#page=166)
-        * [2026 Youman Nabi](https://moha.gov.gy/wp-content/uploads/2026/08/Youmun-nabi-2026.pdf)
+        * [2026 Eid al-Adha](https://web.archive.org/web/20261221141209/https://officialegazette.gov.gy/api/pdf/55f4ee2b-0150-486c-b4ee-2b0150a86c57.pdf#page=166)
+        * [2026 Prophet's Birthday](https://web.archive.org/web/20261221141223/https://moha.gov.gy/wp-content/uploads/2026/08/Youmun-nabi-2026.pdf)
 
     The holidays below are not part of the latest Public Holidays Act but have been notified
     every year as a holiday by Gazette notifications for many years. The earliest and latest
