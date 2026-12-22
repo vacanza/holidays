@@ -429,8 +429,8 @@ class TestGenerateIcs(TestCase):
                 IcsGenerator().run()
 
             content = (temp_dir / "US_PUBLIC_UNOFFICIAL_2025.ics").read_text(encoding="utf-8")
-            self.assertIn("SUMMARY:New Year's Day\n", content)
-            self.assertIn("SUMMARY:Mother's Day\n", content)
+            self.assertIn("DTSTART;VALUE=DATE:20250101\n", content)  # New Year's Day.
+            self.assertIn("DTSTART;VALUE=DATE:20250511\n", content)  # Mother's Day.
 
     def test_filename_language_categories_subdivision(self):
         with self.temp_cwd() as temp_dir:
