@@ -156,6 +156,7 @@ class UnitedStates(
         * United States Minor Outlying Islands (subdivision UM):
             * <https://en.wikipedia.org/wiki/United_States_Minor_Outlying_Islands>
             * [5 U.S.C. § 6103](https://web.archive.org/web/20261127083543/https://www.law.cornell.edu/uscode/text/5/6103)
+            * [Public Law 90-363](https://web.archive.org/web/20261112124458/https://www.govinfo.gov/content/pkg/STATUTE-82/pdf/STATUTE-82-Pg250-3.pdf)
     """
 
     country = "US"
@@ -513,7 +514,6 @@ class UnitedStates(
                     "NY",
                     "OH",
                     "PA",
-                    "UM",
                     "UT",
                     "WV",
                 }
@@ -1432,7 +1432,9 @@ class UnitedStates(
             self._add_christmas_day_two(tr("Day After Christmas"))
 
     def _populate_subdiv_um_public_holidays(self):
-        pass
+        if self._year >= 1971:
+            # Columbus Day.
+            self._add_holiday_2nd_mon_of_oct(tr("Columbus Day"))
 
     def _populate_subdiv_ut_public_holidays(self):
         if self._year >= 1971:

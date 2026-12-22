@@ -41,7 +41,6 @@ class TestUnitedStatesMinorOutlyingIslands(CommonCountryTests, TestCase):
 
     def test_columbus_day(self):
         name = "Columbus Day"
-        self.assertHolidayName(name, (f"{year}-10-12" for year in range(1937, 1971)))
         self.assertHolidayName(
             name,
             "2020-10-12",
@@ -54,7 +53,7 @@ class TestUnitedStatesMinorOutlyingIslands(CommonCountryTests, TestCase):
             "2027-10-11",
         )
         self.assertHolidayName(name, range(1971, self.end_year))
-        self.assertNoHolidayName(name, range(self.start_year, 1937))
+        self.assertNoHolidayName(name, range(self.start_year, 1971))
 
     def test_l10n_default(self):
         self.assertLocalizedHolidays(
