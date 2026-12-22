@@ -18,7 +18,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2026-12-17 21:34+0530\n"
 "PO-Revision-Date: 2026-12-21 17:54+0530\n"
-"Last-Translator: shivanijegan <shivanijegan26@gmail.com>\n"
+"Last-Translator: shivani Jegan <shivanijegan26@gmail.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: ta\n"
 "MIME-Version: 1.0\n"
@@ -30,16 +30,16 @@ msgstr ""
 #. %s (markets close at 12:00 p.m. SGT).
 #, c-format
 msgid "%s (markets close at 12:00 p.m. SGT)"
-msgstr "%s (சந்தைகள் பிற்பகல் 12:00 மணிக்கு SGT மூடப்படும்)"
+msgstr "%s (சந்தைகள் 12:00 SGT-க்கு மூடப்படும்)"
 
 #. Christmas Eve.
 msgid "Christmas Eve"
-msgstr "கிறிஸ்துமஸ் ஈவ்"
+msgstr "கிறிஸ்துமஸ் முன்தினம்"
 
 #. New Year's Eve.
 msgid "New Year's Eve"
-msgstr "புத்தாண்டு ஈவ்"
+msgstr "புத்தாண்டு முன்தினம்"
 
 #. Chinese New Year's Eve.
 msgid "Chinese New Year's Eve"
-msgstr "சீனப் புத்தாண்டு ஈவ்"
+msgstr "சீனப் புத்தாண்டு முன்தினம்"
