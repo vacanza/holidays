@@ -102,6 +102,15 @@ class _ThaiLunisolar:
         * <https://web.archive.org/web/20250302100842/https://calendar.kunthet.com/#/>
         * [2025 Khmer Lunar Calendar](https://web.archive.org/web/20250921045847/https://static1.squarespace.com/static/67722f65f2908e531b5f326d/t/678a87776503cc3f8bc538ac/1737131904673/2025Calendar-compressed.pdf)
 
+    Checked with:
+        * [Asarnha Bucha 2005 (Royal Thai Navy)](https://web.archive.org/web/20261209085502/https://www.ryt9.com/s/prg/11334)
+        * [Ok Phansa 2005 (Royal Thai Navy)](https://web.archive.org/web/20261209085519/https://www.ryt9.com/s/prg/15242)
+        * [Loy Krathong 2005 (Department of Employment, p. 2)](https://lib.doe.go.th/ebookdoc/020400003558_0.pdf)
+        * [Makha Bucha 2006 (Department of Employment, p. 2)](https://lib.doe.go.th/ebookdoc/020400003703_0.pdf)
+        * [Visakha Bucha 2006 (Royal Gazette)](https://www.ratchakitcha.soc.go.th/DATA/PDF/2549/00190118.PDF)
+        * [Visakha Buja 2006 (Cambodian Royal Cabinet)](https://web.archive.org/web/20261209090113/https://norodomsihamoni.org/en/news/2006-05-12_1)
+        * [Royal Ploughing Ceremony 2006 (Cambodian Royal Cabinet)](https://web.archive.org/web/20261209090120/https://norodomsihamoni.org/en/news/2006-05-16_1)
+
     Example:
 
         >>> from holidays.calendars.thai import _ThaiLunisolar
@@ -113,6 +122,7 @@ class _ThaiLunisolar:
 
     # Athikawan (Extra-Day Year) list goes from 1914-2157 C.E.
     # Copied off from 1757-2157 (B.E. 2300-2700) Thai Lunar Calendar
+    # Official 2005-2006 observances place ATHIKAWAN in 2005, not 2006.
     ATHIKAWAN_YEARS_GREGORIAN = {
         1914,
         1917,
@@ -132,7 +142,7 @@ class _ThaiLunisolar:
         1990,
         1997,
         2000,
-        2006,
+        2005,
         2009,
         2016,
         2020,

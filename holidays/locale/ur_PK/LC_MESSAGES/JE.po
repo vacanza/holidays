@@ -1,0 +1,129 @@
+#  holidays
+#  --------
+#  A fast, efficient Python library for generating country, province and state
+#  specific sets of holidays on the fly. It aims to make determining whether a
+#  specific date is a holiday as fast and flexible as possible.
+#
+#  Authors: Vacanza Team and individual contributors (see CONTRIBUTORS file)
+#           dr-prodigy <dr.prodigy.github@gmail.com> (c) 2017-2023
+#           ryanss <ryanssdev@icloud.com> (c) 2014-2017
+#  Website: https://github.com/vacanza/holidays
+#  License: MIT (see LICENSE file)
+#
+# Jersey holidays ur_PK localization.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Holidays 0.111\n"
+"Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
+"POT-Creation-Date: 2026-12-04 17:13+0500\n"
+"PO-Revision-Date: 2026-12-05 14:16+0500\n"
+"Last-Translator: Syed Ahmer Shah <syedahmershahofficial@gmail.com>\n"
+"Language-Team: Holidays Localization Team\n"
+"Language: ur_PK\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Lingva 5.0.7\n"
+"X-Source-Language: en_JE\n"
+
+#. %s (substitute day).
+#, c-format
+msgid "%s (substitute day)"
+msgstr "%s (متبادل دن)"
+
+#. New Year's Day.
+msgid "New Year's Day"
+msgstr "نئے سال کا دن"
+
+#. Good Friday.
+msgid "Good Friday"
+msgstr "گڈ فرائیڈے"
+
+#. Easter Monday.
+msgid "Easter Monday"
+msgstr "ایسٹر پیر"
+
+#. May Bank Holiday.
+msgid "May Bank Holiday"
+msgstr "مئی کی بینک تعطیل"
+
+#. Early May Bank Holiday.
+msgid "Early May Bank Holiday"
+msgstr "مئی کے شروع کی بینک تعطیل"
+
+#. Spring Bank Holiday.
+msgid "Spring Bank Holiday"
+msgstr "موسم بہار کی بینک تعطیل"
+
+#. Pentecost Monday.
+msgid "Whit Monday"
+msgstr "وائٹ پیر"
+
+#. Summer Bank Holiday.
+msgid "Summer Bank Holiday"
+msgstr "موسم گرما کی بینک تعطیل"
+
+#. Christmas Day.
+msgid "Christmas Day"
+msgstr "کرسمس کا دن"
+
+#. Boxing Day.
+msgid "Boxing Day"
+msgstr "باکسنگ ڈے"
+
+#. Liberation Day.
+msgid "Liberation Day"
+msgstr "یوم نجات"
+
+#. The visit of Her Majesty Queen Elizabeth II.
+msgid "The visit of Her Majesty Queen Elizabeth II"
+msgstr "ملکہ معظمہ الزبتھ دوم کا دورہ"
+
+#. Queen's Silver Jubilee.
+msgid "Queen's Silver Jubilee"
+msgstr "ملکہ کی سلور جوبلی"
+
+#. Wedding of Charles and Diana.
+msgid "Wedding of Charles and Diana"
+msgstr "چارلس اور ڈیانا کی شادی"
+
+#. Millennium Celebrations.
+msgid "Millennium Celebrations"
+msgstr "ہزاریہ کی تقریبات"
+
+#. Queen's Golden Jubilee.
+msgid "Queen's Golden Jubilee"
+msgstr "ملکہ کی گولڈن جوبلی"
+
+#. Wedding of William and Catherine.
+msgid "Wedding of William and Catherine"
+msgstr "ولیم اور کیتھرین کی شادی"
+
+#. Queen's Diamond Jubilee.
+msgid "Queen's Diamond Jubilee"
+msgstr "ملکہ کی ڈائمنڈ جوبلی"
+
+#. 75th Anniversary of VE Day.
+msgid "75th Anniversary of VE Day"
+msgstr "یوم فتح یورپ کی 75ویں سالگرہ"
+
+#. Corn Riots Anniversary.
+msgid "Corn Riots Anniversary"
+msgstr "اناج کے فسادات کی سالگرہ"
+
+#. Queen's Platinum Jubilee.
+msgid "Queen's Platinum Jubilee"
+msgstr "ملکہ کی پلاٹینم جوبلی"
+
+#. Funeral of Her Majesty Queen Elizabeth II.
+msgid "Funeral of Her Majesty Queen Elizabeth II"
+msgstr "ملکہ معظمہ الزبتھ دوم کی آخری رسومات"
+
+#. Coronation of His Majesty King Charles III.
+msgid "Coronation of His Majesty King Charles III"
+msgstr "شاہ معظم بادشاہ چارلس سوم کی تاج پوشی"
+
+#. The visit of His Majesty King Charles III and Queen Camilla.
+msgid "The visit of His Majesty King Charles III and Queen Camilla"
+msgstr "شاہ معظم بادشاہ چارلس سوم اور ملکہ کمیلا کا دورہ"

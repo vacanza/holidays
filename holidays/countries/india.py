@@ -266,6 +266,7 @@ class India(
     }
     supported_categories = (GOVERNMENT, OPTIONAL, OPTIONAL_WOMEN, PUBLIC)
     supported_languages = (
+        "as",
         "bn",
         "en_IN",
         "en_US",
@@ -278,6 +279,7 @@ class India(
         "pa",
         "ta",
         "te",
+        "ur_PK",
     )
     _deprecated_subdivisions = (
         "DD",  # Daman and Diu.

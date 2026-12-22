@@ -49,7 +49,7 @@ class _BalineseSakaLunar:
         2001: (MAR, 25),
         2002: (APR, 13),
         2003: (APR, 2),
-        2004: (MAR, 22),
+        2004: (MAR, 21),
         2005: (MAR, 11),
         2006: (MAR, 30),
         2007: (MAR, 19),

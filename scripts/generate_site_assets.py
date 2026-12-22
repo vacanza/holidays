@@ -146,6 +146,7 @@ LANGUAGES = {
     # --- Base Languages ---
     "am": "Amharic",
     "ar": "Arabic",
+    "as": "Assamese",
     "az": "Azerbaijani",
     "be": "Belarusian",
     "bg": "Bulgarian",
@@ -228,6 +229,7 @@ LANGUAGES = {
     "uk": "Ukrainian",
     "uz": "Uzbek",
     "vi": "Vietnamese",
+    "zgh": "Tamazight",
     # --- Arabic Locales ---
     "ar_EG": "Arabic (Egypt)",
     "ar_QA": "Arabic (Qatar)",
@@ -267,12 +269,15 @@ LANGUAGES = {
     "en_HK": "English (Hong Kong)",
     "en_IE": "English (Ireland)",
     "en_IN": "English (India)",
+    "en_JE": "English (Jersey)",
     "en_JM": "English (Jamaica)",
     "en_KE": "English (Kenya)",
+    "en_KI": "English (Kiribati)",
     "en_KN": "English (Saint Kitts and Nevis)",
     "en_LC": "English (Saint Lucia)",
     "en_LR": "English (Liberia)",
     "en_LS": "English (Lesotho)",
+    "en_MH": "English (Marshall Islands)",
     "en_MO": "English (Macau)",
     "en_MS": "English (Montserrat)",
     "en_MU": "English (Mauritius)",
@@ -286,6 +291,7 @@ LANGUAGES = {
     "en_PG": "English (Papua New Guinea)",
     "en_PH": "English (Philippines)",
     "en_PK": "English (Pakistan)",
+    "en_PN": "English (Pitcairn Islands)",
     "en_PW": "English (Palau)",
     "en_SB": "English (Solomon Islands)",
     "en_SC": "English (Seychelles)",
@@ -306,6 +312,8 @@ LANGUAGES = {
     "en_ZA": "English (South Africa)",
     "en_ZM": "English (Zambia)",
     "en_ZW": "English (Zimbabwe)",
+    # --- Spanish Locales ---
+    "es_US": "Spanish (United States)",
     # --- Persian / Pashto Locales ---
     "fa_AF": "Persian (Afghanistan)",
     "fa_IR": "Persian (Iran)",

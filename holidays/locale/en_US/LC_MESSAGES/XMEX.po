@@ -14,11 +14,11 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.100\n"
+"Project-Id-Version: Holidays 0.111\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2026-06-19 11:33+0530\n"
-"PO-Revision-Date: 2026-06-23 11:54+0530\n"
-"Last-Translator: Paresh Joshi <pareshjoshij@gmail.com>\n"
+"PO-Revision-Date: 2026-12-14 14:59+0800\n"
+"Last-Translator: PPsyrius <ppsyrius@ppsyrius.dev>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: en_US\n"
 "MIME-Version: 1.0\n"
@@ -26,18 +26,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Lingva 5.0.6\n"
 "X-Source-Language: es\n"
-
-#. New Year's Day.
-msgid "Año Nuevo"
-msgstr "New Year's Day"
-
-#. Constitution Day.
-msgid "Día de la Constitución"
-msgstr "Constitution Day"
-
-#. Benito Juárez's birthday.
-msgid "Natalicio de Benito Juárez"
-msgstr "Benito Juárez's birthday"
 
 #. Maundy Thursday.
 msgid "Jueves Santo"
@@ -47,33 +35,13 @@ msgstr "Maundy Thursday"
 msgid "Viernes Santo"
 msgstr "Good Friday"
 
-#. Labor Day.
-msgid "Día del Trabajo"
-msgstr "Labor Day"
-
-#. Independence Day.
-msgid "Día de la Independencia"
-msgstr "Independence Day"
-
-#. Change of Federal Government.
-msgid "Transmisión del Poder Ejecutivo Federal"
-msgstr "Change of Federal Government"
-
 #. Day of the Dead.
 msgid "Día de Muertos"
 msgstr "Day of the Dead"
 
-#. Revolution Day.
-msgid "Día de la Revolución"
-msgstr "Revolution Day"
-
 #. Bank Employee Day.
 msgid "Día del Empleado Bancario"
 msgstr "Bank Employee Day"
-
-#. Christmas Day.
-msgid "Navidad"
-msgstr "Christmas Day"
 
 #. Bicentennial of Mexican Independence (Bridge day).
 msgid "Bicentenario de la Independencia de México (Día Puente)"

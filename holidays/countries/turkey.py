@@ -256,5 +256,5 @@ class TurkeyIslamicHolidays(_CustomIslamicHolidays):
 class TurkeyStaticHolidays:
     special_public_holidays = {
         # Public Holiday.
-        1999: (DEC, 31, tr("Genel tati̇l"))
+        1999: (DEC, 31, tr("Genel tatil"))
     }

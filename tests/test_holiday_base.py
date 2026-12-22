@@ -13,11 +13,12 @@
 import pickle
 from datetime import date, datetime, timedelta
 from unittest import TestCase
+from unittest.mock import patch
 
 from holidays.calendars.gregorian import JAN, FEB, OCT, DEC, MON, TUE, SAT, SUN
 from holidays.constants import HOLIDAY_NAME_DELIMITER, OPTIONAL, PUBLIC, SCHOOL
-from holidays.countries import HK, JP, NO, SA, SJ, UA, US
-from holidays.financial import XSAU
+from holidays.countries import HK, IM, JP, NO, SA, SJ, UA, US
+from holidays.financial import XSAU, XWAR
 from holidays.groups.christian import ChristianHolidays
 from holidays.groups.custom import StaticHolidays
 from holidays.holiday_base import HolidayBase
@@ -165,8 +166,8 @@ class MarketStub2(EntityStub):
 
 class TestArgs(TestCase):
     def test_categories(self):
-        self.assertEqual({PUBLIC}, CountryStub1(categories=PUBLIC).categories)
-        self.assertEqual({PUBLIC, SCHOOL}, CountryStub1(categories=(PUBLIC, SCHOOL)).categories)
+        self.assertEqual(CountryStub1(categories=PUBLIC).categories, {PUBLIC})
+        self.assertEqual(CountryStub1(categories=(PUBLIC, SCHOOL)).categories, {PUBLIC, SCHOOL})
 
         self.assertRaises(ValueError, lambda: CountryStub1(categories=OPTIONAL))
         self.assertRaises(ValueError, lambda: CountryStub1(categories="UNSUPPORTED"))
@@ -207,6 +208,12 @@ class TestArgs(TestCase):
     def test_subdivision(self):
         self.assertEqual(CountryStub1(subdiv="Subdiv 1").subdiv, "Subdiv 1")
         self.assertEqual(CountryStub1(subdiv=3).subdiv, "3")
+        # Preserve ChildEntity subdivision mapping.
+        self.assertEqual(SJ().subdiv, "21")
+        # Translation fallback must not enable parent subdivisions.
+        self.assertRaises(NotImplementedError, lambda: IM(subdiv="ENG"))
+        self.assertRaises(NotImplementedError, lambda: IM(subdiv="UK"))
+        self.assertRaises(NotImplementedError, lambda: XWAR(subdiv="MZ"))
 
     def test_subdivisions_aliases(self):
         subdivisions_aliases = {
@@ -300,8 +307,8 @@ class TestCategories(TestCase):
         for name in ("CC1 Holiday", "CC2 Holiday", "SD_1 CC_1 Holiday"):
             self.assertFalse(ccc_sd2.get_named(name, lookup="exact"), name)
 
+    @patch.object(CustomCategoryClass, "default_category", None)
     def test_no_default_category(self):
-        TestCategories.CustomCategoryClass.default_category = None
         self.assertRaises(ValueError, lambda: TestCategories.CustomCategoryClass(years=2024))
         self.assertRaises(
             ValueError, lambda: TestCategories.CustomCategoryClass(years=2024, subdiv="SD_1")
@@ -1433,8 +1440,76 @@ class TestStandardMethods(TestCase):
                 self.assertListEqual(hb[86400:zero], [date(1970, 1, 2)])
                 self.assertListEqual(hb[zero:zero], [])
 
+    def test_ior(self):
+        class KeysOnlyMapping:
+            def keys(self):
+                return ("2026-03-02",)
+
+            def __getitem__(self, key):
+                return "Custom Holiday"
+
+        new_year = date(2026, 1, 1)
+        custom_day = date(2026, 3, 2)
+
+        for key in (custom_day, datetime(2026, 3, 2, 12), "2026-03-02", 1772409600):
+            for other in ({key: "Custom Holiday"}, [(key, "Custom Holiday")]):
+                with self.subTest(other=other):
+                    hb = original = CountryStub1(years=2026)
+                    hb |= other
+                    self.assertIs(hb, original)
+                    self.assertEqual(hb[custom_day], "Custom Holiday")
+
+        for hb in (CountryStub1(), CountryStub1(years=2026)):
+            hb |= {new_year: "Custom Holiday"}
+            self.assertEqual(hb[new_year], "Custom Holiday; New Year's Day")
+
+        hb = CountryStub1(years=2026)
+        hb |= [(custom_day, "Custom Holiday"), ("2026-03-02", "Another Custom Holiday")]
+        hb |= [(custom_day, "Custom Holiday 2"), (custom_day, "Custom Holiday 3")]
+        self.assertEqual(
+            hb.get_list(custom_day),
+            ["Another Custom Holiday", "Custom Holiday", "Custom Holiday 2", "Custom Holiday 3"],
+        )
+
+        hb = CountryStub1(years=2026)
+        hb |= KeysOnlyMapping()
+        self.assertEqual(hb[custom_day], "Custom Holiday")
+
+        hb = CountryStub1(years=2026)
+        hb |= CountryStub1(years=2027)
+        self.assertIn(new_year, hb)
+        self.assertIn(date(2027, 1, 1), hb)
+        self.assertEqual(hb.years, {2026, 2027})
+
+        with self.assertRaises(TypeError):
+            hb |= 1
+
     def test_radd(self):
         self.assertRaises(TypeError, lambda: 1 + CountryStub1())
+
+    def test_setdefault(self):
+        day = date(2026, 1, 1)
+
+        hb = CountryStub1()
+        self.assertEqual(hb.setdefault(day, "Fallback"), "New Year's Day")
+        self.assertEqual(hb[day], "New Year's Day")
+        self.assertEqual(hb.setdefault("2026-01-01", "Fallback"), "New Year's Day")
+
+        hb = CountryStub1(years=2026)
+        self.assertEqual(hb.setdefault(day, "Fallback"), "New Year's Day")
+        self.assertEqual(hb[day], "New Year's Day")
+
+        self.assertEqual(hb.setdefault("2026-01-02", "Custom"), "Custom")
+        self.assertEqual(hb[date(2026, 1, 2)], "Custom")
+
+        self.assertIsNone(hb.setdefault("2026-01-03"))
+        self.assertIsNone(hb.setdefault("2026-01-03", None))
+        self.assertNotIn(date(2026, 1, 3), hb)
+        self.assertEqual(hb.setdefault(day), "New Year's Day")
+
+        hb = CountryStub1(expand=False)
+        self.assertEqual(hb.setdefault(day, "Fallback"), "Fallback")
+        self.assertEqual(hb.years, set())
 
     def test_setitem(self):
         self.assertEqual(len(self.hb), 0)

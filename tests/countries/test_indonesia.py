@@ -19,7 +19,7 @@ from tests.common import CommonCountryTests
 class TestIndonesia(CommonCountryTests, TestCase):
     @classmethod
     def setUpClass(cls):
-        super().setUpClass(Indonesia, years_non_observed=(2004, 2020))
+        super().setUpClass(Indonesia, years_non_observed=(2003, 2004, 2005, 2006, 2020))
 
     def test_special(self):
         dts = (
@@ -40,7 +40,22 @@ class TestIndonesia(CommonCountryTests, TestCase):
             "2024-02-14",
             "2024-11-27",
         )
-        obs_dts = ("2004-11-16",)
+        obs_dts = (
+            "2003-03-03",
+            "2003-05-15",
+            "2003-05-30",
+            "2003-08-18",
+            "2003-09-22",
+            "2004-02-02",
+            "2004-02-23",
+            "2004-03-22",
+            "2004-05-03",
+            "2004-09-13",
+            "2004-11-16",
+            "2005-04-22",
+            "2005-09-02",
+            "2006-04-10",
+        )
         self.assertHoliday(dts, obs_dts)
         self.assertNoNonObservedHoliday(obs_dts)
 
@@ -207,14 +222,14 @@ class TestIndonesia(CommonCountryTests, TestCase):
         self.assertHolidayName(
             name,
             "2005-02-09",
-            "2006-01-30",
-            "2007-02-19",
+            "2006-01-29",
+            "2007-02-18",
             "2008-02-07",
             "2009-01-26",
-            "2010-02-15",
+            "2010-02-14",
             "2011-02-03",
             "2012-01-23",
-            "2013-02-11",
+            "2013-02-10",
             "2014-01-31",
             "2015-02-19",
             "2016-02-08",
