@@ -115,7 +115,7 @@ class IcsGenerator:
 
     @staticmethod
     def parse_categories(value: str) -> list[str]:
-        return [category.lower() for category in value.split(",")]
+        return [category.strip().lower() for category in value.split(",")]
 
     def validate_code(self) -> None:
         entity_loader = getattr(holidays, self.args.code, None)
