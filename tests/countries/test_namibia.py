@@ -142,6 +142,7 @@ class TestNamibia(CommonCountryTests, TestCase):
         obs_dts = (
             "2028-05-29",
             "2034-05-29",
+            "2045-05-29",
         )
         self.assertHolidayName(f"{name} (observed)", obs_dts)
         self.assertNoNonObservedHoliday(obs_dts)
