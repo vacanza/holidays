@@ -56,7 +56,7 @@ class Nigeria(
     observed_label = tr("%s (observed)")
     # Public Holidays Decree 1979, in effect from January 1st, 1979.
     start_year = 1979
-    supported_languages = ("en_NG", "en_US")
+    supported_languages = ("en_NG", "en_US", "kn")
 
     def __init__(self, *args, islamic_show_estimated: bool = True, **kwargs):
         """

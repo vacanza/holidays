@@ -22,6 +22,7 @@ class Nicaragua(HolidayBase, ChristianHolidays, InternationalHolidays):
         * <https://en.wikipedia.org/wiki/Public_holidays_in_Nicaragua>
         * <https://web.archive.org/web/20241102092432/http://legislacion.asamblea.gob.ni/Normaweb.nsf/($All)/FA251B3C54F5BAEF062571C40055736C?OpenDocument>
         * <https://web.archive.org/web/20250427125556/http://legislacion.asamblea.gob.ni/normaweb.nsf/($All)/3B28EC51ABE2787706258848005ADBB0?OpenDocument>
+        * [Law No. 1272 of Jan 19, 2026](https://archive.org/details/ley-n.-1272-ley-que-declara-el-18-de-ene-02-de-feb-21-de-feb-y-08-de-nov-feriados-nacionales)
     """
 
     country = "NI"
@@ -75,6 +76,20 @@ class Nicaragua(HolidayBase, ChristianHolidays, InternationalHolidays):
         # New Year's Day.
         self._add_new_years_day(tr("Año Nuevo"))
 
+        # Law No. 1272 took effect on its publication on January 20, 2026.
+        if self._year >= 2027:
+            # Rubén Darío's Birthday.
+            self._add_holiday_jan_18(tr("Natalicio de Rubén Darío"))
+
+        if self._year >= 2026:
+            # National Day of Reconciliation and Peace.
+            self._add_holiday_feb_2(tr("Día Nacional de la Reconciliación y la Paz"))
+
+            self._add_holiday_feb_21(
+                # Anniversary of the Death of General Augusto C. Sandino.
+                tr("Tránsito a la Inmortalidad del General Augusto C. Sandino")
+            )
+
         # Maundy Thursday.
         self._add_holy_thursday(tr("Jueves Santo"))
 
@@ -97,6 +112,12 @@ class Nicaragua(HolidayBase, ChristianHolidays, InternationalHolidays):
 
         # Independence Day.
         self._add_holiday_sep_15(tr("Día de la Independencia"))
+
+        if self._year >= 2026:
+            self._add_holiday_nov_8(
+                # Anniversary of the Death of Commander Carlos Fonseca Amador.
+                tr("Tránsito a la Inmortalidad del Comandante Carlos Fonseca Amador")
+            )
 
         # Immaculate Conception.
         self._add_immaculate_conception_day(tr("Concepción de María"))

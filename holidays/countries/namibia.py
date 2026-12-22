@@ -35,7 +35,7 @@ class Namibia(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, Sta
     # %s (observed).
     observed_label = tr("%s (observed)")
     start_year = 1991
-    supported_languages = ("en_NA", "en_US", "uk")
+    supported_languages = ("en_NA", "en_US", "kn", "uk")
 
     def __init__(self, *args, **kwargs):
         ChristianHolidays.__init__(self)

@@ -1,0 +1,129 @@
+#  holidays
+#  --------
+#  A fast, efficient Python library for generating country, province and state
+#  specific sets of holidays on the fly. It aims to make determining whether a
+#  specific date is a holiday as fast and flexible as possible.
+#
+#  Authors: Vacanza Team and individual contributors (see CONTRIBUTORS file)
+#           dr-prodigy <dr.prodigy.github@gmail.com> (c) 2017-2023
+#           ryanss <ryanssdev@icloud.com> (c) 2014-2017
+#  Website: https://github.com/vacanza/holidays
+#  License: MIT (see LICENSE file)
+#
+# United Kingdom holidays hi localization.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Holidays 0.112\n"
+"Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
+"POT-Creation-Date: 2026-12-19 19:11+0530\n"
+"PO-Revision-Date: 2026-12-19 19:11+0530\n"
+"Last-Translator: Yash Chaudhary <yvchaudhary2005@gmail.com>\n"
+"Language-Team: Holidays Localization Team\n"
+"Language: hi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Lingva 5.0.7\n"
+"X-Source-Language: en_GB\n"
+
+#. %s (observed).
+#, c-format
+msgid "%s (observed)"
+msgstr "%s (मनाया गया)"
+
+#. Good Friday.
+msgid "Good Friday"
+msgstr "गुड फ्राइडे"
+
+#. May Day.
+msgid "May Day"
+msgstr "मई दिवस"
+
+#. Spring Bank Holiday.
+msgid "Spring Bank Holiday"
+msgstr "वसंत ऋतु बैंक अवकाश"
+
+#. Easter Monday.
+msgid "Easter Monday"
+msgstr "ईस्टर सोमवार"
+
+#. Late Summer Bank Holiday.
+msgid "Late Summer Bank Holiday"
+msgstr "ग्रीष्म ऋतु के अंत का बैंक अवकाश"
+
+#. Pentecost Monday.
+msgid "Whit Monday"
+msgstr "पेंतेकोस्त सोमवार"
+
+#. New Year's Day.
+msgid "New Year's Day"
+msgstr "नए साल का दिन"
+
+#. Christmas Day.
+msgid "Christmas Day"
+msgstr "क्रिसमस"
+
+#. Boxing Day.
+msgid "Boxing Day"
+msgstr "बॉक्सिंग डे"
+
+#. Saint Patrick's Day.
+msgid "Saint Patrick's Day"
+msgstr "संत पैट्रिक दिवस"
+
+#. Battle of the Boyne.
+msgid "Battle of the Boyne"
+msgstr "बॉयन की लड़ाई"
+
+#. New Year Holiday.
+msgid "New Year Holiday"
+msgstr "नए साल का अवकाश"
+
+#. Summer Bank Holiday.
+msgid "Summer Bank Holiday"
+msgstr "ग्रीष्म ऋतु बैंक अवकाश"
+
+#. Saint Andrew's Day.
+msgid "Saint Andrew's Day"
+msgstr "संत एंड्रयू दिवस"
+
+#. Silver Jubilee of Elizabeth II.
+msgid "Silver Jubilee of Elizabeth II"
+msgstr "एलिज़ाबेथ द्वितीय की रजत जयंती"
+
+#. Wedding of Charles and Diana.
+msgid "Wedding of Charles and Diana"
+msgstr "चार्ल्स और डायना का विवाह"
+
+#. Millennium Celebrations.
+msgid "Millennium Celebrations"
+msgstr "सहस्राब्दी समारोह"
+
+#. Golden Jubilee of Elizabeth II.
+msgid "Golden Jubilee of Elizabeth II"
+msgstr "एलिज़ाबेथ द्वितीय की स्वर्ण जयंती"
+
+#. Wedding of William and Catherine.
+msgid "Wedding of William and Catherine"
+msgstr "विलियम और कैथरीन का विवाह"
+
+#. Diamond Jubilee of Elizabeth II.
+msgid "Diamond Jubilee of Elizabeth II"
+msgstr "एलिज़ाबेथ द्वितीय की हीरक जयंती"
+
+#. Platinum Jubilee of Elizabeth II.
+msgid "Platinum Jubilee of Elizabeth II"
+msgstr "एलिज़ाबेथ द्वितीय की प्लेटिनम जयंती"
+
+#. State Funeral of Queen Elizabeth II.
+msgid "State Funeral of Queen Elizabeth II"
+msgstr "महारानी एलिज़ाबेथ द्वितीय का राजकीय अंतिम संस्कार"
+
+#. Coronation of Charles III.
+msgid "Coronation of Charles III"
+msgstr "चार्ल्स तृतीय का राज्याभिषेक"
+
+#. Scotland's participation in the FIFA World Cup final.
+msgid "Scotland's participation in the FIFA World Cup final"
+msgstr "फीफा विश्व कप में स्कॉटलैंड की भागीदारी"
