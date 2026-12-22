@@ -34,6 +34,7 @@ CONTENT_LINE_MAX_LENGTH = 75
 # C0 (except HTAB) and DEL control characters are not allowed in a `TEXT` value.
 # LF is not matched here as line breaks are escaped separately.
 CONTROL_CHARACTERS_PATTERN = re.compile(r"[\x00-\x08\x0b-\x1f\x7f]")
+LINE_BREAK_PATTERN = re.compile(r"\r\n|[\n\r\x0b\x0c\x1c-\x1e\x85\u2028\u2029]")
 UID_DOMAIN = "holidays.vacanza.dev"
 UID_NAMESPACE = uuid.uuid5(uuid.NAMESPACE_DNS, UID_DOMAIN)
 
@@ -219,9 +220,9 @@ class ICalExporter:
 
         Backslashes, semicolons and commas are backslash-escaped, line breaks
         (anything `str.splitlines` treats as a line boundary, e.g. `CRLF`, `CR`,
-        `LF`, `U+0085`, `U+2028`, `U+2029`) are encoded as a literal `\\n`, and
-        the remaining control characters (except `HTAB`) are removed, as they are
-        not allowed in a `TEXT` value.
+        `LF`, `U+0085`, `U+2028`, `U+2029`) are encoded as a literal `\\n`
+        (trailing ones included), and the remaining control characters (except
+        `HTAB`) are removed, as they are not allowed in a `TEXT` value.
 
         Args:
             text:
@@ -231,7 +232,7 @@ class ICalExporter:
             The escaped text.
         """
         return (
-            CONTROL_CHARACTERS_PATTERN.sub("", "\n".join(text.splitlines()))
+            CONTROL_CHARACTERS_PATTERN.sub("", LINE_BREAK_PATTERN.sub("\n", text))
             .replace("\\", "\\\\")
             .replace(";", "\\;")
             .replace(",", "\\,")

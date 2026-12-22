@@ -374,10 +374,26 @@ class TestIcalExporter(TestCase):
         self._assert_special_char_handling("Semicolon;Holiday", "Semicolon\\;Holiday")
 
         # LINE BREAK (including Unicode ones), encoded as a literal "\n".
-        for line_break in ("\r\n", "\r", "\n", "\x0b", "\x0c", "\x85", "\u2028", "\u2029"):
+        for line_break in (
+            "\n",
+            "\r",
+            "\r\n",
+            "\u2028",
+            "\u2029",
+            "\x0b",
+            "\x0c",
+            "\x1c",
+            "\x1d",
+            "\x1e",
+            "\x85",
+        ):
             self._assert_special_char_handling(
                 f"Line{line_break}Break Holiday", "Line\\nBreak Holiday"
             )
+            # A trailing line break is preserved.
+            self._assert_special_char_handling(f"Holiday{line_break}", "Holiday\\n")
+            self._assert_special_char_handling(f"Holiday{line_break * 2}", "Holiday\\n\\n")
+            self._assert_special_char_handling(line_break, "\\n")
 
         # CONTROL CHARACTERS, removed (HTAB and C1 ones are kept).
         self._assert_special_char_handling(
