@@ -1384,7 +1384,8 @@ class HolidaySum(HolidayBase):
     * The `holidays` attribute stores the original holiday collections as a list.
     * The `country` and `subdiv` attributes are combined from all operands and
       may become lists.
-    * The `categories` attribute is the union of all operands' categories.
+    * The `categories` attribute is the union of all operands' categories and
+      can't be changed afterwards.
     * If multiple holidays fall on the same date, their names are merged.
     * Holidays are generated (expanded) for all years included in the operands.
     """
@@ -1463,6 +1464,18 @@ class HolidaySum(HolidayBase):
 
         # supported_languages is used for iCalExporter language check as well.
         self.supported_languages = (h1_language,) if h1_language else ()
+
+    def _normalize_categories(self, categories: CategoryArg | None) -> set[str]:
+        """Normalize the given categories, rejecting a change of the joined ones.
+
+        The holidays are copied from the operands as is, so a different selection
+        assigned to the sum wouldn't match its contents.
+        """
+        normalized = super()._normalize_categories(categories)
+        if getattr(self, "_initialized", False) and normalized != self.categories:
+            raise ValueError("Categories of combined holidays cannot be changed.")
+
+        return normalized
 
     def _populate(self, year):
         for operand in self.holidays:

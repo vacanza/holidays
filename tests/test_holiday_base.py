@@ -405,6 +405,28 @@ class TestReassignment(TestCase):
         self.assertIn("2024-01-01", hs)
         self.assertIn("2025-01-01", hs)
 
+    def test_sum_categories(self):
+        cls = TestReassignment.CustomClass
+        for categories, unmatched in (
+            (PUBLIC, (SCHOOL, (PUBLIC, SCHOOL))),
+            (SCHOOL, (PUBLIC, (PUBLIC, SCHOOL), None)),
+            ((PUBLIC, SCHOOL), (PUBLIC, SCHOOL, None)),
+        ):
+            hs = cls(years=2024, categories=categories) + cls(years=2024, categories=categories)
+            expected_categories, expected_holidays = set(hs.categories), dict(hs)
+
+            # The operands' categories can't be changed through the sum, so other
+            # values are rejected and the object is left untouched.
+            for value in unmatched:
+                with self.subTest(categories=categories, value=value):
+                    self.assertRaises(ValueError, setattr, hs, "categories", value)
+                    self.assertSetEqual(hs.categories, expected_categories)
+                    self.assertDictEqual(dict(hs), expected_holidays)
+
+            hs.categories = categories
+            self.assertSetEqual(hs.categories, expected_categories)
+            self.assertDictEqual(dict(hs), expected_holidays)
+
 
 class TestDeprecationWarnings(TestCase):
     def test_prov_deprecation(self):
@@ -848,6 +870,10 @@ class TestHolidaySum(TestCase):
         )
         ccc = TestCategories.CustomCategoryClass
         self.assertSetEqual((ccc() + ccc(categories="CC_1")).categories, {"CC", "CC_1"})
+
+        # The default category comes from the first operand.
+        self.assertEqual((ccc() + self.hb_2).default_category, "CC")
+        self.assertEqual((self.hb_2 + ccc()).default_category, PUBLIC)
 
         self.assertTrue((self.hb_2 + self.hb_3).expand)
         self.assertSetEqual((self.hb_2 + self.hb_3).years, {2014, 2015})
