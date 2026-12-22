@@ -10,11 +10,11 @@
 #  Website: https://github.com/vacanza/holidays
 #  License: MIT (see LICENSE file)
 #
-# Seychelles holidays bn localization.
+#  Seychelles holidays bn localization.
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.112\n"
+"Project-Id-Version: Holidays 0.108\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2026-12-21 10:13+0530\n"
 "PO-Revision-Date: 2026-12-21 10:13+0530\n"
@@ -34,7 +34,7 @@ msgstr "%s (পালিত)"
 
 #. New Year's Day.
 msgid "New Year's Day"
-msgstr "নববর্ষ দিবস"
+msgstr "নববর্ষের দিন"
 
 #. New Year Holiday.
 msgid "New Year Holiday"
@@ -46,15 +46,15 @@ msgstr "গুড ফ্রাইডে"
 
 #. Easter Saturday.
 msgid "Easter Saturday"
-msgstr "ইস্টার শনিবার"
+msgstr "পবিত্র শনিবার"
 
 #. Easter Monday.
 msgid "Easter Monday"
-msgstr "ইস্টার সোমবার"
+msgstr "ইস্টারের পরের সোমবার"
 
 #. Labor Day.
 msgid "Labour Day"
-msgstr "মে দিবস"
+msgstr "শ্রমিক দিবস"
 
 #. Corpus Christi.
 msgid "The Fete Dieu"
@@ -82,7 +82,7 @@ msgstr "স্বাধীনতা (জাতীয়) দিবস"
 
 #. Assumption Day.
 msgid "Assumption Day"
-msgstr "মাদার মেরির স্বর্গারোহণ দিবস"
+msgstr "মরিয়মকে স্বর্গে গ্রহণের পর্ব"
 
 #. All Saints' Day.
 msgid "All Saints Day"
@@ -90,7 +90,7 @@ msgstr "অল সেন্টস ডে"
 
 #. Immaculate Conception.
 msgid "The Feast of the Immaculate Conception"
-msgstr "নিষ্কলঙ্ক গর্ভধারণের পর্ব"
+msgstr "মরিয়মের নিষ্কলঙ্ক গর্ভধারণের পর্ব"
 
 #. Christmas Day.
 msgid "Christmas Day"
@@ -98,7 +98,7 @@ msgstr "বড়দিন"
 
 #. Bridge Public Holiday.
 msgid "Bridge Public Holiday"
-msgstr "সেতু সরকারি ছুটি"
+msgstr "মধ্যবর্তী সরকারি ছুটি"
 
 #. Presidential Election Day.
 msgid "Presidential Election Day"
