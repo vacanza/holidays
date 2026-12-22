@@ -41,7 +41,7 @@ msgstr "ईस्टर सोमवार"
 
 #. Labor Day.
 msgid "Erster Mai"
-msgstr "श्रम दिवस"
+msgstr "मई दिवस"
 
 #. Pentecost Monday.
 msgid "Pfingstmontag"
