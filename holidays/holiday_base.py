@@ -1475,7 +1475,8 @@ class HolidaySum(HolidayBase):
         if getattr(self, "_initialized", False) and normalized != self.categories:
             raise ValueError("Categories of combined holidays cannot be changed.")
 
-        return normalized
+        # Frozen, so that an in-place change (`|=`) can't bypass the check above.
+        return cast("set[str]", frozenset(normalized))
 
     def _populate(self, year):
         for operand in self.holidays:

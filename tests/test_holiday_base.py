@@ -423,6 +423,13 @@ class TestReassignment(TestCase):
                     self.assertSetEqual(hs.categories, expected_categories)
                     self.assertDictEqual(dict(hs), expected_holidays)
 
+            if categories != (PUBLIC, SCHOOL):
+                with self.subTest(categories=categories, value="in-place"):
+                    with self.assertRaises(ValueError):
+                        hs.categories |= {PUBLIC, SCHOOL}
+                    self.assertSetEqual(hs.categories, expected_categories)
+                    self.assertDictEqual(dict(hs), expected_holidays)
+
             hs.categories = categories
             self.assertSetEqual(hs.categories, expected_categories)
             self.assertDictEqual(dict(hs), expected_holidays)
