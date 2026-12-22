@@ -558,10 +558,13 @@ class HolidayBase(dict[date, str]):
         Returns:
             The updated object.
         """
-        # Not every mapping has `items()` (e.g. `sqlite3.Row`), so convert it to `dict` first.
-        pairs = dict(other).items() if hasattr(other, "keys") else other
-        for key, value in pairs:
-            self[key] = value
+
+        if hasattr(other, "keys"):
+            for key in other.keys():  # noqa: SIM118
+                self[key] = other[key]
+        else:
+            for key, value in other:
+                self[key] = value
         return self
 
     def __keytransform__(self, key: DateLike) -> date:
