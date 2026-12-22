@@ -500,8 +500,8 @@ class HolidayBase(dict[date, str]):
             if key.start is None or key.stop is None:
                 raise ValueError("Both start and stop must be given.")
 
-            start = self.__keytransform__(key.start)
-            stop = self.__keytransform__(key.stop)
+            start = self.__keytransform__(key.start, expand=False)
+            stop = self.__keytransform__(key.stop, expand=False)
 
             if key.step is None:
                 step = 1
@@ -543,7 +543,7 @@ class HolidayBase(dict[date, str]):
         state.pop("tr", None)
         return state
 
-    def __keytransform__(self, key: DateLike) -> date:
+    def __keytransform__(self, key: DateLike, *, expand: bool = True) -> date:
         """Convert various date-like formats to `datetime.date`.
 
         The method supports the following input types:
@@ -556,6 +556,8 @@ class HolidayBase(dict[date, str]):
         Args:
             key:
                 The date-like object to convert.
+            expand:
+                Allow automatic expansion when the calendar has expansion enabled.
 
         Returns:
             The corresponding `datetime.date` representation.
@@ -597,7 +599,7 @@ class HolidayBase(dict[date, str]):
             raise TypeError(f"Cannot convert type '{type(key)}' to date.")
 
         # Automatically expand for `expand=True` cases.
-        if self.expand and dt.year not in self.years:
+        if expand and self.expand and dt.year not in self.years:
             self.years.add(dt.year)
             self._populate(dt.year)
 

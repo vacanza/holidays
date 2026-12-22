@@ -1425,6 +1425,20 @@ class TestStandardMethods(TestCase):
             ],
         )
 
+    def test_invalid_slice_does_not_expand_calendar(self):
+        for key, error in (
+            (slice("2024-01-01", "invalid"), ValueError),
+            (slice("2024-01-01", "2026-01-01", 0), ValueError),
+            (slice("2024-01-01", "2026-01-01", timedelta(hours=12)), ValueError),
+            (slice("2024-01-01", "2026-01-01", "invalid"), TypeError),
+        ):
+            with self.subTest(key=key):
+                calendar = US()
+                with self.assertRaises(error):
+                    calendar[key]
+                self.assertEqual(calendar.years, set())
+                self.assertEqual(len(calendar), 0)
+
     def test_getitem_timestamp_zero(self):
         hb = CountryStub3()
         hb["1970-01-01"] = "First Day"
