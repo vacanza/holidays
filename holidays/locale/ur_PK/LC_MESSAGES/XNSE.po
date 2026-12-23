@@ -118,11 +118,11 @@ msgstr "عید میلاد النبی"
 
 #. Eid al-Fitr.
 msgid "Id-Ul-Fitr (Ramadan Eid)"
-msgstr "عید الفطر (رمضان عید)"
+msgstr "عید الفطر"
 
 #. Eid al-Adha.
 msgid "Bakri Id"
-msgstr "بقرعید"
+msgstr "عید الاضحی"
 
 #. New Year's Day.
 msgid "New Year"
