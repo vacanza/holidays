@@ -10,7 +10,7 @@
 #  Website: https://github.com/vacanza/holidays
 #  License: MIT (see LICENSE file)
 #
-#  Seychelles holidays bn localization.
+# Seychelles holidays bn localization.
 #
 msgid ""
 msgstr ""
