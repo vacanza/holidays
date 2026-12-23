@@ -616,7 +616,8 @@ class HolidayBase(dict[date, str]):
 
         # Key is `float` or `int` instance.
         elif isinstance(key, (float, int)):
-            dt = datetime.fromtimestamp(key, UTC).date()
+            # Windows does not support negative timestamps in datetime.fromtimestamp().
+            dt = (datetime(1970, 1, 1, tzinfo=UTC) + timedelta(seconds=key)).date()
 
         # Key is not supported.
         else:

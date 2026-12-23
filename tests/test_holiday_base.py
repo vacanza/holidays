@@ -963,6 +963,12 @@ class TestKeyTransforms(TestCase):
         self.assertEqual(self.hb.pop(1388725202), "Fake Holiday")
         self.assertNotIn(1388725201, self.hb)
 
+    def test_negative_timestamp(self):
+        self.assertEqual(self.hb[-31536000], "New Year's Day")
+        self.hb[-0.5] = "New Year's Eve"
+        self.assertEqual(self.hb[date(1969, 12, 31)], "New Year's Eve")
+        self.assertEqual(self.hb[0], "New Year's Day")
+
 
 class TestPop(TestCase):
     def setUp(self):
