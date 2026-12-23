@@ -686,16 +686,17 @@ class HolidayBase(dict[date, str]):
         elif key == "years":
             value = _normalize_arguments(int, value)
 
-        dict.__setattr__(self, key, value)
-
         # Re-populate the holidays for the attributes the constructor accepts,
         # as if they had been given to it. Skipped while the object is still
         # being built, where __init__ populates them itself.
         if getattr(self, "_initialized", False) and key in {"categories", "observed", "years"}:
             with self._populate_lock:
+                dict.__setattr__(self, key, value)
                 self.clear()
                 for year in tuple(self.years):  # Re-populate holidays for each year.
                     self._populate(year)
+        else:
+            dict.__setattr__(self, key, value)
 
     def __setitem__(self, key: DateLike, value: str) -> None:
         if key in self:

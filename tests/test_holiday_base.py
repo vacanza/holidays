@@ -1689,9 +1689,11 @@ class TestThreadSafety(TestCase):
             populating = executor.submit(populate)
             try:
                 self.assertTrue(self.hb.paused.wait(timeout=10))
+                years = set(self.hb.years)
                 waiting = executor.submit(target)
                 self.assertTrue(self.lock.contended.wait(timeout=10))
                 self.assertFalse(waiting.done())
+                self.assertEqual(self.hb.years, years)
             finally:
                 self.hb.resume.set()
             populating.result()
@@ -1745,6 +1747,13 @@ class TestThreadSafety(TestCase):
         )
 
         self.assertYearsPopulated(2000, 2001)
+
+    def test_set_years_during_population(self):
+        self.run_concurrently(
+            lambda: self.hb.get("2000-01-01"), lambda: setattr(self.hb, "years", 2001)
+        )
+
+        self.assertYearsPopulated(2001)
 
     def test_setdefault_during_population(self):
         name = self.run_concurrently(
