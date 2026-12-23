@@ -17,8 +17,8 @@ msgstr ""
 "Project-Id-Version: Holidays 0.112\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2026-12-20 18:37+0000\n"
-"PO-Revision-Date: 2026-12-20 18:37+0000\n"
-"Last-Translator: Shikha Bhadoria <shikhabhadoria9@gmail.com>\n"
+"PO-Revision-Date: 2026-12-23 22:12+0100\n"
+"Last-Translator: Huntsman1756 <255550422+Huntsman1756@users.noreply.github.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
@@ -30,6 +30,10 @@ msgstr ""
 #. New Year's Day.
 msgid "Año Nuevo"
 msgstr "Jour de l'an"
+
+#. Epiphany.
+msgid "Epifanía del Señor"
+msgstr "Épiphanie"
 
 #. Good Friday.
 msgid "Viernes Santo"
@@ -43,6 +47,34 @@ msgstr "Lundi de Pâques"
 msgid "Día del Trabajo"
 msgstr "Fête du Travail"
 
+#. Assumption Day.
+msgid "Asunción de la Virgen"
+msgstr "Assomption"
+
+#. National Day.
+msgid "Fiesta Nacional de España"
+msgstr "Fête nationale"
+
+#. All Saints' Day.
+msgid "Todos los Santos"
+msgstr "Toussaint"
+
+#. Constitution Day.
+msgid "Día de la Constitución Española"
+msgstr "Jour de la Constitution"
+
+#. Immaculate Conception.
+msgid "Inmaculada Concepción"
+msgstr "Immaculée Conception"
+
+#. Christmas Eve.
+msgid "Nochebuena"
+msgstr "Veille de Noël"
+
+#. New Year's Eve.
+msgid "Nochevieja"
+msgstr "Saint-Sylvestre"
+
 #. Christmas Day.
 msgid "Navidad"
 msgstr "Noël"
@@ -55,11 +87,3 @@ msgstr "Saint-Étienne"
 #, c-format
 msgid "%s (los mercados cierran a las 14:00 CET)"
 msgstr "%s (fermeture des marchés à 14h00 HEC)"
-
-#. Christmas Eve.
-msgid "Nochebuena"
-msgstr "Veille de Noël"
-
-#. New Year's Eve.
-msgid "Nochevieja"
-msgstr "Saint-Sylvestre"
