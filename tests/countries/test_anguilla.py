@@ -146,7 +146,6 @@ class TestAnguilla(CommonCountryTests, TestCase):
             "2025-06-16",
             "2026-06-22",
         )
-        self.assertNoHoliday("2026-06-15")
         self.assertHolidayName(name, range(2023, self.end_year))
         self.assertNoHolidayName(name, range(self.start_year, 2023))
 

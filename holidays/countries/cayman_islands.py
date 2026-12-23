@@ -77,11 +77,11 @@ class CaymanIslands(ObservedHolidayBase, ChristianHolidays, InternationalHoliday
         # The Monday following the Saturday appointed in the United Kingdom as the official
         # birthday of the reigning sovereign, usually the 2nd Saturday in June.
         name = (
-            # Queen's Birthday.
-            tr("Queen's Birthday")
-            if self._year <= 2022
             # King's Birthday.
-            else tr("King's Birthday")
+            tr("King's Birthday")
+            if self._year >= 2023
+            # Queen's Birthday.
+            else tr("Queen's Birthday")
         )
         sovereign_birthday_dates = {
             2007: (JUN, 18),
