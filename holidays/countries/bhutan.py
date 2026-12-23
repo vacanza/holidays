@@ -47,7 +47,7 @@ class Bhutan(HolidayBase, HinduCalendarHolidays, TibetanCalendarHolidays):
     default_language = "dz"
     # %s (estimated).
     estimated_label = tr("%s (ཚོད་དཔག་གི།)")
-    supported_languages = ("dz", "en_US", "kn")
+    supported_languages = ("dz", "en_US", "hi", "kn")
     # Jigme Khesar Namgyel Wangchuck ascended to the throne on December 9th, 2006.
     start_year = 2007
     subdivisions = (
