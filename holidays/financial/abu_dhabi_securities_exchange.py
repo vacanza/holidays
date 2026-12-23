@@ -57,12 +57,11 @@ class AbuDhabiSecuritiesExchange(UnitedArabEmirates):
         StaticHolidays.__init__(self, AbuDhabiSecuritiesExchangeStaticHolidays)
         super().__init__(*args, **kwargs)
 
-    def _populate_common_holidays(self):
-        super()._populate_common_holidays()
+    def _add_holiday(self, name, *args):
+        if self._is_weekend(*args):
+            return None
 
-        for dt in tuple(self.keys()):
-            if self._is_weekend(dt):
-                self.pop(dt)
+        return super()._add_holiday(name, *args)
 
 
 class XADS(AbuDhabiSecuritiesExchange):
