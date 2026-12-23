@@ -174,6 +174,34 @@ class HolidayBase(dict[date, str]):
 
         return normalized
 
+    @staticmethod
+    def _normalize_years(years: YearArg | None) -> set[int]:
+        """Normalize and validate the given years, rejecting booleans.
+
+        Args:
+            years:
+                Requested year or iterable of years.
+
+        Returns:
+            The normalized years.
+
+        Raises:
+            TypeError:
+                If a boolean value is provided directly or inside an iterable,
+                or if a value cannot be converted to an integer (e.g. `None`
+                inside an iterable).
+
+            ValueError:
+                If a string value is not a valid integer.
+        """
+
+        def convert_to_year(value: Any) -> int:
+            if isinstance(value, bool):
+                raise TypeError("Cannot use bool as a year.")
+            return int(value)
+
+        return _normalize_arguments(convert_to_year, years)
+
     def __init__(
         self,
         years: YearArg | None = None,
@@ -314,7 +342,7 @@ class HolidayBase(dict[date, str]):
         self.observed = observed
         self.subdiv = subdiv
         self.weekend_workdays = getattr(self, "weekend_workdays", set())
-        self.years = _normalize_arguments(int, years)
+        self.years = self._normalize_years(years)
 
         # Configure l10n related attributes.
         self._init_translation()
@@ -677,7 +705,7 @@ class HolidayBase(dict[date, str]):
         if key == "categories":
             value = self._normalize_categories(value)
         elif key == "years":
-            value = _normalize_arguments(int, value)
+            value = self._normalize_years(value)
 
         dict.__setattr__(self, key, value)
 
