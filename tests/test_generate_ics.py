@@ -554,3 +554,44 @@ class TestGenerateIcs(TestCase):
             IcsGenerator().run()
 
         self.assertEqual(str(context.exception), "Failed to generate calendar: unknown error")
+
+    def test_parse_refresh_interval_weeks(self):
+        self.assertEqual(IcsGenerator.parse_refresh_interval_weeks("4"), 4)
+        for value in ("0", "-2", "abc"):
+            with self.subTest(value=value):
+                with self.assertRaises(ArgumentTypeError) as context:
+                    IcsGenerator.parse_refresh_interval_weeks(value)
+                self.assertEqual(
+                    str(context.exception),
+                    f"Invalid refresh interval: '{value}'. Expected a positive integer",
+                )
+
+    def test_show_language_and_refresh_interval_weeks(self):
+        with self.temp_cwd() as temp_dir:
+            output = temp_dir / "us_opts.ics"
+            with self.argv(
+                "US",
+                "--years",
+                "2026",
+                "--show-language",
+                "--refresh-interval-weeks",
+                "4",
+                "-o",
+                str(output),
+            ):
+                IcsGenerator().run()
+
+            content = output.read_text(encoding="utf-8")
+            self.assertIn("SUMMARY;LANGUAGE=en-US:", content)
+            self.assertIn("REFRESH-INTERVAL;VALUE=DURATION:P4W", content)
+            self.assertIn("X-PUBLISHED-TTL:P4W", content)
+
+    def test_no_observed(self):
+        with self.temp_cwd() as temp_dir:
+            output = temp_dir / "us_no_obs.ics"
+            with self.argv("US", "--years", "2026", "--no-observed", "-o", str(output)):
+                IcsGenerator().run()
+
+            content = output.read_text(encoding="utf-8")
+            self.assertNotIn("20260703", content)
+            self.assertIn("20260704", content)
