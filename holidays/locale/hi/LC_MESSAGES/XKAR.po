@@ -29,4 +29,4 @@ msgstr ""
 
 #. Jumu'atul-Wida.
 msgid "Juma-tul-Wida"
-msgstr "जुमा-तुल-विदा"
+msgstr "जमात-उल-विदा"

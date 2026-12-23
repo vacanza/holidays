@@ -70,11 +70,11 @@ msgstr "ईद-उल-ज़ुहा"
 
 #. Prophet's Birthday.
 msgid "Eid Milad-un-Nabi"
-msgstr "ईद मिलाद-उन-नबी"
+msgstr "मिलाद-उन-नबी"
 
 #. Ashura.
 msgid "Ashura"
-msgstr "आशूरा"
+msgstr "मुहर्रम"
 
 #. General Election Day.
 msgid "General Election Day"
