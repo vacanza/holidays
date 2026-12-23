@@ -22,7 +22,7 @@ class TestNamibia(CommonCountryTests, TestCase):
         super().setUpClass(Namibia)
 
     def test_special_holidays(self):
-        self.assertHoliday(
+        dts = (
             "1994-03-01",
             "1994-12-07",
             "1995-10-24",
@@ -40,6 +40,9 @@ class TestNamibia(CommonCountryTests, TestCase):
             "2025-03-01",
             "2025-11-26",
         )
+        obs_dts = ("2024-02-26",)
+        self.assertHoliday(dts, obs_dts)
+        self.assertNoNonObservedHoliday(obs_dts)
 
     def test_new_years_day(self):
         name = "New Year's Day"
@@ -136,6 +139,12 @@ class TestNamibia(CommonCountryTests, TestCase):
         name = "Genocide Remembrance Day"
         self.assertHolidayName(name, (f"{year}-05-28" for year in range(2025, self.end_year)))
         self.assertNoHolidayName(name, range(self.start_year, 2025))
+        obs_dts = (
+            "2028-05-29",
+            "2034-05-29",
+        )
+        self.assertHolidayName(f"{name} (observed)", obs_dts)
+        self.assertNoNonObservedHoliday(obs_dts)
 
     def test_ascension_day(self):
         name = "Ascension Day"
@@ -205,6 +214,7 @@ class TestNamibia(CommonCountryTests, TestCase):
             2024,
             ("2024-01-01", "New Year's Day"),
             ("2024-02-25", "Burial ceremony of Dr. Hage Gottfried Geingob"),
+            ("2024-02-26", "Burial ceremony of Dr. Hage Gottfried Geingob (observed)"),
             ("2024-03-21", "Independence Day"),
             ("2024-03-29", "Good Friday"),
             ("2024-04-01", "Easter Monday"),
