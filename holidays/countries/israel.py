@@ -181,7 +181,7 @@ class IsraelStaticHolidays:
         * [Knesset Elections Law, 1955, section 8](https://web.archive.org/web/20261223143940/https://fs.knesset.gov.il/2/law/2_lsr_311000.pdf)
         * [Basic Law: The Knesset, 1958, section 10](https://web.archive.org/web/20261221070524/https://main.knesset.gov.il/EN/activity/Documents/BasicLawsPDF/BasicLawTheKnesset.pdf)
         * [2001 Prime Minister election](https://web.archive.org/web/20261223144617/https://jewishvirtuallibrary.org/the-2001-elections)
-        * [Election dates, 1949-2022](https://web.archive.org/web/20251102171443/https://www.gov.il/en/pages/election-committee-history)
+        * [Election dates, 1949-2022](https://www.gov.il/en/pages/election-committee-history)
         * [2026 election](https://web.archive.org/web/20261223144631/https://fs.knesset.gov.il/globaldocs/MMM/5f2a04f4-df63-f111-a13e-005056aa7c52/2_5f2a04f4-df63-f111-a13e-005056aa7c52_11_21813.pdf)
 
     The Central Elections Committee list has two typos in its Gregorian dates. The Hebrew dates
