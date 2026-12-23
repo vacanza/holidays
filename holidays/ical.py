@@ -199,12 +199,14 @@ class ICalExporter:
             # HolidaySum combines codes and subdivisions separately; use its original
             # operands to keep each subdivision associated with its country or market.
             entities = sorted(
-                (
-                    getattr(operand, "country", None) or "",
-                    getattr(operand, "market", None) or "",
-                    operand.subdiv or "",
-                )
-                for operand in self.holidays.holidays
+                {
+                    (
+                        getattr(operand, "country", None) or "",
+                        getattr(operand, "market", None) or "",
+                        operand.subdiv or "",
+                    )
+                    for operand in self.holidays.holidays
+                }
             )
             codes = json.dumps(entities, separators=(",", ":"))
             subdiv = None

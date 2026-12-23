@@ -527,6 +527,10 @@ class TestIcalExporter(TestCase):
         self.assertEqual(
             combined_uids, self._get_uids(ICalExporter(nyse + self.us_holidays).generate())
         )
+        self.assertEqual(
+            combined_uids,
+            self._get_uids(ICalExporter(self.us_holidays + self.us_holidays + nyse).generate()),
+        )
 
         # Reversing composite operands changes the display order but not the UIDs.
         tsx = financial_holidays("XTSE", years=2024, language="en_US")
