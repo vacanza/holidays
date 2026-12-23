@@ -57,13 +57,14 @@ class Kuwait(HolidayBase, InternationalHolidays, IslamicHolidays, StaticHolidays
                 * <https://web.archive.org/web/20261031153058/https://gulfnews.com/uae/eid-al-fitr-2026-in-uae-shawwal-crescent-moon-sighting-across-the-world-1.500478348>
                 * <https://web.archive.org/web/20261121101430/https://www.arabtimesonline.com/news/16th-june-marks-start-of-islamic-new-year-in-kuwait/>
                 * <https://web.archive.org/web/20261121161130/https://kuwaittimes.com/article/48004/kuwait/kuwait-csc-declares-thursday-aug-27-official-holiday-for-prophets-birthday/>
+            * [2027](https://web.archive.org/web/20261216231613/https://www.kuna.net.kw/en/News?newsId=3342313)
     """
 
     country = "KW"
     default_language = "ar"
     # %s (estimated).
     estimated_label = tr("%s (تقديري)")
-    supported_languages = ("ar", "bn", "en_US", "hi", "kn", "ur_PK")
+    supported_languages = ("ar", "bn", "en_US", "hi", "kn", "ml", "ur_PK")
     weekend = {FRI, SAT}
 
     def __init__(self, *args, islamic_show_estimated: bool = True, **kwargs):
@@ -143,6 +144,7 @@ class KuwaitIslamicHolidays(_CustomIslamicHolidays):
         2023: (FEB, 19),
         2025: (JAN, 30),
         2026: (JAN, 18),
+        2027: ((JAN, 7), (DEC, 25)),
     }
 
     MAWLID_DATES_CONFIRMED_YEARS = (2020, 2026)
@@ -188,6 +190,7 @@ class KuwaitStaticHolidays:
         * 2026:
             * <https://web.archive.org/web/20260311172405/https://www.arabtimesonline.com/news/eid-al-fitr-holiday-officially-set-in-kuwait/>
             * <https://web.archive.org/web/20261121161215/https://www.arabtimesonline.com/news/eid-al-adha-holidays-in-kuwait-from-may-26-31/>
+        * [2027](https://web.archive.org/web/20261216231536/https://www.kuna.net.kw/en/News?newsId=3342312)
     """
 
     # New Year's Day.
@@ -250,4 +253,5 @@ class KuwaitStaticHolidays:
             (MAR, 23, eid_al_fitr_holiday),
             (MAY, 31, eid_al_adha_holiday),
         ),
+        2027: (JAN, 3, new_years_day),
     }

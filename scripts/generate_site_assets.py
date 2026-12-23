@@ -146,6 +146,7 @@ LANGUAGES = {
     # --- Base Languages ---
     "am": "Amharic",
     "ar": "Arabic",
+    "as": "Assamese",
     "az": "Azerbaijani",
     "be": "Belarusian",
     "bg": "Bulgarian",
@@ -311,6 +312,8 @@ LANGUAGES = {
     "en_ZA": "English (South Africa)",
     "en_ZM": "English (Zambia)",
     "en_ZW": "English (Zimbabwe)",
+    # --- Spanish Locales ---
+    "es_US": "Spanish (United States)",
     # --- Persian / Pashto Locales ---
     "fa_AF": "Persian (Afghanistan)",
     "fa_IR": "Persian (Iran)",
