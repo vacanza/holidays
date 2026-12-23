@@ -68,7 +68,7 @@ msgstr "%s (تقديري)"
 
 #. %s (from 1pm).
 #, c-format
-msgid "%s (saat 13.00'ten itibaren)"
+msgid "%s (saat 13.00'ten)"
 msgstr "%s (ابتداءً من الساعة 13:00)"
 
 #. Eve.
