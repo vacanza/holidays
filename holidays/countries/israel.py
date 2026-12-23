@@ -181,8 +181,11 @@ class IsraelStaticHolidays:
         * [Knesset Elections Law, 1955, section 8](https://fs.knesset.gov.il/2/law/2_lsr_311000.pdf)
         * [Basic Law: The Knesset, 1958, section 10](https://main.knesset.gov.il/EN/activity/Documents/BasicLawsPDF/BasicLawTheKnesset.pdf)
         * [2001 Prime Minister election](https://www.jewishvirtuallibrary.org/the-2001-elections)
-        * [2026 election](https://www.malam-payroll.com/en/יום-שבתון-ביום-הבחירות-לכנסת-ה-26/)
-        * <https://en.wikipedia.org/wiki/Elections_in_Israel>
+        * [Election dates, 1949-2022](https://www.gov.il/en/pages/election-committee-history)
+        * [2026 election](https://fs.knesset.gov.il/globaldocs/MMM/5f2a04f4-df63-f111-a13e-005056aa7c52/2_5f2a04f4-df63-f111-a13e-005056aa7c52_11_21813.pdf)
+
+    The Central Elections Committee list has two typos in its Gregorian dates. The Hebrew dates
+    next to them, 11 Shevat 5773 and 4 Nisan 5779, are January 22, 2013 and April 9, 2019.
     """
 
     # Election Day.
