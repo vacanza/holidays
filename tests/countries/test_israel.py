@@ -516,9 +516,46 @@ class TestIsrael(CommonCountryTests, TestCase):
         self.assertOptionalNonObservedHolidayName(name, dts, non_obs_dts)
         self.assertNoOptionalNonObservedHoliday(obs_dts)
 
+    def test_election_day(self):
+        name = "יום הבחירות"
+        dts = (
+            "1951-07-30",
+            "1955-07-26",
+            "1959-11-03",
+            "1961-08-15",
+            "1965-11-02",
+            "1969-10-28",
+            "1973-12-31",
+            "1977-05-17",
+            "1981-06-30",
+            "1984-07-23",
+            "1988-11-01",
+            "1992-06-23",
+            "1996-05-29",
+            "1999-05-17",
+            "2001-02-06",
+            "2003-01-28",
+            "2006-03-28",
+            "2009-02-10",
+            "2013-01-22",
+            "2015-03-17",
+            "2019-04-09",
+            "2019-09-17",
+            "2020-03-02",
+            "2021-03-23",
+            "2022-11-01",
+            "2026-10-27",
+        )
+        years = {int(dt[:4]) for dt in dts}
+        self.assertHolidayName(name, dts)
+        self.assertHolidayNameCount(name, 2, 2019)
+        self.assertHolidayNameCount(name, 1, years - {2019})
+        self.assertNoHolidayName(name, set(self.full_range) - years)
+
     def test_2021(self):
         self.assertHolidaysInYear(
             2021,
+            ("2021-03-23", "יום הבחירות"),
             ("2021-03-28", "פסח"),
             ("2021-04-03", "שביעי של פסח"),
             ("2021-04-15", "יום העצמאות (נצפה)"),
@@ -542,6 +579,7 @@ class TestIsrael(CommonCountryTests, TestCase):
             ("2022-10-05", "יום כיפור"),
             ("2022-10-10", "סוכות"),
             ("2022-10-17", "שמחת תורה/שמיני עצרת"),
+            ("2022-11-01", "יום הבחירות"),
         )
 
     def test_2023(self):
@@ -700,6 +738,7 @@ class TestIsrael(CommonCountryTests, TestCase):
         self.assertLocalizedHolidays(
             ("2021-02-25", "תענית אסתר"),
             ("2021-02-26", "פורים"),
+            ("2021-03-23", "יום הבחירות"),
             ("2021-03-28", "פסח"),
             ("2021-03-29", "חול המועד פסח"),
             ("2021-03-30", "חול המועד פסח"),
@@ -739,6 +778,7 @@ class TestIsrael(CommonCountryTests, TestCase):
             "ar",
             ("2021-02-25", "صوم إستير"),
             ("2021-02-26", "بوريم"),
+            ("2021-03-23", "يوم الانتخابات"),
             ("2021-03-28", "عيد الفصح اليهودي"),
             ("2021-03-29", "عطلة عيد الفصح"),
             ("2021-03-30", "عطلة عيد الفصح"),
@@ -778,6 +818,7 @@ class TestIsrael(CommonCountryTests, TestCase):
             "en_US",
             ("2021-02-25", "Ta'anit Ester"),
             ("2021-02-26", "Purim"),
+            ("2021-03-23", "Election Day"),
             ("2021-03-28", "Pesach"),
             ("2021-03-29", "Pesach holiday"),
             ("2021-03-30", "Pesach holiday"),
@@ -817,6 +858,7 @@ class TestIsrael(CommonCountryTests, TestCase):
             "th",
             ("2021-02-25", "วันทาอานิต เอสเธอร์"),
             ("2021-02-26", "เทศกาลปูริม"),
+            ("2021-03-23", "วันเลือกตั้ง"),
             ("2021-03-28", "วันเพสสะห์"),
             ("2021-03-29", "เทศกาลเพสสะห์"),
             ("2021-03-30", "เทศกาลเพสสะห์"),
@@ -856,6 +898,7 @@ class TestIsrael(CommonCountryTests, TestCase):
             "uk",
             ("2021-02-25", "Тааніт-Естер"),
             ("2021-02-26", "Пурім"),
+            ("2021-03-23", "День виборів"),
             ("2021-03-28", "Песах"),
             ("2021-03-29", "Свято Песах"),
             ("2021-03-30", "Свято Песах"),

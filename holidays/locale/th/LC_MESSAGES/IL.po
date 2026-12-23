@@ -14,11 +14,11 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.103\n"
+"Project-Id-Version: Holidays 0.112\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2025-02-01 20:46+0700\n"
-"PO-Revision-Date: 2026-08-07 17:07+0600\n"
-"Last-Translator: PPsyrius <ppsyrius@ppsyrius.dev>\n"
+"PO-Revision-Date: 2026-12-23 11:10+0900\n"
+"Last-Translator: seunghyeon <208892671+seunghyeon1004@users.noreply.github.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: th\n"
 "MIME-Version: 1.0\n"
@@ -104,3 +104,7 @@ msgstr "วันทาอานิต เอสเธอร์"
 #. Lag Ba'omer (Lag BaOmer).
 msgid "ל״ג בעומר"
 msgstr "วันแล็ก บาโอเมอร์"
+
+#. Election Day.
+msgid "יום הבחירות"
+msgstr "วันเลือกตั้ง"
