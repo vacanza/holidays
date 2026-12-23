@@ -14,11 +14,11 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.107\n"
+"Project-Id-Version: Holidays 0.112\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2025-03-29 00:09+0500\n"
-"PO-Revision-Date: 2026-10-17 09:58+0500\n"
-"Last-Translator: Syed Ahmer Shah <syedahmershahofficial@gmail.com>\n"
+"PO-Revision-Date: 2026-12-23 13:40+0500\n"
+"Last-Translator: Abdul Ahad Ali Khan <144377818+abdulahadalikhan12@users.noreply.github.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: ur_PK\n"
 "MIME-Version: 1.0\n"
@@ -76,6 +76,14 @@ msgstr "عید میلاد النبی"
 #. Ashura.
 msgid "Ashura"
 msgstr "عاشورہ"
+
+#. Bank Holiday.
+msgid "Bank Holiday"
+msgstr "بینک تعطیل"
+
+#. Bank Holiday for Zakat Deduction.
+msgid "Bank Holiday for Zakat Deduction"
+msgstr "زکوٰۃ کی کٹوتی کے لیے بینک تعطیل"
 
 #. General Election Day.
 msgid "General Election Day"

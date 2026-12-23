@@ -1351,7 +1351,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>PK</td>
 <td></td>
 <td><strong>en_PK</strong>, en_US, ur_PK</td>
-<td></td>
+<td>BANK</td>
 </tr>
 <tr>
 <td>Palau</td>
