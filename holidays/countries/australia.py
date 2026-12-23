@@ -101,8 +101,8 @@ class Australia(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, S
             * [WA Bank Holidays Amendment Act 1921](https://web.archive.org/web/20241103185610/https://www.legislation.wa.gov.au/legislation/prod/filestore.nsf/FileURL/mrdoc_13231.pdf/$FILE/Bank%20Holidays%20Amendment%20Act%201921%20-%20%5B00-00-00%5D.pdf)
             * [WA Bank Holidays Act Amendment Act 1948](https://web.archive.org/web/20241104061936/https://www.legislation.wa.gov.au/legislation/prod/filestore.nsf/FileURL/mrdoc_11806.pdf/$FILE/Bank%20Holidays%20Act%20Amendment%20Act%201948%20-%20%5B00-00-00%5D.pdf)
             * [WA Public and Bank Holidays Act 1972](https://web.archive.org/web/20241106220940/https://www.legislation.wa.gov.au/legislation/statutes.nsf/law_a639.html)
-            * [WA Public and Bank Holidays Amendment Act 2026](https://www.legislation.wa.gov.au/legislation/prod/filestore.nsf/FileURL/mrdoc_49945.pdf/$FILE/Public%20and%20Bank%20Holidays%20Amendment%20Act%202026%20-%20%5B00-00-00%5D.pdf)
-            * [WA Electoral Act 1907, s 71(5)(a)](https://www.legislation.wa.gov.au/legislation/prod/filestore.nsf/FileURL/mrdoc_29498.pdf/$FILE/Electoral%20Act%201907%20-%20%5B17-a0-06%5D.pdf)
+            * [WA Public and Bank Holidays Amendment Act 2026](https://web.archive.org/web/20261222091325/https://www.legislation.wa.gov.au/legislation/prod/filestore.nsf/FileURL/mrdoc_49945.pdf/$FILE/Public%20and%20Bank%20Holidays%20Amendment%20Act%202026%20-%20%5B00-00-00%5D.pdf)
+            * [WA Electoral Act 1907, s 71(5)(a)](https://web.archive.org/web/20261222091330/https://www.legislation.wa.gov.au/legislation/prod/filestore.nsf/FileURL/mrdoc_29498.pdf/$FILE/Electoral%20Act%201907%20-%20%5B17-a0-06%5D.pdf)
             * [WA 2019-2023](https://web.archive.org/web/20240805123535/https://www.commerce.wa.gov.au/labour-relations/previous-years-public-holiday-dates)
             * [WA 2026-2029](https://web.archive.org/web/20261216164928/https://www.wa.gov.au/service/employment/workplace-arrangements/public-holidays-western-australia)
 
