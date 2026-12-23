@@ -36,7 +36,7 @@ class SolomonIslands(
         * [2024](https://web.archive.org/web/20240727124555/https://solomons.gov.sb/wp-content/uploads/2024/02/Gaz-No.-15-Monday-12th-FEBRUARY-2024.pdf)
         * [2025](https://web.archive.org/web/20250615054517/https://solomons.gov.sb/wp-content/uploads/2024/11/Gaz-No.-178-Monday-25th-November-2024.pdf)
         * [2026](https://web.archive.org/web/20260430042841/https://solomons.gov.sb/wp-content/uploads/2025/11/Gaz-No.-157-Wednesday-5th-November-2025.pdf)
-        * [Malaita Province Day 2026](https://solomons.gov.sb/wp-content/uploads/2026/08/Gaz-No.-114-Monday-10th-August-2026.pdf)
+        * [Malaita Province Day 2026](https://web.archive.org/web/20261223182330/https://solomons.gov.sb/wp-content/uploads/2026/08/Gaz-No.-114-Monday-10th-August-2026.pdf)
 
     About the day appointed for the celebration of the Anniversary of the Birthday of the
     Sovereign:
@@ -53,7 +53,7 @@ class SolomonIslands(
           the 3rd saturday of June (June 15) and the preceding Friday was observed as a
           public holiday.
         * [King's Birthday 2025](https://web.archive.org/web/20250615054519/https://solomons.gov.sb/wp-content/uploads/2025/04/Gaz-No.-33-Wednesday-9th-April-2025.pdf)
-        * [King's Birthday 2026](https://solomons.gov.sb/wp-content/uploads/2026/06/Kings-Birthday-Prgram-2026-Booklet-Final.pdf)
+        * [King's Birthday 2026](https://web.archive.org/web/20261223182653/https://solomons.gov.sb/wp-content/uploads/2026/06/Kings-Birthday-Prgram-2026-Booklet-Final.pdf)
 
     Province Days are not listed in the Public Holidays Act but are consistently announced
     in the official gazette each year.
@@ -178,7 +178,6 @@ class SolomonIslands(
     def _populate_subdiv_ml_public_holidays(self):
         # Malaita Province Day.
         name = tr("Malaita Province Day")
-        # Moved to NOV 18 in 2026 by Gazette No. 114 of August 10, 2026.
         if self._year == 2026:
             self._add_holiday_nov_18(name)
         else:

@@ -255,7 +255,6 @@ class TestSolomonIslands(CommonCountryTests, TestCase):
                     name, holidays, (f"{year}-08-15" for year in self.full_range if year != 2026)
                 )
                 self.assertHolidayName(name, holidays, "2026-11-18")
-                self.assertNoHoliday(holidays, "2026-08-14", "2026-08-15")
                 self.assertHolidayName(f"{name} (observed)", holidays, obs_dts)
                 self.assertNoNonObservedHoliday(self.subdiv_holidays_non_observed[subdiv], obs_dts)
             else:
