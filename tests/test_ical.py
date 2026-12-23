@@ -523,6 +523,48 @@ class TestIcalExporter(TestCase):
         self.assertEqual(reverse.entity_name, "US, XTSE, XNYS")
         self.assertEqual(self._get_uids(forward.generate()), self._get_uids(reverse.generate()))
 
+    def test_mixed_uid_with_reordered_subdivisions(self):
+        us = country_holidays("US", years=2024, subdiv="CA", language="en_US")
+        it = country_holidays("IT", years=2024, subdiv="ME", language="en_US")
+        nyse = financial_holidays("XNYS", years=2024, language="en_US")
+
+        mixed = us + nyse
+        forward = ICalExporter(mixed + it)
+        reverse = ICalExporter(it + mixed)
+        self.assertEqual(forward.calendar_name, "US, IT, XNYS (CA, ME) Public Holidays [en-US]")
+        self.assertEqual(reverse.calendar_name, "IT, US, XNYS (ME, CA) Public Holidays [en-US]")
+        self.assertEqual(self._get_uids(forward.generate()), self._get_uids(reverse.generate()))
+
+    def test_mixed_uid_depends_on_subdivision_owner(self):
+        us_ca = country_holidays("US", years=2024, subdiv="CA", language="en_US")
+        us_me = country_holidays("US", years=2024, subdiv="ME", language="en_US")
+        it_ca = country_holidays("IT", years=2024, subdiv="CA", language="en_US")
+        it_me = country_holidays("IT", years=2024, subdiv="ME", language="en_US")
+        nyse = financial_holidays("XNYS", years=2024, language="en_US")
+
+        first = self._get_uids(ICalExporter(us_ca + it_me + nyse).generate())
+        second = self._get_uids(ICalExporter(it_ca + us_me + nyse).generate())
+        self.assertTrue(set(first).isdisjoint(second))
+
+    def test_stable_uid_generation_for_same_kind_sums(self):
+        us = country_holidays("US", years=2024, subdiv="CA", language="en_US")
+        it = country_holidays("IT", years=2024, subdiv="ME", language="en_US")
+        nyse = financial_holidays("XNYS", years=2024, language="en_US")
+        tsx = financial_holidays("XTSE", years=2024, language="en_US")
+
+        # Preserve the existing UID format and operand order for non-mixed sums.
+        for holidays, expected_uid in (
+            (us + it, "809f832b-f7f4-52eb-8e6c-fb74555ffc39"),
+            (it + us, "b172dae1-b55e-5fde-9992-4c974413751f"),
+            (nyse + tsx, "862a87cf-fe10-5da4-b9b1-07a6d18e1640"),
+            (tsx + nyse, "5bd2dae0-dacd-5849-b113-c68f359b58a2"),
+        ):
+            with self.subTest(holidays=holidays):
+                self.assertEqual(
+                    self._get_uids(ICalExporter(holidays).generate())[0],
+                    f"UID:{expected_uid}@{UID_DOMAIN}",
+                )
+
     def test_multiple_countries_and_markets(self):
         countries = self.us_holidays + country_holidays("CA", years=2024)
         markets = financial_holidays("XNYS", years=2024) + financial_holidays("XTSE", years=2024)

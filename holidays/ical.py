@@ -12,6 +12,7 @@
 
 from __future__ import annotations
 
+import json
 import re
 import uuid
 from datetime import UTC, date, datetime
@@ -20,6 +21,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 from holidays.calendars.gregorian import _timedelta
+from holidays.holiday_base import HolidaySum
 from holidays.version import __version__
 
 if TYPE_CHECKING:
@@ -185,14 +187,28 @@ class ICalExporter:
     @cached_property
     def _uid_prefix(self) -> str:
         """Entity-specific part of the event UID key."""
-        codes = self._entity_codes
-        # Preserve the original code order for country-only and market-only feeds.
-        if getattr(self.holidays, "country", None) and getattr(self.holidays, "market", None):
-            codes = sorted(codes)
+        entity = ",".join(self._entity_codes)
         subdiv = self.holidays.subdiv
+        if (
+            isinstance(self.holidays, HolidaySum)
+            and self.holidays.country
+            and self.holidays.market
+        ):
+            # HolidaySum combines codes and subdivisions separately; use its original
+            # operands to keep each subdivision associated with its country or market.
+            entities = sorted(
+                (
+                    getattr(operand, "country", None) or "",
+                    getattr(operand, "market", None) or "",
+                    operand.subdiv or "",
+                )
+                for operand in self.holidays.holidays
+            )
+            entity = json.dumps(entities, separators=(",", ":"))
+            subdiv = None
         return "|".join(
             (
-                ",".join(codes),
+                entity,
                 ",".join(subdiv) if isinstance(subdiv, list) else subdiv or "",
                 self.language or "",
                 ",".join(sorted(self.holidays.categories)),
