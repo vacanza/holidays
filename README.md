@@ -209,7 +209,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Andorra</td>
 <td>AD</td>
 <td>Parishes: 02 (Canillo), 03 (Encamp), 04 (La Massana), 05 (Ordino), 06 (Sant Julià de Lòria), 07 (Andorra la Vella), 08 (Escaldes-Engordany)</td>
-<td><strong>ca</strong>, en_US, uk</td>
+<td><strong>ca</strong>, en_US, es, uk</td>
 <td>GOVERNMENT</td>
 </tr>
 <tr>
@@ -1948,6 +1948,13 @@ code when available. The following financial markets are available:
 </thead>
 <tbody>
 <tr>
+<td>Abu Dhabi Securities Exchange</td>
+<td>XADS</td>
+<td>Abu Dhabi Securities Exchange (ADX) holidays</td>
+<td><strong>ar</strong>, en_US, hi, kn, ml, th, ur_PK</td>
+<td></td>
+</tr>
+<tr>
 <td>Australian Securities Exchange</td>
 <td>XASX</td>
 <td>Australian Securities Exchange (ASX) holidays</td>
@@ -1979,7 +1986,7 @@ code when available. The following financial markets are available:
 <td>Bolsas y Mercados Españoles</td>
 <td>XMAD</td>
 <td>Bolsas y Mercados Españoles (BME) holidays</td>
-<td>ca, en_US, <strong>es</strong>, th, uk</td>
+<td>ca, en_US, <strong>es</strong>, fr, th, uk</td>
 <td>HALF_DAY</td>
 </tr>
 <tr>
@@ -2049,14 +2056,14 @@ code when available. The following financial markets are available:
 <td>Federal Reserve</td>
 <td>XFED</td>
 <td>Federal Reserve Banks holidays</td>
-<td><strong>en_US</strong>, hi, th, uk</td>
+<td><strong>en_US</strong>, es_US, hi, th, uk</td>
 <td></td>
 </tr>
 <tr>
 <td>Germany Stock Exchange</td>
 <td>XETR</td>
 <td>Deutsche Börse Cash Market (Frankfurt Stock Exchange and Xetra) holidays</td>
-<td><strong>de</strong>, en_US, kn, th, uk</td>
+<td><strong>de</strong>, en_US, hi, kn, th, uk</td>
 <td></td>
 </tr>
 <tr>
@@ -2077,7 +2084,7 @@ code when available. The following financial markets are available:
 <td>ICE Futures Europe</td>
 <td>IFEU</td>
 <td>A London-based Investment Exchange holidays</td>
-<td><strong>en_GB</strong>, en_US, th, uk, ur_PK</td>
+<td><strong>en_GB</strong>, en_US, hi, th, uk, ur_PK</td>
 <td></td>
 </tr>
 <tr>
@@ -2301,7 +2308,7 @@ code when available. The following financial markets are available:
 <td>Toronto Stock Exchange</td>
 <td>XTSE</td>
 <td>Toronto Stock Exchange (TSX) market holidays</td>
-<td>ar, <strong>en_CA</strong>, en_US, fr, th, uk</td>
+<td>ar, <strong>en_CA</strong>, en_US, fr, hi, th, uk</td>
 <td>HALF_DAY</td>
 </tr>
 <tr>

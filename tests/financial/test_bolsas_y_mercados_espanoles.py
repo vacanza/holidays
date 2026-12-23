@@ -216,6 +216,19 @@ class TestBolsasYMercadosEspanoles(CommonFinancialTests, TestCase):
             ("2024-12-31", "New Year's Eve (markets close at 14:00 CET)"),
         )
 
+    def test_l10n_fr(self):
+        self.assertLocalizedHolidays(
+            "fr",
+            ("2024-01-01", "Jour de l'an"),
+            ("2024-03-29", "Vendredi saint"),
+            ("2024-04-01", "Lundi de Pâques"),
+            ("2024-05-01", "Fête du Travail"),
+            ("2024-12-24", "Veille de Noël (fermeture des marchés à 14h00 HEC)"),
+            ("2024-12-25", "Noël"),
+            ("2024-12-26", "Saint-Étienne"),
+            ("2024-12-31", "Saint-Sylvestre (fermeture des marchés à 14h00 HEC)"),
+        )
+
     def test_l10n_th(self):
         self.assertLocalizedHolidays(
             "th",
