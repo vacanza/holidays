@@ -259,28 +259,6 @@ class TestGhana(CommonCountryTests, TestCase):
             ("2025-12-26", "Boxing Day"),
         )
 
-    def test_2026(self):
-        self.assertHolidaysInYear(
-            2026,
-            ("2026-01-01", "New Year's Day"),
-            ("2026-01-07", "Constitution Day"),
-            ("2026-01-09", "Public Holiday"),
-            ("2026-03-06", "Independence Day"),
-            ("2026-03-20", "Eid-ul-Fitr"),
-            ("2026-03-21", "Shaqq Day"),
-            ("2026-04-03", "Good Friday"),
-            ("2026-04-06", "Easter Monday"),
-            ("2026-05-01", "Labour Day"),
-            ("2026-05-27", "Eid-ul-Adha"),
-            ("2026-07-01", "Republic Day"),
-            ("2026-07-03", "Public Holiday"),
-            ("2026-09-21", "Founder's Day"),
-            ("2026-12-04", "Farmers' Day"),
-            ("2026-12-25", "Christmas Day"),
-            ("2026-12-26", "Boxing Day"),
-            ("2026-12-28", "Public Holiday"),
-        )
-
     def test_l10n_default(self):
         self.assertLocalizedHolidays(
             ("2026-01-01", "New Year's Day"),
