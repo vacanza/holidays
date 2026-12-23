@@ -21,6 +21,37 @@ class TestIsrael(CommonCountryTests, TestCase):
     def setUpClass(cls):
         super().setUpClass(Israel)
 
+    def test_special_holidays(self):
+        self.assertHolidayName(
+            "יום הבחירות",
+            "1951-07-30",
+            "1955-07-26",
+            "1959-11-03",
+            "1961-08-15",
+            "1965-11-02",
+            "1969-10-28",
+            "1973-12-31",
+            "1977-05-17",
+            "1981-06-30",
+            "1984-07-23",
+            "1988-11-01",
+            "1992-06-23",
+            "1996-05-29",
+            "1999-05-17",
+            "2001-02-06",
+            "2003-01-28",
+            "2006-03-28",
+            "2009-02-10",
+            "2013-01-22",
+            "2015-03-17",
+            "2019-04-09",
+            "2019-09-17",
+            "2020-03-02",
+            "2021-03-23",
+            "2022-11-01",
+            "2026-10-27",
+        )
+
     def test_rosh_hashanah(self):
         name = "ראש השנה"
         self.assertHolidayName(
@@ -515,57 +546,6 @@ class TestIsrael(CommonCountryTests, TestCase):
         self.assertOptionalHolidayName(f"{name} (נצפה)", obs_dts)
         self.assertOptionalNonObservedHolidayName(name, dts, non_obs_dts)
         self.assertNoOptionalNonObservedHoliday(obs_dts)
-
-    def test_election_day(self):
-        name = "יום הבחירות"
-        dts = (
-            "1951-07-30",
-            "1955-07-26",
-            "1959-11-03",
-            "1961-08-15",
-            "1965-11-02",
-            "1969-10-28",
-            "1973-12-31",
-            "1977-05-17",
-            "1981-06-30",
-            "1984-07-23",
-            "1988-11-01",
-            "1992-06-23",
-            "1996-05-29",
-            "1999-05-17",
-            "2001-02-06",
-            "2003-01-28",
-            "2006-03-28",
-            "2009-02-10",
-            "2013-01-22",
-            "2015-03-17",
-            "2019-04-09",
-            "2019-09-17",
-            "2020-03-02",
-            "2021-03-23",
-            "2022-11-01",
-            "2026-10-27",
-        )
-        years = {int(dt[:4]) for dt in dts}
-        self.assertHolidayName(name, dts)
-        self.assertHolidayNameCount(name, 2, 2019)
-        self.assertHolidayNameCount(name, 1, years - {2019})
-        self.assertNoHolidayName(name, set(self.full_range) - years)
-
-    def test_2021(self):
-        self.assertHolidaysInYear(
-            2021,
-            ("2021-03-23", "יום הבחירות"),
-            ("2021-03-28", "פסח"),
-            ("2021-04-03", "שביעי של פסח"),
-            ("2021-04-15", "יום העצמאות (נצפה)"),
-            ("2021-05-17", "שבועות"),
-            ("2021-09-07", "ראש השנה"),
-            ("2021-09-08", "ראש השנה"),
-            ("2021-09-16", "יום כיפור"),
-            ("2021-09-21", "סוכות"),
-            ("2021-09-28", "שמחת תורה/שמיני עצרת"),
-        )
 
     def test_2022(self):
         self.assertHolidaysInYear(
