@@ -102,11 +102,7 @@ class TestEgypt(CommonCountryTests, TestCase):
             name,
             (
                 f"{year}-05-01"
-                for year in (
-                    *range(self.start_year, 2024),
-                    2025,
-                    *range(2027, self.end_year),
-                )
+                for year in (*range(self.start_year, 2024), *range(2025, self.end_year))
             ),
         )
 
@@ -187,9 +183,13 @@ class TestEgypt(CommonCountryTests, TestCase):
             "2023-09-28",
             "2024-09-15",
             "2025-09-04",
-            "2026-08-27",
         )
-        self.assertIslamicNoEstimatedHolidayName(name, self.full_range)
+        self.assertNonObservedHolidayName(name, "2026-08-25")
+        self.assertIslamicNoEstimatedNonObservedHolidayName(name, self.full_range)
+
+        obs_dt = "2026-08-27"
+        self.assertHolidayName(f"{name} (يوم تعويضي)", obs_dt)
+        self.assertNoNonObservedHoliday(obs_dt)
 
     def test_eid_al_fitr(self):
         name = "عيد الفطر المبارك"

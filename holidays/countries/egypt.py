@@ -24,6 +24,7 @@ from holidays.helpers import tr
 from holidays.observed_holiday_base import ObservedHolidayBase, ObservedRule
 
 EG_OBSERVED_RULE = ObservedRule({MON: +3, TUE: +2, WED: +1, SUN: +4})
+FRI_TO_NEXT_THU = ObservedRule({FRI: +6})
 
 
 class Egypt(
@@ -41,6 +42,7 @@ class Egypt(
         * [2026 Eid al-Fitr](https://web.archive.org/web/20260331062747/https://sis.gov.eg/en/media-center/news/dar-al-ifta-announces-friday-as-the-first-day-of-eidul-fitr/)
         * [2026 Eid al-Adha](https://web.archive.org/web/20261222205250/https://www.cairo.gov.eg/en/news/2026/may/19-2026/d1c50de4c7d743e9b9bcd7f5971a4e6b)
         * [2026 Islamic New Year](https://web.archive.org/web/20261222205316/https://www.cairo.gov.eg/en/news/2026/june/9_june/de4fb420b9864472ae90cbef4d019f05)
+        * [2026 Labor Day](https://web.archive.org/web/20261222205154/https://www.cairo.gov.eg/en/news/news-eng/2026/fda45a85d7f446c1b4cd55e0f8259f4e)
         * [2026 Prophet's Birthday](https://web.archive.org/web/20261222205223/https://www.cairo.gov.eg/en/news/2026/august/18/de610148a17d4867b142201cdca78d7e)
     """
 
@@ -101,8 +103,11 @@ class Egypt(
         self._add_easter_monday(tr("عيد شم النسيم"))
 
         # Labor Day.
-        if self._year not in {2024, 2026}:
-            self._move_holiday(self._add_labor_day(tr("عيد العمال")))
+        if self._year != 2024:
+            self._move_holiday(
+                self._add_labor_day(tr("عيد العمال")),
+                rule=FRI_TO_NEXT_THU if self._year == 2026 else None,
+            )
 
         if self._year >= 2014:
             # June 30 Revolution Day.
@@ -125,7 +130,9 @@ class Egypt(
             self._move_holiday(dt)
 
         # Prophet's Birthday.
-        self._add_mawlid_day(tr("المولد النبوي الشريف"))
+        for dt in self._add_mawlid_day(tr("المولد النبوي الشريف")):
+            if self._year == 2026:
+                self._move_holiday(dt)
 
         # Eid al-Fitr.
         name = tr("عيد الفطر المبارك")
@@ -188,7 +195,6 @@ class EgyptIslamicHolidays(_CustomIslamicHolidays):
     MAWLID_DATES_CONFIRMED_YEARS = (2020, 2026)
     MAWLID_DATES = {
         2023: (SEP, 28),
-        2026: (AUG, 27),
     }
 
 
@@ -197,7 +203,6 @@ class EgyptStaticHolidays:
 
     References:
         * [2022 Coptic Christmas](https://web.archive.org/web/20240227004025/https://english.ahram.org.eg/NewsContent/1/2/454491/Egypt/Society/Thursday-paid-day-off-at-public-sector-in-Egypt-fo.aspx)
-        * [2026 Labor Day](https://web.archive.org/web/20261222205154/https://www.cairo.gov.eg/en/news/news-eng/2026/fda45a85d7f446c1b4cd55e0f8259f4e)
     """
 
     # Coptic Christmas Day.
@@ -208,9 +213,6 @@ class EgyptStaticHolidays:
 
     # Eid al-Fitr.
     eid_al_fitr = tr("عيد الفطر المبارك")
-
-    # Labor Day.
-    labor_day = tr("عيد العمال")
 
     special_public_holidays = {
         2021: (
@@ -236,6 +238,6 @@ class EgyptStaticHolidays:
             (JUL, 2, tr("عيد ثورة ٣٠ يونيو")),
             (JUL, 3, eid_al_adha),
         ),
-        2024: (MAY, 5, labor_day),
-        2026: (MAY, 7, labor_day),
+        # Labor Day.
+        2024: (MAY, 5, tr("عيد العمال")),
     }
