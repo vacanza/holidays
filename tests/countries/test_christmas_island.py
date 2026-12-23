@@ -88,6 +88,8 @@ class TestChristmasIsland(CommonCountryTests, TestCase):
             "2023-03-20",
             "2024-03-18",
             "2025-03-24",
+            "2026-03-23",
+            "2027-03-22",
         )
         self.assertHolidayName(name, self.full_range)
 
