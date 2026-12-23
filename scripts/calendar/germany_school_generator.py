@@ -464,17 +464,7 @@ def normalize_ranges(
         for subdiv, cells in rows.items():
             for column_key, year_label, cell in cells:
                 holiday_id = HOLIDAY_IDS[column_key]
-                ranges = parse_cell_ranges(cell)
-                # KMK lists August 1 separately, but Bavaria specifies one continuous break.
-                # https://www.gesetze-bayern.de/Content/Document/BayVV_2230_1_1_0_K_13479/true
-                if (
-                    subdiv == "BY"
-                    and year_label == "2025"
-                    and holiday_id == SUMMER_BREAK
-                    and ranges == [(8, 1, 8, 1), (8, 4, 9, 15)]
-                ):
-                    ranges = [(8, 1, 9, 15)]
-                for month_day_range in ranges:
+                for month_day_range in parse_cell_ranges(cell):
                     start_date, end_date = _resolve_years(year_label, month_day_range)
                     for year in range(start_date.year, end_date.year + 1):
                         year_start = date(year, 1, 1)
