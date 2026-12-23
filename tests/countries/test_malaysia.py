@@ -956,6 +956,20 @@ class TestMalaysia(CommonCountryTests, TestCase):
             self.assertEqual(self.subdiv_holidays[subdiv][dt_start:dt_end], common_holidays)
 
     def test_weekend(self):
+        for subdiv in (("02", "03"), ("Kedah", "Kelantan"), ("01", "02")):
+            subdiv_holidays = Malaysia(subdiv=subdiv, years=2024)
+            self.assertTrue(subdiv_holidays.is_weekend("2024-01-05"))
+            self.assertTrue(subdiv_holidays.is_weekend("2024-01-06"))
+            self.assertFalse(subdiv_holidays.is_weekend("2024-01-07"))
+            self.assertFalse(subdiv_holidays.is_working_day("2024-01-05"))
+            self.assertTrue(subdiv_holidays.is_working_day("2024-01-07"))
+
+        mixed_holidays = Malaysia(subdiv=("01", "02"), years=2025)
+        self.assertFalse(mixed_holidays.is_weekend("2025-01-03"))
+        self.assertTrue(mixed_holidays.is_weekend("2025-01-05"))
+        self.assertTrue(mixed_holidays.is_working_day("2025-01-03"))
+        self.assertFalse(mixed_holidays.is_working_day("2025-01-05"))
+
         for dt in (
             "1994-12-31",  # SAT.
             "1995-01-01",  # SUN.
