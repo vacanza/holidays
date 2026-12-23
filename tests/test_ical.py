@@ -514,6 +514,15 @@ class TestIcalExporter(TestCase):
             combined_uids, self._get_uids(ICalExporter(nyse + self.us_holidays).generate())
         )
 
+        # Reversing composite operands changes the display order but not the UIDs.
+        tsx = financial_holidays("XTSE", years=2024, language="en_US")
+        mixed = self.us_holidays + nyse
+        forward = ICalExporter(mixed + tsx)
+        reverse = ICalExporter(tsx + mixed)
+        self.assertEqual(forward.entity_name, "US, XNYS, XTSE")
+        self.assertEqual(reverse.entity_name, "US, XTSE, XNYS")
+        self.assertEqual(self._get_uids(forward.generate()), self._get_uids(reverse.generate()))
+
     def test_multiple_countries_and_markets(self):
         countries = self.us_holidays + country_holidays("CA", years=2024)
         markets = financial_holidays("XNYS", years=2024) + financial_holidays("XTSE", years=2024)

@@ -185,10 +185,14 @@ class ICalExporter:
     @cached_property
     def _uid_prefix(self) -> str:
         """Entity-specific part of the event UID key."""
+        codes = self._entity_codes
+        # Preserve the original code order for country-only and market-only feeds.
+        if getattr(self.holidays, "country", None) and getattr(self.holidays, "market", None):
+            codes = sorted(codes)
         subdiv = self.holidays.subdiv
         return "|".join(
             (
-                ",".join(self._entity_codes),
+                ",".join(codes),
                 ",".join(subdiv) if isinstance(subdiv, list) else subdiv or "",
                 self.language or "",
                 ",".join(sorted(self.holidays.categories)),
