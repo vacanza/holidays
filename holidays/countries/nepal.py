@@ -195,9 +195,9 @@ class Nepal(
 
     def _get_weekend(self, dt: date) -> set[int]:
         # Nepal observed a two-day weekend during a trial in 2022 and again from Apr 6, 2026.
-        # https://kathmandupost.com/national/2022/06/06/government-rolls-back-sunday-holiday-rule
-        # https://kathmandupost.com/national/2026/04/05/government-announces-two-day-weekend-amid-fuel-crisis
-        # https://lmc.gov.np/wp-content/uploads/2026/04/940x380-कार्यालय_समय_परिवर्तन_सम्बन्धि_सूचना_47_12_22_1.pdf
+        # https://web.archive.org/web/20220606142018/https://kathmandupost.com/national/2022/06/06/government-rolls-back-sunday-holiday-rule
+        # https://web.archive.org/web/20261218120731/https://kathmandupost.com/national/2026/04/05/government-announces-two-day-weekend-amid-fuel-crisis
+        # Nepal Gazette, Vol. 75, No. 47, Part 5 (Apr 5, 2026).
         if date(2022, MAY, 15) <= dt < date(2022, JUN, 15) or dt >= date(2026, APR, 6):
             return {SAT, SUN}
         return {SAT}
