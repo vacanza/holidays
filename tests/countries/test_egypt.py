@@ -187,7 +187,7 @@ class TestEgypt(CommonCountryTests, TestCase):
         self.assertNonObservedHolidayName(name, "2026-08-25")
         self.assertIslamicNoEstimatedNonObservedHolidayName(name, self.full_range)
 
-        obs_dt = "2026-08-27"
+        obs_dt = ("2026-08-27",)
         self.assertHolidayName(f"{name} (يوم تعويضي)", obs_dt)
         self.assertNoNonObservedHoliday(obs_dt)
 

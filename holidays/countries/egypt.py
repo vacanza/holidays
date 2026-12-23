@@ -21,10 +21,9 @@ from holidays.groups import (
     StaticHolidays,
 )
 from holidays.helpers import tr
-from holidays.observed_holiday_base import ObservedHolidayBase, ObservedRule
+from holidays.observed_holiday_base import ObservedHolidayBase, ObservedRule, FRI_TO_NEXT_THU
 
 EG_OBSERVED_RULE = ObservedRule({MON: +3, TUE: +2, WED: +1, SUN: +4})
-FRI_TO_NEXT_THU = ObservedRule({FRI: +6})
 
 
 class Egypt(
