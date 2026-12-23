@@ -48,7 +48,7 @@ class Oman(HolidayBase, IslamicHolidays, StaticHolidays):
         * [Decree 15/2025 (National day is moved)](https://web.archive.org/web/20250121132446/https://decree.om/2025/rd20250015/)
         * National Day:
             * [2014](https://web.archive.org/web/20261219173952/https://alwatan.om/details/39193)
-            * [2015](https://web.archive.org/web/20261219174124/https://alroya.om/post/149337/%D8%A5%D8%AC%D8%A7%D8%B2%D8%A9-%D8%A7%D9%84%D8%B9%D9%8A%D8%AF-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D8%A7%D9%84%D9%8045-%D8%A7%D9%84%D9%85%D8%AC%D9%8A%D8%AF-%D9%8A%D9%88%D9%85%D9%8A-2%D9%883-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-%D8%A7%D9%84%D9%85%D9%82%D8%A8%D9%84)
+            * [2015](https://web.archive.org/web/20261219174124/https://alroya.om/post/149337/إجازة-العيد-الوطني-الـ45-المجيد-يومي-2و3-ديسمبر-المقبل)
             * [2016](https://web.archive.org/web/20261219174048/https://alwatan.om/details/152691)
             * [2017](https://web.archive.org/web/20261218144113/https://www.omanobserver.om/ampArticle/68565)
             * [2018](https://web.archive.org/web/20261218144049/https://www.omanobserver.om/ampArticle/43818)
@@ -69,14 +69,14 @@ class Oman(HolidayBase, IslamicHolidays, StaticHolidays):
             * [Isra' and Mi'raj](https://web.archive.org/web/20261219174233/https://www.omaninfo.om/images/library/file/watan-15-05-11.pdf)
             * [Ramadan](https://web.archive.org/web/20261219174427/https://www.omaninfo.om/images/library/file/watan-15-06-18.pdf)
             * [Eid al-Fitr](https://web.archive.org/web/20261219174251/https://www.omaninfo.om/images/library/file/watan-15-07-21.pdf)
-            * [Eid al-Adha](https://web.archive.org/web/20261219155651/https://alroya.om/post/143938/%D8%A5%D8%AC%D8%A7%D8%B2%D8%A9-%D8%B9%D9%8A%D8%AF-%D8%A7%D9%84%D8%A3%D8%B6%D8%AD%D9%89-%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D8%B1%D9%83-%D9%84%D9%84%D9%82%D8%B7%D8%A7%D8%B9%D9%8A%D9%86-%D8%A7%D9%84%D8%B9%D8%A7%D9%85-%D9%88-%D8%A7%D9%84%D8%AE%D8%A7%D8%B5)
-            * [Islamic New Year](https://web.archive.org/web/20261219155726/https://alroya.om/post/145583/%D8%AA%D8%AD%D8%AF%D9%8A%D8%AF-%D8%A5%D8%AC%D8%A7%D8%B2%D8%A9-%D8%B1%D8%A3%D8%B3-%D8%A7%D9%84%D8%B3%D9%86%D8%A9-%D8%A7%D9%84%D9%87%D8%AC%D8%B1%D9%8A%D8%A9-%D9%84%D9%84%D9%82%D8%B7%D8%A7%D8%B9%D9%8A%D9%86-%D8%A7%D9%84%D8%B9%D8%A7%D9%85-%D9%88%D8%A7%D9%84%D8%AE%D8%A7%D8%B5)
+            * [Eid al-Adha](https://web.archive.org/web/20261219155651/https://alroya.om/post/143938/إجازة-عيد-الأضحى-المبارك-للقطاعين-العام-و-الخاص)
+            * [Islamic New Year](https://web.archive.org/web/20261219155726/https://alroya.om/post/145583/تحديد-إجازة-رأس-السنة-الهجرية-للقطاعين-العام-والخاص)
             * [Islamic New Year](https://web.archive.org/web/20261219174306/https://www.omaninfo.om/images/library/file/watan-15-10-15.pdf)
-            * [Prophet's Birthday](https://web.archive.org/web/20261219155758/https://alroya.om/post/151604/%D8%A5%D8%B9%D9%84%D8%A7%D9%86-%D8%A5%D8%AC%D8%A7%D8%B2%D8%A9-%D8%A7%D9%84%D9%85%D9%88%D9%84%D8%AF-%D8%A7%D9%84%D9%86%D8%A8%D9%88%D9%8A-%D8%A7%D9%84%D8%B4%D8%B1%D9%8A%D9%81-%D9%84%D9%84%D9%82%D8%B7%D8%A7%D8%B9%D9%8A%D9%86-%D8%A7%D9%84%D8%B9%D8%A7%D9%85-%D9%88%D8%A7%D9%84%D8%AE%D8%A7%D8%B5)
+            * [Prophet's Birthday](https://web.archive.org/web/20261219155758/https://alroya.om/post/151604/إعلان-إجازة-المولد-النبوي-الشريف-للقطاعين-العام-والخاص)
         * 2016:
-            * [Isra' and Mi'raj](https://web.archive.org/web/20261219155921/https://alroya.om/post/161435/%D8%A5%D8%AC%D8%A7%D8%B2%D8%A9-%D8%A7%D9%84%D8%A5%D8%B3%D8%B1%D8%A7%D8%A1-%D9%88%D8%A7%D9%84%D9%85%D8%B9%D8%B1%D8%A7%D8%AC-5-%D9%85%D8%A7%D9%8A%D9%88-%D8%A7%D9%84%D9%85%D9%82%D8%A8%D9%84)
+            * [Isra' and Mi'raj](https://web.archive.org/web/20261219155921/https://alroya.om/post/161435/إجازة-الإسراء-والمعراج-5-مايو-المقبل)
             * [Eid al-Fitr](https://web.archive.org/web/20261219174321/https://www.omaninfo.om/images/library/file/watan-16-06-28.pdf)
-            * [Renaissance Day](https://web.archive.org/web/20261219155956/https://alroya.om/post/166846/%D8%A5%D8%AC%D8%A7%D8%B2%D8%A9-%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D9%86%D9%87%D8%B6%D8%A9-%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D8%B1%D9%83%D8%A9-%D9%84%D9%84%D9%82%D8%B7%D8%A7%D8%B9%D9%8A%D9%86-%D8%A7%D9%84%D8%AD%D9%83%D9%88%D9%85%D9%8A-%D9%88%D8%A7%D9%84%D8%AE%D8%A7%D8%B5)
+            * [Renaissance Day](https://web.archive.org/web/20261219155956/https://alroya.om/post/166846/إجازة-يوم-النهضة-المباركة-للقطاعين-الحكومي-والخاص)
             * [Islamic New Year](https://web.archive.org/web/20261219174343/https://www.omaninfo.om/images/library/file/watan-16-09-26.pdf)
             * [Islamic New Year](https://web.archive.org/web/20261219175923/https://www.omaninfo.om/images/library/file/watan-16-10-03.pdf)
             * [Prophet's Birthday](https://web.archive.org/web/20261219160140/https://www.omanobserver.om/article/92808/LATEST%20NEWS/oman-declares-holiday-for-prophet-muhammads-birthday)
@@ -167,11 +167,8 @@ class Oman(HolidayBase, IslamicHolidays, StaticHolidays):
                 2014: (JUL, 24),
                 2016: (JUL, 24),
             }
-            self._add_holiday(
-                # Renaissance Day.
-                tr("يوم النهضة"),
-                dates_obs.get(self._year, (JUL, 23)),
-            )
+            # Renaissance Day.
+            self._add_holiday(tr("يوم النهضة"), dates_obs.get(self._year, (JUL, 23)))
 
         if self._year >= 2014:
             # National Day.
@@ -322,8 +319,8 @@ class OmanStaticHolidays:
             * [Eid al-Fitr](https://web.archive.org/web/20250115170503/https://gulfbusiness.com/oman-announces-eid-al-fitr-holidays-public-private-sector/)
             * [Eid al-Adha](https://web.archive.org/web/20261219161137/https://www.omanobserver.om/ampArticle/50451)
         * 2019:
-            * [Isra' and Mi'raj](https://web.archive.org/web/20200716064856/https://www.atheer.om/archives/494727/%D8%B9%D8%A7%D8%AC%D9%84-%D8%AA%D8%AD%D8%AF%D9%8A%D8%AF-%D8%A5%D8%AC%D8%A7%D8%B2%D8%A9-%D8%A7%D9%84%D8%A5%D8%B3%D8%B1%D8%A7%D8%A1-%D9%88%D8%A7%D9%84%D9%85%D8%B9%D8%B1%D8%A7%D8%AC-2/)
-            * [Eid al-Adha](https://web.archive.org/web/20200728160125/https://www.atheer.om/archives/504119/%D8%AA%D8%AD%D8%AF%D9%8A%D8%AF-%D8%A5%D8%AC%D8%A7%D8%B2%D8%A9-%D8%B9%D9%8A%D8%AF-%D8%A7%D9%84%D8%A3%D8%B6%D8%AD%D9%89-%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D8%B1%D9%83-2/)
+            * [Isra' and Mi'raj](https://web.archive.org/web/20200716064856/https://www.atheer.om/archives/494727/عاجل-تحديد-إجازة-الإسراء-والمعراج-2/)
+            * [Eid al-Adha](https://web.archive.org/web/20200728160125/https://www.atheer.om/archives/504119/تحديد-إجازة-عيد-الأضحى-المبارك-2/)
         * 2020:
             * [Official Mourning](https://web.archive.org/web/20261213122352/https://timesofoman.com/article/84029-government-issues-statement-on-official-mourning-in-oman-1)
             * [Eid al-Adha](https://web.archive.org/web/20261213104707/https://timesofoman.com/article/92636-hm-greets-people-on-eid-al-adha-extends-holidays-in-oman)
