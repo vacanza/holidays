@@ -1709,6 +1709,14 @@ class TestThreadSafety(TestCase):
 
         self.assertTrue(is_holiday)
 
+    def test_pop_during_population(self):
+        name = self.run_concurrently(
+            lambda: self.hb.get("2000-01-01"), lambda: self.hb.pop("2000-12-25", None)
+        )
+
+        self.assertEqual(name, "Christmas Day")
+        self.assertNotIn("2000-12-25", self.hb)
+
     def test_populate_during_population(self):
         self.run_concurrently(lambda: self.hb.get("2000-01-01"), lambda: self.hb.get("2001-01-01"))
 
@@ -1722,12 +1730,28 @@ class TestThreadSafety(TestCase):
 
         self.assertYearsPopulated(2000, 2001)
 
+    def test_setdefault_during_population(self):
+        name = self.run_concurrently(
+            lambda: self.hb.get("2000-01-01"),
+            lambda: self.hb.setdefault("2000-12-25", "Custom Holiday"),
+        )
+
+        self.assertEqual(name, "Christmas Day")
+
     def test_slice_during_population(self):
         self.run_concurrently(
             lambda: self.hb["1999-12-31":"2001-01-01"], lambda: self.hb.get("2002-01-01")
         )
 
         self.assertYearsPopulated(1999, 2000, 2001, 2002)
+
+    def test_update_operator_during_population(self):
+        def update():
+            self.hb |= {"2000-12-25": "Custom Holiday"}
+
+        self.run_concurrently(lambda: self.hb.get("2000-01-01"), update)
+
+        self.assertEqual(self.hb["2000-12-25"], "Christmas Day; Custom Holiday")
 
 
 class TestWorkdays(TestCase):
