@@ -73,7 +73,7 @@ msgstr "عيد النصر"
 
 #. Republic Day.
 msgid "Cumhuriyet Bayramı"
-msgstr "عيد الجمهورية"
+msgstr "يوم الجمهورية"
 
 #. Eid al-Fitr.
 msgid "Ramazan Bayramı"
@@ -95,4 +95,4 @@ msgstr "%s (ابتداءً من الساعة 13:00)"
 
 #. Public Holiday.
 msgid "Genel tatil"
-msgstr "عطلة عامة"
+msgstr "عطلة رسمية"
