@@ -60,10 +60,10 @@ def _load_lazily(
     scope["__getattr__"] = load_attribute
 
 
-def _normalize_arguments(convert, value):
+def _normalize_arguments(converter, value):
     """Normalize arguments.
 
-    :param convert:
+    :param converter:
         A callable that converts each item before it is added to the set.
 
     :param value:
@@ -78,14 +78,14 @@ def _normalize_arguments(convert, value):
         return set()
 
     if isinstance(value, str):
-        return {convert(value)}
+        return {converter(value)}
 
     try:
         items = iter(value)
     except TypeError:  # non-iterable
-        return {convert(value)}
+        return {converter(value)}
 
-    return {convert(item) for item in items}
+    return {converter(item) for item in items}
 
 
 def _normalize_tuple(value):

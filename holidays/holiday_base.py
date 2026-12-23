@@ -174,7 +174,8 @@ class HolidayBase(dict[date, str]):
 
         return normalized
 
-    def _normalize_years(self, years: YearArg | None) -> set[int]:
+    @staticmethod
+    def _normalize_years(years: YearArg | None) -> set[int]:
         """Normalize and validate the given years, rejecting booleans.
 
         Args:
@@ -194,12 +195,12 @@ class HolidayBase(dict[date, str]):
                 If a string value is not a valid integer.
         """
 
-        def _to_year(value: Any) -> int:
+        def convert_to_year(value: Any) -> int:
             if isinstance(value, bool):
                 raise TypeError("Cannot use bool as a year.")
             return int(value)
 
-        return _normalize_arguments(_to_year, years)
+        return _normalize_arguments(convert_to_year, years)
 
     def __init__(
         self,
