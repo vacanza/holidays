@@ -186,7 +186,7 @@ class HolidayBase(dict[date, str]):
             NotImplementedError:
                 If the subdivision is not supported by this entity.
         """
-        if subdiv is None:
+        if not subdiv:
             return None
 
         # Handle subdivisions passed as integers.
@@ -305,13 +305,12 @@ class HolidayBase(dict[date, str]):
         categories = self._normalize_categories(categories)
 
         # Subdivision validation.
+        subdiv = self._normalize_subdiv(subdiv or prov or state)
         if prov_state := prov or state:
             warnings.warn(
                 f"Arguments prov and state are deprecated, use subdiv='{prov_state}' instead.",
                 DeprecationWarning,
             )
-
-        subdiv = self._normalize_subdiv(subdiv or prov or state)
 
         # Special holidays validation.
         if (has_substituted_holidays := getattr(self, "has_substituted_holidays", False)) and (
@@ -714,6 +713,7 @@ class HolidayBase(dict[date, str]):
             "years",
         }:
             self.clear()
+            # Reset derived and manual weekend workdays alongside cleared holidays.
             self.weekend_workdays = set(self._base_weekend_workdays)
             for year in tuple(self.years):  # Re-populate holidays for each year.
                 self._populate(year)

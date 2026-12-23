@@ -11,6 +11,7 @@
 #  License: MIT (see LICENSE file)
 
 import pickle
+import warnings
 from datetime import date, datetime, timedelta
 from unittest import TestCase
 from unittest.mock import patch
@@ -445,10 +446,15 @@ class TestReassignment(TestCase):
         self.assertEqual(hb.subdiv, "S1")
         self.assertEqual(hb["2024-08-10"], "Subdiv 1 Custom Holiday")
 
-        # Setting subdiv to None removes subdivision holidays.
+        # Setting subdiv to None or falsy values clears subdivision holidays.
         hb.subdiv = None
         self.assertIsNone(hb.subdiv)
         self.assertNotIn("2024-08-10", hb)
+        hb.subdiv = ""
+        self.assertIsNone(hb.subdiv)
+        hb.subdiv = 0
+        self.assertIsNone(hb.subdiv)
+        self.assertIsNone(CountryStub1(years=2024, subdiv="").subdiv)
 
         # Lazy population for a new year works without AttributeError.
         hb.subdiv = "Subdiv 1"
@@ -480,6 +486,12 @@ class TestDeprecationWarnings(TestCase):
     def test_state_deprecation(self):
         with self.assertWarns(Warning):
             CountryStub1(state="Subdiv 1")
+
+    def test_invalid_prov_raises_without_warning(self):
+        with warnings.catch_warnings(record=True) as caught:
+            warnings.simplefilter("always")
+            self.assertRaises(NotImplementedError, CountryStub1, prov="INVALID")
+        self.assertEqual(caught, [])
 
 
 class TestEqualityInequality(TestCase):
