@@ -500,6 +500,25 @@ class TestIcalExporter(TestCase):
         hol[date(2024, 1, 2)] = "AAA"
         self.assertNotEqual(aaa_uid, self._get_uids(ICalExporter(hol).generate())[0])
 
+    def test_mixed_country_and_market(self):
+        nyse = financial_holidays("NYSE", years=2024)
+        us_uids = set(self._get_uids(self.us_exporter.generate()))
+        combined = ICalExporter(self.us_holidays + nyse).generate()
+        combined_uids = self._get_uids(combined)
+
+        # Even shared holidays must be distinct from the country-only calendar.
+        self.assertTrue(combined_uids)
+        self.assertTrue(us_uids.isdisjoint(combined_uids))
+        self.assertIn("X-WR-CALNAME:US\\, XNYS Public Holidays [en-US]\r\n", combined)
+        self.assertEqual(
+            combined_uids, self._get_uids(ICalExporter(nyse + self.us_holidays).generate())
+        )
+
+    def test_multiple_countries_and_markets(self):
+        countries = self.us_holidays + country_holidays("CA", years=2024)
+        markets = financial_holidays("XNYS", years=2024) + financial_holidays("XTSE", years=2024)
+        self.assertEqual(ICalExporter(countries + markets).entity_name, "US, CA, XNYS, XTSE")
+
     def test_calendar_name(self):
         def calendar_name(holidays):
             return ICalExporter(holidays).calendar_name

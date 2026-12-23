@@ -130,6 +130,15 @@ class ICalExporter:
         return language
 
     @cached_property
+    def _entity_codes(self) -> list[str]:
+        """Collect both kinds of codes when a HolidaySum mixes countries and markets."""
+        codes = []
+        for attr in ("country", "market"):
+            if value := getattr(self.holidays, attr, None):
+                codes.extend(value if isinstance(value, list) else [value])
+        return codes
+
+    @cached_property
     def entity_name(self) -> str:
         """Human-readable name of the exported entity.
 
@@ -146,8 +155,7 @@ class ICalExporter:
                 # Drop ISO 3166-style articles, e.g. "United States of America (the)".
                 return match.group(1).removesuffix(" (the)")
 
-        codes = self.holidays._entity_code
-        return ", ".join(codes) if isinstance(codes, list) else codes or ""
+        return ", ".join(self._entity_codes)
 
     @cached_property
     def calendar_name(self) -> str:
@@ -177,11 +185,10 @@ class ICalExporter:
     @cached_property
     def _uid_prefix(self) -> str:
         """Entity-specific part of the event UID key."""
-        codes = self.holidays._entity_code
         subdiv = self.holidays.subdiv
         return "|".join(
             (
-                ",".join(codes) if isinstance(codes, list) else codes or "",
+                ",".join(self._entity_codes),
                 ",".join(subdiv) if isinstance(subdiv, list) else subdiv or "",
                 self.language or "",
                 ",".join(sorted(self.holidays.categories)),
