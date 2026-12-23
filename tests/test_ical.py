@@ -500,6 +500,20 @@ class TestIcalExporter(TestCase):
         hol[date(2024, 1, 2)] = "AAA"
         self.assertNotEqual(aaa_uid, self._get_uids(ICalExporter(hol).generate())[0])
 
+    def test_custom_country_and_market(self):
+        class CustomHolidays(HolidayBase):
+            country = "XX"
+            market = "XXXX"
+
+        holidays = CustomHolidays()
+        holidays[date(2024, 1, 1)] = "Custom holiday"
+        exporter = ICalExporter(holidays)
+        self.assertEqual(exporter.calendar_name, "XX Public Holidays")
+        self.assertEqual(
+            self._get_uids(exporter.generate()),
+            [f"UID:3a30a685-ae69-58ad-9563-101077abae38@{UID_DOMAIN}"],
+        )
+
     def test_mixed_country_and_market(self):
         nyse = financial_holidays("NYSE", years=2024)
         us_uids = set(self._get_uids(self.us_exporter.generate()))
