@@ -61,6 +61,48 @@ msgstr "عيد الأضحى"
 msgid "Kurban Bayramı Arifesi"
 msgstr "عشية عيد الأضحى"
 
+#. %s (estimated).
+#, c-format
+msgid "%s (tahmini)"
+msgstr "%s (تقديري)"
+
+#. %s (from 1pm).
+#, c-format
+msgid "%s (saat 13.00'ten itibaren)"
+msgstr "%s (ابتداءً من الساعة 13:00)"
+
+#. Eve.
+msgid "Arefe"
+msgstr "عشية العيد"
+
+#. Spring Day.
+msgid "Bahar Bayramı"
+msgstr "عيد الربيع"
+
+#. Public Holiday.
+msgid "Genel tatil"
+msgstr "عطلة رسمية"
+
+#. Youth and Sports Day.
+msgid "Gençlik ve Spor Bayramı"
+msgstr "عيد الشباب والرياضة"
+
+#. Freedom and Constitution Day.
+msgid "Hürriyet ve Anayasa Bayramı"
+msgstr "عيد الحرية والدستور"
+
+#. National Sovereignty Day.
+msgid "Ulusal Egemenlik Bayramı"
+msgstr "عيد السيادة الوطنية"
+
+#. Victory Day.
+msgid "Zafer Bayramı"
+msgstr "عيد النصر"
+
+#. Revolution Day.
+msgid "İhtilal Bayramı"
+msgstr "عيد الثورة"
+
 #. Eid al-Fitr.
 msgid "Ramazan Bayramı"
 msgstr "عيد الفطر"
