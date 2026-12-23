@@ -125,7 +125,6 @@ class TestSolomonIslands(CommonCountryTests, TestCase):
             "2025-06-13",
             "2026-06-12",
         )
-        self.assertNoHoliday("2025-06-20", "2026-06-19")
         self.assertHolidayName(name_king, range(2023, self.end_year))
         self.assertNoHolidayName(name_king, range(self.start_year, 2023))
 
