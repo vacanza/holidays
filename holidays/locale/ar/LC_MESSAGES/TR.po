@@ -1,13 +1,25 @@
+#  holidays
+#  --------
+#  A fast, efficient Python library for generating country, province and state
+#  specific sets of holidays on the fly. It aims to make determining whether a
+#  specific date is a holiday as fast and flexible as possible.
+#
+#  Authors: Vacanza Team and individual contributors (see CONTRIBUTORS file)
+#           dr-prodigy <dr.prodigy.github@gmail.com> (c) 2017-2023
+#           ryanss <ryanssdev@icloud.com> (c) 2014-2017
+#  Website: https://github.com/vacanza/holidays
+#  License: MIT (see LICENSE file)
+
 # Turkey holidays localization for the Arabic language.
 # Copyright (C) 2026 vacanza
 # This file is distributed under the same license as the vacanza package.
 msgid ""
 msgstr ""
-"Project-Id-Version: vacanza 0.0.1\n"
+"Project-Id-Version: holidays 0.111\n"
 "Report-Msgid-Bugs-To: https://github.com/vacanza/holidays/issues\n"
-"POT-Creation-Date: 2026-12-23 00:00+0200\n"
-"PO-Revision-Date: 2026-12-23 00:00+0200\n"
-"Last-Translator: Shenouda <philo626>\n"
+"POT-Creation-Date: 2026-12-23 18:30+0200\n"
+"PO-Revision-Date: 2026-12-23 18:30+0200\n"
+"Last-Translator: Shenouda <philo626@users.noreply.github.com>\n"
 "Language-Team: Arabic <https://github.com/vacanza/holidays>\n"
 "Language: ar\n"
 "MIME-Version: 1.0\n"
@@ -16,34 +28,25 @@ msgstr ""
 "Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
 "X-Source-Language: tr\n"
 
-#. %s (observed).
-#, c-format
-msgid "%s (gözlenen)"
-msgstr "%s (يوم تعويضي)"
+#. %s (estimated).
+msgid "%s (tahmini)"
+msgstr "%s (تقديري)"
 
-#. July 15 Democracy and National Unity Day.
-msgid "15 Temmuz Demokrasi ve Millî Birlik Günü"
-msgstr "يوم الديمقراطية والوحدة الوطنية (15 يوليو)"
-
-#. National Sovereignty and Children's Day.
-msgid "23 Nisan Ulusal Egemenlik ve Çocuk Bayramı"
-msgstr "عيد السيادة الوطنية والطفولة (23 أبريل)"
-
-#. Victory Day.
-msgid "30 Ağustos Zafer Bayramı"
-msgstr "عيد النصر (30 أغسطس)"
+#. %s (from 1 p.m. onwards).
+msgid "%s saat 13.00'ten itibaren"
+msgstr "%s (ابتداءً من الساعة 13:00)"
 
 #. Commemoration of Atatürk, Youth and Sports Day.
 msgid "Atatürk'ü Anma, Gençlik ve Spor Bayramı"
 msgstr "عيد إحياء ذكرى أتاتورك والشباب والرياضة"
 
+#. Spring Festival.
+msgid "Bahar Bayramı"
+msgstr "عيد الربيع"
+
 #. Republic Day.
 msgid "Cumhuriyet Bayramı"
 msgstr "عيد الجمهورية"
-
-#. Republic Day Eve.
-msgid "Cumhuriyet Bayramı Arifesi"
-msgstr "عشية عيد الجمهورية"
 
 #. Democracy and National Unity Day.
 msgid "Demokrasi ve Millî Birlik Günü"
@@ -53,35 +56,9 @@ msgstr "يوم الديمقراطية والوحدة الوطنية"
 msgid "Emek ve Dayanışma Günü"
 msgstr "عيد العمال والتضامن"
 
-#. Eid al-Adha.
-msgid "Kurban Bayramı"
-msgstr "عيد الأضحى"
-
-#. Eid al-Adha Eve.
-msgid "Kurban Bayramı Arifesi"
-msgstr "عشية عيد الأضحى"
-
-#. %s (estimated).
-#, c-format
-msgid "%s (tahmini)"
-msgstr "%s (تقديري)"
-
-#. %s (from 1pm).
-#, c-format
-msgid "%s (saat 13.00'ten)"
-msgstr "%s (ابتداءً من الساعة 13:00)"
-
-#. Eve.
-msgid "Arefe"
-msgstr "عشية العيد"
-
-#. Spring Day.
-msgid "Bahar Bayramı"
-msgstr "عيد الربيع"
-
-#. Public Holiday.
-msgid "Genel tatil"
-msgstr "عطلة رسمية"
+#. General Holiday.
+msgid "Genel Tatil"
+msgstr "عطلة عامة"
 
 #. Youth and Sports Day.
 msgid "Gençlik ve Spor Bayramı"
@@ -91,6 +68,10 @@ msgstr "عيد الشباب والرياضة"
 msgid "Hürriyet ve Anayasa Bayramı"
 msgstr "عيد الحرية والدستور"
 
+#. Eid al-Adha.
+msgid "Kurban Bayramı"
+msgstr "عيد الأضحى"
+
 #. National Sovereignty Day.
 msgid "Ulusal Egemenlik Bayramı"
 msgstr "عيد السيادة الوطنية"
@@ -99,17 +80,9 @@ msgstr "عيد السيادة الوطنية"
 msgid "Zafer Bayramı"
 msgstr "عيد النصر"
 
-#. Revolution Day.
-msgid "İhtilal Bayramı"
-msgstr "عيد الثورة"
-
-#. Eid al-Fitr.
+#. Ramadan Feast.
 msgid "Ramazan Bayramı"
 msgstr "عيد الفطر"
-
-#. Eid al-Fitr Eve.
-msgid "Ramazan Bayramı Arifesi"
-msgstr "عشية عيد الفطر"
 
 #. National Sovereignty and Children's Day.
 msgid "Ulusal Egemenlik ve Çocuk Bayramı"
@@ -118,3 +91,7 @@ msgstr "عيد السيادة الوطنية والطفولة"
 #. New Year's Day.
 msgid "Yılbaşı"
 msgstr "رأس السنة الميلادية"
+
+#. %s (afternoon).
+msgid "%s (öğleden sonra)"
+msgstr "%s (بعد الظهر)"
