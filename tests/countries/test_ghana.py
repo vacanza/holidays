@@ -52,6 +52,7 @@ class TestGhana(CommonCountryTests, TestCase):
             "2025-09-22",
             "2026-01-09",
             "2026-07-03",
+            "2026-12-28",
         )
 
     def test_new_year_day(self):
@@ -277,6 +278,7 @@ class TestGhana(CommonCountryTests, TestCase):
             ("2026-12-04", "Farmers' Day"),
             ("2026-12-25", "Christmas Day"),
             ("2026-12-26", "Boxing Day"),
+            ("2026-12-28", "Public Holiday"),
         )
 
     def test_l10n_default(self):
@@ -297,6 +299,7 @@ class TestGhana(CommonCountryTests, TestCase):
             ("2026-12-04", "Farmers' Day"),
             ("2026-12-25", "Christmas Day"),
             ("2026-12-26", "Boxing Day"),
+            ("2026-12-28", "Public Holiday"),
         )
 
     def test_l10n_en_us(self):
@@ -318,6 +321,7 @@ class TestGhana(CommonCountryTests, TestCase):
             ("2026-12-04", "Farmers' Day"),
             ("2026-12-25", "Christmas Day"),
             ("2026-12-26", "Boxing Day"),
+            ("2026-12-28", "Public Holiday"),
         )
 
     def test_l10n_ur_pk(self):
@@ -339,4 +343,5 @@ class TestGhana(CommonCountryTests, TestCase):
             ("2026-12-04", "یوم کسان"),
             ("2026-12-25", "کرسمس کا دن"),
             ("2026-12-26", "باکسنگ ڈے"),
+            ("2026-12-28", "سرکاری تعطیل"),
         )
