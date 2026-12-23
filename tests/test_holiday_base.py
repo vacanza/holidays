@@ -13,7 +13,7 @@
 import pickle
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta
-from threading import Event
+from threading import Event, RLock
 from unittest import TestCase
 from unittest.mock import patch
 
@@ -1664,8 +1664,24 @@ class TestThreadSafety(TestCase):
                 self.resume.wait()
             self._add_holiday_dec_25("Christmas Day")
 
+    class LockStub:
+        """Reentrant lock that reports when a thread has to wait for it."""
+
+        def __init__(self):
+            self.contended = Event()
+            self.lock = RLock()
+
+        def __enter__(self):
+            if not self.lock.acquire(blocking=False):
+                self.contended.set()
+                self.lock.acquire()
+
+        def __exit__(self, *args):
+            self.lock.release()
+
     def setUp(self):
         self.hb = self.BlockingEntityStub()
+        self.lock = self.hb._populate_lock = self.LockStub()
 
     def run_concurrently(self, populate, target):
         self.hb.blocking_year = 2000
@@ -1674,8 +1690,8 @@ class TestThreadSafety(TestCase):
             try:
                 self.assertTrue(self.hb.paused.wait(timeout=10))
                 waiting = executor.submit(target)
-                with self.assertRaises(TimeoutError):
-                    waiting.result(timeout=0.1)
+                self.assertTrue(self.lock.contended.wait(timeout=10))
+                self.assertFalse(waiting.done())
             finally:
                 self.hb.resume.set()
             populating.result()
