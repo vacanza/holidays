@@ -198,15 +198,26 @@ class TestBrazil(CommonCountryTests, TestCase):
             "2023-06-08",
             "2024-05-30",
             "2025-06-19",
+            "2026-06-04",
         )
         self.assertOptionalHolidayName(name, dts)
         self.assertOptionalHolidayName(name, self.full_range)
 
         # PUBLIC.
+        subdiv_start_years = {
+            "MA": 2024,
+            "RJ": 2026,
+        }
         for subdiv, holidays in self.subdiv_holidays.items():
             if subdiv == "São Paulo Capital":
                 self.assertHolidayName(name, holidays, dts)
                 self.assertHolidayName(name, holidays, range(1996, self.end_year))
+            elif start_year := subdiv_start_years.get(subdiv):
+                self.assertHolidayName(
+                    name, holidays, (dt for dt in dts if int(dt[:4]) >= start_year)
+                )
+                self.assertHolidayName(name, holidays, range(start_year, self.end_year))
+                self.assertNoHolidayName(name, holidays, range(1996, start_year))
             else:
                 self.assertNoHolidayName(name, holidays)
 
@@ -450,6 +461,18 @@ class TestBrazil(CommonCountryTests, TestCase):
                     name, holidays, (f"{year}-08-15" for year in range(2004, self.end_year))
                 )
                 self.assertNoHolidayName(name, holidays, range(1996, 2004))
+            else:
+                self.assertNoHolidayName(name, holidays)
+
+    def test_our_lord_of_bonfim_day(self):
+        name = "Dia do Senhor do Bonfim"
+        self.assertNoHolidayName(name)
+        for subdiv, holidays in self.subdiv_holidays.items():
+            if subdiv == "TO":
+                self.assertHolidayName(
+                    name, holidays, (f"{year}-08-15" for year in range(2025, self.end_year))
+                )
+                self.assertNoHolidayName(name, holidays, range(1996, 2025))
             else:
                 self.assertNoHolidayName(name, holidays)
 

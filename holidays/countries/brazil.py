@@ -31,6 +31,9 @@ class Brazil(ObservedHolidayBase, ChristianHolidays, InternationalHolidays):
         * [Portaria MGI n. 11.460, de 29.12.2025](https://web.archive.org/web/20251231172054/https://www.in.gov.br/en/web/dou/-/portaria-mgi-n-11.460-de-29-de-dezembro-de-2025-678388627)
 
     Subdivisions Holidays References:
+        * Maranhão:
+            * Lei n. 11.539, de 21.09.2021
+            * [STF, ARE 1549615 AgR](https://portal.stf.jus.br/jurisprudencia/obterInteiroTeor.asp?idDocumento=790922109)
         * Parana:
             * [Lei n. 18.384, de 17.12.2014](https://web.archive.org/web/20240613145927/https://www.legislacao.pr.gov.br/legislacao/pesquisarAto.do?action=exibir&codAto=134573&codItemAto=816343)
         * Pernambuco:
@@ -40,9 +43,13 @@ class Brazil(ObservedHolidayBase, ChristianHolidays, InternationalHolidays):
         * Rio de Janeiro:
             * [Lei n. 5198, de 05.03.2008](https://web.archive.org/web/20160303175842/http://alerjln1.alerj.rj.gov.br/CONTLEI.NSF/c8aa0900025feef6032564ec0060dfff/1baf90ca125ff96f8325740a00776600)
             * [Lei n. 5243, de 14.05.2008](https://web.archive.org/web/20201106190517/http://alerjln1.alerj.rj.gov.br/contlei.nsf/351902c88b9f0cde03256bcf00607a5b/063f7c027766eab48325744a007a4ab0)
+            * Lei n. 11.002, de 22.10.2025
+            * [STF, ADI 7898](https://portal.stf.jus.br/jurisprudencia/obterInteiroTeor.asp?idDocumento=798941578)
         * São Paulo Capital:
             * [Lei Municipal n. 13.707, de 07.01.2004](https://web.archive.org/web/20250519045554/http://legislacao.prefeitura.sp.gov.br/leis/lei-13707-de-7-de-janeiro-de-2004/consolidado)
             * [Anexo Único Integrante do Decreto n. 56.756, de 04.01.2016](https://web.archive.org/web/20251224031221/https://legislacao.prefeitura.sp.gov.br/leis/decreto-56756-de-04-de-janeiro-de-2016/anexo/5ec3d7a71411926001a56c56/Anexo%20Único%20do%20Decreto%20nº%2056.756_2016.pdf)
+        * Tocantins:
+            * Lei n. 4.509, de 25.09.2024
     """
 
     country = "BR"
@@ -309,6 +316,11 @@ class Brazil(ObservedHolidayBase, ChristianHolidays, InternationalHolidays):
         # Maranhão joining to independence of Brazil.
         self._add_holiday_jul_28(tr("Adesão do Maranhão à independência do Brasil"))
 
+        # Established by Lei n. 11.539, suspended by the state court from 2022 to March 2024.
+        if self._year >= 2024:
+            # Corpus Christi.
+            self._add_corpus_christi_day(tr("Corpus Christi"))
+
     def _populate_subdiv_mg_public_holidays(self):
         # Tiradentes' Execution.
         self._add_holiday_apr_21(tr("Execução de Tiradentes"))
@@ -365,6 +377,11 @@ class Brazil(ObservedHolidayBase, ChristianHolidays, InternationalHolidays):
         if self._year >= 2008:
             # Saint George's Day.
             self._add_saint_georges_day(tr("São Jorge"))
+
+        # Established by Lei n. 11.002.
+        if self._year >= 2026:
+            # Corpus Christi.
+            self._add_corpus_christi_day(tr("Corpus Christi"))
 
         if 2002 <= self._year <= 2023:
             # Black Awareness Day.
@@ -440,6 +457,11 @@ class Brazil(ObservedHolidayBase, ChristianHolidays, InternationalHolidays):
         if self._year >= 1998:
             # Autonomy Day.
             self._add_holiday_mar_18(tr("Dia da Autonomia"))
+
+        # Established by Lei n. 4.509.
+        if self._year >= 2025:
+            # Our Lord of Bonfim Day.
+            self._add_holiday_aug_15(tr("Dia do Senhor do Bonfim"))
 
         # Our Lady of Nativity.
         self._add_nativity_of_mary_day(tr("Nossa Senhora da Natividade"))
