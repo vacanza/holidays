@@ -22,7 +22,7 @@ from datetime import UTC, date, datetime, timedelta
 from functools import cached_property
 from gettext import gettext, translation
 from pathlib import Path
-from typing import Any, Literal, cast
+from typing import Any, Literal, Self, cast
 
 from dateutil.parser import parse
 
@@ -43,6 +43,8 @@ from holidays.calendars.gregorian import (
 )
 from holidays.constants import HOLIDAY_NAME_DELIMITER, PUBLIC, DEFAULT_START_YEAR, DEFAULT_END_YEAR
 from holidays.helpers import _normalize_arguments, _normalize_tuple
+
+_DEFAULT_NOT_GIVEN = object()
 
 CategoryArg = str | Iterable[str]
 DateArg = date | tuple[int, int] | tuple[int, int, int]
@@ -542,6 +544,30 @@ class HolidayBase(dict[date, str]):
         state = self.__dict__.copy()
         state.pop("tr", None)
         return state
+
+    def __ior__(self, other: Any) -> Self:  # type: ignore[override, misc]
+        """Update the object in place with `|=`.
+
+        Like in [update()][holidays.holiday_base.HolidayBase.update], the keys are
+        converted to `datetime.date` and the names of holidays falling on the same
+        date are merged.
+
+        Args:
+            other:
+                A dictionary (or an iterable of key/value pairs) where keys are dates
+                and values are holiday names.
+
+        Returns:
+            The updated object.
+        """
+
+        if hasattr(other, "keys"):
+            for key in other.keys():  # noqa: SIM118
+                self[key] = other[key]
+        else:
+            for key, value in other:
+                self[key] = value
+        return self
 
     def __keytransform__(self, key: DateLike) -> date:
         """Convert various date-like formats to `datetime.date`.
@@ -1210,7 +1236,7 @@ class HolidayBase(dict[date, str]):
         dt = self.__keytransform__(key)
         return dt in self.weekend_workdays if self._is_weekend(dt) else dt not in self
 
-    def pop(self, key: DateLike, default: str | Any = None) -> str | Any:
+    def pop(self, key: DateLike, default: str | Any = _DEFAULT_NOT_GIVEN) -> str | Any:
         """Remove a holiday for a given date and return its name.
 
         If the specified date is a holiday, it will be removed, and its name will
@@ -1227,7 +1253,7 @@ class HolidayBase(dict[date, str]):
                 * `str` of any format recognized by `dateutil.parser.parse()`
 
             default:
-                The default value to return if no match is found.
+                The default value to return if no match is found, including `None`.
 
         Returns:
             The name of the removed holiday if the date was a holiday, otherwise
@@ -1236,7 +1262,7 @@ class HolidayBase(dict[date, str]):
         Raises:
             KeyError: if date is not a holiday and default is not given.
         """
-        if default is None:
+        if default is _DEFAULT_NOT_GIVEN:
             return dict.pop(self, self.__keytransform__(key))
 
         return dict.pop(self, self.__keytransform__(key), default)

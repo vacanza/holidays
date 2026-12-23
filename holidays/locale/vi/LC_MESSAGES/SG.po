@@ -1,0 +1,107 @@
+#  holidays
+#  --------
+#  A fast, efficient Python library for generating country, province and state
+#  specific sets of holidays on the fly. It aims to make determining whether a
+#  specific date is a holiday as fast and flexible as possible.
+#
+#  Authors: Vacanza Team and individual contributors (see CONTRIBUTORS file)
+#           dr-prodigy <dr.prodigy.github@gmail.com> (c) 2017-2023
+#           ryanss <ryanssdev@icloud.com> (c) 2014-2017
+#  Website: https://github.com/vacanza/holidays
+#  License: MIT (see LICENSE file)
+#
+# Singapore holidays vi localization.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Holidays 0.112\n"
+"Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
+"POT-Creation-Date: 2026-12-14 18:15+0700\n"
+"PO-Revision-Date: 2026-12-16 12:04+0700\n"
+"Last-Translator: Hieu Vu <lion021103@gmail.com>\n"
+"Language-Team: Holidays Localization Team\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Lingva 5.0.7\n"
+"X-Source-Language: en_SG\n"
+
+#. %s (estimated).
+#, c-format
+msgid "%s (estimated)"
+msgstr "%s (dự kiến)"
+
+#. %s (observed, estimated).
+#, c-format
+msgid "%s (observed, estimated)"
+msgstr "%s (nghỉ bù, dự kiến)"
+
+#. %s (observed).
+#, c-format
+msgid "%s (observed)"
+msgstr "%s (nghỉ bù)"
+
+#. New Year's Day.
+msgid "New Year's Day"
+msgstr "Tết Dương lịch"
+
+#. Chinese New Year.
+msgid "Chinese New Year"
+msgstr "Tết Nguyên Đán"
+
+#. Eid al-Fitr.
+msgid "Hari Raya Puasa"
+msgstr "Lễ Eid al-Fitr"
+
+#. Second Day of Eid al-Fitr.
+msgid "Second Day of Hari Raya Puasa"
+msgstr "Ngày thứ hai của Lễ Eid al-Fitr"
+
+#. Eid al-Adha.
+msgid "Hari Raya Haji"
+msgstr "Lễ Eid al-Adha"
+
+#. Good Friday.
+msgid "Good Friday"
+msgstr "Thứ Sáu Tuần Thánh"
+
+#. Holy Saturday.
+msgid "Holy Saturday"
+msgstr "Thứ Bảy Tuần Thánh"
+
+#. Easter Monday.
+msgid "Easter Monday"
+msgstr "Thứ Hai Phục Sinh"
+
+#. Labor Day.
+msgid "Labour Day"
+msgstr "Ngày Quốc tế Lao động"
+
+#. Vesak Day.
+msgid "Vesak Day"
+msgstr "Lễ Phật Đản"
+
+#. National Day.
+msgid "National Day"
+msgstr "Quốc khánh"
+
+#. Diwali.
+msgid "Deepavali"
+msgstr "Lễ hội Diwali"
+
+#. Christmas Day.
+msgid "Christmas Day"
+msgstr "Lễ Giáng Sinh"
+
+#. Boxing Day.
+msgid "Boxing Day"
+msgstr "Ngày Tặng quà"
+
+#. Polling Day.
+msgid "Polling Day"
+msgstr "Ngày Bầu cử"
+
+#. SG50 Public Holiday.
+msgid "SG50 Public Holiday"
+msgstr "Ngày nghỉ lễ SG50"

@@ -37,7 +37,7 @@ class Belarus(HolidayBase, ChristianHolidays, InternationalHolidays, StaticHolid
     country = "BY"
     default_language = "be"
     supported_categories = (PUBLIC, WORKDAY)
-    supported_languages = ("be", "en_US", "ru", "th")
+    supported_languages = ("be", "en_US", "ru", "th", "uk")
     # Declaration of State Sovereignty of the BSSR.
     start_year = 1991
 
