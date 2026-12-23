@@ -1452,6 +1452,11 @@ class HolidaySum(HolidayBase):
         for attr in ("country", "market", "subdiv"):
             a1 = getattr(h1, attr, None)
             a2 = getattr(h2, attr, None)
+            if attr == "subdiv":
+                if isinstance(a1, tuple):
+                    a1 = tuple(sorted(a1))
+                if isinstance(a2, tuple):
+                    a2 = tuple(sorted(a2))
             if a1 and a2 and a1 != a2:
                 a1 = list(a1) if isinstance(a1, (list, tuple)) else [a1]
                 a2 = list(a2) if isinstance(a2, (list, tuple)) else [a2]
