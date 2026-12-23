@@ -1948,6 +1948,13 @@ code when available. The following financial markets are available:
 </thead>
 <tbody>
 <tr>
+<td>Abu Dhabi Securities Exchange</td>
+<td>XADS</td>
+<td>Abu Dhabi Securities Exchange (ADX) holidays</td>
+<td><strong>ar</strong>, en_US, hi, kn, ml, th, ur_PK</td>
+<td></td>
+</tr>
+<tr>
 <td>Australian Securities Exchange</td>
 <td>XASX</td>
 <td>Australian Securities Exchange (ASX) holidays</td>
