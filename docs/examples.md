@@ -892,6 +892,24 @@ Prepend "HOLIDAYS_" to the default file name:
 holidays-ics US --years 2021-2030 --categories unofficial --subdiv TX --language th --output-template "HOLIDAYS_{all}.ics"
 ```
 
+Include the `;LANGUAGE=` attribute in `SUMMARY` fields:
+
+```shell
+holidays-ics US --show-language
+```
+
+Set a suggested refresh interval of 4 weeks (`REFRESH-INTERVAL` and `X-PUBLISHED-TTL`):
+
+```shell
+holidays-ics US --refresh-interval-weeks 4
+```
+
+Exclude observed holidays:
+
+```shell
+holidays-ics US --no-observed
+```
+
 The tool can also display the supported subdivisions, categories, and languages for a selected
 country or market without generating an `.ics` file.
 

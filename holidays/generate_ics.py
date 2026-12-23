@@ -138,11 +138,9 @@ class IcsGenerator:
     def parse_refresh_interval_weeks(value: str) -> int:
         try:
             weeks = int(value)
+            if weeks < 1:
+                raise ValueError
         except ValueError:
-            raise ArgumentTypeError(
-                f"Invalid refresh interval: '{value}'. Expected a positive integer"
-            )
-        if weeks < 1:
             raise ArgumentTypeError(
                 f"Invalid refresh interval: '{value}'. Expected a positive integer"
             )

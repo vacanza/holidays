@@ -557,32 +557,49 @@ class TestGenerateIcs(TestCase):
 
     def test_parse_refresh_interval_weeks(self):
         self.assertEqual(IcsGenerator.parse_refresh_interval_weeks("4"), 4)
-        for value in ("0", "-2", "abc"):
-            with self.subTest(value=value):
-                with self.assertRaises(ArgumentTypeError) as context:
-                    IcsGenerator.parse_refresh_interval_weeks(value)
-                self.assertEqual(
-                    str(context.exception),
-                    f"Invalid refresh interval: '{value}'. Expected a positive integer",
-                )
-
-    def test_show_language_and_refresh_interval_weeks(self):
-        with self.temp_cwd() as temp_dir:
-            output = temp_dir / "us_opts.ics"
-            with self.argv(
-                "US",
-                "--years",
-                "2026",
-                "--show-language",
-                "--refresh-interval-weeks",
-                "4",
-                "-o",
-                str(output),
+        for value in ("0", "-2", "1.5", "abc"):
+            with (
+                self.subTest(value=value),
+                self.assertRaises(ArgumentTypeError) as context,
             ):
+                IcsGenerator.parse_refresh_interval_weeks(value)
+
+            self.assertEqual(
+                str(context.exception),
+                f"Invalid refresh interval: '{value}'. Expected a positive integer",
+            )
+
+    def test_default_options(self):
+        with self.temp_cwd() as temp_dir:
+            output = temp_dir / "us_default.ics"
+            with self.argv("US", "--years", "2026", "-o", str(output)):
+                IcsGenerator().run()
+
+            content = output.read_text(encoding="utf-8")
+            self.assertNotIn("SUMMARY;LANGUAGE=", content)
+            self.assertNotIn("REFRESH-INTERVAL", content)
+            self.assertNotIn("X-PUBLISHED-TTL", content)
+            self.assertIn("DTSTART;VALUE=DATE:20260703", content)
+            self.assertIn("DTSTART;VALUE=DATE:20260704", content)
+
+    def test_show_language(self):
+        with self.temp_cwd() as temp_dir:
+            output = temp_dir / "us_lang.ics"
+            with self.argv("US", "--years", "2026", "--show-language", "-o", str(output)):
                 IcsGenerator().run()
 
             content = output.read_text(encoding="utf-8")
             self.assertIn("SUMMARY;LANGUAGE=en-US:", content)
+
+    def test_refresh_interval_weeks(self):
+        with self.temp_cwd() as temp_dir:
+            output = temp_dir / "us_refresh.ics"
+            with self.argv(
+                "US", "--years", "2026", "--refresh-interval-weeks", "4", "-o", str(output)
+            ):
+                IcsGenerator().run()
+
+            content = output.read_text(encoding="utf-8")
             self.assertIn("REFRESH-INTERVAL;VALUE=DURATION:P4W", content)
             self.assertIn("X-PUBLISHED-TTL:P4W", content)
 
@@ -593,5 +610,5 @@ class TestGenerateIcs(TestCase):
                 IcsGenerator().run()
 
             content = output.read_text(encoding="utf-8")
-            self.assertNotIn("20260703", content)
-            self.assertIn("20260704", content)
+            self.assertNotIn("DTSTART;VALUE=DATE:20260703", content)
+            self.assertIn("DTSTART;VALUE=DATE:20260704", content)
