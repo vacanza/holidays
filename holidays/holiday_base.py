@@ -46,7 +46,7 @@ from holidays.helpers import _normalize_arguments, _normalize_tuple
 
 _DEFAULT_NOT_GIVEN = object()
 _SECONDS_PER_DAY = 86_400
-_UNIX_EPOCH_ORDINAL = date(1970, 1, 1).toordinal()  # 719163
+_UNIX_EPOCH_ORDINAL = 719163  # 1970-01-01T00:00:00Z.
 
 CategoryArg = str | Iterable[str]
 DateArg = date | tuple[int, int] | tuple[int, int, int]
@@ -618,6 +618,9 @@ class HolidayBase(dict[date, str]):
 
         # Key is `float` or `int` instance.
         elif isinstance(key, (float, int)):
+            # Match the microsecond rounding of datetime.fromtimestamp() at midnight.
+            if isinstance(key, float):
+                key = round(key, 6)
             # Avoid C runtime timestamp limits (e.g., pre-1970 on older Windows Python).
             dt = date.fromordinal(_UNIX_EPOCH_ORDINAL + int(key // _SECONDS_PER_DAY))
 
