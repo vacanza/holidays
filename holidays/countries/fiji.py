@@ -11,7 +11,7 @@
 #  License: MIT (see LICENSE file)
 
 from holidays.calendars import _CustomHinduHolidays, _CustomIslamicHolidays
-from holidays.calendars.gregorian import AUG, SEP, OCT, NOV, DEC
+from holidays.calendars.gregorian import MAY, AUG, SEP, OCT, NOV, DEC
 from holidays.constants import PUBLIC, WORKDAY
 from holidays.groups import (
     ChristianHolidays,
@@ -112,10 +112,12 @@ class Fiji(
         if self._year >= 2023:
             # Girmit Day.
             name = tr("Girmit Day")
-            if self._year == 2026:
-                self._add_holiday_may_15(name)
-            elif self._year == 2027:
-                self._add_holiday_may_14(name)
+            dates_obs = {
+                2026: (MAY, 15),
+                2027: (MAY, 14),
+            }
+            if dt := dates_obs.get(self._year):
+                self._add_holiday(name, dt)
             else:
                 self._move_holiday_forced(self._add_holiday_may_14(name), rule=ALL_TO_NEAREST_MON)
 
