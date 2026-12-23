@@ -44,6 +44,8 @@ from holidays.calendars.gregorian import (
 from holidays.constants import HOLIDAY_NAME_DELIMITER, PUBLIC, DEFAULT_START_YEAR, DEFAULT_END_YEAR
 from holidays.helpers import _normalize_arguments, _normalize_tuple
 
+_DEFAULT_NOT_GIVEN = object()
+
 CategoryArg = str | Iterable[str]
 DateArg = date | tuple[int, int] | tuple[int, int, int]
 DateLike = date | datetime | str | float | int
@@ -226,6 +228,34 @@ class HolidayBase(dict[date, str]):
 
         return subdiv
 
+    @staticmethod
+    def _normalize_years(years: YearArg | None) -> set[int]:
+        """Normalize and validate the given years, rejecting booleans.
+
+        Args:
+            years:
+                Requested year or iterable of years.
+
+        Returns:
+            The normalized years.
+
+        Raises:
+            TypeError:
+                If a boolean value is provided directly or inside an iterable,
+                or if a value cannot be converted to an integer (e.g. `None`
+                inside an iterable).
+
+            ValueError:
+                If a string value is not a valid integer.
+        """
+
+        def convert_to_year(value: Any) -> int:
+            if isinstance(value, bool):
+                raise TypeError("Cannot use bool as a year.")
+            return int(value)
+
+        return _normalize_arguments(convert_to_year, years)
+
     def __init__(
         self,
         years: YearArg | None = None,
@@ -331,7 +361,7 @@ class HolidayBase(dict[date, str]):
         self.subdiv = subdiv
         self.weekend_workdays = set(getattr(self, "weekend_workdays", ()))
         self._base_weekend_workdays = frozenset(self.weekend_workdays)
-        self.years = _normalize_arguments(int, years)
+        self.years = self._normalize_years(years)
 
         # Configure l10n related attributes.
         self._init_translation()
@@ -699,7 +729,7 @@ class HolidayBase(dict[date, str]):
             )
             self.__dict__.pop("_normalized_subdiv", None)
         elif key == "years":
-            value = _normalize_arguments(int, value)
+            value = self._normalize_years(value)
 
         dict.__setattr__(self, key, value)
 
@@ -1269,7 +1299,7 @@ class HolidayBase(dict[date, str]):
         dt = self.__keytransform__(key)
         return dt in self.weekend_workdays if self._is_weekend(dt) else dt not in self
 
-    def pop(self, key: DateLike, default: str | Any = None) -> str | Any:
+    def pop(self, key: DateLike, default: str | Any = _DEFAULT_NOT_GIVEN) -> str | Any:
         """Remove a holiday for a given date and return its name.
 
         If the specified date is a holiday, it will be removed, and its name will
@@ -1286,7 +1316,7 @@ class HolidayBase(dict[date, str]):
                 * `str` of any format recognized by `dateutil.parser.parse()`
 
             default:
-                The default value to return if no match is found.
+                The default value to return if no match is found, including `None`.
 
         Returns:
             The name of the removed holiday if the date was a holiday, otherwise
@@ -1295,7 +1325,7 @@ class HolidayBase(dict[date, str]):
         Raises:
             KeyError: if date is not a holiday and default is not given.
         """
-        if default is None:
+        if default is _DEFAULT_NOT_GIVEN:
             return dict.pop(self, self.__keytransform__(key))
 
         return dict.pop(self, self.__keytransform__(key), default)

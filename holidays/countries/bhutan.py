@@ -11,7 +11,7 @@
 #  License: MIT (see LICENSE file)
 
 from holidays.calendars import _CustomHinduHolidays, _CustomTibetanHolidays
-from holidays.calendars.gregorian import JAN, SEP, OCT
+from holidays.calendars.gregorian import JAN, JUL, SEP, OCT
 from holidays.groups import HinduCalendarHolidays, TibetanCalendarHolidays
 from holidays.helpers import tr
 from holidays.holiday_base import HolidayBase
@@ -40,13 +40,14 @@ class Bhutan(HolidayBase, HinduCalendarHolidays, TibetanCalendarHolidays):
         * [2024](https://web.archive.org/web/20250407140158/https://www.moha.gov.bt/wp-content/uploads/2023/11/National-Holiday-List-for-2024-2-.pdf)
         * [2025](https://web.archive.org/web/20250703030226/https://www.moha.gov.bt/wp-content/uploads/2024/11/Calendar_2025.pdf)
         * [2026](https://web.archive.org/web/20251210152706/https://www.moha.gov.bt/wp-content/uploads/2025/11/calender-2026.pdf)
+        * [2027](https://web.archive.org/web/20261215153613/https://www.moha.gov.bt/wp-content/uploads/2026/11/Clender-for-Year-2027.pdf)
     """
 
     country = "BT"
     default_language = "dz"
     # %s (estimated).
     estimated_label = tr("%s (ཚོད་དཔག་གི།)")
-    supported_languages = ("dz", "en_US", "kn")
+    supported_languages = ("dz", "en_US", "hi", "kn")
     # Jigme Khesar Namgyel Wangchuck ascended to the throne on December 9th, 2006.
     start_year = 2007
     subdivisions = (
@@ -220,16 +221,22 @@ class BhutanHinduHolidays(_CustomHinduHolidays):
         2024: (OCT, 12),
         2025: (OCT, 2),
         2026: (OCT, 21),
+        2027: (OCT, 10),
     }
 
 
 class BhutanTibetanHolidays(_CustomTibetanHolidays):
+    BIRTH_OF_GURU_RINPOCHE_DATES = {
+        2027: (JUL, 13),
+    }
+
     THIMPHU_DRUBCHEN_DATES = {
         2013: (SEP, 10),
         2014: (SEP, 29),
         2021: (SEP, 11),
         2022: (SEP, 30),
         2023: (SEP, 20),
+        2027: (OCT, 6),
     }
 
     THIMPHU_TSHECHU_DATES = {
