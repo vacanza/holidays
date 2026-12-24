@@ -550,7 +550,7 @@ class TestSingapore(CommonCountryTests, TestCase):
             ("2023-11-13", "Hari Deepavali (sebagai ganti)"),
             ("2023-12-25", "Hari Krismas"),
         )
-    
+
     def test_l10n_te(self):
         self.assertLocalizedHolidays(
             "te",
@@ -570,7 +570,7 @@ class TestSingapore(CommonCountryTests, TestCase):
             ("2023-11-13", "దీపావళి (పాటించబడుతుంది)"),
             ("2023-12-25", "క్రిస్మస్ దినోత్సవం"),
         )
-
+        
     def test_l10n_th(self):
         self.assertLocalizedHolidays(
             "th",
