@@ -204,8 +204,8 @@ class TestIndia(CommonCountryTests, TestCase):
             name, dts, category=OPTIONAL, skip_years=set(self.hindu_full_range) - skip_years
         )
         # SUBDIVS.
-        self.assertSubdivMhHolidayName(name, "2026-03-03")
-        self.assertNoSubdivMhHolidayName(name, "2026-03-04")
+        self.assertSubdivMhHolidayName(name, "2026-03-03", "2027-03-22")
+        self.assertNoSubdivMhHolidayName(name, "2026-03-04", "2027-03-23")
 
     def test_ram_navami(self):
         name = "Ram Navami"
