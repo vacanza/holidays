@@ -2056,7 +2056,7 @@ code when available. The following financial markets are available:
 <td>Federal Reserve</td>
 <td>XFED</td>
 <td>Federal Reserve Banks holidays</td>
-<td><strong>en_US</strong>, es_US, hi, th, uk</td>
+<td><strong>en_US</strong>, es_US, hi, th, uk, ur_PK</td>
 <td></td>
 </tr>
 <tr>
