@@ -1175,9 +1175,9 @@ class HolidayBase(dict[date, str]):
             # holidays (e.g. some financial calendars) don't silently end the search.
             # A limit of 10 years is applied to avoid an infinite loop for calendars
             # that truly have no holidays in a wide range.
-            _MAX_YEAR_LOOKAHEAD = 10
+            _max_year_lookahead = 10
             year_step = 1 if direction == "forward" else -1
-            for _offset in range(1, _MAX_YEAR_LOOKAHEAD + 1):
+            for _offset in range(1, _max_year_lookahead + 1):
                 adj_year = dt.year + year_step * _offset
                 if adj_year not in self.years:
                     self.years.add(adj_year)
