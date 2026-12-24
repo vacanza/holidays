@@ -52,6 +52,21 @@ class TestMauritania(CommonCountryTests, TestCase):
             ("2023-11-28", "عيد الاستقلال"),
         )
 
+    def test_weekend(self):
+        for dt in (
+            "2014-09-26",  # FRI.
+            "2014-09-27",  # SAT.
+            "2014-10-04",  # SAT.
+            "2014-10-05",  # SUN.
+        ):
+            self.assertTrue(self.holidays.is_weekend(dt))
+
+        for dt in (
+            "2014-09-28",  # SUN.
+            "2014-10-03",  # FRI.
+        ):
+            self.assertFalse(self.holidays.is_weekend(dt))
+
     def test_l10n_default(self):
         self.assertLocalizedHolidays(
             ("2024-01-01", "رأس السنة الميلادية"),
@@ -64,6 +79,21 @@ class TestMauritania(CommonCountryTests, TestCase):
             ("2024-07-07", "رأس السنة الهجرية (تقديري)"),
             ("2024-09-15", "المولد النبوي الشريف (تقديري)"),
             ("2024-11-28", "عيد الاستقلال"),
+        )
+
+    def test_l10n_bn(self):
+        self.assertLocalizedHolidays(
+            "bn",
+            ("2024-01-01", "নববর্ষের দিন"),
+            ("2024-04-10", "ঈদুল ফিতর (আনুমানিক)"),
+            ("2024-04-11", "ঈদুল ফিতর (আনুমানিক)"),
+            ("2024-05-01", "শ্রমিক দিবস"),
+            ("2024-05-25", "আফ্রিকা দিবস"),
+            ("2024-06-16", "ঈদুল আজহা (আনুমানিক)"),
+            ("2024-06-17", "ঈদুল আজহা (আনুমানিক)"),
+            ("2024-07-07", "ইসলামি নববর্ষ (আনুমানিক)"),
+            ("2024-09-15", "মিলাদ-উন-নবী (আনুমানিক)"),
+            ("2024-11-28", "স্বাধীনতা দিবস"),
         )
 
     def test_l10n_en_us(self):

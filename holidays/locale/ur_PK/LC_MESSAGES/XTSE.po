@@ -1,0 +1,81 @@
+#  holidays
+#  --------
+#  A fast, efficient Python library for generating country, province and state
+#  specific sets of holidays on the fly. It aims to make determining whether a
+#  specific date is a holiday as fast and flexible as possible.
+#
+#  Authors: Vacanza Team and individual contributors (see CONTRIBUTORS file)
+#           dr-prodigy <dr.prodigy.github@gmail.com> (c) 2017-2023
+#           ryanss <ryanssdev@icloud.com> (c) 2014-2017
+#  Website: https://github.com/vacanza/holidays
+#  License: MIT (see LICENSE file)
+#
+# Toronto Stock Exchange (TSX) holidays ur_PK localization.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Holidays 0.112\n"
+"Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
+"POT-Creation-Date: 2026-12-23 22:04+0500\n"
+"PO-Revision-Date: 2026-12-23 22:05+0500\n"
+"Last-Translator: Syed Ahmer Shah <syedahmershahofficial@gmail.com>\n"
+"Language-Team: Holidays Localization Team\n"
+"Language: ur_PK\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Lingva 5.0.7\n"
+"X-Source-Language: en_CA\n"
+
+#. New Year's Day.
+msgid "New Year's Day"
+msgstr "نئے سال کا دن"
+
+#. Family Day.
+msgid "Family Day"
+msgstr "خاندانی دن"
+
+#. Good Friday.
+msgid "Good Friday"
+msgstr "گڈ فرائیڈے"
+
+#. Victoria Day.
+msgid "Victoria Day"
+msgstr "وکٹوریہ کا دن"
+
+#. Canada Day.
+msgid "Canada Day"
+msgstr "کینیڈا کا قومی دن"
+
+#. Civic Holiday.
+msgid "Civic Holiday"
+msgstr "شہری تعطیل"
+
+#. Labor Day.
+msgid "Labour Day"
+msgstr "یوم مزدور"
+
+#. Thanksgiving Day.
+msgid "Thanksgiving Day"
+msgstr "یوم تشکر"
+
+#. Boxing Day.
+msgid "Boxing Day"
+msgstr "باکسنگ ڈے"
+
+#. Christmas Day.
+msgid "Christmas Day"
+msgstr "کرسمس کا دن"
+
+#. %s (markets close at 1:00 p.m. ET).
+#, c-format
+msgid "%s (markets close at 1:00 p.m. ET)"
+msgstr "%s (مارکیٹیں دوپہر 1:00 بجے ET بند ہوتی ہیں)"
+
+#. Christmas Eve.
+msgid "Christmas Eve"
+msgstr "کرسمس کی شام"
+
+#. Market Closed (Computer Failure).
+msgid "Market Closed (Computer Failure)"
+msgstr "مارکیٹ بند (کمپیوٹر کی خرابی)"

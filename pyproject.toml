@@ -69,7 +69,7 @@ ci = [
   "cyclonedx-bom>=7.3,<10",
   "pre-commit>=4.5,<5",
   "pre-commit-uv>=4.3,<5",
-  "uv==0.13.10",
+  "uv==0.13.12",
 ]
 tests = [
   "coverage>=7.12,<8",

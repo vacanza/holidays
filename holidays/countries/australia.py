@@ -48,6 +48,7 @@ class Australia(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, S
             * [ACT Holidays Act 1958](https://web.archive.org/web/20250322061953/https://www.legislation.act.gov.au/a/1958-19/)
             * [ACT 2013-2023](https://web.archive.org/web/20240401072340/https://www.cmtedd.act.gov.au/archived-content/holidays/previous-years)
             * [ACT 2026-2029](https://web.archive.org/web/20260323230558/https://www.act.gov.au/living-in-the-act/public-holidays-school-terms-and-daylight-saving)
+            * [ACT 2027 (Fair Work Ombudsman)](https://web.archive.org/web/20261220034011/https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays)
         * NSW:
             * [NSW Banks and Bank Holidays Act 1912](https://web.archive.org/web/20241107225523/https://legislation.nsw.gov.au/view/html/repealed/current/act-1912-043)
             * [NSW Public Holidays Act 2010](https://web.archive.org/web/20250316173922/https://legislation.nsw.gov.au/view/html/inforce/current/act-2010-115)
@@ -131,7 +132,7 @@ class Australia(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, S
         "City of Brisbane": "Brisbane",
     }
     supported_categories = (BANK, HALF_DAY, PUBLIC, SCHOOL)
-    supported_languages = ("en_AU", "en_US", "th")
+    supported_languages = ("en_AU", "en_US", "hi", "th")
 
     # %s (from 6pm).
     begin_6pm_label = tr("%s (from 6pm)")
@@ -297,14 +298,15 @@ class Australia(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, S
                 self._add_holiday_2nd_mon_of_mar(name)
 
         # ANZAC Day.
-        # from 1959: SUN - move to MON.
-        # in 2026: add MON.
+        # 1959-2025: SUN - move to MON.
+        # from 2026: SAT, SUN - add MON.
 
         if self._year >= 1921:
             # ANZAC Day.
-            dt = self._add_anzac_day(tr("ANZAC Day"))
-            if self._year == 2026:
-                self._add_observed(dt)
+            name = tr("ANZAC Day")
+            dt = self._add_anzac_day(name)
+            if self._year >= 2026:
+                self._add_observed(dt, name=name)
             elif self._year >= 1959:
                 self._move_holiday(dt, rule=SUN_TO_NEXT_MON)
 

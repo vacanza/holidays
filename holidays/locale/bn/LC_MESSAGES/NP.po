@@ -1,0 +1,185 @@
+#  holidays
+#  --------
+#  A fast, efficient Python library for generating country, province and state
+#  specific sets of holidays on the fly. It aims to make determining whether a
+#  specific date is a holiday as fast and flexible as possible.
+#
+#  Authors: Vacanza Team and individual contributors (see CONTRIBUTORS file)
+#           dr-prodigy <dr.prodigy.github@gmail.com> (c) 2017-2023
+#           ryanss <ryanssdev@icloud.com> (c) 2014-2017
+#  Website: https://github.com/vacanza/holidays
+#  License: MIT (see LICENSE file)
+#
+# Nepal holidays bn localization.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Holidays 0.112\n"
+"Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
+"POT-Creation-Date: 2026-12-17 16:45+0000\n"
+"PO-Revision-Date: 2026-12-17 17:16+0000\n"
+"Last-Translator: Noyonika Mandal <iconic.noyonika@gmail.com>\n"
+"Language-Team: Holidays Localization Team\n"
+"Language: bn\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Lingva 5.0.7\n"
+"X-Source-Language: ne\n"
+
+#. %s (estimated).
+#, c-format
+msgid "%s (अनुमानित)"
+msgstr "%s (আনুমানিক)"
+
+#. Martyr's Day.
+msgid "शहीद दिवस"
+msgstr "শহীদ দিবস"
+
+#. National Democracy Day.
+msgid "राष्ट्रिय प्रजातन्त्र दिवस"
+msgstr "জাতীয় গণতন্ত্র দিবস"
+
+#. Republic Day.
+msgid "गणतन्त्र दिवस"
+msgstr "প্রজাতন্ত্র দিবস"
+
+#. Ram Navami.
+msgid "राम नवमी"
+msgstr "রাম নবমী"
+
+#. Janai Poornima.
+msgid "जनै पूर्णिमा"
+msgstr "জনাই পূর্ণিমা"
+
+#. Shree Krishna Janmashtami.
+msgid "श्रीकृष्ण जन्माष्टमी"
+msgstr "শ্রীকৃষ্ণ জন্মাষ্টমী"
+
+#. Ghatasthapana.
+msgid "घटस्थापना"
+msgstr "ঘটস্থাপনা"
+
+#. Duwadashi (Dashain).
+msgid "दुवादशी (दशैं)"
+msgstr "দ্বাদশী (দশৈঁ)"
+
+#. Prithvi Jayanti.
+msgid "पृथ्वी जयन्ती"
+msgstr "পৃথ্বী জয়ন্তী"
+
+#. International Women's Day.
+msgid "अन्तर्राष्ट्रिय महिला दिवस"
+msgstr "আন্তর্জাতিক নারী দিবস"
+
+#. Nepali New Year.
+msgid "नेपाली नयाँ वर्ष"
+msgstr "নেপালি নববর্ষ"
+
+#. International Labor Day.
+msgid "अन्तर्राष्ट्रिय श्रम दिवस"
+msgstr "আন্তর্জাতিক শ্রমিক দিবস"
+
+#. Constitution Day.
+msgid "संविधान दिवस"
+msgstr "সংবিধান দিবস"
+
+#. Christmas Day.
+msgid "क्रिसमसको दिन"
+msgstr "বড়দিন"
+
+#. Maghe Sankranti.
+msgid "माघे संक्रान्ति"
+msgstr "মাঘে সংক্রান্তি"
+
+#. Sonam Lhochhar.
+msgid "सोनम ल्होछार"
+msgstr "সোনম লহোছার"
+
+#. Maha Shivaratri.
+msgid "महाशिवरात्रि"
+msgstr "মহাশিবরাত্রি"
+
+#. Gyalpo Lhosar.
+msgid "ग्याल्पो ल्होसार"
+msgstr "গ্যাল্পো লহোসার"
+
+#. Fagu Poornima.
+msgid "फागुपूर्णिमा"
+msgstr "ফাগু পূর্ণিমা"
+
+#. Fagu Poornima (Terai).
+msgid "फागुपूर्णिमा (तराई)"
+msgstr "ফাগু পূর্ণিমা (তরাই)"
+
+#. Buddha Jayanti.
+msgid "बुद्ध जयन्ती"
+msgstr "বুদ্ধ জয়ন্তী"
+
+#. Fulpati.
+msgid "फुलपाती"
+msgstr "ফুলপাতি"
+
+#. Maha Ashtami.
+msgid "महा अष्टमी"
+msgstr "মহাষ্টমী"
+
+#. Maha Navami.
+msgid "महा नवमी"
+msgstr "মহানবমী"
+
+#. Bijaya Dashami.
+msgid "विजया दशमी"
+msgstr "বিজয়া দশমী"
+
+#. Ekadashi (Dashain).
+msgid "एकादशी (दशैं)"
+msgstr "একাদশী (দশৈঁ)"
+
+#. Laxmi Pooja.
+msgid "लक्ष्मीपूजा"
+msgstr "লক্ষ্মীপূজা"
+
+#. Gai Tihar.
+msgid "गाई तिहार"
+msgstr "গাই তিহার"
+
+#. Gobardhan Pooja.
+msgid "गोवर्धन पूजा"
+msgstr "গোবর্ধন পূজা"
+
+#. Mha Pooja.
+msgid "म्ह पूजा"
+msgstr "মহ পূজা"
+
+#. Bhai Tika.
+msgid "भाइटीका"
+msgstr "ভাইটিকা"
+
+#. Chhath Parva.
+msgid "छठ पर्व"
+msgstr "ছট পর্ব"
+
+#. Tamu Lhochhar.
+msgid "तमु ल्हाेसार"
+msgstr "তমু লহোসার"
+
+#. Eid al-Fitr.
+msgid "ईद (ईद उल फित्र)"
+msgstr "ঈদ (ঈদুল ফিতর)"
+
+#. Eid al-Adha.
+msgid "बकर ईद (ईद उल अजहा)"
+msgstr "বকরি ঈদ (ঈদুল আজহা)"
+
+#. Day of National Mourning.
+msgid "राष्ट्रिय शोक दिवस"
+msgstr "জাতীয় শোক দিবস"
+
+#. Tihar Holiday.
+msgid "तिहार बिदा"
+msgstr "তিহার ছুটি"
+
+#. People War's Day.
+msgid "जनयुद्ध दिवस"
+msgstr "জনযুদ্ধ দিবস"

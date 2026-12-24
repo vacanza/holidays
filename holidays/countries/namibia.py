@@ -35,7 +35,7 @@ class Namibia(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, Sta
     # %s (observed).
     observed_label = tr("%s (observed)")
     start_year = 1991
-    supported_languages = ("en_NA", "en_US", "uk")
+    supported_languages = ("en_NA", "en_US", "kn", "uk")
 
     def __init__(self, *args, **kwargs):
         ChristianHolidays.__init__(self)
@@ -68,7 +68,7 @@ class Namibia(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, Sta
 
         if self._year >= 2025:
             # Genocide Remembrance Day.
-            self._add_holiday_may_28(tr("Genocide Remembrance Day"))
+            self._add_observed(self._add_holiday_may_28(tr("Genocide Remembrance Day")))
 
         # Ascension Day.
         self._add_ascension_thursday(tr("Ascension Day"))
@@ -161,4 +161,9 @@ class NamibiaStaticHolidays:
             (MAR, 1, tr("Burial ceremony of Dr. Sam Shafiishuna Nujoma")),
             (NOV, 26, regional_election_day),
         ),
+    }
+
+    special_public_holidays_observed = {
+        # Burial ceremony of Dr. Hage Gottfried Geingob.
+        2024: (FEB, 26, tr("Burial ceremony of Dr. Hage Gottfried Geingob")),
     }

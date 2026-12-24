@@ -11,14 +11,21 @@
 #  License: MIT (see LICENSE file)
 
 from holidays.calendars import _CustomIslamicHolidays
-from holidays.calendars.gregorian import GREGORIAN_CALENDAR, MAR, OCT, FRI, SAT
+from holidays.calendars.gregorian import GREGORIAN_CALENDAR, MAR, OCT, DEC, FRI, SAT
 from holidays.calendars.julian import JULIAN_CALENDAR
-from holidays.groups import ChristianHolidays, InternationalHolidays, IslamicHolidays
+from holidays.groups import (
+    ChristianHolidays,
+    InternationalHolidays,
+    IslamicHolidays,
+    StaticHolidays,
+)
 from holidays.helpers import tr
 from holidays.holiday_base import HolidayBase
 
 
-class SyrianArabRepublic(HolidayBase, ChristianHolidays, InternationalHolidays, IslamicHolidays):
+class SyrianArabRepublic(
+    HolidayBase, ChristianHolidays, InternationalHolidays, IslamicHolidays, StaticHolidays
+):
     """Syrian Arab Republic holidays.
 
     References:
@@ -26,6 +33,8 @@ class SyrianArabRepublic(HolidayBase, ChristianHolidays, InternationalHolidays, 
         * <https://en.wikipedia.org/wiki/Liberation_Day_(Syria)>
         * [Central Bank of Syria - Public Holidays 2024](https://web.archive.org/web/20250813035705/https://cb.gov.sy/index.php?lang=1&dir=html&ex=1&page=holidays&act=598-)
         * [Christmas and Boxing Day](https://web.archive.org/web/20250414224148/https://en.royanews.tv/news/56308)
+        * [Decree No. 188/2025](https://web.archive.org/web/20251005121434/https://sana.sy/presidency/2299819/)
+        * [Decree No. 13/2026](https://web.archive.org/web/20260116195454/https://sana.sy/presidency/2376054/)
     """
 
     country = "SY"
@@ -49,17 +58,28 @@ class SyrianArabRepublic(HolidayBase, ChristianHolidays, InternationalHolidays, 
         IslamicHolidays.__init__(
             self, cls=SyriaIslamicHolidays, show_estimated=islamic_show_estimated
         )
+        StaticHolidays.__init__(self, cls=SyrianArabRepublicStaticHolidays)
         super().__init__(*args, **kwargs)
 
     def _populate_public_holidays(self):
         # New Year's Day.
         self._add_new_years_day(tr("عيد رأس السنة الميلادية"))
 
-        # Revolution Day.
-        self._add_holiday_mar_8(tr("الثورة السورية"))
+        # Decree No. 188/2025 (October 5, 2025).
+        if self._year >= 2026:
+            # Syrian Revolution Day.
+            self._add_holiday_mar_18(tr("عيد الثورة السورية"))
+        else:
+            # Revolution Day.
+            self._add_holiday_mar_8(tr("الثورة السورية"))
 
         # Mother's Day.
         self._add_holiday_mar_21(tr("عيد الأم"))
+
+        # Decree No. 13/2026.
+        if self._year >= 2026:
+            # Nowruz.
+            self._add_holiday_mar_21(tr("عيد النوروز"))
 
         # Gregorian Easter Sunday.
         self._add_easter_sunday(tr("عيد الفصح حسب التقويم الغربي"), calendar=GREGORIAN_CALENDAR)
@@ -67,17 +87,27 @@ class SyrianArabRepublic(HolidayBase, ChristianHolidays, InternationalHolidays, 
         # Julian Easter Sunday.
         self._add_easter_sunday(tr("عيد الفصح حسب التقويم الشرقي"))
 
-        # Independence Day.
-        self._add_holiday_apr_17(tr("عيد الاستقلال"))
+        # Renamed by Decree No. 188/2025.
+        self._add_holiday_apr_17(
+            # Evacuation Day.
+            tr("عيد الجلاء")
+            if self._year >= 2026
+            # Independence Day.
+            else tr("عيد الاستقلال")
+        )
 
         # Labor Day.
         self._add_labor_day(tr("عيد العمال"))
 
-        # Martyrs' Day.
-        self._add_holiday_may_6(tr("عيد الشهداء"))
+        # Abolished by Decree No. 188/2025.
+        if self._year <= 2025:
+            # Martyrs' Day.
+            self._add_holiday_may_6(tr("عيد الشهداء"))
 
-        # Tishreen Liberation War Day.
-        self._add_holiday_oct_6(tr("ذكرى حرب تشرين التحريرية"))
+        # Abolished by Decree No. 188/2025.
+        if self._year <= 2024:
+            # Tishreen Liberation War Day.
+            self._add_holiday_oct_6(tr("ذكرى حرب تشرين التحريرية"))
 
         if self._year >= 2025:
             # Liberation Day.
@@ -86,9 +116,6 @@ class SyrianArabRepublic(HolidayBase, ChristianHolidays, InternationalHolidays, 
         if self._year >= 2024:
             # Christmas Day.
             self._add_christmas_day(tr("عيد الميلاد"), calendar=GREGORIAN_CALENDAR)
-
-            # Boxing Day.
-            self._add_christmas_day_two(tr("يوم الصناديق"), calendar=GREGORIAN_CALENDAR)
 
         # Islamic New Year.
         self._add_islamic_new_year_day(tr("رأس السنة الهجرية"))
@@ -136,3 +163,10 @@ class SyriaIslamicHolidays(_CustomIslamicHolidays):
 
     # https://web.archive.org/web/20250126132002/https://www.timeanddate.com/holidays/syria/eid-al-adha
     EID_AL_ADHA_DATES_CONFIRMED_YEARS = (2020, 2025)
+
+
+class SyrianArabRepublicStaticHolidays:
+    special_public_holidays = {
+        # Boxing Day.
+        2024: (DEC, 26, tr("يوم الصناديق")),
+    }

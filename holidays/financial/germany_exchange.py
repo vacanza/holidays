@@ -29,7 +29,7 @@ class GermanyStockExchange(HolidayBase, ChristianHolidays, InternationalHolidays
 
     market = "XETR"
     default_language = "de"
-    supported_languages = ("de", "en_US", "kn", "th", "uk")
+    supported_languages = ("de", "en_US", "hi", "kn", "th", "uk", "ur_PK")
     start_year = 2016
 
     def __init__(self, *args, **kwargs) -> None:
