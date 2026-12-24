@@ -21,7 +21,7 @@ class IsleOfMan(UnitedKingdom):
     """Isle Of Man holidays.
 
     References:
-        * <https://www.gov.im/categories/home-and-neighbourhood/bank-holidays>
+        * [Bank holidays](https://web.archive.org/web/20261224110344/https://www.gov.im/categories/home-and-neighbourhood/bank-holidays)
     """
 
     country = "IM"
