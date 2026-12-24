@@ -14,11 +14,11 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.102\n"
+"Project-Id-Version: Holidays 0.112\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2024-10-02 15:30+0700\n"
-"PO-Revision-Date: 2026-12-24 17:00+0530\n"
-"Last-Translator: M Jodeep Sai Bhargav\n"
+"PO-Revision-Date: 2026-12-24 18:30+0530\n"
+"Last-Translator: M Jodeep Sai Bhargav <jodeepsai.cs26@bmsce.ac.in>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: te\n"
 "MIME-Version: 1.0\n"
@@ -45,7 +45,7 @@ msgstr "%s (పాటించబడుతుంది)"
 
 #. New Year's Day.
 msgid "New Year's Day"
-msgstr "నూతన సంవత్సర దినోత్సవం"
+msgstr "కొత్త సంవత్సరం రోజు"
 
 #. Chinese New Year.
 msgid "Chinese New Year"
@@ -69,7 +69,7 @@ msgstr "గుడ్ ఫ్రైడే"
 
 #. Holy Saturday.
 msgid "Holy Saturday"
-msgstr "హోలీ శనివారం"
+msgstr "పవిత్ర శనివారం"
 
 #. Easter Monday.
 msgid "Easter Monday"
@@ -93,11 +93,11 @@ msgstr "దీపావళి"
 
 #. Christmas Day.
 msgid "Christmas Day"
-msgstr "క్రిస్మస్ దినోత్సవం"
+msgstr "క్రిస్మస్ దినం"
 
 #. Boxing Day.
 msgid "Boxing Day"
-msgstr "బాక్సింగ్ దినం"
+msgstr "బాక్సింగ్ డే"
 
 #. Polling Day.
 msgid "Polling Day"
