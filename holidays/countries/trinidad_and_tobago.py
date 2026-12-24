@@ -57,6 +57,8 @@ class TrinidadAndTobago(
         * <https://en.wikipedia.org/wiki/Indian_Arrival_Day#Trinidad_and_Tobago>
         * <https://web.archive.org/web/20250429120402/https://www.timeanddate.com/holidays/trinidad/eid-al-fitr>
         * <https://web.archive.org/web/20250429120140/https://www.timeanddate.com/holidays/trinidad/diwali>
+        * [Divali 2009](https://www.printery.gov.tt/e-gazette/2009/legal_notices/Legal%20Notice%20No.%20209%20of%202009.pdf)
+        * [Divali 2013](https://www.printery.gov.tt/e-gazette/2013/Legal%20Notice/Legal%20Notice%20No.%20228%20of%203013.pdf)
     """
 
     country = "TT"
@@ -166,8 +168,9 @@ class TTO(TrinidadAndTobago):
 
 class TrinidadAndTobagoHinduHolidays(_CustomHinduHolidays):
     DIWALI_DATES = {
+        2009: (OCT, 17),
         2012: (NOV, 13),
-        2013: (NOV, 4),
+        2013: (NOV, 2),
         2014: (OCT, 23),
         2015: (NOV, 11),
         2016: (OCT, 29),
