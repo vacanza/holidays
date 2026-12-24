@@ -905,9 +905,3 @@ List the supported languages:
 ```shell
 holidays-ics CA --list-languages
 ```
-
-## Pre-generated holiday calendars
-
-Pre-generated calendars are available on the
-[Download Holiday Calendars](https://holidays.readthedocs.io/en/latest/downloads/)
-page. For custom selections, use the holidays-ics tool above.
