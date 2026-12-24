@@ -34,7 +34,6 @@ class Mauritania(HolidayBase, InternationalHolidays, IslamicHolidays):
     # %s (estimated).
     estimated_label = tr("%s (تقديري)")
     supported_languages = ("ar", "bn", "en_US", "fr", "hi", "ur_PK")
-    weekend = {FRI, SAT}
 
     def __init__(self, *args, islamic_show_estimated: bool = True, **kwargs):
         """
@@ -48,7 +47,7 @@ class Mauritania(HolidayBase, InternationalHolidays, IslamicHolidays):
         super().__init__(*args, **kwargs)
 
     def _get_weekend(self, dt: date) -> set[int]:
-        # The weekend moved from Friday-Saturday to Saturday-Sunday on October 1st, 2014.
+        # Mauritania switches from FRI-SAT to SAT-SUN on Oct 1, 2014.
         return {SAT, SUN} if dt >= date(2014, OCT, 1) else {FRI, SAT}
 
     def _populate_public_holidays(self):
