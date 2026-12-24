@@ -1865,8 +1865,8 @@ class TestClosestHoliday(TestCase):
         no holidays in that year returned None (or a stale far-future result
         if that year had been pre-loaded by an earlier lookup).
         """
-        from holidays.financial import XASX  # noqa: PLC0415
-        from holidays.constants import HALF_DAY  # noqa: PLC0415
+        from holidays.financial import XASX
+        from holidays.constants import HALF_DAY
 
         # XASX half-day calendar has no holidays in 2022 or 2023, but does in 2024.
         h = XASX(categories=HALF_DAY)
