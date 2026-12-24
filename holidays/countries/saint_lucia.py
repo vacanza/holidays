@@ -30,7 +30,7 @@ class SaintLucia(ObservedHolidayBase, ChristianHolidays, InternationalHolidays):
     default_language = "en_LC"
     # %s (observed).
     observed_label = tr("%s (observed)")
-    supported_languages = ("en_LC", "en_US")
+    supported_languages = ("en_LC", "en_US", "ur_PK")
     start_year = 1979
 
     def __init__(self, *args, **kwargs):
