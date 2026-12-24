@@ -162,6 +162,19 @@ class TestLuxembourgStockExchange(CommonFinancialTests, TestCase):
             ("2025-12-31", "Saint-Sylvestre (fermeture des marchés à 14h05 CET)"),
         )
 
+    def test_l10n_hi(self):
+        self.assertLocalizedHolidays(
+            "hi",
+            ("2025-01-01", "नव वर्ष दिवस"),
+            ("2025-04-18", "गुड फ्राइडे"),
+            ("2025-04-21", "ईस्टर सोमवार"),
+            ("2025-05-01", "श्रम दिवस"),
+            ("2025-12-24", "क्रिसमस की पूर्व संध्या (बाज़ार मध्य यूरोपीय समयानुसार 14:05 बजे बंद होते हैं)"),
+            ("2025-12-25", "क्रिसमस दिवस"),
+            ("2025-12-26", "संत स्टीफन दिवस"),
+            ("2025-12-31", "नव वर्ष की पूर्व संध्या (बाज़ार मध्य यूरोपीय समयानुसार 14:05 बजे बंद होते हैं)"),
+        )
+
     def test_l10n_uk(self):
         self.assertLocalizedHolidays(
             "uk",
