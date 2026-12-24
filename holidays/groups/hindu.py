@@ -912,7 +912,7 @@ class HinduCalendarHolidays(EasternCalendarHolidays):
         of Bhadrapada (August/September). In Jharkhand, the Karma festival is
         celebrated on Parivartini Ekadashi and ends the next day with Phulkhonsi.
 
-        https://en.wikipedia.org/wiki/Karma_(festival)
+        https://en.wikipedia.org/wiki/Karam_festival
         """
         return self._add_hindu_calendar_holiday(
             name,

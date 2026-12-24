@@ -1262,8 +1262,9 @@ class India(
         # Guru Ravi Das's Birthday.
         self._add_guru_ravidas_jayanti(tr("Guru Ravi Das's Jayanti"))
 
-        # Sarhul (Phulkhonsi).
-        self._add_sarhul_day_two(tr("Sarhul (Phulkhonsi)"))
+        if self._year >= 2025:
+            # Sarhul (Phulkhonsi).
+            self._add_sarhul_day_two(tr("Sarhul (Phulkhonsi)"))
 
         # Rath Yatra.
         self._add_rath_yatra(tr("Rath Yatra"))
@@ -1277,8 +1278,9 @@ class India(
         # Vishwakarma Puja.
         self._add_vishwakarma_puja(tr("Vishwakarma Puja"))
 
-        # Karma Puja (Phulkhonsi).
-        self._add_parivartini_ekadashi_day_two(tr("Karma Puja (Phulkhonsi)"))
+        if self._year >= 2025:
+            # Karma Puja (Phulkhonsi).
+            self._add_parivartini_ekadashi_day_two(tr("Karma Puja (Phulkhonsi)"))
 
         sharad_navratri_dates = {
             2027: (OCT, 1),
