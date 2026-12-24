@@ -2249,6 +2249,13 @@ code when available. The following financial markets are available:
 <td></td>
 </tr>
 <tr>
+<td>Reserve Bank of Australia</td>
+<td>XRBA</td>
+<td>Reserve Bank Information and Transfer System (RITS) holidays</td>
+<td><strong>en_AU</strong></td>
+<td></td>
+</tr>
+<tr>
 <td>Saudi Exchange</td>
 <td>XSAU</td>
 <td>Saudi Exchange (Tadawul) market holidays</td>

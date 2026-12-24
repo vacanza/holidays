@@ -341,6 +341,7 @@ FINANCIAL: RegistryDict = {
     "philippine_stock_exchange": ("PhilippineStockExchange", "XPHS"),
     "prague_stock_exchange": ("PragueStockExchange", "XPRA", "BCPP"),
     "qatar_stock_exchange": ("QatarStockExchange", "DSMD", "QSE"),
+    "reserve_bank_of_australia": ("ReserveBankOfAustralia", "XRBA", "RBA", "RITS"),
     "saudi_exchange": ("SaudiExchange", "XSAU"),
     "shanghai_stock_exchange": ("ShanghaiStockExchange", "XSHG", "SSE"),
     "shenzhen_stock_exchange": ("ShenzhenStockExchange", "XSHE", "SZSE"),
