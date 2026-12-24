@@ -1455,6 +1455,19 @@ class TestStandardMethods(TestCase):
                 self.assertListEqual(hb[86400:zero], [date(1970, 1, 2)])
                 self.assertListEqual(hb[zero:zero], [])
 
+    def test_bool_key_raises_type_error(self):
+        hb = CountryStub3()
+        hb["1970-01-01"] = "First Day"
+
+        for key in (True, False):
+            with self.subTest(key=repr(key)):
+                with self.assertRaises(TypeError):
+                    key in hb
+                with self.assertRaises(TypeError):
+                    hb[key]
+                with self.assertRaises(TypeError):
+                    hb[key] = "Bool Day"
+
     def test_ior(self):
         class KeysOnlyMapping:
             def keys(self):

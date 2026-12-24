@@ -642,6 +642,10 @@ class HolidayBase(dict[date, str]):
         elif isinstance(key, date):
             dt = key
 
+        # Key is `bool` instance.
+        elif isinstance(key, bool):
+            raise TypeError(f"Cannot convert type '{type(key)}' to date.")
+
         # Key is `float` or `int` instance.
         elif isinstance(key, (float, int)):
             dt = datetime.fromtimestamp(key, UTC).date()
