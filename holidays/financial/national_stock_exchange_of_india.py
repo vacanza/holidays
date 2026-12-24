@@ -284,7 +284,7 @@ class NationalStockExchangeOfIndiaStaticHolidays:
     References:
         * [Parliamentary General Election 2014](https://zerodha.com/marketintel/bulletin/52855/expiry-of-all-april-month-derivative-contracts-advanced-to-23rd-april-2014)
         * [Maharashtra Assembly Election 2014](https://web.archive.org/web/20171122173730/https://nseindia.com/content/circulars/CMTR27792.pdf)
-        * [Parliamentary General Election 2019](https://zerodha.com/marketintel/bulletin/214493/trading-holiday-on-account-of-lok-sabha-elections-on-april-29-2019)
+        * [Parliamentary General Election 2019](https://nsearchives.nseindia.com/content/circulars/CMTR40536.pdf)
         * [Maharashtra Assembly Election 2019](https://nsearchives.nseindia.com/content/circulars/MSD42319.pdf)
         * [Ram Mandir Pran Pratishtha 2024](https://zerodha.com/marketintel/bulletin/369149/equity-fo-and-currency-market-holiday-on-monday-january-22-2024)
         * [Parliamentary General Election 2024](https://web.archive.org/web/20250324175440/https://nsearchives.nseindia.com/content/circulars/CMTR61518.pdf)
