@@ -176,6 +176,7 @@ class Switzerland(ObservedHolidayBase, ChristianHolidays, InternationalHolidays)
             # Saint Stephen's Day.
             self._add_christmas_day_two(tr("Stephanstag")),
             rule=TUE_TO_NONE + SAT_TO_NONE,
+            force_observed=True,
         )
 
     def _populate_subdiv_ai_public_holidays(self):
@@ -204,6 +205,7 @@ class Switzerland(ObservedHolidayBase, ChristianHolidays, InternationalHolidays)
             # Saint Stephen's Day.
             self._add_christmas_day_two(tr("Stephanstag")),
             rule=TUE_TO_NONE + SAT_TO_NONE,
+            force_observed=True,
         )
 
     def _populate_subdiv_bl_public_holidays(self):
@@ -391,6 +393,7 @@ class Switzerland(ObservedHolidayBase, ChristianHolidays, InternationalHolidays)
             # Saint Berchtold's Day.
             self._add_new_years_day_two(tr("Berchtoldstag")),
             rule=MON_ONLY,  # Jan 2 is public holiday only when it falls on Monday.
+            force_observed=True,
         )
 
         # Republic Day.
@@ -406,7 +409,9 @@ class Switzerland(ObservedHolidayBase, ChristianHolidays, InternationalHolidays)
         self._add_corpus_christi_day(tr("Fronleichnam"))
 
         # Saint Stephen's Day.
-        self._add_observed(self._add_christmas_day_two(tr("Stephanstag")), rule=MON_ONLY)
+        self._add_observed(
+            self._add_christmas_day_two(tr("Stephanstag")), rule=MON_ONLY, force_observed=True
+        )
 
     def _populate_subdiv_nw_public_holidays(self):
         # Saint Joseph's Day.
@@ -640,6 +645,7 @@ class Switzerland(ObservedHolidayBase, ChristianHolidays, InternationalHolidays)
             # Saint Stephen's Day.
             self._add_christmas_day_two(tr("Stephanstag")),
             rule=TUE_TO_NONE + SAT_TO_NONE,
+            force_observed=True,
         )
 
     def _populate_subdiv_vd_public_holidays(self):

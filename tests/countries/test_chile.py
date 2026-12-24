@@ -49,6 +49,7 @@ class TestChile(CommonCountryTests, TestCase):
         self.assertNoHolidayName(
             name_jan_2, (f"{year}-01-02" for year in range(self.start_year, 2017))
         )
+        self.assertNoNonObservedHoliday("2024-01-02", "2025-01-02")
 
     def test_good_friday(self):
         name = "Viernes Santo"
@@ -228,6 +229,7 @@ class TestChile(CommonCountryTests, TestCase):
         )
         self.assertHolidayName(name, (f"{year}-09-20" for year in range(1932, 1945)))
         self.assertNoHolidayName(name, range(self.start_year, 1932), range(1945, 2007))
+        self.assertNoNonObservedHoliday("2025-09-17", "2025-09-20")
 
     def test_independence_day(self):
         self.assertHolidayName(

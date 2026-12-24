@@ -128,6 +128,9 @@ class TestSwitzerland(CommonCountryTests, TestCase):
         self.assertNoSubdivNeHoliday(
             f"{year}-01-02" for year in self.full_range if year not in ne_years
         )
+        self.assertNoNonObservedHoliday(
+            self.subdiv_holidays_non_observed["NE"], "2024-01-02", "2025-01-02"
+        )
 
     def test_epiphany(self):
         name = "Heilige Drei Könige"
@@ -536,6 +539,9 @@ class TestSwitzerland(CommonCountryTests, TestCase):
         self.assertNoSubdivNeHoliday(
             f"{year}-12-26" for year in self.full_range if year not in ne_years_have
         )
+        self.assertNoNonObservedHoliday(
+            self.subdiv_holidays_non_observed["NE"], "2024-12-26", "2025-12-26"
+        )
 
         # When holiday not present in AI, AR, UR.
         ai_ar_ur_years_dont = {
@@ -571,6 +577,9 @@ class TestSwitzerland(CommonCountryTests, TestCase):
             )
             self.assertNoHoliday(
                 self.subdiv_holidays[subdiv], (f"{year}-12-26" for year in ai_ar_ur_years_dont)
+            )
+            self.assertNoNonObservedHoliday(
+                self.subdiv_holidays_non_observed[subdiv], "2023-12-26", "2026-12-26"
             )
 
     def test_restoration_day(self):
