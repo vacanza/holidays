@@ -1,0 +1,91 @@
+# Cyprus holidays Arabic localization.
+# Copyright (C) 2026, Vacanza.
+# This file is distributed under the same license as the Holidays package.
+# Philopateer Shenouda <philosh45@gmail.com>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Holidays 0.112\n"
+"Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
+"POT-Creation-Date: 2026-12-21 00:00+0000\n"
+"PO-Revision-Date: 2026-12-24 00:00+0000\n"
+"Last-Translator: Philopateer Shenouda <philosh45@gmail.com>\n"
+"Language-Team: Arabic <https://hosted.weblate.org/projects/vacanza/holidays/ar/>\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+"X-Source-Language: el\n"
+
+#. New Year's Day.
+msgid "Πρωτοχρονιά"
+msgstr "رأس السنة الميلادية"
+
+#. Epiphany.
+msgid "Ημέρα των Θεοφανίων"
+msgstr "عيد الغطاس"
+
+#. Green Monday.
+msgid "Καθαρά Δευτέρα"
+msgstr "الاثنين الأخضر"
+
+#. Greek Independence Day.
+msgid "Ημέρα της Ελληνικής Ανεξαρτησίας"
+msgstr "يوم استقلال اليونان"
+
+#. Cyprus National Day.
+msgid "Εθνική Ημέρα Κύπρου"
+msgstr "اليوم الوطني القبرصي"
+
+#. Good Friday.
+msgid "Μεγάλη Παρασκευή"
+msgstr "الجمعة العظيمة"
+
+#. Easter Sunday.
+msgid "Κυριακή του Πάσχα"
+msgstr "أحد القيامة"
+
+#. Easter Monday.
+msgid "Δευτέρα της Διακαινησίμου"
+msgstr "اثنين القيامة"
+
+#. Labor Day.
+msgid "Πρωτομαγιά"
+msgstr "عيد العمال"
+
+#. Pentecost Monday.
+msgid "Δευτέρα του Αγίου Πνεύματος"
+msgstr "اثنين الروح القدس"
+
+#. Dormition of the Mother of God.
+msgid "Κοίμηση της Θεοτόκου"
+msgstr "رقاد السيدة العذراء"
+
+#. Cyprus Independence Day.
+msgid "Ημέρα της Κυπριακής Ανεξαρτησίας"
+msgstr "يوم استقلال قبرص"
+
+#. Ohi Day.
+msgid "Ημέρα του Όχι"
+msgstr "يوم الرفض (أوخي)"
+
+#. Christmas Day.
+msgid "Χριστούγεννα"
+msgstr "عيد الميلاد"
+
+#. Day After Christmas.
+msgid "Επομένη Χριστουγέννων"
+msgstr "اليوم التالي لعيد الميلاد"
+
+#. Easter Tuesday.
+msgid "Τρίτη της Διακαινησίμου"
+msgstr "ثلاثاء القيامة"
+
+#. Holy Saturday.
+msgid "Μεγάλο Σάββατο"
+msgstr "سبت النور"
+
+#. Christmas Eve.
+msgid "Παραμονή Χριστουγέννων"
+msgstr "ليلة عيد الميلاد"
