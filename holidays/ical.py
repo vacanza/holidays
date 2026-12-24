@@ -20,6 +20,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 from holidays.calendars.gregorian import _timedelta
+from holidays.constants import HOLIDAY_NAME_DELIMITER
 from holidays.version import __version__
 
 if TYPE_CHECKING:
@@ -341,9 +342,11 @@ class ICalExporter:
 
         # Merged continuous holiday with the same name and use `DURATION` instead.
         holiday_sequences: dict[str, list[date]] = {}
-        for dt in sorted(self.holidays.keys()):
-            for name in self.holidays.get_list(dt):
-                holiday_sequences.setdefault(name, []).append(dt)
+        # Looking up each date with get_list() can populate additional years.
+        for dt, names in sorted(self.holidays.items()):
+            for name in names.split(HOLIDAY_NAME_DELIMITER):
+                if name:
+                    holiday_sequences.setdefault(name, []).append(dt)
 
         events: list[tuple[date, str, int]] = []
         for name, dates in holiday_sequences.items():

@@ -251,6 +251,24 @@ class TestIcalExporter(TestCase):
         # Combined Holidays List, different language -> language got set to None.
         self._assert_language_not_provided(self.th_holidays + self.jp_holidays)
 
+    def test_generate_does_not_expand_calendar(self):
+        hol = country_holidays("US", expand=False)
+        hol[date(2026, 1, 2)] = "Company closure"
+        hol.expand = True
+        exporter = ICalExporter(hol)
+
+        output = exporter.generate()
+
+        self.assertEqual(hol.years, set())
+        self.assertEqual(len(hol), 1)
+        self.assertIn("SUMMARY:Company closure\r\n", output)
+        self.assertEqual(output, exporter.generate())
+
+    def test_generate_skips_empty_names(self):
+        hol = MockHolidays()
+        hol[date(2024, 1, 1)] = ""
+        self.assertNotIn("BEGIN:VEVENT", ICalExporter(hol).generate())
+
     def test_multiple_holidays_same_date(self):
         # "วันพ่อแห่งชาติ" and "วันชาติ" are both on DEC 5th.
         output = self.th_exporter.generate()
