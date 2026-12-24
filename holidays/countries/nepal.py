@@ -10,8 +10,10 @@
 #  Website: https://github.com/vacanza/holidays
 #  License: MIT (see LICENSE file)
 
+from datetime import date
+
 from holidays.calendars import _CustomIslamicHolidays, _CustomHinduHolidays
-from holidays.calendars.gregorian import JAN, FEB, MAR, APR, MAY, AUG, SEP, OCT, NOV
+from holidays.calendars.gregorian import JAN, FEB, MAR, APR, MAY, JUN, AUG, SEP, OCT, NOV, SAT, SUN
 from holidays.constants import PUBLIC, WORKDAY
 from holidays.groups import (
     ChristianHolidays,
@@ -190,6 +192,15 @@ class Nepal(
 
             # Duwadashi (Dashain).
             self._add_papankusha_duwadashi(tr("दुवादशी (दशैं)"))
+
+    def _get_weekend(self, dt: date) -> set[int]:
+        # Nepal observed a two-day weekend during a trial in 2022 and again from Apr 6, 2026.
+        # https://web.archive.org/web/20220606142018/https://kathmandupost.com/national/2022/06/06/government-rolls-back-sunday-holiday-rule
+        # https://web.archive.org/web/20261218120731/https://kathmandupost.com/national/2026/04/05/government-announces-two-day-weekend-amid-fuel-crisis
+        # Nepal Gazette, Vol. 75, No. 47, Part 5 (Apr 5, 2026).
+        if date(2022, MAY, 15) <= dt <= date(2022, JUN, 14) or dt >= date(2026, APR, 6):
+            return {SAT, SUN}
+        return {SAT}
 
     def _populate_public_holidays(self):
         if self._year >= 2023:

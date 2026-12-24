@@ -577,6 +577,32 @@ class TestNepal(CommonCountryTests, TestCase):
             ("2025-12-30", "तमु ल्हाेसार"),
         )
 
+    def test_weekend(self):
+        for dt in (
+            "2022-05-14",  # SAT.
+            "2022-05-15",  # SUN.
+            "2022-05-21",  # SAT.
+            "2022-05-22",  # SUN.
+            "2022-05-28",  # SAT.
+            "2022-05-29",  # SUN.
+            "2022-06-04",  # SAT.
+            "2022-06-05",  # SUN.
+            "2022-06-11",  # SAT.
+            "2022-06-12",  # SUN.
+            "2022-06-18",  # SAT.
+            "2026-04-11",  # SAT.
+            "2026-04-12",  # SUN.
+        ):
+            self.assertTrue(self.holidays.is_weekend(dt))
+
+        for dt in (
+            "2022-05-08",  # SUN.
+            "2022-06-19",  # SUN.
+            "2025-06-01",  # SUN.
+            "2026-04-05",  # SUN.
+        ):
+            self.assertFalse(self.holidays.is_weekend(dt))
+
     def test_l10n_default(self):
         self.assertLocalizedHolidays(
             ("2024-01-11", "पृथ्वी जयन्ती"),
