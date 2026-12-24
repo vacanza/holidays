@@ -106,10 +106,11 @@ class ChristmasIsland(
 
         # Labor Day.
         name = tr("Labour Day")
-        if self._year in {2009, 2010, 2014, 2021, 2025, 2026, 2027}:
-            self._add_holiday_4th_mon_of_mar(name)
-        else:
+        # Usually the second-to-last Monday of March.
+        if self._year in {2008, 2020}:
             self._add_holiday_3rd_mon_of_mar(name)
+        else:
+            self._add_holiday_7_days_prior_last_mon_of_mar(name)
 
         # Good Friday.
         self._add_good_friday(tr("Good Friday"))

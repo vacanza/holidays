@@ -82,6 +82,7 @@ class TestChristmasIsland(CommonCountryTests, TestCase):
         name = "Labour Day"
         self.assertHolidayName(
             name,
+            "2015-03-23",
             "2020-03-16",
             "2021-03-22",
             "2022-03-21",
