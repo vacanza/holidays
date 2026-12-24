@@ -1,0 +1,77 @@
+#  holidays
+#  --------
+#  A fast, efficient Python library for generating country, province and state
+#  specific sets of holidays on the fly. It aims to make determining whether a
+#  specific date is a holiday as fast and flexible as possible.
+#
+#  Authors: Vacanza Team and individual contributors (see CONTRIBUTORS file)
+#           dr-prodigy <dr.prodigy.github@gmail.com> (c) 2017-2023
+#           ryanss <ryanssdev@icloud.com> (c) 2014-2017
+#  Website: https://github.com/vacanza/holidays
+#  License: MIT (see LICENSE file)
+#
+# Federal Reserve holidays es_US localization.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Holidays 0.112\n"
+"Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
+"POT-Creation-Date: 2026-12-21 16:03+0000\n"
+"PO-Revision-Date: 2026-12-21 16:03+0000\n"
+"Last-Translator: Yash Goyal <yg364550@gmail.com>\n"
+"Language-Team: Holidays Localization Team\n"
+"Language: es_US\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Lingva 5.0.7\n"
+"X-Source-Language: en_US\n"
+
+#. %s (observed).
+#, c-format
+msgid "%s (observed)"
+msgstr "%s (observado)"
+
+#. New Year's Day.
+msgid "New Year's Day"
+msgstr "Año Nuevo"
+
+#. Birthday of Martin Luther King, Jr.
+msgid "Birthday of Martin Luther King, Jr."
+msgstr "Natalicio de Martin Luther King Jr."
+
+#. Washington's Birthday.
+msgid "Washington's Birthday"
+msgstr "Natalicio de Washington"
+
+#. Memorial Day.
+msgid "Memorial Day"
+msgstr "Día de los Caídos"
+
+#. Juneteenth National Independence Day.
+msgid "Juneteenth National Independence Day"
+msgstr "Día Nacional de la Independencia de Juneteenth"
+
+#. Independence Day.
+msgid "Independence Day"
+msgstr "Día de la Independencia"
+
+#. Labor Day.
+msgid "Labor Day"
+msgstr "Día del Trabajo"
+
+#. Columbus Day.
+msgid "Columbus Day"
+msgstr "Día de Colón"
+
+#. Veterans Day.
+msgid "Veterans Day"
+msgstr "Día de los Veteranos"
+
+#. Thanksgiving Day.
+msgid "Thanksgiving Day"
+msgstr "Día de Acción de Gracias"
+
+#. Christmas Day.
+msgid "Christmas Day"
+msgstr "Navidad"

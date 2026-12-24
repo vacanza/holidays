@@ -49,6 +49,17 @@ class MockGroupedHolidays(HolidayBase, ChristianHolidays, InternationalHolidays)
         self.supported_languages = (language,)
 
 
+class MockCategoryHolidays(HolidayBase):
+    """Custom holidays object with a category containing special characters."""
+
+    default_category = "x\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nSUMMARY:Injected, a; b" + "c" * 60
+    supported_categories = (default_category,)
+
+    def _populate(self, year):
+        super()._populate(year)
+        self._add_holiday("Holiday", date(year, 1, 1))
+
+
 class MockDatetime(datetime):
     @classmethod
     def now(cls, tz=None):
@@ -359,6 +370,51 @@ class TestIcalExporter(TestCase):
         # so a name with a semicolon gets split into two separate `VEVENT`s.
         self._assert_special_char_handling("Christmas; Celebration", "Celebration")
 
+        # SEMICOLON without a trailing space, kept in the name and escaped.
+        self._assert_special_char_handling("Semicolon;Holiday", "Semicolon\\;Holiday")
+
+        # LINE BREAK (including Unicode ones), encoded as a literal "\n".
+        for line_break in (
+            "\n",
+            "\r",
+            "\r\n",
+            "\u2028",
+            "\u2029",
+            "\x0b",
+            "\x0c",
+            "\x1c",
+            "\x1d",
+            "\x1e",
+            "\x85",
+        ):
+            self._assert_special_char_handling(
+                f"Line{line_break}Break Holiday", "Line\\nBreak Holiday"
+            )
+            # A trailing line break is preserved.
+            self._assert_special_char_handling(f"Holiday{line_break}", "Holiday\\n")
+            self._assert_special_char_handling(f"Holiday{line_break * 2}", "Holiday\\n\\n")
+            self._assert_special_char_handling(line_break, "\\n")
+
+        # CONTROL CHARACTERS, removed (HTAB and C1 ones are kept).
+        self._assert_special_char_handling(
+            "Control\x00\x08\x1f\x7f\x80\x9f\tHoliday", "Control\x80\x9f\tHoliday"
+        )
+
+    def test_content_line_injection(self):
+        for line_break in ("\r\n", "\u2028"):
+            with self.subTest(line_break=line_break):
+                test_holidays = MockHolidays()._add_custom_holiday(
+                    line_break.join(("Holiday", "END:VEVENT", "BEGIN:VEVENT", "SUMMARY:Injected"))
+                )
+                lines = ICalExporter(test_holidays).generate().splitlines()
+
+                self.assertEqual(lines.count("BEGIN:VEVENT"), 1)
+                self.assertEqual(lines.count("END:VEVENT"), 1)
+                self.assertNotIn("SUMMARY:Injected", lines)
+                self.assertIn(
+                    "SUMMARY:Holiday\\nEND:VEVENT\\nBEGIN:VEVENT\\nSUMMARY:Injected", lines
+                )
+
     def test_localized_holiday_names(self):
         output = self.jp_exporter.generate()
 
@@ -667,3 +723,23 @@ class TestIcalExporter(TestCase):
         output = ICalExporter(multi_category_holidays).generate()
         self.assertNotIn("CATEGORIES:HALF_DAY", output)
         self.assertNotIn("CATEGORIES:UNOFFICIAL", output)
+
+    def test_holidays_category_escaping(self):
+        lines = (
+            ICalExporter(MockCategoryHolidays(years=2024)).generate().split(CONTENT_LINE_DELIMITER)
+        )
+
+        self.assertEqual(lines.count("BEGIN:VEVENT"), 1)
+        self.assertEqual(lines.count("END:VEVENT"), 1)
+        self.assertNotIn("SUMMARY:INJECTED\\, A\\; B" + "C" * 60, lines)
+        self.assertIn(
+            "CATEGORIES:X\\nEND:VEVENT\\nBEGIN:VEVENT\\nSUMMARY:INJECTED\\, A\\; B" + "C" * 10,
+            lines,
+        )
+        self.assertIn(" " + "C" * 50, lines)
+        for line in lines:
+            self.assertLessEqual(
+                len(line.encode()),
+                CONTENT_LINE_MAX_LENGTH,
+                f"Content line exceeds RFC 5545 content line length: {repr(line)}",
+            )

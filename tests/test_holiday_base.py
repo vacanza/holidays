@@ -264,6 +264,8 @@ class TestArgs(TestCase):
         self.assertSetEqual(HolidayBase(years=(2013.0, 2015.0, 2015.0)).years, {2013, 2015})
         self.assertSetEqual(HolidayBase(years=2015).years, {2015})
         self.assertSetEqual(HolidayBase(years=2015.0).years, {2015})
+        self.assertSetEqual(HolidayBase(years="2015").years, {2015})
+        self.assertSetEqual(HolidayBase(years=iter((2013, 2015, 2015))).years, {2013, 2015})
 
 
 class TestCategories(TestCase):
@@ -385,6 +387,19 @@ class TestReassignment(TestCase):
         self.assertSetEqual(hb.years, {2024, 2026})
         self.assertIn("2024-05-01", hb)
         self.assertIn("2026-05-01", hb)
+
+    def test_years_rejects_booleans(self):
+        hb = TestReassignment.CustomClass(years=2024)
+        holidays = dict(hb)
+
+        for years in (False, True, [False], (2026, True)):
+            with self.subTest(years=years):
+                with self.assertRaisesRegex(TypeError, r"Cannot use bool as a year\."):
+                    TestReassignment.CustomClass(years=years)
+                with self.assertRaisesRegex(TypeError, r"Cannot use bool as a year\."):
+                    hb.years = years
+                self.assertSetEqual(hb.years, {2024})
+                self.assertDictEqual(dict(hb), holidays)
 
     def test_years_on_empty_object(self):
         # An object without holidays yet is populated when years are assigned,
@@ -968,6 +983,12 @@ class TestPop(TestCase):
     def setUp(self):
         self.hb = CountryStub1()
 
+    def test_default(self):
+        for default in (None, False, True, 0, "", object()):
+            with self.subTest(default=default):
+                self.assertIs(self.hb.pop("2014-01-02", default), default)
+                self.assertIs(self.hb.pop("2014-01-02", default=default), default)
+
     def test_exception(self):
         self.assertRaises(KeyError, lambda: self.hb.pop("2014-01-02"))
 
@@ -975,10 +996,8 @@ class TestPop(TestCase):
         self.assertRaises(KeyError, lambda: self.hb.pop("2014-01-01"))
 
     def test_success(self):
-        self.assertFalse(self.hb.pop("2014-01-02", False))
-        self.assertTrue(self.hb.pop("2014-01-02", True))
         self.assertIn("2014-01-01", self.hb)
-        self.assertEqual(self.hb.pop("2014-01-01"), "New Year's Day")
+        self.assertEqual(self.hb.pop("2014-01-01", None), "New Year's Day")
         self.assertNotIn("2014-01-01", self.hb)
 
 
