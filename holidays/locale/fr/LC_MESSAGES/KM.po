@@ -88,6 +88,6 @@ msgstr ""
 msgid "Jour férié national"
 msgstr ""
 
-#. Election Partial Day Holiday.
-msgid "Journée chômée partielle d'élection"
+#. Election Rerun Holiday.
+msgid "Jour férié pour la reprise du scrutin"
 msgstr ""

@@ -88,6 +88,6 @@ msgstr "عید الاضحی"
 msgid "Jour férié national"
 msgstr "قومی تعطیل"
 
-#. Election Partial Day Holiday.
-msgid "Journée chômée partielle d'élection"
-msgstr "انتخابات کی جزوی تعطیل"
+#. Election Rerun Holiday.
+msgid "Jour férié pour la reprise du scrutin"
+msgstr "دوبارہ پولنگ کی تعطیل"
