@@ -701,28 +701,24 @@ class HolidayBase(dict[date, str]):
             return super().__repr__()
 
         if hasattr(self, "market"):
+            function_name = "financial_holidays"
             args = [repr(self.market)]
-
-            if self.language is not None:
-                args.append(f"language={self.language!r}")
-
-            return f"holidays.financial_holidays({', '.join(args)})"
-
         elif hasattr(self, "country"):
+            function_name = "country_holidays"
             args = [repr(self.country)]
+        else:
+            return "holidays.HolidayBase()"
 
-            if self.categories != {"public"}:
-                args.append(f"categories={sorted(self.categories)!r}")
+        if self.categories != {"public"}:
+            args.append(f"categories={sorted(self.categories)!r}")
 
-            if self.language is not None:
-                args.append(f"language={self.language!r}")
+        if self.language is not None:
+            args.append(f"language={self.language!r}")
 
-            if self.subdiv:
-                args.append(f"subdiv={self.subdiv!r}")
+        if self.subdiv:
+            args.append(f"subdiv={self.subdiv!r}")
 
-            return f"holidays.country_holidays({', '.join(args)})"
-
-        return "holidays.HolidayBase()"
+        return f"holidays.{function_name}({', '.join(args)})"
 
     def __setattr__(self, key: str, value: Any) -> None:
         if key == "categories":

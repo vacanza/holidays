@@ -17,7 +17,7 @@ from unittest import TestCase
 from unittest.mock import patch
 
 from holidays.calendars.gregorian import JAN, FEB, OCT, DEC, MON, TUE, SAT, SUN, WINTER_SOLSTICE
-from holidays.constants import HOLIDAY_NAME_DELIMITER, OPTIONAL, PUBLIC, SCHOOL
+from holidays.constants import HALF_DAY, HOLIDAY_NAME_DELIMITER, OPTIONAL, PUBLIC, SCHOOL
 from holidays.countries import HK, IM, JP, NO, SA, SJ, UA, US
 from holidays.financial import XSAU, XWAR
 from holidays.groups.christian import ChristianHolidays
@@ -159,6 +159,8 @@ class CountryStub7(CountryStub6):
 
 class MarketStub1(EntityStub):
     market = "MS1"
+    subdivisions = ("Subdiv 1", "Subdiv 2")
+    supported_categories = (HALF_DAY, PUBLIC)
 
 
 class MarketStub2(EntityStub):
@@ -1545,6 +1547,19 @@ class TestRepr(TestCase):
         self.assertEqual(repr(MarketStub1()), "holidays.financial_holidays('MS1')")
         self.assertEqual(
             repr(MarketStub1(language="de")), "holidays.financial_holidays('MS1', language='de')"
+        )
+        self.assertEqual(
+            repr(MarketStub1(subdiv="Subdiv 1")),
+            "holidays.financial_holidays('MS1', subdiv='Subdiv 1')",
+        )
+        self.assertEqual(
+            repr(MarketStub1(categories=HALF_DAY)),
+            "holidays.financial_holidays('MS1', categories=['half_day'])",
+        )
+        self.assertEqual(
+            repr(MarketStub1(categories=(HALF_DAY, PUBLIC), language="de", subdiv="Subdiv 1")),
+            "holidays.financial_holidays('MS1', categories=['half_day', 'public'], "
+            "language='de', subdiv='Subdiv 1')",
         )
 
 
