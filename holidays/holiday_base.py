@@ -1171,12 +1171,20 @@ class HolidayBase(dict[date, str]):
 
         dt = self.__keytransform__(datetime.now().date() if target_date is None else target_date)
         if self.expand:
-            if direction == "forward" and (next_year := dt.year + 1) not in self.years:
-                self.years.add(next_year)
-                self._populate(next_year)
-            elif direction == "backward" and (previous_year := dt.year - 1) not in self.years:
-                self.years.add(previous_year)
-                self._populate(previous_year)
+            # Load adjacent years until a holiday is found, so that years with no
+            # holidays (e.g. some financial calendars) don't silently end the search.
+            # A limit of 10 years is applied to avoid an infinite loop for calendars
+            # that truly have no holidays in a wide range.
+            _max_year_lookahead = 10
+            year_step = 1 if direction == "forward" else -1
+            for _offset in range(1, _max_year_lookahead + 1):
+                adj_year = dt.year + year_step * _offset
+                if adj_year not in self.years:
+                    self.years.add(adj_year)
+                    self._populate(adj_year)
+                # Stop once the adjacent year has at least one holiday.
+                if any(d.year == adj_year for d in self):
+                    break
 
         sorted_dates = sorted(self.keys())
         position = (

@@ -18,10 +18,11 @@ from unittest.mock import patch
 from holidays.calendars.gregorian import JAN, FEB, OCT, DEC, MON, TUE, SAT, SUN
 from holidays.constants import HOLIDAY_NAME_DELIMITER, OPTIONAL, PUBLIC, SCHOOL
 from holidays.countries import HK, IM, JP, NO, SA, SJ, UA, US
-from holidays.financial import XSAU, XWAR
+from holidays.financial import XSAU, XWAR, XASX
 from holidays.groups.christian import ChristianHolidays
 from holidays.groups.custom import StaticHolidays
 from holidays.holiday_base import HolidayBase
+from holidays.constants import HALF_DAY
 
 
 class EntityStubStaticHolidays:
@@ -1854,6 +1855,29 @@ class TestClosestHoliday(TestCase):
         )
         self.assertEqual(us.years, {2024})
         self.assertEqual(set(us.keys()), keys_before)
+
+    def test_get_closest_holiday_skip_empty_years(self):
+        """Regression test for GH-4835.
+
+        When expand=True, years with no holidays must be skipped so that
+        the search continues until it finds a year that actually has holidays.
+        Previously, only a single adjacent year was loaded, so a calendar with
+        no holidays in that year returned None (or a stale far-future result
+        if that year had been pre-loaded by an earlier lookup).
+        """
+        # XASX half-day calendar has no holidays in 2022 or 2023, but does in 2024.
+        h = XASX(categories=HALF_DAY)
+        result = h.get_closest_holiday("2021-12-31")
+        self.assertEqual(
+            result,
+            (date(2024, 12, 24), "Last Business Day before Christmas Day (markets close early)"),
+        )
+
+        # Pre-loading a distant year must not corrupt the result.
+        h2 = XASX(categories=HALF_DAY)
+        h2.get("2030-01-01")
+        result2 = h2.get_closest_holiday("2021-12-31")
+        self.assertEqual(result, result2)
 
     def test_get_closest_holiday_invalid_direction(self):
         self.assertRaises(
