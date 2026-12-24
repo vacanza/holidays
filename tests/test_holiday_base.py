@@ -1713,6 +1713,15 @@ class TestWorkdays(TestCase):
         self.assertEqual(self.hb.get_working_days_count("2024-04-29", "2024-05-05"), 3)
         self.assertEqual(self.hb.get_working_days_count("2024-04-29", "2024-05-06"), 4)
 
+        class CustomCalendar(HolidayBase):
+            def _populate(self, year):
+                if year == 2025:
+                    self[date(2024, 12, 31)] = "Year-end closure"
+
+        hb = CustomCalendar()
+        self.assertEqual(hb.get_working_days_count("2024-12-31", "2025-01-01"), 1)
+        self.assertEqual(hb.get_working_days_count("2025-01-01", "2024-12-31"), 1)
+
 
 class TestClosestHoliday(TestCase):
     def setUp(self):

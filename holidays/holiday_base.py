@@ -521,11 +521,7 @@ class HolidayBase(dict[date, str]):
             if diff_days < 0 <= step or diff_days >= 0 > step:
                 step = -step
 
-            if self.expand:
-                for year in range(min(start.year, stop.year), max(start.year, stop.year) + 1):
-                    if year not in self.years:
-                        self.years.add(year)
-                        self._populate(year)
+            self._expand_years(start, stop)
 
             if step > 0:
                 days = [
@@ -568,6 +564,14 @@ class HolidayBase(dict[date, str]):
             for key, value in other:
                 self[key] = value
         return self
+
+    def _expand_years(self, start: date, stop: date) -> None:
+        """Populate missing years in the inclusive date range when expansion is enabled."""
+        if self.expand:
+            for year in range(min(start.year, stop.year), max(start.year, stop.year) + 1):
+                if year not in self.years:
+                    self.years.add(year)
+                    self._populate(year)
 
     @staticmethod
     def _parse_date(key: DateLike) -> date:
@@ -1213,6 +1217,7 @@ class HolidayBase(dict[date, str]):
         dt2 = self._parse_date(end)
         if dt1 > dt2:
             dt1, dt2 = dt2, dt1
+        self._expand_years(dt1, dt2)
         days = (dt2 - dt1).days + 1
         return sum(self.is_working_day(_timedelta(dt1, n)) for n in range(days))
 
