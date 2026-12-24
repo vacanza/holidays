@@ -1577,7 +1577,9 @@ class TestSpecialHolidaysMultiple(TestCase):
                     rf"{removal_cls.__name__}\.special_public_holidays{entry} does not match",
                 ),
             ):
-                CountryStub8((Parent, removal_cls))
+                hb = CountryStub8((Parent, removal_cls))
+            # The other dictionary is left intact.
+            self.assertEqual(hb.special_public_holidays_observed, {2024: ((FEB, 20, "Holiday"),)})
 
         # A removal affects only entries merged before it.
         with self.assertWarnsRegex(UserWarning, r"WrongDate\.special_public_holidays\[2024\]"):
