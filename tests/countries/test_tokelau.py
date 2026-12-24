@@ -90,3 +90,14 @@ class TestTokelau(CommonCountryTests, TestCase):
             ("2022-12-25", "Aho Kilihimahi"),
             ("2022-12-26", "Tua-aho Kilihimahi"),
         )
+
+    def test_l10n_ur_pk(self):
+        self.assertLocalizedHolidays(
+            "ur_PK",
+            ("2022-01-01", "نئے سال کا دن"),
+            ("2022-04-15", "گڈ فرائیڈے"),
+            ("2022-04-18", "ایسٹر پیر"),
+            ("2022-09-03", "یوم ٹوکیہیگا"),
+            ("2022-12-25", "کرسمس کا دن"),
+            ("2022-12-26", "باکسنگ ڈے"),
+        )
