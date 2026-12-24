@@ -856,6 +856,20 @@ class TestHolidaySum(TestCase):
         self.assertDictEqual(dict(combined), {date(2026, 1, 1): "Company holiday"})
         self.assertEqual(combined["2026-01-01"], "Company holiday; New Year's Day")
 
+    def test_add_custom_holidays_on_nested_sum(self):
+        inner = HolidayBase(expand=False) + HolidayBase(expand=False)
+        inner.append({"2025-07-04": "Company holiday", "2026-01-02": "Office closure"})
+        country = US(years=2025)
+
+        for combined in (inner + country, country + inner):
+            self.assertSetEqual(combined.years, {2025})
+            self.assertEqual(combined["2025-07-04"], "Company holiday; Independence Day")
+            self.assertEqual(dict(combined)[date(2026, 1, 2)], "Office closure")
+            self.assertSetEqual(combined.years, {2025})
+
+        self.assertSetEqual(inner.years, set())
+        self.assertSetEqual(country.years, {2025})
+
     def test_add_financial(self):
         hb_1 = MarketStub1(years=2013)
         hb_2 = MarketStub2(years=(2014, 2015))
