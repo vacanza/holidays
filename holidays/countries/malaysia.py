@@ -214,16 +214,9 @@ class Malaysia(
         super().__init__(*args, **kwargs)
 
     def _get_weekend(self, dt: date) -> set[int]:
-        friday_saturday_subdivisions = {"02", "03", "11"}
-        if dt.year <= 1994 or 2014 <= dt.year <= 2024:
-            friday_saturday_subdivisions.add("01")
-
-        subdivisions = (
-            tuple(self.subdivisions_aliases.get(subdiv, subdiv) for subdiv in self.subdiv)
-            if isinstance(self.subdiv, tuple)
-            else (self._normalized_subdiv,)
-        )
-        if all(subdiv in friday_saturday_subdivisions for subdiv in subdivisions):
+        if (
+            self._normalized_subdiv == "01" and (dt.year <= 1994 or 2014 <= dt.year <= 2024)
+        ) or self._normalized_subdiv in {"02", "03", "11"}:
             return {FRI, SAT}
         else:
             return {SAT, SUN}

@@ -56,7 +56,8 @@ def country_holidays(
         subdiv:
             The subdivision (e.g. state or province) as a ISO 3166-2 code
             or its alias; not implemented for all countries (see documentation).
-            Pass a tuple to get holidays of multiple subdivisions.
+            Pass a tuple of two or more subdivisions to return a
+            [`HolidaySum`][holidays.holiday_base.HolidaySum].
 
         years:
             The year(s) to pre-calculate holidays for at instantiation.

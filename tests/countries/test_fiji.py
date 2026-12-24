@@ -86,6 +86,7 @@ class TestFiji(CommonCountryTests, TestCase):
             "2024-05-13",
             "2025-05-12",
             "2026-05-15",
+            "2027-05-14",
         )
         self.assertHolidayName(name, range(2023, self.end_year))
         self.assertNoHolidayName(name, range(self.start_year, 2023))
@@ -130,8 +131,12 @@ class TestFiji(CommonCountryTests, TestCase):
 
     def test_fiji_day(self):
         self.assertHolidayName("Fiji Day", (f"{year}-10-10" for year in self.full_range))
-        self.assertHolidayName("Fiji Day (observed)", "2026-10-12")
-        self.assertNoNonObservedHoliday("2026-10-12")
+        dt_obs = (
+            "2026-10-12",
+            "2027-10-11",
+        )
+        self.assertHolidayName("Fiji Day (observed)", dt_obs)
+        self.assertNoNonObservedHoliday(dt_obs)
 
     def test_diwali(self):
         name = "Diwali"
@@ -148,6 +153,7 @@ class TestFiji(CommonCountryTests, TestCase):
             "2024-11-01",
             "2025-10-21",
             "2026-11-08",
+            "2027-10-29",
         )
 
         dt_obs = (
@@ -193,6 +199,7 @@ class TestFiji(CommonCountryTests, TestCase):
             "2024-09-16",
             "2025-09-06",
             "2026-08-24",
+            "2027-08-16",
         )
         self.assertIslamicNoEstimatedHolidayName(name, self.full_range)
 
@@ -350,6 +357,26 @@ class TestFiji(CommonCountryTests, TestCase):
             ("2026-12-25", "Christmas Day"),
             ("2026-12-26", "Boxing Day"),
             ("2026-12-28", "Boxing Day (observed)"),
+        )
+
+    def test_2027(self):
+        # https://web.archive.org/web/20261221091351/https://www.fiji.gov.fj/Public-Holidays/
+        self.assertHolidaysInYear(
+            2027,
+            ("2027-01-01", "New Year's Day"),
+            ("2027-03-26", "Good Friday"),
+            ("2027-03-27", "Easter Saturday"),
+            ("2027-03-29", "Easter Monday"),
+            ("2027-05-14", "Girmit Day"),
+            ("2027-05-28", "Ratu Sir Lala Sukuna Day"),
+            ("2027-08-16", "Prophet Mohammed's Birthday"),
+            ("2027-10-10", "Fiji Day"),
+            ("2027-10-11", "Fiji Day (observed)"),
+            ("2027-10-29", "Diwali"),
+            ("2027-12-25", "Christmas Day"),
+            ("2027-12-26", "Boxing Day"),
+            ("2027-12-27", "Christmas Day (observed)"),
+            ("2027-12-28", "Boxing Day (observed)"),
         )
 
     def test_l10n_default(self):

@@ -457,14 +457,15 @@ the built-in `sum` function:
 ['AB', 'BC', 'MB', 'NB', 'NL', 'NS', 'NT', 'NU', 'ON', 'PE', 'QC', 'SK', 'YT']
 ```
 
-To get holidays of several subdivisions in one object, pass them as a tuple:
+Pass a tuple of subdivisions to get a `HolidaySum`. Each subdivision calculates its observed
+holidays independently before the calendars are combined:
 
 ``` python
 >>> on_qc = holidays.CA(subdiv=('ON', 'QC'))
 >>> on_qc.get('2024-02-19')
-"Family Day"
+'Family Day'
 >>> on_qc.get('2024-06-24')
-"Saint Jean Baptiste Day"
+'Saint Jean Baptiste Day'
 ```
 
 ## Creating custom holidays (or augmenting existing ones with private ones)

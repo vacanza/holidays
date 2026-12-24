@@ -176,6 +176,7 @@ class TestMauritius(CommonCountryTests, TestCase):
             "2023-04-22",
             "2024-04-11",
             "2025-04-01",
+            "2026-03-21",
         )
         self.assertIslamicNoEstimatedHolidayName(name, self.full_range)
         obs_dts = (
@@ -196,6 +197,7 @@ class TestMauritius(CommonCountryTests, TestCase):
             "2023-02-04",
             "2024-01-25",
             "2025-02-11",
+            "2026-02-01",
         )
         self.assertHolidayName(name, self.full_range)
         obs_dts = (
@@ -253,9 +255,12 @@ class TestMauritius(CommonCountryTests, TestCase):
             "2023-09-20",
             "2024-09-08",
             "2025-08-28",
+            "2026-09-15",
+            "2027-09-05",
         )
         self.assertHolidayName(name, range(2001, 2036))
         obs_dts = (
+            "2027-09-06",
             "2030-09-02",
             "2033-08-29",
         )

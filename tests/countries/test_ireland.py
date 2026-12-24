@@ -125,6 +125,18 @@ class TestIreland(CommonCountryTests, TestCase):
         self.assertHolidayName(name, range(self.start_year, 1973))
         self.assertNoHolidayName(name, range(1973, self.end_year))
 
+    def test_whit_monday_l10n_hi(self):
+        self.assertLocalizedHolidays(
+            "hi",
+            ("1972-03-17", "संत पैट्रिक दिवस"),
+            ("1972-03-31", "गुड फ्राइडे"),
+            ("1972-04-03", "ईस्टर सोमवार"),
+            ("1972-05-22", "पेंतेकोस्त सोमवार"),
+            ("1972-08-07", "अगस्त बैंक अवकाश"),
+            ("1972-12-25", "क्रिसमस दिवस"),
+            ("1972-12-26", "संत स्टीफन दिवस"),
+        )
+
     def test_august_bank_holiday(self):
         name = "August Bank Holiday"
         self.assertHolidayName(
@@ -234,6 +246,22 @@ class TestIreland(CommonCountryTests, TestCase):
             ("2024-10-28", "Lá Saoire Bainc Dheireadh Fómhair"),
             ("2024-12-25", "Lá Nollag"),
             ("2024-12-26", "Lá Fhéile Stiofáin"),
+        )
+
+    def test_l10n_hi(self):
+        self.assertLocalizedHolidays(
+            "hi",
+            ("2024-01-01", "नए साल का दिन"),
+            ("2024-02-05", "संत ब्रिगिड दिवस"),
+            ("2024-03-17", "संत पैट्रिक दिवस"),
+            ("2024-03-29", "गुड फ्राइडे"),
+            ("2024-04-01", "ईस्टर सोमवार"),
+            ("2024-05-06", "मई बैंक अवकाश"),
+            ("2024-06-03", "जून बैंक अवकाश"),
+            ("2024-08-05", "अगस्त बैंक अवकाश"),
+            ("2024-10-28", "अक्टूबर बैंक अवकाश"),
+            ("2024-12-25", "क्रिसमस दिवस"),
+            ("2024-12-26", "संत स्टीफन दिवस"),
         )
 
     def test_l10n_uk(self):

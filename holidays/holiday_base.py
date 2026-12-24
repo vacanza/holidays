@@ -22,7 +22,7 @@ from datetime import UTC, date, datetime, timedelta
 from functools import cached_property
 from gettext import gettext, translation
 from pathlib import Path
-from typing import Any, Literal, cast
+from typing import Any, Literal, Self, cast
 
 from dateutil.parser import parse
 
@@ -43,6 +43,8 @@ from holidays.calendars.gregorian import (
 )
 from holidays.constants import HOLIDAY_NAME_DELIMITER, PUBLIC, DEFAULT_START_YEAR, DEFAULT_END_YEAR
 from holidays.helpers import _normalize_arguments, _normalize_tuple
+
+_DEFAULT_NOT_GIVEN = object()
 
 CategoryArg = str | Iterable[str]
 DateArg = date | tuple[int, int] | tuple[int, int, int]
@@ -172,6 +174,40 @@ class HolidayBase(dict[date, str]):
 
         return normalized
 
+    @staticmethod
+    def _normalize_years(years: YearArg | None) -> set[int]:
+        """Normalize and validate the given years, rejecting booleans.
+
+        Args:
+            years:
+                Requested year or iterable of years.
+
+        Returns:
+            The normalized years.
+
+        Raises:
+            TypeError:
+                If a boolean value is provided directly or inside an iterable,
+                or if a value cannot be converted to an integer (e.g. `None`
+                inside an iterable).
+
+            ValueError:
+                If a string value is not a valid integer.
+        """
+
+        def convert_to_year(value: Any) -> int:
+            if isinstance(value, bool):
+                raise TypeError("Cannot use bool as a year.")
+            return int(value)
+
+        return _normalize_arguments(convert_to_year, years)
+
+    def __new__(cls, /, *args, **kwargs):
+        subdiv = kwargs.get("subdiv")
+        if isinstance(subdiv, tuple) and len(subdiv) > 1:
+            return HolidaySum._from_subdivisions(cls, *args, **kwargs)
+        return super().__new__(cls)
+
     def __init__(
         self,
         years: YearArg | None = None,
@@ -200,7 +236,8 @@ class HolidayBase(dict[date, str]):
             subdiv:
                 The subdivision (e.g. state or province) as a ISO 3166-2 code
                 or its alias; not implemented for all countries (see documentation).
-                Pass a tuple to get holidays of multiple subdivisions.
+                Pass a tuple of two or more subdivisions to return a
+                [`HolidaySum`][holidays.holiday_base.HolidaySum].
 
             prov:
                 *deprecated* use `subdiv` instead.
@@ -252,10 +289,12 @@ class HolidayBase(dict[date, str]):
         categories = self._normalize_categories(categories)
 
         # Subdivision validation.
+        if isinstance(subdiv, tuple) and len(subdiv) == 1:
+            subdiv = subdiv[0]
         if subdiv := subdiv or prov or state:
-            subdivs = subdiv if isinstance(subdiv, tuple) else (subdiv,)
             # Handle subdivisions passed as integers.
-            subdivs = tuple(str(s) if isinstance(s, int) else s for s in subdivs)
+            if isinstance(subdiv, int):
+                subdiv = str(subdiv)
 
             subdivision_aliases = tuple(self.subdivisions_aliases)
             supported_subdivisions = set(
@@ -272,12 +311,9 @@ class HolidayBase(dict[date, str]):
             )
 
             # Unsupported subdivisions.
-            if not isinstance(self, HolidaySum) and (
-                unsupported_subdivisions := [s for s in subdivs if s not in supported_subdivisions]
-            ):
+            if not isinstance(self, HolidaySum) and subdiv not in supported_subdivisions:
                 raise NotImplementedError(
-                    f"Entity `{self._entity_code}` does not have subdivision "
-                    f"{', '.join(unsupported_subdivisions)}"
+                    f"Entity `{self._entity_code}` does not have subdivision {subdiv}"
                 )
 
             # Deprecated arguments.
@@ -288,7 +324,7 @@ class HolidayBase(dict[date, str]):
                 )
 
             # Deprecated subdivisions.
-            if any(s in self._deprecated_subdivisions for s in subdivs):
+            if subdiv in self._deprecated_subdivisions:
                 warnings.warn(
                     "This subdivision is deprecated and will be removed after "
                     "Dec, 1 2023. The list of supported subdivisions: "
@@ -297,8 +333,6 @@ class HolidayBase(dict[date, str]):
                     f"{', '.join(sorted(subdivision_aliases))}.",
                     DeprecationWarning,
                 )
-
-            subdiv = subdivs[0] if len(subdivs) == 1 else subdivs
 
         # Special holidays validation.
         if (has_substituted_holidays := getattr(self, "has_substituted_holidays", False)) and (
@@ -318,7 +352,7 @@ class HolidayBase(dict[date, str]):
         self.observed = observed
         self.subdiv = subdiv
         self.weekend_workdays = getattr(self, "weekend_workdays", set())
-        self.years = _normalize_arguments(int, years)
+        self.years = self._normalize_years(years)
 
         # Configure l10n related attributes.
         self._init_translation()
@@ -381,6 +415,29 @@ class HolidayBase(dict[date, str]):
             raise TypeError(f"Cannot convert type '{type(key)}' to date.")
 
         return dict.__contains__(cast("dict[Any, Any]", self), self.__keytransform__(key))
+
+    def __copy__(self) -> Self:
+        obj = self.__class__.__new__(self.__class__)
+        obj.__dict__.update(
+            (name, value.copy() if isinstance(value, set) else value)
+            for name, value in self.__dict__.items()
+        )
+        obj.__dict__["weekend"] = self.weekend.copy()
+        dict.update(obj, self)
+
+        return obj
+
+    def __deepcopy__(self, memo: dict[int, Any]) -> Self:
+        obj = self.__class__.__new__(self.__class__)
+        memo[id(self)] = obj
+        obj.__dict__.update(
+            (name, value if name == "tr" else copy.deepcopy(value, memo))
+            for name, value in self.__dict__.items()
+        )
+        obj.__dict__["weekend"] = copy.deepcopy(self.weekend, memo)
+        dict.update(obj, self)
+
+        return obj
 
     def __eq__(self, other: object) -> bool:
         if not isinstance(other, HolidayBase):
@@ -549,6 +606,30 @@ class HolidayBase(dict[date, str]):
         state.pop("tr", None)
         return state
 
+    def __ior__(self, other: Any) -> Self:  # type: ignore[override, misc]
+        """Update the object in place with `|=`.
+
+        Like in [update()][holidays.holiday_base.HolidayBase.update], the keys are
+        converted to `datetime.date` and the names of holidays falling on the same
+        date are merged.
+
+        Args:
+            other:
+                A dictionary (or an iterable of key/value pairs) where keys are dates
+                and values are holiday names.
+
+        Returns:
+            The updated object.
+        """
+
+        if hasattr(other, "keys"):
+            for key in other.keys():  # noqa: SIM118
+                self[key] = other[key]
+        else:
+            for key, value in other:
+                self[key] = value
+        return self
+
     def __keytransform__(self, key: DateLike) -> date:
         """Convert various date-like formats to `datetime.date`.
 
@@ -657,7 +738,7 @@ class HolidayBase(dict[date, str]):
         if key == "categories":
             value = self._normalize_categories(value)
         elif key == "years":
-            value = _normalize_arguments(int, value)
+            value = self._normalize_years(value)
 
         dict.__setattr__(self, key, value)
 
@@ -945,20 +1026,8 @@ class HolidayBase(dict[date, str]):
             return None
 
         self._year = year
-        if isinstance(self.subdiv, tuple):
-            # Populate each subdivision separately so that their holidays don't affect each other.
-            for subdiv in self.subdiv:
-                subdiv_holidays = self.__class__.__new__(self.__class__)
-                subdiv_holidays.__dict__.update(
-                    self.__dict__, _year=year, expand=False, subdiv=subdiv
-                )
-                subdiv_holidays.__dict__.pop("_normalized_subdiv", None)
-                subdiv_holidays._populate_common_holidays()
-                subdiv_holidays._populate_subdiv_holidays()
-                self.update(cast("dict[DateLike, str]", subdiv_holidays))
-        else:
-            self._populate_common_holidays()
-            self._populate_subdiv_holidays()
+        self._populate_common_holidays()
+        self._populate_subdiv_holidays()
 
     def _populate_common_holidays(self):
         """Populate entity common holidays."""
@@ -1228,7 +1297,7 @@ class HolidayBase(dict[date, str]):
         dt = self.__keytransform__(key)
         return dt in self.weekend_workdays if self._is_weekend(dt) else dt not in self
 
-    def pop(self, key: DateLike, default: str | Any = None) -> str | Any:
+    def pop(self, key: DateLike, default: str | Any = _DEFAULT_NOT_GIVEN) -> str | Any:
         """Remove a holiday for a given date and return its name.
 
         If the specified date is a holiday, it will be removed, and its name will
@@ -1245,7 +1314,7 @@ class HolidayBase(dict[date, str]):
                 * `str` of any format recognized by `dateutil.parser.parse()`
 
             default:
-                The default value to return if no match is found.
+                The default value to return if no match is found, including `None`.
 
         Returns:
             The name of the removed holiday if the date was a holiday, otherwise
@@ -1254,7 +1323,7 @@ class HolidayBase(dict[date, str]):
         Raises:
             KeyError: if date is not a holiday and default is not given.
         """
-        if default is None:
+        if default is _DEFAULT_NOT_GIVEN:
             return dict.pop(self, self.__keytransform__(key))
 
         return dict.pop(self, self.__keytransform__(key), default)
@@ -1410,12 +1479,29 @@ class HolidaySum(HolidayBase):
     """Countries included in the addition."""
     market: str | list[str]  # type: ignore[assignment]
     """Markets included in the addition."""
-    subdiv: str | list[str] | None  # type: ignore[assignment]
+    subdiv: str | tuple[str, ...] | list[str] | None  # type: ignore[assignment]
     """Subdivisions included in the addition."""
     holidays: list[HolidayBase]
     """The original HolidayBase objects included in the addition."""
     years: set[int]
     """The years calculated."""
+
+    @classmethod
+    def _from_subdivisions(cls, entity, /, *args, subdiv, **kwargs):
+        """Build each subdivision independently, then populate their union once."""
+        years = kwargs.pop("years", None)
+        first = entity(*args, subdiv=subdiv[0], **kwargs)
+        kwargs["categories"] = first.categories
+        result = cls(first, entity(*args, subdiv=subdiv[1], **kwargs))
+        result.holidays.extend(entity(*args, subdiv=code, **kwargs) for code in subdiv[2:])
+        result.subdiv = tuple(calendar.subdiv for calendar in result.holidays)
+        result.default_language = first.default_language
+        result.supported_languages = first.supported_languages
+        result.default_category = first.default_category
+        result.supported_categories = first.supported_categories
+        result.categories = first.categories
+        result.years = years if years is not None else first.years
+        return result
 
     def __init__(self, h1: "HolidayBase | HolidaySum", h2: "HolidayBase | HolidaySum") -> None:
         """
@@ -1481,8 +1567,30 @@ class HolidaySum(HolidayBase):
         # supported_languages is used for iCalExporter language check as well.
         self.supported_languages = (h1_language,) if h1_language else ()
 
+    def __copy__(self) -> Self:
+        obj = super().__copy__()
+        obj.__dict__["holidays"] = [h.copy() for h in self.holidays]
+        for name in ("country", "market", "subdiv"):
+            if isinstance(value := self.__dict__.get(name), list):
+                obj.__dict__[name] = value.copy()
+        obj.__dict__.pop("_entity_code", None)
+
+        return obj
+
+    def _get_weekend(self, dt: date) -> set[int]:
+        if isinstance(self.subdiv, tuple):
+            weekend = self.holidays[0]._get_weekend(dt)
+            if all(cal._get_weekend(dt) == weekend for cal in self.holidays[1:]):
+                return weekend
+        return super()._get_weekend(dt)
+
     def _populate(self, year):
         for operand in self.holidays:
+            if isinstance(self.subdiv, tuple):
+                if operand.observed != self.observed:
+                    operand.observed = self.observed
+                if operand.categories != self.categories:
+                    operand.categories = self.categories
             if year not in operand.years:
                 operand.years.add(year)
                 operand._populate(year)
