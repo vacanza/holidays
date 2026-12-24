@@ -179,11 +179,13 @@ class TestPhilippines(CommonCountryTests, TestCase):
         )
 
     def test_labor_day(self):
+        name = "Labor Day"
         self.assertHolidayName(
-            "Labor Day",
+            name,
             (f"{year}-05-01" for year in set(self.full_range) - {2010}),
             "2010-05-03",
         )
+        self.assertNoHolidayName(name, "2010-05-01")
 
     def test_independence_day(self):
         self.assertHolidayName(
@@ -217,6 +219,7 @@ class TestPhilippines(CommonCountryTests, TestCase):
             "2008-08-18",
             "2024-08-23",
         )
+        self.assertNoHolidayName(name, "2010-08-23")
         self.assertNoHolidayName(name, range(self.start_year, 2004))
 
     def test_national_heroes_day(self):
@@ -313,6 +316,7 @@ class TestPhilippines(CommonCountryTests, TestCase):
             "2024-04-10",
             "2025-04-01",
         )
+        self.assertNoHolidayName(name, "2016-07-07")
         self.assertIslamicNoEstimatedHolidayName(name, range(2002, self.end_year))
         self.assertNoIslamicNoEstimatedHolidayName(name, range(self.start_year, 2002))
 
@@ -330,6 +334,7 @@ class TestPhilippines(CommonCountryTests, TestCase):
             "2024-06-17",
             "2025-06-06",
         )
+        self.assertNoHolidayName(name, "2010-11-17", "2016-09-10", "2017-09-02")
         self.assertIslamicNoEstimatedHolidayName(name, range(2010, self.end_year))
         self.assertNoIslamicNoEstimatedHolidayName(name, range(self.start_year, 2010))
 
