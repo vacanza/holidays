@@ -1,0 +1,97 @@
+#  holidays
+#  --------
+#  A fast, efficient Python library for generating country, province and state
+#  specific sets of holidays on the fly. It aims to make determining whether a
+#  specific date is a holiday as fast and flexible as possible.
+#
+#  Authors: Vacanza Team and individual contributors (see CONTRIBUTORS file)
+#           dr-prodigy <dr.prodigy.github@gmail.com> (c) 2017-2023
+#           ryanss <ryanssdev@icloud.com> (c) 2014-2017
+#  Website: https://github.com/vacanza/holidays
+#  License: MIT (see LICENSE file)
+#
+# Pakistan holidays hi localization.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Holidays 0.112\n"
+"Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
+"POT-Creation-Date: 2026-12-16 23:52+0530\n"
+"PO-Revision-Date: 2026-12-24 17:15+0500\n"
+"Last-Translator: Abdul Ahad Ali Khan <144377818+abdulahadalikhan12@users.noreply.github.com>\n"
+"Language-Team: Holidays Localization Team\n"
+"Language: hi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Lingva 5.0.7\n"
+"X-Source-Language: en_PK\n"
+
+#. %s (estimated).
+#, c-format
+msgid "%s (estimated)"
+msgstr "%s (अनुमानित)"
+
+#. Kashmir Solidarity Day.
+msgid "Kashmir Solidarity Day"
+msgstr "कश्मीर एकजुटता दिवस"
+
+#. Pakistan Day.
+msgid "Pakistan Day"
+msgstr "पाकिस्तान दिवस"
+
+#. Labor Day.
+msgid "Labour Day"
+msgstr "मजदूर दिवस"
+
+#. Youm-e-Takbeer.
+msgid "Youm-e-Takbeer"
+msgstr "यौम-ए-तकबीर"
+
+#. Independence Day.
+msgid "Independence Day"
+msgstr "स्वतंत्रता दिवस"
+
+#. Iqbal Day.
+msgid "Iqbal Day"
+msgstr "इकबाल दिवस"
+
+#. Quaid-e-Azam Day.
+msgid "Quaid-e-Azam Day"
+msgstr "कायद-ए-आज़म दिवस"
+
+#. Eid al-Fitr.
+msgid "Eid-ul-Fitr"
+msgstr "ईद-उल-फितर"
+
+#. Eid al-Adha.
+msgid "Eid-ul-Adha"
+msgstr "ईद-उल-ज़ुहा"
+
+#. Prophet's Birthday.
+msgid "Eid Milad-un-Nabi"
+msgstr "मिलाद-उन-नबी"
+
+#. Ashura.
+msgid "Ashura"
+msgstr "मुहर्रम"
+
+#. Bank Holiday.
+msgid "Bank Holiday"
+msgstr "बैंक अवकाश"
+
+#. Bank Holiday for Zakat Deduction.
+msgid "Bank Holiday for Zakat Deduction"
+msgstr "ज़कात कटौती के लिए बैंक अवकाश"
+
+#. General Election Day.
+msgid "General Election Day"
+msgstr "आम चुनाव दिवस"
+
+#. Benazir Bhutto's Martyrdom Day.
+msgid "Benazir Bhutto's Martyrdom Day"
+msgstr "बेनज़ीर भुट्टो शहादत दिवस"
+
+#. Love for the Prophet Day.
+msgid "Youm-e-Ishq-e-Rasool"
+msgstr "यौम-ए-इश्क-ए-रसूल"

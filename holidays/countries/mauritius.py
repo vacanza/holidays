@@ -55,6 +55,7 @@ class Mauritius(
         * [Eid-ul-Fitr 2026](https://web.archive.org/web/20261220110348/https://defimedia.info/eid-ul-fitr-celebree-ce-samedi-21-mars-maurice)
         * [The Economic and Financial Measures (Miscellaneous Provisions) Bill 2026](https://web.archive.org/web/20261031112209/https://mauritiusassembly.govmu.org/mauritiusassembly/wp-content/uploads/2026/07/bill1326.pdf)
         * [Public Holiday on November 9, 2026](https://web.archive.org/web/20261110142327/https://pmo.govmu.org/Communique/Communiqu%C3%A9_PMO_Public%20Holiday.pdf)
+        * [2027](https://web.archive.org/web/20261031112206/https://pmo.govmu.org/Communique/Public_Holidays_2027.pdf)
     """
 
     country = "MU"
@@ -176,6 +177,7 @@ class MauritiusHinduHolidays(_CustomHinduHolidays):
         2024: (SEP, 8),
         2025: (AUG, 28),
         2026: (SEP, 15),
+        2027: (SEP, 5),
     }
 
     # https://web.archive.org/web/20240910225221/https://www.timeanddate.com/holidays/mauritius/thaipoosam-cavadee

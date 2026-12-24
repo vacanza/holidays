@@ -264,6 +264,8 @@ class TestArgs(TestCase):
         self.assertSetEqual(HolidayBase(years=(2013.0, 2015.0, 2015.0)).years, {2013, 2015})
         self.assertSetEqual(HolidayBase(years=2015).years, {2015})
         self.assertSetEqual(HolidayBase(years=2015.0).years, {2015})
+        self.assertSetEqual(HolidayBase(years="2015").years, {2015})
+        self.assertSetEqual(HolidayBase(years=iter((2013, 2015, 2015))).years, {2013, 2015})
 
 
 class TestCategories(TestCase):
@@ -385,6 +387,19 @@ class TestReassignment(TestCase):
         self.assertSetEqual(hb.years, {2024, 2026})
         self.assertIn("2024-05-01", hb)
         self.assertIn("2026-05-01", hb)
+
+    def test_years_rejects_booleans(self):
+        hb = TestReassignment.CustomClass(years=2024)
+        holidays = dict(hb)
+
+        for years in (False, True, [False], (2026, True)):
+            with self.subTest(years=years):
+                with self.assertRaisesRegex(TypeError, r"Cannot use bool as a year\."):
+                    TestReassignment.CustomClass(years=years)
+                with self.assertRaisesRegex(TypeError, r"Cannot use bool as a year\."):
+                    hb.years = years
+                self.assertSetEqual(hb.years, {2024})
+                self.assertDictEqual(dict(hb), holidays)
 
     def test_years_on_empty_object(self):
         # An object without holidays yet is populated when years are assigned,

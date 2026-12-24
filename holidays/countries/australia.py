@@ -132,7 +132,7 @@ class Australia(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, S
         "City of Brisbane": "Brisbane",
     }
     supported_categories = (BANK, HALF_DAY, PUBLIC, SCHOOL)
-    supported_languages = ("en_AU", "en_US", "th")
+    supported_languages = ("en_AU", "en_US", "hi", "th")
 
     # %s (from 6pm).
     begin_6pm_label = tr("%s (from 6pm)")

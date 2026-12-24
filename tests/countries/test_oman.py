@@ -33,13 +33,30 @@ class TestOman(CommonCountryTests, TestCase):
 
     def test_renaissance_day(self):
         name = "يوم النهضة"
-        self.assertHolidayName(name, (f"{year}-07-23" for year in range(self.start_year, 2020)))
+        self.assertHolidayName(
+            name,
+            (f"{year}-07-23" for year in set(range(self.start_year, 2020)) - {2014, 2016}),
+        )
+        self.assertHolidayName(name, "2014-07-24", "2016-07-24")
+        self.assertNoHoliday("2014-07-23", "2016-07-23")
         self.assertNoHolidayName(name, range(2020, self.end_year))
 
     def test_national_day(self):
         name = "يوم وطني"
         self.assertHolidayName(
             name,
+            "2014-11-26",
+            "2014-11-27",
+            "2015-12-02",
+            "2015-12-03",
+            "2016-11-23",
+            "2016-11-24",
+            "2017-12-03",
+            "2017-12-04",
+            "2018-11-21",
+            "2018-11-22",
+            "2019-11-27",
+            "2019-11-28",
             "2020-11-25",
             "2020-11-26",
             "2021-11-28",
@@ -57,8 +74,8 @@ class TestOman(CommonCountryTests, TestCase):
         )
         self.assertHolidayName(name, (f"{year}-11-20" for year in range(2027, self.end_year)))
         self.assertHolidayName(name, (f"{year}-11-21" for year in range(2027, self.end_year)))
-        self.assertHolidayNameCount(name, 2, range(2020, self.end_year))
-        self.assertNoHolidayName(name, range(self.start_year, 2020))
+        self.assertHolidayNameCount(name, 2, range(2014, self.end_year))
+        self.assertNoHolidayName(name, range(self.start_year, 2014))
 
     def test_islamic_new_year(self):
         name = "رأس السنة الهجرية"
@@ -189,18 +206,40 @@ class TestOman(CommonCountryTests, TestCase):
             name,
             4,
             set(self.full_range)
-            - {1974, 2006, 2007, 2020, 2021, 2022, 2024, 2025, 2028, 2033, 2039, 2040},
+            - {
+                1974,
+                2006,
+                2007,
+                2014,
+                2016,
+                2017,
+                2018,
+                2019,
+                2020,
+                2021,
+                2022,
+                2024,
+                2025,
+                2028,
+                2033,
+                2039,
+                2040,
+            },
         )
         self.assertIslamicNoEstimatedHolidayNameCount(
-            name, 5, 2021, 2022, 2024, 2025, 2028, 2033, 2040
+            name, 5, 2016, 2017, 2018, 2021, 2022, 2024, 2025, 2028, 2033, 2040
         )
-        self.assertIslamicNoEstimatedHolidayNameCount(name, 6, 2006, 2007)
+        self.assertIslamicNoEstimatedHolidayNameCount(name, 6, 2006, 2007, 2019)
+        self.assertIslamicNoEstimatedHolidayNameCount(name, 7, 2014)
         self.assertIslamicNoEstimatedHolidayNameCount(name, 8, 1974, 2020, 2039)
 
     def test_official_mourning(self):
         name = "حداد رسمي"
         self.assertHolidayName(
             name,
+            "2015-01-23",
+            "2015-01-24",
+            "2015-01-25",
             "2020-01-12",
             "2020-01-13",
             "2020-01-14",
@@ -211,8 +250,8 @@ class TestOman(CommonCountryTests, TestCase):
             "2023-12-17",
             "2023-12-18",
         )
+        self.assertHolidayNameCount(name, 3, 2015, 2023)
         self.assertHolidayNameCount(name, 6, 2020)
-        self.assertHolidayNameCount(name, 3, 2023)
 
     def test_weekend(self):
         for dt in (
@@ -235,17 +274,22 @@ class TestOman(CommonCountryTests, TestCase):
         self.assertHolidaysInYear(
             2019,
             ("2019-04-03", "الإسراء والمعراج"),
-            ("2019-06-03", "عيد الفطر"),
+            ("2019-04-04", "الإسراء والمعراج"),
             ("2019-06-04", "عيد الفطر"),
             ("2019-06-05", "عيد الفطر"),
             ("2019-06-06", "عيد الفطر"),
+            ("2019-06-07", "عيد الفطر"),
             ("2019-07-23", "يوم النهضة"),
             ("2019-08-10", "عيد الأضحى"),
             ("2019-08-11", "عيد الأضحى"),
             ("2019-08-12", "عيد الأضحى"),
             ("2019-08-13", "عيد الأضحى"),
+            ("2019-08-14", "عيد الأضحى"),
+            ("2019-08-15", "عيد الأضحى"),
             ("2019-09-01", "رأس السنة الهجرية"),
-            ("2019-11-09", "مولد النبي"),
+            ("2019-11-10", "مولد النبي"),
+            ("2019-11-27", "يوم وطني"),
+            ("2019-11-28", "يوم وطني"),
         )
 
     def test_2021(self):

@@ -31,6 +31,7 @@ class Portugal(HolidayBase, ChristianHolidays, InternationalHolidays):
             * <https://web.archive.org/web/20230729205620/https://files.dre.pt/1s/1979/11/25900/28782878.pdf>
             * <https://web.archive.org/web/20230730094358/https://files.dre.pt/1s/1989/02/02800/04360436.pdf>
             * <https://web.archive.org/web/20230729210821/https://files.dre.pt/1s/2002/11/258a00/71837183.pdf>
+            * [Madeira Autonomy Day](https://web.archive.org/web/20261223134737/https://madeira.gov.pt/Portals/25/Documentos/Legislacao/DLR_17_2024_M.pdf)
     """
 
     country = "PT"
@@ -261,6 +262,10 @@ class Portugal(HolidayBase, ChristianHolidays, InternationalHolidays):
             self._add_pentecost_monday(tr("Dia da Região Autónoma dos Açores"))
 
     def _populate_subdiv_30_public_holidays(self):
+        if self._year >= 2025:
+            # Autonomy Day.
+            self._add_holiday_apr_2(tr("Dia da Autonomia"))
+
         if self._year >= 1979:
             self._add_holiday_jul_1(
                 # Day of the Autonomous Region of Madeira and the Madeiran Communities.
