@@ -215,6 +215,18 @@ class TestEuropeanCentralBank(CommonFinancialTests, TestCase):
             ("2001-12-31", "Додатковий вихідний"),
         )
 
+    def test_l10n_ur_pk(self):
+        self.assertLocalizedHolidays(
+            "ur_PK",
+            ("2001-01-01", "نئے سال کا دن"),
+            ("2001-04-13", "گڈ فرائیڈے"),
+            ("2001-04-16", "ایسٹر پیر"),
+            ("2001-05-01", "یوم مزدور"),
+            ("2001-12-25", "کرسمس کا دن"),
+            ("2001-12-26", "کرسمس کی تعطیل"),
+            ("2001-12-31", "بندش کا اضافی دن"),
+        )
+
     def test_l10n_zh_cn(self):
         self.assertLocalizedHolidays(
             "zh_CN",
