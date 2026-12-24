@@ -60,7 +60,7 @@ class ReserveBankOfAustralia(
         # Good Friday.
         self._add_good_friday(tr("Good Friday"))
 
-        if self._year != 2011:
+        if not (self.observed and self._year == 2011):
             # Easter Monday.
             self._add_easter_monday(tr("Easter Monday"))
 
@@ -102,9 +102,12 @@ class RITS(ReserveBankOfAustralia):
 
 class ReserveBankOfAustraliaStaticHolidays:
     special_public_holidays = {
+        # National Day of Mourning for Queen Elizabeth II.
+        2022: (SEP, 22, tr("National Day of Mourning for Queen Elizabeth II")),
+    }
+
+    special_public_holidays_observed = {
         # In 2011 both ANZAC Day and Easter Monday fell on Monday, 25 April.
         # Easter Monday.
         2011: (APR, 26, tr("Easter Monday")),
-        # National Day of Mourning for Queen Elizabeth II.
-        2022: (SEP, 22, tr("National Day of Mourning for Queen Elizabeth II")),
     }

@@ -25,6 +25,8 @@ class TestReserveBankOfAustralia(CommonFinancialTests, TestCase):
     def test_special_holidays(self):
         self.assertHolidayName("Easter Monday", "2011-04-26")
         self.assertNoHolidayName("Easter Monday", "2011-04-25")
+        self.assertNonObservedHolidayName("Easter Monday", "2011-04-25")
+        self.assertNoNonObservedHoliday("2011-04-26")
         self.assertHolidayName("National Day of Mourning for Queen Elizabeth II", "2022-09-22")
 
     def test_no_state_only_holidays(self):
