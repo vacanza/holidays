@@ -14,11 +14,11 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.108\n"
+"Project-Id-Version: Holidays 0.112\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2025-05-19 07:23+0530\n"
-"PO-Revision-Date: 2026-10-29 20:19+0530\n"
-"Last-Translator: Yash Goyal <yg364550@gmail.com>\n"
+"PO-Revision-Date: 2026-12-24 17:30+0530\n"
+"Last-Translator: Sweksha Kakkar <swekshakakkar09@gmail.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: en_VG\n"
 "MIME-Version: 1.0\n"
@@ -126,4 +126,8 @@ msgstr ""
 
 #. Coronation of Charles III.
 msgid "The King's Coronation"
+msgstr ""
+
+#. 250th Anniversary of Freedom at Nottingham Estate, Long Look.
+msgid "250th Anniversary of Freedom at Nottingham Estate, Long Look"
 msgstr ""

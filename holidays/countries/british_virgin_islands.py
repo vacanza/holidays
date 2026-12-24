@@ -10,7 +10,7 @@
 #  Website: https://github.com/vacanza/holidays
 #  License: MIT (see LICENSE file)
 
-from holidays.calendars.gregorian import MAY, JUN, OCT, DEC
+from holidays.calendars.gregorian import MAR, MAY, JUN, OCT, DEC
 from holidays.groups import ChristianHolidays, InternationalHolidays, StaticHolidays
 from holidays.helpers import tr
 from holidays.observed_holiday_base import (
@@ -42,6 +42,8 @@ class BritishVirginIslands(
         * [2023](https://web.archive.org/web/20250111170511/https://bvi.gov.vg/media-centre/updatedofficialholidays20231)
         * [2024](https://web.archive.org/web/20250502194703/https://www.bvi.gov.vg/media-centre/cabinet-approves-2024-public-holidays)
         * [2025](https://web.archive.org/web/20250124122752/https://bvi.gov.vg/media-centre/cabinet-approves-2025-holidays)
+        * [2026](https://web.archive.org/web/20261222205334/https://gov.vg/sites/default/files/2025-11/press_release_cabinet_approves_2026_public_holidays.pdf)
+        * [2027](https://web.archive.org/web/20261224113548/https://gov.vg/news/2027-public-holidays-now-available)
     """
 
     country = "VG"
@@ -63,10 +65,16 @@ class BritishVirginIslands(
         # New Year's Day.
         self._add_observed(self._add_new_years_day(tr("New Year's Day")))
 
-        self._add_holiday_1st_mon_before_mar_7(
-            # Lavity Stoutt's Birthday.
-            tr("The Anniversary of the Birth of Hamilton Lavity Stoutt")
-        )
+        # Lavity Stoutt's Birthday.
+        name = tr("The Anniversary of the Birth of Hamilton Lavity Stoutt")
+        lavity_stoutt_birthday_dates = {
+            2026: (MAR, 9),
+            2027: (MAR, 8),
+        }
+        if dt := lavity_stoutt_birthday_dates.get(self._year):
+            self._add_holiday(name, dt)
+        else:
+            self._add_holiday_1st_mon_before_mar_7(name)
 
         if self._year <= 2020:
             # Commonwealth Day.
@@ -192,6 +200,7 @@ class BritishVirginIslandsStaticHolidays:
         * [2019](https://web.archive.org/web/20250417134346/https://www.bvi.gov.vg/media-centre/public-holiday-be-observed-funeral-late-honourable-ralph-t-o-neal-obe)
         * [2022](https://web.archive.org/web/20250315174707/https://www.bvi.gov.vg/media-centre/public-holiday-observe-her-majesty-s-platinum-jubilee)
         * [2023](https://web.archive.org/web/20250505073654/https://bvi.gov.vg/media-centre/may-8-and-june-16-declared-public-holidays)
+        * [2026](https://web.archive.org/web/20261222205334/https://gov.vg/sites/default/files/2025-11/press_release_cabinet_approves_2026_public_holidays.pdf)
     """
 
     special_public_holidays = {
@@ -201,4 +210,6 @@ class BritishVirginIslandsStaticHolidays:
         2022: (JUN, 3, tr("Queen Elizabeth II's Platinum Jubilee")),
         # Coronation of Charles III.
         2023: (MAY, 8, tr("The King's Coronation")),
+        # 250th Anniversary of Freedom at Nottingham Estate, Long Look.
+        2026: (JUN, 30, tr("250th Anniversary of Freedom at Nottingham Estate, Long Look")),
     }
