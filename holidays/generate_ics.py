@@ -64,7 +64,7 @@ class IcsGenerator:
         parser.add_argument(
             "--show-language",
             action="store_true",
-            help="Include the ;LANGUAGE= attribute in SUMMARY fields",
+            help="Include the ;LANGUAGE= attribute in SUMMARY fields (requires --language)",
         )
         parser.add_argument(
             "--refresh-interval-weeks",
@@ -197,6 +197,8 @@ class IcsGenerator:
 
     def validate_language(self) -> None:
         if not self.args.language:
+            if self.args.show_language:
+                raise SystemExit("--show-language requires --language")
             return None
 
         if self.args.language not in self.entity.supported_languages:

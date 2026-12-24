@@ -892,10 +892,10 @@ Prepend "HOLIDAYS_" to the default file name:
 holidays-ics US --years 2021-2030 --categories unofficial --subdiv TX --language th --output-template "HOLIDAYS_{all}.ics"
 ```
 
-Include the `;LANGUAGE=` attribute in `SUMMARY` fields:
+Include the `;LANGUAGE=` attribute in `SUMMARY` fields (requires an explicit `--language`):
 
 ```shell
-holidays-ics US --show-language
+holidays-ics US --language en_US --show-language
 ```
 
 Set a suggested refresh interval of 4 weeks (`REFRESH-INTERVAL` and `X-PUBLISHED-TTL`):

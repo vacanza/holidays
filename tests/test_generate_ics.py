@@ -585,11 +585,48 @@ class TestGenerateIcs(TestCase):
     def test_show_language(self):
         with self.temp_cwd() as temp_dir:
             output = temp_dir / "us_lang.ics"
-            with self.argv("US", "--years", "2026", "--show-language", "-o", str(output)):
+            with self.argv(
+                "US",
+                "--years",
+                "2026",
+                "--language",
+                "en_US",
+                "--show-language",
+                "-o",
+                str(output),
+            ):
                 IcsGenerator().run()
 
             content = output.read_text(encoding="utf-8")
             self.assertIn("SUMMARY;LANGUAGE=en-US:", content)
+
+    def test_show_language_requires_explicit_language(self):
+        with self.temp_cwd() as temp_dir:
+            output = temp_dir / "us_lang.ics"
+            with (
+                patch.dict(os.environ, {"LANGUAGE": "th"}),
+                self.argv("US", "--years", "2026", "--show-language", "-o", str(output)),
+                self.assertRaises(SystemExit) as context,
+            ):
+                IcsGenerator().run()
+
+            self.assertEqual(str(context.exception), "--show-language requires --language")
+            self.assertFalse(output.exists())
+
+    def test_show_language_with_non_default_language(self):
+        with self.temp_cwd() as temp_dir:
+            output = temp_dir / "us_lang.ics"
+            with (
+                patch.dict(os.environ, {"LANGUAGE": "en_US"}),
+                self.argv(
+                    "US", "--years", "2026", "-l", "th", "--show-language", "-o", str(output)
+                ),
+            ):
+                IcsGenerator().run()
+
+            content = output.read_text(encoding="utf-8")
+            self.assertIn("SUMMARY;LANGUAGE=th:วันขึ้นปีใหม่", content)
+            self.assertNotIn("SUMMARY;LANGUAGE=en-US:", content)
 
     def test_refresh_interval_weeks(self):
         with self.temp_cwd() as temp_dir:
