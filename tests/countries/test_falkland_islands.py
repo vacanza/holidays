@@ -130,6 +130,19 @@ class TestFalklandIslands(CommonCountryTests, TestCase):
         self.assertHolidayName(f"{name} (observed)", obs_dt)
         self.assertNoNonObservedHoliday(obs_dt)
 
+    def test_battle_day(self):
+        name = "Battle Day"
+        self.assertHolidayName(name, (f"{year}-12-08" for year in self.full_range))
+        obs_dt = (
+            "1984-12-10",
+            "2018-12-10",
+            "2019-12-09",
+            "2024-12-09",
+            "2029-12-10",
+        )
+        self.assertHolidayName(f"{name} (observed)", obs_dt)
+        self.assertNoNonObservedHoliday(obs_dt)
+
     def test_christmas_day(self):
         name = "Christmas Day"
         self.assertHolidayName(name, (f"{year}-12-25" for year in self.full_range))
@@ -193,6 +206,7 @@ class TestFalklandIslands(CommonCountryTests, TestCase):
             ("2025-08-14", "Falkland Day"),
             ("2025-10-06", "Peat Cutting Day"),
             ("2025-11-14", "HM The King's Birthday"),
+            ("2025-12-08", "Battle Day"),
             ("2025-12-25", "Christmas Day"),
             ("2025-12-26", "Boxing Day"),
             ("2025-12-27", "Christmas Holiday"),
@@ -212,6 +226,7 @@ class TestFalklandIslands(CommonCountryTests, TestCase):
             ("2025-08-14", "Falkland Day"),
             ("2025-10-06", "Peat Cutting Day"),
             ("2025-11-14", "King's Birthday"),
+            ("2025-12-08", "Battle Day"),
             ("2025-12-25", "Christmas Day"),
             ("2025-12-26", "Boxing Day"),
             ("2025-12-27", "Christmas Holiday"),
