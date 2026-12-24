@@ -27,8 +27,19 @@ class TestOman(CommonCountryTests, TestCase):
             name,
             (f"{year}-01-11" for year in (2024, *range(2028, self.end_year))),
         )
-        self.assertHolidayName(name, "2023-01-12", "2025-01-12", "2026-01-15", "2027-01-14")
-        self.assertNoHoliday("2023-01-11", "2025-01-11", "2026-01-11", "2027-01-11")
+        self.assertHolidayName(
+            name,
+            "2023-01-12",
+            "2025-01-12",
+            "2026-01-15",
+            "2027-01-14",
+        )
+        self.assertNoHoliday(
+            "2023-01-11",
+            "2025-01-11",
+            "2026-01-11",
+            "2027-01-11",
+        )
         self.assertNoHolidayName(name, range(self.start_year, 2023))
 
     def test_renaissance_day(self):
