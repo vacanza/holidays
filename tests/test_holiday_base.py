@@ -846,6 +846,18 @@ class TestHolidaySum(TestCase):
         self.assertNotIn("2024-05-07", hb_combined)
         self.assertNotIn("2024-05-07", jp)
 
+    def test_expansion_preserves_edits(self):
+        combined = self.hb_combined
+        combined.pop("2014-07-04")
+        combined.pop("2014-05-01")
+        combined["2014-05-01"] = "Company Holiday"
+
+        # A lookup in a new year must not replay the operands' earlier holidays.
+        self.assertIn("2016-07-04", combined)
+        self.assertNotIn("2014-07-04", combined)
+        self.assertEqual(combined["2014-05-01"], "Company Holiday")
+        self.assertIn("2014-07-04", self.hb_1)
+
     def test_args(self):
         self.hb_1 = CountryStub1(years=2014, subdiv="Subdiv 1")
         self.hb_2 = CountryStub2(years=2015, subdiv="Subdiv-3")

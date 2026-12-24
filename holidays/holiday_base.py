@@ -347,9 +347,7 @@ class HolidayBase(dict[date, str]):
         # Configure l10n related attributes.
         self._init_translation()
 
-        # Populate holidays.
-        for year in self.years:
-            self._populate(year)
+        self._populate_years()
 
         self._initialized = True
 
@@ -714,8 +712,7 @@ class HolidayBase(dict[date, str]):
         # being built, where __init__ populates them itself.
         if getattr(self, "_initialized", False) and key in {"categories", "observed", "years"}:
             self.clear()
-            for year in tuple(self.years):  # Re-populate holidays for each year.
-                self._populate(year)
+            self._populate_years()
 
     def __setitem__(self, key: DateLike, value: str) -> None:
         if key in self:
@@ -970,6 +967,11 @@ class HolidayBase(dict[date, str]):
         dt = args if len(args) > 1 else args[0]
         dt = dt if isinstance(dt, date) else date(self._year, *dt)
         return dt.weekday() in self._get_weekend(dt)
+
+    def _populate_years(self) -> None:
+        """Populate all requested years on construction or reassignment."""
+        for year in tuple(self.years):
+            self._populate(year)
 
     def _populate(self, year: int) -> None:
         """This is a private method that populates (generates and adds) holidays
@@ -1512,9 +1514,22 @@ class HolidaySum(HolidayBase):
         # supported_languages is used for iCalExporter language check as well.
         self.supported_languages = (h1_language,) if h1_language else ()
 
-    def _populate(self, year):
+    def _populate_years(self) -> None:
+        # Merge each operand once, including the years it already covered.
+        if not self.years:
+            return
+        for operand in self.holidays:
+            for year in self.years - operand.years:
+                operand.years.add(year)
+                operand._populate(year)
+            self.update(cast("dict[DateLike, str]", operand))
+
+    def _populate(self, year: int) -> None:
+        # Lazy expansion must preserve edits to previously populated years.
         for operand in self.holidays:
             if year not in operand.years:
                 operand.years.add(year)
                 operand._populate(year)
-            self.update(cast("dict[DateLike, str]", operand))
+            for dt, name in operand.items():
+                if dt.year == year:
+                    self[dt] = name
