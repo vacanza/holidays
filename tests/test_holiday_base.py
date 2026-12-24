@@ -1868,8 +1868,10 @@ class TestClosestHoliday(TestCase):
         # XASX half-day calendar has no holidays in 2022 or 2023, but does in 2024.
         h = XASX(categories=HALF_DAY)
         result = h.get_closest_holiday("2021-12-31")
-        self.assertIsNotNone(result)
-        self.assertEqual(result[0].year, 2024)
+        self.assertEqual(
+            result,
+            (date(2024, 12, 24), "Last Business Day before Christmas Day (markets close early)"),
+        )
 
         # Pre-loading a distant year must not corrupt the result.
         h2 = XASX(categories=HALF_DAY)
