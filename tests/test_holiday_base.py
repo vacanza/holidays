@@ -656,8 +656,12 @@ class TestDeepCopy(TestCase):
         loaded = pickle.loads(pickle.dumps(hb_copy))
 
         self.assertEqual(loaded, hb)
-        # `weekend` is a class attribute, it is not part of the pickled state.
+        # Copying leaves the original's state untouched: `weekend` stays a class attribute.
         self.assertNotIn("weekend", hb.__getstate__())
+        # The copy owns its `weekend` set, which survives a pickle round trip.
+        self.assertIn("weekend", hb_copy.__getstate__())
+        self.assertSetEqual(loaded.weekend, hb_copy.weekend)
+        self.assertIsNot(loaded.weekend, HolidayBase.weekend)
 
 
 class TestReassignment(TestCase):
