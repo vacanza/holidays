@@ -256,9 +256,11 @@ class TestMauritius(CommonCountryTests, TestCase):
             "2024-09-08",
             "2025-08-28",
             "2026-09-15",
+            "2027-09-05",
         )
         self.assertHolidayName(name, range(2001, 2036))
         obs_dts = (
+            "2027-09-06",
             "2030-09-02",
             "2033-08-29",
         )
