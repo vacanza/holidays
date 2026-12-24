@@ -274,14 +274,14 @@ class RussiaStaticHolidays:
         2013: (
             (MAY, 2, JAN, 5),
             (MAY, 3, JAN, 6),
-            (MAY, 10, FEB, 23),
+            (MAY, 10, FEB, 25),
         ),
         # Substituted Holidays 2014
         # src: https://web.archive.org/web/20250415234224/https://www.consultant.ru/document/cons_doc_LAW_146983/
         2014: (
             (MAY, 2, JAN, 4),
             (JUN, 13, JAN, 5),
-            (NOV, 3, FEB, 23),
+            (NOV, 3, FEB, 24),
         ),
         # Substituted Holidays 2015
         # src: https://web.archive.org/web/20250415134053/https://www.consultant.ru/document/cons_doc_LAW_167928/
@@ -293,8 +293,8 @@ class RussiaStaticHolidays:
         # src: https://web.archive.org/web/20250417021701/https://www.consultant.ru/document/cons_doc_LAW_186505/
         2016: (
             (FEB, 22, FEB, 20),
-            (MAR, 7, JAN, 2),
-            (MAY, 3, JAN, 3),
+            (MAR, 7, JAN, 3),
+            (MAY, 3, JAN, 2),
         ),
         # Substituted Holidays 2017
         # src: https://web.archive.org/web/20250414184011/https://www.consultant.ru/document/cons_doc_LAW_202871/
@@ -485,6 +485,7 @@ class RussiaStaticHolidays:
             (JAN, 9, christmas_day),
             (NOV, 5, unity_day),
         ),
+        2014: (MAR, 10, international_womens_day),
         2015: (
             (MAR, 9, international_womens_day),
             (MAY, 11, victory_day),
