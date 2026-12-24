@@ -522,9 +522,7 @@ class HolidayBase(dict[date, str]):
                 step = -step
 
             if self.expand:
-                # Preserve the original expansion order: endpoints first, then intervening years.
-                first, last = sorted((start.year, stop.year))
-                for year in (start.year, stop.year, *range(first + 1, last)):
+                for year in range(min(start.year, stop.year), max(start.year, stop.year) + 1):
                     if year not in self.years:
                         self.years.add(year)
                         self._populate(year)
@@ -1211,8 +1209,8 @@ class HolidayBase(dict[date, str]):
         Returns:
             The total count of working days between the given dates.
         """
-        dt1 = self.__keytransform__(start)
-        dt2 = self.__keytransform__(end)
+        dt1 = self._parse_date(start)
+        dt2 = self._parse_date(end)
         if dt1 > dt2:
             dt1, dt2 = dt2, dt1
         days = (dt2 - dt1).days + 1
