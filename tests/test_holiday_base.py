@@ -11,13 +11,14 @@
 #  License: MIT (see LICENSE file)
 
 import pickle
+import warnings
 from datetime import date, datetime, timedelta
 from unittest import TestCase
 from unittest.mock import patch
 
 from holidays.calendars.gregorian import JAN, FEB, OCT, DEC, MON, TUE, SAT, SUN
 from holidays.constants import HOLIDAY_NAME_DELIMITER, OPTIONAL, PUBLIC, SCHOOL
-from holidays.countries import HK, IM, JP, NO, SA, SJ, UA, US
+from holidays.countries import AM, HK, IM, JP, NO, SA, SJ, UA, US
 from holidays.financial import XSAU, XWAR
 from holidays.groups.christian import ChristianHolidays
 from holidays.groups.custom import StaticHolidays
@@ -388,6 +389,31 @@ class TestReassignment(TestCase):
         self.assertIn("2024-05-01", hb)
         self.assertIn("2026-05-01", hb)
 
+    def test_weekend_workdays(self):
+        am = AM(years=2018, subdiv="LO", expand=False)
+        self.assertTrue(am.is_working_day("2018-12-15"))
+        self.assertTrue(am.is_working_day("2014-12-20"))
+
+        # Clearing subdiv removes subdiv overrides while keeping national cross-year ones.
+        am.subdiv = None
+        self.assertFalse(am.is_working_day("2018-12-15"))
+        self.assertTrue(am.is_working_day("2014-12-20"))
+        self.assertSetEqual(am.weekend_workdays, AM(years=2018, expand=False).weekend_workdays)
+
+        # Switching subdivisions rebuilds the corresponding overrides.
+        am.subdiv = "LO"
+        self.assertTrue(am.is_working_day("2018-12-15"))
+        am.subdiv = "AR"
+        self.assertFalse(am.is_working_day("2018-12-15"))
+
+        # Changing years drops old year-specific overrides while keeping cross-year ones.
+        am = AM(years=2018, expand=False)
+        self.assertTrue(am.is_working_day("2018-03-17"))
+        am.years = 2019
+        self.assertFalse(am.is_working_day("2018-03-17"))
+        self.assertTrue(am.is_working_day("2014-12-20"))
+        self.assertSetEqual(am.weekend_workdays, AM(years=2019, expand=False).weekend_workdays)
+
     def test_years_rejects_booleans(self):
         hb = TestReassignment.CustomClass(years=2024)
         holidays = dict(hb)
@@ -411,6 +437,49 @@ class TestReassignment(TestCase):
         self.assertSetEqual(hb.years, {2024})
         self.assertIn("2024-01-01", hb)
 
+    def test_subdiv(self):
+        hb = CountryStub1(years=2024)
+        self.assertNotIn("2024-08-10", hb)
+
+        # A valid subdivision is accepted and the holidays are populated.
+        hb.subdiv = "Subdiv 1"
+        self.assertEqual(hb.subdiv, "Subdiv 1")
+        self.assertEqual(hb["2024-08-10"], "Subdiv 1 Custom Holiday")
+
+        # An integer subdivision is normalized to string.
+        hb.subdiv = 3
+        self.assertEqual(hb.subdiv, "3")
+        self.assertNotIn("2024-08-10", hb)
+
+        # Changing to another subdivision re-populates correctly.
+        hb.subdiv = "Subdiv 2"
+        self.assertEqual(hb.subdiv, "Subdiv 2")
+        self.assertEqual(hb["2024-08-10"], "Subdiv 2 Custom Holiday")
+
+        # Subdivisions aliases are accepted.
+        hb.subdiv = "S1"
+        self.assertEqual(hb.subdiv, "S1")
+        self.assertEqual(hb["2024-08-10"], "Subdiv 1 Custom Holiday")
+
+        # Setting subdiv to None or falsy values clears subdivision holidays.
+        hb.subdiv = None
+        self.assertIsNone(hb.subdiv)
+        self.assertNotIn("2024-08-10", hb)
+        hb.subdiv = ""
+        self.assertIsNone(hb.subdiv)
+        hb.subdiv = 0
+        self.assertIsNone(hb.subdiv)
+        self.assertIsNone(CountryStub1(years=2024, subdiv="").subdiv)
+
+        # Lazy population for a new year works without AttributeError.
+        hb.subdiv = "Subdiv 1"
+        self.assertEqual(hb["2025-08-10"], "Subdiv 1 Custom Holiday")
+
+        # Unsupported subdivisions are rejected and the object is left untouched.
+        self.assertRaises(NotImplementedError, lambda: setattr(hb, "subdiv", "INVALID"))
+        self.assertEqual(hb.subdiv, "Subdiv 1")
+        self.assertEqual(hb["2025-08-10"], "Subdiv 1 Custom Holiday")
+
     def test_sum(self):
         hs = TestReassignment.CustomClass(years=2024) + TestReassignment.CustomClass(years=2024)
 
@@ -419,6 +488,9 @@ class TestReassignment(TestCase):
         hs.years = 2025
         self.assertIn("2024-01-01", hs)
         self.assertIn("2025-01-01", hs)
+
+        # Subdivision reassignment is not supported for `HolidaySum`.
+        self.assertRaises(NotImplementedError, lambda: setattr(hs, "subdiv", "Subdiv 1"))
 
 
 class TestDeprecationWarnings(TestCase):
@@ -429,6 +501,12 @@ class TestDeprecationWarnings(TestCase):
     def test_state_deprecation(self):
         with self.assertWarns(Warning):
             CountryStub1(state="Subdiv 1")
+
+    def test_invalid_prov_raises_without_warning(self):
+        with warnings.catch_warnings(record=True) as caught:
+            warnings.simplefilter("always")
+            self.assertRaises(NotImplementedError, CountryStub1, prov="INVALID")
+        self.assertEqual(caught, [])
 
 
 class TestEqualityInequality(TestCase):
@@ -1238,6 +1316,20 @@ class TestSerialization(TestCase):
             loaded_ua = pickle.loads(pickle.dumps(ua))
             self.assertEqual(loaded_ua, ua)
             self.assertIn(dt, loaded_ua)
+
+    def test_pickle_legacy_state_reassignment(self):
+        am = AM(years=2018, subdiv="LO", expand=False)
+        state = am.__getstate__()
+        state.pop("_base_weekend_workdays")
+        state.pop("_initialized")
+
+        loaded = AM.__new__(AM)
+        loaded.__setstate__(state)
+        dict.update(loaded, am)
+
+        self.assertTrue(loaded.is_working_day("2018-12-15"))
+        loaded.subdiv = None
+        self.assertFalse(loaded.is_working_day("2018-12-15"))
 
 
 class TestSpecialHolidays(TestCase):
