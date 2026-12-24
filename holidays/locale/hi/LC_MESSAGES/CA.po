@@ -74,7 +74,7 @@ msgstr "थैंक्सगिविंग डे"
 
 #. Armistice Day.
 msgid "Armistice Day"
-msgstr "युद्ध विराम दिवस"
+msgstr "युद्धविराम दिवस"
 
 #. Victoria Day.
 msgid "Victoria Day"
@@ -90,7 +90,7 @@ msgstr "ईस्टर सोमवार"
 
 #. Heritage Day.
 msgid "Heritage Day"
-msgstr "धरोहर दिवस"
+msgstr "विरासत दिवस"
 
 #. British Columbia Day.
 msgid "British Columbia Day"
@@ -114,7 +114,7 @@ msgstr "न्यू ब्रंसविक दिवस"
 
 #. Memorial Day.
 msgid "Memorial Day"
-msgstr "स्मृति दिवस"
+msgstr "मेमोरियल डे"
 
 #. Saint Patrick's Day.
 msgid "Saint Patrick's Day"
