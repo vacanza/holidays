@@ -18,10 +18,11 @@ from unittest.mock import patch
 from holidays.calendars.gregorian import JAN, FEB, OCT, DEC, MON, TUE, SAT, SUN
 from holidays.constants import HOLIDAY_NAME_DELIMITER, OPTIONAL, PUBLIC, SCHOOL
 from holidays.countries import HK, IM, JP, NO, SA, SJ, UA, US
-from holidays.financial import XSAU, XWAR
+from holidays.financial import XSAU, XWAR, XASX
 from holidays.groups.christian import ChristianHolidays
 from holidays.groups.custom import StaticHolidays
 from holidays.holiday_base import HolidayBase
+from holidays.constants import HOLIDAY_NAME_DELIMITER, OPTIONAL, PUBLIC, SCHOOL, HALF_DAY
 
 
 class EntityStubStaticHolidays:
@@ -1865,9 +1866,6 @@ class TestClosestHoliday(TestCase):
         no holidays in that year returned None (or a stale far-future result
         if that year had been pre-loaded by an earlier lookup).
         """
-        from holidays.financial import XASX
-        from holidays.constants import HALF_DAY
-
         # XASX half-day calendar has no holidays in 2022 or 2023, but does in 2024.
         h = XASX(categories=HALF_DAY)
         result = h.get_closest_holiday("2021-12-31")
