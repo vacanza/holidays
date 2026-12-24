@@ -823,6 +823,39 @@ class TestHolidaySum(TestCase):
 
         self.assertRaises(TypeError, lambda: self.hb_1 + {})
 
+    def test_add_custom_holidays_without_years(self):
+        hb_1 = HolidayBase(expand=False)
+        hb_1.append({"2026-01-01": "Office closure", "2026-01-02": "First custom holiday"})
+        hb_2 = HolidayBase(expand=False)
+        hb_2.append({"2026-01-01": "Company holiday", "2026-01-03": "Second custom holiday"})
+
+        expected = {
+            date(2026, 1, 1): "Company holiday; Office closure",
+            date(2026, 1, 2): "First custom holiday",
+            date(2026, 1, 3): "Second custom holiday",
+        }
+        for combined in (hb_1 + hb_2, hb_2 + hb_1, sum([hb_1, hb_2])):
+            self.assertDictEqual(dict(combined), expected)
+            self.assertSetEqual(combined.years, set())
+            self.assertFalse(combined.expand)
+
+        self.assertEqual(hb_1["2026-01-01"], "Office closure")
+        self.assertEqual(hb_2["2026-01-01"], "Company holiday")
+        self.assertSetEqual(hb_1.years, set())
+        self.assertSetEqual(hb_2.years, set())
+
+    def test_add_custom_holidays_with_lazy_calendar(self):
+        custom = HolidayBase(expand=False)
+        custom.append({"2026-01-01": "Company holiday"})
+        country = US()
+
+        combined = custom + country
+        self.assertTrue(combined.expand)
+        self.assertSetEqual(combined.years, set())
+        self.assertSetEqual(country.years, set())
+        self.assertDictEqual(dict(combined), {date(2026, 1, 1): "Company holiday"})
+        self.assertEqual(combined["2026-01-01"], "Company holiday; New Year's Day")
+
     def test_add_financial(self):
         hb_1 = MarketStub1(years=2013)
         hb_2 = MarketStub2(years=(2014, 2015))

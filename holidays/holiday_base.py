@@ -1509,6 +1509,14 @@ class HolidaySum(HolidayBase):
 
         HolidayBase.__init__(self, **kwargs)
 
+        # If no years were populated, _populate() has not copied any of the
+        # operands' manually added holidays. Copy them explicitly in that case.
+        if not self.years:
+            # Preserve lazy population when only one operand has expand enabled.
+            self.expand = False
+            self.update(cast("dict[DateLike, str]", h1), cast("dict[DateLike, str]", h2))
+            self.expand = kwargs["expand"]
+
         # supported_languages is used for iCalExporter language check as well.
         self.supported_languages = (h1_language,) if h1_language else ()
 
