@@ -22,7 +22,7 @@ from holidays.financial import XSAU, XWAR, XASX
 from holidays.groups.christian import ChristianHolidays
 from holidays.groups.custom import StaticHolidays
 from holidays.holiday_base import HolidayBase
-from holidays.constants import HOLIDAY_NAME_DELIMITER, OPTIONAL, PUBLIC, SCHOOL, HALF_DAY
+from holidays.constants import HALF_DAY
 
 
 class EntityStubStaticHolidays:
@@ -1856,7 +1856,6 @@ class TestClosestHoliday(TestCase):
         self.assertEqual(us.years, {2024})
         self.assertEqual(set(us.keys()), keys_before)
 
-
     def test_get_closest_holiday_skip_empty_years(self):
         """Regression test for GH-4835.
 
@@ -1877,6 +1876,7 @@ class TestClosestHoliday(TestCase):
         h2.get("2030-01-01")
         result2 = h2.get_closest_holiday("2021-12-31")
         self.assertEqual(result, result2)
+
     def test_get_closest_holiday_invalid_direction(self):
         self.assertRaises(
             AttributeError, lambda: HolidayBase().get_closest_holiday(direction="invalid")
