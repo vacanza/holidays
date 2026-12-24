@@ -360,7 +360,7 @@ class Spain(
             # Saint James' Day.
             self._add_saint_james_day(tr("Santiago Apóstol"))
 
-        if self._year not in {2012, 2015}:
+        if self._year not in {2012, 2014, 2015}:
             self._add_observed(
                 # Cantabria Institutions Day.
                 self._add_holiday_jul_28(tr("Día de las Instituciones de Cantabria")),
@@ -515,16 +515,17 @@ class Spain(
             # Easter Monday.
             self._add_easter_monday(tr("Lunes de Pascua"))
 
-        if self._year not in {2009, 2010, 2018}:
+        if self._year not in {2008, 2009, 2010, 2018}:
             # Corpus Christi.
             self._add_corpus_christi_day(tr("Corpus Christi"))
 
-        # Castilla-La Mancha Day.
-        may_31 = self._add_holiday_may_31(tr("Día de Castilla-La Mancha"))
-        if self._year <= 2009:
-            self._move_holiday(may_31, show_observed_label=False)
-        else:
-            self._add_observed(may_31, rule=SUN_TO_NONE)
+        if self._year != 2014:
+            # Castilla-La Mancha Day.
+            may_31 = self._add_holiday_may_31(tr("Día de Castilla-La Mancha"))
+            if self._year <= 2009:
+                self._move_holiday(may_31, show_observed_label=False)
+            else:
+                self._add_observed(may_31, rule=SUN_TO_NONE)
 
         if self._year >= 2026:
             # All Saints' Day.
@@ -756,7 +757,7 @@ class Spain(
             # Madrid Day.
             self._move_holiday(self._add_holiday_may_2(tr("Fiesta de la Comunidad de Madrid")))
 
-        if self._year in {2009, 2010, 2011, 2014}:
+        if self._year in {2009, 2010, 2011, 2014, 2015}:
             # Corpus Christi.
             self._add_corpus_christi_day(tr("Corpus Christi"))
 
