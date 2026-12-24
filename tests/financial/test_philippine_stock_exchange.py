@@ -82,6 +82,7 @@ class TestPhilippineStockExchange(CommonFinancialTests, TestCase):
             ("2022-11-01", "All Saints' Day"),
             ("2022-11-30", "Bonifacio Day"),
             ("2022-12-08", "Feast of the Immaculate Conception of Mary"),
+            ("2022-12-26", "Additional special (non-working) day"),
             ("2022-12-30", "Rizal Day"),
         )
 

@@ -32,10 +32,21 @@ class TestPhilippines(CommonCountryTests, TestCase):
             # Additional special (non-working) day.
             "2008-12-26",
             "2008-12-29",
+            "2009-01-02",
+            "2009-08-05",
+            "2009-09-07",
             "2009-11-02",
             "2009-12-24",
+            "2010-05-10",
+            "2010-06-30",
+            "2010-10-25",
             "2010-12-24",
+            "2011-06-20",
+            "2011-10-31",
             "2012-11-02",
+            "2012-12-24",
+            "2013-05-13",
+            "2013-10-28",
             "2013-11-02",
             "2013-12-24",
             "2014-12-24",
@@ -43,8 +54,10 @@ class TestPhilippines(CommonCountryTests, TestCase):
             "2015-01-02",
             "2015-12-24",
             "2016-01-02",
+            "2016-05-09",
             "2016-10-31",
             "2016-12-24",
+            "2016-12-26",
             "2017-01-02",
             "2017-10-31",
             "2018-05-14",
@@ -57,6 +70,7 @@ class TestPhilippines(CommonCountryTests, TestCase):
             "2020-12-24",
             "2022-05-09",
             "2022-10-31",
+            "2022-12-26",
             "2023-01-02",
             "2023-10-30",
             "2023-11-02",
@@ -82,7 +96,6 @@ class TestPhilippines(CommonCountryTests, TestCase):
         self.assertHolidayName(
             name,
             "2012-01-23",
-            "2013-02-10",
             "2014-01-31",
             "2015-02-19",
             "2016-02-08",
@@ -97,19 +110,19 @@ class TestPhilippines(CommonCountryTests, TestCase):
             "2026-02-17",
             "2027-02-06",
         )
-        self.assertHolidayName(name, range(2012, 2023), range(2024, self.end_year))
-        self.assertNoHolidayName(name, range(self.start_year, 2012), 2023)
+        self.assertHolidayName(name, 2012, range(2014, 2023), range(2024, self.end_year))
+        self.assertNoHolidayName(name, range(self.start_year, 2012), 2013, 2023)
 
     def test_edsa_people_power_revolution_anniversary(self):
         name = "EDSA People Power Revolution Anniversary"
         self.assertHolidayName(
             name,
-            (f"{year}-02-25" for year in range(2018, 2023)),
-            "2016-02-25",
+            "2008-02-25",
+            (f"{year}-02-25" for year in range(2016, 2023)),
             "2023-02-24",
         )
         self.assertNoHolidayName(
-            name, range(self.start_year, 2016), 2017, range(2024, self.end_year)
+            name, range(self.start_year, 2008), range(2009, 2016), range(2024, self.end_year)
         )
         self.assertWorkdayHolidayName(
             name, (f"{year}-02-25" for year in range(2025, self.end_year))
@@ -153,8 +166,8 @@ class TestPhilippines(CommonCountryTests, TestCase):
             "2024-03-30",
             "2025-04-19",
         )
-        self.assertHolidayName(name, range(2013, self.end_year))
-        self.assertNoHolidayName(name, range(self.start_year, 2013))
+        self.assertHolidayName(name, range(2008, self.end_year))
+        self.assertNoHolidayName(name, range(self.start_year, 2008))
 
     def test_day_of_valor(self):
         self.assertHolidayName(
@@ -166,7 +179,11 @@ class TestPhilippines(CommonCountryTests, TestCase):
         )
 
     def test_labor_day(self):
-        self.assertHolidayName("Labor Day", (f"{year}-05-01" for year in self.full_range))
+        self.assertHolidayName(
+            "Labor Day",
+            (f"{year}-05-01" for year in set(self.full_range) - {2010}),
+            "2010-05-03",
+        )
 
     def test_independence_day(self):
         self.assertHolidayName(
@@ -195,13 +212,9 @@ class TestPhilippines(CommonCountryTests, TestCase):
         name = "Ninoy Aquino Day"
         self.assertHolidayName(
             name,
-            (
-                f"{year}-08-21"
-                for year in set(range(2004, self.end_year)) - {2007, 2008, 2010, 2024}
-            ),
+            (f"{year}-08-21" for year in set(range(2004, self.end_year)) - {2007, 2008, 2024}),
             "2007-08-20",
             "2008-08-18",
-            "2010-08-23",
             "2024-08-23",
         )
         self.assertNoHolidayName(name, range(self.start_year, 2004))
@@ -261,8 +274,8 @@ class TestPhilippines(CommonCountryTests, TestCase):
 
     def test_immaculate_conception_day(self):
         name = "Feast of the Immaculate Conception of Mary"
-        self.assertHolidayName(name, (f"{year}-12-08" for year in range(2019, self.end_year)))
-        self.assertNoHolidayName(name, range(self.start_year, 2019))
+        self.assertHolidayName(name, (f"{year}-12-08" for year in range(2018, self.end_year)))
+        self.assertNoHolidayName(name, range(self.start_year, 2018))
 
     def test_christmas_day(self):
         self.assertHolidayName("Christmas Day", (f"{year}-12-25" for year in self.full_range))
@@ -292,6 +305,7 @@ class TestPhilippines(CommonCountryTests, TestCase):
         name = "Eid'l Fitr"
         self.assertHolidayName(
             name,
+            "2016-07-06",
             "2020-05-25",
             "2021-05-13",
             "2022-05-03",
@@ -306,6 +320,9 @@ class TestPhilippines(CommonCountryTests, TestCase):
         name = "Eid'l Adha"
         self.assertHolidayName(
             name,
+            "2010-11-16",
+            "2016-09-12",
+            "2017-09-01",
             "2020-07-31",
             "2021-07-20",
             "2022-07-09",
@@ -335,6 +352,7 @@ class TestPhilippines(CommonCountryTests, TestCase):
             ("2018-11-01", "All Saints' Day"),
             ("2018-11-02", "Additional special (non-working) day"),
             ("2018-11-30", "Bonifacio Day"),
+            ("2018-12-08", "Feast of the Immaculate Conception of Mary"),
             ("2018-12-24", "Additional special (non-working) day"),
             ("2018-12-25", "Christmas Day"),
             ("2018-12-30", "Rizal Day"),
@@ -438,6 +456,7 @@ class TestPhilippines(CommonCountryTests, TestCase):
             ("2022-11-30", "Bonifacio Day"),
             ("2022-12-08", "Feast of the Immaculate Conception of Mary"),
             ("2022-12-25", "Christmas Day"),
+            ("2022-12-26", "Additional special (non-working) day"),
             ("2022-12-30", "Rizal Day"),
         )
 
