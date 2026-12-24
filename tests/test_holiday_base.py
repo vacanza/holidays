@@ -15,9 +15,9 @@ from datetime import date, datetime, timedelta
 from unittest import TestCase
 from unittest.mock import patch
 
-from holidays.calendars.gregorian import JAN, FEB, OCT, DEC, MON, TUE, SAT, SUN
+from holidays.calendars.gregorian import JAN, FEB, MAR, APR, MAY, OCT, DEC, MON, TUE, SAT, SUN
 from holidays.constants import HOLIDAY_NAME_DELIMITER, OPTIONAL, PUBLIC, SCHOOL
-from holidays.countries import HK, IM, JP, NO, SA, SJ, UA, US
+from holidays.countries import HK, IM, JP, LV, NO, SA, SJ, UA, US
 from holidays.financial import XSAU, XWAR
 from holidays.groups.christian import ChristianHolidays
 from holidays.groups.custom import StaticHolidays
@@ -167,6 +167,14 @@ class CountryStub7(CountryStub6):
 
     def __init__(self, *args, **kwargs) -> None:
         super().__init__(*args, static_holidays_classes=(EntityInheritedStaticHolidays,), **kwargs)
+
+
+class CountryStub8(HolidayBase, StaticHolidays):
+    country = "CS8"
+
+    def __init__(self, static_holidays_classes=(), *args, **kwargs):
+        StaticHolidays.__init__(self, static_holidays_classes)
+        super().__init__(*args, **kwargs)
 
 
 class MarketStub1(EntityStub):
@@ -1317,10 +1325,9 @@ class TestSpecialHolidaysMultiple(TestCase):
             special_school_holidays = {2023: (FEB, 1, "School Holiday")}
             special_public_holidays = {
                 2023: ((FEB, 1, "Holiday"), (FEB, 1, None)),
-                2024: (OCT, 1, None),
             }
 
-        sh = StaticHolidays(FirstSourceRemoval)
+        sh = CountryStub8(FirstSourceRemoval)
         self.assertEqual(sh.special_public_holidays, {})
         self.assertEqual(sh.special_school_holidays, {2023: ((FEB, 1, "School Holiday"),)})
 
@@ -1338,10 +1345,7 @@ class TestSpecialHolidaysMultiple(TestCase):
             substituted_label = "From %s"
 
         class RemoveAll:
-            special_public_holidays = {
-                2025: ((JAN, 2, None), (FEB, 5, None)),
-                2026: (OCT, 1, None),
-            }
+            special_public_holidays = {2025: (JAN, 2, None)}
 
         class AddLater:
             special_public_holidays = {2025: (JAN, 2, "Re-added Holiday")}
@@ -1358,20 +1362,226 @@ class TestSpecialHolidaysMultiple(TestCase):
         self.assertEqual(hb_readded["2025-01-02"], "Re-added Holiday")
         self.assertNotIn(date(2024, DEC, 28), hb_readded.weekend_workdays)
 
-    def test_special_holidays_removal_class_dict_isolation(self):
-        class ClassLevelStatic(StaticHolidays):
-            special_public_holidays = {2023: (FEB, 1, "Class Holiday")}
+    def test_special_holidays_removal_resets_substituted(self):
+        class Substituted:
+            special_public_holidays = {2024: (FEB, 19, FEB, 24)}
 
-        class RemoveClassHoliday:
-            special_public_holidays = {2023: (FEB, 1, None)}
+        class RemoveSubstituted:
+            special_public_holidays = {2024: (FEB, 19, None)}
+
+        class StubEntity(HolidayBase, StaticHolidays):
+            country = "STE"
+
+            def __init__(self, *args, **kwargs) -> None:
+                StaticHolidays.__init__(self, Substituted)
+                self.substituted_before = self.has_substituted_holidays
+                StaticHolidays.__init__(self, RemoveSubstituted)
+                super().__init__(*args, **kwargs)
+
+        # No `substituted_label` is required once the last substituted holiday is removed.
+        hb = StubEntity(years=2024)
+        self.assertTrue(hb.substituted_before)
+        self.assertFalse(hb.has_substituted_holidays)
+        self.assertNotIn("2024-02-19", hb)
+
+    def test_special_holidays_class_level(self):
+        class ClassLevelStatic(CountryStub8):
+            special_public_holidays = {
+                2023: (FEB, 1, "Class Holiday"),
+                2024: (MAR, 1, "Another Class Holiday"),
+            }
+
+        class ExtraHolidays:
+            special_public_holidays = {
+                2023: (FEB, 2, "Extra Holiday"),
+                2025: (APR, 1, "New Year Key Holiday"),
+            }
 
         original = dict(ClassLevelStatic.special_public_holidays)
-        sh_removed = ClassLevelStatic(RemoveClassHoliday)
-        self.assertEqual(sh_removed.special_public_holidays, {})
+
+        # The provided classes are merged into a copy of the class-level dictionary.
+        hb = ClassLevelStatic(ExtraHolidays, years=range(2023, 2026))
+        self.assertEqual(
+            hb.special_public_holidays,
+            {
+                2023: ((FEB, 1, "Class Holiday"), (FEB, 2, "Extra Holiday")),
+                2024: (MAR, 1, "Another Class Holiday"),
+                2025: ((APR, 1, "New Year Key Holiday"),),
+            },
+        )
+        for dt in ("2023-02-01", "2023-02-02", "2024-03-01", "2025-04-01"):
+            self.assertIn(dt, hb)
+
         self.assertEqual(ClassLevelStatic.special_public_holidays, original)
 
-        sh_other = ClassLevelStatic(())
-        self.assertEqual(sh_other.special_public_holidays, original)
+    def test_special_holidays_multiple_init(self):
+        class ParentStaticHolidays:
+            special_public_holidays = {
+                2024: (MAR, 4, "Holiday 1"),
+                2025: (JAN, 2, DEC, 28, 2024),
+            }
+            substituted_date_format = "%d/%m/%Y"
+            substituted_label = "From %s"
+
+        class ChildStaticHolidays:
+            special_public_holidays = {2024: (MAR, 6, "Holiday 2")}
+
+        class ChildRemovalStaticHolidays:
+            special_public_holidays = {2024: (MAR, 4, None)}
+
+        class Parent(HolidayBase, StaticHolidays):
+            country = "STP"
+
+            def __init__(self, *args, **kwargs) -> None:
+                StaticHolidays.__init__(self, ParentStaticHolidays)
+                super().__init__(*args, **kwargs)
+
+        class Child(Parent):
+            static_holidays_class = ChildStaticHolidays
+
+            def __init__(self, *args, **kwargs) -> None:
+                StaticHolidays.__init__(self, self.static_holidays_class)
+                super().__init__(*args, **kwargs)
+
+        class ChildRemoval(Child):
+            static_holidays_class = ChildRemovalStaticHolidays
+
+        # The classes are merged in the calls order.
+        hb = Child(years=2024)
+        self.assertEqual(
+            hb.special_public_holidays,
+            {
+                2024: ((MAR, 6, "Holiday 2"), (MAR, 4, "Holiday 1")),
+                2025: ((JAN, 2, DEC, 28, 2024),),
+            },
+        )
+        self.assertEqual(hb.weekend_workdays, {date(2024, DEC, 28)})
+
+        # So a removal entry doesn't affect the classes provided by the later calls.
+        with self.assertWarnsRegex(
+            UserWarning, r"ChildRemovalStaticHolidays\.special_public_holidays\[2024\]"
+        ):
+            hb = ChildRemoval(years=2024)
+        self.assertIn("2024-03-04", hb)
+
+    def test_special_holidays_removal_child_entity(self):
+        # A child entity excludes a special holiday of its parent.
+        class ChildStaticHolidays:
+            special_public_holidays = {2023: (MAY, 29, None)}
+
+        class Child(LV):
+            def __init__(self, *args, **kwargs):
+                super().__init__(*args, static_holidays_classes=(ChildStaticHolidays,), **kwargs)
+
+        parent = LV(years=2023)
+        child = Child(years=2023)
+
+        self.assertIn("2023-05-29", parent)
+        self.assertNotIn("2023-05-29", child)
+        # Other holidays are left in place, including special ones.
+        self.assertEqual(
+            {dt: name for dt, name in parent.items() if dt != date(2023, MAY, 29)}, dict(child)
+        )
+        self.assertIn("2023-07-10", child)
+
+    def test_special_holidays_removal_by_name(self):
+        class StubEntity(HolidayBase, StaticHolidays):
+            country = "STE"
+
+            def __init__(self, static_classes, *args, **kwargs) -> None:
+                StaticHolidays.__init__(self, static_classes)
+                super().__init__(*args, **kwargs)
+
+        class Parent:
+            special_public_holidays = {
+                2024: (
+                    (MAR, 4, "Holiday 1"),
+                    (MAR, 4, "Holiday 2"),
+                    (MAR, 5, "Holiday 3"),
+                    (MAR, 6, MAR, 9),
+                    (MAR, 6, "Holiday 4"),
+                ),
+            }
+            substituted_date_format = "%d/%m/%Y"
+            substituted_label = "From %s"
+
+        class RemoveOne:
+            special_public_holidays = {2024: (MAR, 4, None, "Holiday 1")}
+
+        class RemoveSeveral:
+            special_public_holidays = {
+                2024: (
+                    (MAR, 4, None, "Holiday 2"),
+                    (MAR, 5, None, "Holiday 3"),
+                    (MAR, 6, None, "Holiday 4"),
+                ),
+            }
+
+        original = dict(Parent.special_public_holidays)
+
+        # Only the named entry is removed.
+        hb = StubEntity((Parent, RemoveOne), years=2024)
+        self.assertEqual(
+            hb.special_public_holidays,
+            {
+                2024: (
+                    (MAR, 4, "Holiday 2"),
+                    (MAR, 5, "Holiday 3"),
+                    (MAR, 6, MAR, 9),
+                    (MAR, 6, "Holiday 4"),
+                ),
+            },
+        )
+        self.assertEqual(hb["2024-03-04"], "Holiday 2")
+        self.assertEqual(Parent.special_public_holidays, original)
+
+        # Substituted holidays on the same date are left in place.
+        hb = StubEntity((Parent, RemoveOne, RemoveSeveral), years=2024)
+        self.assertEqual(hb.special_public_holidays, {2024: ((MAR, 6, MAR, 9),)})
+        self.assertNotIn("2024-03-04", hb)
+        self.assertNotIn("2024-03-05", hb)
+        self.assertEqual(hb["2024-03-06"], "From 09/03/2024")
+        self.assertTrue(hb.is_working_day("2024-03-09"))
+
+    def test_special_holidays_removal_unmatched(self):
+        class Parent:
+            special_public_holidays = {2024: (FEB, 19, "Holiday")}
+            special_public_holidays_observed = {2024: (FEB, 20, "Holiday")}
+
+        class WrongDate:
+            special_public_holidays = {2024: (FEB, 18, None)}
+
+        class WrongYear:
+            special_public_holidays = {2023: (FEB, 19, None)}
+
+        class WrongDictionary:
+            special_public_holidays = {2024: (FEB, 20, None)}
+
+        class RemovedTwice:
+            special_public_holidays = {2024: ((FEB, 19, None), (FEB, 19, None))}
+
+        class WrongName:
+            special_public_holidays = {2024: (FEB, 19, None, "Another Holiday")}
+
+        for removal_cls, entry in (
+            (WrongDate, r"\[2024\]: removal entry \(2, 18, None\)"),
+            (WrongYear, r"\[2023\]: removal entry \(2, 19, None\)"),
+            (WrongDictionary, r"\[2024\]: removal entry \(2, 20, None\)"),
+            (RemovedTwice, r"\[2024\]: removal entry \(2, 19, None\)"),
+            (WrongName, r"\[2024\]: removal entry \(2, 19, None, 'Another Holiday'\)"),
+        ):
+            with (
+                self.subTest(removal_cls=removal_cls.__name__),
+                self.assertWarnsRegex(
+                    UserWarning,
+                    rf"{removal_cls.__name__}\.special_public_holidays{entry} does not match",
+                ),
+            ):
+                CountryStub8((Parent, removal_cls))
+
+        # A removal affects only entries merged before it.
+        with self.assertWarnsRegex(UserWarning, r"WrongDate\.special_public_holidays\[2024\]"):
+            CountryStub8((WrongDate, Parent))
 
 
 class TestStandardMethods(TestCase):
