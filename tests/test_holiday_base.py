@@ -965,11 +965,8 @@ class TestKeyTransforms(TestCase):
 
         self.assertEqual(self.hb[0], "New Year's Day")
         self.assertEqual(self.hb[-31536000], "New Year's Day")
-
-        # Timestamps are rounded to the nearest microsecond before selecting the day.
-        self.assertNotIn(-0.0000006, self.hb)
-        self.assertEqual(self.hb[-0.0000004], "New Year's Day")
-        self.assertEqual(self.hb[31535999.9999996], "New Year's Day")
+        self.hb[-0.5] = "New Year's Eve"
+        self.assertEqual(self.hb[date(1969, 12, 31)], "New Year's Eve")
 
 
 class TestPop(TestCase):

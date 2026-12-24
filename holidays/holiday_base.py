@@ -618,9 +618,6 @@ class HolidayBase(dict[date, str]):
 
         # Key is `float` or `int` instance.
         elif isinstance(key, (float, int)):
-            # Match the microsecond rounding of datetime.fromtimestamp() at midnight.
-            if isinstance(key, float):
-                key = round(key, 6)
             # Avoid C runtime timestamp limits (e.g., pre-1970 on older Windows Python).
             dt = date.fromordinal(_UNIX_EPOCH_ORDINAL + int(key // _SECONDS_PER_DAY))
 
