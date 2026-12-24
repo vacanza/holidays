@@ -68,6 +68,7 @@ class TestCocosIslands(CommonCountryTests, TestCase):
             "2019-04-10",
             "2024-04-08",
             "2025-04-07",
+            "2026-04-07",
         )
         self.assertHolidayName(f"{name} (observed)", obs_dts)
         self.assertNoNonObservedHoliday(obs_dts)
@@ -127,6 +128,8 @@ class TestCocosIslands(CommonCountryTests, TestCase):
             "2023-06-06",
             "2024-06-06",
             "2025-06-09",
+            "2026-06-08",
+            "2027-06-07",
         )
         self.assertHolidayName(name_queen, range(self.start_year, 2023))
         self.assertHolidayName(name_king, range(2023, self.end_year))
