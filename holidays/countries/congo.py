@@ -28,7 +28,7 @@ class Congo(HolidayBase, ChristianHolidays, InternationalHolidays):
 
     country = "CG"
     default_language = "fr"
-    supported_languages = ("en_US", "fr")
+    supported_languages = ("en_US", "fr", "hi")
     # Loi N° 2-94 of 1 March 1994.
     start_year = 1994
 
