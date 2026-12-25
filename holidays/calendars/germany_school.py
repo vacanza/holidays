@@ -4903,8 +4903,9 @@ GERMANY_SCHOOL_HOLIDAYS = {
             (0, 3, 3, 0, 3, 7, EASTER_SPRING_BREAK),
             (0, 4, 14, 0, 4, 25, EASTER_SPRING_BREAK),
             (0, 6, 10, 0, 6, 20, ASCENSION_WHIT_BREAK),
-            (0, 8, 1, 0, 8, 1, SUMMER_BREAK),
-            (0, 8, 4, 0, 9, 15, SUMMER_BREAK),
+            # Bavaria lists one continuous break, including August 2 and 3.
+            # https://web.archive.org/web/20260917092406/https://www.gesetze-bayern.de/Content/Document/BayVV_2230_1_1_0_K_13479/true
+            (0, 8, 1, 0, 9, 15, SUMMER_BREAK),
             (0, 11, 3, 0, 11, 7, AUTUMN_BREAK),
             (0, 12, 22, 1, 1, 5, CHRISTMAS_BREAK),
         ),
