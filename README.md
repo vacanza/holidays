@@ -2151,6 +2151,13 @@ code when available. The following financial markets are available:
 <td></td>
 </tr>
 <tr>
+<td>Nairobi Securities Exchange</td>
+<td>XNAI</td>
+<td>Nairobi Securities Exchange (NSE) holidays</td>
+<td><strong>en_KE</strong>, en_US, kn, sw</td>
+<td></td>
+</tr>
+<tr>
 <td>NASDAQ</td>
 <td>XNAS</td>
 <td>National Association of Securities Dealers Automated Quotations (NASDAQ) holidays</td>

@@ -77,6 +77,7 @@ if TYPE_CHECKING:  # Static analysis only. Runtime names are loaded lazily below
         MCX,
     )
     from holidays.financial.muscat_stock_exchange import MuscatStockExchange, XMUS, MSX
+    from holidays.financial.nairobi_securities_exchange import NairobiSecuritiesExchange, XNAI
     from holidays.financial.nasdaq import NASDAQ, XNAS
     from holidays.financial.nasdaq_copenhagen import NasdaqCopenhagen, XCSE
     from holidays.financial.nasdaq_helsinki import NasdaqHelsinki, XHEL
