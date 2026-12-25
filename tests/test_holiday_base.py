@@ -1753,6 +1753,20 @@ class TestStandardMethods(TestCase):
             ValueError, lambda: self.hb["2014-01-01" : "2014-01-02" : timedelta(hours=12)]
         )
 
+        for key, error in (
+            (slice("2013-12-25", "2015-01-02", 0), ValueError),
+            (slice("2013-12-25", "2015-01-02", timedelta(hours=12)), ValueError),
+            (slice("2013-12-25", "2015-01-02", "invalid"), TypeError),
+            (slice("2013-12-25", "invalid"), ValueError),
+        ):
+            with self.subTest(key=key):
+                hb = CountryStub1(years=2014)
+                holidays = dict(hb)
+                with self.assertRaises(error):
+                    _ = hb[key]
+                self.assertEqual(hb.years, {2014})
+                self.assertEqual(dict(hb), holidays)
+
         hb_1 = CountryStub1(years=(2013, 2015), expand=False)
         self.assertListEqual(
             hb_1["2013-12-24":"2015-01-02"],
@@ -2044,6 +2058,12 @@ class TestWorkdays(TestCase):
         self.assertEqual(self.hb.get_working_days_count("2024-04-29", "2024-05-04"), 3)
         self.assertEqual(self.hb.get_working_days_count("2024-04-29", "2024-05-05"), 3)
         self.assertEqual(self.hb.get_working_days_count("2024-04-29", "2024-05-06"), 4)
+
+        with self.assertRaises(ValueError):
+            self.hb.get_working_days_count("2025-01-01", "invalid")
+        self.assertEqual(self.hb.years, {2024})
+
+        self.assertEqual(self.hb.get_working_days_count("2024-12-31", "2025-01-01"), 1)
 
 
 class TestClosestHoliday(TestCase):

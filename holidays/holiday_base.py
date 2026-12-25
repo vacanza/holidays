@@ -553,8 +553,8 @@ class HolidayBase(dict[date, str]):
             if key.start is None or key.stop is None:
                 raise ValueError("Both start and stop must be given.")
 
-            start = self.__keytransform__(key.start)
-            stop = self.__keytransform__(key.stop)
+            start = self._parse_date(key.start)
+            stop = self._parse_date(key.stop)
 
             if key.step is None:
                 step = 1
@@ -620,7 +620,8 @@ class HolidayBase(dict[date, str]):
                 self[key] = value
         return self
 
-    def __keytransform__(self, key: DateLike) -> date:
+    @staticmethod
+    def _parse_date(key: DateLike) -> date:
         """Convert various date-like formats to `datetime.date`.
 
         The method supports the following input types:
@@ -673,7 +674,11 @@ class HolidayBase(dict[date, str]):
         else:
             raise TypeError(f"Cannot convert type '{type(key)}' to date.")
 
-        # Automatically expand for `expand=True` cases.
+        return dt
+
+    def __keytransform__(self, key: DateLike) -> date:
+        """Convert a date-like key and expand the calendar if needed."""
+        dt = self._parse_date(key)
         if self.expand and dt.year not in self.years:
             self.years.add(dt.year)
             self._populate(dt.year)
@@ -1255,8 +1260,8 @@ class HolidayBase(dict[date, str]):
         Returns:
             The total count of working days between the given dates.
         """
-        dt1 = self.__keytransform__(start)
-        dt2 = self.__keytransform__(end)
+        dt1 = self._parse_date(start)
+        dt2 = self._parse_date(end)
         if dt1 > dt2:
             dt1, dt2 = dt2, dt1
         days = (dt2 - dt1).days + 1
