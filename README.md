@@ -531,7 +531,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Congo</td>
 <td>CG</td>
 <td></td>
-<td>en_US, <strong>fr</strong></td>
+<td>en_US, <strong>fr</strong>, hi</td>
 <td></td>
 </tr>
 <tr>
