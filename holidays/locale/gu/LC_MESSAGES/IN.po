@@ -14,11 +14,11 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.110\n"
+"Project-Id-Version: Holidays 0.112\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2025-02-28 01:24+0530\n"
-"PO-Revision-Date: 2026-11-26 16:23+0000\n"
-"Last-Translator: Shikha Bhadoria <shikhabhadoria9@gmail.com>\n"
+"PO-Revision-Date: 2026-12-20 15:44+0530\n"
+"Last-Translator: Sweksha Kakkar <swekshakakkar09@gmail.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: gu\n"
 "MIME-Version: 1.0\n"
@@ -1004,6 +1004,10 @@ msgstr "પુટ્ટપર્થીના સત્ય સાઈ બાબા
 #. Uzhavar Thirunal.
 msgid "Uzhavar Thirunal"
 msgstr "ઉઝાવર થિરુનલ"
+
+#. Thaipusam.
+msgid "Thai Poosam"
+msgstr "થાઈપૂસમ"
 
 #. Bonalu.
 msgid "Bonalu"

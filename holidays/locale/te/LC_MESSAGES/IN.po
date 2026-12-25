@@ -14,11 +14,11 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.110\n"
+"Project-Id-Version: Holidays 0.112\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2026-02-09 12:14+0530\n"
-"PO-Revision-Date: 2026-11-26 16:23+0000\n"
-"Last-Translator: Shikha Bhadoria <shikhabhadoria9@gmail.com>\n"
+"PO-Revision-Date: 2026-12-20 15:44+0530\n"
+"Last-Translator: Sweksha Kakkar <swekshakakkar09@gmail.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: te\n"
 "MIME-Version: 1.0\n"
@@ -1003,6 +1003,10 @@ msgstr "పుట్టపర్తి సత్యసాయి బాబా జ
 #. Uzhavar Thirunal.
 msgid "Uzhavar Thirunal"
 msgstr "రైతుల పండుగ"
+
+#. Thaipusam.
+msgid "Thai Poosam"
+msgstr "తైపూసం"
 
 #. Bonalu.
 msgid "Bonalu"

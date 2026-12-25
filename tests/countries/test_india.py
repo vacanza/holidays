@@ -325,6 +325,7 @@ class TestIndia(CommonCountryTests, TestCase):
             "2025-10-20",
         )
         self._assertHinduHolidayHelper(name, dts)
+        self.assertSubdivTnHolidayName(name, "2027-10-28")
 
     def test_guru_nanak_jayanti(self):
         name = "Guru Nanak's Jayanti"
@@ -417,7 +418,7 @@ class TestIndia(CommonCountryTests, TestCase):
         self.assertNoHolidayName(name)
         self.assertOptionalHolidayName(name, (f"{year}-01-01" for year in self.full_range))
         for subdiv, holidays in self.subdiv_holidays.items():
-            if subdiv == "MZ":
+            if subdiv in {"MZ", "TN"}:
                 self.assertHolidayName(
                     name, holidays, (f"{year}-01-01" for year in self.full_range)
                 )
@@ -622,7 +623,7 @@ class TestIndia(CommonCountryTests, TestCase):
         self.assertSubdivMpGovernmentHolidayName(name_cheti_chand, dts)
         self._assertHinduHolidayHelper(name_gudi_padwa, dts, subdivs={"DH", "GA", "MH"})
         self.assertSubdivMpGovernmentHolidayName(name_gudi_padwa, dts)
-        self._assertHinduHolidayHelper(name_ugadi, dts, subdivs={"DH", "KA"})
+        self._assertHinduHolidayHelper(name_ugadi, dts, subdivs={"DH", "KA", "TN"})
 
     def test_maharshi_kashyap_graha_jayanti(self):
         name = "Maharshi Kashyap and Maharaj Nishad Raj's Graha Jayanti"
@@ -1364,6 +1365,23 @@ class TestIndia(CommonCountryTests, TestCase):
             "2026-01-17",
         )
         self._assertHinduHolidayHelper(name, dts, subdivs={"TN"})
+
+    def test_thaipusam(self):
+        name = "Thai Poosam"
+        self._assertHinduHolidayHelper(
+            name,
+            (
+                "2021-01-28",
+                "2022-01-18",
+                "2023-02-05",
+                "2024-01-25",
+                "2025-02-11",
+                "2026-02-01",
+                "2027-01-22",
+            ),
+            hindu_range=range(2021, self.end_year),
+            subdivs={"TN"},
+        )
 
     def test_gend_singh_shaheedi_diwas(self):
         name = "Gend Singh's Shaheedi Diwas"
