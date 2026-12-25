@@ -118,6 +118,11 @@ class TestRussia(CommonCountryTests, WorkingDayTests, TestCase):
             "2027-11-05",
             "2027-12-31",
         )
+        self.assertHolidayName("Выходной (перенесено с 25.02.2013)", "2013-05-10")
+        self.assertHolidayName("Выходной (перенесено с 24.02.2014)", "2014-11-03")
+        self.assertHolidayName("Выходной (перенесено с 20.02.2016)", "2016-02-22")
+        self.assertHolidayName("Выходной (перенесено с 03.01.2016)", "2016-03-07")
+        self.assertHolidayName("Выходной (перенесено с 02.01.2016)", "2016-05-03")
         obs_dts = (
             # Substituted Holidays (observed).
             "1992-05-04",
@@ -190,6 +195,7 @@ class TestRussia(CommonCountryTests, WorkingDayTests, TestCase):
             "2012-01-06",
             "2012-01-09",
             "2012-11-05",
+            "2014-03-10",
             "2015-03-09",
             "2015-05-11",
             "2016-05-02",
