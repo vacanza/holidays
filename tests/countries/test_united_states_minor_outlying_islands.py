@@ -33,10 +33,27 @@ class TestUnitedStatesMinorOutlyingIslands(CommonCountryTests, TestCase):
             ("2024-06-19", "Juneteenth National Independence Day"),
             ("2024-07-04", "Independence Day"),
             ("2024-09-02", "Labor Day"),
+            ("2024-10-14", "Columbus Day"),
             ("2024-11-11", "Veterans Day"),
             ("2024-11-28", "Thanksgiving Day"),
             ("2024-12-25", "Christmas Day"),
         )
+
+    def test_columbus_day(self):
+        name = "Columbus Day"
+        self.assertHolidayName(
+            name,
+            "2020-10-12",
+            "2021-10-11",
+            "2022-10-10",
+            "2023-10-09",
+            "2024-10-14",
+            "2025-10-13",
+            "2026-10-12",
+            "2027-10-11",
+        )
+        self.assertHolidayName(name, range(1971, self.end_year))
+        self.assertNoHolidayName(name, range(self.start_year, 1971))
 
     def test_l10n_default(self):
         self.assertLocalizedHolidays(
@@ -53,6 +70,7 @@ class TestUnitedStatesMinorOutlyingIslands(CommonCountryTests, TestCase):
             ("2022-06-20", "Juneteenth National Independence Day (observed)"),
             ("2022-07-04", "Independence Day"),
             ("2022-09-05", "Labor Day"),
+            ("2022-10-10", "Columbus Day"),
             ("2022-10-31", "Halloween"),
             ("2022-11-11", "Veterans Day"),
             ("2022-11-24", "Thanksgiving Day"),
@@ -78,6 +96,7 @@ class TestUnitedStatesMinorOutlyingIslands(CommonCountryTests, TestCase):
             ("2022-06-20", "ชดเชยวันประกาศอิสรภาพแห่งชาติจูนทีนท์"),
             ("2022-07-04", "วันประกาศอิสรภาพ"),
             ("2022-09-05", "วันแรงงาน"),
+            ("2022-10-10", "วันโคลัมบัส"),
             ("2022-10-31", "วันฮาโลวีน"),
             ("2022-11-11", "วันทหารผ่านศึก"),
             ("2022-11-24", "วันขอบคุณพระเจ้า"),
