@@ -873,6 +873,9 @@ class MalaysiaStaticHolidays:
     # Eid al-Fitr (additional holiday).
     eid_al_fitr_additional_holiday = tr("Hari Raya Puasa (pergantian hari)")
 
+    # Silver Jubilee of the Sultan of Selangor.
+    silver_jubilee_sultan_of_selangor = tr("Sambutan Jubli Perak Pemerintahan Sultan Selangor")
+
     special_public_holidays = {
         1999: (NOV, 29, general_election_additional_holiday),
         2017: (
@@ -993,9 +996,12 @@ class MalaysiaStaticHolidays:
             (MAY, 10, additional_holiday),
             (MAY, 11, additional_holiday),
         ),
+        # Section 9(1) of Holidays Act 1951 (Act 369) — Selangor state proclamation.
+        2026: (OCT, 25, silver_jubilee_sultan_of_selangor),
     }
     special_10_public_holidays_observed = {
         2007: (JAN, 2, eid_al_adha),
+        2026: (OCT, 26, silver_jubilee_sultan_of_selangor),
     }
 
     special_11_public_holidays = {
