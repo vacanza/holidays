@@ -12,6 +12,7 @@
 
 from __future__ import annotations
 
+import json
 import re
 import uuid
 from datetime import UTC, date, datetime
@@ -20,6 +21,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 from holidays.calendars.gregorian import _timedelta
+from holidays.holiday_base import HolidaySum
 from holidays.version import __version__
 
 if TYPE_CHECKING:
@@ -150,6 +152,16 @@ class ICalExporter:
                 # Drop ISO 3166-style articles, e.g. "United States of America (the)".
                 return match.group(1).removesuffix(" (the)")
 
+        if (
+            isinstance(self.holidays, HolidaySum)
+            and (country := self.holidays.country)
+            and (market := self.holidays.market)
+        ):
+            return ", ".join(
+                (country if isinstance(country, list) else [country])
+                + (market if isinstance(market, list) else [market])
+            )
+
         codes = self.holidays._entity_code
         return ", ".join(codes) if isinstance(codes, list) else codes or ""
 
@@ -183,6 +195,25 @@ class ICalExporter:
         """Entity-specific part of the event UID key."""
         codes = self.holidays._entity_code
         subdiv = self.holidays.subdiv
+        if (
+            isinstance(self.holidays, HolidaySum)
+            and self.holidays.country
+            and self.holidays.market
+        ):
+            # HolidaySum combines codes and subdivisions separately; use its original
+            # operands to keep each subdivision associated with its country or market.
+            entities = sorted(
+                {
+                    (
+                        getattr(operand, "country", None) or "",
+                        getattr(operand, "market", None) or "",
+                        operand.subdiv or "",
+                    )
+                    for operand in self.holidays.holidays
+                }
+            )
+            codes = json.dumps(entities, separators=(",", ":"))
+            subdiv = None
         return "|".join(
             (
                 ",".join(codes) if isinstance(codes, list) else codes or "",
