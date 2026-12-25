@@ -46,7 +46,7 @@ msgstr "ಕಾರ್ಮಿಕರ ದಿನ"
 
 #. Independence Day.
 msgid "عيد الاستقلال"
-msgstr "ಸ್ವಾತಂತ್ರ್ಯ ದಿನ"
+msgstr "ಸ್ವಾತಂತ್ರ್ಯ ದಿನಾಚರಣೆ"
 
 #. Independence and National Liberation Front Day.
 msgid "عيد الاستقلال وجبهة التحرير الوطني"
@@ -58,7 +58,7 @@ msgstr "ಕ್ರಾಂತಿ ದಿನ"
 
 #. Islamic New Year.
 msgid "رأس السنة الهجرية"
-msgstr "ಇಸ್ಲಾಮಿಕ್ ಹೊಸ ವರ್ಷದ ದಿನ"
+msgstr "ಇಸ್ಲಾಮಿಕ್ ಹೊಸ ವರ್ಷ"
 
 #. Ashura.
 msgid "عاشورة"
@@ -90,7 +90,7 @@ msgstr "ಪೆಂಟೆಕೋಸ್ಟ್ ಸೋಮವಾರ"
 
 #. Assumption Day.
 msgid "عيد انتقال السيدة العذراء"
-msgstr "ಸ್ವರ್ಗಾರೋಹಣ ದಿನ"
+msgstr "ಪವಿತ್ರ ಕನ್ಯೆ ಮರಿಯಮ್ಮನ ಸ್ವರ್ಗಾರೋಹಣ ದಿನ"
 
 #. Christmas Day.
 msgid "عيد الميلاد"
