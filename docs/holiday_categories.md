@@ -348,9 +348,9 @@ The returned categories are lowercase strings corresponding to the constants in 
 
 - Supports public holidays, Catholic holidays in certain regions, and school holidays
 
-**India**: `('optional', 'public')`
+**India**: `('government', 'optional', 'optional_women', 'public')`
 
-- Supports national holidays and optional regional observances
+- Supports public and government holidays, optional holidays, and optional holidays for women
 
 **Argentina**: `('armenian', 'bank', 'government', 'hebrew', 'islamic', 'public')`
 
