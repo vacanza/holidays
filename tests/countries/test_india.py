@@ -313,6 +313,8 @@ class TestIndia(CommonCountryTests, TestCase):
                 self.assertHolidayName(name_vijayadashami, holidays, dts)
             else:
                 self.assertNoHolidayName(name_vijayadashami, holidays)
+        self.assertSubdivWbHolidayName(name_vijayadashami, "2026-10-21", "2027-10-10")
+        self.assertNoSubdivWbHolidayName(name_vijayadashami, "2027-10-09")
 
     def test_diwali(self):
         name = "Diwali (Deepavali)"
@@ -966,6 +968,7 @@ class TestIndia(CommonCountryTests, TestCase):
         self._assertHinduHolidayHelper(name_mahavanami, dts, subdivs={"JK", "KL", "WB"})
         self._assertHinduHolidayHelper("Ayudha Puja", dts, subdivs={"PY", "TN"})
         self.assertSubdivOdGovernmentHolidayName(name_mahavanami, dts)
+        self.assertSubdivWbHolidayName(name_mahavanami, "2026-10-20", "2027-10-08", "2027-10-09")
 
     def test_maharshi_valmiki_jayanti(self):
         name = "Maharshi Valmiki's Jayanti"
