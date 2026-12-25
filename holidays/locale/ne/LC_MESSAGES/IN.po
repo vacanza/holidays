@@ -14,7 +14,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.111\n"
+"Project-Id-Version: Holidays 0.112\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2026-12-13 23:53+0530\n"
 "PO-Revision-Date: 2026-12-13 23:53+0530\n"
@@ -442,7 +442,7 @@ msgstr "गुरु घासीदास जयन्ती"
 
 #. Maa Shakambhari's Birthday.
 msgid "Maa Shakambhari's Jayanti"
-msgstr "माँ शाकम्भरी जयन्ती"
+msgstr "माता शाकम्भरी जयन्ती"
 
 #. Cherchera.
 msgid "Cherchera"
@@ -1074,7 +1074,7 @@ msgstr "स्वामी विवेकानन्द जयन्ती"
 
 #. Rabindranath Tagore's Birthday.
 msgid "Rabindranath Tagore's Jayanti"
-msgstr "रवीन्द्रनाथ टैगोर जयन्ती"
+msgstr "रवीन्द्रनाथ ट्यागोर जयन्ती"
 
 #. Birsa Munda's Birthday.
 msgid "Birsa Munda's Jayanti"
