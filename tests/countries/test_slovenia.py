@@ -12,7 +12,7 @@
 
 from unittest import TestCase
 
-from holidays.constants import WORKDAY
+from holidays.constants import PUBLIC, SCHOOL, WORKDAY
 from holidays.countries.slovenia import Slovenia
 from tests.common import CommonCountryTests
 
@@ -20,12 +20,20 @@ from tests.common import CommonCountryTests
 class TestSlovenia(CommonCountryTests, TestCase):
     @classmethod
     def setUpClass(cls):
-        super().setUpClass(Slovenia)
+        super().setUpClass(
+            Slovenia, with_subdiv_categories=True, years_all_subdivs=range(2020, 2050)
+        )
 
     def test_no_holidays(self):
         super().test_no_holidays()
 
         self.assertNoHolidays(Slovenia(categories=WORKDAY, years=range(self.start_year, 2005)))
+
+        self.assertNoHolidays(Slovenia(categories=SCHOOL, years=self.full_range))
+        for subdiv in Slovenia.subdivisions:
+            self.assertNoHolidays(
+                Slovenia(subdiv=subdiv, categories=SCHOOL, years=range(self.start_year, 2020))
+            )
 
     def test_special_holidays(self):
         self.assertHoliday(
@@ -209,6 +217,279 @@ class TestSlovenia(CommonCountryTests, TestCase):
         )
         self.assertNoWorkdayHolidayName(name, range(self.start_year, 2005))
 
+    def test_school_new_year_break(self):
+        name = "novoletne počitnice"
+        self.assertNoHolidayName(name)
+        for holidays in self.subdiv_school_holidays.values():
+            self.assertHolidayName(
+                name,
+                holidays,
+                "2020-01-01",
+                "2020-01-02",
+                "2020-12-25",
+                "2020-12-31",
+                "2021-01-01",
+                "2021-01-02",
+                # Dec 25, 2021 was Saturday -> break started Monday Dec 27.
+                "2021-12-27",
+                "2021-12-31",
+                "2022-01-01",
+                "2022-01-02",
+                # Dec 25, 2022 was Sunday -> break started Monday Dec 26.
+                "2022-12-26",
+                "2022-12-31",
+                "2023-01-01",
+                "2023-01-02",
+                "2023-12-25",
+                "2023-12-31",
+                "2024-01-01",
+                "2024-01-02",
+                "2024-12-25",
+                "2024-12-31",
+                "2025-01-01",
+                "2025-01-02",
+                "2025-12-25",
+                "2025-12-31",
+                "2026-01-01",
+                "2026-01-02",
+                "2026-12-25",
+                "2026-12-31",
+                "2027-01-01",
+                "2027-01-02",
+                (f"{year}-01-01" for year in range(2020, self.end_year)),
+                (f"{year}-01-02" for year in range(2020, self.end_year)),
+            )
+            self.assertNoHoliday(
+                holidays,
+                "2020-12-24",
+                "2021-01-03",
+                "2021-12-26",
+                "2022-01-03",
+                "2022-12-25",
+                "2023-01-03",
+                "2023-12-24",
+                "2024-01-03",
+                "2024-12-24",
+                "2026-01-03",
+                "2026-12-24",
+            )
+            self.assertHolidayName(name, holidays, range(2020, self.end_year))
+            for year in range(2020, self.end_year):
+                match year:
+                    case 2021 | 2027 | 2032 | 2038 | 2049:
+                        days = 7
+                    case 2022 | 2033 | 2039 | 2044:
+                        days = 8
+                    case _:
+                        days = 9
+                self.assertHolidayNameCount(name, days, holidays, year)
+
+    def test_school_winter_break(self):
+        name = "zimske počitnice"
+        self.assertNoHolidayName(name)
+        for subdiv, dts, no_dts in (
+            (
+                "Vzhodna",
+                (
+                    "2020-02-24",
+                    "2020-02-28",
+                    "2021-02-15",
+                    "2021-02-19",
+                    "2022-02-28",
+                    "2022-03-04",
+                    # Shifted in 2023 per Art. 18.a(2) (Planica World Championships).
+                    "2023-01-30",
+                    "2023-02-03",
+                    "2024-02-26",
+                    "2024-03-01",
+                    "2025-02-17",
+                    "2025-02-21",
+                    "2026-02-23",
+                    "2026-02-27",
+                    "2027-02-15",
+                    "2027-02-19",
+                ),
+                ("2020-02-21", "2023-02-06", "2025-02-24", "2026-02-20", "2026-02-28"),
+            ),
+            (
+                "Zahodna",
+                (
+                    "2020-02-17",
+                    "2020-02-21",
+                    "2021-02-22",
+                    "2021-02-26",
+                    "2022-02-21",
+                    "2022-02-25",
+                    # Shifted in 2023 per Art. 18.a(2) (Planica World Championships).
+                    "2023-02-06",
+                    "2023-02-10",
+                    "2024-02-19",
+                    "2024-02-23",
+                    "2025-02-24",
+                    "2025-02-28",
+                    "2026-02-16",
+                    "2026-02-20",
+                    "2027-02-22",
+                    "2027-02-26",
+                ),
+                ("2020-02-24", "2023-01-30", "2025-02-21", "2026-02-15", "2026-02-23"),
+            ),
+        ):
+            holidays = self.subdiv_school_holidays[subdiv]
+            self.assertHolidayName(name, holidays, *dts)
+            self.assertNoHoliday(holidays, *no_dts)
+            self.assertHolidayName(name, holidays, range(2020, self.end_year))
+            self.assertHolidayNameCount(name, 5, holidays, range(2020, self.end_year))
+
+    def test_school_may_day_break(self):
+        name = "prvomajske počitnice"
+        self.assertNoHolidayName(name)
+        for holidays in self.subdiv_school_holidays.values():
+            self.assertHolidayName(
+                name,
+                holidays,
+                "2020-04-27",
+                "2020-05-01",
+                "2021-04-27",
+                "2021-05-02",
+                "2022-04-27",
+                "2022-05-02",
+                "2023-04-27",
+                "2023-05-02",
+                "2024-04-27",
+                "2024-05-02",
+                "2025-04-27",
+                "2025-05-02",
+                "2026-04-27",
+                "2026-05-01",
+                "2027-04-27",
+                "2027-05-02",
+            )
+            self.assertNoHoliday(
+                holidays,
+                "2020-04-26",
+                "2020-05-02",
+                "2025-04-26",
+                "2025-05-03",
+                "2026-04-26",
+                "2026-05-02",
+            )
+            self.assertHolidayName(name, holidays, range(2020, self.end_year))
+            for year in range(2020, self.end_year):
+                self.assertHolidayNameCount(
+                    name, 5 if year in {2020, 2026, 2037, 2043, 2048} else 6, holidays, year
+                )
+
+    def test_school_summer_break(self):
+        name = "poletne počitnice"
+        self.assertNoHolidayName(name)
+        for holidays in self.subdiv_school_holidays.values():
+            self.assertHolidayName(
+                name,
+                holidays,
+                "2020-06-26",
+                "2020-08-31",
+                "2021-06-28",
+                "2021-08-31",
+                "2022-06-27",
+                "2022-08-31",
+                "2023-06-26",
+                "2023-08-31",
+                "2024-06-26",
+                "2024-08-31",
+                "2025-06-26",
+                "2025-08-31",
+                "2026-06-26",
+                "2026-08-31",
+                "2027-06-28",
+                "2027-08-31",
+            )
+            self.assertNoHoliday(
+                holidays,
+                "2020-06-25",
+                "2020-09-01",
+                "2021-06-27",
+                "2022-06-26",
+                "2026-06-25",
+                "2026-09-01",
+                "2027-06-27",
+            )
+            self.assertHolidayName(name, holidays, range(2020, self.end_year))
+            for year in range(2020, self.end_year):
+                match year:
+                    case 2021 | 2027 | 2032 | 2038 | 2049:
+                        days = 65
+                    case 2022 | 2033 | 2039 | 2044:
+                        days = 66
+                    case _:
+                        days = 67
+                self.assertHolidayNameCount(name, days, holidays, year)
+
+    def test_school_autumn_break(self):
+        name = "jesenske počitnice"
+        self.assertNoHolidayName(name)
+        for holidays in self.subdiv_school_holidays.values():
+            self.assertHolidayName(
+                name,
+                holidays,
+                "2020-10-26",
+                "2020-11-08",
+                "2021-10-25",
+                "2021-11-01",
+                "2022-10-31",
+                "2022-11-04",
+                "2023-10-30",
+                "2023-11-03",
+                "2024-10-28",
+                "2024-11-01",
+                "2025-10-27",
+                "2025-10-31",
+                "2026-10-26",
+                "2026-10-30",
+                "2027-10-25",
+                "2027-10-29",
+            )
+            self.assertNoHoliday(
+                holidays,
+                "2020-10-25",
+                "2020-11-09",
+                "2021-10-24",
+                "2021-11-02",
+                "2022-10-30",
+                "2022-11-05",
+                "2026-10-25",
+                "2026-10-31",
+            )
+            self.assertHolidayName(name, holidays, range(2020, self.end_year))
+            for year in range(2020, self.end_year):
+                match year:
+                    case 2020:
+                        days = 14
+                    case 2021:
+                        days = 8
+                    case _:
+                        days = 5
+                self.assertHolidayNameCount(name, days, holidays, year)
+
+    def test_school_free_day(self):
+        name = "pouka prost dan"
+        self.assertNoHolidayName(name)
+        common_dts = (
+            "2020-01-03",
+            "2021-04-26",
+            "2022-02-07",
+            "2024-05-03",
+            "2025-01-03",
+            "2027-04-26",
+        )
+        for holidays in self.subdiv_school_holidays.values():
+            self.assertHolidayName(name, holidays, *common_dts)
+            self.assertNoHolidayName(name, holidays, 2026, range(2028, self.end_year))
+        # In 2023, Apr 26 was granted only to Zahodna.
+        self.assertHolidayName(name, self.subdiv_school_holidays["Zahodna"], "2023-04-26")
+        self.assertNoHolidayName(name, self.subdiv_school_holidays["Vzhodna"], 2023)
+        self.assertNoHoliday(self.subdiv_school_holidays["Vzhodna"], "2023-04-26")
+
     def test_l10n_default(self):
         self.assertLocalizedHolidays(
             ("2026-01-01", "novo leto"),
@@ -236,6 +517,7 @@ class TestSlovenia(CommonCountryTests, TestCase):
             ("2026-11-23", "dan Rudolfa Maistra"),
             ("2026-12-25", "božič"),
             ("2026-12-26", "dan samostojnosti in enotnosti"),
+            categories=(PUBLIC, WORKDAY),
         )
 
     def test_l10n_en_us(self):
@@ -267,6 +549,7 @@ class TestSlovenia(CommonCountryTests, TestCase):
             ("2026-11-23", "Rudolf Maister Day"),
             ("2026-12-25", "Christmas Day"),
             ("2026-12-26", "Independence and Unity Day"),
+            categories=(PUBLIC, WORKDAY),
         )
 
     def test_l10n_uk(self):
@@ -297,4 +580,49 @@ class TestSlovenia(CommonCountryTests, TestCase):
             ("2026-11-23", "День Рудольфа Майстера"),
             ("2026-12-25", "Різдво Христове"),
             ("2026-12-26", "День незалежності та єднання"),
+            categories=(PUBLIC, WORKDAY),
+        )
+
+    def _assert_school_l10n(self, language, *expected):
+        for subdiv, dt, name in expected:
+            self.assertHolidayName(
+                name,
+                Slovenia(subdiv=subdiv, years=2025, language=language, categories=SCHOOL),
+                dt,
+            )
+
+    def test_l10n_default_school(self):
+        self._assert_school_l10n(
+            None,
+            ("Vzhodna", "2025-01-01", "novoletne počitnice"),
+            ("Vzhodna", "2025-01-03", "pouka prost dan"),
+            ("Vzhodna", "2025-02-17", "zimske počitnice"),
+            ("Zahodna", "2025-02-24", "zimske počitnice"),
+            ("Vzhodna", "2025-04-27", "prvomajske počitnice"),
+            ("Vzhodna", "2025-06-26", "poletne počitnice"),
+            ("Vzhodna", "2025-10-27", "jesenske počitnice"),
+        )
+
+    def test_l10n_en_us_school(self):
+        self._assert_school_l10n(
+            "en_US",
+            ("Vzhodna", "2025-01-01", "New Year Break"),
+            ("Vzhodna", "2025-01-03", "School-Free Day"),
+            ("Vzhodna", "2025-02-17", "Winter Break"),
+            ("Zahodna", "2025-02-24", "Winter Break"),
+            ("Vzhodna", "2025-04-27", "May Day Break"),
+            ("Vzhodna", "2025-06-26", "Summer Break"),
+            ("Vzhodna", "2025-10-27", "Autumn Break"),
+        )
+
+    def test_l10n_uk_school(self):
+        self._assert_school_l10n(
+            "uk",
+            ("Vzhodna", "2025-01-01", "Новорічні канікули"),
+            ("Vzhodna", "2025-01-03", "Вільний від навчання день"),
+            ("Vzhodna", "2025-02-17", "Зимові канікули"),
+            ("Zahodna", "2025-02-24", "Зимові канікули"),
+            ("Vzhodna", "2025-04-27", "Першотравневі канікули"),
+            ("Vzhodna", "2025-06-26", "Літні канікули"),
+            ("Vzhodna", "2025-10-27", "Осінні канікули"),
         )
