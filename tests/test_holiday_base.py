@@ -186,6 +186,17 @@ class TestArgs(TestCase):
         self.assertNotIn("2014-01-01", hb)
         self.assertSetEqual(hb.years, {2013, 2015})
 
+    def test_language(self):
+        with patch.dict("os.environ", {"LANGUAGE": "en_US"}, clear=True):
+            self.assertEqual(UA(years=2021, language="fr")["2021-01-01"], "Новий рік")
+            self.assertEqual(UA(years=2021, language="")["2021-01-01"], "Новий рік")
+            self.assertEqual(UA(years=2021, language="uk")["2021-01-01"], "Новий рік")
+            self.assertEqual(UA(years=2021, language="en_US")["2021-01-01"], "New Year's Day")
+            self.assertEqual(UA(years=2021, language=None)["2021-01-01"], "New Year's Day")
+
+        with patch.dict("os.environ", {}, clear=True):
+            self.assertEqual(UA(years=2021, language=None)["2021-01-01"], "Новий рік")
+
     def test_observed(self):
         hb = CountryStub1(observed=False)
         self.assertFalse(hb.observed)
