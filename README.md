@@ -2133,7 +2133,7 @@ code when available. The following financial markets are available:
 <td>Luxembourg Stock Exchange</td>
 <td>XLUX</td>
 <td>Luxembourg Stock Exchange (LuxSE) market holidays</td>
-<td>de, en_US, fr, <strong>lb</strong>, uk, ur_PK</td>
+<td>de, en_US, fr, hi, <strong>lb</strong>, uk, ur_PK</td>
 <td>HALF_DAY</td>
 </tr>
 <tr>
