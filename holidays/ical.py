@@ -153,7 +153,7 @@ class ICalExporter:
         codes = self.holidays._entity_code
         return ", ".join(codes) if isinstance(codes, list) else codes or ""
 
-    @cached_property
+    @property
     def calendar_name(self) -> str:
         """Calendar display name used for the `X-WR-CALNAME` property.
 
@@ -178,7 +178,7 @@ class ICalExporter:
 
         return " ".join(parts)
 
-    @cached_property
+    @property
     def _uid_prefix(self) -> str:
         """Entity-specific part of the event UID key."""
         codes = self.holidays._entity_code
@@ -192,7 +192,9 @@ class ICalExporter:
             )
         )
 
-    def _generate_uid(self, dt: date, holiday_name: str, holiday_length: int) -> str:
+    def _generate_uid(
+        self, uid_prefix: str, dt: date, holiday_name: str, holiday_length: int
+    ) -> str:
         """Generate a deterministic event UID.
 
         The UID is a UUID5 of the entity, subdivision, language, categories, holiday
@@ -200,6 +202,9 @@ class ICalExporter:
         versions. Calendar clients rely on this to update subscribed events in place.
 
         Args:
+            uid_prefix:
+                Calendar identity for this export.
+
             dt:
                 Holiday start date.
 
@@ -212,7 +217,7 @@ class ICalExporter:
         Returns:
             The event UID.
         """
-        key = f"{self._uid_prefix}|{holiday_name}|{dt.isoformat()}|{holiday_length}"
+        key = f"{uid_prefix}|{holiday_name}|{dt.isoformat()}|{holiday_length}"
         return f"{uuid.uuid5(UID_NAMESPACE, key)}@{UID_DOMAIN}"
 
     def _escape_text(self, text: str) -> str:
@@ -283,11 +288,14 @@ class ICalExporter:
         return line
 
     def _generate_event(
-        self, dt: date, holiday_name: str, holiday_length: int = 1
+        self, uid_prefix: str, dt: date, holiday_name: str, holiday_length: int = 1
     ) -> Iterable[str]:
         """Generate a single holiday event.
 
         Args:
+            uid_prefix:
+                Calendar identity for this export.
+
             dt:
                 Holiday date.
 
@@ -306,7 +314,7 @@ class ICalExporter:
 
         yield "BEGIN:VEVENT"
         yield f"DTSTAMP:{self.ical_timestamp}"
-        yield f"UID:{self._generate_uid(dt, holiday_name, holiday_length)}"
+        yield f"UID:{self._generate_uid(uid_prefix, dt, holiday_name, holiday_length)}"
         yield self._fold_line(f"SUMMARY{language_tag}:{self._escape_text(holiday_name)}")
         yield f"DTSTART;VALUE=DATE:{dt:%Y%m%d}"
         yield f"DURATION:P{holiday_length}D"
@@ -358,8 +366,9 @@ class ICalExporter:
                     days = 1
             events.append((start_date, name, days))
 
+        uid_prefix = self._uid_prefix
         for event in sorted(events):
-            lines.extend(self._generate_event(*event))
+            lines.extend(self._generate_event(uid_prefix, *event))
 
         lines.append("END:VCALENDAR")
         lines.append("")
