@@ -22,7 +22,7 @@ class TestNamibia(CommonCountryTests, TestCase):
         super().setUpClass(Namibia)
 
     def test_special_holidays(self):
-        self.assertHoliday(
+        dts = (
             "1994-03-01",
             "1994-12-07",
             "1995-10-24",
@@ -40,6 +40,9 @@ class TestNamibia(CommonCountryTests, TestCase):
             "2025-03-01",
             "2025-11-26",
         )
+        obs_dts = ("2024-02-26",)
+        self.assertHoliday(dts, obs_dts)
+        self.assertNoNonObservedHoliday(obs_dts)
 
     def test_new_years_day(self):
         name = "New Year's Day"
@@ -136,6 +139,12 @@ class TestNamibia(CommonCountryTests, TestCase):
         name = "Genocide Remembrance Day"
         self.assertHolidayName(name, (f"{year}-05-28" for year in range(2025, self.end_year)))
         self.assertNoHolidayName(name, range(self.start_year, 2025))
+        obs_dts = (
+            "2028-05-29",
+            "2034-05-29",
+        )
+        self.assertHolidayName(f"{name} (observed)", obs_dts)
+        self.assertNoNonObservedHoliday(obs_dts)
 
     def test_ascension_day(self):
         name = "Ascension Day"
@@ -205,6 +214,7 @@ class TestNamibia(CommonCountryTests, TestCase):
             2024,
             ("2024-01-01", "New Year's Day"),
             ("2024-02-25", "Burial ceremony of Dr. Hage Gottfried Geingob"),
+            ("2024-02-26", "Burial ceremony of Dr. Hage Gottfried Geingob (observed)"),
             ("2024-03-21", "Independence Day"),
             ("2024-03-29", "Good Friday"),
             ("2024-04-01", "Easter Monday"),
@@ -260,6 +270,31 @@ class TestNamibia(CommonCountryTests, TestCase):
             ("2025-12-10", "Day of the Namibian Women and International Human Rights Day"),
             ("2025-12-25", "Christmas Day"),
             ("2025-12-26", "Family Day"),
+        )
+
+    def test_l10n_kn(self):
+        self.assertLocalizedHolidays(
+            "kn",
+            ("2025-01-01", "ಹೊಸ ವರ್ಷದ ದಿನ"),
+            ("2025-03-01", "ಡಾ. ಸ್ಯಾಮ್ ಶಫಿಶುನಾ ನುಜೋಮಾ ಅವರ ಅಂತ್ಯಕ್ರಿಯೆ"),
+            ("2025-03-21", "ಸ್ವಾತಂತ್ರ್ಯ ದಿನಾಚರಣೆ"),
+            ("2025-04-18", "ಗುಡ್ ಫ್ರೈಡೆ"),
+            ("2025-04-21", "ಈಸ್ಟರ್ ಸೋಮವಾರ"),
+            ("2025-05-01", "ಕಾರ್ಮಿಕರ ದಿನ"),
+            ("2025-05-04", "ಕಸಿಂಗಾ ದಿನ"),
+            ("2025-05-05", "ಕಸಿಂಗಾ ದಿನ (ಆಚರಿಸಲಾಗಿದೆ)"),
+            ("2025-05-25", "ಆಫ್ರಿಕಾ ದಿನ"),
+            ("2025-05-26", "ಆಫ್ರಿಕಾ ದಿನ (ಆಚರಿಸಲಾಗಿದೆ)"),
+            ("2025-05-28", "ನರಮೇಧ ಸ್ಮರಣ ದಿನ"),
+            ("2025-05-29", "ಆರೋಹಣ ದಿನ"),
+            ("2025-08-26", "ವೀರರ ದಿನ"),
+            ("2025-11-26", "ಪ್ರಾದೇಶಿಕ ಚುನಾವಣಾ ದಿನ"),
+            (
+                "2025-12-10",
+                "ನಮೀಬಿಯಾದ ಮಹಿಳೆಯರ ದಿನ ಮತ್ತು ಅಂತರರಾಷ್ಟ್ರೀಯ ಮಾನವ ಹಕ್ಕುಗಳ ದಿನ",
+            ),
+            ("2025-12-25", "ಕ್ರಿಸ್ಮಸ್ ದಿನ"),
+            ("2025-12-26", "ಕುಟುಂಬ ದಿನ"),
         )
 
     def test_l10n_uk(self):

@@ -57,6 +57,8 @@ class ChristmasIsland(
         * [2023 Hari Raya Haji](https://web.archive.org/web/20240804112114/https://www.infrastructure.gov.au/sites/default/files/documents/a06-2023_community_bulletin_-_change_of_public_holiday_date_for_hari_raya_haji_2023.pdf)
         * [2024](https://web.archive.org/web/20240519034837/https://www.infrastructure.gov.au/sites/default/files/documents/a11-2023-2024-public-holidays-christmas-island.pdf)
         * [2025](https://web.archive.org/web/20250610185153/https://www.infrastructure.gov.au/sites/default/files/documents/a20-2024-administrator-community-bulletin-ci-public-holidays-2025.pdf)
+        * [2026](https://web.archive.org/web/20261210095929/https://www.infrastructure.gov.au/sites/default/files/documents/community-bulletin-ci-public-holidays-2026.pdf)
+        * [2027](https://web.archive.org/web/20261210095944/https://www.infrastructure.gov.au/sites/default/files/documents/2027-public-holidays-christmas-island-a14-2026-29-july-2026-pdf.pdf)
     """
 
     country = "CX"
@@ -104,10 +106,11 @@ class ChristmasIsland(
 
         # Labor Day.
         name = tr("Labour Day")
-        if self._year in {2009, 2010, 2014, 2021, 2025}:
-            self._add_holiday_4th_mon_of_mar(name)
-        else:
+        # Usually the second-to-last Monday of March.
+        if self._year in {2008, 2020}:
             self._add_holiday_3rd_mon_of_mar(name)
+        else:
+            self._add_holiday_7_days_prior_last_mon_of_mar(name)
 
         # Good Friday.
         self._add_good_friday(tr("Good Friday"))

@@ -24,7 +24,7 @@ class TestTurkey(CommonCountryTests, TestCase):
         super().setUpClass(Turkey)
 
     def test_special_holidays(self):
-        self.assertHoliday("1999-12-31")
+        self.assertHolidayName("Genel tatil", "1999-12-31")
 
     def test_new_years_day(self):
         self.assertHolidayName("Yılbaşı", (f"{year}-01-01" for year in self.full_range))
@@ -212,6 +212,27 @@ class TestTurkey(CommonCountryTests, TestCase):
             ("2023-08-30", "Zafer Bayramı"),
             ("2023-10-28", "Cumhuriyet Bayramı (saat 13.00'ten)"),
             ("2023-10-29", "Cumhuriyet Bayramı"),
+        )
+
+    def test_l10n_ar(self):
+        self.assertLocalizedHolidays(
+            "ar",
+            ("2023-01-01", "رأس السنة الميلادية"),
+            ("2023-04-20", "عيد الفطر (ابتداءً من الساعة 13:00)"),
+            ("2023-04-21", "عيد الفطر"),
+            ("2023-04-22", "عيد الفطر"),
+            ("2023-04-23", "عيد السيادة الوطنية والطفولة; عيد الفطر"),
+            ("2023-05-01", "عيد العمال والتضامن"),
+            ("2023-05-19", "عيد إحياء ذكرى أتاتورك والشباب والرياضة"),
+            ("2023-06-27", "عيد الأضحى (ابتداءً من الساعة 13:00)"),
+            ("2023-06-28", "عيد الأضحى"),
+            ("2023-06-29", "عيد الأضحى"),
+            ("2023-06-30", "عيد الأضحى"),
+            ("2023-07-01", "عيد الأضحى"),
+            ("2023-07-15", "يوم الديمقراطية والوحدة الوطنية"),
+            ("2023-08-30", "عيد النصر"),
+            ("2023-10-28", "يوم الجمهورية (ابتداءً من الساعة 13:00)"),
+            ("2023-10-29", "يوم الجمهورية"),
         )
 
     def test_l10n_en_us(self):

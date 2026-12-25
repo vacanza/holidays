@@ -19,9 +19,7 @@ from tests.common import CommonCountryTests
 class TestPakistan(CommonCountryTests, TestCase):
     @classmethod
     def setUpClass(cls):
-        years = range(1948, 2050)
-        super().setUpClass(Pakistan, years=years)
-        cls.no_estimated_holidays = Pakistan(years=years, islamic_show_estimated=False)
+        super().setUpClass(Pakistan)
 
     def test_special_holidays(self):
         self.assertHolidayName(
@@ -74,38 +72,42 @@ class TestPakistan(CommonCountryTests, TestCase):
 
     def test_kashmir_day(self):
         name = "Kashmir Solidarity Day"
-        self.assertHolidayName(name, (f"{year}-02-05" for year in range(1990, 2050)))
-        self.assertNoHolidayName(name, range(1948, 1990))
+        self.assertHolidayName(name, (f"{year}-02-05" for year in range(1990, self.end_year)))
+        self.assertNoHolidayName(name, range(self.start_year, 1990))
 
     def test_pakistan_day(self):
         name = "Pakistan Day"
-        self.assertHolidayName(name, (f"{year}-03-23" for year in range(1956, 2050)))
-        self.assertNoHolidayName(name, range(1948, 1956))
+        self.assertHolidayName(name, (f"{year}-03-23" for year in range(1956, self.end_year)))
+        self.assertNoHolidayName(name, range(self.start_year, 1956))
 
-    def test_labour_day(self):
+    def test_labor_day(self):
         name = "Labour Day"
-        self.assertHolidayName(name, (f"{year}-05-01" for year in range(1972, 2050)))
-        self.assertNoHolidayName(name, range(1948, 1972))
+        self.assertHolidayName(name, (f"{year}-05-01" for year in range(1972, self.end_year)))
+        self.assertNoHolidayName(name, range(self.start_year, 1972))
 
     def test_youm_e_takbeer(self):
         name = "Youm-e-Takbeer"
-        self.assertHolidayName(name, (f"{year}-05-28" for year in range(2024, 2050)))
-        self.assertNoHolidayName(name, range(1948, 2024))
+        self.assertHolidayName(name, (f"{year}-05-28" for year in range(2024, self.end_year)))
+        self.assertNoHolidayName(name, range(self.start_year, 2024))
 
     def test_independence_day(self):
-        self.assertHolidayName("Independence Day", (f"{year}-08-14" for year in range(1948, 2050)))
+        self.assertHolidayName("Independence Day", (f"{year}-08-14" for year in self.full_range))
 
     def test_iqbal_day(self):
         name = "Iqbal Day"
         self.assertHolidayName(
-            name, (f"{year}-11-09" for year in (*range(1948, 2015), *range(2022, 2050)))
+            name,
+            (
+                f"{year}-11-09"
+                for year in (*range(self.start_year, 2015), *range(2022, self.end_year))
+            ),
         )
         self.assertNoHolidayName(name, range(2015, 2022))
 
     def test_quaid_e_azam_day(self):
-        self.assertHolidayName("Quaid-e-Azam Day", (f"{year}-12-25" for year in range(1948, 2050)))
+        self.assertHolidayName("Quaid-e-Azam Day", (f"{year}-12-25" for year in self.full_range))
 
-    def test_eid_ul_fitr(self):
+    def test_eid_al_fitr(self):
         name = "Eid-ul-Fitr"
         self.assertHolidayName(
             name,
@@ -140,9 +142,9 @@ class TestPakistan(CommonCountryTests, TestCase):
             "2026-03-21",
         )
         self.assertNoHolidayName(name, "2026-03-22", "2026-03-23")
-        self.assertHolidayName(name, self.no_estimated_holidays, range(1948, 2050))
+        self.assertIslamicNoEstimatedHolidayName(name, self.full_range)
 
-    def test_eid_ul_adha(self):
+    def test_eid_al_adha(self):
         name = "Eid-ul-Adha"
         self.assertHolidayName(
             name,
@@ -173,9 +175,9 @@ class TestPakistan(CommonCountryTests, TestCase):
             "2026-05-28",
         )
         self.assertNoHoliday("2021-07-23", "2026-05-29")
-        self.assertHolidayName(name, self.no_estimated_holidays, range(1948, 2050))
+        self.assertIslamicNoEstimatedHolidayName(name, self.full_range)
 
-    def test_eid_milad_un_nabi(self):
+    def test_prophets_birthday(self):
         name = "Eid Milad-un-Nabi"
         self.assertHolidayName(
             name,
@@ -187,7 +189,7 @@ class TestPakistan(CommonCountryTests, TestCase):
             "2025-09-06",
             "2026-08-26",
         )
-        self.assertHolidayName(name, self.no_estimated_holidays, range(1948, 2050))
+        self.assertIslamicNoEstimatedHolidayName(name, self.full_range)
 
     def test_ashura(self):
         name = "Ashura"
@@ -208,7 +210,7 @@ class TestPakistan(CommonCountryTests, TestCase):
             "2026-06-25",
             "2026-06-26",
         )
-        self.assertHolidayName(name, self.no_estimated_holidays, range(1948, 2050))
+        self.assertIslamicNoEstimatedHolidayName(name, self.full_range)
 
     def test_2002(self):
         self.assertHolidaysInYear(
@@ -227,26 +229,6 @@ class TestPakistan(CommonCountryTests, TestCase):
             ("2002-12-06", "Eid-ul-Fitr (estimated)"),
             ("2002-12-07", "Eid-ul-Fitr (estimated)"),
             ("2002-12-08", "Eid-ul-Fitr (estimated)"),
-            ("2002-12-25", "Quaid-e-Azam Day"),
-        )
-
-    def test_2002_no_estimated_label(self):
-        self.assertIslamicNoEstimatedHolidaysInYear(
-            2002,
-            ("2002-02-05", "Kashmir Solidarity Day"),
-            ("2002-02-23", "Eid-ul-Adha"),
-            ("2002-02-24", "Eid-ul-Adha"),
-            ("2002-02-25", "Eid-ul-Adha"),
-            ("2002-03-23", "Pakistan Day"),
-            ("2002-03-24", "Ashura"),
-            ("2002-03-25", "Ashura"),
-            ("2002-05-01", "Labour Day"),
-            ("2002-05-25", "Eid Milad-un-Nabi"),
-            ("2002-08-14", "Independence Day"),
-            ("2002-11-09", "Iqbal Day"),
-            ("2002-12-06", "Eid-ul-Fitr"),
-            ("2002-12-07", "Eid-ul-Fitr"),
-            ("2002-12-08", "Eid-ul-Fitr"),
             ("2002-12-25", "Quaid-e-Azam Day"),
         )
 
@@ -271,28 +253,6 @@ class TestPakistan(CommonCountryTests, TestCase):
             ("2022-10-09", "Eid Milad-un-Nabi"),
             ("2022-11-09", "Iqbal Day"),
             ("2022-12-25", "Quaid-e-Azam Day"),
-        )
-
-    def test_2024(self):
-        self.assertHolidaysInYear(
-            2024,
-            ("2024-02-05", "Kashmir Solidarity Day"),
-            ("2024-02-08", "General Election Day"),
-            ("2024-03-23", "Pakistan Day"),
-            ("2024-05-01", "Labour Day"),
-            ("2024-04-10", "Eid-ul-Fitr"),
-            ("2024-04-11", "Eid-ul-Fitr"),
-            ("2024-04-12", "Eid-ul-Fitr"),
-            ("2024-05-28", "Youm-e-Takbeer"),
-            ("2024-06-17", "Eid-ul-Adha"),
-            ("2024-06-18", "Eid-ul-Adha"),
-            ("2024-06-19", "Eid-ul-Adha"),
-            ("2024-07-16", "Ashura"),
-            ("2024-07-17", "Ashura"),
-            ("2024-08-14", "Independence Day"),
-            ("2024-09-17", "Eid Milad-un-Nabi"),
-            ("2024-11-09", "Iqbal Day"),
-            ("2024-12-25", "Quaid-e-Azam Day"),
         )
 
     def test_l10n_default(self):
@@ -336,6 +296,28 @@ class TestPakistan(CommonCountryTests, TestCase):
             ("2024-09-17", "Prophet's Birthday"),
             ("2024-11-09", "Iqbal Day"),
             ("2024-12-25", "Quaid-e-Azam Day"),
+        )
+
+    def test_l10n_hi(self):
+        self.assertLocalizedHolidays(
+            "hi",
+            ("2024-02-05", "कश्मीर एकजुटता दिवस"),
+            ("2024-02-08", "आम चुनाव दिवस"),
+            ("2024-03-23", "पाकिस्तान दिवस"),
+            ("2024-04-10", "ईद-उल-फितर"),
+            ("2024-04-11", "ईद-उल-फितर"),
+            ("2024-04-12", "ईद-उल-फितर"),
+            ("2024-05-01", "मजदूर दिवस"),
+            ("2024-05-28", "यौम-ए-तकबीर"),
+            ("2024-06-17", "ईद-उल-ज़ुहा"),
+            ("2024-06-18", "ईद-उल-ज़ुहा"),
+            ("2024-06-19", "ईद-उल-ज़ुहा"),
+            ("2024-07-16", "मुहर्रम"),
+            ("2024-07-17", "मुहर्रम"),
+            ("2024-08-14", "स्वतंत्रता दिवस"),
+            ("2024-09-17", "मिलाद-उन-नबी"),
+            ("2024-11-09", "इकबाल दिवस"),
+            ("2024-12-25", "कायद-ए-आज़म दिवस"),
         )
 
     def test_l10n_ur_pk(self):

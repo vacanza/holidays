@@ -25,6 +25,7 @@ class TestSenegal(CommonCountryTests, TestCase):
         self.assertHoliday(
             "2018-10-29",
             "2022-12-26",
+            "2026-01-19",
         )
 
     def test_new_years_day(self):
@@ -115,6 +116,8 @@ class TestSenegal(CommonCountryTests, TestCase):
             "2022-09-15",
             "2023-09-04",
             "2024-08-23",
+            "2025-08-13",
+            "2026-08-02",
         )
         self.assertIslamicNoEstimatedHolidayName(name, range(2014, self.end_year))
         self.assertNoIslamicNoEstimatedHolidayName(name, range(self.start_year, 2014))
@@ -140,13 +143,13 @@ class TestSenegal(CommonCountryTests, TestCase):
             "2022-05-01",
             "2023-04-22",
             "2024-04-10",
-            "2025-03-30",
+            "2025-03-31",
+            "2026-03-21",
         )
         self.assertIslamicNoEstimatedHolidayName(name, self.full_range)
         obs_dts = (
             "2020-05-25",
             "2022-05-02",
-            "2025-03-31",
         )
         self.assertIslamicNoEstimatedHolidayName(f"{name} (observé)", obs_dts)
         self.assertNoNonObservedHoliday(obs_dts)
@@ -160,6 +163,8 @@ class TestSenegal(CommonCountryTests, TestCase):
             "2022-07-10",
             "2023-06-29",
             "2024-06-17",
+            "2025-06-07",
+            "2026-05-28",
         )
         self.assertIslamicNoEstimatedHolidayName(name, self.full_range)
         obs_dts = (

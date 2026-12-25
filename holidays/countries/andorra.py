@@ -97,7 +97,7 @@ class Andorra(HolidayBase, ChristianHolidays, InternationalHolidays):
         "Escaldes-Engordany": "08",
     }
     supported_categories = (GOVERNMENT, PUBLIC)
-    supported_languages = ("ca", "en_US", "uk")
+    supported_languages = ("ca", "en_US", "es", "hi", "uk")
 
     def __init__(self, *args, **kwargs) -> None:
         ChristianHolidays.__init__(self)

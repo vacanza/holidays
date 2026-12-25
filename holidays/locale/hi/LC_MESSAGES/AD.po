@@ -1,0 +1,145 @@
+#  holidays
+#  --------
+#  A fast, efficient Python library for generating country, province and state
+#  specific sets of holidays on the fly. It aims to make determining whether a
+#  specific date is a holiday as fast and flexible as possible.
+#
+#  Authors: Vacanza Team and individual contributors (see CONTRIBUTORS file)
+#           dr-prodigy <dr.prodigy.github@gmail.com> (c) 2017-2023
+#           ryanss <ryanssdev@icloud.com> (c) 2014-2017
+#  Website: https://github.com/vacanza/holidays
+#  License: MIT (see LICENSE file)
+#
+# Andorra holidays hi localization.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Holidays 0.112\n"
+"Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
+"POT-Creation-Date: 2025-05-06 14:09+0300\n"
+"PO-Revision-Date: 2026-12-23 12:15+0530\n"
+"Last-Translator: Siddhesh Gawade <siddheshgawade4554@gmail.com>\n"
+"Language-Team: Holidays Localization Team\n"
+"Language: hi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Lingva 5.0.7\n"
+"X-Source-Language: ca\n"
+
+#. New Year's Day.
+msgid "Cap d'Any"
+msgstr "नए साल का दिन"
+
+#. Epiphany.
+msgid "Reis"
+msgstr "एपिफेनी"
+
+#. Carnival.
+msgid "Carnaval"
+msgstr "कार्निवल"
+
+#. Constitution Day.
+msgid "Dia de la Constitució"
+msgstr "संविधान दिवस"
+
+#. Good Friday.
+msgid "Divendres Sant"
+msgstr "गुड फ्राइडे"
+
+#. Easter Monday.
+msgid "Dilluns de Pasqua"
+msgstr "ईस्टर सोमवार"
+
+#. Labor Day.
+msgid "Festa del treball"
+msgstr "मजदूर दिवस"
+
+#. Pentecost Monday.
+msgid "Dilluns de Pentecosta"
+msgstr "पेंतेकोस्त सोमवार"
+
+#. Assumption Day.
+msgid "Assumpció"
+msgstr "धन्य कुँवारी मरियम का स्वर्गारोहण"
+
+#. Our Lady of Meritxell.
+msgid "Nostra Senyora de Meritxell"
+msgstr "मेरित्शेल की हमारी माता"
+
+#. All Saints' Day.
+msgid "Tots Sants"
+msgstr "सर्व संत दिवस"
+
+#. Immaculate Conception.
+msgid "Immaculada Concepció"
+msgstr "मरियम के निष्कलंक गर्भाधान का पर्व"
+
+#. Christmas Day.
+msgid "Nadal"
+msgstr "क्रिसमस"
+
+#. Saint Stephen's Day.
+msgid "Sant Esteve"
+msgstr "संत स्टीफन दिवस"
+
+#. Saint Roch's Day.
+msgid "Sant Roc"
+msgstr "संत रोख दिवस"
+
+#. Saint Anthony's Day.
+msgid "Sant Antoni"
+msgstr "संत एंथनी दिवस"
+
+#. Saint Peter's Day.
+msgid "Sant Pere"
+msgstr "संत पीटर दिवस"
+
+#. Saint Julian's Day.
+msgid "Sant Julià"
+msgstr "संत जूलियन दिवस"
+
+#. Virgin Mary of Canòlich.
+msgid "Diada de Canòlich"
+msgstr "कैनोलिक की वर्जिन मैरी दिवस"
+
+#. Sant Julià de Lòria Festival.
+msgid "Festa Major de Sant Julià de Lòria"
+msgstr "संत जूलिया दे लोरिया महोत्सव"
+
+#. Andorra la Vella Festival.
+msgid "Festa Major d'Andorra la Vella"
+msgstr "अंडोरा ला वेला महोत्सव"
+
+#. Saint Michael of Engolasters' Day.
+msgid "Sant Miquel d'Engolasters"
+msgstr "एंगोलास्टर्स के संत माइकल दिवस"
+
+#. Parish foundation day.
+msgid "Diada de la creació de la parròquia"
+msgstr "पैरिश स्थापना दिवस"
+
+#. Escaldes-Engordany Festival.
+msgid "Festa Major d'Escaldes-Engordany"
+msgstr "एस्काल्देस-एंगोर्दानी महोत्सव"
+
+#. %s (from 1pm).
+#, c-format
+msgid "%s (a partir de les 13h)"
+msgstr "%s (दोपहर 1 बजे से)"
+
+#. Epiphany Eve.
+msgid "Vigília de Reis"
+msgstr "एपिफेनी की पूर्व संध्या"
+
+#. Maundy Thursday.
+msgid "Dijous Sant"
+msgstr "मॉन्डी गुरुवार"
+
+#. Christmas Eve.
+msgid "Vigília de Nadal"
+msgstr "क्रिसमस की पूर्व संध्या"
+
+#. New Year's Eve.
+msgid "Vigília de Cap d'Any"
+msgstr "नववर्ष की पूर्व संध्या"

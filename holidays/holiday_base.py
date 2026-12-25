@@ -22,7 +22,7 @@ from datetime import UTC, date, datetime, timedelta
 from functools import cached_property
 from gettext import gettext, translation
 from pathlib import Path
-from typing import Any, Literal, Union, cast
+from typing import Any, Literal, Self, cast
 
 from dateutil.parser import parse
 
@@ -43,6 +43,8 @@ from holidays.calendars.gregorian import (
 )
 from holidays.constants import HOLIDAY_NAME_DELIMITER, PUBLIC, DEFAULT_START_YEAR, DEFAULT_END_YEAR
 from holidays.helpers import _normalize_arguments, _normalize_tuple
+
+_DEFAULT_NOT_GIVEN = object()
 
 CategoryArg = str | Iterable[str]
 DateArg = date | tuple[int, int] | tuple[int, int, int]
@@ -172,6 +174,34 @@ class HolidayBase(dict[date, str]):
 
         return normalized
 
+    @staticmethod
+    def _normalize_years(years: YearArg | None) -> set[int]:
+        """Normalize and validate the given years, rejecting booleans.
+
+        Args:
+            years:
+                Requested year or iterable of years.
+
+        Returns:
+            The normalized years.
+
+        Raises:
+            TypeError:
+                If a boolean value is provided directly or inside an iterable,
+                or if a value cannot be converted to an integer (e.g. `None`
+                inside an iterable).
+
+            ValueError:
+                If a string value is not a valid integer.
+        """
+
+        def convert_to_year(value: Any) -> int:
+            if isinstance(value, bool):
+                raise TypeError("Cannot use bool as a year.")
+            return int(value)
+
+        return _normalize_arguments(convert_to_year, years)
+
     def __init__(
         self,
         years: YearArg | None = None,
@@ -258,10 +288,16 @@ class HolidayBase(dict[date, str]):
 
             subdivision_aliases = tuple(self.subdivisions_aliases)
             supported_subdivisions = set(
-                self.subdivisions
-                + subdivision_aliases
-                + self._deprecated_subdivisions
-                + (self.parent_entity.subdivisions if self.parent_entity else ())
+                (
+                    self.subdivisions + subdivision_aliases + self._deprecated_subdivisions
+                    if self.subdivisions
+                    else ()
+                )
+                + (
+                    self.parent_entity.subdivisions
+                    if self.parent_entity and hasattr(self, "parent_entity_subdivision_code")
+                    else ()
+                )
             )
 
             # Unsupported subdivisions.
@@ -306,7 +342,7 @@ class HolidayBase(dict[date, str]):
         self.observed = observed
         self.subdiv = subdiv
         self.weekend_workdays = getattr(self, "weekend_workdays", set())
-        self.years = _normalize_arguments(int, years)
+        self.years = self._normalize_years(years)
 
         # Configure l10n related attributes.
         self._init_translation()
@@ -317,9 +353,7 @@ class HolidayBase(dict[date, str]):
 
         self._initialized = True
 
-    def __add__(
-        self, other: Union[int, "HolidayBase", "HolidaySum"]
-    ) -> "HolidayBase | HolidaySum":
+    def __add__(self, other: "int | HolidayBase | HolidaySum") -> "HolidayBase | HolidaySum":
         """Add another holidays object creating a
         [`HolidaySum`][holidays.holiday_base.HolidaySum] object.
 
@@ -372,6 +406,29 @@ class HolidayBase(dict[date, str]):
 
         return dict.__contains__(cast("dict[Any, Any]", self), self.__keytransform__(key))
 
+    def __copy__(self) -> Self:
+        obj = self.__class__.__new__(self.__class__)
+        obj.__dict__.update(
+            (name, value.copy() if isinstance(value, set) else value)
+            for name, value in self.__dict__.items()
+        )
+        obj.__dict__["weekend"] = self.weekend.copy()
+        dict.update(obj, self)
+
+        return obj
+
+    def __deepcopy__(self, memo: dict[int, Any]) -> Self:
+        obj = self.__class__.__new__(self.__class__)
+        memo[id(self)] = obj
+        obj.__dict__.update(
+            (name, value if name == "tr" else copy.deepcopy(value, memo))
+            for name, value in self.__dict__.items()
+        )
+        obj.__dict__["weekend"] = copy.deepcopy(self.weekend, memo)
+        dict.update(obj, self)
+
+        return obj
+
     def __eq__(self, other: object) -> bool:
         if not isinstance(other, HolidayBase):
             return False
@@ -389,7 +446,7 @@ class HolidayBase(dict[date, str]):
             # This part is responsible for _add_holiday_* syntactic sugar support.
             add_holiday_prefix = "_add_holiday_"
             # Raise early if prefix doesn't match to avoid patterns checks.
-            if name[: len(add_holiday_prefix)] != add_holiday_prefix:
+            if not name.startswith(add_holiday_prefix):
                 raise e
 
             tokens = name.split("_")
@@ -539,6 +596,30 @@ class HolidayBase(dict[date, str]):
         state.pop("tr", None)
         return state
 
+    def __ior__(self, other: Any) -> Self:  # type: ignore[override, misc]
+        """Update the object in place with `|=`.
+
+        Like in [update()][holidays.holiday_base.HolidayBase.update], the keys are
+        converted to `datetime.date` and the names of holidays falling on the same
+        date are merged.
+
+        Args:
+            other:
+                A dictionary (or an iterable of key/value pairs) where keys are dates
+                and values are holiday names.
+
+        Returns:
+            The updated object.
+        """
+
+        if hasattr(other, "keys"):
+            for key in other.keys():  # noqa: SIM118
+                self[key] = other[key]
+        else:
+            for key, value in other:
+                self[key] = value
+        return self
+
     def __keytransform__(self, key: DateLike) -> date:
         """Convert various date-like formats to `datetime.date`.
 
@@ -647,7 +728,7 @@ class HolidayBase(dict[date, str]):
         if key == "categories":
             value = self._normalize_categories(value)
         elif key == "years":
-            value = _normalize_arguments(int, value)
+            value = self._normalize_years(value)
 
         dict.__setattr__(self, key, value)
 
@@ -1072,9 +1153,7 @@ class HolidayBase(dict[date, str]):
         elif lookup == "contains":
             return [dt for dt, name in holiday_name_dates if holiday_name in name]
         elif lookup == "startswith":
-            return [
-                dt for dt, name in holiday_name_dates if holiday_name == name[: len(holiday_name)]
-            ]
+            return [dt for dt, name in holiday_name_dates if name.startswith(holiday_name)]
         elif lookup == "iexact":
             holiday_name_lower = holiday_name.lower()
             return [dt for dt, name in holiday_name_dates if holiday_name_lower == name.lower()]
@@ -1208,7 +1287,7 @@ class HolidayBase(dict[date, str]):
         dt = self.__keytransform__(key)
         return dt in self.weekend_workdays if self._is_weekend(dt) else dt not in self
 
-    def pop(self, key: DateLike, default: str | Any = None) -> str | Any:
+    def pop(self, key: DateLike, default: str | Any = _DEFAULT_NOT_GIVEN) -> str | Any:
         """Remove a holiday for a given date and return its name.
 
         If the specified date is a holiday, it will be removed, and its name will
@@ -1225,7 +1304,7 @@ class HolidayBase(dict[date, str]):
                 * `str` of any format recognized by `dateutil.parser.parse()`
 
             default:
-                The default value to return if no match is found.
+                The default value to return if no match is found, including `None`.
 
         Returns:
             The name of the removed holiday if the date was a holiday, otherwise
@@ -1234,7 +1313,7 @@ class HolidayBase(dict[date, str]):
         Raises:
             KeyError: if date is not a holiday and default is not given.
         """
-        if default is None:
+        if default is _DEFAULT_NOT_GIVEN:
             return dict.pop(self, self.__keytransform__(key))
 
         return dict.pop(self, self.__keytransform__(key), default)
@@ -1306,12 +1385,41 @@ class HolidayBase(dict[date, str]):
                 holiday_names = [name for name in holiday_names if holiday_name != name]
             else:  # startswith
                 holiday_names = [
-                    name for name in holiday_names if holiday_name != name[: len(holiday_name)]
+                    name for name in holiday_names if not name.startswith(holiday_name)
                 ]
             if holiday_names:
                 self[dt] = HOLIDAY_NAME_DELIMITER.join(holiday_names)
 
         return popped
+
+    def setdefault(  # type: ignore[override]
+        self, key: DateLike, default: str | None = None
+    ) -> str | None:
+        """Return the holiday name for a given date, adding `default` if it's not a holiday.
+
+        The key is normalized (and, with `expand=True`, its year is populated)
+        before the lookup, so the result doesn't depend on whether the year
+        has already been populated.
+
+        Args:
+            key:
+                The date expressed in one of the following types:
+
+                * `datetime.date`
+                * `datetime.datetime`
+                * `float` or `int` (Unix timestamp)
+                * `str` of any format recognized by `dateutil.parser.parse()`
+
+            default:
+                The holiday name to set if the date is not a holiday. If omitted or
+                `None`, nothing is stored, as a `None` holiday name would break
+                other methods (e.g. `get_list()`).
+
+        Returns:
+            The existing holiday name(s) for the date, otherwise `default`.
+        """
+        key = self.__keytransform__(key)
+        return dict.get(self, key) if default is None else dict.setdefault(self, key, default)
 
     def update(  # type: ignore[override]
         self, *args: dict[DateLike, str] | list[DateLike] | DateLike
@@ -1368,9 +1476,7 @@ class HolidaySum(HolidayBase):
     years: set[int]
     """The years calculated."""
 
-    def __init__(
-        self, h1: Union[HolidayBase, "HolidaySum"], h2: Union[HolidayBase, "HolidaySum"]
-    ) -> None:
+    def __init__(self, h1: "HolidayBase | HolidaySum", h2: "HolidayBase | HolidaySum") -> None:
         """
         Args:
             h1:
@@ -1428,6 +1534,16 @@ class HolidaySum(HolidayBase):
 
         # supported_languages is used for iCalExporter language check as well.
         self.supported_languages = (h1_language,) if h1_language else ()
+
+    def __copy__(self) -> Self:
+        obj = super().__copy__()
+        obj.__dict__["holidays"] = [h.copy() for h in self.holidays]
+        for name in ("country", "market", "subdiv"):
+            if isinstance(value := self.__dict__.get(name), list):
+                obj.__dict__[name] = value.copy()
+        obj.__dict__.pop("_entity_code", None)
+
+        return obj
 
     def _populate(self, year):
         for operand in self.holidays:
