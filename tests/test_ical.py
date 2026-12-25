@@ -258,6 +258,14 @@ class TestIcalExporter(TestCase):
         self.assertIn("SUMMARY:วันพ่อแห่งชาติ", output)
         self.assertIn("SUMMARY:วันชาติ", output)
 
+    def test_event_start_date_has_four_digit_year(self):
+        holidays = HolidayBase()
+        holidays[date(999, 1, 2)] = "Example Holiday"
+
+        output = ICalExporter(holidays).generate()
+
+        self.assertIn("DTSTART;VALUE=DATE:09990102\r\n", output)
+
     def test_single_holiday_multiple_date_continuous(self):
         # 3x "วันสงกรานต์", 1x "ชดเชยวันสงกรานต์".
         output = self.th_exporter.generate()
