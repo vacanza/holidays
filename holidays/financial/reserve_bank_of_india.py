@@ -24,6 +24,8 @@ from holidays.calendars.gregorian import (
     OCT,
     NOV,
     _timedelta,
+    SAT,
+    SUN,
 )
 from holidays.groups import (
     ChristianHolidays,
@@ -45,7 +47,8 @@ class ReserveBankOfIndia(
     since December 2019 and December 2020 respectively.
 
     Holidays falling on a Saturday are included, those falling on a Sunday are not. The recurring
-    second and fourth Saturday bank holidays (since September 2015) are covered by the weekend.
+    second and fourth Saturday bank holidays (since September 2015) are treated as weekend days,
+    other Saturdays are working days.
 
     References:
         * [RBI Holiday Matrix](https://web.archive.org/web/20261208234306/https://www.rbi.org.in/Scripts/HolidayMatrixDisplay.aspx)
@@ -86,6 +89,12 @@ class ReserveBankOfIndia(
         )
         StaticHolidays.__init__(self, cls=ReserveBankOfIndiaStaticHolidays)
         super().__init__(*args, **kwargs)
+
+    def _get_weekend(self, dt: date) -> set[int]:
+        # Sundays, and the 2nd & 4th Saturday of each month since September 1, 2015.
+        if dt >= date(2015, SEP, 1) and dt.weekday() == SAT and (dt.day - 1) // 7 + 1 in {2, 4}:
+            return {SAT, SUN}
+        return {SUN}
 
     def _add_holiday(self, name, *args):
         if self._is_sunday(*args):

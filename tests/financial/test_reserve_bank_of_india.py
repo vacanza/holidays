@@ -36,11 +36,34 @@ class TestReserveBankOfIndia(CommonFinancialTests, TestCase):
         }.items():
             self.assertHolidayName(name, dts)
 
-    def test_second_and_fourth_saturdays(self):
-        # Covered by the weekend, not listed as holidays.
-        for dt in ("2026-01-10", "2026-01-24"):
-            self.assertNoHoliday(dt)
+    def test_weekend(self):
+        for dt in (
+            "2015-08-02",  # SUN.
+            "2015-09-06",  # SUN.
+            "2015-09-12",  # 2nd SAT.
+            "2015-09-26",  # 4th SAT.
+            "2024-06-08",  # 2nd SAT.
+            "2024-06-09",  # SUN.
+            "2024-06-22",  # 4th SAT.
+        ):
+            self.assertTrue(self.holidays.is_weekend(dt))
             self.assertFalse(self.holidays.is_working_day(dt))
+            self.assertNoHoliday(dt)
+
+        for dt in (
+            "2015-08-08",  # 2nd SAT before September 2015.
+            "2015-08-22",  # 4th SAT before September 2015.
+            "2015-09-05",  # 1st SAT.
+            "2015-09-19",  # 3rd SAT.
+            "2024-06-01",  # 1st SAT.
+            "2024-06-15",  # 3rd SAT.
+            "2024-06-29",  # 5th SAT.
+        ):
+            self.assertFalse(self.holidays.is_weekend(dt))
+            self.assertTrue(self.holidays.is_working_day(dt))
+
+        # Holiday on a working Saturday.
+        self.assertFalse(self.holidays.is_working_day("2026-08-15"))
 
     def test_republic_day(self):
         name = "Republic Day"
@@ -110,7 +133,7 @@ class TestReserveBankOfIndia(CommonFinancialTests, TestCase):
 
     def test_maharashtra_day(self):
         name = "Maharashtra Day"
-        years_absent = {2011, 2016, 2022, 2033, 2039, 2044, 2050}
+        years_absent = {2011, 2016, 2022, 2033, 2039, 2044}
         self.assertHolidayName(
             name, (f"{year}-05-01" for year in self.full_range if year not in years_absent)
         )
@@ -142,7 +165,7 @@ class TestReserveBankOfIndia(CommonFinancialTests, TestCase):
 
     def test_mahatma_gandhi_jayanti(self):
         name = "Mahatma Gandhi Jayanti"
-        years_absent = {2011, 2016, 2022, 2033, 2039, 2044, 2050}
+        years_absent = {2011, 2016, 2022, 2033, 2039, 2044}
         self.assertHolidayName(
             name, (f"{year}-10-02" for year in self.full_range if year not in years_absent)
         )
@@ -150,7 +173,7 @@ class TestReserveBankOfIndia(CommonFinancialTests, TestCase):
 
     def test_christmas(self):
         name = "Christmas"
-        years_absent = {2011, 2016, 2022, 2033, 2039, 2044, 2050}
+        years_absent = {2011, 2016, 2022, 2033, 2039, 2044}
         self.assertHolidayName(
             name, (f"{year}-12-25" for year in self.full_range if year not in years_absent)
         )
@@ -505,7 +528,10 @@ class TestReserveBankOfIndia(CommonFinancialTests, TestCase):
     def test_islamic_estimated(self):
         self.assertHolidayName("Id-Ul-Fitr (Ramadan Eid)", "2027-03-10")
         self.assertHolidayName("Bakri Id (estimated)", "2028-05-06")
-        self.assertIn("2028-05-06", ReserveBankOfIndia(years=2028, islamic_show_estimated=False))
+        self.assertEqual(
+            "Bakri Id",
+            ReserveBankOfIndia(years=2028, islamic_show_estimated=False).get("2028-05-06"),
+        )
 
     def test_l10n_default(self):
         self.assertLocalizedHolidays(
