@@ -275,6 +275,7 @@ class India(
         "kn",
         "ml",
         "mr",
+        "ne",
         "or",
         "pa",
         "ta",
