@@ -34,6 +34,12 @@ class TestBahrainBourse(CommonFinancialTests, TestCase):
             "2026-06-26",
         )
 
+    def test_custom_weekend_holidays_are_kept(self):
+        bhb_holidays = BahrainBourse(years=2026)
+        bhb_holidays["2026-07-03"] = "Custom Holiday"
+        self.assertIn("2027-12-16", bhb_holidays)
+        self.assertIn("2026-07-03", bhb_holidays)
+
     def test_2026(self):
         self.assertHolidaysInYear(
             2026,

@@ -38,12 +38,11 @@ class BahrainBourse(Bahrain):
         StaticHolidays.__init__(self, BahrainBourseStaticHolidays)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        super()._populate_public_holidays()
+    def _add_holiday(self, name, *args):
+        if self._is_weekend(*args):
+            return None
 
-        for dt in tuple(self.keys()):
-            if self._is_weekend(dt):
-                self.pop(dt)
+        return super()._add_holiday(name, *args)
 
 
 class XBAH(BahrainBourse):
