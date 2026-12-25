@@ -121,6 +121,8 @@ class Malaysia(
             * [2025](https://web.archive.org/web/20251216152001/https://www.sabah.gov.my/gazette/docs/003106.pdf)
             * [2025 changes](https://web.archive.org/web/20250330061412/https://www.sabah.gov.my/gazette/docs/003144.pdf)
             * [2026](https://web.archive.org/web/20251010011859/https://www.sabah.gov.my/gazette/docs/003152.pdf)
+        * Sarawak:
+            * [2026 changes](https://web.archive.org/web/20260812021753/https://lawnet.sarawak.gov.my/lawnet_file/Subsidiary/SUB_Issue%20No.%2044_L.N.%20202%20PUBLICHOLIDAY.pdf)
 
     Section 3 of Holidays Act 1951:
     > If any day specified in the Schedule falls on Sunday then the day following shall be
@@ -1022,6 +1024,8 @@ class MalaysiaStaticHolidays:
     }
     special_13_public_holidays_observed = {
         2007: (JAN, 2, eid_al_adha),
+        # Dayak Festival Day.
+        2026: (JUN, 4, tr("Perayaan Hari Gawai Dayak")),
     }
 
     special_14_public_holidays = {
