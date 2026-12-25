@@ -327,6 +327,7 @@ FINANCIAL: RegistryDict = {
     "luxembourg_stock_exchange": ("LuxembourgStockExchange", "XLUX", "LuxSE"),
     "multi_commodity_exchange_of_india": ("MultiCommodityExchangeOfIndia", "XIMC", "MCX"),
     "muscat_stock_exchange": ("MuscatStockExchange", "XMUS", "MSX"),
+    "nairobi_securities_exchange": ("NairobiSecuritiesExchange", "XNAI"),
     "nasdaq": ("NASDAQ", "XNAS"),
     "nasdaq_copenhagen": ("NasdaqCopenhagen", "XCSE"),
     "nasdaq_helsinki": ("NasdaqHelsinki", "XHEL"),
