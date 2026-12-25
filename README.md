@@ -2249,6 +2249,13 @@ code when available. The following financial markets are available:
 <td></td>
 </tr>
 <tr>
+<td>Reserve Bank of India</td>
+<td>XRBI</td>
+<td>Reserve Bank of India (RBI) bank holidays</td>
+<td><strong>en_IN</strong>, en_US, hi</td>
+<td></td>
+</tr>
+<tr>
 <td>Saudi Exchange</td>
 <td>XSAU</td>
 <td>Saudi Exchange (Tadawul) market holidays</td>
