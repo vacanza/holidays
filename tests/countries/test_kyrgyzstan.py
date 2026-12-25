@@ -25,7 +25,9 @@ class TestKyrgyzstan(CommonCountryTests, WorkingDayTests, TestCase):
         self.assertHoliday(
             "2025-01-03",
             "2025-01-06",
+            "2027-01-08",
         )
+        self.assertHolidayName("Шайлоодо добуш берүү күнү", "2027-01-27")
 
     def test_substituted_holidays(self):
         self.assertHoliday(

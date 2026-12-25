@@ -335,6 +335,11 @@ class KyrgyzstanStaticHolidays:
         * [2024](http://archive.today/2026.10.03-074321/https://cbd.minjust.gov.kg/7-22932/edition/1399/kg)
         * [2025](http://archive.today/2026.10.03-081345/https://cbd.minjust.gov.kg/7-36549/edition/26567/kg)
         * [2025 changes](http://archive.today/2026.10.03-081349/https://cbd.minjust.gov.kg/7-38206/edition/26566/kg)
+        * [2027](https://cbd.minjust.gov.kg/7-59917/edition/63203/kg)
+
+    Election Day references:
+        * [Law 136 from Jul 28, 2026](https://cbd.minjust.gov.kg/4-5823/edition/57545/kg)
+        * [2027](https://web.archive.org/web/20261219170413/https://shailoo.gov.kg/ru/news/8729/)
     """
 
     # Substituted date format.
@@ -473,6 +478,11 @@ class KyrgyzstanStaticHolidays:
             (JAN, 2, JAN, 11),
             (JAN, 3, additional_public_holiday),
             (JAN, 6, additional_public_holiday),
+        ),
+        2027: (
+            (JAN, 8, additional_public_holiday),
+            # Election Day.
+            (JAN, 27, tr("Шайлоодо добуш берүү күнү")),
         ),
     }
 

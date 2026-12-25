@@ -14,11 +14,11 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.92\n"
+"Project-Id-Version: Holidays 0.112\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2026-02-25 21:53+0200\n"
-"PO-Revision-Date: 2026-02-25 21:53+0200\n"
-"Last-Translator: ~Jhellico <jhellico@gmail.com>\n"
+"PO-Revision-Date: 2026-12-25 15:17+0900\n"
+"Last-Translator: Baek Seunghyeon <hyunever100@gmail.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: ky\n"
 "MIME-Version: 1.0\n"
@@ -133,4 +133,8 @@ msgstr ""
 
 #. Additional public holiday.
 msgid "Кошумча эс алуу күнү"
+msgstr ""
+
+#. Election Day.
+msgid "Шайлоодо добуш берүү күнү"
 msgstr ""
