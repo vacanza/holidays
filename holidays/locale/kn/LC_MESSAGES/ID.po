@@ -35,12 +35,12 @@ msgstr "%s (ಅಂದಾಜು)"
 #. %s (observed).
 #, c-format
 msgid "Pegangti %s"
-msgstr "ಆಚರಿಸಲಾಗಿದೆ %s"
+msgstr "%s (ಆಚರಿಸಲಾಗಿದೆ)"
 
 #. %s (observed, estimated).
 #, c-format
 msgid "Pegangti %s (perkiraan)"
-msgstr "ಆಚರಿಸಲಾಗಿದೆ %s (ಅಂದಾಜು)"
+msgstr "%s (ಆಚರಿಸಲಾಗಿದೆ, ಅಂದಾಜು)"
 
 #. New Year's Day.
 msgid "Tahun Baru Masehi"
@@ -68,11 +68,11 @@ msgstr "ಈದ್ ಅಲ್-ಫಿತರ್"
 
 #. Eid al-Fitr Second Day.
 msgid "Hari kedua dari Hari Raya Idul Fitri"
-msgstr "ಈದ್ ಅಲ್-ಫಿತರ್ ಎರಡನೇ ದಿನ"
+msgstr "ಈದ್ ಅಲ್-ಫಿತರ್‌ನ ಎರಡನೇ ದಿನ"
 
 #. Eid al-Adha.
 msgid "Hari Raya Idul Adha"
-msgstr "ಈದ್ ಅಲ್-ಅದ್ಹಾ"
+msgstr "ಈದ್ ಅಲ್-ಅಧಾ"
 
 #. Easter Monday.
 msgid "Hari kedua Paskah"
@@ -88,7 +88,7 @@ msgstr "ನುಝೂಲುಲ್ ಖುರ್‌ಆನ್"
 
 #. Isra' and Mi'raj.
 msgid "Isra Mikraj Nabi Muhammad"
-msgstr "ಇಸ್ರಾ ಮತ್ತು ಮಿಅರಾಜ್"
+msgstr "ಇಸ್ರಾ ಮತ್ತು ಮಿರಾಜ್"
 
 #. Ascension Day.
 msgid "Kenaikan Yesus Kristus"
@@ -100,11 +100,11 @@ msgstr "ಇಸ್ಲಾಮಿಕ್ ಹೊಸ ವರ್ಷ"
 
 #. Prophet's Birthday.
 msgid "Maulid Nabi Muhammad"
-msgstr "ಈದ್ ಮಿಲಾದ್ ಉನ್ ನಬಿ"
+msgstr "ಈದ್ ಮಿಲಾದ್-ಉನ್-ನಬಿ"
 
 #. Assumption Day.
 msgid "Mikraj Santa Maria"
-msgstr "ಮೇರಿ ಮಾತೆಯ ಸ್ವರ್ಗಾರೋಹಣ"
+msgstr "ಪವಿತ್ರ ಕನ್ಯೆ ಮರಿಯಮ್ಮನ ಸ್ವರ್ಗಾರೋಹಣ ದಿನ"
 
 #. Good Friday.
 msgid "Wafat Yesus Kristus"
@@ -120,7 +120,7 @@ msgstr "ಬುದ್ಧ ಪೂರ್ಣಿಮೆ"
 
 #. Lunar New Year.
 msgid "Tahun Baru Imlek"
-msgstr "ಚೀನೀ ಹೊಸ ವರ್ಷದ ದಿನ"
+msgstr "ಚೀನೀ ಹೊಸ ವರ್ಷ"
 
 #. International Labor Day.
 msgid "Hari Buruh Internasional"
@@ -156,7 +156,7 @@ msgstr "ಈದ್ ಅಲ್-ಫಿತರ್ ಸಾಮೂಹಿಕ ರಜೆ"
 
 #. Eid al-Adha Joint Holiday.
 msgid "Cuti Bersama Hari Raya Idul Adha"
-msgstr "ಈದ್ ಅಲ್-ಅದ್ಹಾ ಸಾಮೂಹಿಕ ರಜೆ"
+msgstr "ಈದ್ ಅಲ್-ಅಧಾ ಸಾಮೂಹಿಕ ರಜೆ"
 
 #. Prophet's Birthday Joint Holiday.
 msgid "Cuti Bersama Maulid Nabi Muhammad"
