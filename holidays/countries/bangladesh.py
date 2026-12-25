@@ -42,8 +42,8 @@ class Bangladesh(
         * [2015](https://web.archive.org/web/20150513124259/https://www.bb.org.bd/mediaroom/circulars/dos/nov192014dosl28e.pdf)
         * [2015 Bijoya Dashami](https://web.archive.org/web/20250619121954/https://www.thedailystar.net/country/news/durga-puja-holiday-now-oct-22-152182)
         * [2016](https://web.archive.org/web/20190619213627/https://www.bb.org.bd/mediaroom/circulars/dos/nov252015dosl17e.pdf)
-        * [2017](https://web.archive.org/web/20260129074621/https://www.timeanddate.com/holidays/bangladesh/2017)
-        * [2018](https://web.archive.org/web/20190718181507/https://www.timeanddate.com/holidays/bangladesh/2018)
+        * [2017](https://web.archive.org/web/20261223202949/https://www.bb.org.bd/mediaroom/circulars/dos/dec012016dosl27e.pdf)
+        * [2018](https://web.archive.org/web/20261223203129/https://www.bb.org.bd/mediaroom/circulars/dos/nov282017dosl26e.pdf)
         * [2021](https://web.archive.org/web/20201205085334/https://www.bb.org.bd/mediaroom/circulars/dos/nov122020dosl36e.pdf)
         * [2022](https://web.archive.org/web/20220211000604/https://www.bb.org.bd/mediaroom/circulars/dos/nov082021dosl48e.pdf)
         * [2023](https://web.archive.org/web/20221114035315/https://www.bb.org.bd/mediaroom/circulars/dos/nov132022dosl36e.pdf)
@@ -173,8 +173,10 @@ class BGD(Bangladesh):
 
 
 class BangladeshHinduHolidays(_CustomHinduHolidays):
-    # Confirmed against Bangladesh Bank / MoPA holiday notifications (2014-2027).
+    # Confirmed against Bangladesh Bank / MoPA holiday notifications (2005, 2012-2027).
     BUDDHA_PURNIMA_DATES = {
+        2005: (MAY, 22),
+        2013: (MAY, 23),
         2014: (MAY, 13),
         2015: (MAY, 3),
         2018: (APR, 29),
@@ -186,6 +188,7 @@ class BangladeshHinduHolidays(_CustomHinduHolidays):
     }
 
     DUSSEHRA_DATES = {
+        2005: (OCT, 13),
         2014: (OCT, 4),
         2020: (OCT, 26),
         2024: (OCT, 13),
@@ -194,6 +197,8 @@ class BangladeshHinduHolidays(_CustomHinduHolidays):
     }
 
     JANMASHTAMI_DATES = {
+        2005: (AUG, 26),
+        2012: (AUG, 9),
         2014: (AUG, 17),
         2017: (AUG, 14),
         2018: (SEP, 2),
