@@ -43,6 +43,7 @@ class TestNairobiSecuritiesExchange(CommonFinancialTests, TestCase):
 
         cal_pre = NairobiSecuritiesExchange(expand=False)
         cal_pre["2025-06-01"] = "Custom weekend closure"
+        cal_pre.expand = True
         _ = "2025-01-01" in cal_pre
         self.assertIn("2025-06-01", cal_pre)
 

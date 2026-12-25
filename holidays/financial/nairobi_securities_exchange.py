@@ -23,7 +23,9 @@ class NairobiSecuritiesExchange(Kenya):
         * <https://www.nse.co.ke/>
         * [Public Holidays Act Cap. 110](https://web.archive.org/web/20250118013422/https://new.kenyalaw.org/akn/ke/act/1912/21/eng@2024-04-26)
         * [Idd-ul-Fitr 2025](https://web.archive.org/web/20250915103001/https://new.kenyalaw.org/akn/ke/officialGazette/2025-03-28/62/eng@2025-03-28)
+        * [Idd-ul-Azha 2025](https://web.archive.org/web/20250915100136/https://new.kenyalaw.org/akn/ke/officialGazette/2025-06-04/116/eng@2025-06-04)
         * [Idd-ul-Fitr 2026](https://web.archive.org/web/20260320020632/https://new.kenyalaw.org/akn/ke/officialGazette/2026-03-18/50/eng@2026-03-18)
+        * [Idd-ul-Azha 2026](https://new.kenyalaw.org/akn/ke/officialGazette/2026-05-25/90/eng@2026-05-25)
     """
 
     country = None  # type: ignore[assignment]
