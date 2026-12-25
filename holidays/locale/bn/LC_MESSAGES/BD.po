@@ -14,11 +14,11 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.110\n"
+"Project-Id-Version: Holidays 0.111\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2025-12-08 16:56+0530\n"
-"PO-Revision-Date: 2026-11-29 19:46+0530\n"
-"Last-Translator: Thevindu Fernando <thevindufernando0315@gmail.com>\n"
+"PO-Revision-Date: 2026-12-18 14:48+0530\n"
+"Last-Translator: Garv Sanveria <sanveriagarvv@gmail.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: bn\n"
 "MIME-Version: 1.0\n"
@@ -100,6 +100,35 @@ msgstr ""
 msgid "ঈদুল আজহা"
 msgstr ""
 
+#. Buddha Purnima (Boishakhi Purnima).
+msgid "বুদ্ধ পূর্ণিমা (বৈশাখী পূর্ণিমা)"
+msgstr ""
+
+#. Janmashtami.
+msgid "জন্মাষ্টমী"
+msgstr ""
+
+#. Durga Puja (Nabami).
+msgid "দুর্গাপূজা (নবমী)"
+msgstr ""
+
+#. Durga Puja (Bijoya Dashami).
+msgid "দুর্গাপূজা (বিজয়া দশমী)"
+msgstr ""
+
+#. Date format used for substituted holidays.
+msgid "%d/%m/%Y"
+msgstr ""
+
+#. Day off (substituted from %s).
+#, c-format
+msgid "ছুটির দিন (%s থেকে প্রতিস্থাপিত)"
+msgstr ""
+
 #. Public Holiday.
 msgid "সাধারণ ছুটি"
+msgstr ""
+
+#. Durga Puja.
+msgid "দুর্গাপূজা"
 msgstr ""
