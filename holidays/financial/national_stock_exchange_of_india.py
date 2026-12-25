@@ -283,12 +283,39 @@ class NationalStockExchangeOfIndiaStaticHolidays:
     """National Stock Exchange of India (NSE) special holidays.
 
     References:
+        * [Parliamentary General Election 2014](https://zerodha.com/marketintel/bulletin/52855/expiry-of-all-april-month-derivative-contracts-advanced-to-23rd-april-2014)
+        * [Maharashtra Assembly Election 2014](https://web.archive.org/web/20171122173730/https://nseindia.com/content/circulars/CMTR27792.pdf)
+        * [Parliamentary General Election 2019](https://nsearchives.nseindia.com/content/circulars/CMTR40536.pdf)
+        * [Maharashtra Assembly Election 2019](https://nsearchives.nseindia.com/content/circulars/MSD42319.pdf)
+        * [Ram Mandir Pran Pratishtha 2024](https://zerodha.com/marketintel/bulletin/369149/equity-fo-and-currency-market-holiday-on-monday-january-22-2024)
+        * [Parliamentary General Election 2024](https://web.archive.org/web/20250324175440/https://nsearchives.nseindia.com/content/circulars/CMTR61518.pdf)
+        * [Maharashtra Assembly Election 2024](https://nsearchives.nseindia.com/content/circulars/CMTR64960.pdf)
         * [Municipal Corporation Election 2026](https://web.archive.org/web/20260521081539/https://nsearchives.nseindia.com/content/circulars/CMTR72260.pdf)
     """
+
+    # Parliamentary General Election.
+    parliamentary_general_election = tr("Parliamentary General Election")
+
+    # Maharashtra Assembly Election.
+    maharashtra_assembly_election = tr("Maharashtra Assembly Election")
 
     special_public_holidays = {
         # New Year's Day.
         2010: (JAN, 1, tr("New Year")),
+        2014: (
+            (APR, 24, parliamentary_general_election),
+            (OCT, 15, maharashtra_assembly_election),
+        ),
+        2019: (
+            (APR, 29, parliamentary_general_election),
+            (OCT, 21, maharashtra_assembly_election),
+        ),
+        2024: (
+            # Ram Mandir Pran Pratishtha.
+            (JAN, 22, tr("Ram Mandir Pran Pratishtha")),
+            (MAY, 20, parliamentary_general_election),
+            (NOV, 20, maharashtra_assembly_election),
+        ),
         # Municipal Corporation Election.
         2026: (JAN, 15, tr("Municipal Corporation Election")),
     }

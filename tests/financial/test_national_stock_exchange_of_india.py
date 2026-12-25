@@ -24,11 +24,26 @@ class TestNationalStockExchangeOfIndia(CommonFinancialTests, TestCase):
     def test_special_holidays(self):
         self.assertHoliday(
             "2010-01-01",
+            "2014-04-24",
+            "2014-10-15",
+            "2019-04-29",
+            "2019-10-21",
+            "2024-01-22",
+            "2024-05-20",
+            "2024-11-20",
             "2026-01-15",
         )
         self.assertNoHolidayName(
             "New Year", range(self.start_year, 2010), range(2011, self.end_year)
         )
+
+        self.assertHolidayName(
+            "Parliamentary General Election", "2014-04-24", "2019-04-29", "2024-05-20"
+        )
+        self.assertHolidayName(
+            "Maharashtra Assembly Election", "2014-10-15", "2019-10-21", "2024-11-20"
+        )
+        self.assertHolidayName("Ram Mandir Pran Pratishtha", "2024-01-22")
 
     def test_republic_day(self):
         self.assertNonObservedHolidayName(
@@ -426,6 +441,7 @@ class TestNationalStockExchangeOfIndia(CommonFinancialTests, TestCase):
     def test_2024(self):
         self.assertHolidays(
             NationalStockExchangeOfIndia(years=2024),
+            ("2024-01-22", "Ram Mandir Pran Pratishtha"),
             ("2024-01-26", "Republic Day"),
             ("2024-03-08", "Maha Shivaratri"),
             ("2024-03-25", "Holi"),
@@ -433,12 +449,14 @@ class TestNationalStockExchangeOfIndia(CommonFinancialTests, TestCase):
             ("2024-04-11", "Id-Ul-Fitr (Ramadan Eid)"),
             ("2024-04-17", "Ram Navami"),
             ("2024-05-01", "Maharashtra Day"),
+            ("2024-05-20", "Parliamentary General Election"),
             ("2024-06-17", "Bakri Id"),
             ("2024-07-17", "Muharram"),
             ("2024-08-15", "Independence Day"),
             ("2024-10-02", "Mahatma Gandhi Jayanti"),
             ("2024-11-01", "Diwali Laxmi Pujan"),
             ("2024-11-15", "Guru Nanak Jayanti"),
+            ("2024-11-20", "Maharashtra Assembly Election"),
             ("2024-12-25", "Christmas Day"),
         )
 

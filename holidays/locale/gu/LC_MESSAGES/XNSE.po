@@ -14,11 +14,11 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.111\n"
+"Project-Id-Version: Holidays 0.112\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2025-08-21 16:22+0000\n"
-"PO-Revision-Date: 2026-12-03 18:39+0200\n"
-"Last-Translator: ~Jhellico <jhellico@gmail.com>\n"
+"PO-Revision-Date: 2026-12-22 20:59+0000\n"
+"Last-Translator: kjhq <74146396+kjhq@users.noreply.github.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: gu\n"
 "MIME-Version: 1.0\n"
@@ -124,9 +124,21 @@ msgstr "રમઝાન ઈદ (ઈદ-ઉલ-ફિત્ર)"
 msgid "Bakri Id"
 msgstr "બકરી ઈદ"
 
+#. Parliamentary General Election.
+msgid "Parliamentary General Election"
+msgstr "સંસદીય સામાન્ય ચૂંટણી"
+
+#. Maharashtra Assembly Election.
+msgid "Maharashtra Assembly Election"
+msgstr "મહારાષ્ટ્ર વિધાનસભા ચૂંટણી"
+
 #. New Year's Day.
 msgid "New Year"
 msgstr "નવા વર્ષનો દિવસ"
+
+#. Ram Mandir Pran Pratishtha.
+msgid "Ram Mandir Pran Pratishtha"
+msgstr "રામ મંદિર પ્રાણ પ્રતિષ્ઠા"
 
 #. Municipal Corporation Election.
 msgid "Municipal Corporation Election"
