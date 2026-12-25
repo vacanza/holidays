@@ -17,7 +17,7 @@ msgstr ""
 "Project-Id-Version: Holidays 0.112\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2026-12-25 15:31+0530\n"
-"PO-Revision-Date: 2026-12-25 15:31+0530\n"
+"PO-Revision-Date: 2026-12-25 16:24+0530\n"
 "Last-Translator: Himanshu Kumar Sahu <himanshusahu100@gmail.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: es\n"
@@ -27,6 +27,10 @@ msgstr ""
 "Generated-By: Lingva 5.0.7\n"
 "X-Source-Language: ar\n"
 
-#. New Year's Day.
-msgid "رأس السنة الميلادية"
-msgstr "Año Nuevo"
+#. Eid al-Fitr.
+msgid "عيد الفطر"
+msgstr "Eid al-Fitr"
+
+#. Eid al-Adha.
+msgid "عيد الأضحى"
+msgstr "Eid al-Adha"
