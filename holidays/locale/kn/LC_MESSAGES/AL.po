@@ -100,7 +100,7 @@ msgstr "ಈದ್ ಅಲ್-ಫಿತರ್"
 
 #. Eid al-Adha.
 msgid "Dita e Kurban Bajramit"
-msgstr "ಈದ್ ಅಲ್-ಅದ್ಹಾ"
+msgstr "ಈದ್ ಅಲ್-ಅಧಾ"
 
 #. Public Holiday.
 msgid "Ditë pushimi"
