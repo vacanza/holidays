@@ -95,6 +95,7 @@ if TYPE_CHECKING:  # Static analysis only. Runtime names are loaded lazily below
     from holidays.financial.philippine_stock_exchange import PhilippineStockExchange, XPHS
     from holidays.financial.prague_stock_exchange import PragueStockExchange, XPRA, BCPP
     from holidays.financial.qatar_stock_exchange import QatarStockExchange, DSMD, QSE
+    from holidays.financial.reserve_bank_of_india import ReserveBankOfIndia, XRBI, RBI
     from holidays.financial.saudi_exchange import SaudiExchange, XSAU
     from holidays.financial.shanghai_stock_exchange import ShanghaiStockExchange, XSHG, SSE
     from holidays.financial.shenzhen_stock_exchange import ShenzhenStockExchange, XSHE, SZSE
