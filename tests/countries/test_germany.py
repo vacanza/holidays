@@ -577,6 +577,49 @@ class TestGermany(CommonCountryTests, TestCase):
             categories=(CATHOLIC, PUBLIC),
         )
 
+    def test_l10n_tr(self):
+        self.assertLocalizedHolidays(
+            "tr",
+            ("2022-01-01", "Yılbaşı"),
+            ("2022-01-06", "Üç Kral Bayramı"),
+            ("2022-03-08", "Dünya Kadınlar Günü"),
+            ("2022-04-15", "Kutsal Cuma"),
+            ("2022-04-17", "Paskalya Pazarı"),
+            ("2022-04-18", "Paskalya Pazartesisi"),
+            ("2022-05-01", "İşçi Bayramı"),
+            ("2022-05-26", "İsa'nın Göğe Yükselişi"),
+            ("2022-06-05", "Pentekost Pazarı"),
+            ("2022-06-06", "Pentekost Pazartesisi"),
+            ("2022-06-16", "İsa'nın Bedeni ve Kanı Bayramı"),
+            ("2022-08-08", "Augsburg Barış Bayramı"),
+            ("2022-08-15", "Meryem Ana'nın Göğe Alınması"),
+            ("2022-09-20", "Dünya Çocuk Günü"),
+            ("2022-10-03", "Alman Birliği Günü"),
+            ("2022-10-31", "Reformasyon Günü"),
+            ("2022-11-01", "Tüm Azizler Günü"),
+            ("2022-11-16", "Tövbe ve Dua Günü"),
+            ("2022-12-25", "Noel'in İlk Günü"),
+            ("2022-12-26", "Noel'in İkinci Günü"),
+            categories=(CATHOLIC, PUBLIC),
+        )
+
+    def test_l10n_tr_berlin(self):
+        berlin = Germany(subdiv="BE", language="tr")
+        for dt, name in (
+            (
+                "2020-05-08",
+                "Nazizmden Kurtuluşun ve Avrupa'da İkinci Dünya Savaşı'nın "
+                "Sona Erişinin 75. Yıl Dönümü",
+            ),
+            (
+                "2025-05-08",
+                "Nazizmden Kurtuluşun ve Avrupa'da İkinci Dünya Savaşı'nın "
+                "Sona Erişinin 80. Yıl Dönümü",
+            ),
+            ("2028-06-17", "Doğu Almanya'daki 17 Haziran 1953 Ayaklanması'nın 75. Yıl Dönümü"),
+        ):
+            self.assertHolidayName(name, berlin, dt)
+
     def test_l10n_uk(self):
         self.assertLocalizedHolidays(
             "uk",
@@ -638,6 +681,18 @@ class TestGermany(CommonCountryTests, TestCase):
             ("2025-12-22", "ปิดเทอมคริสต์มาส"),
         ):
             self.assertHolidayName(name, th_holidays, dt)
+
+    def test_l10n_tr_school(self):
+        tr_holidays = Germany(subdiv="BB", years=2025, language="tr", categories=SCHOOL)
+        for dt, name in (
+            ("2025-02-03", "Kış Tatili"),
+            ("2025-04-14", "Paskalya/Bahar Tatili"),
+            ("2025-06-10", "İsa'nın Göğe Yükselişi/Pentekost Tatili"),
+            ("2025-07-24", "Yaz Tatili"),
+            ("2025-10-20", "Sonbahar Tatili"),
+            ("2025-12-22", "Noel Tatili"),
+        ):
+            self.assertHolidayName(name, tr_holidays, dt)
 
     def test_l10n_uk_school(self):
         uk_holidays = Germany(subdiv="BB", years=2025, language="uk", categories=SCHOOL)
