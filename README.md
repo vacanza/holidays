@@ -2018,6 +2018,13 @@ code when available. The following financial markets are available:
 <td></td>
 </tr>
 <tr>
+<td>Bulgarian Stock Exchange</td>
+<td>XBUL</td>
+<td>Bulgarian Stock Exchange (BSE) holidays</td>
+<td><strong>bg</strong>, en_US, uk</td>
+<td></td>
+</tr>
+<tr>
 <td>Bursa Malaysia</td>
 <td>XKLS</td>
 <td>Bursa Malaysia (MYX) market holidays</td>
