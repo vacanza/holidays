@@ -32,10 +32,11 @@ class BulgarianStockExchange(Bulgaria):
     start_year = 2017
 
     def _populate_common_holidays(self):
+        existing_dates = set(self.keys())
         super()._populate_common_holidays()
 
         for dt in tuple(self.keys()):
-            if dt.year == self._year and self._is_weekend(dt):
+            if dt not in existing_dates and dt.year == self._year and self._is_weekend(dt):
                 self.pop(dt)
 
 
