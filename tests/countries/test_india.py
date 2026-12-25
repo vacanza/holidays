@@ -313,6 +313,7 @@ class TestIndia(CommonCountryTests, TestCase):
                 self.assertHolidayName(name_vijayadashami, holidays, dts)
             else:
                 self.assertNoHolidayName(name_vijayadashami, holidays)
+        self.assertSubdivKlHolidayName(name_vijayadashami, "2027-10-10")
 
     def test_diwali(self):
         name = "Diwali (Deepavali)"
@@ -964,6 +965,7 @@ class TestIndia(CommonCountryTests, TestCase):
         self._assertHinduHolidayHelper(name, dts, category=OPTIONAL, skip_years={2002})
         # SUBDIVS.
         self._assertHinduHolidayHelper(name_mahavanami, dts, subdivs={"JK", "KL", "WB"})
+        self.assertSubdivKlHolidayName(name_mahavanami, "2027-10-09")
         self._assertHinduHolidayHelper("Ayudha Puja", dts, subdivs={"PY", "TN"})
         self.assertSubdivOdGovernmentHolidayName(name_mahavanami, dts)
 
@@ -2290,8 +2292,11 @@ class TestIndia(CommonCountryTests, TestCase):
         self.assertNoHolidayName(name)
         for subdiv, holidays in self.subdiv_holidays.items():
             if subdiv == "KL":
+                self.assertHolidayName(name, holidays, "2023-09-22", "2027-09-22")
                 self.assertHolidayName(
-                    name, holidays, (f"{year}-09-21" for year in self.full_range)
+                    name,
+                    holidays,
+                    (f"{year}-09-21" for year in self.full_range if year not in {2023, 2027}),
                 )
             else:
                 self.assertNoHolidayName(name, holidays)
