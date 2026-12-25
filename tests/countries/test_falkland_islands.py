@@ -134,11 +134,11 @@ class TestFalklandIslands(CommonCountryTests, TestCase):
         name = "Battle Day"
         self.assertHolidayName(name, (f"{year}-12-08" for year in self.full_range))
         obs_dts = (
-            "1984-12-10",
+            "2012-12-10",
+            "2013-12-09",
             "2018-12-10",
             "2019-12-09",
             "2024-12-09",
-            "2029-12-10",
         )
         self.assertHolidayName(f"{name} (observed)", obs_dts)
         self.assertNoNonObservedHoliday(obs_dts)
