@@ -1951,7 +1951,7 @@ code when available. The following financial markets are available:
 <td>Abu Dhabi Securities Exchange</td>
 <td>XADS</td>
 <td>Abu Dhabi Securities Exchange (ADX) holidays</td>
-<td><strong>ar</strong>, en_US, hi, kn, ml, th, ur_PK</td>
+<td><strong>ar</strong>, en_US, hi, kn, ml, mr, th, ur_PK</td>
 <td></td>
 </tr>
 <tr>
@@ -2035,7 +2035,7 @@ code when available. The following financial markets are available:
 <td>Dubai Financial Market</td>
 <td>XDFM</td>
 <td>Dubai Financial Market (DFM) holidays</td>
-<td><strong>ar</strong>, en_US, hi, kn, ml, th, ur_PK</td>
+<td><strong>ar</strong>, en_US, hi, kn, ml, mr, th, ur_PK</td>
 <td></td>
 </tr>
 <tr>
