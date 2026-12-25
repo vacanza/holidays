@@ -268,6 +268,10 @@ msgstr "Річниця міста Сан-Паулу"
 msgid "Dia da Autonomia"
 msgstr "День автономії"
 
+#. Our Lord of Bonfim Day.
+msgid "Dia do Senhor do Bonfim"
+msgstr "День Господа Бонфінського"
+
 #. Our Lady of Nativity.
 msgid "Nossa Senhora da Natividade"
 msgstr "День Богоматері Різдва"

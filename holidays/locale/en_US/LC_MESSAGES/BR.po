@@ -268,6 +268,10 @@ msgstr "São Paulo City Anniversary"
 msgid "Dia da Autonomia"
 msgstr "Autonomy Day"
 
+#. Our Lord of Bonfim Day.
+msgid "Dia do Senhor do Bonfim"
+msgstr "Our Lord of Bonfim Day"
+
 #. Our Lady of Nativity.
 msgid "Nossa Senhora da Natividade"
 msgstr "Our Lady of Nativity"
