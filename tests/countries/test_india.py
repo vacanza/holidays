@@ -233,6 +233,7 @@ class TestIndia(CommonCountryTests, TestCase):
     def test_mahavir_jayanti(self):
         name = "Mahavir Jayanti"
         dts = (
+            "2010-03-28",
             "2020-04-06",
             "2021-04-25",
             "2022-04-14",
@@ -245,6 +246,11 @@ class TestIndia(CommonCountryTests, TestCase):
     def test_buddha_purnima(self):
         name = "Buddha Purnima"
         dts = (
+            "2001-05-07",
+            "2002-05-26",
+            "2003-05-16",
+            "2004-05-04",
+            "2009-05-09",
             "2020-05-07",
             "2021-05-26",
             "2022-05-16",
@@ -434,6 +440,10 @@ class TestIndia(CommonCountryTests, TestCase):
         skip_years = {2018, 2023, 2026, 2031}
         fixed_years = range(2005, 2012)
         dts = (
+            "2003-01-09",
+            "2003-12-29",
+            "2004-01-05",
+            "2011-01-05",
             "2020-01-02",
             "2021-01-20",
             "2022-01-09",
@@ -570,6 +580,9 @@ class TestIndia(CommonCountryTests, TestCase):
     def test_swami_dayanand_saraswati_jayanti(self):
         name = "Swami Dayanand Saraswati's Jayanti"
         dts = (
+            "2004-02-15",
+            "2009-02-19",
+            "2013-03-07",
             "2020-02-18",
             "2021-03-08",
             "2022-02-26",

@@ -63,6 +63,13 @@ class India(
         * <https://web.archive.org/web/20201027122146/https://doptcirculars.nic.in/Default.aspx?URL=dFaVfDsok83HARCH%20>
         * <https://web.archive.org/web/20261129164506/https://utilities.cept.gov.in/dop/pdfbind.ashx?id=15435>
         * <https://web.archive.org/web/20220517110319/https://www.referencer.in/HolidayList.aspx>
+        * [2001](https://web.archive.org/web/20011210114750/http://www.indianembassy.org/consular/holidays.htm)
+        * [2002](https://web.archive.org/web/20230323073810/https://documents.doptcirculars.nic.in/D2/D02est/jcm3_6.htm)
+        * [2003](https://documents.doptcirculars.nic.in/D2/D02est/jcm3_7.htm)
+        * [2004](https://web.archive.org/web/20040212035045/http://persmin.nic.in/holiday.pdf)
+        * [2009](https://web.archive.org/web/20101128123823/http://www.referencer.in/Files/Holidays2009.pdf)
+        * [2010](https://web.archive.org/web/20101128123408/http://www.referencer.in/Files/Holidays2010.pdf)
+        * [2013](https://web.archive.org/web/20130124050309/http://www.referencer.in/Files/Holidays2013.pdf)
         * <https://web.archive.org/web/20260618194243/https://www.scribd.com/document/921146658/Govt-Holiday-List-07>
         * <https://web.archive.org/web/20260620201925/https://www.sci.gov.in/calendar>
         * <https://web.archive.org/web/20260620202110/https://bombayhighcourt.nic.in/hccalender.php>
@@ -427,11 +434,7 @@ class India(
         # Hindu holidays.
 
         # Guru Gobind Singh's Birthday.
-        name = tr("Guru Gobind Singh's Jayanti")
-        if 2005 <= self._year <= 2011:
-            self._add_holiday_jan_5(name)
-        else:
-            self._add_guru_gobind_singh_jayanti(name)
+        self._add_guru_gobind_singh_jayanti(tr("Guru Gobind Singh's Jayanti"))
 
         if 2020 <= self._year <= 2022 or self._year == 2024:
             # Lohri.
@@ -2285,12 +2288,22 @@ class IND(India):
 
 
 class IndiaHinduHolidays(_CustomHinduHolidays):
+    BUDDHA_PURNIMA_DATES = {
+        2009: (MAY, 9),
+    }
+
     HOLI_DATES = {
         2027: (MAR, 23),
     }
 
     MAHAVIR_JAYANTI_DATES = {
+        2010: (MAR, 28),
         2027: (APR, 19),
+    }
+
+    SWAMI_DAYANAND_SARASWATI_JAYANTI_DATES = {
+        2009: (FEB, 19),
+        2013: (MAR, 7),
     }
 
 
