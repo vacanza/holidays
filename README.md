@@ -2116,6 +2116,13 @@ code when available. The following financial markets are available:
 <td></td>
 </tr>
 <tr>
+<td>Lima Stock Exchange</td>
+<td>XLIM</td>
+<td>Lima Stock Exchange (BVL) holidays</td>
+<td>en_US, <strong>es</strong>, uk</td>
+<td></td>
+</tr>
+<tr>
 <td>Ljubljana Stock Exchange</td>
 <td>XLJU</td>
 <td>Ljubljana Stock Exchange (LJSE) market holidays</td>
