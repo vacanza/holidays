@@ -100,6 +100,8 @@ class India(
             * <https://web.archive.org/web/20260616165510/https://jkeducation.co.in/wp-content/uploads/2025/12/showOrder-4.pdf>
         * Jharkhand:
             * <https://web.archive.org/web/20260826145700/https://jharkhandcalendar.co.in/wp-content/uploads/2025/12/jaharkand-calendar-2026.pdf>
+            * [2026](https://github.com/user-attachments/files/36510914/Jharkhand.Holiday.List.2026.pdf)
+            * [2027](https://github.com/user-attachments/files/36511709/Notification_regarding_List_of_Holidays_for_the_year_2027_in_Jharkhand.pdf)
         * Karnataka:
             * <https://web.archive.org/web/20260822102104/https://only30sec.com/wp-content/uploads/2025/11/Karnataka-state-Govt.-2026-holidays-list-pdf-Bank-General-Public-Restricted-holidays.pdf>
         * Kerala:
@@ -1169,16 +1171,60 @@ class India(
 
     # Jharkhand.
     def _populate_subdiv_jh_public_holidays(self):
+        # Jharkhand was created on November 15, 2000.
+        if self._year <= 2000:
+            return None
+
         # Hindu holidays.
+
+        if self._year in self.maha_shivaratri_optional_years:
+            # Maha Shivaratri.
+            self._add_maha_shivaratri(tr("Maha Shivaratri"))
+
+        # Holika Dahan.
+        self._add_holika_dahan(tr("Holika Dahan"))
+
+        # Sarhul.
+        self._add_sarhul(tr("Sarhul"))
+
+        # Pandit Raghunath Murmu's Birthday.
+        self._add_buddha_purnima(tr("Pandit Raghunath Murmu's Jayanti"))
 
         # Karma Puja.
         self._add_parivartini_ekadashi(tr("Karma Puja"))
 
+        # Mahashtami.
+        self._add_maha_ashtami(tr("Mahashtami"))
+
+        mahanavami_dates = {
+            2026: (OCT, 20),
+        }
+        # Mahanavami.
+        name = tr("Mahanavami")
+        if dt := mahanavami_dates.get(self._year):
+            self._add_holiday(name, dt)
+        else:
+            self._add_maha_navami(name)
+
         # Chhath Puja.
         self._add_chhath_puja(tr("Chhath Puja"))
 
+        # Chhath Puja (Morning Arghya).
+        self._add_chhath_puja_day_two(tr("Chhath Puja (Morning Arghya)"))
+
     def _populate_subdiv_jh_government_holidays(self):
         self._populate_public_holidays()
+
+        # Jharkhand was created on November 15, 2000.
+        if self._year <= 2000:
+            return None
+
+        if self._year >= 2026:
+            # Sohrai.
+            self._add_holiday_jan_12(tr("Sohrai"))
+
+            # Sohrai (Khuntav).
+            self._add_holiday_jan_13(tr("Sohrai (Khuntav)"))
 
         # Netaji Subhas Chandra Bose's Birthday.
         self._add_holiday_jan_23(tr("Netaji Subhas Chandra Bose's Jayanti"))
@@ -1189,22 +1235,81 @@ class India(
         # Hul Diwas.
         self._add_holiday_jun_30(tr("Hul Diwas"))
 
+        # International Day of the World's Indigenous Peoples.
+        self._add_holiday_aug_9(tr("International Day of Adivasi Peoples"))
+
+        # Birsa Munda's Birthday.
+        self._add_holiday_nov_15(tr("Birsa Munda's Jayanti"))
+
+        # Statehood Day.
+        self._add_holiday_nov_15(tr("Statehood Day"))
+
         # Hindu holidays.
 
+        makar_sankranti_dates = {
+            2027: (JAN, 14),
+        }
         # Makar Sankranti.
-        self._add_makar_sankranti(tr("Makar Sankranti"))
+        name = tr("Makar Sankranti")
+        if dt := makar_sankranti_dates.get(self._year):
+            self._add_holiday(name, dt)
+        else:
+            self._add_makar_sankranti(name)
+
+        # Basant Panchami.
+        self._add_basant_panchami(tr("Basant Panchami"))
+
+        # Guru Ravi Das's Birthday.
+        self._add_guru_ravidas_jayanti(tr("Guru Ravi Das's Jayanti"))
+
+        if self._year >= 2025:
+            # Sarhul (Phulkhonsi).
+            self._add_sarhul_day_two(tr("Sarhul (Phulkhonsi)"))
 
         # Rath Yatra.
         self._add_rath_yatra(tr("Rath Yatra"))
 
+        # Raksha Bandhan.
+        self._add_raksha_bandhan(tr("Raksha Bandhan"))
+
+        # Ganesh Chaturthi.
+        self._add_ganesh_chaturthi(tr("Ganesh Chaturthi"))
+
         # Vishwakarma Puja.
         self._add_vishwakarma_puja(tr("Vishwakarma Puja"))
 
+        if self._year >= 2025:
+            # Karma Puja (Phulkhonsi).
+            self._add_parivartini_ekadashi_day_two(tr("Karma Puja (Phulkhonsi)"))
+
+        sharad_navratri_dates = {
+            2027: (OCT, 1),
+        }
+        # Sharad Navratri.
+        name = tr("Sharad Navratri")
+        if dt := sharad_navratri_dates.get(self._year):
+            self._add_holiday(name, dt)
+        else:
+            self._add_sharad_navratri(name)
+
+        # Mahasaptami.
+        self._add_maha_saptami(tr("Mahasaptami"))
+
+        govardhan_puja_dates = {
+            2026: (NOV, 9),
+        }
         # Govardhan Puja.
-        self._add_govardhan_puja(tr("Govardhan Puja"))
+        name = tr("Govardhan Puja")
+        if dt := govardhan_puja_dates.get(self._year):
+            self._add_holiday(name, dt)
+        else:
+            self._add_govardhan_puja(name)
 
         # Bhai Duj.
         self._add_bhai_dooj(tr("Bhai Duj"))
+
+        # Chitragupt's Birthday.
+        self._add_bhai_dooj(tr("Chitragupt's Jayanti"))
 
     # Karnataka.
     def _populate_subdiv_ka_public_holidays(self):
