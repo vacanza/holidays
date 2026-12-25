@@ -570,7 +570,7 @@ class TestSingapore(CommonCountryTests, TestCase):
             ("2023-11-13", "தீபாவளி (அனுசரிக்கப்பட்டது)"),
             ("2023-12-25", "கிறிஸ்துமஸ் தினம்"),
         )
-        
+
     def test_l10n_te(self):
         self.assertLocalizedHolidays(
             "te",
