@@ -18,7 +18,7 @@ import warnings
 from bisect import bisect_left, bisect_right
 from calendar import isleap
 from collections.abc import Iterable
-from datetime import UTC, date, datetime, timedelta
+from datetime import date, datetime, timedelta
 from functools import cached_property
 from gettext import gettext, translation
 from pathlib import Path
@@ -45,6 +45,8 @@ from holidays.constants import HOLIDAY_NAME_DELIMITER, PUBLIC, DEFAULT_START_YEA
 from holidays.helpers import _normalize_arguments, _normalize_tuple
 
 _DEFAULT_NOT_GIVEN = object()
+_SECONDS_PER_DAY = 86_400
+_UNIX_EPOCH_ORDINAL = 719163  # 1970-01-01T00:00:00Z.
 
 CategoryArg = str | Iterable[str]
 DateArg = date | tuple[int, int] | tuple[int, int, int]
@@ -667,7 +669,8 @@ class HolidayBase(dict[date, str]):
 
         # Key is `float` or `int` instance.
         elif isinstance(key, (float, int)):
-            dt = datetime.fromtimestamp(key, UTC).date()
+            # Avoid C runtime timestamp limits (e.g., pre-1970 on older Windows Python).
+            dt = date.fromordinal(_UNIX_EPOCH_ORDINAL + int(key // _SECONDS_PER_DAY))
 
         # Key is not supported.
         else:
