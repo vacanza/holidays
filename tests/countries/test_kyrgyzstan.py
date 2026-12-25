@@ -25,6 +25,7 @@ class TestKyrgyzstan(CommonCountryTests, WorkingDayTests, TestCase):
         self.assertHoliday(
             "2025-01-03",
             "2025-01-06",
+            "2027-01-08",
         )
         self.assertHolidayName("Шайлоодо добуш берүү күнү", "2027-01-27")
 
