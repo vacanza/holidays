@@ -26,6 +26,7 @@ class TestBritishVirginIslands(CommonCountryTests, TestCase):
             "2019-12-11",
             "2022-06-03",
             "2023-05-08",
+            "2026-06-30",
         )
 
     def test_new_years_day(self):
@@ -50,6 +51,8 @@ class TestBritishVirginIslands(CommonCountryTests, TestCase):
             "2023-03-06",
             "2024-03-04",
             "2025-03-03",
+            "2026-03-09",
+            "2027-03-08",
         )
         self.assertHolidayName(name, self.full_range)
 
