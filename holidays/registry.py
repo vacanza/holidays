@@ -322,6 +322,7 @@ FINANCIAL: RegistryDict = {
     "japan_exchange": ("JapanExchange", "XJPX", "JPX", "TSE", "OSE"),
     "johannesburg_stock_exchange": ("JohannesburgStockExchange", "XJSE", "JSE"),
     "korea_exchange": ("KoreaExchange", "XKRX", "KRX"),
+    "lima_stock_exchange": ("LimaStockExchange", "XLIM", "BVL"),
     "ljubljana_stock_exchange": ("LjubljanaStockExchange", "XLJU", "LJSE"),
     "london_stock_exchange": ("LondonStockExchange", "XLON", "LSE"),
     "luxembourg_stock_exchange": ("LuxembourgStockExchange", "XLUX", "LuxSE"),
