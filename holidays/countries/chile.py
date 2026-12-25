@@ -116,8 +116,8 @@ class Chile(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, Stati
         # New Year's Day.
         self._add_new_years_day(tr("Año Nuevo"))
         if self._year >= 2017:
-            # National Holiday.
             self._add_observed(
+                # National Holiday.
                 self._add_new_years_day_two(tr("Feriado nacional")),
                 rule=MON_ONLY,
                 force_observed=True,

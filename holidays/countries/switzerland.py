@@ -408,9 +408,11 @@ class Switzerland(ObservedHolidayBase, ChristianHolidays, InternationalHolidays)
         # Corpus Christi.
         self._add_corpus_christi_day(tr("Fronleichnam"))
 
-        # Saint Stephen's Day.
         self._add_observed(
-            self._add_christmas_day_two(tr("Stephanstag")), rule=MON_ONLY, force_observed=True
+            # Saint Stephen's Day.
+            self._add_christmas_day_two(tr("Stephanstag")),
+            rule=MON_ONLY,
+            force_observed=True,
         )
 
     def _populate_subdiv_nw_public_holidays(self):
