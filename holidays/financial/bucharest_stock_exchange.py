@@ -21,13 +21,14 @@ class BucharestStockExchange(Romania):
     as well as Christmas Eve (December 24) and New Year's Eve (December 31).
 
     References:
-        * <https://www.bvb.ro/TradingAndStatistics/Trading/TradingCalendar>
+        * <https://web.archive.org/web/20261218083418/https://www.bvb.ro/TradingAndStatistics/TradingSessionSchedule>
+        * <https://web.archive.org/web/20141215113719/http://www.bvb.ro/TradingAndStatistics/TradingSessionSchedule>
     """
 
     country = None  # type: ignore[assignment]
     market = "XBSE"
     parent_entity = Romania
-    start_year = 2020
+    start_year = 2014
 
     def _add_holiday(self, name, *args):
         if self._is_weekend(*args):

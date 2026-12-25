@@ -27,7 +27,7 @@ class TestBucharestStockExchange(CommonFinancialTests, TestCase):
 
     def test_christmas_eve(self):
         name = "Ajunul Crăciunului"
-        years_absent = {2022, 2023, 2028, 2033, 2034, 2039, 2044, 2045}
+        years_absent = {2016, 2017, 2022, 2023, 2028, 2033, 2034, 2039, 2044, 2045}
         self.assertHolidayName(
             name, (f"{year}-12-24" for year in self.full_range if year not in years_absent)
         )
@@ -35,7 +35,7 @@ class TestBucharestStockExchange(CommonFinancialTests, TestCase):
 
     def test_new_years_eve(self):
         name = "Ajunul Anului Nou"
-        years_absent = {2022, 2023, 2028, 2033, 2034, 2039, 2044, 2045}
+        years_absent = {2016, 2017, 2022, 2023, 2028, 2033, 2034, 2039, 2044, 2045}
         self.assertHolidayName(
             name, (f"{year}-12-31" for year in self.full_range if year not in years_absent)
         )
