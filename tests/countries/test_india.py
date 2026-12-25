@@ -2006,12 +2006,20 @@ class TestIndia(CommonCountryTests, TestCase):
 
     def test_naag_panchami(self):
         dts = (
-            "2020-08-08",
+            "2001-07-25",
+            "2006-07-30",
+            "2009-07-26",
+            "2012-07-23",
+            "2017-07-27",
+            "2020-07-25",
             "2021-08-13",
             "2022-08-02",
             "2023-08-21",
             "2024-08-09",
-            "2025-08-13",
+            "2025-07-29",
+            "2028-07-26",
+            "2031-07-24",
+            "2033-07-31",
         )
         self._assertHinduHolidayHelper(
             "Naag Panchami", dts, category=OPTIONAL, subdivs={"CG", "MP"}
