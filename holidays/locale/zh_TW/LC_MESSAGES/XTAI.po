@@ -15,11 +15,11 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.103\n"
+"Project-Id-Version: Holidays 0.112\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2026-07-30 14:52+0000\n"
-"PO-Revision-Date: 2026-08-05 14:43+0000\n"
-"Last-Translator: Paresh Joshi <pareshjoshij@gmail.com>\n"
+"PO-Revision-Date: 2026-12-25 19:27+0000\n"
+"Last-Translator: Sadiq Khan <sadiqkhan795@gmail.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: zh_TW\n"
 "MIME-Version: 1.0\n"
@@ -43,4 +43,8 @@ msgstr ""
 
 #. No Trading (Market opens only for Clearing & Settlement).
 msgid "無交易（僅辦理結算交割）"
+msgstr ""
+
+#. Market Closed due to Typhoon.
+msgid "颱風休市"
 msgstr ""
