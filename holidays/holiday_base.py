@@ -22,6 +22,7 @@ from datetime import UTC, date, datetime, timedelta
 from functools import cached_property
 from gettext import gettext, translation
 from pathlib import Path
+from threading import RLock
 from typing import Any, Literal, Self, cast
 
 from dateutil.parser import parse
@@ -334,6 +335,7 @@ class HolidayBase(dict[date, str]):
                 "and `substituted_date_format` attributes set."
             )
 
+        self._populate_lock = RLock()
         self.categories = categories
         self.expand = expand
         self.has_special_holidays = getattr(self, "has_special_holidays", False)
@@ -572,19 +574,21 @@ class HolidayBase(dict[date, str]):
             if diff_days < 0 <= step or diff_days >= 0 > step:
                 step = -step
 
-            if self.expand:
-                for year in range(min(start.year, stop.year), max(start.year, stop.year) + 1):
-                    if year not in self.years:
-                        self.years.add(year)
-                        self._populate(year)
+            with self._populate_lock:
+                if self.expand:
+                    for year in range(min(start.year, stop.year), max(start.year, stop.year) + 1):
+                        if year not in self.years:
+                            self.years.add(year)
+                            self._populate(year)
+                dts = list(self)
 
             if step > 0:
                 days = [
-                    day for day in self if start <= day < stop and (day - start).days % step == 0
+                    day for day in dts if start <= day < stop and (day - start).days % step == 0
                 ]
             else:
                 days = [
-                    day for day in self if stop < day <= start and (day - start).days % step == 0
+                    day for day in dts if stop < day <= start and (day - start).days % step == 0
                 ]
             return sorted(days, reverse=step < 0)
 
@@ -593,6 +597,7 @@ class HolidayBase(dict[date, str]):
     def __getstate__(self) -> dict[str, Any]:
         """Return the object's state for serialization."""
         state = self.__dict__.copy()
+        state.pop("_populate_lock", None)
         state.pop("tr", None)
         return state
 
@@ -674,9 +679,11 @@ class HolidayBase(dict[date, str]):
             raise TypeError(f"Cannot convert type '{type(key)}' to date.")
 
         # Automatically expand for `expand=True` cases.
-        if self.expand and dt.year not in self.years:
-            self.years.add(dt.year)
-            self._populate(dt.year)
+        if self.expand:
+            with self._populate_lock:
+                if dt.year not in self.years:
+                    self.years.add(dt.year)
+                    self._populate(dt.year)
 
         return dt
 
@@ -730,15 +737,17 @@ class HolidayBase(dict[date, str]):
         elif key == "years":
             value = self._normalize_years(value)
 
-        dict.__setattr__(self, key, value)
-
         # Re-populate the holidays for the attributes the constructor accepts,
         # as if they had been given to it. Skipped while the object is still
         # being built, where __init__ populates them itself.
         if getattr(self, "_initialized", False) and key in {"categories", "observed", "years"}:
-            self.clear()
-            for year in tuple(self.years):  # Re-populate holidays for each year.
-                self._populate(year)
+            with self._populate_lock:
+                dict.__setattr__(self, key, value)
+                self.clear()
+                for year in tuple(self.years):  # Re-populate holidays for each year.
+                    self._populate(year)
+        else:
+            dict.__setattr__(self, key, value)
 
     def __setitem__(self, key: DateLike, value: str) -> None:
         if key in self:
@@ -755,6 +764,7 @@ class HolidayBase(dict[date, str]):
         self.__dict__.update(state)
         # States serialized before the attribute existed are already populated.
         self._initialized = True
+        self._populate_lock = RLock()
         self._init_translation()
 
     def __str__(self) -> str:
@@ -1194,14 +1204,16 @@ class HolidayBase(dict[date, str]):
 
         dt = self.__keytransform__(datetime.now().date() if target_date is None else target_date)
         if self.expand:
-            if direction == "forward" and (next_year := dt.year + 1) not in self.years:
-                self.years.add(next_year)
-                self._populate(next_year)
-            elif direction == "backward" and (previous_year := dt.year - 1) not in self.years:
-                self.years.add(previous_year)
-                self._populate(previous_year)
+            with self._populate_lock:
+                if direction == "forward" and (next_year := dt.year + 1) not in self.years:
+                    self.years.add(next_year)
+                    self._populate(next_year)
+                elif direction == "backward" and (previous_year := dt.year - 1) not in self.years:
+                    self.years.add(previous_year)
+                    self._populate(previous_year)
 
-        sorted_dates = sorted(self.keys())
+        with self._populate_lock:
+            sorted_dates = sorted(self.keys())
         position = (
             bisect_right(sorted_dates, dt)
             if direction == "forward"
@@ -1547,7 +1559,9 @@ class HolidaySum(HolidayBase):
 
     def _populate(self, year):
         for operand in self.holidays:
-            if year not in operand.years:
-                operand.years.add(year)
-                operand._populate(year)
-            self.update(cast("dict[DateLike, str]", operand))
+            with operand._populate_lock:
+                if year not in operand.years:
+                    operand.years.add(year)
+                    operand._populate(year)
+                operand_holidays = dict(operand)
+            self.update(cast("dict[DateLike, str]", operand_holidays))

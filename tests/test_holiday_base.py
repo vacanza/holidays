@@ -12,7 +12,9 @@
 
 import copy
 import pickle
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta
+from threading import Event, RLock
 from unittest import TestCase
 from unittest.mock import patch
 
@@ -1177,6 +1179,14 @@ class TestHolidaySum(TestCase):
         self.assertNotIn("2024-05-07", hb_combined)
         self.assertNotIn("2024-05-07", jp)
 
+    def test_add_operands_expanded_later(self):
+        jp = JP()
+        us = US()
+        hb_combined = jp + us
+        jp.get("2010-01-01")
+        us.get("2020-01-01")
+        self.assertIn("2000-01-01", hb_combined)
+
     def test_args(self):
         self.hb_1 = CountryStub1(years=2014, subdiv="Subdiv 1")
         self.hb_2 = CountryStub2(years=2015, subdiv="Subdiv-3")
@@ -1983,6 +1993,136 @@ class TestSubstitutedHolidays(TestCase):
             substituted_date_format = "%d/%m/%Y"
 
         self.assertRaises(ValueError, lambda: self.CountryStub(SubstitutedHolidays))
+
+
+class TestThreadSafety(TestCase):
+    class BlockingEntityStub(HolidayBase):
+        def __init__(self):
+            self.blocking_year = None
+            self.paused = Event()
+            self.resume = Event()
+            super().__init__()
+
+        def _populate_public_holidays(self):
+            self._add_holiday_jan_1("New Year's Day")
+            if self._year == self.blocking_year:
+                self.paused.set()
+                self.resume.wait()
+            self._add_holiday_dec_25("Christmas Day")
+
+    class LockStub:
+        """Reentrant lock that reports when a thread has to wait for it."""
+
+        def __init__(self):
+            self.contended = Event()
+            self.lock = RLock()
+
+        def __enter__(self):
+            if not self.lock.acquire(blocking=False):
+                self.contended.set()
+                self.lock.acquire()
+
+        def __exit__(self, *args):
+            self.lock.release()
+
+    def setUp(self):
+        self.hb = self.BlockingEntityStub()
+        self.lock = self.hb._populate_lock = self.LockStub()
+
+    def run_concurrently(self, populate, target):
+        self.hb.blocking_year = 2000
+        with ThreadPoolExecutor(max_workers=2) as executor:
+            populating = executor.submit(populate)
+            try:
+                self.assertTrue(self.hb.paused.wait(timeout=10))
+                years = set(self.hb.years)
+                waiting = executor.submit(target)
+                self.assertTrue(self.lock.contended.wait(timeout=10))
+                self.assertFalse(waiting.done())
+                self.assertEqual(self.hb.years, years)
+            finally:
+                self.hb.resume.set()
+            populating.result()
+            return waiting.result()
+
+    def assertYearsPopulated(self, *years):  # noqa: N802
+        self.assertEqual(
+            sorted(self.hb),
+            [dt for year in years for dt in (date(year, 1, 1), date(year, 12, 25))],
+        )
+
+    def test_get_closest_holiday_during_population(self):
+        self.run_concurrently(
+            lambda: self.hb.get_closest_holiday("1999-12-31"), lambda: self.hb.get("2001-01-01")
+        )
+
+        self.assertYearsPopulated(1999, 2000, 2001)
+
+    def test_holiday_sum_during_population(self):
+        holiday_sum = self.hb + HolidayBase()
+        self.run_concurrently(
+            lambda: holiday_sum.get("2000-01-01"), lambda: self.hb.get("2001-01-01")
+        )
+
+        self.assertYearsPopulated(2000, 2001)
+
+    def test_lookup_during_population(self):
+        is_holiday = self.run_concurrently(
+            lambda: self.hb.get("2000-01-01"), lambda: "2000-12-25" in self.hb
+        )
+
+        self.assertTrue(is_holiday)
+
+    def test_pop_during_population(self):
+        name = self.run_concurrently(
+            lambda: self.hb.get("2000-01-01"), lambda: self.hb.pop("2000-12-25", None)
+        )
+
+        self.assertEqual(name, "Christmas Day")
+        self.assertNotIn("2000-12-25", self.hb)
+
+    def test_populate_during_population(self):
+        self.run_concurrently(lambda: self.hb.get("2000-01-01"), lambda: self.hb.get("2001-01-01"))
+
+        self.assertYearsPopulated(2000, 2001)
+
+    def test_set_observed_during_population(self):
+        self.hb.get("2000-01-01")
+        self.run_concurrently(
+            lambda: setattr(self.hb, "observed", False), lambda: self.hb.get("2001-01-01")
+        )
+
+        self.assertYearsPopulated(2000, 2001)
+
+    def test_set_years_during_population(self):
+        self.run_concurrently(
+            lambda: self.hb.get("2000-01-01"), lambda: setattr(self.hb, "years", 2001)
+        )
+
+        self.assertYearsPopulated(2001)
+
+    def test_setdefault_during_population(self):
+        name = self.run_concurrently(
+            lambda: self.hb.get("2000-01-01"),
+            lambda: self.hb.setdefault("2000-12-25", "Custom Holiday"),
+        )
+
+        self.assertEqual(name, "Christmas Day")
+
+    def test_slice_during_population(self):
+        self.run_concurrently(
+            lambda: self.hb["1999-12-31":"2001-01-01"], lambda: self.hb.get("2002-01-01")
+        )
+
+        self.assertYearsPopulated(1999, 2000, 2001, 2002)
+
+    def test_update_operator_during_population(self):
+        def update():
+            self.hb |= {"2000-12-25": "Custom Holiday"}
+
+        self.run_concurrently(lambda: self.hb.get("2000-01-01"), update)
+
+        self.assertEqual(self.hb["2000-12-25"], "Christmas Day; Custom Holiday")
 
 
 class TestWorkdays(TestCase):
