@@ -58,7 +58,7 @@ class Indonesia(
     observed_label = tr("Pegangti %s")
     # %s (observed, estimated).
     observed_estimated_label = tr("Pegangti %s (perkiraan)")
-    supported_languages = ("en_US", "id", "th", "uk")
+    supported_languages = ("en_US", "id", "kn", "th", "uk")
     supported_categories = (GOVERNMENT, PUBLIC)
     start_year = 1946
 
