@@ -203,6 +203,8 @@ class TestTrinidadAndTobago(CommonCountryTests, TestCase):
         self.assertHolidayName(
             name,
             "2009-10-17",
+            "2010-11-05",
+            "2011-10-26",
             "2013-11-02",
             "2020-11-14",
             "2021-11-04",
