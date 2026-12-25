@@ -1,0 +1,107 @@
+#  holidays
+#  --------
+#  A fast, efficient Python library for generating country, province and state
+#  specific sets of holidays on the fly. It aims to make determining whether a
+#  specific date is a holiday as fast and flexible as possible.
+#
+#  Authors: Vacanza Team and individual contributors (see CONTRIBUTORS file)
+#           dr-prodigy <dr.prodigy.github@gmail.com> (c) 2017-2023
+#           ryanss <ryanssdev@icloud.com> (c) 2014-2017
+#  Website: https://github.com/vacanza/holidays
+#  License: MIT (see LICENSE file)
+#
+# Albania holidays kn localization.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Holidays 0.112\n"
+"Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
+"POT-Creation-Date: 2026-12-19 15:10+0530\n"
+"PO-Revision-Date: 2026-12-19 15:10+0530\n"
+"Last-Translator: Nayan Sharma <nayansharma8123@gmail.com>\n"
+"Language-Team: Holidays Localization Team\n"
+"Language: kn\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Lingva 5.0.7\n"
+"X-Source-Language: sq\n"
+
+#. %s (estimated).
+#, c-format
+msgid "%s (e vlerësuar)"
+msgstr "%s (ಅಂದಾಜು)"
+
+#. %s (observed).
+#, c-format
+msgid "%s (ditë pushimi e shtyrë)"
+msgstr "%s (ಆಚರಿಸಲಾಗಿದೆ)"
+
+#. %s (observed, estimated).
+#, c-format
+msgid "%s (ditë pushimi e shtyrë, e vlerësuar)"
+msgstr "%s (ಆಚರಿಸಲಾಗಿದೆ, ಅಂದಾಜು)"
+
+#. New Year's Day.
+msgid "Festat e Vitit të Ri"
+msgstr "ಹೊಸ ವರ್ಷದ ದಿನ"
+
+#. Summer Day.
+msgid "Dita e Verës"
+msgstr "ಬೇಸಿಗೆ ದಿನ"
+
+#. Nowruz Day.
+msgid "Dita e Nevruzit"
+msgstr "ನೌರುಜ್ ದಿನ"
+
+#. Catholic Easter Sunday.
+msgid "E diela e Pashkëve Katolike"
+msgstr "ಕ್ಯಾಥೋಲಿಕ್ ಈಸ್ಟರ್ ಭಾನುವಾರ"
+
+#. Orthodox Easter Sunday.
+msgid "E diela e Pashkëve Ortodokse"
+msgstr "ಆರ್ಥೊಡಾಕ್ಸ್ ಈಸ್ಟರ್ ಭಾನುವಾರ"
+
+#. International Workers' Day.
+msgid "Dita Ndërkombëtare e Punëtorëve"
+msgstr "ಅಂತರರಾಷ್ಟ್ರೀಯ ಕಾರ್ಮಿಕರ ದಿನ"
+
+#. Mother Teresa Beatification Day.
+msgid "Dita e Lumturimit të Shenjt Terezës"
+msgstr "ಮದರ್ ತೆರೆಸಾ ಪುನೀತೀಕರಣ ದಿನ"
+
+#. Mother Teresa Canonization Day.
+msgid "Dita e Shenjtërimit të Shenjt Terezës"
+msgstr "ಮದರ್ ತೆರೆಸಾ ಸಂತ ಪದವಿ ಘೋಷಣೆ ದಿನ"
+
+#. Alphabet Day.
+msgid "Dita e Alfabetit"
+msgstr "ಅಕ್ಷರಮಾಲೆ ದಿನ"
+
+#. Flag and Independence Day.
+msgid "Dita Flamurit dhe e Pavarësisë"
+msgstr "ಧ್ವಜ ಮತ್ತು ಸ್ವಾತಂತ್ರ್ಯ ದಿನಾಚರಣೆ"
+
+#. Liberation Day.
+msgid "Dita e Çlirimit"
+msgstr "ವಿಮೋಚನಾ ದಿನ"
+
+#. National Youth Day.
+msgid "Dita Kombëtare e Rinisë"
+msgstr "ರಾಷ್ಟ್ರೀಯ ಯುವ ದಿನ"
+
+#. Christmas Day.
+msgid "Krishtlindjet"
+msgstr "ಕ್ರಿಸ್‌ಮಸ್ ದಿನ"
+
+#. Eid al-Fitr.
+msgid "Dita e Bajramit të Madh"
+msgstr "ಈದ್ ಅಲ್-ಫಿತರ್"
+
+#. Eid al-Adha.
+msgid "Dita e Kurban Bajramit"
+msgstr "ಈದ್ ಅಲ್-ಅಧಾ"
+
+#. Public Holiday.
+msgid "Ditë pushimi"
+msgstr "ಸಾರ್ವಜನಿಕ ರಜೆ"

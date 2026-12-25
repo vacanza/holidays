@@ -43,7 +43,7 @@ class Albania(
     observed_label = tr("%s (ditë pushimi e shtyrë)")
     # %s (observed, estimated).
     observed_estimated_label = tr("%s (ditë pushimi e shtyrë, e vlerësuar)")
-    supported_languages = ("en_US", "sq", "uk")
+    supported_languages = ("en_US", "kn", "sq", "uk")
     # Law No. 7651 from 21.12.1992.
     start_year = 1993
 

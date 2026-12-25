@@ -188,7 +188,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Albania</td>
 <td>AL</td>
 <td></td>
-<td>en_US, <strong>sq</strong>, uk</td>
+<td>en_US, kn, <strong>sq</strong>, uk</td>
 <td></td>
 </tr>
 <tr>
