@@ -28,6 +28,7 @@ class TestNigerianExchange(CommonFinancialTests, TestCase):
     def test_weekend_holidays_are_not_trading_days(self):
         self.assertNoHoliday(
             "2022-01-01",
+            "2022-05-04",
             "2022-10-01",
             "2022-12-25",
             "2023-01-01",
@@ -71,6 +72,25 @@ class TestNigerianExchange(CommonFinancialTests, TestCase):
             ("2025-06-12", "Democracy Day"),
             ("2025-07-15", "Day of Mourning for President Muhammadu Buhari"),
             ("2025-09-05", "Id el Maulud"),
+            ("2025-10-01", "National Day"),
+            ("2025-12-25", "Christmas Day"),
+            ("2025-12-26", "Boxing Day"),
+        )
+
+    def test_l10n_en_us(self):
+        self.assertLocalizedHolidays(
+            "en_US",
+            ("2025-01-01", "New Year's Day"),
+            ("2025-03-31", "Eid al-Fitr Holiday"),
+            ("2025-04-01", "Eid al-Fitr (observed)"),
+            ("2025-04-18", "Good Friday"),
+            ("2025-04-21", "Easter Monday"),
+            ("2025-05-01", "Workers' Day"),
+            ("2025-06-06", "Eid al-Adha"),
+            ("2025-06-09", "Eid al-Adha Holiday (observed)"),
+            ("2025-06-12", "Democracy Day"),
+            ("2025-07-15", "Day of Mourning for President Muhammadu Buhari"),
+            ("2025-09-05", "Prophet's Birthday"),
             ("2025-10-01", "National Day"),
             ("2025-12-25", "Christmas Day"),
             ("2025-12-26", "Boxing Day"),

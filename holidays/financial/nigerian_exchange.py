@@ -10,13 +10,17 @@
 #  Website: https://github.com/vacanza/holidays
 #  License: MIT (see LICENSE file)
 
+from datetime import date
+
+from holidays.calendars.gregorian import MAY
 from holidays.countries.nigeria import Nigeria
 
 
 class NigerianExchange(Nigeria):
     """Nigerian Exchange (NGX) holidays.
 
-    NGX observes Nigerian federal public holidays falling on weekdays (Monday to Friday).
+    NGX observes Nigerian federal public holidays falling on weekdays (Monday to Friday),
+    excluding May 4, 2022 when the exchange remained open.
 
     References:
         * <https://ngxgroup.com/>
@@ -30,10 +34,14 @@ class NigerianExchange(Nigeria):
     start_year = 2021
 
     def _populate_common_holidays(self):
+        existing_dates = set(self.keys())
         super()._populate_common_holidays()
 
+        if self._year == 2022:
+            self.pop(date(2022, MAY, 4), False)
+
         for dt in tuple(self.keys()):
-            if dt.year == self._year and self._is_weekend(dt):
+            if dt not in existing_dates and dt.year == self._year and self._is_weekend(dt):
                 self.pop(dt)
 
 
