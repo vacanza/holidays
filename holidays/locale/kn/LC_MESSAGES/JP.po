@@ -109,15 +109,15 @@ msgstr "ಬ್ಯಾಂಕ್ ರಜೆ"
 
 #. The Crown Prince marriage ceremony.
 msgid "結婚の儀"
-msgstr "ರಾಜಕುಮಾರನ ವಿವಾಹ ಸಮಾರಂಭ"
+msgstr "ಯುವರಾಜನ ವಿವಾಹ ಸಮಾರಂಭ"
 
 #. State Funeral of Emperor Shōwa.
 msgid "大喪の礼"
-msgstr "ಚಕ್ರವರ್ತಿ ಶೋವಾ ಅವರ ರಾಜ್ಯ ಅಂತ್ಯಕ್ರಿಯೆ"
+msgstr "ಚಕ್ರವರ್ತಿ ಶೋವಾ ಅವರ ಸರ್ಕಾರಿ ಗೌರವದ ಅಂತ್ಯಕ್ರಿಯೆ"
 
 #. Enthronement ceremony.
 msgid "即位礼正殿の儀"
-msgstr "ಪಟ್ಟಾಭಿಷೇಕ ಸಮಾರಂಭ ನಡೆಯುವ ದಿನ"
+msgstr "ಪಟ್ಟಾಭಿಷೇಕ ಸಮಾರಂಭ"
 
 #. Enthronement day.
 msgid "天皇の即位の日"
