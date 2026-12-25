@@ -79,6 +79,7 @@ class Singapore(
         "mr",
         "ms",
         "ta",
+        "te",
         "th",
         "vi",
         "zh_CN",
