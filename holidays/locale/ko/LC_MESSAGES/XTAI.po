@@ -14,11 +14,11 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.111\n"
+"Project-Id-Version: Holidays 0.112\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2026-07-28 16:23+0000\n"
-"PO-Revision-Date: 2026-12-11 10:00+0900\n"
-"Last-Translator: Baek Seunghyeon <hyunever100@gmail.com>\n"
+"PO-Revision-Date: 2026-12-25 19:27+0000\n"
+"Last-Translator: Sadiq Khan <sadiqkhan795@gmail.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: ko\n"
 "MIME-Version: 1.0\n"
@@ -44,3 +44,7 @@ msgstr "노동절"
 #. No Trading (Market opens only for Clearing & Settlement).
 msgid "無交易（僅辦理結算交割）"
 msgstr "거래 없음 (청산 및 결제 업무만 처리)"
+
+#. Market Closed due to Typhoon.
+msgid "颱風休市"
+msgstr "태풍으로 인한 휴장"
