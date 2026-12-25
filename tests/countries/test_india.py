@@ -164,6 +164,7 @@ class TestIndia(CommonCountryTests, TestCase):
             2023,
             2024,
             2026,
+            2027,
         }
         dts = (
             "2022-03-01",
@@ -176,6 +177,7 @@ class TestIndia(CommonCountryTests, TestCase):
             "2021-03-11",
             "2023-02-18",
             "2024-03-08",
+            "2027-03-06",
         )
         self._assertHinduHolidayHelper(
             name, dts, category=OPTIONAL, skip_years=set(self.hindu_full_range) - skip_years
@@ -475,6 +477,7 @@ class TestIndia(CommonCountryTests, TestCase):
             "2023-01-14",
             "2024-01-14",
             "2025-01-14",
+            "2027-01-14",
         )
         # OPTIONAL.
         self._assertHinduHolidayHelper(name, dts, category=OPTIONAL)
@@ -506,6 +509,7 @@ class TestIndia(CommonCountryTests, TestCase):
             "2022-01-14",
             "2024-01-15",
             "2025-01-14",
+            "2027-01-14",
         )
         self._assertHinduHolidayHelper(
             name_magh_bihu,
@@ -514,6 +518,12 @@ class TestIndia(CommonCountryTests, TestCase):
             hindu_range=range(2021, self.hindu_end_year + 1),
         )
         # SUBDIVS.
+        dts = (
+            "2021-01-14",
+            "2022-01-14",
+            "2024-01-15",
+            "2025-01-14",
+        )
         self._assertHinduHolidayHelper(name_magh_bihu, dts, subdivs={"AS", "DH"})
         self.assertSubdivAsHolidayName(name_magh_bihu, "2023-01-16")
         self.assertSubdivDhHolidayName(name_magh_bihu, "2023-01-14")
