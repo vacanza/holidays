@@ -2025,6 +2025,13 @@ code when available. The following financial markets are available:
 <td></td>
 </tr>
 <tr>
+<td>Casablanca Stock Exchange</td>
+<td>XCAS</td>
+<td>Casablanca Stock Exchange (Bourse de Casablanca) holidays</td>
+<td><strong>ar</strong>, en_US, es, fr, hi, ur_PK, zgh</td>
+<td></td>
+</tr>
+<tr>
 <td>Chicago Mercantile Exchange</td>
 <td>XCME</td>
 <td>Chicago Mercantile Exchange market holidays</td>
