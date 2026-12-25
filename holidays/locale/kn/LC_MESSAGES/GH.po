@@ -42,7 +42,7 @@ msgstr "ಸಂವಿಧಾನ ದಿನ"
 
 #. Independence Day.
 msgid "Independence Day"
-msgstr "ಸ್ವಾತಂತ್ರ್ಯ ದಿನ"
+msgstr "ಸ್ವಾತಂತ್ರ್ಯ ದಿನಾಚರಣೆ"
 
 #. Good Friday.
 msgid "Good Friday"
@@ -90,7 +90,7 @@ msgstr "ಕ್ರಿಸ್‌ಮಸ್ ದಿನ"
 
 #. Boxing Day.
 msgid "Boxing Day"
-msgstr "ಬಾಕ್ಸಿಂಗ್ ದಿನ"
+msgstr "ಬಾಕ್ಸಿಂಗ್ ಡೇ"
 
 #. Eid al-Fitr.
 msgid "Eid-ul-Fitr"
@@ -102,7 +102,7 @@ msgstr "ಶಕ್ ದಿನ"
 
 #. Eid al-Adha.
 msgid "Eid-ul-Adha"
-msgstr "ಈದ್ ಅಲ್-ಅದ್ಹಾ"
+msgstr "ಈದ್ ಅಲ್-ಅಧಾ"
 
 #. Public Holiday.
 msgid "Public Holiday"
