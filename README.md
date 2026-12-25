@@ -2004,6 +2004,13 @@ code when available. The following financial markets are available:
 <td>HALF_DAY</td>
 </tr>
 <tr>
+<td>Boursa Kuwait</td>
+<td>XKUW</td>
+<td>Boursa Kuwait holidays</td>
+<td><strong>ar</strong>, bn, en_US, hi, kn, ml, ur_PK</td>
+<td></td>
+</tr>
+<tr>
 <td>Brasil, Bolsa, Balcão</td>
 <td>BVMF</td>
 <td>Brazil Stock Exchange and Over-the-Counter Market holidays (same as ANBIMA holidays)</td>

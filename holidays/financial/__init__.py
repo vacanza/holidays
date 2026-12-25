@@ -37,6 +37,7 @@ if TYPE_CHECKING:  # Static analysis only. Runtime names are loaded lazily below
     from holidays.financial.bolsas_y_mercados_espanoles import BolsasYMercadosEspanoles, XMAD, BME
     from holidays.financial.bombay_stock_exchange import BombayStockExchange, XBOM, BSE
     from holidays.financial.borsa_istanbul import BorsaIstanbul, XIST, BIST
+    from holidays.financial.boursa_kuwait import BoursaKuwait, XKUW
     from holidays.financial.brasil_bolsa_balcao import BrasilBolsaBalcao, BVMF, B3
     from holidays.financial.budapest_stock_exchange import BudapestStockExchange, XBUD, BET
     from holidays.financial.bursa_malaysia import BursaMalaysia, XKLS, MYX
