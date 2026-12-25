@@ -17,8 +17,8 @@ msgstr ""
 "Project-Id-Version: Holidays 0.112\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2026-12-16 23:52+0530\n"
-"PO-Revision-Date: 2026-12-17 00:04+0530\n"
-"Last-Translator: Farhan Mallik <farhanmallick2005@gmail.com>\n"
+"PO-Revision-Date: 2026-12-24 17:15+0500\n"
+"Last-Translator: Abdul Ahad Ali Khan <144377818+abdulahadalikhan12@users.noreply.github.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: hi\n"
 "MIME-Version: 1.0\n"
@@ -75,6 +75,14 @@ msgstr "मिलाद-उन-नबी"
 #. Ashura.
 msgid "Ashura"
 msgstr "मुहर्रम"
+
+#. Bank Holiday.
+msgid "Bank Holiday"
+msgstr "बैंक अवकाश"
+
+#. Bank Holiday for Zakat Deduction.
+msgid "Bank Holiday for Zakat Deduction"
+msgstr "ज़कात कटौती के लिए बैंक अवकाश"
 
 #. General Election Day.
 msgid "General Election Day"
