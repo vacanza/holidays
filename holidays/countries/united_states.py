@@ -163,7 +163,7 @@ class UnitedStates(
     estimated_label = tr("%s (estimated)")
     # %s (observed, estimated).
     observed_estimated_label = tr("%s (observed, estimated)")
-    supported_languages: tuple[str, ...] = ("en_US", "th")
+    supported_languages = ("en_US", "gu", "th")
     # Independence Declared on July 4th, 1776.
     start_year = 1777
     subdivisions: tuple[()] | tuple[str, ...] = (
@@ -1662,11 +1662,11 @@ class UnitedStates(
 
 
 class US(UnitedStates):
-    supported_languages = ("en_US", "gu", "th")
+    pass
 
 
 class USA(UnitedStates):
-    supported_languages = ("en_US", "gu", "th")
+    pass
 
 
 class UnitedStatesStaticHolidays(StaticHolidays):

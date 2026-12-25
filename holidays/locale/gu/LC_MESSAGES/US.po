@@ -17,7 +17,7 @@ msgstr ""
 "Project-Id-Version: Holidays 0.112\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2026-12-22 10:23+0000\n"
-"PO-Revision-Date: 2026-12-22 14:00+0000\n"
+"PO-Revision-Date: 2026-12-25 14:27+0000\n"
 "Last-Translator: Jay Soni <jaysoni9549@gmail.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: gu\n"
@@ -64,11 +64,11 @@ msgstr "યુદ્ધવિરામ દિવસ"
 
 #. Memorial Day.
 msgid "Memorial Day"
-msgstr "સ્મૃતિદિન"
+msgstr "મેમોરિયલ ડે"
 
 #. Juneteenth National Independence Day.
 msgid "Juneteenth National Independence Day"
-msgstr "જૂનટીન્થ રાષ્ટ્રીય સ્વતંત્રતા દિવસ"
+msgstr "જુનટીન્થ રાષ્ટ્રીય સ્વતંત્રતા દિવસ"
 
 #. Independence Day.
 msgid "Independence Day"
@@ -76,15 +76,15 @@ msgstr "સ્વતંત્રતા દિવસ"
 
 #. Labor Day.
 msgid "Labor Day"
-msgstr "શ્રમિક દિવસ"
+msgstr "શ્રમ દિવસ"
 
 #. Columbus Day.
 msgid "Columbus Day"
-msgstr "કોલંબસ દિવસ"
+msgstr "કોલંબસ ડે"
 
 #. Thanksgiving Day.
 msgid "Thanksgiving Day"
-msgstr "થેંક્સગિવિંગ દિવસ"
+msgstr "થેંક્સગિવિંગ ડે"
 
 #. Christmas Day.
 msgid "Christmas Day"
@@ -92,7 +92,7 @@ msgstr "નાતાલનો દિવસ"
 
 #. Christmas Eve.
 msgid "Christmas Eve"
-msgstr "નાતાલની પૂર્વસંધ્યા"
+msgstr "નાતાલ પૂર્વસંધ્યા"
 
 #. Martin Luther King Jr. Day.
 msgid "Martin Luther King Jr. Day"
@@ -104,11 +104,11 @@ msgstr "માર્ટિન લ્યુથર કિંગ જુનિયર
 
 #. Lincoln's Birthday.
 msgid "Lincoln's Birthday"
-msgstr "અબ્રાહમ લિંકનનો જન્મદિવસ"
+msgstr "લિંકનનો જન્મદિવસ"
 
 #. Presidents' Day.
 msgid "Presidents' Day"
-msgstr "રાષ્ટ્રપતિ દિવસ"
+msgstr "પ્રેસિડેન્ટ્સ ડે"
 
 #. Seward's Day.
 msgid "Seward's Day"
@@ -132,7 +132,7 @@ msgstr "જ્યોર્જ વોશિંગ્ટન અને થોમસ
 
 #. Confederate Memorial Day.
 msgid "Confederate Memorial Day"
-msgstr "કોન્ફેડરેટ સ્મૃતિદિન"
+msgstr "કોન્ફેડરેટ મેમોરિયલ ડે"
 
 #. Jefferson Davis Birthday.
 msgid "Jefferson Davis Birthday"
@@ -140,11 +140,11 @@ msgstr "જેફરસન ડેવિસનો જન્મદિવસ"
 
 #. Columbus Day / American Indian Heritage Day / Fraternal Day.
 msgid "Columbus Day / American Indian Heritage Day / Fraternal Day"
-msgstr "કોલંબસ દિવસ / અમેરિકન મૂળનિવાસી વારસા દિવસ / ભાઈચારા દિવસ"
+msgstr "કોલંબસ ડે / અમેરિકન મૂળનિવાસી વારસા દિવસ / ભાઈચારા દિવસ"
 
 #. Columbus Day / Fraternal Day.
 msgid "Columbus Day / Fraternal Day"
-msgstr "કોલંબસ દિવસ / ભાઈચારા દિવસ"
+msgstr "કોલંબસ ડે / ભાઈચારા દિવસ"
 
 #. Dr. Martin Luther King Jr. and Robert E. Lee's Birthdays.
 msgid "Dr. Martin Luther King Jr. and Robert E. Lee's Birthdays"
@@ -172,7 +172,7 @@ msgstr "ડૉ. માર્ટિન લ્યુથર કિંગ જુન�
 
 #. Lincoln/Washington Presidents' Day.
 msgid "Lincoln/Washington Presidents' Day"
-msgstr "લિંકન/વોશિંગ્ટન રાષ્ટ્રપતિ દિવસ"
+msgstr "લિંકન/વોશિંગ્ટન પ્રેસિડેન્ટ્સ ડે"
 
 #. Susan B. Anthony Day.
 msgid "Susan B. Anthony Day"
@@ -188,7 +188,7 @@ msgstr "થેંક્સગિવિંગ પછીનો દિવસ"
 
 #. Diwali.
 msgid "Diwali"
-msgstr "દિવાળી"
+msgstr "દિવાળી (દીપાવલી)"
 
 #. Washington-Lincoln Day.
 msgid "Washington-Lincoln Day"
@@ -200,7 +200,7 @@ msgstr "ફ્રાન્સિસ ઝેવિયર કેબ્રિની 
 
 #. Good Friday.
 msgid "Good Friday"
-msgstr "ગુડ ફ્રાઈડે"
+msgstr "ગુડ ફ્રાઇડે"
 
 #. Inauguration Day.
 msgid "Inauguration Day"
@@ -212,7 +212,7 @@ msgstr "મુક્તિ દિવસ"
 
 #. Election Day.
 msgid "Election Day"
-msgstr "ચૂંટણી દિવસ"
+msgstr "ચૂંટણીનો દિવસ"
 
 #. Friday After Thanksgiving.
 msgid "Friday After Thanksgiving"
@@ -236,7 +236,7 @@ msgstr "મુક્તિ દિવસ (ગુઆમ)"
 
 #. All Souls' Day.
 msgid "All Souls' Day"
-msgstr "ઓલ સોલ્સ ડે"
+msgstr "તમામ આત્માઓનો દિવસ"
 
 #. Lady of Camarin Day.
 msgid "Lady of Camarin Day"
@@ -252,7 +252,7 @@ msgstr "કામેહામેહા દિવસ"
 
 #. Statehood Day.
 msgid "Statehood Day"
-msgstr "રાજ્યનો દરજ્જો મળ્યાનો દિવસ"
+msgstr "રાજ્ય સ્થાપના દિવસ"
 
 #. Martin Luther King Jr. / Idaho Human Rights Day.
 msgid "Martin Luther King Jr. / Idaho Human Rights Day"
@@ -264,7 +264,7 @@ msgstr "કાસિમિર પુલાસ્કી દિવસ"
 
 #. Primary Election Day.
 msgid "Primary Election Day"
-msgstr "પ્રાથમિક ચૂંટણી દિવસ"
+msgstr "પ્રાથમિક ચૂંટણીનો દિવસ"
 
 #. New Year's Eve.
 msgid "New Year's Eve"
@@ -304,7 +304,7 @@ msgstr "નાગરિકતા દિવસ"
 
 #. Constitution Day.
 msgid "Constitution Day"
-msgstr "સંવિધાન દિવસ"
+msgstr "બંધારણ દિવસ"
 
 #. Lincoln's and Washington's Birthdays.
 msgid "Lincoln's and Washington's Birthdays"
@@ -320,7 +320,7 @@ msgstr "વૃક્ષારોપણ દિવસ"
 
 #. Presidents Day.
 msgid "Presidents Day"
-msgstr "રાષ્ટ્રપતિ દિવસ"
+msgstr "પ્રેસિડેન્ટ્સ ડે"
 
 #. Nevada Day.
 msgid "Nevada Day"
@@ -342,7 +342,7 @@ msgstr "યુજેનિયો મારિયા ડી હોસ્ટોસ
 msgid ""
 "George Washington Day, Presidents' Day, and the Day of the Women and Men Heroes of Puerto Rico"
 msgstr ""
-"જ્યોર્જ વોશિંગ્ટન દિવસ, રાષ્ટ્રપતિ દિવસ અને પ્યુઅર્ટો રિકોના મહિલા અને પુરુષ નાયકોનો દિવસ"
+"જ્યોર્જ વોશિંગ્ટન દિવસ, પ્રેસિડેન્ટ્સ ડે અને પ્યુઅર્ટો રિકોના મહિલા અને પુરુષ નાયકોનો દિવસ"
 
 #. George Washington Day, Presidents' Day, and the Day of the Hero and the Illustrious Woman of
 #. Puerto Rico.
@@ -350,11 +350,11 @@ msgid ""
 "George Washington Day, Presidents' Day, and the Day of the Hero and the Illustrious Woman of "
 "Puerto Rico"
 msgstr ""
-"જ્યોર્જ વોશિંગ્ટન દિવસ, રાષ્ટ્રપતિ દિવસ અને પ્યુઅર્ટો રિકોના નાયક તથા પ્રતિષ્ઠિત મહિલાનો દિવસ"
+"જ્યોર્જ વોશિંગ્ટન દિવસ, પ્રેસિડેન્ટ્સ ડે અને પ્યુઅર્ટો રિકોના નાયક તથા પ્રતિષ્ઠિત મહિલાનો દિવસ"
 
 #. George Washington Day, Presidents' Day, and the Puerto Rican Heroes Day.
 msgid "George Washington Day, Presidents' Day, and the Puerto Rican Heroes Day"
-msgstr "જ્યોર્જ વોશિંગ્ટન દિવસ, રાષ્ટ્રપતિ દિવસ અને પ્યુઅર્ટો રિકન નાયકોનો દિવસ"
+msgstr "જ્યોર્જ વોશિંગ્ટન દિવસ, પ્રેસિડેન્ટ્સ ડે અને પ્યુઅર્ટો રિકન નાયકોનો દિવસ"
 
 #. George Washington Day.
 msgid "George Washington Day"
@@ -370,7 +370,7 @@ msgstr "લુઇસ મુનોઝ રિવેરા દિવસ"
 
 #. Puerto Rico Constitution Day.
 msgid "Puerto Rico Constitution Day"
-msgstr "પ્યુઅર્ટો રિકો સંવિધાન દિવસ"
+msgstr "પ્યુઅર્ટો રિકો બંધારણ દિવસ"
 
 #. Occupation Day.
 msgid "Occupation Day"
@@ -399,7 +399,7 @@ msgstr "અમેરિકન નાગરિકતા દિવસ"
 #. %s (from 12pm).
 #, c-format
 msgid "%s (from 12pm)"
-msgstr "%s (બપોરે ૧૨ વાગ્યાથી)"
+msgstr "%s (બપોરે 12 વાગ્યાથી)"
 
 #. Victory Day.
 msgid "Victory Day"
@@ -407,11 +407,11 @@ msgstr "વિજય દિવસ"
 
 #. Indigenous Peoples' Day / Columbus Day.
 msgid "Indigenous Peoples' Day / Columbus Day"
-msgstr "મૂળનિવાસી લોકોનો દિવસ / કોલંબસ દિવસ"
+msgstr "મૂળનિવાસી લોકોનો દિવસ / કોલંબસ ડે"
 
 #. President's Day.
 msgid "President's Day"
-msgstr "રાષ્ટ્રપતિ દિવસ"
+msgstr "પ્રેસિડેન્ટ્સ ડે"
 
 #. Native Americans' Day.
 msgid "Native Americans' Day"
@@ -463,11 +463,11 @@ msgstr "ઈસ્ટર સોમવાર"
 
 #. Columbus Day and Puerto Rico Friendship Day.
 msgid "Columbus Day and Puerto Rico Friendship Day"
-msgstr "કોલંબસ દિવસ અને પ્યુઅર્ટો રિકો મિત્રતા દિવસ"
+msgstr "કોલંબસ ડે અને પ્યુઅર્ટો રિકો મિત્રતા દિવસ"
 
 #. Liberty Day.
 msgid "Liberty Day"
-msgstr "સ્વાધીનતા દિવસ"
+msgstr "લિબર્ટી ડે"
 
 #. Christmas Second Day.
 msgid "Christmas Second Day"
@@ -519,11 +519,11 @@ msgstr "ગ્રાઉન્ડહોગ દિવસ"
 
 #. Fasting and Humiliation Day.
 msgid "Fasting and Humiliation Day"
-msgstr "ઉપવાસ અને અપમાનનો દિવસ"
+msgstr "ઉપવાસ અને નમ્રતાનો દિવસ"
 
 #. Public Humiliation and Prayer Day.
 msgid "Public Humiliation and Prayer Day"
-msgstr "જાહેર અપમાન અને પ્રાર્થનાનો દિવસ"
+msgstr "જાહેર નમ્રતા અને પ્રાર્થનાનો દિવસ"
 
 #. Public Thanksgiving and Prayer Day.
 msgid "Public Thanksgiving and Prayer Day"
@@ -536,16 +536,16 @@ msgstr "%s (અડધા દિવસ પછી બંધ)"
 
 #. National Day of Mourning for former President Ronald Reagan.
 msgid "National Day of Mourning for former President Ronald Reagan"
-msgstr "ભૂતપૂર્વ રાષ્ટ્રપતિ રોનાલ્ડ રીગન માટેનો રાષ્ટ્રીય શોક દિવસ"
+msgstr "ભૂતપૂર્વ રાષ્ટ્રપતિ રોનાલ્ડ રેગન માટે રાષ્ટ્રીય શોક દિવસ"
 
 #. National Day of Mourning for former President Gerald R. Ford.
 msgid "National Day of Mourning for former President Gerald R. Ford"
-msgstr "ભૂતપૂર્વ રાષ્ટ્રપતિ ગેરાલ્ડ આર. ફોર્ડ માટેનો રાષ્ટ્રીય શોક દિવસ"
+msgstr "ભૂતપૂર્વ રાષ્ટ્રપતિ ગેરાલ્ડ આર. ફોર્ડ માટે રાષ્ટ્રીય શોક દિવસ"
 
 #. National Day of Mourning for former President George H. W. Bush.
 msgid "National Day of Mourning for former President George H. W. Bush"
-msgstr "ભૂતપૂર્વ રાષ્ટ્રપતિ જ્યોર્જ એચ. ડબલ્યુ. બુશ માટેનો રાષ્ટ્રીય શોક દિવસ"
+msgstr "ભૂતપૂર્વ રાષ્ટ્રપતિ જ્યોર્જ એચ. ડબ્લ્યુ. બુશ માટે રાષ્ટ્રીય શોક દિવસ"
 
 #. National Day of Mourning for former President Jimmy Carter.
 msgid "National Day of Mourning for former President Jimmy Carter"
-msgstr "ભૂતપૂર્વ રાષ્ટ્રપતિ જીમી કાર્ટર માટેનો રાષ્ટ્રીય શોક દિવસ"
+msgstr "ભૂતપૂર્વ રાષ્ટ્રપતિ જિમી કાર્ટર માટે રાષ્ટ્રીય શોક દિવસ"

@@ -202,7 +202,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>American Samoa</td>
 <td>AS</td>
 <td>Can also be loaded as country US, subdivision AS</td>
-<td><strong>en_US</strong>, th</td>
+<td><strong>en_US</strong>, gu, th</td>
 <td>UNOFFICIAL</td>
 </tr>
 <tr>
@@ -804,7 +804,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Guam</td>
 <td>GU</td>
 <td>Can also be loaded as country US, subdivision GU</td>
-<td><strong>en_US</strong>, th</td>
+<td><strong>en_US</strong>, gu, th</td>
 <td>UNOFFICIAL</td>
 </tr>
 <tr>
@@ -1315,7 +1315,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Northern Mariana Islands (the)</td>
 <td>MP</td>
 <td>Can also be loaded as country US, subdivision MP</td>
-<td><strong>en_US</strong>, th</td>
+<td><strong>en_US</strong>, gu, th</td>
 <td>UNOFFICIAL</td>
 </tr>
 <tr>
@@ -1427,7 +1427,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Puerto Rico</td>
 <td>PR</td>
 <td>Can also be loaded as country US, subdivision PR</td>
-<td><strong>en_US</strong>, th</td>
+<td><strong>en_US</strong>, gu, th</td>
 <td>GOVERNMENT, HALF_DAY, UNOFFICIAL</td>
 </tr>
 <tr>
@@ -1826,7 +1826,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>United States Minor Outlying Islands</td>
 <td>UM</td>
 <td>Can also be loaded as country US, subdivision UM</td>
-<td><strong>en_US</strong>, th</td>
+<td><strong>en_US</strong>, gu, th</td>
 <td>UNOFFICIAL</td>
 </tr>
 <tr>
@@ -1882,7 +1882,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Virgin Islands (U.S.)</td>
 <td>VI</td>
 <td>Can also be loaded as country US, subdivision VI</td>
-<td><strong>en_US</strong>, th</td>
+<td><strong>en_US</strong>, gu, th</td>
 <td>UNOFFICIAL</td>
 </tr>
 <tr>
