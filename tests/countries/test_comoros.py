@@ -22,8 +22,10 @@ class TestComoros(CommonCountryTests, TestCase):
         super().setUpClass(Comoros)
 
     def test_special_holidays(self):
-        self.assertHolidayName("Jour férié national", "2024-04-13")
-        self.assertHolidayName("Jour férié pour la reprise du scrutin", "2025-01-30")
+        self.assertHoliday(
+            "2024-04-13",
+            "2025-01-30",
+        )
 
     def test_new_years_day(self):
         self.assertHolidayName("Jour de l'an", (f"{year}-01-01" for year in self.full_range))

@@ -87,7 +87,3 @@ msgstr "ईद-उल-ज़ुहा"
 #. National Holiday.
 msgid "Jour férié national"
 msgstr "राष्ट्रीय अवकाश"
-
-#. Election Rerun Holiday.
-msgid "Jour férié pour la reprise du scrutin"
-msgstr "पुनर्मतदान के लिए अवकाश"

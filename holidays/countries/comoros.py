@@ -118,12 +118,12 @@ class ComorosStaticHolidays:
     References:
         * [Décret N°24-056PR](https://web.archive.org/web/20250717033820/https://munganyo.km/decrees/225)
         * [Décret N°25-008PR](https://web.archive.org/web/20250715223159/https://munganyo.km/decrees/374)
-        * [2025 election rerun](https://www.idea.int/node/161383)
     """
 
+    # National Holiday.
+    national_holiday = tr("Jour férié national")
+
     special_public_holidays = {
-        # National Holiday.
-        2024: (APR, 13, tr("Jour férié national")),
-        # Election Rerun Holiday.
-        2025: (JAN, 30, tr("Jour férié pour la reprise du scrutin")),
+        2024: (APR, 13, national_holiday),
+        2025: (JAN, 30, national_holiday),
     }
