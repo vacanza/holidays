@@ -121,6 +121,8 @@ class Malaysia(
             * [2025](https://web.archive.org/web/20251216152001/https://www.sabah.gov.my/gazette/docs/003106.pdf)
             * [2025 changes](https://web.archive.org/web/20250330061412/https://www.sabah.gov.my/gazette/docs/003144.pdf)
             * [2026](https://web.archive.org/web/20251010011859/https://www.sabah.gov.my/gazette/docs/003152.pdf)
+        * Selangor:
+            * [Surat Hebahan SUK Bil. 2 Tahun 2026](https://web.archive.org/web/20260308234057/https://www.selangor.gov.my/selangor/resources/PDF/Surat%20Hebahan/Surat_Hebahan_SUK_Bil_02_Tahun_2026_Hari_Kelepasan_Am_Negeri_Selangor_Tahun_2026.pdf)
 
     Section 3 of Holidays Act 1951:
     > If any day specified in the Schedule falls on Sunday then the day following shall be
@@ -996,7 +998,7 @@ class MalaysiaStaticHolidays:
             (MAY, 10, additional_holiday),
             (MAY, 11, additional_holiday),
         ),
-        # Section 9(1) of Holidays Act 1951 (Act 369) — Selangor state proclamation.
+        # Surat Hebahan SUK Bil. 2 Tahun 2026 (IPKSEL.BKPPent.100-1/3/2 Jld. 3 (1)).
         2026: (OCT, 25, silver_jubilee_sultan_of_selangor),
     }
     special_10_public_holidays_observed = {
