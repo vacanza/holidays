@@ -336,6 +336,7 @@ FINANCIAL: RegistryDict = {
     "nasdaq_vilnius": ("NasdaqVilnius", "XLIT"),
     "national_stock_exchange_of_india": ("NationalStockExchangeOfIndia", "XNSE", "NSE"),
     "new_zealand_exchange": ("NewZealandExchange", "XNZE", "NZX"),
+    "nigerian_exchange": ("NigerianExchange", "XNSA", "NGX"),
     "ny_stock_exchange": ("NewYorkStockExchange", "XNYS", "NYSE"),
     "pakistan_stock_exchange": ("PakistanStockExchange", "XKAR", "PSX"),
     "philippine_stock_exchange": ("PhilippineStockExchange", "XPHS"),
