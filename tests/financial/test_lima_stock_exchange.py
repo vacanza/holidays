@@ -69,3 +69,20 @@ class TestLimaStockExchange(CommonFinancialTests, TestCase):
             ("2025-12-09", "Batalla de Ayacucho"),
             ("2025-12-25", "Navidad del Señor"),
         )
+
+    def test_l10n_en_us(self):
+        self.assertLocalizedHolidays(
+            "en_US",
+            ("2025-01-01", "New Year's Day"),
+            ("2025-04-17", "Maundy Thursday"),
+            ("2025-04-18", "Good Friday"),
+            ("2025-05-01", "Labor Day"),
+            ("2025-07-23", "Peruvian Air Force Day"),
+            ("2025-07-28", "Independence Day"),
+            ("2025-07-29", "Great Military Parade Day"),
+            ("2025-08-06", "Battle of Junín Day"),
+            ("2025-10-08", "Battle of Angamos Day"),
+            ("2025-12-08", "Immaculate Conception"),
+            ("2025-12-09", "Battle of Ayacucho Day"),
+            ("2025-12-25", "Christmas Day"),
+        )
