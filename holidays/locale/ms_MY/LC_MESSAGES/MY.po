@@ -247,6 +247,10 @@ msgstr ""
 msgid "Hari Raya Puasa (pergantian hari)"
 msgstr ""
 
+#. Silver Jubilee of the Sultan of Selangor.
+msgid "Sambutan Jubli Perak Pemerintahan Sultan Selangor"
+msgstr ""
+
 #. Day of Installation of the 15th Yang di-Pertuan Agong.
 msgid "Hari Pertabalan Yang di-Pertuan Agong ke-15"
 msgstr ""

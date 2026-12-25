@@ -131,6 +131,34 @@ class TestMalaysia(CommonCountryTests, TestCase):
                 "2007-01-02",
             )
 
+        self.assertSubdiv10Holiday("2026-10-25", "2026-10-26")
+        self.assertNoNonObservedHoliday(
+            self.subdiv_holidays_non_observed["10"],
+            "2026-10-26",
+        )
+        self.assertNonObservedHoliday(self.subdiv_holidays_non_observed["10"], "2026-10-25")
+        self.assertNoHoliday("2026-10-25", "2026-10-26")
+        for subdiv in self.subdiv_holidays:
+            if subdiv != "10":
+                self.assertNoHoliday(
+                    self.subdiv_holidays[subdiv],
+                    "2026-10-25",
+                    "2026-10-26",
+                )
+        for lang, expected_name in (
+            ("ms_MY", "Sambutan Jubli Perak Pemerintahan Sultan Selangor"),
+            ("en_US", "Silver Jubilee of the Sultan of Selangor"),
+            ("th", "พระราชพิธีฉลองสิริราชสมบัติครบ 25 ปี สุลต่านแห่งรัฐสลังงอร์"),
+        ):
+            expected_obs = Malaysia(subdiv="10", years=2026, language=lang)
+            self.assertEqual(expected_obs["2026-10-25"], expected_name)
+            expected_obs_prefix = {
+                "ms_MY": f"Cuti {expected_name}",
+                "en_US": f"{expected_name} (observed)",
+                "th": f"ชดเชย{expected_name}",
+            }[lang]
+            self.assertEqual(expected_obs["2026-10-26"], expected_obs_prefix)
+
         self.assertSubdiv13Holiday("2018-05-17", "2018-05-18")
 
         for subdiv in ("14", "15", "16"):
