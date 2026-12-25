@@ -14,7 +14,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.110\n"
+"Project-Id-Version: Holidays 0.112\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2026-11-20 14:07+0530\n"
 "PO-Revision-Date: 2026-12-23 13:20+0200\n"
@@ -33,7 +33,7 @@ msgstr "Anul Nou"
 
 #. Christmas Day.
 msgid "Christmas Day"
-msgstr "Ziua de Crăciun"
+msgstr "Prima zi de Crăciun"
 
 #. Good Friday.
 msgid "Good Friday"
@@ -41,7 +41,7 @@ msgstr "Vinerea Mare"
 
 #. Easter Monday.
 msgid "Easter Monday"
-msgstr "Lunea Albă"
+msgstr "Lunea Paștelui"
 
 #. Labor Day.
 msgid "Labour Day"

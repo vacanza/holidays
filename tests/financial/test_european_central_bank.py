@@ -196,9 +196,9 @@ class TestEuropeanCentralBank(CommonFinancialTests, TestCase):
             "ro",
             ("2001-01-01", "Anul Nou"),
             ("2001-04-13", "Vinerea Mare"),
-            ("2001-04-16", "Lunea Albă"),
+            ("2001-04-16", "Lunea Paștelui"),
             ("2001-05-01", "Ziua Muncii"),
-            ("2001-12-25", "Ziua de Crăciun"),
+            ("2001-12-25", "Prima zi de Crăciun"),
             ("2001-12-26", "A doua zi de Crăciun"),
             ("2001-12-31", "Zi de închidere suplimentară"),
         )
