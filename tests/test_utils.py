@@ -280,6 +280,11 @@ class TestListSupportedEntities(TestCase):
         )
         self.assertEqual(countries_count, len(supported_countries))
 
+    def test_list_supported_countries_returns_a_copy(self):
+        list_supported_countries()["US"].append("BOGUS")
+
+        self.assertNotIn("BOGUS", list_supported_countries()["US"])
+
     def test_list_supported_financial(self):
         supported_financial = list_supported_financial(include_aliases=False)
 
