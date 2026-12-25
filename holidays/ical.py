@@ -308,7 +308,7 @@ class ICalExporter:
         yield f"DTSTAMP:{self.ical_timestamp}"
         yield f"UID:{self._generate_uid(dt, holiday_name, holiday_length)}"
         yield self._fold_line(f"SUMMARY{language_tag}:{self._escape_text(holiday_name)}")
-        yield f"DTSTART;VALUE=DATE:{dt:%Y%m%d}"
+        yield f"DTSTART;VALUE=DATE:{dt.year:04d}{dt.month:02d}{dt.day:02d}"
         yield f"DURATION:P{holiday_length}D"
         if len(self.holidays.categories) == 1:
             yield self._fold_line(
