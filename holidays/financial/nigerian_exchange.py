@@ -37,7 +37,7 @@ class NigerianExchange(Nigeria):
         existing_dates = set(self.keys())
         super()._populate_common_holidays()
 
-        if self._year == 2022:
+        if self._year == 2022 and date(2022, MAY, 4) not in existing_dates:
             self.pop(date(2022, MAY, 4), False)
 
         for dt in tuple(self.keys()):
