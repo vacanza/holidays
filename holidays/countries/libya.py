@@ -10,8 +10,10 @@
 #  Website: https://github.com/vacanza/holidays
 #  License: MIT (see LICENSE file)
 
+from datetime import date
+
 from holidays.calendars import _CustomIslamicHolidays
-from holidays.calendars.gregorian import JAN, FEB, MAR, JUN, JUL, AUG, SEP, OCT, NOV, DEC
+from holidays.calendars.gregorian import JAN, FEB, MAR, JUN, JUL, AUG, SEP, OCT, NOV, DEC, FRI, SAT
 from holidays.constants import PUBLIC, WORKDAY
 from holidays.groups import InternationalHolidays, IslamicHolidays, StaticHolidays
 from holidays.helpers import tr
@@ -25,6 +27,8 @@ class Libya(HolidayBase, InternationalHolidays, IslamicHolidays, StaticHolidays)
         * [Law No. 4 of 1987](https://web.archive.org/web/20250629084625/https://lawsociety.ly/legislation/قانون-رقم-4-لسنة-1987-م-بشأن-العطلات-الرسمية/)
         * [Law No. 5 of 2012](https://web.archive.org/web/20250629084558/https://lawsociety.ly/legislation/القانون-رقم-5-لسنة-2012-م-بشأن-العطلات-الرسم/)
         * [National Environmental Sanitation Day](https://web.archive.org/web/20250629084547/https://lawsociety.ly/legislation/قرار-رقم-414-لسنة-2021-م-باعتبار-يوم-14-أغسطس-يو/)
+        * [Cabinet Decision No. 356 of 2012](https://web.archive.org/web/20261218112057/https://lawsociety.ly/legislation/قرار-رقم-356-لسنة-2012-م-بتعديل-قراره-رقم-10-لسنة/)
+        * [Cabinet Decision No. 10 of 2012](https://web.archive.org/web/20261218112133/https://security-legislation.ly/latest-laws/decree-no-10-of-2012-on-adopting-certain-provisions-on-official-hours/)
     """
 
     country = "LY"
@@ -34,6 +38,7 @@ class Libya(HolidayBase, InternationalHolidays, IslamicHolidays, StaticHolidays)
     start_year = 1988
     supported_categories = (PUBLIC, WORKDAY)
     supported_languages = ("ar", "en_US", "hi", "ur_PK")
+    weekend = {FRI, SAT}
 
     def __init__(self, *args, islamic_show_estimated: bool = True, **kwargs):
         """
@@ -48,6 +53,11 @@ class Libya(HolidayBase, InternationalHolidays, IslamicHolidays, StaticHolidays)
         )
         StaticHolidays.__init__(self, cls=LibyaStaticHolidays)
         super().__init__(*args, **kwargs)
+
+    def _get_weekend(self, dt: date) -> set[int]:
+        # Friday and Saturday became the weekly rest days when the 2012 amendment
+        # of the official working hours was issued; before that, Friday only.
+        return {FRI, SAT} if dt >= date(2012, AUG, 3) else {FRI}
 
     def _populate_public_holidays(self):
         if self._year <= 2011:
