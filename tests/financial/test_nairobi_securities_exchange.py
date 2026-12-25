@@ -41,6 +41,11 @@ class TestNairobiSecuritiesExchange(CommonFinancialTests, TestCase):
         _ = "2025-01-01" in cal
         self.assertIn("2024-06-01", cal)
 
+        cal_pre = NairobiSecuritiesExchange(expand=False)
+        cal_pre["2025-06-01"] = "Custom weekend closure"
+        _ = "2025-01-01" in cal_pre
+        self.assertIn("2025-06-01", cal_pre)
+
     def test_2025(self):
         self.assertHolidaysInYear(
             2025,
@@ -50,10 +55,32 @@ class TestNairobiSecuritiesExchange(CommonFinancialTests, TestCase):
             ("2025-04-21", "Easter Monday"),
             ("2025-05-01", "Labour Day"),
             ("2025-06-02", "Madaraka Day (observed)"),
+            ("2025-06-06", "Idd-ul-Azha"),
             ("2025-10-10", "Mazingira Day"),
             ("2025-10-17", "State Funeral for Former Prime Minister Raila Odinga"),
             ("2025-10-20", "Mashujaa Day"),
             ("2025-12-12", "Jamhuri Day"),
             ("2025-12-25", "Christmas Day"),
             ("2025-12-26", "Boxing Day"),
+        )
+
+    def test_2026_idd_ul_azha(self):
+        self.assertHolidayName("Idd-ul-Azha", "2026-05-27")
+
+    def test_l10n_sw(self):
+        self.assertLocalizedHolidays(
+            "sw",
+            ("2025-01-01", "Siku ya Mwaka Mpya"),
+            ("2025-03-31", "Sikukuu ya Idd-ul-Fitr"),
+            ("2025-04-18", "Ijumaa Kuu"),
+            ("2025-04-21", "Jumatatu ya Pasaka"),
+            ("2025-05-01", "Siku ya Kazi"),
+            ("2025-06-02", "Siku ya Madaraka (imezingatiwa)"),
+            ("2025-06-06", "Sikukuu ya Idd-ul-Azha"),
+            ("2025-10-10", "Siku ya Mazingira"),
+            ("2025-10-17", "Mazishi ya Kiserikali ya Aliyekuwa Waziri Mkuu Raila Odinga"),
+            ("2025-10-20", "Siku ya Mashujaa"),
+            ("2025-12-12", "Siku ya Jamhuri"),
+            ("2025-12-25", "Siku ya Krismasi"),
+            ("2025-12-26", "Siku ya Ndondi"),
         )

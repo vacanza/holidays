@@ -33,11 +33,17 @@ class NairobiSecuritiesExchange(Kenya):
     start_year = 2020
 
     def _populate_common_holidays(self):
+        existing_dates = set(self.keys())
         super()._populate_common_holidays()
 
         for dt in tuple(self.keys()):
-            if dt.year == self._year and self._is_weekend(dt):
+            if dt not in existing_dates and dt.year == self._year and self._is_weekend(dt):
                 self.pop(dt)
+
+    def _populate_public_holidays(self):
+        super()._populate_public_holidays()
+
+        self._populate_islamic_holidays()
 
 
 class XNAI(NairobiSecuritiesExchange):
