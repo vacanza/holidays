@@ -14,11 +14,11 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.110\n"
+"Project-Id-Version: Holidays 0.112\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2026-11-20 17:32+0000\n"
-"PO-Revision-Date: 2026-11-22 19:11+0000\n"
-"Last-Translator: Shikha Bhadoria <shikhabhadoria9@gmail.com>\n"
+"PO-Revision-Date: 2026-12-23 22:12+0100\n"
+"Last-Translator: Huntsman1756 <255550422+Huntsman1756@users.noreply.github.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: ca\n"
 "MIME-Version: 1.0\n"
@@ -30,6 +30,10 @@ msgstr ""
 #. New Year's Day.
 msgid "Año Nuevo"
 msgstr "Cap d'Any"
+
+#. Epiphany.
+msgid "Epifanía del Señor"
+msgstr "Reis"
 
 #. Good Friday.
 msgid "Viernes Santo"
@@ -43,6 +47,34 @@ msgstr "Dilluns de Pasqua"
 msgid "Día del Trabajo"
 msgstr "Dia del Treball"
 
+#. Assumption Day.
+msgid "Asunción de la Virgen"
+msgstr "Assumpció de la Verge"
+
+#. National Day.
+msgid "Fiesta Nacional de España"
+msgstr "Festa Nacional d'Espanya"
+
+#. All Saints' Day.
+msgid "Todos los Santos"
+msgstr "Tots Sants"
+
+#. Constitution Day.
+msgid "Día de la Constitución Española"
+msgstr "Dia de la Constitució Espanyola"
+
+#. Immaculate Conception.
+msgid "Inmaculada Concepción"
+msgstr "Immaculada Concepció"
+
+#. Christmas Eve.
+msgid "Nochebuena"
+msgstr "Vigília de Nadal"
+
+#. New Year's Eve.
+msgid "Nochevieja"
+msgstr "Vigília de Cap d'Any"
+
 #. Christmas Day.
 msgid "Navidad"
 msgstr "Nadal"
@@ -55,11 +87,3 @@ msgstr "Sant Esteve"
 #, c-format
 msgid "%s (los mercados cierran a las 14:00 CET)"
 msgstr "%s (els mercats tanquen a les 14:00 CET)"
-
-#. Christmas Eve.
-msgid "Nochebuena"
-msgstr "Vigília de Nadal"
-
-#. New Year's Eve.
-msgid "Nochevieja"
-msgstr "Vigília de Cap d'Any"

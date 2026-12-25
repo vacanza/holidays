@@ -13,13 +13,29 @@
 from holidays.constants import HALF_DAY, PUBLIC
 from holidays.groups import ChristianHolidays, InternationalHolidays
 from holidays.helpers import tr
-from holidays.observed_holiday_base import ObservedHolidayBase, SAT_SUN_TO_NONE
+from holidays.observed_holiday_base import (
+    ObservedHolidayBase,
+    SAT_SUN_TO_NONE,
+    SUN_TO_NEXT_MON,
+)
 
 
 class BolsasYMercadosEspanoles(ObservedHolidayBase, ChristianHolidays, InternationalHolidays):
     """Bolsas y Mercados Españoles (BME) holidays.
 
     References:
+        [2000](https://web.archive.org/web/20040618185722/http://www.bolsamadrid.es/esp/bolsamadrid/calendario/anyo.asp?anyo=2000)
+        [2001](https://web.archive.org/web/20011114223014/http://www.bolsamadrid.es/esp/bolsamadrid/calendario/anyo.asp?anyo=2001)
+        [2002](https://web.archive.org/web/20020220043140/http://www.bolsamadrid.es/esp/bolsamadrid/calendario/anyo.asp?anyo=2002)
+        [2003](https://web.archive.org/web/20030103134645/http://www.bolsamadrid.es/esp/bolsamadrid/calendario/anyo.asp)
+        [2004](https://web.archive.org/web/20041207110853/http://www.bolsamadrid.es/esp/bolsamadrid/calendario/anyo.asp?anyo=2004)
+        [2005](https://web.archive.org/web/20050924040818/http://www.bolsamadrid.es/esp/bolsamadrid/calendario/anyo.asp?anyo=2005)
+        [2006](https://web.archive.org/web/20060829212853/http://www.bolsamadrid.es/esp/bolsamadrid/calendario/anyo.asp?anyo=2006)
+        [2007](https://web.archive.org/web/20070117164434/http://www.bolsamadrid.es/esp/bolsamadrid/calendario/anyo.asp?anyo=2007)
+        [2008](https://web.archive.org/web/20080110192922/http://www.bolsamadrid.es/esp/bolsamadrid/calendario/anyo.asp?anyo=2008)
+        [2009](https://web.archive.org/web/20090220062314/http://www.bolsamadrid.es/esp/bolsamadrid/calendario/anyo.asp?anyo=2009)
+        [2010](https://web.archive.org/web/20100614215309/http://www.bolsamadrid.es/esp/bolsamadrid/calendario/anyo.asp?anyo=2010)
+        [2011](https://web.archive.org/web/20101225231710/http://www.bolsamadrid.es/esp/bolsamadrid/calendario/anyo.asp?anyo=2011)
         [2012](https://web.archive.org/web/20121114140924/http://www.bolsamadrid.es/ing/aspx/Inversores/Agenda/Calendario.aspx)
         [2013](https://web.archive.org/web/20131220023431/http://www.bolsamadrid.es/ing/aspx/Inversores/Agenda/Calendario.aspx)
         [2014](https://web.archive.org/web/20141224194955/http://www.bolsamadrid.es/ing/aspx/Inversores/Agenda/Calendario.aspx)
@@ -49,9 +65,17 @@ class BolsasYMercadosEspanoles(ObservedHolidayBase, ChristianHolidays, Internati
         kwargs.setdefault("observed_rule", SAT_SUN_TO_NONE)
         super().__init__(*args, **kwargs)
 
+    def _is_year_end_closed(self) -> bool:
+        """Return `True` if markets are closed on December 24 and 31, not just closing early."""
+        return self._year <= 2010 or self._year == 2021
+
     def _populate_public_holidays(self) -> None:
         # New Year's Day.
         self._move_holiday(self._add_new_years_day(tr("Año Nuevo")))
+
+        if self._year <= 2006:
+            # Epiphany.
+            self._move_holiday(self._add_epiphany_day(tr("Epifanía del Señor")))
 
         # Good Friday.
         self._add_good_friday(tr("Viernes Santo"))
@@ -62,6 +86,36 @@ class BolsasYMercadosEspanoles(ObservedHolidayBase, ChristianHolidays, Internati
         # Labor Day.
         self._move_holiday(self._add_labor_day(tr("Día del Trabajo")))
 
+        if 2001 <= self._year <= 2004:
+            self._move_holiday(
+                # Assumption Day.
+                self._add_assumption_of_mary_day(tr("Asunción de la Virgen")),
+                rule=SUN_TO_NEXT_MON,
+            )
+
+        if self._year <= 2004:
+            # National Day.
+            self._move_holiday(self._add_columbus_day(tr("Fiesta Nacional de España")))
+
+            if self._year != 2001:
+                # All Saints' Day.
+                self._move_holiday(self._add_all_saints_day(tr("Todos los Santos")))
+
+            # Constitution Day.
+            self._move_holiday(self._add_holiday_dec_6(tr("Día de la Constitución Española")))
+
+            self._move_holiday(
+                # Immaculate Conception.
+                self._add_immaculate_conception_day(tr("Inmaculada Concepción"))
+            )
+
+        if self._is_year_end_closed():
+            # Christmas Eve.
+            self._move_holiday(self._add_christmas_eve(tr("Nochebuena")))
+
+            # New Year's Eve.
+            self._move_holiday(self._add_new_years_eve(tr("Nochevieja")))
+
         # Christmas Day.
         self._move_holiday(self._add_christmas_day(tr("Navidad")))
 
@@ -69,6 +123,9 @@ class BolsasYMercadosEspanoles(ObservedHolidayBase, ChristianHolidays, Internati
         self._move_holiday(self._add_christmas_day_two(tr("San Esteban")))
 
     def _populate_half_day_holidays(self) -> None:
+        if self._is_year_end_closed():
+            return None
+
         # %s (markets close at 14:00 CET).
         pause_label = tr("%s (los mercados cierran a las 14:00 CET)")
 

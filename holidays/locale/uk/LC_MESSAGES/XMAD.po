@@ -14,11 +14,11 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.110\n"
+"Project-Id-Version: Holidays 0.112\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2026-11-20 17:32+0000\n"
-"PO-Revision-Date: 2026-11-22 19:11+0000\n"
-"Last-Translator: Shikha Bhadoria <shikhabhadoria9@gmail.com>\n"
+"PO-Revision-Date: 2026-12-23 22:12+0100\n"
+"Last-Translator: Huntsman1756 <255550422+Huntsman1756@users.noreply.github.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: uk\n"
 "MIME-Version: 1.0\n"
@@ -30,6 +30,10 @@ msgstr ""
 #. New Year's Day.
 msgid "Año Nuevo"
 msgstr "Новий рік"
+
+#. Epiphany.
+msgid "Epifanía del Señor"
+msgstr "Богоявлення"
 
 #. Good Friday.
 msgid "Viernes Santo"
@@ -43,6 +47,34 @@ msgstr "Великодній понеділок"
 msgid "Día del Trabajo"
 msgstr "День праці"
 
+#. Assumption Day.
+msgid "Asunción de la Virgen"
+msgstr "Внебовзяття Пресвятої Діви Марії"
+
+#. National Day.
+msgid "Fiesta Nacional de España"
+msgstr "Національний день Іспанії"
+
+#. All Saints' Day.
+msgid "Todos los Santos"
+msgstr "День усіх святих"
+
+#. Constitution Day.
+msgid "Día de la Constitución Española"
+msgstr "День Конституції Іспанії"
+
+#. Immaculate Conception.
+msgid "Inmaculada Concepción"
+msgstr "Непорочне зачаття Діви Марії"
+
+#. Christmas Eve.
+msgid "Nochebuena"
+msgstr "Святий вечір"
+
+#. New Year's Eve.
+msgid "Nochevieja"
+msgstr "Переддень Нового року"
+
 #. Christmas Day.
 msgid "Navidad"
 msgstr "Різдво Христове"
@@ -55,11 +87,3 @@ msgstr "День Святого Стефана"
 #, c-format
 msgid "%s (los mercados cierran a las 14:00 CET)"
 msgstr "%s (закриття ринків о 14:00 CET)"
-
-#. Christmas Eve.
-msgid "Nochebuena"
-msgstr "Святий вечір"
-
-#. New Year's Eve.
-msgid "Nochevieja"
-msgstr "Переддень Нового року"
