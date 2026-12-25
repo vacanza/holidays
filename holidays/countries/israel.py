@@ -10,9 +10,25 @@
 #  Website: https://github.com/vacanza/holidays
 #  License: MIT (see LICENSE file)
 
-from holidays.calendars.gregorian import _timedelta, FRI, SAT
+from holidays.calendars.gregorian import (
+    _timedelta,
+    FRI,
+    SAT,
+    JAN,
+    FEB,
+    MAR,
+    APR,
+    MAY,
+    JUN,
+    JUL,
+    AUG,
+    SEP,
+    OCT,
+    NOV,
+    DEC,
+)
 from holidays.constants import OPTIONAL, PUBLIC, SCHOOL
-from holidays.groups import HebrewCalendarHolidays
+from holidays.groups import HebrewCalendarHolidays, StaticHolidays
 from holidays.helpers import tr
 from holidays.observed_holiday_base import (
     ObservedHolidayBase,
@@ -26,7 +42,7 @@ from holidays.observed_holiday_base import (
 )
 
 
-class Israel(ObservedHolidayBase, HebrewCalendarHolidays):
+class Israel(ObservedHolidayBase, HebrewCalendarHolidays, StaticHolidays):
     """Israel holidays.
 
     References:
@@ -47,6 +63,7 @@ class Israel(ObservedHolidayBase, HebrewCalendarHolidays):
 
     def __init__(self, *args, **kwargs):
         HebrewCalendarHolidays.__init__(self)
+        StaticHolidays.__init__(self, IsraelStaticHolidays)
         kwargs.setdefault("observed_rule", FRI_TO_PREV_THU + SAT_TO_PREV_THU)
         super().__init__(*args, **kwargs)
 
@@ -151,3 +168,56 @@ class IL(Israel):
 
 class ISR(Israel):
     pass
+
+
+class IsraelStaticHolidays:
+    """Israel special holidays.
+
+    Election day is a day of rest by law. General elections since 1951 and the 2001 election
+    for Prime Minister are listed.
+
+    References:
+        * [Second Knesset Elections Law, 1951, section 7](https://web.archive.org/web/20261223143935/https://fs.knesset.gov.il/1/law/1_lsr_208018.pdf)
+        * [Knesset Elections Law, 1955, section 8](https://web.archive.org/web/20261223143940/https://fs.knesset.gov.il/2/law/2_lsr_311000.pdf)
+        * [Basic Law: The Knesset, 1958, section 10](https://web.archive.org/web/20261221070524/https://main.knesset.gov.il/EN/activity/Documents/BasicLawsPDF/BasicLawTheKnesset.pdf)
+        * [2001 Prime Minister election](https://web.archive.org/web/20261223144617/https://jewishvirtuallibrary.org/the-2001-elections)
+        * [Election dates, 1949-2022](https://www.gov.il/en/pages/election-committee-history)
+        * [2026 election](https://web.archive.org/web/20261223144631/https://fs.knesset.gov.il/globaldocs/MMM/5f2a04f4-df63-f111-a13e-005056aa7c52/2_5f2a04f4-df63-f111-a13e-005056aa7c52_11_21813.pdf)
+
+    The Central Elections Committee list has two typos in its Gregorian dates. The Hebrew dates
+    next to them, 11 Shevat 5773 and 4 Nisan 5779, are January 22, 2013 and April 9, 2019.
+    """
+
+    # Election Day.
+    election_day = tr("יום הבחירות")
+
+    special_public_holidays = {
+        1951: (JUL, 30, election_day),
+        1955: (JUL, 26, election_day),
+        1959: (NOV, 3, election_day),
+        1961: (AUG, 15, election_day),
+        1965: (NOV, 2, election_day),
+        1969: (OCT, 28, election_day),
+        1973: (DEC, 31, election_day),
+        1977: (MAY, 17, election_day),
+        1981: (JUN, 30, election_day),
+        1984: (JUL, 23, election_day),
+        1988: (NOV, 1, election_day),
+        1992: (JUN, 23, election_day),
+        1996: (MAY, 29, election_day),
+        1999: (MAY, 17, election_day),
+        2001: (FEB, 6, election_day),
+        2003: (JAN, 28, election_day),
+        2006: (MAR, 28, election_day),
+        2009: (FEB, 10, election_day),
+        2013: (JAN, 22, election_day),
+        2015: (MAR, 17, election_day),
+        2019: (
+            (APR, 9, election_day),
+            (SEP, 17, election_day),
+        ),
+        2020: (MAR, 2, election_day),
+        2021: (MAR, 23, election_day),
+        2022: (NOV, 1, election_day),
+        2026: (OCT, 27, election_day),
+    }
