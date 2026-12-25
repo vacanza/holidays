@@ -25,6 +25,7 @@ class CasablancaStockExchange(Morocco, StaticHolidays):
 
     References:
         * <https://www.casablanca-bourse.com/>
+        * [2026 Market Holidays Notice (AV-2026-042)](https://www.casablanca-bourse.com/sites/default/files/avis/2026-06/av-2026-042_fr.pdf)
         * [Religious & National Holidays (French)](https://web.archive.org/web/20261203125509/https://maroc.ma/fr/le-maroc/fetes-nationales-et-religieuses)
     """
 
