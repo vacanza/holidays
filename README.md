@@ -2221,6 +2221,13 @@ code when available. The following financial markets are available:
 <td>HALF_DAY</td>
 </tr>
 <tr>
+<td>Nigerian Exchange</td>
+<td>XNSA</td>
+<td>Nigerian Exchange (NGX) holidays</td>
+<td><strong>en_NG</strong>, en_US, kn</td>
+<td></td>
+</tr>
+<tr>
 <td>Pakistan Stock Exchange</td>
 <td>XKAR</td>
 <td>Pakistan Stock Exchange (PSX) market holidays</td>

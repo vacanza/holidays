@@ -90,6 +90,7 @@ if TYPE_CHECKING:  # Static analysis only. Runtime names are loaded lazily below
         NSE,
     )
     from holidays.financial.new_zealand_exchange import NewZealandExchange, XNZE, NZX
+    from holidays.financial.nigerian_exchange import NigerianExchange, XNSA, NGX
     from holidays.financial.ny_stock_exchange import NewYorkStockExchange, XNYS, NYSE
     from holidays.financial.pakistan_stock_exchange import PakistanStockExchange, XKAR, PSX
     from holidays.financial.philippine_stock_exchange import PhilippineStockExchange, XPHS
