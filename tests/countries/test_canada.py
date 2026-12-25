@@ -1006,7 +1006,7 @@ class TestCanada(CommonCountryTests, TestCase):
             ("2022-04-15", "Vendredi saint"),
             ("2022-04-18", "Lundi de Pâques"),
             ("2022-04-25", "Fête de la Saint-Georges"),
-            ("2022-05-23", "Fête de la Reine; Journée nationale des patriotes"),
+            ("2022-05-23", "Fête de Victoria; Journée nationale des patriotes"),
             ("2022-06-21", "Journée nationale des Autochtones"),
             ("2022-06-24", "Fête nationale du Québec"),
             ("2022-06-27", "Jour de la Découverte"),
@@ -1015,8 +1015,8 @@ class TestCanada(CommonCountryTests, TestCase):
             ("2022-07-11", "Journée des Orangistes"),
             (
                 "2022-08-01",
-                "Congé civique; Fête du Patrimoine; Jour de la Colombie Britannique; "
-                "Jour de la Fondation; Jour du Nouveau Brunswick; Jour du Saskatchewan; "
+                "Congé civique; Fête du Patrimoine; Jour de la Colombie-Britannique; "
+                "Jour de la Fondation; Jour de la Saskatchewan; Jour du Nouveau-Brunswick; "
                 "Journée Terry Fox",
             ),
             ("2022-08-15", "Jour de la Découverte"),

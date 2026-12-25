@@ -63,7 +63,7 @@ class Djibouti(HolidayBase, ChristianHolidays, InternationalHolidays, IslamicHol
         self._add_eid_al_fitr_day(tr("Eid al-Fitr"))
 
         # Eid al-Fitr Holiday.
-        self._add_eid_al_fitr_day_two(tr("Eid al-Fitr deuxième jour"))
+        self._add_eid_al_fitr_day_two(tr("Deuxième jour de l'Aïd el-Fitr"))
 
         # Day of Arafah.
         self._add_arafah_day(tr("Arafat"))
@@ -72,7 +72,7 @@ class Djibouti(HolidayBase, ChristianHolidays, InternationalHolidays, IslamicHol
         self._add_eid_al_adha_day(tr("Eid al-Adha"))
 
         # Eid al-Adha Holiday.
-        self._add_eid_al_adha_day_two(tr("Eid al-Adha deuxième jour"))
+        self._add_eid_al_adha_day_two(tr("Deuxième jour de l'Aïd el-Adha"))
 
         # Islamic New Year.
         self._add_islamic_new_year_day(tr("Nouvel an musulman"))
