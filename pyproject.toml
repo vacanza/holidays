@@ -167,6 +167,7 @@ lint.allowed-confusables = [
   "Т",  # Cyrillic Capital Letter Te (U+0422)
   "у",  # Cyrillic Small Letter U (U+0443)
   "У",  # Cyrillic Capital Letter U (U+0423)
+  "ү",  # Cyrillic Small Letter Straight U (U+04AF)
   "В",  # Cyrillic Capital Letter Ve (U+0412)
   "З",  # Cyrillic Capital Letter Ze (U+0417)
   "ا",  # Arabic Letter Alef (U+0627)
