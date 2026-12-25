@@ -53,15 +53,15 @@ msgstr "చైనీస్ నూతన సంవత్సరం"
 
 #. Eid al-Fitr.
 msgid "Hari Raya Puasa"
-msgstr "హరి రాయ పువాసా"
+msgstr "ఈద్-ఉల్-ఫితర్"
 
 #. Second Day of Eid al-Fitr.
 msgid "Second Day of Hari Raya Puasa"
-msgstr "హరి రాయ పువాసా రెండవ రోజు"
+msgstr "ఈద్-ఉల్-ఫితర్ రెండవ రోజు"
 
 #. Eid al-Adha.
 msgid "Hari Raya Haji"
-msgstr "హరి రాయ హాజీ"
+msgstr "ఈద్-ఉల్-జుహా (బక్రీద్)"
 
 #. Good Friday.
 msgid "Good Friday"
