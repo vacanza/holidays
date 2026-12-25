@@ -42,6 +42,7 @@ if TYPE_CHECKING:  # Static analysis only. Runtime names are loaded lazily below
     from holidays.financial.bursa_malaysia import BursaMalaysia, XKLS, MYX
     from holidays.financial.chicago_mercantile_exchange import ChicagoMercantileExchange, XCME, CME
     from holidays.financial.dubai_financial_market import DubaiFinancialMarket, XDFM, DFM
+    from holidays.financial.egyptian_exchange import EgyptianExchange, XCAI, EGX
     from holidays.financial.euronext import (
         Euronext,
         ENX,
