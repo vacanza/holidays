@@ -901,7 +901,8 @@ class HolidayBase(dict[date, str]):
             for data in _normalize_tuple(getattr(self, mapping_name, {}).get(self._year, ())):
                 match data:
                     # Special holidays with a composite label (fmt, inner).
-                    case (month, day, tuple((fmt, inner))):
+                    case (month, day, tuple() as label):
+                        fmt, inner = label
                         self._add_holiday(self.tr(fmt) % self.tr(inner), month, day)
                     # Special holidays.
                     case (month, day, name):

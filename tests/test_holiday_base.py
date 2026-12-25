@@ -1585,6 +1585,32 @@ class TestSpecialHolidays(TestCase):
         self.assertIn("3333-02-02", self.hb)
         self.assertSetEqual(self.hb.years, {1111, 2222, 3333})
 
+    def test_composite_label(self):
+        class CompositeLabelHolidays:
+            special_public_holidays = {
+                2024: (JAN, 2, ("%s (special)", "New Year's Day")),
+            }
+
+        class CountryStub(HolidayBase, StaticHolidays):
+            country = "HB"
+
+            def __init__(self, cls, *args, **kwargs):
+                StaticHolidays.__init__(self, cls)
+                super().__init__(*args, **kwargs)
+
+        self.assertEqual(
+            CountryStub(CompositeLabelHolidays, years=2024).get("2024-01-02"),
+            "New Year's Day (special)",
+        )
+
+        # A composite label must be a `(fmt, inner)` pair.
+        for label in (("%s (special)",), ("%s (special)", "New Year's Day", "Extra")):
+            with self.subTest(label=label):
+                CompositeLabelHolidays.special_public_holidays = {2024: (JAN, 2, label)}
+                self.assertRaises(
+                    ValueError, lambda: CountryStub(CompositeLabelHolidays, years=2024)
+                )
+
 
 class TestSpecialHolidaysMultiple(TestCase):
     def test_special_holidays(self):
