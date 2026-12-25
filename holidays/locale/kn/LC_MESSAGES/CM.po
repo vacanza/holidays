@@ -64,7 +64,7 @@ msgstr "ರಾಷ್ಟ್ರೀಯ ದಿನ"
 
 #. Ascension Day.
 msgid "Ascension"
-msgstr "ಸ್ವರ್ಗಾರೋಹಣ ದಿನ"
+msgstr "ಆರೋಹಣ ದಿನ"
 
 #. Assumption Day.
 msgid "Assomption"
