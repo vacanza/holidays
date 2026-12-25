@@ -64,7 +64,7 @@ class Ghana(
     estimated_label = tr("%s (estimated)")
     # Public Holidays Act, 2001.
     start_year = 2002
-    supported_languages = ("en_GH", "en_US", "ur_PK")
+    supported_languages = ("en_GH", "en_US", "kn", "ur_PK")
 
     def __init__(self, *args, islamic_show_estimated: bool = True, **kwargs):
         """
