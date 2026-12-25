@@ -78,6 +78,7 @@ class Singapore(
         "ml",
         "mr",
         "ms",
+        "ta",
         "te",
         "th",
         "vi",

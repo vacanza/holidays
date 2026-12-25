@@ -701,3 +701,27 @@ class TestJapan(CommonCountryTests, TestCase):
             ("2022-11-23", "วันขอบคุณแรงงาน"),
             ("2022-12-31", "วันหยุดธนาคาร"),
         )
+
+    def test_l10n_vi(self):
+        self.assertLocalizedHolidays(
+            "vi",
+            ("2022-01-01", "Ngày nghỉ ngân hàng; Tết Dương lịch"),
+            ("2022-01-02", "Ngày nghỉ ngân hàng"),
+            ("2022-01-03", "Ngày nghỉ ngân hàng"),
+            ("2022-01-10", "Ngày Thành nhân"),
+            ("2022-02-11", "Ngày Kỷ niệm thành lập đất nước"),
+            ("2022-02-23", "Sinh nhật Nhật hoàng"),
+            ("2022-03-21", "Ngày Xuân phân"),
+            ("2022-04-29", "Ngày Showa"),
+            ("2022-05-03", "Ngày Hiến pháp"),
+            ("2022-05-04", "Ngày Xanh"),
+            ("2022-05-05", "Ngày Thiếu nhi"),
+            ("2022-07-18", "Ngày của Biển"),
+            ("2022-08-11", "Ngày của Núi"),
+            ("2022-09-19", "Ngày Kính lão"),
+            ("2022-09-23", "Ngày Thu phân"),
+            ("2022-10-10", "Ngày Thể thao"),
+            ("2022-11-03", "Ngày Văn hóa"),
+            ("2022-11-23", "Ngày Cảm tạ Lao động"),
+            ("2022-12-31", "Ngày nghỉ ngân hàng"),
+        )

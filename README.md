@@ -461,7 +461,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Canada</td>
 <td>CA</td>
 <td>Provinces and territories: AB (Alberta), BC (British Columbia, Colombie-Britannique), MB (Manitoba), NB (New Brunswick, Nouveau-Brunswick), NL (Newfoundland and Labrador, Terre-Neuve-et-Labrador), NS (Nova Scotia, Nouvelle-Écosse), NT (Northwest Territories, Territoires du Nord-Ouest), NU (Nunavut), ON (Ontario), PE (Prince Edward Island, Île-du-Prince-Édouard), QC (Quebec, Québec), SK (Saskatchewan), YT (Yukon)</td>
-<td>ar, <strong>en_CA</strong>, en_US, fr, th</td>
+<td>ar, <strong>en_CA</strong>, en_US, fr, hi, th</td>
 <td>GOVERNMENT, OPTIONAL</td>
 </tr>
 <tr>
@@ -958,7 +958,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Japan</td>
 <td>JP</td>
 <td></td>
-<td>en_US, <strong>ja</strong>, ko, mr, th</td>
+<td>en_US, <strong>ja</strong>, ko, mr, th, vi</td>
 <td>BANK</td>
 </tr>
 <tr>
@@ -1252,7 +1252,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Nepal</td>
 <td>NP</td>
 <td></td>
-<td>en_US, gu, hi, kn, mr, <strong>ne</strong></td>
+<td>bn, en_US, gu, hi, kn, mr, <strong>ne</strong></td>
 <td>WORKDAY</td>
 </tr>
 <tr>
@@ -1273,7 +1273,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>New Zealand</td>
 <td>NZ</td>
 <td>Regions and Special Island Authorities: AUK (Auckland, Tāmaki-Makaurau, AU), BOP (Bay of Plenty, Toi Moana, BP), CAN (Canterbury, Waitaha, CA), CIT (Chatham Islands Territory, Chatham Islands, Wharekauri, CI), GIS (Gisborne, Te Tairāwhiti, GI), HKB (Hawke's Bay, Te Matau-a-Māui, HB), MBH (Marlborough, MA), MWT (Manawatū Whanganui, Manawatū-Whanganui, MW), NSN (Nelson, Whakatū, NE), NTL (Northland, Te Taitokerau, NO), OTA (Otago, Ō Tākou, OT), STL (Southland, Te Taiao Tonga, SO), TAS (Tasman, Te tai o Aorere, TS), TKI (Taranaki, TK), WGN (Greater Wellington, Te Pane Matua Taiao, Wellington, Te Whanganui-a-Tara, WG), WKO (Waikato, WK), WTC (West Coast, Te Tai o Poutini, WC); subregions: South Canterbury</td>
-<td><strong>en_NZ</strong>, en_US, ur_PK</td>
+<td><strong>en_NZ</strong>, en_US, hi, ur_PK</td>
 <td></td>
 </tr>
 <tr>
@@ -1574,7 +1574,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Singapore</td>
 <td>SG</td>
 <td></td>
-<td><strong>en_SG</strong>, en_US, hi, kn, ml, mr, ms, te, th, vi, zh_CN</td>
+<td><strong>en_SG</strong>, en_US, hi, kn, ml, mr, ms, ta, te, th, vi, zh_CN</td>
 <td></td>
 </tr>
 <tr>
@@ -1903,7 +1903,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Yemen</td>
 <td>YE</td>
 <td></td>
-<td><strong>ar</strong>, bn, en_US, hi, kn, ur_PK</td>
+<td><strong>ar</strong>, bn, en_US, hi, kn, ml, ur_PK</td>
 <td>SCHOOL, WORKDAY</td>
 </tr>
 <tr>
@@ -1993,7 +1993,7 @@ code when available. The following financial markets are available:
 <td>Bombay Stock Exchange</td>
 <td>XBOM</td>
 <td>Bombay Stock Exchange (BSE) market holidays</td>
-<td>bn, <strong>en_IN</strong>, en_US, gu, hi, kn, ml, mr, or, pa, ta, te</td>
+<td>bn, <strong>en_IN</strong>, en_US, gu, hi, kn, ml, mr, or, pa, ta, te, ur_PK</td>
 <td></td>
 </tr>
 <tr>
@@ -2049,21 +2049,21 @@ code when available. The following financial markets are available:
 <td>European Central Bank</td>
 <td>XECB</td>
 <td>Trans-European Automated Real-time Gross Settlement (TARGET2)</td>
-<td>de, <strong>en_GB</strong>, en_US, es, fr, it, nl, pt_PT, uk, zh_CN</td>
+<td>de, <strong>en_GB</strong>, en_US, es, fr, it, nl, pl, pt_PT, uk, zh_CN</td>
 <td></td>
 </tr>
 <tr>
 <td>Federal Reserve</td>
 <td>XFED</td>
 <td>Federal Reserve Banks holidays</td>
-<td><strong>en_US</strong>, es_US, hi, th, uk</td>
+<td><strong>en_US</strong>, es_US, hi, th, uk, ur_PK</td>
 <td></td>
 </tr>
 <tr>
 <td>Germany Stock Exchange</td>
 <td>XETR</td>
 <td>Deutsche Börse Cash Market (Frankfurt Stock Exchange and Xetra) holidays</td>
-<td><strong>de</strong>, en_US, hi, kn, th, uk</td>
+<td><strong>de</strong>, en_US, hi, kn, th, uk, ur_PK</td>
 <td></td>
 </tr>
 <tr>
@@ -2098,7 +2098,7 @@ code when available. The following financial markets are available:
 <td>Japan Exchange</td>
 <td>XJPX</td>
 <td>Japan Exchange Group (JPX) market holidays</td>
-<td>en_US, <strong>ja</strong>, ko, mr, th</td>
+<td>en_US, <strong>ja</strong>, ko, mr, th, vi</td>
 <td>HALF_DAY</td>
 </tr>
 <tr>
@@ -2133,14 +2133,14 @@ code when available. The following financial markets are available:
 <td>Luxembourg Stock Exchange</td>
 <td>XLUX</td>
 <td>Luxembourg Stock Exchange (LuxSE) market holidays</td>
-<td>de, en_US, fr, <strong>lb</strong>, uk</td>
+<td>de, en_US, fr, <strong>lb</strong>, uk, ur_PK</td>
 <td>HALF_DAY</td>
 </tr>
 <tr>
 <td>Multi Commodity Exchange of India</td>
 <td>XIMC</td>
 <td>Multi Commodity Exchange of India (MCX) market holidays</td>
-<td><strong>en_IN</strong>, en_US, hi</td>
+<td><strong>en_IN</strong>, en_US, hi, mr</td>
 <td>HALF_DAY</td>
 </tr>
 <tr>
@@ -2203,7 +2203,7 @@ code when available. The following financial markets are available:
 <td>National Stock Exchange of India</td>
 <td>XNSE</td>
 <td>National Stock Exchange of India market holidays</td>
-<td>bn, <strong>en_IN</strong>, en_US, gu, hi, kn, ml, mr, or, pa, ta, te</td>
+<td>bn, <strong>en_IN</strong>, en_US, gu, hi, kn, ml, mr, or, pa, ta, te, ur_PK</td>
 <td></td>
 </tr>
 <tr>
@@ -2217,7 +2217,7 @@ code when available. The following financial markets are available:
 <td>New Zealand Exchange</td>
 <td>XNZE</td>
 <td>New Zealand Exchange (NZX) market holidays</td>
-<td><strong>en_NZ</strong>, en_US, ur_PK</td>
+<td><strong>en_NZ</strong>, en_US, hi, ur_PK</td>
 <td>HALF_DAY</td>
 </tr>
 <tr>
@@ -2273,14 +2273,14 @@ code when available. The following financial markets are available:
 <td>SIFMA</td>
 <td>XSIF</td>
 <td>Securities Industry and Financial Markets Association (SIFMA) holidays</td>
-<td><strong>en_US</strong>, hi, th</td>
+<td><strong>en_US</strong>, hi, th, ur_PK</td>
 <td>HALF_DAY</td>
 </tr>
 <tr>
 <td>Singapore Exchange</td>
 <td>XSES</td>
 <td>Singapore Exchange (SGX) market holidays</td>
-<td><strong>en_SG</strong>, en_US, hi, kn, ml, mr, ms, te, th, vi, zh_CN</td>
+<td><strong>en_SG</strong>, en_US, hi, kn, ml, mr, ms, ta, te, th, vi, zh_CN</td>
 <td>HALF_DAY</td>
 </tr>
 <tr>
@@ -2308,7 +2308,7 @@ code when available. The following financial markets are available:
 <td>Toronto Stock Exchange</td>
 <td>XTSE</td>
 <td>Toronto Stock Exchange (TSX) market holidays</td>
-<td>ar, <strong>en_CA</strong>, en_US, fr, hi, th, uk</td>
+<td>ar, <strong>en_CA</strong>, en_US, fr, hi, th, uk, ur_PK</td>
 <td>HALF_DAY</td>
 </tr>
 <tr>
