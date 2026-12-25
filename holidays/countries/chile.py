@@ -116,8 +116,12 @@ class Chile(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, Stati
         # New Year's Day.
         self._add_new_years_day(tr("Año Nuevo"))
         if self._year >= 2017:
-            # National Holiday.
-            self._add_observed(self._add_new_years_day_two(tr("Feriado nacional")), rule=MON_ONLY)
+            self._add_observed(
+                # National Holiday.
+                self._add_new_years_day_two(tr("Feriado nacional")),
+                rule=MON_ONLY,
+                force_observed=True,
+            )
 
         # Good Friday.
         self._add_good_friday(tr("Viernes Santo"))
@@ -177,9 +181,12 @@ class Chile(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, Stati
             self._add_observed(
                 self._add_holiday_sep_17(name),
                 rule=MON_FRI_ONLY if self._year >= 2017 else MON_ONLY,
+                force_observed=True,
             )
             if self._year >= 2008:
-                self._add_observed(self._add_holiday_sep_20(name), rule=FRI_ONLY)
+                self._add_observed(
+                    self._add_holiday_sep_20(name), rule=FRI_ONLY, force_observed=True
+                )
         elif 1932 <= self._year <= 1944:
             self._add_holiday_sep_20(name)
 
