@@ -1962,6 +1962,13 @@ code when available. The following financial markets are available:
 <td>HALF_DAY, RESTRICTED_SETTLEMENT</td>
 </tr>
 <tr>
+<td>Bahrain Bourse</td>
+<td>XBAH</td>
+<td>Bahrain Bourse (BHB) holidays</td>
+<td><strong>ar</strong>, en_US, ml</td>
+<td></td>
+</tr>
+<tr>
 <td>Bolsa de Valores de Colombia</td>
 <td>XBOG</td>
 <td>Bolsa de Valores de Colombia (BVC) holidays</td>

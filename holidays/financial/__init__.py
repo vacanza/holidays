@@ -23,6 +23,11 @@ if TYPE_CHECKING:  # Static analysis only. Runtime names are loaded lazily below
         XASX,
         ASX,
     )
+    from holidays.financial.bahrain_bourse import (
+        BahrainBourse,
+        XBAH,
+        BHB,
+    )
     from holidays.financial.bolsa_de_valores_de_colombia import (
         BolsaDeValoresDeColombia,
         XBOG,
