@@ -12,13 +12,12 @@
 
 from holidays.constants import PUBLIC
 from holidays.countries.morocco import Morocco
-from holidays.helpers import tr
 
 
 class CasablancaStockExchange(Morocco):
     """Casablanca Stock Exchange (Bourse de Casablanca) holidays.
 
-    The exchange observes Moroccan public holidays and New Year's Day falling on weekdays
+    The exchange observes Moroccan public and government holidays falling on weekdays
     (Monday to Friday).
 
     References:
@@ -41,8 +40,7 @@ class CasablancaStockExchange(Morocco):
     def _populate_public_holidays(self):
         super()._populate_public_holidays()
 
-        # New Year's Day.
-        self._add_new_years_day(tr("رأس السنة الميلادية"))
+        self._populate_government_holidays()
 
 
 class XCAS(CasablancaStockExchange):
