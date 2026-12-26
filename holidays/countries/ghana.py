@@ -226,6 +226,7 @@ class GhanaStaticHolidays:
         * [Sep 22, 2025 holiday](https://web.archive.org/web/20260124124232/https://www.mint.gov.gh/declaration-of-monday-22nd-september-2025-as-a-public-holiday/)
         * [Jan 9, 2026 holiday](https://web.archive.org/web/20260510090514/https://www.mint.gov.gh/declaration-of-friday-9th-january2026-as-a-public-holiday/)
         * [Jul 3, 2026 holiday](https://web.archive.org/web/20260717133104/https://www.mint.gov.gh/declaration-of-friday-3rd-july-2026-as-a-public-holiday/)
+        * [Dec 28, 2026 holiday](https://web.archive.org/web/20260526175503/https://www.mint.gov.gh/statutory-public-holidays/)
     """
 
     # Public Holiday.
@@ -276,5 +277,6 @@ class GhanaStaticHolidays:
         2026: (
             (JAN, 9, public_holiday),
             (JUL, 3, public_holiday),
+            (DEC, 28, public_holiday),
         ),
     }
