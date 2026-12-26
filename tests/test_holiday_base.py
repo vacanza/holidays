@@ -2197,6 +2197,35 @@ class TestClosestHoliday(TestCase):
         us_2.get_closest_holiday(date(2024, 1, 1), "backward")
         self.assertIn(2023, us_2.years)
 
+    def test_get_closest_holiday_lazy_expansion(self):
+        us = US(years=2025)
+        self.assertEqual(
+            us.get_closest_holiday(date(2025, 7, 1), "forward"),
+            (date(2025, 7, 4), "Independence Day"),
+        )
+        self.assertEqual(us.years, {2025})
+
+        us_2 = US(years=2025)
+        self.assertEqual(
+            us_2.get_closest_holiday(date(2025, 7, 1), "backward"),
+            (date(2025, 6, 19), "Juneteenth National Independence Day"),
+        )
+        self.assertEqual(us_2.years, {2025})
+
+        us_gap_forward = US(years=[2025, 2027])
+        self.assertEqual(
+            us_gap_forward.get_closest_holiday(date(2025, 12, 28), "forward"),
+            (date(2026, 1, 1), "New Year's Day"),
+        )
+        self.assertEqual(us_gap_forward.years, {2025, 2026, 2027})
+
+        us_gap_backward = US(years=[2023, 2025])
+        self.assertEqual(
+            us_gap_backward.get_closest_holiday(date(2025, 1, 1), "backward"),
+            (date(2024, 12, 25), "Christmas Day"),
+        )
+        self.assertEqual(us_gap_backward.years, {2023, 2024, 2025})
+
     def test_get_closest_holiday_expand_false_keeps_state(self):
         us = US(years=2024, expand=False)
         keys_before = set(us.keys())
