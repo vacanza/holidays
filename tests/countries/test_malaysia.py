@@ -780,11 +780,20 @@ class TestMalaysia(CommonCountryTests, TestCase):
     def test_birthday_of_sultan_of_perak(self):
         name = "Hari Keputeraan Sultan Perak"
         self.assertNoHolidayName(name)
+        obs_dts = (
+            "1987-04-20",
+            "1992-04-20",
+            "1998-04-20",
+            "2009-04-20",
+        )
         for subdiv, holidays in self.subdiv_holidays.items():
             if subdiv == "08":
+                self.assertNoHolidayName(name, holidays, range(self.start_year, 1984))
                 self.assertHolidayName(
-                    name, holidays, (f"{year}-04-19" for year in range(self.start_year, 2015))
+                    name, holidays, (f"{year}-04-19" for year in range(1984, 2015))
                 )
+                self.assertHoliday(holidays, obs_dts)
+                self.assertNoNonObservedHoliday(self.subdiv_holidays_non_observed["08"], obs_dts)
                 self.assertHolidayName(name, holidays, "2015-11-27")
                 self.assertHolidayName(
                     name,

@@ -506,8 +506,8 @@ class Malaysia(
             self._add_holiday_1st_fri_of_nov(name)
         elif self._year == 2015:
             self._add_holiday_nov_27(name)
-        else:
-            self._add_holiday_apr_19(name)
+        elif self._year >= 1984:
+            self.dts_observed.add(self._add_holiday_apr_19(name))
 
         # Nuzul Al-Quran Day.
         self.dts_observed.update(self._add_nuzul_al_quran_day(tr("Hari Nuzul Al-Quran")))
