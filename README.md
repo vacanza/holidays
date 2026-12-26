@@ -321,7 +321,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Belgium</td>
 <td>BE</td>
 <td>Communities: Flemish, French, German</td>
-<td>de, en_US, fr, <strong>nl</strong>, uk</td>
+<td>de, en_US, fr, hi, <strong>nl</strong>, uk</td>
 <td>BANK, SCHOOL</td>
 </tr>
 <tr>

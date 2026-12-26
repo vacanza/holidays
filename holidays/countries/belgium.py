@@ -66,7 +66,7 @@ class Belgium(HolidayBase, ChristianHolidays, InternationalHolidays, StaticHolid
         "German",  # German-speaking Community.
     )
     supported_categories = (BANK, PUBLIC, SCHOOL)
-    supported_languages = ("de", "en_US", "fr", "nl", "uk")
+    supported_languages = ("de", "en_US", "fr", "hi", "nl", "uk")
 
     def __init__(self, *args, **kwargs):
         ChristianHolidays.__init__(self)

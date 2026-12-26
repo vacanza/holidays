@@ -1,0 +1,127 @@
+#  holidays
+#  --------
+#  A fast, efficient Python library for generating country, province and state
+#  specific sets of holidays on the fly. It aims to make determining whether a
+#  specific date is a holiday as fast and flexible as possible.
+#
+#  Authors: Vacanza Team and individual contributors (see CONTRIBUTORS file)
+#           dr-prodigy <dr.prodigy.github@gmail.com> (c) 2017-2023
+#           ryanss <ryanssdev@icloud.com> (c) 2014-2017
+#  Website: https://github.com/vacanza/holidays
+#  License: MIT (see LICENSE file)
+#
+# Belgium holidays hi localization.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Holidays 0.112\n"
+"Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
+"POT-Creation-Date: 2023-06-27 13:17+0300\n"
+"PO-Revision-Date: 2026-12-26 00:00+0000\n"
+"Last-Translator: Holidays Localization Team\n"
+"Language-Team: Holidays Localization Team\n"
+"Language: hi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Source-Language: nl\n"
+
+#. Autumn Break.
+msgid "Herfstvakantie"
+msgstr "शरद ऋतु की छुट्टियाँ"
+
+#. Christmas Break.
+msgid "Kerstvakantie"
+msgstr "क्रिसमस की छुट्टियाँ"
+
+#. Carnival Break.
+msgid "Krokusvakantie"
+msgstr "कार्निवल की छुट्टियाँ"
+
+#. Mardi Gras.
+msgid "Vastenavond"
+msgstr "मार्दी ग्रा"
+
+#. Easter Break.
+msgid "Paasvakantie"
+msgstr "ईस्टर की छुट्टियाँ"
+
+#. Summer Break.
+msgid "Zomervakantie"
+msgstr "गर्मी की छुट्टियाँ"
+
+#. New Year's Day.
+msgid "Nieuwjaar"
+msgstr "नए साल का दिन"
+
+#. Easter Sunday.
+msgid "Pasen"
+msgstr "ईस्टर रविवार"
+
+#. Easter Monday.
+msgid "Paasmaandag"
+msgstr "ईस्टर सोमवार"
+
+#. Labor Day.
+msgid "Dag van de Arbeid"
+msgstr "मजदूर दिवस"
+
+#. Ascension Day.
+msgid "O. L. H. Hemelvaart"
+msgstr "स्वर्गारोहण दिवस"
+
+#. Pentecost.
+msgid "Pinksteren"
+msgstr "पेंतेकोस्त"
+
+#. Pentecost Monday.
+msgid "Pinkstermaandag"
+msgstr "पेंतेकोस्त सोमवार"
+
+#. National Day.
+msgid "Nationale feestdag"
+msgstr "राष्ट्रीय दिवस"
+
+#. Assumption Day.
+msgid "O. L. V. Hemelvaart"
+msgstr "धन्य कुँवारी मरियम का स्वर्गारोहण"
+
+#. All Saints' Day.
+msgid "Allerheiligen"
+msgstr "सर्व संत दिवस"
+
+#. Armistice Day.
+msgid "Wapenstilstand"
+msgstr "युद्धविराम दिवस"
+
+#. Christmas Day.
+msgid "Kerstmis"
+msgstr "क्रिसमस दिवस"
+
+#. Good Friday.
+msgid "Goede vrijdag"
+msgstr "गुड फ्राइडे"
+
+#. Friday after Ascension Day.
+msgid "Vrijdag na O. L. H. Hemelvaart"
+msgstr "स्वर्गारोहण दिवस के बाद का शुक्रवार"
+
+#. Bank Holiday.
+msgid "Banksluitingsdag"
+msgstr "बैंक अवकाश"
+
+#. French Community Day.
+msgid "Feestdag van de Franse Gemeenschap"
+msgstr "फ़्रांसीसी समुदाय दिवस"
+
+#. All Souls' Day.
+msgid "Allerzielen"
+msgstr "सर्व आत्माओं का दिवस"
+
+#. German-speaking Community Day.
+msgid "Feestdag van de Duitstalige Gemeenschap"
+msgstr "जर्मन भाषी समुदाय दिवस"
+
+#. Bridge Holiday.
+msgid "Brugdag"
+msgstr "बीच का अवकाश"
