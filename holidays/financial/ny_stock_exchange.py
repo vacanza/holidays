@@ -172,22 +172,23 @@ class NewYorkStockExchange(
 
         # Special holidays.
 
-        if self._year == 1914:
-            self._populate_ranged_holidays(
-                # Pending outbreak of World War I.
-                tr("Pending outbreak of World War I"),
-                (JUL, 31),
-                (NOV, 27),
-            )
-        elif self._year == 1968:
-            # WED.
-            self._populate_ranged_holidays(
-                # Paperwork Crisis.
-                tr("Paperwork Crisis"),
-                (JUN, 12),
-                (DEC, 24),
-                7,
-            )
+        match self._year:
+            case 1914:
+                self._populate_ranged_holidays(
+                    # Pending outbreak of World War I.
+                    tr("Pending outbreak of World War I"),
+                    (JUL, 31),
+                    (NOV, 27),
+                )
+            case 1968:
+                # WED.
+                self._populate_ranged_holidays(
+                    # Paperwork Crisis.
+                    tr("Paperwork Crisis"),
+                    (JUN, 12),
+                    (DEC, 24),
+                    7,
+                )
 
         # Closed Saturdays.
         closed_sat_date_ranges = {
@@ -216,42 +217,43 @@ class NewYorkStockExchange(
         # Special holidays.
 
         name_paperwork_crisis = tr("Paperwork Crisis")
-        if self._year == 1968:
-            self._populate_ranged_holidays(
-                # Back office work load.
-                self._format_holiday_name(close_2pm_label, tr("Back office work load")),
-                (JAN, 22),
-                (MAR, 1),
-            )
-        elif self._year == 1969:
-            # THU.
-            self._populate_ranged_holidays(
-                self._format_holiday_name(close_2pm_label, name_paperwork_crisis),
-                (JAN, 2),
-                (JUL, 3),
-                7,
-            )
+        match self._year:
+            case 1968:
+                self._populate_ranged_holidays(
+                    # Back office work load.
+                    self._format_holiday_name(close_2pm_label, tr("Back office work load")),
+                    (JAN, 22),
+                    (MAR, 1),
+                )
+            case 1969:
+                # THU.
+                self._populate_ranged_holidays(
+                    self._format_holiday_name(close_2pm_label, name_paperwork_crisis),
+                    (JAN, 2),
+                    (JUL, 3),
+                    7,
+                )
 
-            # MON-FRI.
-            self._populate_ranged_holidays(
-                self._format_holiday_name(close_2_30pm_label, name_paperwork_crisis),
-                (JUL, 7),
-                (SEP, 26),
-            )
+                # MON-FRI.
+                self._populate_ranged_holidays(
+                    self._format_holiday_name(close_2_30pm_label, name_paperwork_crisis),
+                    (JUL, 7),
+                    (SEP, 26),
+                )
 
-            # MON-FRI.
-            self._populate_ranged_holidays(
-                self._format_holiday_name(close_3pm_label, name_paperwork_crisis),
-                (SEP, 29),
-                (DEC, 31),
-            )
-        elif self._year == 1970:
-            # MON-FRI.
-            self._populate_ranged_holidays(
-                self._format_holiday_name(close_3pm_label, name_paperwork_crisis),
-                (JAN, 2),
-                (MAY, 1),
-            )
+                # MON-FRI.
+                self._populate_ranged_holidays(
+                    self._format_holiday_name(close_3pm_label, name_paperwork_crisis),
+                    (SEP, 29),
+                    (DEC, 31),
+                )
+            case 1970:
+                # MON-FRI.
+                self._populate_ranged_holidays(
+                    self._format_holiday_name(close_3pm_label, name_paperwork_crisis),
+                    (JAN, 2),
+                    (MAY, 1),
+                )
 
         # 1990-1992 early closings are covered by special holidays.
         if self._year >= 1993:
