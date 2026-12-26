@@ -1548,3 +1548,4 @@ class HolidaySum(HolidayBase):
                 operand.years.add(year)
                 operand._populate(year)
             self.update(cast("dict[DateLike, str]", operand))
+            self.weekend_workdays.update(operand.weekend_workdays)
