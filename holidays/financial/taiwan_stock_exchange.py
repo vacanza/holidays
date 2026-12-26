@@ -47,11 +47,11 @@ class TaiwanStockExchange(Taiwan):
         super()._populate_common_holidays()
 
         if self._year <= 2025:
-            self._add_observed(
-                # Labor Day.
-                self._add_labor_day(tr("勞動節")),
-                rule=SAT_TO_PREV_WORKDAY + SUN_TO_NEXT_WORKDAY,
-            )
+            # Labor Day.
+            may_1 = self._add_labor_day(tr("勞動節"))
+            # In 2010, May 1 was a Saturday and the market was open on Friday, April 30.
+            if self._year != 2010:
+                self._add_observed(may_1, rule=SAT_TO_PREV_WORKDAY + SUN_TO_NEXT_WORKDAY)
 
         # No Trading (Market opens only for Clearing & Settlement).
         name = tr("無交易（僅辦理結算交割）")
