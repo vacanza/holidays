@@ -35,7 +35,6 @@ class Euronext(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, St
     References:
         * [2019-2020](https://web.archive.org/web/20191229072655/https://www.euronext.com/en/trade/trading-hours-holidays)
         * [Oslo 2019-2020](https://web.archive.org/web/20191214032113/https://www.oslobors.no/ob_eng/Oslo-Boers/About-Oslo-Boers/Opening-hours)
-        * [Milan 2019-2020](https://web.archive.org/web/20201116162745/https://www.borsaitaliana.it/borsaitaliana/calendario-e-orari-di-negoziazione/calendario-borsa-orari-di-negoziazione.htm)
         * [Milan 2021](https://web.archive.org/web/20210731183820/https://www.borsaitaliana.it/borsaitaliana/calendario-e-orari-di-negoziazione/calendario-borsa-orari-di-negoziazione.htm)
         * [Milan 2022](https://web.archive.org/web/20220117042810/https://www.borsaitaliana.it/borsaitaliana/calendario-e-orari-di-negoziazione/calendario-borsa-orari-di-negoziazione.en.htm)
         * [2021-2026](https://web.archive.org/web/20261014184052/https://www.euronext.com/en/trading/trading-hours-holidays)
@@ -188,6 +187,10 @@ class Euronext(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, St
         )
 
     def _populate_subdiv_xmil_public_holidays(self):
+        # Borsa Italiana joined Euronext in 2021.
+        if self._year <= 2020:
+            return None
+
         # Assumption Day.
         self._move_holiday_forced(self._add_assumption_of_mary_day(tr("Assumption Day")))
 
