@@ -1336,7 +1336,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Norway</td>
 <td>NO</td>
 <td>Counties and Arctic Regions: 03 (Oslo), 11 (Rogaland), 15 (Møre og Romsdal), 18 (Nordland), 21 (Svalbard), 22 (Jan Mayen), 31 (Østfold), 32 (Akershus), 33 (Buskerud), 34 (Innlandet), 39 (Vestfold), 40 (Telemark), 42 (Agder), 46 (Vestland), 50 (Trööndelage, Trøndelag), 55 (Romssa, Troms, Tromssan), 56 (Finmarkun, Finnmark, Finnmárkku)</td>
-<td>en_US, <strong>no</strong>, th, uk</td>
+<td>en_US, hi, <strong>no</strong>, th, uk</td>
 <td></td>
 </tr>
 <tr>
@@ -1672,7 +1672,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Svalbard and Jan Mayen</td>
 <td>SJ</td>
 <td>Can also be loaded as country NO, subdivision 21 and 22</td>
-<td>en_US, <strong>no</strong>, th, uk</td>
+<td>en_US, hi, <strong>no</strong>, th, uk</td>
 <td></td>
 </tr>
 <tr>
