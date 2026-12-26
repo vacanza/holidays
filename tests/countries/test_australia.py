@@ -672,11 +672,11 @@ class TestAustralia(CommonCountryTests, TestCase):
 
         for subdiv, holidays in self.subdiv_holidays.items():
             match subdiv:
+                case "TAS" | "WA":
+                    self.assertNoHolidayName(name, holidays)
                 case "VIC":
                     self.assertHolidayName(name, holidays, range(2003, self.end_year))
                     self.assertNoHolidayName(name, holidays, range(self.start_year, 2003))
-                case "TAS" | "WA":
-                    self.assertNoHolidayName(name, holidays)
                 case _:
                     self.assertHolidayName(name, holidays, self.full_range)
 
@@ -1956,40 +1956,41 @@ class TestAustralia(CommonCountryTests, TestCase):
         self.assertNoHolidayName(name)
 
         for subdiv, holidays in self.subdiv_holidays.items():
-            if subdiv == "ACT":
-                self.assertHolidayName(
-                    name,
-                    holidays,
-                    "1931-10-05",
-                    "1953-10-05",
-                    "1954-10-04",
-                    "1955-10-03",
-                    "1956-10-01",
-                    "1957-10-07",
-                )
-                self.assertHolidayName(name, holidays, range(1931, 1958))
-                self.assertNoHolidayName(
-                    name, holidays, range(self.start_year, 1931), range(1958, self.end_year)
-                )
-            elif subdiv == "TAS":
-                self.assertHolidayName(
-                    name,
-                    holidays,
-                    "1945-03-05",
-                    "2000-03-06",
-                    "2001-03-12",
-                    "2020-03-09",
-                    "2021-03-08",
-                    "2022-03-14",
-                    "2023-03-13",
-                    "2024-03-11",
-                    "2025-03-10",
-                )
-                self.assertHolidayName(name, holidays, range(1945, self.end_year))
-                self.assertNoHolidayName(name, holidays, range(self.start_year, 1945))
-                self.assertNoHolidayName(name, holidays, "2000-03-13", "2001-03-05")
-            else:
-                self.assertNoHolidayName(name, holidays)
+            match subdiv:
+                case "ACT":
+                    self.assertHolidayName(
+                        name,
+                        holidays,
+                        "1931-10-05",
+                        "1953-10-05",
+                        "1954-10-04",
+                        "1955-10-03",
+                        "1956-10-01",
+                        "1957-10-07",
+                    )
+                    self.assertHolidayName(name, holidays, range(1931, 1958))
+                    self.assertNoHolidayName(
+                        name, holidays, range(self.start_year, 1931), range(1958, self.end_year)
+                    )
+                case "TAS":
+                    self.assertHolidayName(
+                        name,
+                        holidays,
+                        "1945-03-05",
+                        "2000-03-06",
+                        "2001-03-12",
+                        "2020-03-09",
+                        "2021-03-08",
+                        "2022-03-14",
+                        "2023-03-13",
+                        "2024-03-11",
+                        "2025-03-10",
+                    )
+                    self.assertHolidayName(name, holidays, range(1945, self.end_year))
+                    self.assertNoHolidayName(name, holidays, range(self.start_year, 1945))
+                    self.assertNoHolidayName(name, holidays, "2000-03-13", "2001-03-05")
+                case _:
+                    self.assertNoHolidayName(name, holidays)
 
     def test_easter_tuesday(self):
         name = "Easter Tuesday"

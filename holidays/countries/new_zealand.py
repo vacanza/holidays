@@ -109,7 +109,7 @@ class NewZealand(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, 
         "Te Tai o Poutini": "WTC",
         "WC": "WTC",
     }
-    supported_languages = ("en_NZ", "en_US", "ur_PK")
+    supported_languages = ("en_NZ", "en_US", "hi", "ur_PK")
     _deprecated_subdivisions = (
         # Pre-1893 Naming in Previous Implementations.
         "New Plymouth",  # 1853-1859, Now Taranaki.

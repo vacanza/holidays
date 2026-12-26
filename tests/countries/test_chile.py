@@ -39,16 +39,17 @@ class TestChile(CommonCountryTests, TestCase):
         )
 
     def test_new_years_day(self):
-        name_jan_2 = "Feriado nacional"
         self.assertHolidayName("Año Nuevo", (f"{year}-01-01" for year in self.full_range))
-        self.assertHolidayName(
-            name_jan_2,
+
+    def test_national_holiday(self):
+        name = "Feriado nacional"
+        dts = (
             "2017-01-02",
             "2023-01-02",
         )
-        self.assertNoHolidayName(
-            name_jan_2, (f"{year}-01-02" for year in range(self.start_year, 2017))
-        )
+        self.assertHolidayName(name, dts)
+        self.assertNonObservedHolidayName(name, dts)
+        self.assertNoHolidayName(name, (f"{year}-01-02" for year in range(self.start_year, 2017)))
 
     def test_good_friday(self):
         name = "Viernes Santo"
@@ -216,8 +217,7 @@ class TestChile(CommonCountryTests, TestCase):
 
     def test_national_holidays(self):
         name = "Fiestas Patrias"
-        self.assertHolidayName(
-            name,
+        dts = (
             "2007-09-17",
             "2012-09-17",
             "2013-09-20",
@@ -226,6 +226,8 @@ class TestChile(CommonCountryTests, TestCase):
             "2021-09-17",
             "2024-09-20",
         )
+        self.assertHolidayName(name, dts)
+        self.assertNonObservedHolidayName(name, dts)
         self.assertHolidayName(name, (f"{year}-09-20" for year in range(1932, 1945)))
         self.assertNoHolidayName(name, range(self.start_year, 1932), range(1945, 2007))
 

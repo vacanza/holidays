@@ -32,7 +32,7 @@ class Comoros(HolidayBase, InternationalHolidays, IslamicHolidays, StaticHoliday
     estimated_label = tr("%s (estimé)")
     # Independence from France on July 6, 1975.
     start_year = 1976
-    supported_languages = ("ar", "en_US", "fr", "ur_PK")
+    supported_languages = ("ar", "en_US", "fr", "hi", "ur_PK")
 
     def __init__(self, *args, islamic_show_estimated: bool = True, **kwargs):
         """
@@ -120,9 +120,10 @@ class ComorosStaticHolidays:
         * [Décret N°25-008PR](https://web.archive.org/web/20250715223159/https://munganyo.km/decrees/374)
     """
 
+    # National Holiday.
+    national_holiday = tr("Jour férié national")
+
     special_public_holidays = {
-        # National Holiday.
-        2024: (APR, 13, tr("Jour férié national")),
-        # Election Partial Day Holiday.
-        2025: (JAN, 30, tr("Journée chômée partielle d'élection")),
+        2024: (APR, 13, national_holiday),
+        2025: (JAN, 30, national_holiday),
     }

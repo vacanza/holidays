@@ -25,10 +25,21 @@ class TestOman(CommonCountryTests, TestCase):
         name = "اليوم الوطني لتولي السلطان"
         self.assertHolidayName(
             name,
-            (f"{year}-01-11" for year in (2024, *range(2027, self.end_year))),
+            (f"{year}-01-11" for year in (2024, *range(2028, self.end_year))),
         )
-        self.assertHolidayName(name, "2023-01-12", "2025-01-12", "2026-01-15")
-        self.assertNoHoliday("2023-01-11", "2025-01-11", "2026-01-11")
+        self.assertHolidayName(
+            name,
+            "2023-01-12",
+            "2025-01-12",
+            "2026-01-15",
+            "2027-01-14",
+        )
+        self.assertNoHoliday(
+            "2023-01-11",
+            "2025-01-11",
+            "2026-01-11",
+            "2027-01-11",
+        )
         self.assertNoHolidayName(name, range(self.start_year, 2023))
 
     def test_renaissance_day(self):
@@ -71,9 +82,11 @@ class TestOman(CommonCountryTests, TestCase):
             "2025-11-27",
             "2026-11-25",
             "2026-11-26",
+            "2027-11-24",
+            "2027-11-25",
         )
-        self.assertHolidayName(name, (f"{year}-11-20" for year in range(2027, self.end_year)))
-        self.assertHolidayName(name, (f"{year}-11-21" for year in range(2027, self.end_year)))
+        self.assertHolidayName(name, (f"{year}-11-20" for year in range(2028, self.end_year)))
+        self.assertHolidayName(name, (f"{year}-11-21" for year in range(2028, self.end_year)))
         self.assertHolidayNameCount(name, 2, range(2014, self.end_year))
         self.assertNoHolidayName(name, range(self.start_year, 2014))
 
@@ -88,6 +101,7 @@ class TestOman(CommonCountryTests, TestCase):
             "2024-07-07",
             "2025-06-29",
             "2026-06-18",
+            "2027-06-06",
         )
         self.assertNoHolidayName(name, "2020-08-21", "2022-07-30")
         self.assertIslamicNoEstimatedHolidayName(name, self.full_range)
@@ -103,6 +117,7 @@ class TestOman(CommonCountryTests, TestCase):
             "2024-09-15",
             "2025-09-07",
             "2026-08-27",
+            "2027-08-15",
         )
         self.assertIslamicNoEstimatedHolidayName(name, self.full_range)
 
@@ -117,6 +132,8 @@ class TestOman(CommonCountryTests, TestCase):
             "2024-02-08",
             "2025-01-30",
             "2026-01-18",
+            "2027-01-13",
+            "2027-12-26",
         )
         self.assertIslamicNoEstimatedHolidayName(name, self.full_range)
 
@@ -158,6 +175,11 @@ class TestOman(CommonCountryTests, TestCase):
             "2026-03-21",
             "2026-03-22",
             "2026-03-23",
+            "2027-03-08",
+            "2027-03-09",
+            "2027-03-10",
+            "2027-03-11",
+            "2027-03-12",
         )
         self.assertIslamicNoEstimatedHolidayName(name, self.full_range)
 
@@ -201,6 +223,10 @@ class TestOman(CommonCountryTests, TestCase):
             "2026-05-27",
             "2026-05-28",
             "2026-05-29",
+            "2027-05-16",
+            "2027-05-17",
+            "2027-05-18",
+            "2027-05-19",
         )
         self.assertIslamicNoEstimatedHolidayNameCount(
             name,
