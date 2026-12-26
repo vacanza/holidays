@@ -1,0 +1,80 @@
+#  holidays
+#  --------
+#  A fast, efficient Python library for generating country, province and state
+#  specific sets of holidays on the fly. It aims to make determining whether a
+#  specific date is a holiday as fast and flexible as possible.
+#
+#  Authors: Vacanza Team and individual contributors (see CONTRIBUTORS file)
+#           dr-prodigy <dr.prodigy.github@gmail.com> (c) 2017-2023
+#           ryanss <ryanssdev@icloud.com> (c) 2014-2017
+#  Website: https://github.com/vacanza/holidays
+#  License: MIT (see LICENSE file)
+#
+# Norway holidays hi localization.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Holidays 0.112\n"
+"Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
+"POT-Creation-Date: 2023-04-09 13:25+0300\n"
+"PO-Revision-Date: 2026-12-26 18:15+0530\n"
+"Last-Translator: Hit Depani <depanihit090@gmail.com>\n"
+"Language-Team: Holidays Localization Team\n"
+"Language: hi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Lingva 5.0.7\n"
+"X-Source-Language: no\n"
+
+#. New Year's Day.
+msgid "Første nyttårsdag"
+msgstr "नए साल का दिन"
+
+#. Maundy Thursday.
+msgid "Skjærtorsdag"
+msgstr "मॉन्डी गुरुवार"
+
+#. Good Friday.
+msgid "Langfredag"
+msgstr "गुड फ्राइडे"
+
+#. Easter Sunday.
+msgid "Første påskedag"
+msgstr "ईस्टर रविवार"
+
+#. Easter Monday.
+msgid "Andre påskedag"
+msgstr "ईस्टर सोमवार"
+
+#. Labor Day.
+msgid "Arbeidernes dag"
+msgstr "मजदूर दिवस"
+
+#. Constitution Day.
+msgid "Grunnlovsdag"
+msgstr "संविधान दिवस"
+
+#. Ascension Day.
+msgid "Kristi himmelfartsdag"
+msgstr "स्वर्गारोहण दिवस"
+
+#. Pentecost.
+msgid "Første pinsedag"
+msgstr "पेंतेकोस्त"
+
+#. Pentecost Monday.
+msgid "Andre pinsedag"
+msgstr "पेंतेकोस्त सोमवार"
+
+#. Christmas Day.
+msgid "Første juledag"
+msgstr "क्रिसमस दिवस"
+
+#. Second Day of Christmas.
+msgid "Andre juledag"
+msgstr "क्रिसमस का दूसरा दिन"
+
+#. Sunday.
+msgid "Søndag"
+msgstr "रविवार"

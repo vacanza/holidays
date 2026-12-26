@@ -76,7 +76,7 @@ class Norway(HolidayBase, ChristianHolidays, InternationalHolidays):
         "Finnmark": "56",
         "Finnmárkku": "56",
     }
-    supported_languages = ("en_US", "no", "th", "uk")
+    supported_languages = ("en_US", "hi", "no", "th", "uk")
     _deprecated_subdivisions = (
         "30",
         "38",
