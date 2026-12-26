@@ -42,7 +42,7 @@ class CaymanIslands(ObservedHolidayBase, ChristianHolidays, InternationalHoliday
     observed_label = tr("%s (observed)")
     # Earliest year of holidays with an accessible online record.
     start_year = 2006
-    supported_languages = ("en_GB", "en_US")
+    supported_languages = ("en_GB", "en_US", "hi")
 
     def __init__(self, *args, **kwargs):
         ChristianHolidays.__init__(self)
