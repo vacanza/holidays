@@ -672,6 +672,8 @@ class TestAustralia(CommonCountryTests, TestCase):
 
         for subdiv, holidays in self.subdiv_holidays.items():
             match subdiv:
+                case "TAS":
+                    self.assertNoHolidayName(name, holidays)
                 case "VIC":
                     self.assertHolidayName(name, holidays, range(2003, self.end_year))
                     self.assertNoHolidayName(name, holidays, range(self.start_year, 2003))
@@ -679,8 +681,6 @@ class TestAustralia(CommonCountryTests, TestCase):
                     self.assertHolidayName(name, holidays, "2028-04-15", "2029-03-31")
                     self.assertHolidayName(name, holidays, range(2028, self.end_year))
                     self.assertNoHolidayName(name, holidays, range(self.start_year, 2028))
-                case "TAS":
-                    self.assertNoHolidayName(name, holidays)
                 case _:
                     self.assertHolidayName(name, holidays, self.full_range)
 
@@ -731,8 +731,10 @@ class TestAustralia(CommonCountryTests, TestCase):
     def test_anzac_day_act(self):
         name = "ANZAC Day"
         name_observed = f"{name} (observed)"
-        self.assertSubdivActHolidayName(name, (f"{year}-04-25" for year in range(1921, 1959)))
-        self.assertSubdivActHolidayName(name, range(1959, self.end_year))
+        self.assertSubdivActHolidayName(
+            name, (f"{year}-04-25" for year in (*range(1921, 1959), *range(2026, self.end_year)))
+        )
+        self.assertSubdivActHolidayName(name, range(1959, 2026))
         self.assertNoSubdivActHolidayName(name, range(self.start_year, 1921))
 
         dts = (
@@ -762,12 +764,13 @@ class TestAustralia(CommonCountryTests, TestCase):
         self.assertSubdivActHolidayName(name, mov_dts)
         self.assertNoSubdivActNonObservedHoliday(mov_dts)
 
-        obs_dts = ("2026-04-27",)
+        obs_dts = (
+            "2026-04-27",
+            "2027-04-26",
+        )
         self.assertSubdivActHolidayName(name_observed, obs_dts)
         self.assertNoSubdivActNonObservedHoliday(obs_dts)
-        self.assertNoSubdivActHolidayName(
-            name_observed, range(self.start_year, 2026), range(2027, self.end_year)
-        )
+        self.assertNoSubdivActHolidayName(name_observed, range(self.start_year, 2026))
 
     def test_anzac_day_nsw(self):
         name = "ANZAC Day"
@@ -1976,40 +1979,41 @@ class TestAustralia(CommonCountryTests, TestCase):
         self.assertNoHolidayName(name)
 
         for subdiv, holidays in self.subdiv_holidays.items():
-            if subdiv == "ACT":
-                self.assertHolidayName(
-                    name,
-                    holidays,
-                    "1931-10-05",
-                    "1953-10-05",
-                    "1954-10-04",
-                    "1955-10-03",
-                    "1956-10-01",
-                    "1957-10-07",
-                )
-                self.assertHolidayName(name, holidays, range(1931, 1958))
-                self.assertNoHolidayName(
-                    name, holidays, range(self.start_year, 1931), range(1958, self.end_year)
-                )
-            elif subdiv == "TAS":
-                self.assertHolidayName(
-                    name,
-                    holidays,
-                    "1945-03-05",
-                    "2000-03-06",
-                    "2001-03-12",
-                    "2020-03-09",
-                    "2021-03-08",
-                    "2022-03-14",
-                    "2023-03-13",
-                    "2024-03-11",
-                    "2025-03-10",
-                )
-                self.assertHolidayName(name, holidays, range(1945, self.end_year))
-                self.assertNoHolidayName(name, holidays, range(self.start_year, 1945))
-                self.assertNoHolidayName(name, holidays, "2000-03-13", "2001-03-05")
-            else:
-                self.assertNoHolidayName(name, holidays)
+            match subdiv:
+                case "ACT":
+                    self.assertHolidayName(
+                        name,
+                        holidays,
+                        "1931-10-05",
+                        "1953-10-05",
+                        "1954-10-04",
+                        "1955-10-03",
+                        "1956-10-01",
+                        "1957-10-07",
+                    )
+                    self.assertHolidayName(name, holidays, range(1931, 1958))
+                    self.assertNoHolidayName(
+                        name, holidays, range(self.start_year, 1931), range(1958, self.end_year)
+                    )
+                case "TAS":
+                    self.assertHolidayName(
+                        name,
+                        holidays,
+                        "1945-03-05",
+                        "2000-03-06",
+                        "2001-03-12",
+                        "2020-03-09",
+                        "2021-03-08",
+                        "2022-03-14",
+                        "2023-03-13",
+                        "2024-03-11",
+                        "2025-03-10",
+                    )
+                    self.assertHolidayName(name, holidays, range(1945, self.end_year))
+                    self.assertNoHolidayName(name, holidays, range(self.start_year, 1945))
+                    self.assertNoHolidayName(name, holidays, "2000-03-13", "2001-03-05")
+                case _:
+                    self.assertNoHolidayName(name, holidays)
 
     def test_easter_tuesday(self):
         name = "Easter Tuesday"
@@ -2360,6 +2364,40 @@ class TestAustralia(CommonCountryTests, TestCase):
             ("2022-12-31", "New Year's Eve (from 7pm)"),
         )
 
+    def test_l10n_hi(self):
+        self.assertLocalizedHolidays(
+            "hi",
+            ("2022-01-01", "नए साल का दिन"),
+            ("2022-01-03", "नए साल का दिन; नए साल का दिन (मनाया गया)"),
+            ("2022-01-26", "ऑस्ट्रेलिया दिवस"),
+            ("2022-03-07", "मजदूर दिवस"),
+            ("2022-03-14", "आठ घंटे दिवस; एडिलेड कप दिवस; कैनबरा दिवस; मजदूर दिवस"),
+            ("2022-04-15", "गुड फ्राइडे"),
+            ("2022-04-16", "ईस्टर शनिवार"),
+            ("2022-04-17", "ईस्टर रविवार"),
+            ("2022-04-18", "ईस्टर सोमवार"),
+            ("2022-04-25", "एन्ज़ैक दिवस"),
+            ("2022-05-02", "मई दिवस; मजदूर दिवस"),
+            ("2022-05-30", "मेल-मिलाप दिवस"),
+            ("2022-06-06", "पश्चिमी ऑस्ट्रेलिया दिवस"),
+            ("2022-06-13", "रानी का जन्मदिन"),
+            ("2022-08-01", "पिकनिक दिवस; बैंक अवकाश"),
+            ("2022-08-10", "द रॉयल क्वींसलैंड शो"),
+            ("2022-09-22", "महारानी एलिज़ाबेथ द्वितीय के लिए राष्ट्रीय शोक दिवस"),
+            ("2022-09-23", "AFL ग्रैंड फाइनल से पहले शुक्रवार"),
+            ("2022-09-26", "रानी का जन्मदिन"),
+            ("2022-10-03", "मजदूर दिवस; रानी का जन्मदिन"),
+            ("2022-11-01", "मेलबर्न कप दिवस"),
+            ("2022-12-24", "क्रिसमस की पूर्व संध्या (शाम 6 बजे से); क्रिसमस की पूर्व संध्या (शाम 7 बजे से)"),
+            ("2022-12-25", "क्रिसमस"),
+            ("2022-12-26", "क्रिसमस (मनाया गया); घोषणा दिवस; बॉक्सिंग डे"),
+            (
+                "2022-12-27",
+                "क्रिसमस (मनाया गया); घोषणा दिवस (मनाया गया); बॉक्सिंग डे; बॉक्सिंग डे (मनाया गया)",
+            ),
+            ("2022-12-31", "नववर्ष की पूर्व संध्या (शाम 7 बजे से)"),
+        )
+
     def test_l10n_th(self):
         self.assertLocalizedHolidays(
             "th",
@@ -2410,6 +2448,16 @@ class TestAustralia(CommonCountryTests, TestCase):
             ("2026-12-19", "Summer school holidays"),
         ):
             self.assertHolidayName(name, en_us_holidays, dt)
+
+    def test_l10n_hi_school(self):
+        hi_holidays = Australia(subdiv="VIC", years=2026, language="hi", categories=SCHOOL)
+        for dt, name in (
+            ("2026-04-03", "सत्र 1 स्कूल अवकाश"),
+            ("2026-06-27", "सत्र 2 स्कूल अवकाश"),
+            ("2026-09-19", "सत्र 3 स्कूल अवकाश"),
+            ("2026-12-19", "ग्रीष्मकालीन स्कूल अवकाश"),
+        ):
+            self.assertHolidayName(name, hi_holidays, dt)
 
     def test_l10n_th_school(self):
         th_holidays = Australia(subdiv="VIC", years=2026, language="th", categories=SCHOOL)

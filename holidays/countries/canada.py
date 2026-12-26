@@ -94,7 +94,7 @@ class Canada(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, Stat
         "Yukon": "YT",
     }
     supported_categories = (GOVERNMENT, OPTIONAL, PUBLIC)
-    supported_languages = ("ar", "en_CA", "en_US", "fr", "th")
+    supported_languages = ("ar", "en_CA", "en_US", "fr", "hi", "th")
 
     def __init__(self, *args, **kwargs):
         ChristianHolidays.__init__(self)

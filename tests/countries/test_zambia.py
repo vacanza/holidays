@@ -36,6 +36,7 @@ class TestZambia(CommonCountryTests, TestCase):
             "2021-08-13",
             "2021-08-24",
             "2022-03-18",
+            "2026-09-01",
         )
 
     def test_new_years_day(self):
@@ -306,6 +307,7 @@ class TestZambia(CommonCountryTests, TestCase):
             ("2026-07-07", "Unity Day"),
             ("2026-08-03", "Farmers' Day"),
             ("2026-08-13", "General Election Day"),
+            ("2026-09-01", "Inauguration Ceremony of President-elect and Vice-President-elect"),
             ("2026-10-24", "Independence Day"),
             ("2026-12-25", "Christmas Day"),
             ("2026-12-29", "National Day of Prayer and Christian Heritage"),
@@ -329,6 +331,7 @@ class TestZambia(CommonCountryTests, TestCase):
             ("2026-07-07", "Unity Day"),
             ("2026-08-03", "Farmers' Day"),
             ("2026-08-13", "General Election Day"),
+            ("2026-09-01", "Inauguration Ceremony of President-elect and Vice-President-elect"),
             ("2026-10-24", "Independence Day"),
             ("2026-12-25", "Christmas Day"),
             ("2026-12-29", "National Day of Prayer and Christian Heritage"),
@@ -352,6 +355,7 @@ class TestZambia(CommonCountryTests, TestCase):
             ("2026-07-07", "یوم اتحاد"),
             ("2026-08-03", "یوم کسان"),
             ("2026-08-13", "عام انتخابات کا دن"),
+            ("2026-09-01", "منتخب صدر اور منتخب نائب صدر کی حلف برداری کی تقریب"),
             ("2026-10-24", "یوم آزادی"),
             ("2026-12-25", "کرسمس کا دن"),
             ("2026-12-29", "دعا اور مسیحی ورثے کا قومی دن"),

@@ -28,6 +28,7 @@ class TestMuscatStockExchange(CommonFinancialTests, TestCase):
     def test_special_holidays(self):
         self.assertHolidayName(
             "إغلاق السوق",
+            "2019-04-11",
             "2021-10-03",
             "2021-10-04",
             "2024-02-12",
@@ -35,6 +36,14 @@ class TestMuscatStockExchange(CommonFinancialTests, TestCase):
 
     def test_weekend_holidays_are_not_trading_days(self):
         self.assertNoHoliday(
+            "2014-10-03",
+            "2014-10-04",
+            "2015-01-23",
+            "2015-01-24",
+            "2015-07-17",
+            "2015-07-18",
+            "2018-06-15",
+            "2018-06-16",
             "2020-05-22",
             "2020-05-23",
             "2020-07-31",
@@ -55,6 +64,7 @@ class TestMuscatStockExchange(CommonFinancialTests, TestCase):
             "2026-03-20",
             "2026-03-21",
             "2026-05-29",
+            "2027-03-12",
         )
 
     def test_2024(self):
