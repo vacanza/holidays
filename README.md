@@ -1742,7 +1742,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Tokelau</td>
 <td>TK</td>
 <td></td>
-<td><strong>en_TK</strong>, en_US, tkl</td>
+<td><strong>en_TK</strong>, en_US, tkl, ur_PK</td>
 <td></td>
 </tr>
 <tr>
