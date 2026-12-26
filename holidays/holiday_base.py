@@ -1547,4 +1547,8 @@ class HolidaySum(HolidayBase):
             if year not in operand.years:
                 operand.years.add(year)
                 operand._populate(year)
-            self.update(cast("dict[DateLike, str]", operand))
+            # Preserve edits in previously populated years, but keep custom dates
+            # outside the populated years of non-expanding calendars.
+            for dt, name in operand.items():
+                if dt.year == year or dt.year not in self.years:
+                    self[dt] = name
