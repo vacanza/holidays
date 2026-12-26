@@ -1208,6 +1208,20 @@ class TestHolidaySum(TestCase):
         self.assertIn(workday, hb_reversed.weekend_workdays)
         self.assertTrue(hb_reversed.is_working_day(workday))
 
+    def test_add_weekend_workdays_holiday_collision(self):
+        cn = CN(years=2025)
+        us = US(years=2025)
+        workday = date(2025, 1, 26)
+        us[workday] = "Custom Holiday"
+
+        self.assertIn(workday, cn.weekend_workdays)
+        self.assertTrue(cn.is_working_day(workday))
+
+        for hb_combined in (cn + us, us + cn):
+            self.assertIn(workday, hb_combined)
+            self.assertIn(workday, hb_combined.weekend_workdays)
+            self.assertFalse(hb_combined.is_working_day(workday))
+
 
 class TestInheritance(TestCase):
     def setUp(self):

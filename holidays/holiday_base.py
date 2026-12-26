@@ -1282,7 +1282,7 @@ class HolidayBase(dict[date, str]):
             True if the date is a working day, False if it is a holiday or weekend.
         """
         dt = self.__keytransform__(key)
-        return dt in self.weekend_workdays if self._is_weekend(dt) else dt not in self
+        return dt not in self and (not self._is_weekend(dt) or dt in self.weekend_workdays)
 
     def pop(self, key: DateLike, default: str | Any = _DEFAULT_NOT_GIVEN) -> str | Any:
         """Remove a holiday for a given date and return its name.
