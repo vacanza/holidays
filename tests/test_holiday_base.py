@@ -18,7 +18,7 @@ from unittest.mock import patch
 
 from holidays.calendars.gregorian import JAN, FEB, OCT, DEC, MON, TUE, SAT, SUN, WINTER_SOLSTICE
 from holidays.constants import HOLIDAY_NAME_DELIMITER, OPTIONAL, PUBLIC, SCHOOL
-from holidays.countries import HK, IM, JP, NO, SA, SJ, UA, US
+from holidays.countries import CN, HK, IM, JP, NO, SA, SJ, UA, US
 from holidays.financial import XSAU, XWAR
 from holidays.groups.christian import ChristianHolidays
 from holidays.groups.custom import StaticHolidays
@@ -1192,6 +1192,21 @@ class TestHolidaySum(TestCase):
         self.hb_combined = sum(CountryStub1(subdiv=subdiv) for subdiv in CountryStub1.subdivisions)
         self.assertEqual(self.hb_combined.country, CountryStub1.country)
         self.assertEqual(self.hb_combined.subdiv, list(CountryStub1.subdivisions))
+
+    def test_add_weekend_workdays(self):
+        cn = CN(years=2025)
+        workday = date(2025, 1, 26)
+
+        self.assertIn(workday, cn.weekend_workdays)
+        self.assertTrue(cn.is_working_day(workday))
+
+        hb_combined = cn + US(years=2025)
+        self.assertIn(workday, hb_combined.weekend_workdays)
+        self.assertTrue(hb_combined.is_working_day(workday))
+
+        hb_reversed = US(years=2025) + cn
+        self.assertIn(workday, hb_reversed.weekend_workdays)
+        self.assertTrue(hb_reversed.is_working_day(workday))
 
 
 class TestInheritance(TestCase):
