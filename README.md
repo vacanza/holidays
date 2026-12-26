@@ -587,7 +587,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Denmark</td>
 <td>DK</td>
 <td></td>
-<td><strong>da</strong>, en_US, th, uk</td>
+<td><strong>da</strong>, en_US, hi, th, uk</td>
 <td>OPTIONAL</td>
 </tr>
 <tr>
@@ -2161,7 +2161,7 @@ code when available. The following financial markets are available:
 <td>Nasdaq Copenhagen</td>
 <td>XCSE</td>
 <td>Nasdaq Copenhagen market holidays</td>
-<td><strong>da</strong>, en_US, th, uk</td>
+<td><strong>da</strong>, en_US, hi, th, uk</td>
 <td></td>
 </tr>
 <tr>
