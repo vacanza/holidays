@@ -1,0 +1,144 @@
+#  holidays
+#  --------
+#  A fast, efficient Python library for generating country, province and state
+#  specific sets of holidays on the fly. It aims to make determining whether a
+#  specific date is a holiday as fast and flexible as possible.
+#
+#  Authors: Vacanza Team and individual contributors (see CONTRIBUTORS file)
+#           dr-prodigy <dr.prodigy.github@gmail.com> (c) 2017-2023
+#           ryanss <ryanssdev@icloud.com> (c) 2014-2017
+#  Website: https://github.com/vacanza/holidays
+#  License: MIT (see LICENSE file)
+#
+# Austria holidays ru localization.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Holidays 0.112\n"
+"Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
+"POT-Creation-Date: 2026-12-26 12:40+0100\n"
+"PO-Revision-Date: 2026-12-26 12:40+0100\n"
+"Last-Translator: Nikolaj Sankov <n.sankov@icloud.com>\n"
+"Language-Team: Holidays Localization Team\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Lingva 5.0.7\n"
+"X-Source-Language: de\n"
+
+#. New Year's Day.
+msgid "Neujahr"
+msgstr "Новый год"
+
+#. Epiphany.
+msgid "Heilige Drei Könige"
+msgstr "Праздник трёх волхвов"
+
+#. Easter Monday.
+msgid "Ostermontag"
+msgstr "Пасхальный понедельник"
+
+#. Labor Day.
+msgid "Staatsfeiertag"
+msgstr "День труда"
+
+#. Ascension Day.
+msgid "Christi Himmelfahrt"
+msgstr "Вознесение Господне"
+
+#. Pentecost Monday.
+msgid "Pfingstmontag"
+msgstr "Понедельник после Троицы"
+
+#. Saint Peter and Saint Paul's Day.
+msgid "Peter und Paul"
+msgstr "День святых Петра и Павла"
+
+#. Corpus Christi.
+msgid "Fronleichnam"
+msgstr "Праздник Тела и Крови Христовых"
+
+#. Assumption Day.
+msgid "Mariä Himmelfahrt"
+msgstr "Вознесение Девы Марии"
+
+#. National Day.
+msgid "Nationalfeiertag"
+msgstr "Национальный праздник"
+
+#. All Saints' Day.
+msgid "Allerheiligen"
+msgstr "День всех святых"
+
+#. Immaculate Conception.
+msgid "Mariä Empfängnis"
+msgstr "Непорочное зачатие Девы Марии"
+
+#. Christmas Day.
+msgid "Christtag"
+msgstr "Рождество Христово"
+
+#. Saint Stephen's Day.
+msgid "Stephanstag"
+msgstr "День святого Стефана"
+
+#. Good Friday.
+msgid "Karfreitag"
+msgstr "Страстная пятница"
+
+#. Christmas Eve.
+msgid "Heiliger Abend"
+msgstr "Рождественский сочельник"
+
+#. New Year's Eve.
+msgid "Silvester"
+msgstr "Канун Нового года"
+
+#. Christmas Break.
+msgid "Weihnachtsferien"
+msgstr "Рождественские каникулы"
+
+#. Semester Break.
+msgid "Semesterferien"
+msgstr "Семестровые каникулы"
+
+#. Easter Break.
+msgid "Osterferien"
+msgstr "Пасхальные каникулы"
+
+#. Whit Break.
+msgid "Pfingstferien"
+msgstr "Каникулы на Троицу"
+
+#. Summer Break.
+msgid "Hauptferien"
+msgstr "Летние каникулы"
+
+#. Autumn Break.
+msgid "Herbstferien"
+msgstr "Осенние каникулы"
+
+#. Saint Martin's Day.
+msgid "Hl. Martin"
+msgstr "День святого Мартина"
+
+#. Saint Joseph's Day.
+msgid "Hl. Josef"
+msgstr "День святого Иосифа"
+
+#. 1920 Carinthian plebiscite.
+msgid "Tag der Volksabstimmung"
+msgstr "Годовщина плебисцита 1920 года в Каринтии"
+
+#. Saint Leopold's Day.
+msgid "Hl. Leopold"
+msgstr "День святого Леопольда"
+
+#. Saint Florian's Day.
+msgid "Hl. Florian"
+msgstr "День святого Флориана"
+
+#. Saint Rupert's Day.
+msgid "Hl. Rupert"
+msgstr "День святого Руперта"

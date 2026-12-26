@@ -111,7 +111,7 @@ class Austria(HolidayBase, ChristianHolidays, InternationalHolidays):
         "W": "9",
     }
     supported_categories = (BANK, PROTESTANT, PUBLIC, SCHOOL)
-    supported_languages = ("de", "en_US", "th", "uk")
+    supported_languages = ("de", "en_US", "ru", "th", "uk")
 
     # § 2 Abs. 2 Z 1 lit. b: the February week each Bundesland's Semesterferien starts in.
     semester_break_weeks = {
