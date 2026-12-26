@@ -2345,7 +2345,7 @@ class IndiaStaticHolidays:
     name_shri_panchami = tr("Shri Panchami")
 
     # Ram Navami.
-    name_ram_navami = "Ram Navami"
+    name_ram_navami = tr("Ram Navami")
 
     # Guru Tegh Bahadur's Martyrdom Day.
     name_guru_tegh_bahadur_martyrdom_day = tr("Guru Tegh Bahadur's Shaheedi Diwas")
