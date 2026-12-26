@@ -17,8 +17,8 @@ msgstr ""
 "Project-Id-Version: Holidays 0.70\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2025-03-30 02:24+0530\n"
-"PO-Revision-Date: 2025-03-30 02:24+0530\n"
-"Last-Translator: Kriti Birda <workwithkritibirda@gmail.com>\n"
+"PO-Revision-Date: 2026-12-27 04:11+0530\n"
+"Last-Translator: Aditi <aditibhadouriya@users.noreply.github.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
@@ -30,82 +30,82 @@ msgstr ""
 #. %s (estimated).
 #, c-format
 msgid "%s (estimé)"
-msgstr ""
+msgstr "%s (estimé)"
 
 #. Day after the %s.
 #, c-format
 msgid "Lendemain de la %s"
-msgstr ""
+msgstr "Lendemain de la %s"
 
 #. Day after the %s (estimated).
 #, c-format
 msgid "Lendemain de la %s (estimé)"
-msgstr ""
+msgstr "Lendemain de la %s (estimé)"
 
 #. New Year's Day.
 msgid "1er janvier"
-msgstr ""
+msgstr "1er janvier"
 
 #. Easter Monday.
 msgid "Lundi de Pâques"
-msgstr ""
+msgstr "Lundi de Pâques"
 
 #. Labor Day.
 msgid "Fête du travail"
-msgstr ""
+msgstr "Fête du travail"
 
 #. Ascension Day.
 msgid "Jour de l'Ascension"
-msgstr ""
+msgstr "Jour de l'Ascension"
 
 #. Pentecost Monday.
 msgid "Lundi de Pentecôte"
-msgstr ""
+msgstr "Lundi de Pentecôte"
 
 #. Independence Day.
 msgid "Fête Nationale"
-msgstr ""
+msgstr "Fête Nationale"
 
 #. Assumption Day.
 msgid "Fête de l'Assomption"
-msgstr ""
+msgstr "Fête de l'Assomption"
 
 #. National Peace Day.
 msgid "Journée Nationale de la Paix"
-msgstr ""
+msgstr "Journée Nationale de la Paix"
 
 #. All Saints' Day.
 msgid "Fête de la Toussaint"
-msgstr ""
+msgstr "Fête de la Toussaint"
 
 #. Anniversary of death of President Felix Houphouet-Boigny.
 msgid "Anniversaire du décès du Président Felix Houphouet-Boigny"
-msgstr ""
+msgstr "Anniversaire du décès du Président Felix Houphouet-Boigny"
 
 #. Christmas Day.
 msgid "Fête de Noël"
-msgstr ""
+msgstr "Fête de Noël"
 
 #. Day after Prophet's Birthday.
 msgid "Lendemain de l'Anniversaire de la Naissance du Prophète Mahomet"
-msgstr ""
+msgstr "Lendemain de l'Anniversaire de la Naissance du Prophète Mahomet"
 
 #. Day after Night of Power.
 msgid "Lendemain de la Nuit du Destin"
-msgstr ""
+msgstr "Lendemain de la Nuit du Destin"
 
 #. Eid al-Fitr.
 msgid "Fête de fin du Ramadan"
-msgstr ""
+msgstr "Fête de fin du Ramadan"
 
 #. Eid al-Adha.
 msgid "Fête de la Tabaski"
-msgstr ""
+msgstr "Fête de la Tabaski"
 
 #. Public holiday for Presidential election preparation.
 msgid "Jour férié pour la préparation de l'élection présidentielle"
-msgstr ""
+msgstr "Jour férié pour la préparation de l'élection présidentielle"
 
 #. 2024 African Cup of Nations Victory.
 msgid "Victoire à la Coupe d'Afrique des Nations 2024"
-msgstr ""
+msgstr "Victoire à la Coupe d'Afrique des Nations 2024"

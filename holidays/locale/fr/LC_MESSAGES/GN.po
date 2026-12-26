@@ -17,8 +17,8 @@ msgstr ""
 "Project-Id-Version: Holidays 0.70\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2025-03-31 15:39+0530\n"
-"PO-Revision-Date: 2025-03-31 15:39+0530\n"
-"Last-Translator: Nalin Gupta <nalinguptaofficial@gmail.com>\n"
+"PO-Revision-Date: 2026-12-27 04:28+0530\n"
+"Last-Translator: Aditi <aditibhadouriya@users.noreply.github.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
@@ -30,70 +30,70 @@ msgstr ""
 #. %s (estimated).
 #, c-format
 msgid "%s (estimé)"
-msgstr ""
+msgstr "%s (estimé)"
 
 #. Day after the %s.
 #, c-format
 msgid "Lendemain de la %s"
-msgstr ""
+msgstr "Lendemain de la %s"
 
 #. Day after the %s (estimated).
 #, c-format
 msgid "Lendemain de la %s (estimé)"
-msgstr ""
+msgstr "Lendemain de la %s (estimé)"
 
 #. New Year's Day.
 msgid "Fête du Nouvel an"
-msgstr ""
+msgstr "Fête du Nouvel an"
 
 #. Second Republic Day.
 msgid "Jour de la Deuxième République"
-msgstr ""
+msgstr "Jour de la Deuxième République"
 
 #. Easter Monday.
 msgid "Lundi de Pâques"
-msgstr ""
+msgstr "Lundi de Pâques"
 
 #. Labor Day.
 msgid "Fête du Travail"
-msgstr ""
+msgstr "Fête du Travail"
 
 #. Africa Day.
 msgid "Anniversaire de l'Union Africaine"
-msgstr ""
+msgstr "Anniversaire de l'Union Africaine"
 
 #. Assumption Day.
 msgid "Assomption"
-msgstr ""
+msgstr "Assomption"
 
 #. Independence Day.
 msgid "Fête anniversaire de l'indépendance de la Guinée"
-msgstr ""
+msgstr "Fête anniversaire de l'indépendance de la Guinée"
 
 #. All Saints' Day.
 msgid "Toussaint"
-msgstr ""
+msgstr "Toussaint"
 
 #. Christmas Day.
 msgid "Fête de Noël"
-msgstr ""
+msgstr "Fête de Noël"
 
 #. Day after Prophet's Birthday.
 msgid "Lendemain de la nuit du Maoloud"
-msgstr ""
+msgstr "Lendemain de la nuit du Maoloud"
 
 #. Day after Night of Power.
 msgid "Lendemain de la nuit Lailatoul Qadr"
-msgstr ""
+msgstr "Lendemain de la nuit Lailatoul Qadr"
 
 #. Eid al-Fitr.
 msgid "Jour de l'Aïd el-Fitr"
-msgstr ""
+msgstr "Jour de l'Aïd el-Fitr"
 
 #. Eid al-Adha.
 msgid "Jour de la Tabaski"
-msgstr ""
+msgstr "Jour de la Tabaski"
 
 #. Day after Eid al-Adha.
 msgid "Lendemain de la Tabaski"
-msgstr ""
+msgstr "Lendemain de la Tabaski"

@@ -17,8 +17,8 @@ msgstr ""
 "Project-Id-Version: Holidays 0.110\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2026-11-28 21:00+0530\n"
-"PO-Revision-Date: 2026-11-28 21:00+0530\n"
-"Last-Translator: Nayan Sharma <nayansharma8123@gmail.com>\n"
+"PO-Revision-Date: 2026-12-27 04:12+0530\n"
+"Last-Translator: Aditi <aditibhadouriya@users.noreply.github.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
@@ -30,62 +30,62 @@ msgstr ""
 #. %s (estimated).
 #, c-format
 msgid "%s (estimé)"
-msgstr ""
+msgstr "%s (estimé)"
 
 #. %s (observed, estimated).
 #, c-format
 msgid "%s (observé, estimé)"
-msgstr ""
+msgstr "%s (observé, estimé)"
 
 #. %s (observed).
 #, c-format
 msgid "%s (observé)"
-msgstr ""
+msgstr "%s (observé)"
 
 #. New Year's Day.
 msgid "Jour de l'an"
-msgstr ""
+msgstr "Jour de l'an"
 
 #. Youth Day.
 msgid "Fête de la Jeunesse"
-msgstr ""
+msgstr "Fête de la Jeunesse"
 
 #. Good Friday.
 msgid "Vendredi saint"
-msgstr ""
+msgstr "Vendredi saint"
 
 #. Labor Day.
 msgid "Fête du Travail"
-msgstr ""
+msgstr "Fête du Travail"
 
 #. National Day.
 msgid "Fête nationale"
-msgstr ""
+msgstr "Fête nationale"
 
 #. Ascension Day.
 msgid "Ascension"
-msgstr ""
+msgstr "Ascension"
 
 #. Assumption Day.
 msgid "Assomption"
-msgstr ""
+msgstr "Assomption"
 
 #. Christmas Day.
 msgid "Noël"
-msgstr ""
+msgstr "Noël"
 
 #. Eid al-Fitr.
 msgid "Aïd el-Fitr"
-msgstr ""
+msgstr "Aïd el-Fitr"
 
 #. Eid al-Adha.
 msgid "Aïd al-Adha"
-msgstr ""
+msgstr "Aïd al-Adha"
 
 #. Prophet's Birthday.
 msgid "Naissance du Prophète Mouhammad"
-msgstr ""
+msgstr "Naissance du Prophète Mouhammad"
 
 #. Public Holiday.
 msgid "Jour férié"
-msgstr ""
+msgstr "Jour férié"

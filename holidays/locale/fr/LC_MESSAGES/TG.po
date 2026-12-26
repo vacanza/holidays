@@ -17,8 +17,8 @@ msgstr ""
 "Project-Id-Version: Holidays 0.73\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2025-05-07 04:17+0530\n"
-"PO-Revision-Date: 2025-05-07 04:17+0530\n"
-"Last-Translator: Roshan Pradhan <roshanpradhan2048@gmail.com>\n"
+"PO-Revision-Date: 2026-12-27 04:49+0530\n"
+"Last-Translator: Aditi <aditibhadouriya@users.noreply.github.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
@@ -30,64 +30,64 @@ msgstr ""
 #. %s (estimated).
 #, c-format
 msgid "%s (estimé)"
-msgstr ""
+msgstr "%s (estimé)"
 
 #. New Year's Day.
 msgid "Jour de l'an"
-msgstr ""
+msgstr "Jour de l'an"
 
 #. Liberation Day.
 msgid "Fête de la libération nationale"
-msgstr ""
+msgstr "Fête de la libération nationale"
 
 #. Easter Monday.
 msgid "Lundi de Pâques"
-msgstr ""
+msgstr "Lundi de Pâques"
 
 #. Independence Day.
 msgid "Fête de l'indépendance"
-msgstr ""
+msgstr "Fête de l'indépendance"
 
 #. Labor Day.
 msgid "Fête du travail"
-msgstr ""
+msgstr "Fête du travail"
 
 #. Ascension Day.
 msgid "Fête de l'Ascension"
-msgstr ""
+msgstr "Fête de l'Ascension"
 
 #. Pentecost Monday.
 msgid "Lundi de Pentecôte"
-msgstr ""
+msgstr "Lundi de Pentecôte"
 
 #. Martyrs' Day.
 msgid "Fête des Martyrs"
-msgstr ""
+msgstr "Fête des Martyrs"
 
 #. Assumption Day.
 msgid "Assomption"
-msgstr ""
+msgstr "Assomption"
 
 #. All Saints' Day.
 msgid "Toussaint"
-msgstr ""
+msgstr "Toussaint"
 
 #. Christmas Day.
 msgid "Noël"
-msgstr ""
+msgstr "Noël"
 
 #. First Day of Ramadan.
 msgid "Ramadan"
-msgstr ""
+msgstr "Ramadan"
 
 #. Eid al-Fitr.
 msgid "l'Aïd El-Fitr"
-msgstr ""
+msgstr "l'Aïd El-Fitr"
 
 #. Eid al-Adha.
 msgid "Tabaski"
-msgstr ""
+msgstr "Tabaski"
 
 #. Anniversary of the Failed Attack on Lomé.
 msgid "Anniversaire de l'attentat manqué contre Lomé"
-msgstr ""
+msgstr "Anniversaire de l'attentat manqué contre Lomé"

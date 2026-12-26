@@ -17,8 +17,8 @@ msgstr ""
 "Project-Id-Version: Holidays 0.110\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2026-10-16 12:35+0530\n"
-"PO-Revision-Date: 2026-10-19 20:02+0530\n"
-"Last-Translator: Raj Sanjay Jadhav <sj41244124@gmail.com>\n"
+"PO-Revision-Date: 2026-12-27 04:29+0530\n"
+"Last-Translator: Aditi <aditibhadouriya@users.noreply.github.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
@@ -30,64 +30,64 @@ msgstr ""
 #. %s (estimated).
 #, c-format
 msgid "%s (estimé)"
-msgstr ""
+msgstr "%s (estimé)"
 
 #. New Year's Day.
 msgid "Jour de l'an"
-msgstr ""
+msgstr "Jour de l'an"
 
 #. National Reconciliation Day.
 msgid "Jour de la Réconciliation nationale"
-msgstr ""
+msgstr "Jour de la Réconciliation nationale"
 
 #. Cheikh al Maarouf Day.
 msgid "Journée Cheikh Al Maarouf"
-msgstr ""
+msgstr "Journée Cheikh Al Maarouf"
 
 #. International Labor Day.
 msgid "Fête internationale du Travail"
-msgstr ""
+msgstr "Fête internationale du Travail"
 
 #. Independence Day.
 msgid "Fête de l'Indépendance"
-msgstr ""
+msgstr "Fête de l'Indépendance"
 
 #. Day after Independence Day.
 msgid "Lendemain de la Fête d'Indépendance"
-msgstr ""
+msgstr "Lendemain de la Fête d'Indépendance"
 
 #. Day of the Admission of the Comoros to the United Nations.
 msgid "Jour de l'Admission des Comores aux Nations Unies"
-msgstr ""
+msgstr "Jour de l'Admission des Comores aux Nations Unies"
 
 #. Maore Day.
 msgid "Journée Maoré"
-msgstr ""
+msgstr "Journée Maoré"
 
 #. Islamic New Year.
 msgid "Premier jour de l'an musulman"
-msgstr ""
+msgstr "Premier jour de l'an musulman"
 
 #. Prophet's Birthday.
 msgid "Jour de la Naissance du Prophète Muhammad"
-msgstr ""
+msgstr "Jour de la Naissance du Prophète Muhammad"
 
 #. Isra' and Mi'raj.
 msgid "Miradj"
-msgstr ""
+msgstr "Miradj"
 
 #. Eid al-Fitr.
 msgid "Id-El-Fitr"
-msgstr ""
+msgstr "Id-El-Fitr"
 
 #. Eid al-Adha.
 msgid "Id-El-Kabir"
-msgstr ""
+msgstr "Id-El-Kabir"
 
 #. National Holiday.
 msgid "Jour férié national"
-msgstr ""
+msgstr "Jour férié national"
 
 #. Election Partial Day Holiday.
 msgid "Journée chômée partielle d'élection"
-msgstr ""
+msgstr "Journée chômée partielle d'élection"

@@ -17,8 +17,8 @@ msgstr ""
 "Project-Id-Version: Holidays 0.107\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2026-10-09 20:33+0500\n"
-"PO-Revision-Date: 2026-10-09 20:39+0500\n"
-"Last-Translator: Syed Ahmer Shah <syedahmershahofficial@gmail.com>\n"
+"PO-Revision-Date: 2026-12-27 04:49+0530\n"
+"Last-Translator: Aditi <aditibhadouriya@users.noreply.github.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
@@ -30,66 +30,66 @@ msgstr ""
 #. %s (estimated).
 #, c-format
 msgid "%s (estimé)"
-msgstr ""
+msgstr "%s (estimé)"
 
 #. %s (observed, estimated).
 #, c-format
 msgid "%s (observé, estimé)"
-msgstr ""
+msgstr "%s (observé, estimé)"
 
 #. %s (observed).
 #, c-format
 msgid "%s (observé)"
-msgstr ""
+msgstr "%s (observé)"
 
 #. New Year's Day.
 msgid "Jour de l'An"
-msgstr ""
+msgstr "Jour de l'An"
 
 #. International Women's Day.
 msgid "Journée internationale de la femme"
-msgstr ""
+msgstr "Journée internationale de la femme"
 
 #. Easter Monday.
 msgid "Lundi de Pâques"
-msgstr ""
+msgstr "Lundi de Pâques"
 
 #. Labor Day.
 msgid "Fête du Travail"
-msgstr ""
+msgstr "Fête du Travail"
 
 #. Independence Day.
 msgid "Anniversaire de la Proclamation de l'Indépendance"
-msgstr ""
+msgstr "Anniversaire de la Proclamation de l'Indépendance"
 
 #. All Saints' Day.
 msgid "Fête de la Toussaint"
-msgstr ""
+msgstr "Fête de la Toussaint"
 
 #. Republic Day.
 msgid "Anniversaire de la Proclamation de la République"
-msgstr ""
+msgstr "Anniversaire de la Proclamation de la République"
 
 #. Freedom and Democracy Day.
 msgid "Journée de la Liberté et de la Démocratie"
-msgstr ""
+msgstr "Journée de la Liberté et de la Démocratie"
 
 #. Christmas Day.
 msgid "Fête de Noël"
-msgstr ""
+msgstr "Fête de Noël"
 
 #. Eid al-Fitr.
 msgid "Aïd El Fitir"
-msgstr ""
+msgstr "Aïd El Fitir"
 
 #. Eid al-Adha.
 msgid "Aïd El Adha"
-msgstr ""
+msgstr "Aïd El Adha"
 
 #. Prophet's Birthday.
 msgid "Maouloud El Nebi"
-msgstr ""
+msgstr "Maouloud El Nebi"
 
 #. Funeral of Idriss Déby Itno.
 msgid "Funérailles d'Idriss Déby Itno"
-msgstr ""
+msgstr "Funérailles d'Idriss Déby Itno"
