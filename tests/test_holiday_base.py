@@ -787,6 +787,12 @@ class TestEqualityInequality(TestCase):
         self.assertEqual(hb_8, hb_9)
         self.assertEqual(hb_9, hb_8)
 
+        hb_10 = CountryStub1(categories=PUBLIC)
+        hb_11 = CountryStub1(categories=(PUBLIC, SCHOOL))
+        hb_12 = CountryStub1(categories=(SCHOOL, PUBLIC))
+        self.assertEqual(hb_1, hb_10)
+        self.assertEqual(hb_11, hb_12)
+
         # Use assertFalse instead of assertNotEqual as we want to check "==" explicitly.
         self.assertFalse(hb_1 == {})
         self.assertFalse(hb_2 == {})
@@ -797,6 +803,12 @@ class TestEqualityInequality(TestCase):
         self.assertFalse(hb_3 == hb_1)
         self.assertFalse(hb_2 == hb_3)
         self.assertFalse(hb_3 == hb_2)
+        self.assertFalse(hb_10 == CountryStub1(categories=SCHOOL))
+        self.assertFalse(hb_10 == hb_11)
+        self.assertFalse(
+            CountryStub1(years=2014, categories=PUBLIC)
+            == CountryStub1(years=2014, categories=(PUBLIC, SCHOOL))
+        )
 
     def test_ne(self):
         hb_1 = CountryStub1()
@@ -832,10 +844,23 @@ class TestEqualityInequality(TestCase):
         self.assertNotEqual(hb_8, hb_9)
         self.assertNotEqual(hb_9, hb_8)
 
+        hb_10 = CountryStub1(categories=PUBLIC)
+        hb_11 = CountryStub1(categories=SCHOOL)
+        hb_12 = CountryStub1(categories=(PUBLIC, SCHOOL))
+        self.assertNotEqual(hb_10, hb_11)
+        self.assertNotEqual(hb_11, hb_10)
+        self.assertNotEqual(hb_10, hb_12)
+        self.assertNotEqual(
+            CountryStub1(years=2014, categories=PUBLIC),
+            CountryStub1(years=2014, categories=(PUBLIC, SCHOOL)),
+        )
+
         # Use assertFalse instead of assertEqual in order to check "!=" explicitly.
         self.assertFalse(hb_1 != hb_1)
         self.assertFalse(hb_2 != hb_2)
         self.assertFalse(hb_3 != hb_3)
+        self.assertFalse(hb_1 != hb_10)
+        self.assertFalse(hb_12 != CountryStub1(categories=(SCHOOL, PUBLIC)))
 
 
 class TestGetList(TestCase):
@@ -1924,7 +1949,7 @@ class TestStr(TestCase):
 
         self.assertEqual(
             str(hb),
-            "{'country': CS1, 'expand': True, 'language': None, "
+            "{'categories': {'public'}, 'country': CS1, 'expand': True, 'language': None, "
             "'market': None, 'observed': True, 'subdiv': None, "
             "'years': set()}",
         )
@@ -1942,7 +1967,7 @@ class TestStr(TestCase):
     def test_market(self):
         self.assertEqual(
             str(MarketStub1()),
-            "{'country': None, 'expand': True, 'language': None, "
+            "{'categories': {'public'}, 'country': None, 'expand': True, 'language': None, "
             "'market': MS1, 'observed': True, 'subdiv': None, "
             "'years': set()}",
         )

@@ -757,7 +757,16 @@ class HolidayBase(dict[date, str]):
 
     @property
     def __attribute_names(self):
-        return ("country", "expand", "language", "market", "observed", "subdiv", "years")
+        return (
+            "categories",
+            "country",
+            "expand",
+            "language",
+            "market",
+            "observed",
+            "subdiv",
+            "years",
+        )
 
     @cached_property
     def _entity_code(self):
