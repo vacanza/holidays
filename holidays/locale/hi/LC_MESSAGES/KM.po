@@ -1,0 +1,89 @@
+#  holidays
+#  --------
+#  A fast, efficient Python library for generating country, province and state
+#  specific sets of holidays on the fly. It aims to make determining whether a
+#  specific date is a holiday as fast and flexible as possible.
+#
+#  Authors: Vacanza Team and individual contributors (see CONTRIBUTORS file)
+#           dr-prodigy <dr.prodigy.github@gmail.com> (c) 2017-2023
+#           ryanss <ryanssdev@icloud.com> (c) 2014-2017
+#  Website: https://github.com/vacanza/holidays
+#  License: MIT (see LICENSE file)
+#
+# Comoros holidays hi localization.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Holidays 0.112\n"
+"Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
+"POT-Creation-Date: 2026-10-16 12:35+0530\n"
+"PO-Revision-Date: 2026-12-17 22:23+0530\n"
+"Last-Translator: Supratim Haldar <supratimhaldar05@gmail.com>\n"
+"Language-Team: Holidays Localization Team\n"
+"Language: hi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Lingva 5.0.7\n"
+"X-Source-Language: fr\n"
+
+#. %s (estimated).
+#, c-format
+msgid "%s (estimé)"
+msgstr "%s (अनुमानित)"
+
+#. New Year's Day.
+msgid "Jour de l'an"
+msgstr "नए साल का दिन"
+
+#. National Reconciliation Day.
+msgid "Jour de la Réconciliation nationale"
+msgstr "राष्ट्रीय मेल-मिलाप दिवस"
+
+#. Cheikh al Maarouf Day.
+msgid "Journée Cheikh Al Maarouf"
+msgstr "शेख अल मारूफ़ दिवस"
+
+#. International Labor Day.
+msgid "Fête internationale du Travail"
+msgstr "अंतर्राष्ट्रीय श्रम दिवस"
+
+#. Independence Day.
+msgid "Fête de l'Indépendance"
+msgstr "स्वतंत्रता दिवस"
+
+#. Day after Independence Day.
+msgid "Lendemain de la Fête d'Indépendance"
+msgstr "स्वतंत्रता दिवस के बाद का दिन"
+
+#. Day of the Admission of the Comoros to the United Nations.
+msgid "Jour de l'Admission des Comores aux Nations Unies"
+msgstr "संयुक्त राष्ट्र में कोमोरोस के प्रवेश का दिन"
+
+#. Maore Day.
+msgid "Journée Maoré"
+msgstr "माओरे दिवस"
+
+#. Islamic New Year.
+msgid "Premier jour de l'an musulman"
+msgstr "इस्लामी नव वर्ष"
+
+#. Prophet's Birthday.
+msgid "Jour de la Naissance du Prophète Muhammad"
+msgstr "मिलाद-उन-नबी"
+
+#. Isra' and Mi'raj.
+msgid "Miradj"
+msgstr "शब-ए-मेराज"
+
+#. Eid al-Fitr.
+msgid "Id-El-Fitr"
+msgstr "ईद-उल-फितर"
+
+#. Eid al-Adha.
+msgid "Id-El-Kabir"
+msgstr "ईद-उल-ज़ुहा"
+
+#. National Holiday.
+msgid "Jour férié national"
+msgstr "राष्ट्रीय अवकाश"
