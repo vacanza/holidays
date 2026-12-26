@@ -339,7 +339,7 @@ class KyrgyzstanStaticHolidays:
 
     Election Day references:
         * [Law 136 from Jul 28, 2026](https://cbd.minjust.gov.kg/4-5823/edition/57545/kg)
-        * [2027](https://web.archive.org/web/20261219170413/https://shailoo.gov.kg/ru/news/8729/)
+        * [2027](https://cbd.minjust.gov.kg/6-17120/edition/59286/kg)
     """
 
     # Substituted date format.
