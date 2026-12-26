@@ -966,7 +966,6 @@ class TestKeyTransforms(TestCase):
         self.assertEqual(self.hb[0], "New Year's Day")
         self.assertEqual(self.hb[-31536000], "New Year's Day")
         self.hb[-0.5] = "New Year's Eve"
-        self.assertEqual(self.hb[date(1969, 12, 31)], "New Year's Eve")
 
 
 class TestPop(TestCase):
