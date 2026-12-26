@@ -24,9 +24,8 @@ class SinhalaCalendarHolidays(EasternCalendarHolidays):
     Sinhala Buddhist Uposatha day calculation method is different from Thai LuniSolar
     and Buddhist (Mahayana) used in East Asia.
 
-    Due to the fact that Poya (Uposatha) days are calculated astronomically
-    based on how close a particular day is closest to full moon at noon, and that
-    an extra month is added every 33 months interval, this is hardcoded for now.
+    Poya (Uposatha) dates after 2027 are calculated with
+    `scripts/calendar/sinhala_generator.py`.
 
     Adhi month dates are instead hardcoded in Sri Lanka country implementation.
     """
