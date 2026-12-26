@@ -27,6 +27,7 @@ class CaymanIslands(ObservedHolidayBase, ChristianHolidays, InternationalHoliday
         * <https://en.wikipedia.org/wiki/Public_holidays_in_the_Cayman_Islands>
         * [Public Holidays Law (2007 Revision)](https://web.archive.org/web/20250227060525/https://legislation.gov.ky/cms/images/LEGISLATION/PRINCIPAL/1964/1964-0140/PublicHolidaysAct_2007%20Revision_g.pdf)
         * [Public Holidays Order, 2024](https://web.archive.org/web/20240518181823/https://legislation.gov.ky/cms/images/LEGISLATION/AMENDING/2024/2024-O004/PublicHolidaysOrder2024SL4of2024.pdf)
+        * [Public Holidays Order, 2026](https://gov.ky/w/public-holidays-order-2026-lg63-s1)
         * [2006-2015](https://web.archive.org/web/20151014061601/http://www.gov.ky/portal/page?_pageid=1142,1592653&_dad=portal&_schema=PORTAL)
         * [2010](https://web.archive.org/web/20101129224317/http://www.gov.ky/portal/page?_pageid=1142,1592653&_dad=portal&_schema=PORTAL)
         * [2016-2018](https://web.archive.org/web/20180330170202/http://www.gov.ky:80/portal/page/portal/cighome/cayman/islands/publicholidays)
@@ -102,6 +103,10 @@ class CaymanIslands(ObservedHolidayBase, ChristianHolidays, InternationalHoliday
 
         # Constitution Day.
         self._add_holiday_1st_mon_of_jul(tr("Constitution Day"))
+
+        if self._year >= 2027:
+            # National Day of Wellness.
+            self._add_holiday_2nd_mon_of_oct(tr("National Day of Wellness"))
 
         # Remembrance Day.
         self._add_holiday_1_day_past_2nd_sun_of_nov(tr("Remembrance Day"))
