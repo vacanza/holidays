@@ -30,7 +30,6 @@ class TestTaiwanStockExchange(CommonFinancialTests, TestCase):
         name = "勞動節"
         self.assertHolidayName(name, (f"{year}-05-01" for year in range(2008, 2026)))
         obs_dts = (
-            "2010-04-30",
             "2011-05-02",
             "2016-05-02",
             "2021-04-30",
@@ -38,6 +37,7 @@ class TestTaiwanStockExchange(CommonFinancialTests, TestCase):
         )
         self.assertHolidayName(f"{name}（調整放假）", obs_dts)
         self.assertNoNonObservedHoliday(obs_dts)
+        self.assertNoHoliday("2010-04-30")
 
     def test_clearing_and_settlement(self):
         name = "無交易（僅辦理結算交割）"
