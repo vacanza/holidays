@@ -17,8 +17,8 @@ msgstr ""
 "Project-Id-Version: Holidays 0.112\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2026-12-19 19:11+0530\n"
-"PO-Revision-Date: 2026-12-22 13:16+0530\n"
-"Last-Translator: Yash Chaudhary <yvchaudhary2005@gmail.com>\n"
+"PO-Revision-Date: 2026-12-26 12:24+0900\n"
+"Last-Translator: Baek Seunghyeon <hyunever100@gmail.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: hi\n"
 "MIME-Version: 1.0\n"
@@ -177,6 +177,10 @@ msgstr "पश्चिमी ऑस्ट्रेलिया दिवस"
 #. Foundation Day.
 msgid "Foundation Day"
 msgstr "स्थापना दिवस"
+
+#. Show Day.
+msgid "Show Day"
+msgstr "शो दिवस"
 
 #. Special Public Holiday.
 msgid "Special Public Holiday"
