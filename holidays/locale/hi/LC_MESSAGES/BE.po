@@ -17,7 +17,7 @@ msgstr ""
 "Project-Id-Version: Holidays 0.112\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2023-06-27 13:17+0300\n"
-"PO-Revision-Date: 2026-12-26 18:15+0530\n"
+"PO-Revision-Date: 2026-12-26 18:42+0530\n"
 "Last-Translator: Hit Depani <depanihit090@gmail.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: hi\n"
@@ -117,7 +117,7 @@ msgstr "फ्रांसीसी समुदाय दिवस"
 
 #. All Souls' Day.
 msgid "Allerzielen"
-msgstr "सर्व आत्मा दिवस"
+msgstr "सर्व आत्माओं का दिवस"
 
 #. German-speaking Community Day.
 msgid "Feestdag van de Duitstalige Gemeenschap"
