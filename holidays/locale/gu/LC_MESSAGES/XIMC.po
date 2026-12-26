@@ -1,0 +1,139 @@
+#  holidays
+#  --------
+#  A fast, efficient Python library for generating country, province and state
+#  specific sets of holidays on the fly. It aims to make determining whether a
+#  specific date is a holiday as fast and flexible as possible.
+#
+#  Authors: Vacanza Team and individual contributors (see CONTRIBUTORS file)
+#           dr-prodigy <dr.prodigy.github@gmail.com> (c) 2017-2023
+#           ryanss <ryanssdev@icloud.com> (c) 2014-2017
+#  Website: https://github.com/vacanza/holidays
+#  License: MIT (see LICENSE file)
+#
+# Multi Commodity Exchange of India (MCX) holidays gu localization.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Holidays 0.112\n"
+"Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
+"POT-Creation-Date: 2026-12-14 23:38+0530\n"
+"PO-Revision-Date: 2026-12-26 12:08+0530\n"
+"Last-Translator: Malhar Vala <malharvala20@gmail.com>\n"
+"Language-Team: Holidays Localization Team\n"
+"Language: gu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Lingva 5.0.7\n"
+"X-Source-Language: en_IN\n"
+
+#. %s (estimated).
+#, c-format
+msgid "%s (estimated)"
+msgstr "%s (અંદાજિત)"
+
+#. Republic Day.
+msgid "Republic Day"
+msgstr "પ્રજાસત્તાક દિવસ"
+
+#. Good Friday.
+msgid "Good Friday"
+msgstr "ગુડ ફ્રાઇડે"
+
+#. Independence Day.
+msgid "Independence Day"
+msgstr "સ્વતંત્રતા દિવસ"
+
+#. Mahatma Gandhi Jayanti.
+msgid "Mahatma Gandhi Jayanti"
+msgstr "મહાત્મા ગાંધી જયંતિ"
+
+#. Diwali Laxmi Pujan.
+msgid "Diwali Laxmi Pujan"
+msgstr "દિવાળી લક્ષ્મી પૂજન"
+
+#. Christmas.
+msgid "Christmas"
+msgstr "નાતાલ"
+
+#. %s (Evening Session Closed).
+#, c-format
+msgid "%s (Evening Session Closed)"
+msgstr "%s (સાંજનું સત્ર બંધ)"
+
+#. %s (Morning Session Closed).
+#, c-format
+msgid "%s (Morning Session Closed)"
+msgstr "%s (સવારનું સત્ર બંધ)"
+
+#. New Year's Day.
+msgid "New Year's Day"
+msgstr "નવા વર્ષનો દિવસ"
+
+#. Dr. B. R. Ambedkar Jayanti.
+msgid "Dr. Baba Saheb Ambedkar Jayanti"
+msgstr "ડૉ. બાબાસાહેબ આંબેડકર જયંતિ"
+
+#. Maharashtra Day.
+msgid "Maharashtra Day"
+msgstr "મહારાષ્ટ્ર દિવસ"
+
+#. Maha Shivaratri.
+msgid "Maha Shivaratri"
+msgstr "મહાશિવરાત્રી"
+
+#. Holi.
+msgid "Holi"
+msgstr "હોળી"
+
+#. Ram Navami.
+msgid "Ram Navami"
+msgstr "રામ નવમી"
+
+#. Mahavir Jayanti.
+msgid "Mahavir Jayanti"
+msgstr "મહાવીર જયંતિ"
+
+#. Ganesh Chaturthi.
+msgid "Ganesh Chaturthi"
+msgstr "ગણેશ ચતુર્થી"
+
+#. Dussehra.
+msgid "Dussehra"
+msgstr "દશેરા"
+
+#. Diwali Balipratipada.
+msgid "Diwali Balipratipada"
+msgstr "દિવાળી બલિપ્રતિપદા"
+
+#. Guru Nanak Jayanti.
+msgid "Guru Nanak Jayanti"
+msgstr "ગુરુ નાનક જયંતિ"
+
+#. Ashura.
+msgid "Muharram"
+msgstr "મોહરમ"
+
+#. Eid al-Fitr.
+msgid "Id-Ul-Fitr (Ramadan Eid)"
+msgstr "ઈદ-ઉલ-ફિત્ર (રમઝાન ઈદ)"
+
+#. Eid al-Adha.
+msgid "Bakri Id"
+msgstr "બકરી ઈદ"
+
+#. Ram Mandir Pran Pratishtha.
+msgid "Ram Mandir Pran Pratishtha"
+msgstr "રામ મંદિર પ્રાણ પ્રતિષ્ઠા"
+
+#. Parliamentary General Election.
+msgid "Parliamentary General Election"
+msgstr "લોકસભાની સામાન્ય ચૂંટણી"
+
+#. Maharashtra Assembly Election.
+msgid "Maharashtra Assembly Election"
+msgstr "મહારાષ્ટ્ર વિધાનસભાની ચૂંટણી"
+
+#. Maharashtra Municipal Corporation Election.
+msgid "Maharashtra Municipal Corporation Election"
+msgstr "મહારાષ્ટ્ર મહાનગરપાલિકાની ચૂંટણી"
