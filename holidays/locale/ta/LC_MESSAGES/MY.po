@@ -1,0 +1,260 @@
+#  holidays
+#  --------
+#  A fast, efficient Python library for generating country, province and state
+#  specific sets of holidays on the fly. It aims to make determining whether a
+#  specific date is a holiday as fast and flexible as possible.
+#
+#  Authors: Vacanza Team and individual contributors (see CONTRIBUTORS file)
+#           dr-prodigy <dr.prodigy.github@gmail.com> (c) 2017-2023
+#           ryanss <ryanssdev@icloud.com> (c) 2014-2017
+#  Website: https://github.com/vacanza/holidays
+#  License: MIT (see LICENSE file)
+#
+# Malaysia holidays ta localization.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Holidays 0.105\n"
+"Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
+"POT-Creation-Date: 2024-04-28 21:03+0300\n"
+"PO-Revision-Date: 2026-12-26 16:40+0530\n"
+"Last-Translator: Vigneshwaran S <121950131+Vigneshwarans32241@users.noreply.github.com>\n"
+"Language-Team: Holidays Localization Team\n"
+"Language: ta\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Lingva 5.0.2\n"
+"X-Generator: Poedit 3.8\n"
+"X-Source-Language: ms_MY\n"
+
+#. %s (estimated).
+#, c-format
+msgid "%s (anggaran)"
+msgstr "%s (மதிப்பிடப்பட்டது)"
+
+#. %s (in lieu).
+#, c-format
+msgid "Cuti %s"
+msgstr "%s (அனுசரிக்கப்பட்டது)"
+
+#. %s (observed, estimated).
+#, c-format
+msgid "Cuti %s (anggaran)"
+msgstr "%s (அனுசரிக்கப்பட்டது, மதிப்பிடப்பட்டது)"
+
+#. Chinese New Year.
+msgid "Tahun Baharu Cina"
+msgstr "சீனப் புத்தாண்டு"
+
+#. Chinese New Year (Second Day).
+msgid "Tahun Baharu Cina (Hari Kedua)"
+msgstr "சீனப் புத்தாண்டு (இரண்டாம் நாள்)"
+
+#. Vesak Day.
+msgid "Hari Wesak"
+msgstr "விசாக தினம்"
+
+#. Labor Day.
+msgid "Hari Pekerja"
+msgstr "தொழிலாளர் தினம்"
+
+#. Birthday of HM Yang di-Pertuan Agong.
+msgid "Hari Keputeraan Rasmi Seri Paduka Baginda Yang di-Pertuan Agong"
+msgstr "யாங் டி-பெர்துவான் அகோங் அவர்களின் அதிகாரப்பூர்வ பிறந்தநாள்"
+
+#. National Day.
+msgid "Hari Kebangsaan"
+msgstr "தேசிய தினம்"
+
+#. Malaysia Day.
+msgid "Hari Malaysia"
+msgstr "மலேசியா தினம்"
+
+#. Christmas Day.
+msgid "Hari Krismas"
+msgstr "கிறிஸ்துமஸ் தினம்"
+
+#. Islamic New Year.
+msgid "Awal Muharam"
+msgstr "முஹரம் புத்தாண்டு"
+
+#. Prophet Muhammad's Birthday.
+msgid "Hari Keputeraan Nabi Muhammad S.A.W."
+msgstr "நபிகள் நாயகம் (ஸல்) அவர்களின் பிறந்தநாள்"
+
+#. Eid al-Fitr.
+msgid "Hari Raya Puasa"
+msgstr "ஹரி ராயா புவாசா"
+
+#. Eid al-Fitr (Second Day).
+msgid "Hari Raya Puasa (Hari Kedua)"
+msgstr "ஹரி ராயா புவாசா (இரண்டாம் நாள்)"
+
+#. Eid al-Adha.
+msgid "Hari Raya Qurban"
+msgstr "ஹரி ராயா குர்பான்"
+
+#. Diwali.
+msgid "Hari Deepavali"
+msgstr "தீபாவளி"
+
+#. New Year's Day.
+msgid "Tahun Baharu"
+msgstr "புத்தாண்டு தினம்"
+
+#. Federal Territory Day.
+msgid "Hari Wilayah Persekutuan"
+msgstr "மத்திய ஆட்சிப் பிரதேச தினம்"
+
+#. Nuzul Al-Quran Day.
+msgid "Hari Nuzul Al-Quran"
+msgstr "நுசுல் அல்குர்ஆன் தினம்"
+
+#. Thaipusam.
+msgid "Hari Thaipusam"
+msgstr "தைப்பூசம்"
+
+#. Birthday of the Sultan of Johor.
+msgid "Hari Keputeraan Sultan Johor"
+msgstr "ஜொகூர் சுல்தான் பிறந்தநாள்"
+
+#. The Sultan of Johor Hol.
+msgid "Hari Hol Almarhum Sultan Iskandar"
+msgstr "மறைந்த சுல்தான் இஸ்கந்தர் நினைவு தினம் (ஹரி ஹோல்)"
+
+#. Beginning of Ramadan.
+msgid "Awal Ramadan"
+msgstr "ரமலான் மாதத் தொடக்கம்"
+
+#. Birthday of The Sultan of Kedah.
+msgid "Hari Keputeraan Sultan Kedah"
+msgstr "கெடா சுல்தான் பிறந்தநாள்"
+
+#. Isra' and Mi'raj.
+msgid "Israk dan Mikraj"
+msgstr "இஸ்ரா மிக்ராஜ்"
+
+#. Eid al-Adha (Second Day).
+msgid "Hari Raya Qurban (Hari Kedua)"
+msgstr "ஹரி ராயா குர்பான் (இரண்டாம் நாள்)"
+
+#. Birthday of the Sultan of Kelantan.
+msgid "Hari Keputeraan Sultan Kelantan"
+msgstr "கிளந்தான் சுல்தான் பிறந்தநாள்"
+
+#. Day of Arafah.
+msgid "Hari Arafah"
+msgstr "அரஃபா தினம்"
+
+#. Declaration of Independence Day.
+msgid "Hari Pengisytiharan Tarikh Kemerdekaan"
+msgstr "சுதந்திர தேதி அறிவிப்பு தினம்"
+
+#. Declaration of Malacca as a Historical City.
+msgid "Hari Perisytiharan Melaka Sebagai Bandaraya Bersejarah"
+msgstr "மலாக்கா வரலாற்று நகரமாக அறிவிக்கப்பட்ட தினம்"
+
+#. Birthday of the Governor of Malacca.
+msgid "Hari Jadi Yang di-Pertua Negeri Melaka"
+msgstr "மலாக்கா மாநில ஆளுநர் பிறந்தநாள்"
+
+#. Eid al-Fitr (Third Day).
+msgid "Hari Raya Puasa (Hari Ketiga)"
+msgstr "ஹரி ராயா புவாசா (மூன்றாம் நாள்)"
+
+#. Birthday of the Sultan of Negeri Sembilan.
+msgid "Hari Keputeraan Yang di-Pertuan Besar Negeri Sembilan"
+msgstr "நெகிரி செம்பிலான் யாங் டி-பெர்துவான் பெசார் பிறந்தநாள்"
+
+#. The Sultan of Pahang Hol.
+msgid "Hari Hol Sultan Pahang"
+msgstr "பகாங் சுல்தான் நினைவு தினம் (ஹரி ஹோல்)"
+
+#. Birthday of the Sultan of Pahang.
+msgid "Hari Keputeraan Sultan Pahang"
+msgstr "பகாங் சுல்தான் பிறந்தநாள்"
+
+#. George Town Heritage Day.
+msgid "Hari Ulang Tahun Perisytiharan Tapak Warisan Dunia"
+msgstr "ஜார்ஜ் டவுன் உலக பாரம்பரிய தினம்"
+
+#. Birthday of the Governor of Penang.
+msgid "Hari Jadi Yang di-Pertua Negeri Pulau Pinang"
+msgstr "பினாங்கு மாநில ஆளுநர் பிறந்தநாள்"
+
+#. Birthday of the Sultan of Perak.
+msgid "Hari Keputeraan Sultan Perak"
+msgstr "பேராக் சுல்தான் பிறந்தநாள்"
+
+#. Birthday of the Raja of Perlis.
+msgid "Hari Ulang Tahun Keputeraan Raja Perlis"
+msgstr "பெர்லிஸ் ராஜா பிறந்தநாள்"
+
+#. Birthday of The Sultan of Selangor.
+msgid "Hari Keputeraan Sultan Selangor"
+msgstr "சிலாங்கூர் சுல்தான் பிறந்தநாள்"
+
+#. Anniversary of the Installation of the Sultan of Terengganu.
+msgid "Hari Ulang Tahun Pertabalan Sultan Terengganu"
+msgstr "திரங்கானு சுல்தான் முடிசூட்டு விழா நினைவு தினம்"
+
+#. Birthday of the Sultan of Terengganu.
+msgid "Hari Keputeraan Sultan Terengganu"
+msgstr "திரங்கானு சுல்தான் பிறந்தநாள்"
+
+#. Good Friday.
+msgid "Good Friday"
+msgstr "புனித வெள்ளி"
+
+#. Pesta Kaamatan.
+msgid "Pesta Kaamatan"
+msgstr "காமாத்தான் விழா"
+
+#. Birthday of the Governor of Sabah.
+msgid "Hari Jadi Yang di-Pertua Negeri Sabah"
+msgstr "சபா மாநில ஆளுநர் பிறந்தநாள்"
+
+#. Christmas Eve.
+msgid "Krismas (Eve)"
+msgstr "கிறிஸ்துமஸ் முன்தினம்"
+
+#. Dayak Festival Day.
+msgid "Perayaan Hari Gawai Dayak"
+msgstr "கவாய் தயாக் விழா"
+
+#. Birthday of the Governor of Sarawak.
+msgid "Hari Jadi Yang di-Pertua Negeri Sarawak"
+msgstr "சரவாக் மாநில ஆளுநர் பிறந்தநாள்"
+
+#. Sarawak Independence Day.
+msgid "Hari Kemerdekaan Sarawak"
+msgstr "சரவாக் சுதந்திர தினம்"
+
+#. General election additional holiday.
+msgid "Cuti Peristiwa (pilihan raya umum)"
+msgstr "சிறப்பு விடுமுறை (பொதுத் தேர்தல்)"
+
+#. Additional holiday.
+msgid "Cuti Peristiwa"
+msgstr "சிறப்பு விடுமுறை"
+
+#. Malaysia Cup Holiday.
+msgid "Cuti Piala Malaysia"
+msgstr "மலேசியா கோப்பை விடுமுறை"
+
+#. Eid al-Fitr (additional holiday).
+msgid "Hari Raya Puasa (pergantian hari)"
+msgstr "ஹரி ராயா புவாசா (நாள் மாற்றம்)"
+
+#. Day of Installation of the 15th Yang di-Pertuan Agong.
+msgid "Hari Pertabalan Yang di-Pertuan Agong ke-15"
+msgstr "15-ஆவது யாங் டி-பெர்துவான் அகோங் முடிசூட்டு விழா"
+
+#. Additional holiday in commemoration of the 2017 SEA Games.
+msgid "Cuti tambahan sempena memperingati SAT 2017"
+msgstr "2017 தென்கிழக்கு ஆசிய விளையாட்டுப் போட்டிகளை நினைவுகூரும் கூடுதல் விடுமுறை"
+
+#. Day of Installation of the 16th Yang di-Pertuan Agong.
+msgid "Hari Pertabalan Yang di-Pertuan Agong ke-16"
+msgstr "16-ஆவது யாங் டி-பெர்துவான் அகோங் முடிசூட்டு விழா"
