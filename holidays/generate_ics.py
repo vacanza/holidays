@@ -61,6 +61,23 @@ class IcsGenerator:
         parser.add_argument(
             "-l", "--language", help="Language code for holiday names (e.g., en_US, es)"
         )
+        parser.add_argument(
+            "--show-language",
+            action="store_true",
+            help="Include the ;LANGUAGE= attribute in SUMMARY fields (requires --language)",
+        )
+        parser.add_argument(
+            "--refresh-interval-weeks",
+            type=IcsGenerator.parse_refresh_interval_weeks,
+            default=None,
+            metavar="WEEKS",
+            help="Suggested calendar refresh interval in weeks (positive integer)",
+        )
+        parser.add_argument(
+            "--no-observed",
+            action="store_true",
+            help="Exclude observed holidays",
+        )
 
         output_group = parser.add_mutually_exclusive_group()
         output_group.add_argument("-o", "--output", help="Output file path")
@@ -117,6 +134,18 @@ class IcsGenerator:
     def parse_categories(value: str) -> list[str]:
         return [category.lower() for category in value.split(",")]
 
+    @staticmethod
+    def parse_refresh_interval_weeks(value: str) -> int:
+        try:
+            weeks = int(value)
+            if weeks < 1:
+                raise ValueError
+        except ValueError:
+            raise ArgumentTypeError(
+                f"Invalid refresh interval: '{value}'. Expected a positive integer"
+            )
+        return weeks
+
     def validate_code(self) -> None:
         entity_loader = getattr(holidays, self.args.code, None)
         if entity_loader is None or not isinstance(entity_loader, EntityLoader):
@@ -168,6 +197,8 @@ class IcsGenerator:
 
     def validate_language(self) -> None:
         if not self.args.language:
+            if self.args.show_language:
+                raise SystemExit("--show-language requires --language")
             return None
 
         if self.args.language not in self.entity.supported_languages:
@@ -286,8 +317,13 @@ class IcsGenerator:
                 years=range(start_year, end_year + 1),
                 categories=self.args.categories,
                 language=self.args.language,
+                observed=not self.args.no_observed,
             )
-            ICalExporter(holiday_obj).save_ics(output_path)
+            ICalExporter(
+                holiday_obj,
+                show_language=self.args.show_language,
+                refresh_interval_weeks=self.args.refresh_interval_weeks,
+            ).save_ics(output_path)
 
         except Exception as e:
             raise SystemExit(f"Failed to generate calendar: {e}")
