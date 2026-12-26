@@ -10,6 +10,7 @@
 #  Website: https://github.com/vacanza/holidays
 #  License: MIT (see LICENSE file)
 
+from datetime import date
 from unittest import TestCase
 
 from holidays import HolidayBase, financial_holidays
@@ -39,3 +40,53 @@ class TestHolidaySumExpansion(TestCase):
 
         self.assertEqual(combined.get("2027-05-04"), "Office closed")
         self.assertEqual(combined.years, {2026})
+
+    def test_expansion_includes_late_operand_additions(self):
+        first = HolidayBase(years=2026)
+        first["2026-01-26"] = "Republic Day"
+        combined = first + HolidayBase(years=2026)
+        combined.pop("2026-01-26")
+        first["2026-02-03"] = "Office closed"
+
+        combined.get("2027-01-01")
+
+        self.assertNotIn("2026-01-26", combined)
+        self.assertEqual(combined.get("2026-02-03"), "Office closed")
+
+    def test_missing_pop_does_not_suppress_new_holiday(self):
+        first = HolidayBase(years=2026)
+        combined = first + HolidayBase(years=2026)
+        self.assertIsNone(combined.pop("2026-02-03", None))
+        first["2026-02-03"] = "Office closed"
+
+        combined.get("2027-01-01")
+
+        self.assertEqual(combined.get("2026-02-03"), "Office closed")
+
+    def test_other_removals_and_explicit_reinsertion(self):
+        first = HolidayBase(years=2026)
+        first["2026-01-01"] = "New Year"
+        first["2026-01-02"] = "Company holiday"
+        combined = first + HolidayBase(years=2026)
+        del combined[date(2026, 1, 1)]
+        self.assertEqual(combined.popitem(), (date(2026, 1, 2), "Company holiday"))
+        combined["2026-01-01"] = "Replacement"
+
+        combined.get("2027-01-01")
+
+        self.assertEqual(combined.get("2026-01-01"), "Replacement")
+        self.assertNotIn("2026-01-02", combined)
+
+    def test_clear_and_rebuild(self):
+        first = HolidayBase(years=2026)
+        first["2026-01-01"] = "New Year"
+        combined = first + HolidayBase(years=2026)
+        combined.years = {2026, 2027}
+        self.assertIn("2026-01-01", combined)
+
+        combined.clear()
+        first["2026-02-03"] = "Office closed"
+        combined.get("2028-01-01")
+
+        self.assertNotIn("2026-01-01", combined)
+        self.assertEqual(combined.get("2026-02-03"), "Office closed")

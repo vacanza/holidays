@@ -723,7 +723,8 @@ class HolidayBase(dict[date, str]):
         # as if they had been given to it. Skipped while the object is still
         # being built, where __init__ populates them itself.
         if getattr(self, "_initialized", False) and key in {"categories", "observed", "years"}:
-            self.clear()
+            # Rebuilding the calendar is not an explicit removal from a HolidaySum.
+            super().clear()
             for year in tuple(self.years):  # Re-populate holidays for each year.
                 self._populate(year)
 
@@ -1542,13 +1543,36 @@ class HolidaySum(HolidayBase):
 
         return obj
 
+    @cached_property
+    def _removed_dates(self) -> set[date]:
+        return set()
+
+    def clear(self) -> None:
+        self._removed_dates.update(self.keys())
+        super().clear()
+
+    def __delitem__(self, key: date) -> None:
+        super().__delitem__(key)
+        self._removed_dates.add(key)
+
+    def pop(self, key: DateLike, default: str | Any = _DEFAULT_NOT_GIVEN) -> str | Any:
+        dt = self.__keytransform__(key)
+        if dt in self:
+            self._removed_dates.add(dt)
+        return super().pop(dt, default)
+
+    def popitem(self) -> tuple[date, str]:
+        dt, name = super().popitem()
+        self._removed_dates.add(dt)
+        return dt, name
+
     def _populate(self, year):
         for operand in self.holidays:
             if year not in operand.years:
                 operand.years.add(year)
                 operand._populate(year)
-            # Preserve edits in previously populated years, but keep custom dates
-            # outside the populated years of non-expanding calendars.
+            # Respect removals from the sum while picking up new operand dates
+            # even when their year has already been populated.
             for dt, name in operand.items():
-                if dt.year == year or dt.year not in self.years:
+                if dt not in self._removed_dates:
                     self[dt] = name
