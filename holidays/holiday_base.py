@@ -22,7 +22,7 @@ from datetime import UTC, date, datetime, timedelta
 from functools import cached_property
 from gettext import gettext, translation
 from pathlib import Path
-from typing import Any, Literal, cast
+from typing import Any, Literal, Self, cast
 
 from dateutil.parser import parse
 
@@ -43,6 +43,8 @@ from holidays.calendars.gregorian import (
 )
 from holidays.constants import HOLIDAY_NAME_DELIMITER, PUBLIC, DEFAULT_START_YEAR, DEFAULT_END_YEAR
 from holidays.helpers import _normalize_arguments, _normalize_tuple
+
+_DEFAULT_NOT_GIVEN = object()
 
 CategoryArg = str | Iterable[str]
 DateArg = date | tuple[int, int] | tuple[int, int, int]
@@ -171,6 +173,34 @@ class HolidayBase(dict[date, str]):
             raise ValueError(f"Category is not supported: {', '.join(unknown_categories)}.")
 
         return normalized
+
+    @staticmethod
+    def _normalize_years(years: YearArg | None) -> set[int]:
+        """Normalize and validate the given years, rejecting booleans.
+
+        Args:
+            years:
+                Requested year or iterable of years.
+
+        Returns:
+            The normalized years.
+
+        Raises:
+            TypeError:
+                If a boolean value is provided directly or inside an iterable,
+                or if a value cannot be converted to an integer (e.g. `None`
+                inside an iterable).
+
+            ValueError:
+                If a string value is not a valid integer.
+        """
+
+        def convert_to_year(value: Any) -> int:
+            if isinstance(value, bool):
+                raise TypeError("Cannot use bool as a year.")
+            return int(value)
+
+        return _normalize_arguments(convert_to_year, years)
 
     def __init__(
         self,
@@ -312,7 +342,7 @@ class HolidayBase(dict[date, str]):
         self.observed = observed
         self.subdiv = subdiv
         self.weekend_workdays = getattr(self, "weekend_workdays", set())
-        self.years = _normalize_arguments(int, years)
+        self.years = self._normalize_years(years)
 
         # Configure l10n related attributes.
         self._init_translation()
@@ -376,6 +406,29 @@ class HolidayBase(dict[date, str]):
 
         return dict.__contains__(cast("dict[Any, Any]", self), self.__keytransform__(key))
 
+    def __copy__(self) -> Self:
+        obj = self.__class__.__new__(self.__class__)
+        obj.__dict__.update(
+            (name, value.copy() if isinstance(value, set) else value)
+            for name, value in self.__dict__.items()
+        )
+        obj.__dict__["weekend"] = self.weekend.copy()
+        dict.update(obj, self)
+
+        return obj
+
+    def __deepcopy__(self, memo: dict[int, Any]) -> Self:
+        obj = self.__class__.__new__(self.__class__)
+        memo[id(self)] = obj
+        obj.__dict__.update(
+            (name, value if name == "tr" else copy.deepcopy(value, memo))
+            for name, value in self.__dict__.items()
+        )
+        obj.__dict__["weekend"] = copy.deepcopy(self.weekend, memo)
+        dict.update(obj, self)
+
+        return obj
+
     def __eq__(self, other: object) -> bool:
         if not isinstance(other, HolidayBase):
             return False
@@ -396,23 +449,17 @@ class HolidayBase(dict[date, str]):
             if not name.startswith(add_holiday_prefix):
                 raise e
 
-            tokens = name.split("_")
-
-            # Handle <month> <day> patterns (e.g., _add_holiday_jun_15()).
-            if len(tokens) == 5:
-                *_, month, day = tokens
-                if month in MONTHS and day in DAYS:
+            match name.removeprefix(add_holiday_prefix).split("_"):
+                # Handle <month> <day> patterns (e.g., _add_holiday_jun_15()).
+                case [month, day] if month in MONTHS and day in DAYS:
                     return lambda name: self._add_holiday(
                         name, date(self._year, MONTHS[month], int(day))
                     )
 
-            elif len(tokens) == 7:
                 # Handle <last/nth> <weekday> of <month> patterns (e.g.,
                 # _add_holiday_last_mon_of_aug() or _add_holiday_3rd_fri_of_aug()).
-                *_, number, weekday, of, month = tokens
-                if (
-                    of == "of"
-                    and (number == "last" or number[0].isdigit())
+                case [number, weekday, "of", month] if (
+                    (number == "last" or number[0].isdigit())
                     and month in MONTHS
                     and weekday in WEEKDAYS
                 ):
@@ -429,13 +476,8 @@ class HolidayBase(dict[date, str]):
                 # Handle <n> days <past/prior> easter patterns (e.g.,
                 # _add_holiday_8_days_past_easter() or
                 # _add_holiday_5_days_prior_easter()).
-                *_, days, unit, delta_direction, easter = tokens
-                if (
-                    unit in {"day", "days"}
-                    and delta_direction in {"past", "prior"}
-                    and easter == "easter"
-                    and len(days) < 3
-                    and days.isdigit()
+                case [days, "day" | "days", "past" | "prior" as delta_direction, "easter"] if (
+                    len(days) < 3 and days.isdigit()
                 ):
                     return lambda name: self._add_holiday(
                         name,
@@ -445,16 +487,19 @@ class HolidayBase(dict[date, str]):
                         ),
                     )
 
-            # Handle <n> day(s) <past/prior> <last/<nth> <weekday> of <month> patterns (e.g.,
-            # _add_holiday_1_day_past_1st_fri_of_aug() or
-            # _add_holiday_5_days_prior_last_fri_of_aug()).
-            elif len(tokens) == 10:
-                *_, days, unit, delta_direction, number, weekday, of, month = tokens
-                if (
-                    unit in {"day", "days"}
-                    and delta_direction in {"past", "prior"}
-                    and of == "of"
-                    and len(days) < 3
+                # Handle <n> day(s) <past/prior> <last/<nth> <weekday> of <month> patterns (e.g.,
+                # _add_holiday_1_day_past_1st_fri_of_aug() or
+                # _add_holiday_5_days_prior_last_fri_of_aug()).
+                case [
+                    days,
+                    "day" | "days",
+                    "past" | "prior" as delta_direction,
+                    number,
+                    weekday,
+                    "of",
+                    month,
+                ] if (
+                    len(days) < 3
                     and days.isdigit()
                     and (number == "last" or number[0].isdigit())
                     and month in MONTHS
@@ -473,16 +518,10 @@ class HolidayBase(dict[date, str]):
                         ),
                     )
 
-            # Handle <nth> <weekday> <before/from> <month> <day> patterns (e.g.,
-            # _add_holiday_1st_mon_before_jun_15() or _add_holiday_1st_mon_from_jun_15()).
-            elif len(tokens) == 8:
-                *_, number, weekday, date_direction, month, day = tokens
-                if (
-                    date_direction in {"before", "from"}
-                    and number[0].isdigit()
-                    and month in MONTHS
-                    and weekday in WEEKDAYS
-                    and day in DAYS
+                # Handle <nth> <weekday> <before/from> <month> <day> patterns (e.g.,
+                # _add_holiday_1st_mon_before_jun_15() or _add_holiday_1st_mon_from_jun_15()).
+                case [number, weekday, "before" | "from" as date_direction, month, day] if (
+                    number[0].isdigit() and month in MONTHS and weekday in WEEKDAYS and day in DAYS
                 ):
                     return lambda name: self._add_holiday(
                         name,
@@ -503,14 +542,15 @@ class HolidayBase(dict[date, str]):
             start = self.__keytransform__(key.start)
             stop = self.__keytransform__(key.stop)
 
-            if key.step is None:
-                step = 1
-            elif isinstance(key.step, int):
-                step = key.step
-            elif isinstance(key.step, timedelta):
-                step = key.step.days
-            else:
-                raise TypeError(f"Cannot convert type '{type(key.step)}' to int.")
+            match key.step:
+                case None:
+                    step = 1
+                case int():
+                    step = key.step
+                case timedelta():
+                    step = key.step.days
+                case _:
+                    raise TypeError(f"Cannot convert type '{type(key.step)}' to int.")
 
             if step == 0:
                 raise ValueError("Step value must not be zero.")
@@ -542,6 +582,30 @@ class HolidayBase(dict[date, str]):
         state = self.__dict__.copy()
         state.pop("tr", None)
         return state
+
+    def __ior__(self, other: Any) -> Self:  # type: ignore[override, misc]
+        """Update the object in place with `|=`.
+
+        Like in [update()][holidays.holiday_base.HolidayBase.update], the keys are
+        converted to `datetime.date` and the names of holidays falling on the same
+        date are merged.
+
+        Args:
+            other:
+                A dictionary (or an iterable of key/value pairs) where keys are dates
+                and values are holiday names.
+
+        Returns:
+            The updated object.
+        """
+
+        if hasattr(other, "keys"):
+            for key in other.keys():  # noqa: SIM118
+                self[key] = other[key]
+        else:
+            for key, value in other:
+                self[key] = value
+        return self
 
     def __keytransform__(self, key: DateLike) -> date:
         """Convert various date-like formats to `datetime.date`.
@@ -651,7 +715,7 @@ class HolidayBase(dict[date, str]):
         if key == "categories":
             value = self._normalize_categories(value)
         elif key == "years":
-            value = _normalize_arguments(int, value)
+            value = self._normalize_years(value)
 
         dict.__setattr__(self, key, value)
 
@@ -835,35 +899,40 @@ class HolidayBase(dict[date, str]):
         """Add special holidays."""
         for mapping_name in mapping_names:
             for data in _normalize_tuple(getattr(self, mapping_name, {}).get(self._year, ())):
-                if len(data) == 3:  # Special holidays.
-                    month, day, name = data
-                    if isinstance(name, tuple):  # Composite label (fmt, inner).
-                        fmt, inner = name
-                        translated_name = self.tr(fmt) % self.tr(inner)
-                    else:
-                        translated_name = (
+                match data:
+                    # Special holidays with a composite label (fmt, inner).
+                    case (month, day, tuple() as label):
+                        fmt, inner = label
+                        self._add_holiday(self.tr(fmt) % self.tr(inner), month, day)
+                    # Special holidays.
+                    case (month, day, name):
+                        self._add_holiday(
                             self.tr(self.observed_label) % self.tr(name)
                             if observed
-                            else self.tr(name)
+                            else self.tr(name),
+                            month,
+                            day,
                         )
-                    self._add_holiday(translated_name, month, day)
-                else:  # Substituted holidays.
-                    to_month, to_day, from_month, from_day, *optional = data
-                    from_date = date(optional[0] if optional else self._year, from_month, from_day)
-                    self._add_holiday(
-                        self.tr(self.substituted_label)
-                        % from_date.strftime(self.tr(self.substituted_date_format)),
-                        to_month,
-                        to_day,
-                    )
-                    # when non-working day is transferred not from weekend, but from
-                    # another transferred holiday (observed).
-                    if self._is_weekend(from_date):
-                        if from_date.year != self._year or from_date not in self:
-                            self.weekend_workdays.add(from_date)
-                    else:
-                        if from_date.year == self._year and from_date in self:
-                            self.pop(from_date)
+                    # Substituted holidays.
+                    case _:
+                        to_month, to_day, from_month, from_day, *optional = data
+                        from_date = date(
+                            optional[0] if optional else self._year, from_month, from_day
+                        )
+                        self._add_holiday(
+                            self.tr(self.substituted_label)
+                            % from_date.strftime(self.tr(self.substituted_date_format)),
+                            to_month,
+                            to_day,
+                        )
+                        # When non-working day is transferred not from weekend,
+                        # but from another transferred holiday (observed).
+                        if self._is_weekend(from_date):
+                            if from_date.year != self._year or from_date not in self:
+                                self.weekend_workdays.add(from_date)
+                        else:
+                            if from_date.year == self._year and from_date in self:
+                                self.pop(from_date)
 
     def _check_weekday(self, weekday: int, *args) -> bool:
         """
@@ -1068,27 +1137,32 @@ class HolidayBase(dict[date, str]):
             else ((k, v) for k, v in self.items())
         )
 
-        if lookup == "icontains":
-            holiday_name_lower = holiday_name.lower()
-            return [dt for dt, name in holiday_name_dates if holiday_name_lower in name.lower()]
-        elif lookup == "exact":
-            return [dt for dt, name in holiday_name_dates if holiday_name == name]
-        elif lookup == "contains":
-            return [dt for dt, name in holiday_name_dates if holiday_name in name]
-        elif lookup == "startswith":
-            return [dt for dt, name in holiday_name_dates if name.startswith(holiday_name)]
-        elif lookup == "iexact":
-            holiday_name_lower = holiday_name.lower()
-            return [dt for dt, name in holiday_name_dates if holiday_name_lower == name.lower()]
-        elif lookup == "istartswith":
-            holiday_name_lower = holiday_name.lower()
-            return [
-                dt
-                for dt, name in holiday_name_dates
-                if name[: len(holiday_name)].lower().startswith(holiday_name_lower)
-            ]
-
-        raise AttributeError(f"Unknown lookup type: {lookup}")
+        match lookup:
+            case "contains":
+                return [dt for dt, name in holiday_name_dates if holiday_name in name]
+            case "exact":
+                return [dt for dt, name in holiday_name_dates if holiday_name == name]
+            case "icontains":
+                holiday_name_lower = holiday_name.lower()
+                return [
+                    dt for dt, name in holiday_name_dates if holiday_name_lower in name.lower()
+                ]
+            case "iexact":
+                holiday_name_lower = holiday_name.lower()
+                return [
+                    dt for dt, name in holiday_name_dates if holiday_name_lower == name.lower()
+                ]
+            case "istartswith":
+                holiday_name_lower = holiday_name.lower()
+                return [
+                    dt
+                    for dt, name in holiday_name_dates
+                    if name[: len(holiday_name)].lower().startswith(holiday_name_lower)
+                ]
+            case "startswith":
+                return [dt for dt, name in holiday_name_dates if name.startswith(holiday_name)]
+            case _:
+                raise AttributeError(f"Unknown lookup type: {lookup}")
 
     def get_closest_holiday(
         self,
@@ -1210,7 +1284,7 @@ class HolidayBase(dict[date, str]):
         dt = self.__keytransform__(key)
         return dt in self.weekend_workdays if self._is_weekend(dt) else dt not in self
 
-    def pop(self, key: DateLike, default: str | Any = None) -> str | Any:
+    def pop(self, key: DateLike, default: str | Any = _DEFAULT_NOT_GIVEN) -> str | Any:
         """Remove a holiday for a given date and return its name.
 
         If the specified date is a holiday, it will be removed, and its name will
@@ -1227,7 +1301,7 @@ class HolidayBase(dict[date, str]):
                 * `str` of any format recognized by `dateutil.parser.parse()`
 
             default:
-                The default value to return if no match is found.
+                The default value to return if no match is found, including `None`.
 
         Returns:
             The name of the removed holiday if the date was a holiday, otherwise
@@ -1236,7 +1310,7 @@ class HolidayBase(dict[date, str]):
         Raises:
             KeyError: if date is not a holiday and default is not given.
         """
-        if default is None:
+        if default is _DEFAULT_NOT_GIVEN:
             return dict.pop(self, self.__keytransform__(key))
 
         return dict.pop(self, self.__keytransform__(key), default)
@@ -1276,6 +1350,7 @@ class HolidayBase(dict[date, str]):
         ):
             raise KeyError(holiday_name)
 
+        holiday_name_lower = holiday_name.lower()
         popped = []
         for dt in dict.fromkeys(dts):
             holiday_names = self[dt].split(HOLIDAY_NAME_DELIMITER)
@@ -1285,31 +1360,29 @@ class HolidayBase(dict[date, str]):
             # Keep the rest of holidays falling on the same date.
             if use_exact_name:
                 continue
-            if lookup == "icontains":
-                holiday_name_lower = holiday_name.lower()
-                holiday_names = [
-                    name for name in holiday_names if holiday_name_lower not in name.lower()
-                ]
-            elif lookup == "iexact":
-                holiday_name_lower = holiday_name.lower()
-                holiday_names = [
-                    name for name in holiday_names if holiday_name_lower != name.lower()
-                ]
-            elif lookup == "istartswith":
-                holiday_name_lower = holiday_name.lower()
-                holiday_names = [
-                    name
-                    for name in holiday_names
-                    if not name[: len(holiday_name)].lower().startswith(holiday_name_lower)
-                ]
-            elif lookup == "contains":
-                holiday_names = [name for name in holiday_names if holiday_name not in name]
-            elif lookup == "exact":
-                holiday_names = [name for name in holiday_names if holiday_name != name]
-            else:  # startswith
-                holiday_names = [
-                    name for name in holiday_names if not name.startswith(holiday_name)
-                ]
+            match lookup:
+                case "contains":
+                    holiday_names = [name for name in holiday_names if holiday_name not in name]
+                case "exact":
+                    holiday_names = [name for name in holiday_names if holiday_name != name]
+                case "icontains":
+                    holiday_names = [
+                        name for name in holiday_names if holiday_name_lower not in name.lower()
+                    ]
+                case "iexact":
+                    holiday_names = [
+                        name for name in holiday_names if holiday_name_lower != name.lower()
+                    ]
+                case "istartswith":
+                    holiday_names = [
+                        name
+                        for name in holiday_names
+                        if not name[: len(holiday_name)].lower().startswith(holiday_name_lower)
+                    ]
+                case _:  # startswith
+                    holiday_names = [
+                        name for name in holiday_names if not name.startswith(holiday_name)
+                    ]
             if holiday_names:
                 self[dt] = HOLIDAY_NAME_DELIMITER.join(holiday_names)
 
@@ -1363,14 +1436,15 @@ class HolidayBase(dict[date, str]):
                 * `str` of any format recognized by `dateutil.parser.parse()`
         """
         for arg in args:
-            if isinstance(arg, dict):
-                for key, value in arg.items():
-                    self[key] = value
-            elif isinstance(arg, list):
-                for item in arg:
-                    self[item] = "Holiday"
-            else:
-                self[arg] = "Holiday"
+            match arg:
+                case dict():
+                    for key, value in arg.items():
+                        self[key] = value
+                case list():
+                    for item in arg:
+                        self[item] = "Holiday"
+                case _:
+                    self[arg] = "Holiday"
 
 
 class HolidaySum(HolidayBase):
@@ -1457,6 +1531,16 @@ class HolidaySum(HolidayBase):
 
         # supported_languages is used for iCalExporter language check as well.
         self.supported_languages = (h1_language,) if h1_language else ()
+
+    def __copy__(self) -> Self:
+        obj = super().__copy__()
+        obj.__dict__["holidays"] = [h.copy() for h in self.holidays]
+        for name in ("country", "market", "subdiv"):
+            if isinstance(value := self.__dict__.get(name), list):
+                obj.__dict__[name] = value.copy()
+        obj.__dict__.pop("_entity_code", None)
+
+        return obj
 
     def _populate(self, year):
         for operand in self.holidays:

@@ -14,11 +14,11 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.111\n"
+"Project-Id-Version: Holidays 0.112\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2026-10-04 15:17+0500\n"
-"PO-Revision-Date: 2026-12-06 17:43+0500\n"
-"Last-Translator: Syed Ahmer Shah <syedahmershahofficial@gmail.com>\n"
+"PO-Revision-Date: 2026-12-21 15:36+0000\n"
+"Last-Translator: Muin Sayyad <muinsayyad05@gmail.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: ur_PK\n"
 "MIME-Version: 1.0\n"
@@ -36,6 +36,10 @@ msgstr "%s (اندازاً)"
 msgid "عيد رأس السنة الميلادية"
 msgstr "نئے سال کا دن"
 
+#. Syrian Revolution Day.
+msgid "عيد الثورة السورية"
+msgstr "شامی انقلاب کا دن"
+
 #. Revolution Day.
 msgid "الثورة السورية"
 msgstr "شامی انقلاب"
@@ -44,6 +48,10 @@ msgstr "شامی انقلاب"
 msgid "عيد الأم"
 msgstr "ماں کا دن"
 
+#. Nowruz.
+msgid "عيد النوروز"
+msgstr "نوروز"
+
 #. Gregorian Easter Sunday.
 msgid "عيد الفصح حسب التقويم الغربي"
 msgstr "مغربی تقویم کے مطابق ایسٹر"
@@ -51,6 +59,10 @@ msgstr "مغربی تقویم کے مطابق ایسٹر"
 #. Julian Easter Sunday.
 msgid "عيد الفصح حسب التقويم الشرقي"
 msgstr "مشرقی تقویم کے مطابق ایسٹر"
+
+#. Evacuation Day.
+msgid "عيد الجلاء"
+msgstr "انخلا کا دن"
 
 #. Independence Day.
 msgid "عيد الاستقلال"
@@ -76,10 +88,6 @@ msgstr "یوم نجات"
 msgid "عيد الميلاد"
 msgstr "کرسمس کا دن"
 
-#. Boxing Day.
-msgid "يوم الصناديق"
-msgstr "باکسنگ ڈے"
-
 #. Islamic New Year.
 msgid "رأس السنة الهجرية"
 msgstr "اسلامی نیا سال"
@@ -95,3 +103,7 @@ msgstr "عید الفطر"
 #. Eid al-Adha.
 msgid "عيد الأضحى"
 msgstr "عید الاضحی"
+
+#. Boxing Day.
+msgid "يوم الصناديق"
+msgstr "باکسنگ ڈے"

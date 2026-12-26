@@ -41,6 +41,7 @@ class Anguilla(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, St
         - [Public Holidays For 2022](https://web.archive.org/web/20221011200016/http://www.gov.ai/holiday.php)
         - [Public Holidays For 2024](https://web.archive.org/web/20241004074741/https://www.gov.ai/service/public-holidays-for-2024)
         - [Public Holidays For 2025](https://web.archive.org/web/20250425025259/https://www.gov.ai/service/public-holidays-for-2025)
+        - [Public Holidays For 2026](https://web.archive.org/web/20260715065551/https://gov.ai/service/public-holidays-for-2026)
         - [Public Holidays Regulations R.R.A. P130-1 as of DEC 15, 2000](https://web.archive.org/web/20250611054639/https://laws.gov.ai/storage/pdfs/2000%20AXA%20Revised%20Statutes%20and%20Regulations/PDF%20(Regulations)/P-R.R.A.s/P130-Public%20Holidays%20Regulations.pdf)
         - [Public Holidays Regulations R.R.A. P130-1 as of DEC 15, 2010](https://web.archive.org/web/20250611055143/https://laws.gov.ai/storage/pdfs/2010%20AXA%20Revised%20Statutes%20and%20Regulations/PDF%20(Regulations)/P-R.R.A.s/P130-Public%20Holidays%20Regulations.pdf)
     """
@@ -92,8 +93,12 @@ class Anguilla(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, St
             # King's Birthday.
             else tr("Celebration of the Birthday of His Majesty the King")
         )
-        if self._year == 2022:
-            self._add_holiday_jun_3(name)
+        sovereign_birthday_dates = {
+            2022: (JUN, 3),
+            2026: (JUN, 22),
+        }
+        if dt := sovereign_birthday_dates.get(self._year):
+            self._add_holiday(name, dt)
         elif self._year <= 2021:
             self._add_holiday_2nd_mon_of_jun(name)
         else:

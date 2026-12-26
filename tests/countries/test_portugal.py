@@ -424,6 +424,18 @@ class TestPortugal(CommonCountryTests, TestCase):
                 self.assertNoHolidayName(name_1979, holidays)
                 self.assertNoHolidayName(name_1989, holidays)
 
+    def test_autonomy_day(self):
+        name = "Dia da Autonomia"
+        self.assertNoHolidayName(name)
+        for subdiv, holidays in self.subdiv_holidays.items():
+            if subdiv == "30":
+                self.assertHolidayName(
+                    name, holidays, (f"{year}-04-02" for year in range(2025, self.end_year))
+                )
+                self.assertNoHolidayName(name, holidays, range(self.start_year, 2025))
+            else:
+                self.assertNoHolidayName(name, holidays)
+
     def test_first_octave(self):
         name = "Primeira Oitava"
         self.assertNoHolidayName(name)

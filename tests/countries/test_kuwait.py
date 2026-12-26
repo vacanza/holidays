@@ -55,6 +55,7 @@ class TestKuwait(CommonCountryTests, TestCase):
             "2026-03-19",
             "2026-03-23",
             "2026-05-31",
+            "2027-01-03",
         )
 
     def test_new_years_day(self):
@@ -104,6 +105,8 @@ class TestKuwait(CommonCountryTests, TestCase):
             "2024-02-08",
             "2025-01-30",
             "2026-01-18",
+            "2027-01-07",
+            "2027-12-25",
         )
         self.assertIslamicNoEstimatedHolidayName(name, self.full_range)
 

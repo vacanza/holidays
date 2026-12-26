@@ -123,6 +123,7 @@ class TestSolomonIslands(CommonCountryTests, TestCase):
             "2023-06-16",
             "2024-06-15",
             "2025-06-13",
+            "2026-06-12",
         )
         self.assertHolidayName(name_king, range(2023, self.end_year))
         self.assertNoHolidayName(name_king, range(self.start_year, 2023))
@@ -241,14 +242,23 @@ class TestSolomonIslands(CommonCountryTests, TestCase):
         self._test_province_day_helper("MK", "Makira-Ulawa Province Day", AUG, 3, obs_dts)
 
     def test_malaita_province_day(self):
+        name = "Malaita Province Day"
         obs_dts = (
             "2010-08-16",
             "2015-08-14",
             "2020-08-14",
             "2021-08-16",
-            "2026-08-14",
         )
-        self._test_province_day_helper("ML", "Malaita Province Day", AUG, 15, obs_dts)
+        for subdiv, holidays in self.subdiv_holidays.items():
+            if subdiv == "ML":
+                self.assertHolidayName(
+                    name, holidays, (f"{year}-08-15" for year in self.full_range if year != 2026)
+                )
+                self.assertHolidayName(name, holidays, "2026-11-18")
+                self.assertHolidayName(f"{name} (observed)", holidays, obs_dts)
+                self.assertNoNonObservedHoliday(self.subdiv_holidays_non_observed[subdiv], obs_dts)
+            else:
+                self.assertNoHolidayName(name, holidays, self.full_range)
 
     def test_rennell_and_bellona_province_day(self):
         obs_dts = (
