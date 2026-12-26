@@ -349,6 +349,7 @@ FINANCIAL: RegistryDict = {
     "six_swiss_exchange": ("SIXSwissExchange", "XSWX", "SIX"),
     "stock_exchange_of_thailand": ("StockExchangeOfThailand", "XBKK", "SET"),
     "taiwan_stock_exchange": ("TaiwanStockExchange", "XTAI", "TWSE"),
+    "tel_aviv_stock_exchange": ("TelAvivStockExchange", "XTAE"),
     "toronto_stock_exchange": ("TorontoStockExchange", "XTSE", "TSX"),
     "vienna_stock_exchange": ("ViennaStockExchange", "XWBO", "WBAG"),
     "warsaw_stock_exchange": ("WarsawStockExchange", "XWAR", "GPW"),
