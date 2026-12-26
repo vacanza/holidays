@@ -405,14 +405,13 @@ class India(
         # Eid al-Adha.
         self._add_eid_al_adha_day(tr("Id-ul-Zuha (Bakrid)"))
 
-        if self.subdiv == "DD":
-            self._populate_subdiv_dh_public_holidays()
-
-        if self.subdiv == "OR":
-            self._populate_subdiv_od_public_holidays()
+        match self.subdiv:
+            case "DD":
+                self._populate_subdiv_dh_public_holidays()
+            case "OR":
+                self._populate_subdiv_od_public_holidays()
 
     def _populate_optional_holidays(self):
-
         # New Year's Day.
         self._add_new_years_day(tr("New Year's Day"))
 
