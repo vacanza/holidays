@@ -36,7 +36,7 @@ class Botswana(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, St
     # %s (observed).
     observed_label = tr("%s (observed)")
     start_year = 1966
-    supported_languages = ("en_BW", "en_US", "ur_PK")
+    supported_languages = ("en_BW", "en_US", "kn", "ur_PK")
 
     def __init__(self, *args, **kwargs):
         ChristianHolidays.__init__(self)
