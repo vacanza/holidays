@@ -14,11 +14,11 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.92\n"
+"Project-Id-Version: Holidays 0.112\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2026-02-17 23:24+0530\n"
-"PO-Revision-Date: 2026-02-17 23:24+0530\n"
-"Last-Translator: Aman Srivastava <amansri345@gmail.com>\n"
+"PO-Revision-Date: 2026-12-26 09:53+0900\n"
+"Last-Translator: Baek Seunghyeon <hyunever100@gmail.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
@@ -62,13 +62,17 @@ msgstr "Lundi de Pâques"
 msgid "Labour Day"
 msgstr "Fête du travail"
 
+#. Customs and Traditions Day.
+msgid "Customs and Traditions Day"
+msgstr "Journée des coutumes et traditions"
+
 #. Ascension Day.
 msgid "Ascension Day"
 msgstr "Ascension"
 
 #. Independence Day.
 msgid "Independence Day"
-msgstr "Fête nationale"
+msgstr "Proclamation de l'Indépendance"
 
 #. Assumption Day.
 msgid "Assumption Day"
@@ -82,9 +86,9 @@ msgstr "Journée nationale des martyrs"
 msgid "All Saints' Day"
 msgstr "Toussaint"
 
-#. Proclamation of Independence Day.
-msgid "Proclamation of Independence Day"
-msgstr "Proclamation de l'Indépendance"
+#. National Day.
+msgid "National Day"
+msgstr "Fête nationale"
 
 #. Christmas Day.
 msgid "Christmas Day"
