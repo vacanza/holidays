@@ -28,7 +28,7 @@ class Lesotho(HolidayBase, ChristianHolidays, InternationalHolidays, StaticHolid
     country = "LS"
     default_language = "en_LS"
     start_year = 1996
-    supported_languages = ("en_LS", "en_US", "ur_PK")
+    supported_languages = ("en_LS", "en_US", "kn", "ur_PK")
 
     def __init__(self, *args, **kwargs):
         ChristianHolidays.__init__(self)
