@@ -262,7 +262,7 @@ class Malaysia(
 
         if self._year >= 1995:
             # Islamic New Year.
-            self._add_islamic_new_year_day(tr("Awal Muharam"))
+            self.dts_observed.update(self._add_islamic_new_year_day(tr("Awal Muharam")))
 
         # Prophet Muhammad's Birthday.
         self.dts_observed.update(self._add_mawlid_day(tr("Hari Keputeraan Nabi Muhammad S.A.W.")))
@@ -326,7 +326,9 @@ class Malaysia(
 
         if self._year >= 2011:
             # The Sultan of Johor Hol.
-            self._add_hari_hol_johor(tr("Hari Hol Almarhum Sultan Iskandar"))
+            self.dts_observed.update(
+                self._add_hari_hol_johor(tr("Hari Hol Almarhum Sultan Iskandar"))
+            )
 
         # Beginning of Ramadan.
         self.dts_observed.update(self._add_ramadan_beginning_day(tr("Awal Ramadan")))
@@ -800,7 +802,6 @@ class MalaysiaIslamicHolidays(_CustomIslamicMabimsHolidays):
         2014: (NOV, 29),
         2015: (NOV, 19),
         2016: (NOV, 7),
-        2017: (OCT, 27),
         2020: (SEP, 24),
         2022: (SEP, 3),
         2023: (AUG, 23),

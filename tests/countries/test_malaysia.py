@@ -543,10 +543,21 @@ class TestMalaysia(CommonCountryTests, TestCase):
             "2023-01-24",
             "2023-04-24",
             "2024-02-12",
+            "2024-07-08",
             "2025-09-01",
+            "2027-06-08",
+            "2027-08-16",
         )
         self.assertHoliday(dts)
         self.assertNoNonObservedHoliday(dts)
+
+        # Hari Hol Almarhum Sultan Iskandar observed in Johor (01) in 2027.
+        self.assertSubdiv01Holiday("2027-07-12")
+        self.assertNoNonObservedHoliday(self.subdiv_holidays_non_observed["01"], "2027-07-12")
+
+        # Awal Muharam and Maulidur Rasul are NOT observed on Tue/Mon in Fri-Sat weekend states.
+        for subdiv in ("02", "03", "11"):
+            self.assertNoHoliday(self.subdiv_holidays[subdiv], "2027-06-08", "2027-08-16")
 
     def test_birthday_of_sultan_of_johor(self):
         name = "Hari Keputeraan Sultan Johor"
@@ -568,13 +579,16 @@ class TestMalaysia(CommonCountryTests, TestCase):
                 self.assertHolidayName(
                     name,
                     holidays,
+                    "2017-10-26",
                     "2020-09-24",
                     "2021-09-13",
                     "2022-09-03",
                     "2023-08-23",
                     "2024-08-11",
                     "2025-07-31",
+                    "2027-07-11",
                 )
+                self.assertNoHoliday(holidays, "2017-10-27", "2017-10-29")
                 self.assertHolidayName(name, holidays, range(2011, self.end_year))
                 self.assertNoHolidayName(name, holidays, range(self.start_year, 2011))
             else:
@@ -1053,10 +1067,55 @@ class TestMalaysia(CommonCountryTests, TestCase):
             ("2024-06-03", "Hari Keputeraan Rasmi Seri Paduka Baginda Yang di-Pertuan Agong"),
             ("2024-06-17", "Hari Raya Qurban"),
             ("2024-07-07", "Awal Muharam"),
+            ("2024-07-08", "Cuti Awal Muharam"),
             ("2024-08-31", "Hari Kebangsaan"),
             ("2024-09-16", "Hari Keputeraan Nabi Muhammad S.A.W.; Hari Malaysia"),
             ("2024-12-25", "Hari Krismas"),
         )
+
+    def test_2027(self):
+        self.assertHolidaysInYear(
+            2027,
+            ("2027-02-06", "Tahun Baharu Cina"),
+            ("2027-02-07", "Tahun Baharu Cina (Hari Kedua)"),
+            ("2027-02-08", "Cuti Tahun Baharu Cina (Hari Kedua)"),
+            ("2027-03-10", "Hari Raya Puasa"),
+            ("2027-03-11", "Hari Raya Puasa (Hari Kedua)"),
+            ("2027-05-01", "Hari Pekerja"),
+            ("2027-05-17", "Hari Raya Qurban"),
+            ("2027-05-20", "Hari Wesak"),
+            ("2027-06-06", "Awal Muharam"),
+            ("2027-06-07", "Hari Keputeraan Rasmi Seri Paduka Baginda Yang di-Pertuan Agong"),
+            ("2027-06-08", "Cuti Awal Muharam"),
+            ("2027-08-15", "Hari Keputeraan Nabi Muhammad S.A.W."),
+            ("2027-08-16", "Cuti Hari Keputeraan Nabi Muhammad S.A.W."),
+            ("2027-08-31", "Hari Kebangsaan"),
+            ("2027-09-16", "Hari Malaysia"),
+            ("2027-12-25", "Hari Krismas"),
+        )
+        rows = (
+            # Awal Muharam actual (Sun).
+            ("2027-06-06", (1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)),
+            # Yang di-Pertuan Agong's Birthday (Mon).
+            ("2027-06-07", (1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)),
+            # Awal Muharam observed (Tue) for Sat-Sun weekend states only.
+            ("2027-06-08", (1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1)),
+            # Hari Hol Almarhum Sultan Iskandar actual (Sun) and observed (Mon) for Johor (01).
+            ("2027-07-11", (1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)),
+            ("2027-07-12", (1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)),
+            # Maulidur Rasul actual (Sun) and observed (Mon) for Sat-Sun weekend states only.
+            ("2027-08-15", (1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)),
+            ("2027-08-16", (1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1)),
+            # Pesta Kaamatan (Sun, Mon) for Sabah (12) and Labuan (15).
+            # Jun 1 is Hari Gawai Dayak in Sarawak (13) only (no Kaamatan replacement verified).
+            ("2027-05-30", (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0)),
+            ("2027-05-31", (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0)),
+            ("2027-06-01", (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0)),
+        )
+        for col, subdiv in enumerate(Malaysia.subdivisions):
+            subdiv_holidays = self.subdiv_holidays[subdiv]
+            for dt, is_holiday in rows:
+                self.assertEqual(dt in subdiv_holidays, bool(is_holiday[col]), f"{subdiv} {dt}")
 
     def test_l10n_default(self):
         self.assertLocalizedHolidays(
