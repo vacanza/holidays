@@ -147,11 +147,10 @@ class TestEuronext(CommonFinancialTests, TestCase):
                     self.assertHolidayName(
                         name,
                         holidays,
-                        (dt for dt in self._no_weekend_holidays(12, 24, 2023) if dt.year != 2027),
+                        (dt for dt in self._no_weekend_holidays(12, 24) if dt.year != 2027),
                     )
-                    self.assertNoHoliday(holidays, self._weekend_holidays(12, 24, 2023))
+                    self.assertNoHoliday(holidays, self._weekend_holidays(12, 24))
                     self.assertNoHoliday(holidays, "2027-12-24")
-                    self.assertNoHolidayName(name, holidays, range(self.start_year, 2023))
                 case "XOSL":
                     self.assertHolidayName(name, holidays, self._no_weekend_holidays(12, 24))
                     self.assertNoHoliday(holidays, self._weekend_holidays(12, 24))
@@ -201,11 +200,10 @@ class TestEuronext(CommonFinancialTests, TestCase):
                     self.assertHolidayName(
                         name,
                         holidays,
-                        (dt for dt in self._no_weekend_holidays(12, 31, 2023) if dt.year != 2027),
+                        (dt for dt in self._no_weekend_holidays(12, 31) if dt.year != 2027),
                     )
-                    self.assertNoHoliday(holidays, self._weekend_holidays(12, 31, 2023))
+                    self.assertNoHoliday(holidays, self._weekend_holidays(12, 31))
                     self.assertNoHoliday(holidays, "2027-12-31")
-                    self.assertNoHolidayName(name, holidays, range(self.start_year, 2023))
                 case "XOSL":
                     self.assertHolidayName(name, holidays, self._no_weekend_holidays(12, 31))
                     self.assertNoHoliday(holidays, self._weekend_holidays(12, 31))
@@ -273,9 +271,8 @@ class TestEuronext(CommonFinancialTests, TestCase):
                     self.assertNoHoliday(holidays, self._weekend_holidays(8, 15, 2026))
                     self.assertNoHolidayName(name, holidays, range(self.start_year, 2026))
                 case "XMIL":
-                    self.assertHolidayName(name, holidays, self._no_weekend_holidays(8, 15, 2023))
-                    self.assertNoHoliday(holidays, self._weekend_holidays(8, 15, 2023))
-                    self.assertNoHolidayName(name, holidays, range(self.start_year, 2023))
+                    self.assertHolidayName(name, holidays, self._no_weekend_holidays(8, 15))
+                    self.assertNoHoliday(holidays, self._weekend_holidays(8, 15))
                 case _:
                     self.assertNoHolidayName(name, holidays)
 
