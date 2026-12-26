@@ -325,8 +325,8 @@ class Malaysia(
             self._add_holiday_mar_23(tr("Hari Keputeraan Sultan Johor"))
 
         if self._year >= 2011:
-            # The Sultan of Johor Hol.
             self.dts_observed.update(
+                # The Sultan of Johor Hol.
                 self._add_hari_hol_johor(tr("Hari Hol Almarhum Sultan Iskandar"))
             )
 
