@@ -783,11 +783,14 @@ class TestMalaysia(CommonCountryTests, TestCase):
         for subdiv, holidays in self.subdiv_holidays.items():
             if subdiv == "08":
                 self.assertHolidayName(
-                    name, holidays, (f"{year}-11-27" for year in range(self.start_year, 2018))
+                    name, holidays, (f"{year}-04-19" for year in range(self.start_year, 2015))
                 )
+                self.assertHolidayName(name, holidays, "2015-11-27")
                 self.assertHolidayName(
                     name,
                     holidays,
+                    "2016-11-04",
+                    "2017-11-03",
                     "2018-11-02",
                     "2019-11-01",
                     "2020-11-06",
@@ -797,7 +800,13 @@ class TestMalaysia(CommonCountryTests, TestCase):
                     "2024-11-01",
                     "2025-11-07",
                 )
-                self.assertHolidayName(name, holidays, range(2018, self.end_year))
+                self.assertHolidayName(name, holidays, range(2016, self.end_year))
+                # 2011: Awal Muharam on Nov 27 must not include Perak Sultan's Birthday.
+                self.assertEqual(holidays["2011-11-27"], "Awal Muharam")
+                self.assertEqual(holidays["2011-11-28"], "Cuti Awal Muharam")
+                self.assertNoNonObservedHoliday(
+                    self.subdiv_holidays_non_observed["08"], "2011-11-28"
+                )
             else:
                 self.assertNoHolidayName(name, holidays)
 

@@ -502,10 +502,12 @@ class Malaysia(
 
         # Birthday of the Sultan of Perak.
         name = tr("Hari Keputeraan Sultan Perak")
-        if self._year >= 2018:
+        if self._year >= 2016:
             self._add_holiday_1st_fri_of_nov(name)
-        else:
+        elif self._year == 2015:
             self._add_holiday_nov_27(name)
+        else:
+            self._add_holiday_apr_19(name)
 
         # Nuzul Al-Quran Day.
         self.dts_observed.update(self._add_nuzul_al_quran_day(tr("Hari Nuzul Al-Quran")))
