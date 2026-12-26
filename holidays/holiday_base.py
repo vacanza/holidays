@@ -118,8 +118,8 @@ class HolidayBase(dict[date, str]):
     is requested."""
     observed: bool
     """Whether dates when public holiday are observed are included."""
-    subdiv: str | None = None
-    """The subdiv requested as ISO 3166-2 code or one of the aliases."""
+    subdiv: str | tuple[str, ...] | None = None
+    """The subdiv(s) requested as ISO 3166-2 code or one of the aliases."""
     special_holidays: dict[int, SpecialHoliday | SubstitutedHoliday] = {}
     """A list of the country-wide special (as opposite to regular) holidays for
     a specific year."""
@@ -202,12 +202,18 @@ class HolidayBase(dict[date, str]):
 
         return _normalize_arguments(convert_to_year, years)
 
+    def __new__(cls, /, *args, **kwargs):
+        subdiv = kwargs.get("subdiv")
+        if isinstance(subdiv, tuple) and len(subdiv) > 1:
+            return HolidaySum._from_subdivisions(cls, *args, **kwargs)
+        return super().__new__(cls)
+
     def __init__(
         self,
         years: YearArg | None = None,
         expand: bool = True,
         observed: bool = True,
-        subdiv: str | None = None,
+        subdiv: str | tuple[str, ...] | None = None,
         prov: str | None = None,  # Deprecated.
         state: str | None = None,  # Deprecated.
         language: str | None = None,
@@ -230,6 +236,8 @@ class HolidayBase(dict[date, str]):
             subdiv:
                 The subdivision (e.g. state or province) as a ISO 3166-2 code
                 or its alias; not implemented for all countries (see documentation).
+                Pass a tuple of two or more subdivisions to return a
+                [`HolidaySum`][holidays.holiday_base.HolidaySum].
 
             prov:
                 *deprecated* use `subdiv` instead.
@@ -281,6 +289,8 @@ class HolidayBase(dict[date, str]):
         categories = self._normalize_categories(categories)
 
         # Subdivision validation.
+        if isinstance(subdiv, tuple) and len(subdiv) == 1:
+            subdiv = subdiv[0]
         if subdiv := subdiv or prov or state:
             # Handle subdivisions passed as integers.
             if isinstance(subdiv, int):
@@ -771,7 +781,7 @@ class HolidayBase(dict[date, str]):
                     str.maketrans({"-": "_", " ": "_"})
                 )
             )
-            if self.subdiv is not None
+            if isinstance(self.subdiv, str)
             else None
         )
 
@@ -1466,12 +1476,29 @@ class HolidaySum(HolidayBase):
     """Countries included in the addition."""
     market: str | list[str]  # type: ignore[assignment]
     """Markets included in the addition."""
-    subdiv: str | list[str] | None  # type: ignore[assignment]
+    subdiv: str | tuple[str, ...] | list[str] | None  # type: ignore[assignment]
     """Subdivisions included in the addition."""
     holidays: list[HolidayBase]
     """The original HolidayBase objects included in the addition."""
     years: set[int]
     """The years calculated."""
+
+    @classmethod
+    def _from_subdivisions(cls, entity, /, *args, subdiv, **kwargs):
+        """Build each subdivision independently, then populate their union once."""
+        years = kwargs.pop("years", None)
+        first = entity(*args, subdiv=subdiv[0], **kwargs)
+        kwargs["categories"] = first.categories
+        result = cls(first, entity(*args, subdiv=subdiv[1], **kwargs))
+        result.holidays.extend(entity(*args, subdiv=code, **kwargs) for code in subdiv[2:])
+        result.subdiv = tuple(calendar.subdiv for calendar in result.holidays)
+        result.default_language = first.default_language
+        result.supported_languages = first.supported_languages
+        result.default_category = first.default_category
+        result.supported_categories = first.supported_categories
+        result.categories = first.categories
+        result.years = years if years is not None else first.years
+        return result
 
     def __init__(self, h1: "HolidayBase | HolidaySum", h2: "HolidayBase | HolidaySum") -> None:
         """
@@ -1508,9 +1535,14 @@ class HolidaySum(HolidayBase):
         for attr in ("country", "market", "subdiv"):
             a1 = getattr(h1, attr, None)
             a2 = getattr(h2, attr, None)
+            if attr == "subdiv":
+                if isinstance(a1, tuple):
+                    a1 = tuple(sorted(a1))
+                if isinstance(a2, tuple):
+                    a2 = tuple(sorted(a2))
             if a1 and a2 and a1 != a2:
-                a1 = a1 if isinstance(a1, list) else [a1]
-                a2 = a2 if isinstance(a2, list) else [a2]
+                a1 = list(a1) if isinstance(a1, (list, tuple)) else [a1]
+                a2 = list(a2) if isinstance(a2, (list, tuple)) else [a2]
                 value = a1 + a2
             else:
                 value = a1 or a2
@@ -1542,8 +1574,20 @@ class HolidaySum(HolidayBase):
 
         return obj
 
+    def _get_weekend(self, dt: date) -> set[int]:
+        if isinstance(self.subdiv, tuple):
+            weekend = self.holidays[0]._get_weekend(dt)
+            if all(cal._get_weekend(dt) == weekend for cal in self.holidays[1:]):
+                return weekend
+        return super()._get_weekend(dt)
+
     def _populate(self, year):
         for operand in self.holidays:
+            if isinstance(self.subdiv, tuple):
+                if operand.observed != self.observed:
+                    operand.observed = self.observed
+                if operand.categories != self.categories:
+                    operand.categories = self.categories
             if year not in operand.years:
                 operand.years.add(year)
                 operand._populate(year)

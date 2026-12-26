@@ -23,6 +23,7 @@ from holidays.financial import XSAU, XWAR
 from holidays.groups.christian import ChristianHolidays
 from holidays.groups.custom import StaticHolidays
 from holidays.holiday_base import HolidayBase, HolidaySum
+from holidays.observed_holiday_base import SUN_TO_NEXT_WORKDAY, ObservedHolidayBase
 
 
 class EntityStubStaticHolidays:
@@ -157,6 +158,22 @@ class CountryStub7(CountryStub6):
         super().__init__(*args, static_holidays_classes=(EntityInheritedStaticHolidays,), **kwargs)
 
 
+class CountryStub8(ObservedHolidayBase):
+    country = "CS8"
+    observed_label = "%s (observed)"
+    subdivisions = ("SD1", "SD2")
+
+    def __init__(self, *args, **kwargs) -> None:
+        kwargs.setdefault("observed_rule", SUN_TO_NEXT_WORKDAY)
+        super().__init__(*args, **kwargs)
+
+    def _populate_subdiv_sd1_public_holidays(self):
+        self._add_observed(self._add_holiday_jan_7("Holiday 1"))
+
+    def _populate_subdiv_sd2_public_holidays(self):
+        self._add_holiday_jan_8("Holiday 2")
+
+
 class MarketStub1(EntityStub):
     market = "MS1"
 
@@ -209,12 +226,48 @@ class TestArgs(TestCase):
     def test_subdivision(self):
         self.assertEqual(CountryStub1(subdiv="Subdiv 1").subdiv, "Subdiv 1")
         self.assertEqual(CountryStub1(subdiv=3).subdiv, "3")
+        self.assertEqual(CountryStub1(subdiv=("Subdiv 1",)).subdiv, "Subdiv 1")
+        self.assertEqual(CountryStub1(subdiv=("Subdiv 1", 3)).subdiv, ("Subdiv 1", "3"))
+        self.assertRaises(
+            NotImplementedError, lambda: CountryStub1(subdiv=("Subdiv 1", "Subdiv 4"))
+        )
+
         # Preserve ChildEntity subdivision mapping.
         self.assertEqual(SJ().subdiv, "21")
         # Translation fallback must not enable parent subdivisions.
         self.assertRaises(NotImplementedError, lambda: IM(subdiv="ENG"))
         self.assertRaises(NotImplementedError, lambda: IM(subdiv="UK"))
         self.assertRaises(NotImplementedError, lambda: XWAR(subdiv="MZ"))
+
+    def test_multiple_subdivisions(self):
+        hb = CountryStub1(subdiv=("Subdiv 1", "S2"), years=2021)
+        self.assertIsInstance(hb, HolidaySum)
+        self.assertEqual([cal.subdiv for cal in hb.holidays], ["Subdiv 1", "S2"])
+        self.assertIsNone(hb._normalized_subdiv)
+        self.assertIn("2021-01-01", hb)
+        self.assertEqual(hb["2021-08-10"], "Subdiv 1 Custom Holiday; Subdiv 2 Custom Holiday")
+        self.assertEqual(hb["2022-08-10"], "Subdiv 1 Custom Holiday; Subdiv 2 Custom Holiday")
+        self.assertEqual(
+            dict(hb),
+            dict(
+                CountryStub1(subdiv="Subdiv 1", years={2021, 2022})
+                + CountryStub1(subdiv="S2", years={2021, 2022})
+            ),
+        )
+
+        hb = CountryStub1(subdiv=("S1", "S2", "3"), years=iter([2021]), expand=False)
+        self.assertEqual(len(hb.holidays), 3)
+        self.assertTrue(all(cal.years == {2021} for cal in hb.holidays))
+        self.assertNotIn("2022-08-10", hb)
+        hb.categories = SCHOOL
+        self.assertNotIn("2021-08-10", hb)
+
+        # The observed date of one subdivision is not shifted by another one's holiday.
+        hb = CountryStub8(subdiv=("SD2", "SD1"), years=2024)
+        self.assertEqual(hb["2024-01-08"], "Holiday 1 (observed); Holiday 2")
+        self.assertNotIn("2024-01-09", hb)
+        hb.observed = False
+        self.assertEqual(hb["2024-01-08"], "Holiday 2")
 
     def test_subdivisions_aliases(self):
         subdivisions_aliases = {
@@ -1184,6 +1237,10 @@ class TestHolidaySum(TestCase):
         self.assertListEqual((self.hb_1 + self.hb_2).subdiv, ["Subdiv 1", "Subdiv-3"])
         self.assertListEqual((self.hb_2 + self.hb_1).subdiv, ["Subdiv-3", "Subdiv 1"])
         self.assertEqual((self.hb_1 + self.hb_3).subdiv, "Subdiv 1")
+        self.assertListEqual(
+            (CountryStub1(subdiv=("Subdiv 1", "Subdiv 2")) + self.hb_2).subdiv,
+            ["Subdiv 1", "Subdiv 2", "Subdiv-3"],
+        )
 
         self.assertTrue((self.hb_2 + self.hb_3).expand)
         self.assertSetEqual((self.hb_2 + self.hb_3).years, {2014, 2015})

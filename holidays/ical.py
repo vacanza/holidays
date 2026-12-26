@@ -141,7 +141,10 @@ class ICalExporter:
         (e.g. `Belgium holidays.`), ignoring holiday group mixins. Falls back to
         the entity code(s) for combined or custom holiday objects.
         """
-        for cls in type(self.holidays).__mro__:
+        entity = self.holidays
+        if isinstance(entity.subdiv, tuple):
+            entity = entity.holidays[0]
+        for cls in type(entity).__mro__:
             if not (getattr(cls, "country", None) or getattr(cls, "market", None)):
                 continue
             if match := re.fullmatch(
@@ -164,7 +167,7 @@ class ICalExporter:
 
         # Skip subdiv when it duplicates the entity code (e.g. MP, VI territories).
         if (subdiv := self.holidays.subdiv) and subdiv != self.holidays._entity_code:
-            parts.append(f"({', '.join(subdiv) if isinstance(subdiv, list) else subdiv})")
+            parts.append(f"({', '.join(subdiv) if isinstance(subdiv, (list, tuple)) else subdiv})")
 
         parts.append(
             ", ".join(
@@ -183,6 +186,8 @@ class ICalExporter:
         """Entity-specific part of the event UID key."""
         codes = self.holidays._entity_code
         subdiv = self.holidays.subdiv
+        if isinstance(subdiv, tuple):
+            subdiv = ",".join(sorted(subdiv))
         return "|".join(
             (
                 ",".join(codes) if isinstance(codes, list) else codes or "",
