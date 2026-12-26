@@ -651,30 +651,31 @@ class TestIndia(CommonCountryTests, TestCase):
         )
         # SUBDIVS.
         for subdiv, holidays in self.subdiv_holidays.items():
-            if subdiv == "AR":
-                self.assertHolidayName(
-                    name_bohag_bihu,
-                    holidays,
-                    (f"{year}-04-14" for year in self.full_range if isleap(year)),
-                    (f"{year}-04-15" for year in self.full_range if not isleap(year)),
-                )
-            elif subdiv == "AS":
-                self.assertHolidayName(
-                    name_bohag_bihu,
-                    holidays,
-                    (f"{year}-04-13" for year in self.full_range if isleap(year)),
-                    (f"{year}-04-14" for year in self.full_range),
-                    (f"{year}-04-15" for year in self.full_range),
-                    (f"{year}-04-16" for year in self.full_range if not isleap(year)),
-                )
-                self.assertNoHolidayName(
-                    name_bohag_bihu,
-                    holidays,
-                    (f"{year}-04-13" for year in self.full_range if not isleap(year)),
-                    (f"{year}-04-16" for year in self.full_range if isleap(year)),
-                )
-            else:
-                self.assertNoHolidayName(name_bohag_bihu, holidays)
+            match subdiv:
+                case "AR":
+                    self.assertHolidayName(
+                        name_bohag_bihu,
+                        holidays,
+                        (f"{year}-04-14" for year in self.full_range if isleap(year)),
+                        (f"{year}-04-15" for year in self.full_range if not isleap(year)),
+                    )
+                case "AS":
+                    self.assertHolidayName(
+                        name_bohag_bihu,
+                        holidays,
+                        (f"{year}-04-13" for year in self.full_range if isleap(year)),
+                        (f"{year}-04-14" for year in self.full_range),
+                        (f"{year}-04-15" for year in self.full_range),
+                        (f"{year}-04-16" for year in self.full_range if not isleap(year)),
+                    )
+                    self.assertNoHolidayName(
+                        name_bohag_bihu,
+                        holidays,
+                        (f"{year}-04-13" for year in self.full_range if not isleap(year)),
+                        (f"{year}-04-16" for year in self.full_range if isleap(year)),
+                    )
+                case _:
+                    self.assertNoHolidayName(name_bohag_bihu, holidays)
 
     def test_vaisakhi(self):
         name = "Vaisakhi"
@@ -1240,7 +1241,7 @@ class TestIndia(CommonCountryTests, TestCase):
         )
         self.assertOptionalHolidayName(name, dts)
         self.assertOptionalHolidayName(name, range(2007, self.end_year))
-        self.assertNoOptionalHolidayName(range(self.start_year, 2007))
+        self.assertNoOptionalHolidayName(name, range(self.start_year, 2007))
         # SUBDIVS.
         for subdiv, holidays in self.subdiv_holidays.items():
             if subdiv == "KL":
@@ -1255,17 +1256,18 @@ class TestIndia(CommonCountryTests, TestCase):
         name_mannam = "Mannam's Jayanti"
         self.assertNoHolidayName(name)
         for subdiv, holidays in self.subdiv_holidays.items():
-            if subdiv == "MZ":
-                self.assertHolidayName(
-                    name, holidays, (f"{year}-01-02" for year in self.full_range)
-                )
-            elif subdiv == "KL":
-                self.assertHolidayName(
-                    name_mannam, holidays, (f"{year}-01-02" for year in self.full_range)
-                )
-            else:
-                self.assertNoHolidayName(name, holidays)
-                self.assertNoHolidayName(name_mannam, holidays)
+            match subdiv:
+                case "KL":
+                    self.assertHolidayName(
+                        name_mannam, holidays, (f"{year}-01-02" for year in self.full_range)
+                    )
+                case "MZ":
+                    self.assertHolidayName(
+                        name, holidays, (f"{year}-01-02" for year in self.full_range)
+                    )
+                case _:
+                    self.assertNoHolidayName(name, holidays)
+                    self.assertNoHolidayName(name_mannam, holidays)
 
     def test_savitrabai_phule_jayanti(self):
         name = "Savitribai Phule's Jayanti"
@@ -1442,21 +1444,22 @@ class TestIndia(CommonCountryTests, TestCase):
         name = "Statehood Day"
         self.assertNoHolidayName(name)
         for subdiv, holidays in self.subdiv_holidays.items():
-            if subdiv == "HP":
-                self.assertHolidayName(
-                    name, holidays, (f"{year}-01-25" for year in self.full_range)
-                )
-            elif subdiv == "AR":
-                self.assertHolidayName(
-                    name, holidays, (f"{year}-02-20" for year in self.full_range)
-                )
-            elif subdiv == "MZ":
-                self.assertHolidayName(
-                    name, holidays, (f"{year}-02-20" for year in range(1987, self.end_year))
-                )
-                self.assertNoHolidayName(name, holidays, range(self.start_year, 1987))
-            else:
-                self.assertNoHolidayName(name, holidays)
+            match subdiv:
+                case "AR":
+                    self.assertHolidayName(
+                        name, holidays, (f"{year}-02-20" for year in self.full_range)
+                    )
+                case "HP":
+                    self.assertHolidayName(
+                        name, holidays, (f"{year}-01-25" for year in self.full_range)
+                    )
+                case "MZ":
+                    self.assertHolidayName(
+                        name, holidays, (f"{year}-02-20" for year in range(1987, self.end_year))
+                    )
+                    self.assertNoHolidayName(name, holidays, range(self.start_year, 1987))
+                case _:
+                    self.assertNoHolidayName(name, holidays)
 
     def test_me_dam_me_phi(self):
         name = "Me-Dam-Me-Phi"
@@ -1826,18 +1829,19 @@ class TestIndia(CommonCountryTests, TestCase):
         self.assertNoHolidayName(name_maharashtra)
         self.assertNoHolidayName(name_majdoor_divas)
         for subdiv, holidays in self.subdiv_holidays.items():
-            if subdiv in {"AS", "KA", "KL", "PY", "TN", "WB"}:
-                self.assertHolidayName(
-                    name, holidays, (f"{year}-05-01" for year in self.full_range)
-                )
-            elif subdiv == "MH":
-                self.assertHolidayName(
-                    name_maharashtra, holidays, (f"{year}-05-01" for year in self.full_range)
-                )
-            else:
-                self.assertNoHolidayName(name, holidays)
-                self.assertNoHolidayName(name_maharashtra, holidays)
-                self.assertNoHolidayName(name_majdoor_divas, holidays)
+            match subdiv:
+                case "AS" | "KA" | "KL" | "PY" | "TN" | "WB":
+                    self.assertHolidayName(
+                        name, holidays, (f"{year}-05-01" for year in self.full_range)
+                    )
+                case "MH":
+                    self.assertHolidayName(
+                        name_maharashtra, holidays, (f"{year}-05-01" for year in self.full_range)
+                    )
+                case _:
+                    self.assertNoHolidayName(name, holidays)
+                    self.assertNoHolidayName(name_maharashtra, holidays)
+                    self.assertNoHolidayName(name_majdoor_divas, holidays)
         self.assertSubdivMnGovernmentHolidayName(
             name, (f"{year}-05-01" for year in self.full_range)
         )
