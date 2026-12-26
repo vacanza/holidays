@@ -35,7 +35,7 @@ class Denmark(HolidayBase, ChristianHolidays, InternationalHolidays):
     # The Helligdagsreformen af 1770 was in effect from October 16th, 1770 onwards.
     start_year = 1771
     supported_categories = (OPTIONAL, PUBLIC)
-    supported_languages = ("da", "en_US", "th", "uk")
+    supported_languages = ("da", "en_US", "hi", "th", "uk")
 
     def __init__(self, *args, **kwargs):
         ChristianHolidays.__init__(self)
