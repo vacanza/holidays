@@ -1001,12 +1001,11 @@ class Australia(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, S
             # Labor Day.
             name = tr("Labour Day")
             if self._year >= 2028:
-                election_day = _get_nth_weekday_of_month(2, SAT, MAR, self._year)
-                second_monday = _get_nth_weekday_of_month(2, MON, MAR, self._year)
-                if self._year % 4 == 1 and election_day < second_monday:
+                dt = _get_nth_weekday_of_month(2, MON, MAR, self._year)
+                if self._year % 4 == 1 and _get_nth_weekday_of_month(2, SAT, MAR, self._year) < dt:
                     self._add_holiday_3rd_mon_of_mar(name)
                 else:
-                    self._add_holiday_2nd_mon_of_mar(name)
+                    self._add_holiday(name, dt)
             elif self._year >= 1949:
                 self._add_holiday_1st_mon_of_mar(name)
             else:

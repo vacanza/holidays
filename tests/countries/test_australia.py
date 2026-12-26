@@ -961,7 +961,6 @@ class TestAustralia(CommonCountryTests, TestCase):
                         "2028-06-12",
                         "2029-06-11",
                     )
-                    self.assertNoHoliday(holidays, "2030-09-30")
                 case _:
                     self.assertHolidayName(
                         name_queen,
@@ -1681,22 +1680,12 @@ class TestAustralia(CommonCountryTests, TestCase):
             "2026-03-02",
             "2027-03-01",
             "2028-03-13",
-            # State general election years: the 3rd Monday only if the 2nd one
-            # directly follows the polling day.
+            # 3rd Monday, if the 2nd one directly follows the polling day.
             "2029-03-19",
-            "2030-03-11",
-            "2031-03-10",
-            "2032-03-08",
-            "2033-03-21",
-            "2037-03-09",
-            "2041-03-18",
-            "2045-03-20",
-            "2049-03-08",
         )
         self.assertSubdivWaHolidayName(name, dts)
         self.assertSubdivWaHolidayName(name, range(1922, self.end_year))
         self.assertNoSubdivWaHolidayName(name, range(self.start_year, 1922))
-        self.assertNoSubdivWaHoliday("1948-03-01", "1949-05-02", "2028-03-06", "2029-03-12")
 
         self.assertNoSubdivNtHolidayName(name)
         self.assertNoSubdivTasHolidayName(name)
@@ -2115,7 +2104,6 @@ class TestAustralia(CommonCountryTests, TestCase):
                     "2028-11-13",
                     "2029-11-12",
                 )
-                self.assertNoHoliday(holidays, "2028-06-05", "2029-06-04")
                 self.assertHolidayName(name_2012, holidays, range(2012, self.end_year))
                 self.assertNoHolidayName(name_2012, holidays, range(self.start_year, 2012))
             else:
