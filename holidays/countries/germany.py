@@ -108,7 +108,7 @@ class Germany(HolidayBase, ChristianHolidays, InternationalHolidays, StaticHolid
         "Thüringen": "TH",
     }
     supported_categories = (CATHOLIC, PUBLIC, SCHOOL)
-    supported_languages = ("de", "en_US", "th", "uk")
+    supported_languages = ("de", "en_US", "ru", "th", "uk")
     _deprecated_subdivisions = ("BYP",)
 
     def __init__(self, *args, **kwargs) -> None:
