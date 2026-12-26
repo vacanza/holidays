@@ -1,0 +1,85 @@
+#  holidays
+#  --------
+#  A fast, efficient Python library for generating country, province and state
+#  specific sets of holidays on the fly. It aims to make determining whether a
+#  specific date is a holiday as fast and flexible as possible.
+#
+#  Authors: Vacanza Team and individual contributors (see CONTRIBUTORS file)
+#           dr-prodigy <dr.prodigy.github@gmail.com> (c) 2017-2023
+#           ryanss <ryanssdev@icloud.com> (c) 2014-2017
+#  Website: https://github.com/vacanza/holidays
+#  License: MIT (see LICENSE file)
+#
+# United Arab Emirates holidays ta localization.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Holidays 0.112\n"
+"Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
+"POT-Creation-Date: 2026-12-26 11:31+0530\n"
+"PO-Revision-Date: 2026-12-26 11:31+0530\n"
+"Last-Translator: Navathara R <213745979+navathara@users.noreply.github.com>\n"
+"Language-Team: Holidays Localization Team\n"
+"Language: ta\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Lingva 5.0.7\n"
+"X-Source-Language: ar\n"
+
+#. %s (estimated).
+#, c-format
+msgid "%s (تقديري)"
+msgstr "%s (மதிப்பிடப்பட்டது)"
+
+#. New Year's Day.
+msgid "رأس السنة الميلادية"
+msgstr "புத்தாண்டு தினம்"
+
+#. Commemoration Day.
+msgid "يوم الشهيد"
+msgstr "நினைவேந்தல் நாள்"
+
+#. National Day.
+msgid "اليوم الوطني"
+msgstr "தேசிய தினம்"
+
+#. Eid al-Fitr.
+msgid "عيد الفطر"
+msgstr "ஈத் உல்-பித்ர்"
+
+#. Eid al-Fitr Holiday.
+msgid "عطلة عيد الفطر"
+msgstr "ஈத் உல்-பித்ர் விடுமுறை"
+
+#. Day of Arafah.
+msgid "وقفة عرفة"
+msgstr "அரஃபா நாள்"
+
+#. Eid al-Adha.
+msgid "عيد الأضحى"
+msgstr "ஈத் உல்-அதா"
+
+#. Eid al-Adha Holiday.
+msgid "عطلة عيد الأضحى"
+msgstr "ஈத் உல்-அதா விடுமுறை"
+
+#. Islamic New Year.
+msgid "رأس السنة الهجرية"
+msgstr "இஸ்லாமியப் புத்தாண்டு"
+
+#. Isra' and Mi'raj.
+msgid "ليلة المعراج"
+msgstr "இஸ்ரா மற்றும் மிஃராஜ்"
+
+#. Prophet's Birthday.
+msgid "عيد المولد النبوي"
+msgstr "மீலாது உல் நபி"
+
+#. Death of Sheikh Khalifa bin Zayed Al Nahyan.
+msgid "وفاة الشيخ خليفة بن زايد آل نهيان"
+msgstr "ஷேக் கலீஃபா பின் சயீத் அல் நஹ்யான் மறைவு"
+
+#. Pope Francis' Visit Day.
+msgid "يوم زيارة البابا فرنسيس"
+msgstr "போப் பிரான்சிஸ் வருகை நாள்"
