@@ -10,6 +10,7 @@
 #  Website: https://github.com/vacanza/holidays
 #  License: MIT (see LICENSE file)
 
+from holidays.constants import JUN
 from holidays.countries.united_kingdom import UnitedKingdom, UnitedKingdomStaticHolidays
 from holidays.groups import ChristianHolidays, InternationalHolidays, StaticHolidays
 from holidays.helpers import tr
@@ -17,7 +18,11 @@ from holidays.observed_holiday_base import ObservedHolidayBase, SAT_SUN_TO_NEXT_
 
 
 class IsleOfMan(UnitedKingdom):
-    """Isle Of Man holidays."""
+    """Isle Of Man holidays.
+
+    References:
+        * [Bank holidays](https://web.archive.org/web/20261224110344/https://www.gov.im/categories/home-and-neighbourhood/bank-holidays)
+    """
 
     country = "IM"
     # The Isle of Man (IM) is not a subdivision of the United Kingdom (GB)
@@ -44,7 +49,15 @@ class IsleOfMan(UnitedKingdom):
         # Isle of Man exclusive holidays.
 
         # TT Bank Holiday.
-        self._add_holiday_1st_fri_of_jun(tr("TT Bank Holiday"))
+        name = tr("TT Bank Holiday")
+        tt_bank_holiday_dates = {
+            2027: (JUN, 11),
+            2028: (JUN, 9),
+        }
+        if dt := tt_bank_holiday_dates.get(self._year):
+            self._add_holiday(name, dt)
+        else:
+            self._add_holiday_1st_fri_of_jun(name)
 
         # Tynwald Day.
         jul_5 = self._add_holiday_jul_5(tr("Tynwald Day"))
