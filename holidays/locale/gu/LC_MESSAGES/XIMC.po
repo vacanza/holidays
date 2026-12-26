@@ -112,7 +112,7 @@ msgstr "ગુરુ નાનક જયંતિ"
 
 #. Ashura.
 msgid "Muharram"
-msgstr "મહોરમ"
+msgstr "મોહરમ"
 
 #. Eid al-Fitr.
 msgid "Id-Ul-Fitr (Ramadan Eid)"
