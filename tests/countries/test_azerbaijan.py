@@ -337,6 +337,8 @@ class TestAzerbaijan(CommonCountryTests, WorkingDayTests, TestCase):
             "2022-05-03",
             "2023-04-21",
             "2023-04-22",
+            "2027-03-09",
+            "2027-03-10",
         )
         self.assertIslamicNoEstimatedHolidayNameCount(
             name, 1, range(1993, 2000), range(2001, 2006)
@@ -369,6 +371,8 @@ class TestAzerbaijan(CommonCountryTests, WorkingDayTests, TestCase):
             "2022-07-10",
             "2023-06-28",
             "2023-06-29",
+            "2027-05-16",
+            "2027-05-17",
         )
         self.assertIslamicNoEstimatedHolidayNameCount(name, 1, range(1993, 2006))
         self.assertIslamicNoEstimatedHolidayNameCount(
@@ -382,6 +386,7 @@ class TestAzerbaijan(CommonCountryTests, WorkingDayTests, TestCase):
             "2022-07-12",
             "2024-06-19",
             "2025-06-09",
+            "2027-05-18",
             # Special Cases.
             "2007-01-03",
             "2007-01-05",
