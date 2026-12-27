@@ -73,7 +73,7 @@ msgstr "Вознесение Господне"
 
 #. Pentecost Monday.
 msgid "Pfingstmontag"
-msgstr "Понедельник после Троицы"
+msgstr "Духов день"
 
 #. German Unity Day.
 msgid "Tag der Deutschen Einheit"
@@ -109,7 +109,7 @@ msgstr "Международный женский день"
 
 #. Epiphany.
 msgid "Heilige Drei Könige"
-msgstr "Праздник трёх волхвов"
+msgstr "Богоявление"
 
 #. Corpus Christi.
 msgid "Fronleichnam"
