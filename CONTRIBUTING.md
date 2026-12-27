@@ -15,7 +15,8 @@ Thanks a lot for your support.
 
 ## Issue assignment
 
-Every PR must be linked to an issue that is assigned to the PR author. Before you start working:
+Every PR must be linked to an issue that is assigned to the PR author. PRs from code owners and bots
+are exempt. Before you start working:
 
 1. Find an existing [issue](https://github.com/vacanza/holidays/issues) or open a new one.
 2. Ask in the issue comments to be assigned to it, and wait for a maintainer to assign you.

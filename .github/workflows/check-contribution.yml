@@ -8,6 +8,10 @@ on:
       - reopened
       - synchronize
 
+concurrency:
+  cancel-in-progress: true
+  group: ${{ github.repository }}-check-contribution-${{ github.event.pull_request.number }}
+
 permissions: {}
 
 jobs:
@@ -18,7 +22,6 @@ jobs:
       contents: read
       issues: read
       pull-requests: write
-    # The action runs in a Docker container, which ubuntu-slim does not support.
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 5
     steps:
