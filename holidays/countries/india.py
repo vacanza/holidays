@@ -11,6 +11,7 @@
 #  License: MIT (see LICENSE file)
 
 import warnings
+from datetime import date
 
 from holidays.calendars import _CustomHinduHolidays, _CustomIslamicHolidays
 from holidays.calendars.gregorian import (
@@ -28,7 +29,13 @@ from holidays.calendars.gregorian import (
     DEC,
     _timedelta,
 )
-from holidays.constants import GOVERNMENT, OPTIONAL, OPTIONAL_WOMEN, PUBLIC
+from holidays.constants import (
+    GOVERNMENT,
+    HOLIDAY_NAME_DELIMITER,
+    OPTIONAL,
+    OPTIONAL_WOMEN,
+    PUBLIC,
+)
 from holidays.groups import (
     ChristianHolidays,
     HinduCalendarHolidays,
@@ -641,11 +648,24 @@ class India(
 
         # As per Andhra Pradesh Government G.O.Rt.No.2231 dated 30-11-2026.
         if self._year == 2027:
-            self.pop_named(tr("Holi"), lookup="exact")
-            self._add_holiday(tr("Holi"), (MAR, 22))
+            corrections = (
+                (date(2027, MAR, 23), self.tr("Holi")),
+                (date(2027, AUG, 25), self.tr("Janmashtami (Vaishnava)")),
+            )
 
-            self.pop_named(tr("Janmashtami (Vaishnava)"), lookup="exact")
-            self._add_holiday(tr("Janmashtami (Vaishnava)"), (AUG, 24))
+            if PUBLIC not in self.categories:
+                for dt, name in corrections:
+                    names = self.get_list(dt)
+                    if name in names:
+                        names.remove(name)
+                        if names:
+                            dict.__setitem__(self, dt, HOLIDAY_NAME_DELIMITER.join(names))
+                        else:
+                            dict.pop(self, dt, None)
+
+            self._add_holiday("Holi", (MAR, 22))
+            self._add_holiday("Janmashtami (Vaishnava)", (AUG, 24))
+
 
     def _populate_subdiv_ap_optional_holidays(self):
         # Boxing Day.
