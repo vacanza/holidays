@@ -392,7 +392,7 @@ class TestAzerbaijan(CommonCountryTests, WorkingDayTests, TestCase):
             "2007-01-05",
             "2072-01-05",
         )
-        self.assertIslamicNoEstimatedHolidayName(f"{name} (müşahidə olunur)", obs_dts)
+        self.assertHolidayName(f"{name} (müşahidə olunur)", obs_dts)
         self.assertNoNonObservedHoliday(obs_dts)
 
     def test_2021(self):
