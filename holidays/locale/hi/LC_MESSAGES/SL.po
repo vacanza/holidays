@@ -72,7 +72,7 @@ msgstr "अंतर्राष्ट्रीय श्रमिक दिव�
 
 #. Christmas Day.
 msgid "Christmas Day"
-msgstr "क्रिसमस दिवस"
+msgstr "क्रिसमस"
 
 #. Boxing Day.
 msgid "Boxing Day"
