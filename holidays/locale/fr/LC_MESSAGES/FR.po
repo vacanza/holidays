@@ -17,8 +17,8 @@ msgstr ""
 "Project-Id-Version: Holidays 0.108\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2023-03-23 14:44+0200\n"
-"PO-Revision-Date: 2026-12-27 04:14+0530\n"
-"Last-Translator: Aditi <aditibhadouriya@users.noreply.github.com>\n"
+"PO-Revision-Date: 2026-10-31 21:33+0500\n"
+"Last-Translator: Syed Ahmer Shah <syedahmershahofficial@gmail.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
@@ -30,128 +30,128 @@ msgstr ""
 
 #. New Year's Day.
 msgid "Jour de l'an"
-msgstr "Jour de l'an"
+msgstr ""
 
 #. Easter Monday.
 msgid "Lundi de Pâques"
-msgstr "Lundi de Pâques"
+msgstr ""
 
 #. Pentecost Monday.
 msgid "Lundi de Pentecôte"
-msgstr "Lundi de Pentecôte"
+msgstr ""
 
 #. Labor Day.
 msgid "Fête du Travail"
-msgstr "Fête du Travail"
+msgstr ""
 
 #. Labor and Social Concord Day.
 msgid "Fête du Travail et de la Concorde sociale"
-msgstr "Fête du Travail et de la Concorde sociale"
+msgstr ""
 
 #. May Day.
 msgid "1er mai"
-msgstr "1er mai"
+msgstr ""
 
 #. Victory Day.
 msgid "Fête de la Victoire"
-msgstr "Fête de la Victoire"
+msgstr ""
 
 #. Ascension Day.
 msgid "Ascension"
-msgstr "Ascension"
+msgstr ""
 
 #. National Day.
 msgid "Fête nationale"
-msgstr "Fête nationale"
+msgstr ""
 
 #. Assumption Day.
 msgid "Assomption"
-msgstr "Assomption"
+msgstr ""
 
 #. All Saints' Day.
 msgid "Toussaint"
-msgstr "Toussaint"
+msgstr ""
 
 #. Armistice Day.
 msgid "Armistice"
-msgstr "Armistice"
+msgstr ""
 
 #. Christmas Day.
 msgid "Noël"
-msgstr "Noël"
+msgstr ""
 
 #. Christmas Break.
 msgid "Vacances de Noël"
-msgstr "Vacances de Noël"
+msgstr ""
 
 #. Winter Break.
 msgid "Vacances d'hiver"
-msgstr "Vacances d'hiver"
+msgstr ""
 
 #. Spring Break.
 msgid "Vacances de printemps"
-msgstr "Vacances de printemps"
+msgstr ""
 
 #. Ascension Break.
 msgid "Pont de l'Ascension"
-msgstr "Pont de l'Ascension"
+msgstr ""
 
 #. Summer Break.
 msgid "Vacances d'été"
-msgstr "Vacances d'été"
+msgstr ""
 
 #. All Saints' Break.
 msgid "Vacances de la Toussaint"
-msgstr "Vacances de la Toussaint"
+msgstr ""
 
 #. Good Friday.
 msgid "Vendredi saint"
-msgstr "Vendredi saint"
+msgstr ""
 
 #. Saint Stephen's Day.
 msgid "Saint-Étienne"
-msgstr "Saint-Étienne"
+msgstr ""
 
 #. Mi-Careme.
 msgid "Mi-Carême"
-msgstr "Mi-Carême"
+msgstr ""
 
 #. Abolition of Slavery.
 msgid "Abolition de l'esclavage"
-msgstr "Abolition de l'esclavage"
+msgstr ""
 
 #. Victor Schoelcher Day.
 msgid "Fête de Victor Schoelcher"
-msgstr "Fête de Victor Schoelcher"
+msgstr ""
 
 #. Citizenship Day.
 msgid "Fête de la Citoyenneté"
-msgstr "Fête de la Citoyenneté"
+msgstr ""
 
 #. Annexation Day.
 msgid "Fête de la prise de possession"
-msgstr "Fête de la prise de possession"
+msgstr ""
 
 #. Missionary Day.
 msgid "Arrivée de l'Évangile"
-msgstr "Arrivée de l'Évangile"
+msgstr ""
 
 #. Internal Autonomy Day.
 msgid "Fête de l'autonomie"
-msgstr "Fête de l'autonomie"
+msgstr ""
 
 #. Matāri'i.
 msgid "Matāri'i"
-msgstr "Matāri'i"
+msgstr ""
 
 #. Feast of Saint Peter Chanel.
 msgid "Saint Pierre Chanel"
-msgstr "Saint Pierre Chanel"
+msgstr ""
 
 #. Saints Peter and Paul Day.
 msgid "Saints Pierre et Paul"
-msgstr "Saints Pierre et Paul"
+msgstr ""
 
 #. Territory Day.
 msgid "Fête du Territoire"
-msgstr "Fête du Territoire"
+msgstr ""

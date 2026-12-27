@@ -17,8 +17,8 @@ msgstr ""
 "Project-Id-Version: Holidays 0.30\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2023-07-15 20:58+0300\n"
-"PO-Revision-Date: 2026-12-27 04:13+0530\n"
-"Last-Translator: Aditi <aditibhadouriya@users.noreply.github.com>\n"
+"PO-Revision-Date: 2023-07-15 21:00+0300\n"
+"Last-Translator: ~Jhellico <jhellico@gmail.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
@@ -31,56 +31,56 @@ msgstr ""
 #. %s (estimated).
 #, c-format
 msgid "%s (estimé)"
-msgstr "%s (estimé)"
+msgstr ""
 
 #. New Year's Day.
 msgid "Nouvel an"
-msgstr "Nouvel an"
+msgstr ""
 
 #. Labor Day.
 msgid "Fête du travail"
-msgstr "Fête du travail"
+msgstr ""
 
 #. Independence Day.
 msgid "Fête de l'indépendance"
-msgstr "Fête de l'indépendance"
+msgstr ""
 
 #. Independence Day Holiday.
 msgid "Fête de l'indépendance deuxième jour"
-msgstr "Fête de l'indépendance deuxième jour"
+msgstr ""
 
 #. Christmas Day.
 msgid "Noël"
-msgstr "Noël"
+msgstr ""
 
 #. Isra' and Mi'raj.
 msgid "Al Isra et Al Mirague"
-msgstr "Al Isra et Al Mirague"
+msgstr ""
 
 #. Eid al-Fitr.
 msgid "Eid al-Fitr"
-msgstr "Eid al-Fitr"
+msgstr ""
 
 #. Eid al-Fitr Holiday.
 msgid "Eid al-Fitr deuxième jour"
-msgstr "Eid al-Fitr deuxième jour"
+msgstr ""
 
 #. Day of Arafah.
 msgid "Arafat"
-msgstr "Arafat"
+msgstr ""
 
 #. Eid al-Adha.
 msgid "Eid al-Adha"
-msgstr "Eid al-Adha"
+msgstr ""
 
 #. Eid al-Adha Holiday.
 msgid "Eid al-Adha deuxième jour"
-msgstr "Eid al-Adha deuxième jour"
+msgstr ""
 
 #. Islamic New Year.
 msgid "Nouvel an musulman"
-msgstr "Nouvel an musulman"
+msgstr ""
 
 #. Prophet Muhammad's Birthday.
 msgid "Anniversaire du prophète Muhammad"
-msgstr "Anniversaire du prophète Muhammad"
+msgstr ""

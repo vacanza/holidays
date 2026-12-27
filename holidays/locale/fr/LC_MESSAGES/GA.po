@@ -17,8 +17,8 @@ msgstr ""
 "Project-Id-Version: Holidays 0.93\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2026-03-03 00:00+0530\n"
-"PO-Revision-Date: 2026-12-27 04:15+0530\n"
-"Last-Translator: Aditi <aditibhadouriya@users.noreply.github.com>\n"
+"PO-Revision-Date: 2026-03-07 20:47+0200\n"
+"Last-Translator: ~Jhellico <jhellico@gmail.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
@@ -30,80 +30,80 @@ msgstr ""
 #. %s (estimated).
 #, c-format
 msgid "%s (estimé)"
-msgstr "%s (estimé)"
+msgstr ""
 
 #. New Year's Day.
 msgid "Jour de l'an"
-msgstr "Jour de l'an"
+msgstr ""
 
 #. Renovation Day.
 msgid "Journée de la rénovation"
-msgstr "Journée de la rénovation"
+msgstr ""
 
 #. Easter Sunday.
 msgid "Pâques"
-msgstr "Pâques"
+msgstr ""
 
 #. Easter Monday.
 msgid "Lundi de Pâques"
-msgstr "Lundi de Pâques"
+msgstr ""
 
 #. Women's Rights Day.
 msgid "Journée des droits de la femme"
-msgstr "Journée des droits de la femme"
+msgstr ""
 
 #. Labor Day.
 msgid "Fête du Travail"
-msgstr "Fête du Travail"
+msgstr ""
 
 #. Youth Day.
 msgid "Fête de la Jeunesse"
-msgstr "Fête de la Jeunesse"
+msgstr ""
 
 #. Ascension Day.
 msgid "Ascension"
-msgstr "Ascension"
+msgstr ""
 
 #. Pentecost.
 msgid "Pentecôte"
-msgstr "Pentecôte"
+msgstr ""
 
 #. Pentecost Monday.
 msgid "Lundi de Pentecôte"
-msgstr "Lundi de Pentecôte"
+msgstr ""
 
 #. Assumption Day.
 msgid "Assomption de Marie"
-msgstr "Assomption de Marie"
+msgstr ""
 
 #. Independence Day.
 msgid "Jour de l'indépendance"
-msgstr "Jour de l'indépendance"
+msgstr ""
 
 #. Independence Day Holiday.
 msgid "Fête de l'indépendance"
-msgstr "Fête de l'indépendance"
+msgstr ""
 
 #. Liberation Day.
 msgid "Journée de la Libération"
-msgstr "Journée de la Libération"
+msgstr ""
 
 #. All Saints' Day.
 msgid "Toussaint"
-msgstr "Toussaint"
+msgstr ""
 
 #. Christmas Day.
 msgid "Noël"
-msgstr "Noël"
+msgstr ""
 
 #. Eid al-Fitr.
 msgid "Fin du Ramadan"
-msgstr "Fin du Ramadan"
+msgstr ""
 
 #. Eid al-Adha.
 msgid "Fête du sacrifice"
-msgstr "Fête du sacrifice"
+msgstr ""
 
 #. Public Holiday.
 msgid "Jour férié"
-msgstr "Jour férié"
+msgstr ""

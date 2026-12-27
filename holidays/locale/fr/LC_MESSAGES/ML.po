@@ -17,8 +17,8 @@ msgstr ""
 "Project-Id-Version: Holidays 0.77\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2025-07-13 16:01+0530\n"
-"PO-Revision-Date: 2026-12-27 04:46+0530\n"
-"Last-Translator: Aditi <aditibhadouriya@users.noreply.github.com>\n"
+"PO-Revision-Date: 2025-07-13 16:01+0530\n"
+"Last-Translator: Kriti Birda <workwithkritibirda@gmail.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
@@ -30,56 +30,56 @@ msgstr ""
 #. %s (estimated).
 #, c-format
 msgid "%s (estimé)"
-msgstr "%s (estimé)"
+msgstr ""
 
 #. New Year's Day.
 msgid "Jour de l'An"
-msgstr "Jour de l'An"
+msgstr ""
 
 #. Armed Forces Day.
 msgid "Journée de l'Armée"
-msgstr "Journée de l'Armée"
+msgstr ""
 
 #. Martyrs' Day.
 msgid "Journée du 26 mars"
-msgstr "Journée du 26 mars"
+msgstr ""
 
 #. Easter Monday.
 msgid "Lundi de Pâques"
-msgstr "Lundi de Pâques"
+msgstr ""
 
 #. Labor Day.
 msgid "Fête du Travail"
-msgstr "Fête du Travail"
+msgstr ""
 
 #. Africa Day.
 msgid "Journée de l'Afrique"
-msgstr "Journée de l'Afrique"
+msgstr ""
 
 #. National Day of the Republic of Mali.
 msgid "Fête Nationale de la République du Mali"
-msgstr "Fête Nationale de la République du Mali"
+msgstr ""
 
 #. Christmas Day.
 msgid "Fête de Noël"
-msgstr "Fête de Noël"
+msgstr ""
 
 #. Prophet's Birthday.
 msgid "Journée du Maouloud (Naissance du Prophète)"
-msgstr "Journée du Maouloud (Naissance du Prophète)"
+msgstr ""
 
 #. Prophet's Birthday.
 msgid "Journée du Mawloud"
-msgstr "Journée du Mawloud"
+msgstr ""
 
 #. Prophet's Baptism.
 msgid "Journée du Maouloud (Baptême du Prophète)"
-msgstr "Journée du Maouloud (Baptême du Prophète)"
+msgstr ""
 
 #. Eid al-Fitr.
 msgid "Journée de la Fête du Ramadan"
-msgstr "Journée de la Fête du Ramadan"
+msgstr ""
 
 #. Eid al-Adha.
 msgid "Journée de la Tabaski"
-msgstr "Journée de la Tabaski"
+msgstr ""
