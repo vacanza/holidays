@@ -17,8 +17,8 @@ msgstr ""
 "Project-Id-Version: Holidays 0.111\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2026-12-03 00:00+0000\n"
-"PO-Revision-Date: 2026-12-03 20:38+0000\n"
-"Last-Translator: Aarambh Maan Shrestha <aarambh224@gmail.com>\n"
+"PO-Revision-Date: 2026-12-13 03:54+0800\n"
+"Last-Translator: PPsyrius <ppsyrius@ppsyrius.dev>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: th\n"
 "MIME-Version: 1.0\n"
@@ -33,27 +33,27 @@ msgstr "%s (ตลาดปิดทำการก่อนเวลา)"
 
 #. COVID-19 Trading Suspension.
 msgid "COVID-19 Trading Suspension"
-msgstr "การระงับการซื้อขายเนื่องจากโควิด-19"
+msgstr "งดการซื้อขายเนื่องจากโควิด-19"
 
 #. Taal Volcano Trading Suspension.
 msgid "Taal Volcano Trading Suspension"
-msgstr "การระงับการซื้อขายเนื่องจากภูเขาไฟตาอัล"
+msgstr "งดการซื้อขายเนื่องจากภูเขาไฟตาอัล"
 
 #. Typhoon Ulysses Trading Suspension.
 msgid "Typhoon Ulysses Trading Suspension"
-msgstr "การระงับการซื้อขายเนื่องจากไต้ฝุ่นยูลิสซีส"
+msgstr "งดการซื้อขายเนื่องจากไต้ฝุ่นยูลิสซีส"
 
 #. Technical Halt Trading Suspension.
 msgid "Technical Halt Trading Suspension"
-msgstr "การระงับการซื้อขายเนื่องจากปัญหาทางเทคนิค"
+msgstr "หยุดการซื้อขายเนื่องจากระบบขัดข้อง"
 
 #. Typhoon Karding Trading Suspension.
 msgid "Typhoon Karding Trading Suspension"
-msgstr "การระงับการซื้อขายเนื่องจากไต้ฝุ่นคาร์ดิง"
+msgstr "งดการซื้อขายเนื่องจากไต้ฝุ่นคาร์ดิง"
 
 #. Typhoon Carina Trading Suspension.
 msgid "Typhoon Carina Trading Suspension"
-msgstr "การระงับการซื้อขายเนื่องจากไต้ฝุ่นคารินา"
+msgstr "งดการซื้อขายเนื่องจากไต้ฝุ่นคารินา"
 
 #. Christmas Eve.
 msgid "Christmas Eve"

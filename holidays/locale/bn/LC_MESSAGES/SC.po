@@ -1,0 +1,125 @@
+#  holidays
+#  --------
+#  A fast, efficient Python library for generating country, province and state
+#  specific sets of holidays on the fly. It aims to make determining whether a
+#  specific date is a holiday as fast and flexible as possible.
+#
+#  Authors: Vacanza Team and individual contributors (see CONTRIBUTORS file)
+#           dr-prodigy <dr.prodigy.github@gmail.com> (c) 2017-2023
+#           ryanss <ryanssdev@icloud.com> (c) 2014-2017
+#  Website: https://github.com/vacanza/holidays
+#  License: MIT (see LICENSE file)
+#
+# Seychelles holidays bn localization.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Holidays 0.112\n"
+"Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
+"POT-Creation-Date: 2026-12-21 10:13+0530\n"
+"PO-Revision-Date: 2026-12-21 10:13+0530\n"
+"Last-Translator: Nikita Deb <nikitadeb.0707@gmail.com>\n"
+"Language-Team: Holidays Localization Team\n"
+"Language: bn\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Lingua 4.15.0\n"
+"X-Source-Language: en_SC\n"
+
+#. %s (observed).
+#, c-format
+msgid "%s (observed)"
+msgstr "%s (পালিত)"
+
+#. New Year's Day.
+msgid "New Year's Day"
+msgstr "নববর্ষের দিন"
+
+#. New Year Holiday.
+msgid "New Year Holiday"
+msgstr "নববর্ষের ছুটি"
+
+#. Good Friday.
+msgid "Good Friday"
+msgstr "গুড ফ্রাইডে"
+
+#. Easter Saturday.
+msgid "Easter Saturday"
+msgstr "পবিত্র শনিবার"
+
+#. Easter Monday.
+msgid "Easter Monday"
+msgstr "ইস্টারের পরের সোমবার"
+
+#. Labor Day.
+msgid "Labour Day"
+msgstr "শ্রমিক দিবস"
+
+#. Corpus Christi.
+msgid "The Fete Dieu"
+msgstr "করপাস ক্রিস্টি"
+
+#. Liberation Day.
+msgid "Liberation Day"
+msgstr "মুক্তি দিবস"
+
+#. National Day.
+msgid "National Day"
+msgstr "জাতীয় দিবস"
+
+#. Constitution Day.
+msgid "Constitution Day"
+msgstr "সংবিধান দিবস"
+
+#. Independence Day.
+msgid "Independence Day"
+msgstr "স্বাধীনতা দিবস"
+
+#. Independence (National) Day.
+msgid "Independence (National) Day"
+msgstr "স্বাধীনতা (জাতীয়) দিবস"
+
+#. Assumption Day.
+msgid "Assumption Day"
+msgstr "মরিয়মকে স্বর্গে গ্রহণের পর্ব"
+
+#. All Saints' Day.
+msgid "All Saints Day"
+msgstr "অল সেন্টস ডে"
+
+#. Immaculate Conception.
+msgid "The Feast of the Immaculate Conception"
+msgstr "মরিয়মের নিষ্কলঙ্ক গর্ভধারণের পর্ব"
+
+#. Christmas Day.
+msgid "Christmas Day"
+msgstr "বড়দিন"
+
+#. Bridge Public Holiday.
+msgid "Bridge Public Holiday"
+msgstr "মধ্যবর্তী সরকারি ছুটি"
+
+#. Presidential Election Day.
+msgid "Presidential Election Day"
+msgstr "রাষ্ট্রপতি নির্বাচন দিবস"
+
+#. Parliamentary Election Day.
+msgid "Parliamentary Election Day"
+msgstr "সংসদীয় নির্বাচন দিবস"
+
+#. General Election Day.
+msgid "General Election Day"
+msgstr "সাধারণ নির্বাচন দিবস"
+
+#. Abolition of Slavery Day.
+msgid "Abolition of Slavery Day"
+msgstr "দাসপ্রথা বিলোপ দিবস"
+
+#. Funeral of the Former President France Albert René.
+msgid "Funeral of the Former President France Albert René"
+msgstr "প্রাক্তন রাষ্ট্রপতি ফ্রান্স আলবার্ট রেনের অন্ত্যেষ্টিক্রিয়া"
+
+#. 50th Anniversary of Independence.
+msgid "50th Anniversary of Independence"
+msgstr "স্বাধীনতার ৫০তম বার্ষিকী"

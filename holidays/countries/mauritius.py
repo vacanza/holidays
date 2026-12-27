@@ -51,8 +51,11 @@ class Mauritius(
         * [2022](https://web.archive.org/web/20240703234017/https://mauritius-kualalumpur.govmu.org/Documents/Public%20Holiday/Public%20holidays%20-%202022.pdf)
         * [2024](https://web.archive.org/web/20240703233951/https://mauritius-paris.govmu.org/Documents/Public%20Holidays/Notice%20-%20Final%20Public%20holidays%20-%202024.pdf)
         * [2025](https://web.archive.org/web/20250113100149/https://pmo.govmu.org/Communique/Notice-Public_Holidays_2025.pdf)
+        * [2026 (amended)](https://web.archive.org/web/20261209131540/https://pmo.govmu.org/Communique/GN_No._611-Amendment_to_Public_Holidays_2026.pdf)
+        * [Eid-ul-Fitr 2026](https://web.archive.org/web/20261220110348/https://defimedia.info/eid-ul-fitr-celebree-ce-samedi-21-mars-maurice)
         * [The Economic and Financial Measures (Miscellaneous Provisions) Bill 2026](https://web.archive.org/web/20261031112209/https://mauritiusassembly.govmu.org/mauritiusassembly/wp-content/uploads/2026/07/bill1326.pdf)
         * [Public Holiday on November 9, 2026](https://web.archive.org/web/20261110142327/https://pmo.govmu.org/Communique/Communiqu%C3%A9_PMO_Public%20Holiday.pdf)
+        * [2027](https://web.archive.org/web/20261031112206/https://pmo.govmu.org/Communique/Public_Holidays_2027.pdf)
     """
 
     country = "MU"
@@ -64,7 +67,7 @@ class Mauritius(
     # %s (observed).
     observed_label = tr("%s (observed)")
     start_year = 1988
-    supported_languages = ("en_MU", "en_US", "hi", "kn")
+    supported_languages = ("en_MU", "en_US", "hi", "kn", "ta")
 
     def __init__(self, *args, islamic_show_estimated: bool = True, **kwargs):
         """
@@ -173,6 +176,8 @@ class MauritiusHinduHolidays(_CustomHinduHolidays):
         2023: (SEP, 20),
         2024: (SEP, 8),
         2025: (AUG, 28),
+        2026: (SEP, 15),
+        2027: (SEP, 5),
     }
 
     # https://web.archive.org/web/20240910225221/https://www.timeanddate.com/holidays/mauritius/thaipoosam-cavadee
@@ -183,12 +188,13 @@ class MauritiusHinduHolidays(_CustomHinduHolidays):
         2023: (FEB, 4),
         2024: (JAN, 25),
         2025: (FEB, 11),
+        2026: (FEB, 1),
     }
 
 
 class MauritiusIslamicHolidays(_CustomIslamicHolidays):
     # https://web.archive.org/web/20250420201326/https://www.timeanddate.com/holidays/mauritius/eid-al-fitr
-    EID_AL_FITR_DATES_CONFIRMED_YEARS = (2016, 2025)
+    EID_AL_FITR_DATES_CONFIRMED_YEARS = (2016, 2026)
     EID_AL_FITR_DATES = {
         2016: (JUL, 6),
         2020: (MAY, 24),

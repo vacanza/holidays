@@ -1,0 +1,185 @@
+#  holidays
+#  --------
+#  A fast, efficient Python library for generating country, province and state
+#  specific sets of holidays on the fly. It aims to make determining whether a
+#  specific date is a holiday as fast and flexible as possible.
+#
+#  Authors: Vacanza Team and individual contributors (see CONTRIBUTORS file)
+#           dr-prodigy <dr.prodigy.github@gmail.com> (c) 2017-2023
+#           ryanss <ryanssdev@icloud.com> (c) 2014-2017
+#  Website: https://github.com/vacanza/holidays
+#  License: MIT (see LICENSE file)
+#
+# Securities Industry and Financial Markets Association (SIFMA) holidays hi localization.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Holidays 0.112\n"
+"Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
+"POT-Creation-Date: 2026-12-18 18:24+0000\n"
+"PO-Revision-Date: 2026-12-18 18:24+0000\n"
+"Last-Translator: Shikha Bhadoria <shikhabhadoria9@gmail.com>\n"
+"Language-Team: Holidays Localization Team\n"
+"Language: hi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Lingva 5.0.7\n"
+"X-Source-Language: en_US\n"
+
+#. %s (observed).
+#, c-format
+msgid "%s (observed)"
+msgstr "%s (मनाया गया)"
+
+#. New Year's Day.
+msgid "New Year's Day"
+msgstr "नव वर्ष दिवस"
+
+#. Martin Luther King Jr. Day.
+msgid "Martin Luther King Jr. Day"
+msgstr "मार्टिन लूथर किंग जूनियर दिवस"
+
+#. Washington's Birthday.
+msgid "Washington's Birthday"
+msgstr "वाशिंगटन का जन्मदिन"
+
+#. Good Friday.
+msgid "Good Friday"
+msgstr "गुड फ्राइडे"
+
+#. Memorial Day.
+msgid "Memorial Day"
+msgstr "मेमोरियल डे"
+
+#. Juneteenth National Independence Day.
+msgid "Juneteenth National Independence Day"
+msgstr "जूनटीन्थ राष्ट्रीय स्वतंत्रता दिवस"
+
+#. Independence Day.
+msgid "Independence Day"
+msgstr "स्वतंत्रता दिवस"
+
+#. Labor Day.
+msgid "Labor Day"
+msgstr "श्रम दिवस"
+
+#. Columbus Day.
+msgid "Columbus Day"
+msgstr "कोलंबस दिवस"
+
+#. Veterans Day.
+msgid "Veterans Day"
+msgstr "वेटरन्स डे"
+
+#. Thanksgiving Day.
+msgid "Thanksgiving Day"
+msgstr "थैंक्सगिविंग डे"
+
+#. Christmas Day.
+msgid "Christmas Day"
+msgstr "क्रिसमस दिवस"
+
+#. %s (markets close at 12:00pm).
+#, c-format
+msgid "%s (markets close at 12:00pm)"
+msgstr "%s (बाज़ार दोपहर 12:00 बजे बंद होते हैं)"
+
+#. %s (markets close at 2:00pm).
+#, c-format
+msgid "%s (markets close at 2:00pm)"
+msgstr "%s (बाज़ार दोपहर 2:00 बजे बंद होते हैं)"
+
+#. Day before Martin Luther King Jr. Day.
+msgid "Day before Martin Luther King Jr. Day"
+msgstr "मार्टिन लूथर किंग जूनियर दिवस से पहले का दिन"
+
+#. Day before Washington's Birthday.
+msgid "Day before Washington's Birthday"
+msgstr "वाशिंगटन के जन्मदिन से पहले का दिन"
+
+#. Day before Good Friday.
+msgid "Day before Good Friday"
+msgstr "गुड फ्राइडे से पहले का दिन"
+
+#. Day before Memorial Day.
+msgid "Day before Memorial Day"
+msgstr "मेमोरियल डे से पहले का दिन"
+
+#. Day before Independence Day.
+msgid "Day before Independence Day"
+msgstr "स्वतंत्रता दिवस से पहले का दिन"
+
+#. Day before Labor Day.
+msgid "Day before Labor Day"
+msgstr "श्रम दिवस से पहले का दिन"
+
+#. Day before Columbus Day.
+msgid "Day before Columbus Day"
+msgstr "कोलंबस दिवस से पहले का दिन"
+
+#. Day before Veterans Day.
+msgid "Day before Veterans Day"
+msgstr "वेटरन्स डे से पहले का दिन"
+
+#. Day before Thanksgiving Day.
+msgid "Day before Thanksgiving Day"
+msgstr "थैंक्सगिविंग डे से पहले का दिन"
+
+#. Day after Thanksgiving Day.
+msgid "Day after Thanksgiving Day"
+msgstr "थैंक्सगिविंग डे के बाद का दिन"
+
+#. Day before Christmas Day.
+msgid "Day before Christmas Day"
+msgstr "क्रिसमस दिवस से पहले का दिन"
+
+#. Day before New Year's Day.
+msgid "Day before New Year's Day"
+msgstr "नव वर्ष दिवस से पहले का दिन"
+
+#. %s (markets close at 11:00am).
+#, c-format
+msgid "%s (markets close at 11:00am)"
+msgstr "%s (बाज़ार सुबह 11:00 बजे बंद होते हैं)"
+
+#. %s (markets close at 1:00pm).
+#, c-format
+msgid "%s (markets close at 1:00pm)"
+msgstr "%s (बाज़ार दोपहर 1:00 बजे बंद होते हैं)"
+
+#. Hurricane Sandy.
+msgid "Hurricane Sandy"
+msgstr "हरिकेन सैंडी"
+
+#. Closed following Attacks on the World Trade Center.
+msgid "Closed following Attacks on the World Trade Center"
+msgstr "वर्ल्ड ट्रेड सेंटर पर हमलों के बाद बंद"
+
+#. National Day of Mourning for former President Ronald Reagan.
+msgid "National Day of Mourning for former President Ronald Reagan"
+msgstr "पूर्व राष्ट्रपति रोनाल्ड रीगन के लिए राष्ट्रीय शोक दिवस"
+
+#. National Day of Mourning for former President George H. W. Bush.
+msgid "National Day of Mourning for former President George H. W. Bush"
+msgstr "पूर्व राष्ट्रपति जॉर्ज एच. डब्लू. बुश के लिए राष्ट्रीय शोक दिवस"
+
+#. Day after Independence Day.
+msgid "Day after Independence Day"
+msgstr "स्वतंत्रता दिवस के बाद का दिन"
+
+#. Day after Christmas Day.
+msgid "Day after Christmas Day"
+msgstr "क्रिसमस दिवस के बाद का दिन"
+
+#. Day after New Year's Day.
+msgid "Day after New Year's Day"
+msgstr "नव वर्ष दिवस के बाद का दिन"
+
+#. National Day of Mourning for former President Gerald R. Ford.
+msgid "National Day of Mourning for former President Gerald R. Ford"
+msgstr "पूर्व राष्ट्रपति जेराल्ड आर. फोर्ड के लिए राष्ट्रीय शोक दिवस"
+
+#. National Day of Mourning for former President Jimmy Carter.
+msgid "National Day of Mourning for former President Jimmy Carter"
+msgstr "पूर्व राष्ट्रपति जिमी कार्टर के लिए राष्ट्रीय शोक दिवस"

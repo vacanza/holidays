@@ -14,10 +14,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.20\n"
+"Project-Id-Version: Holidays 0.112\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2023-03-07 19:38+0700\n"
-"PO-Revision-Date: 2023-02-20 19:10+0200\n"
+"PO-Revision-Date: 2026-12-23 11:38+0530\n"
 "Last-Translator: PPsyrius <ppsyrius@ppsyrius.dev>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: pt_PT\n"
@@ -170,6 +170,10 @@ msgstr ""
 
 #. Day of the Autonomous Region of the Azores.
 msgid "Dia da Região Autónoma dos Açores"
+msgstr ""
+
+#. Autonomy Day.
+msgid "Dia da Autonomia"
 msgstr ""
 
 #. Day of the Autonomous Region of Madeira and the Madeiran Communities.

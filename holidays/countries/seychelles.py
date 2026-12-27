@@ -10,7 +10,7 @@
 #  Website: https://github.com/vacanza/holidays
 #  License: MIT (see LICENSE file)
 
-from holidays.calendars.gregorian import JAN, MAR, MAY, SEP, OCT, DEC
+from holidays.calendars.gregorian import JAN, FEB, MAR, MAY, JUN, SEP, OCT, DEC
 from holidays.groups import ChristianHolidays, InternationalHolidays, StaticHolidays
 from holidays.helpers import tr
 from holidays.observed_holiday_base import ObservedHolidayBase, SUN_TO_NEXT_MON
@@ -34,7 +34,7 @@ class Seychelles(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, 
     default_language = "en_SC"
     # %s (observed).
     observed_label = tr("%s (observed)")
-    supported_languages = ("en_SC", "en_US", "fr")
+    supported_languages = ("bn", "en_SC", "en_US", "fr")
     # Earliest source is the 1994 amendment of Seychelles Public Holidays Act.
     start_year = 1994
 
@@ -129,10 +129,18 @@ class SeychellesStaticHolidays:
         * <https://web.archive.org/web/20250413193534/https://www.statehouse.gov.sc/news/1765/public-holiday-october-1>
         * <https://web.archive.org/web/20250413193643/https://www.egov.sc/PressRoom/DisplayPressRelease.aspx?PRLID=196>
         * <https://web.archive.org/web/20250413193559/https://www.nation.sc/archive/216478/saturday-may-12-2007-public-holiday>
+        * [S.I. 60 of 2025](https://web.archive.org/web/20261218094804/https://www.nationalassembly.sc/sites/default/files/2025-11/SI%2060%202025%20-%20Public%20Holidays%20Order%202025.pdf)
+        * [S.I. 77 of 2025](https://web.archive.org/web/20251030123619/https://www.gazette.sc/sites/default/files/2025-10/SI%2077%202025%20-%20Public%20Holidays%20(No%202)%20Order%202025.pdf)
+        * [S.I. 78 of 2025](https://web.archive.org/web/20261218094834/https://www.nationalassembly.sc/sites/default/files/2025-11/SI%2078%202025%20-%20Public%20Holidays%20%28No%203%29%20Order%202025.pdf)
+        * [S.I. 82 of 2025](https://web.archive.org/web/20261218094956/https://www.nationalassembly.sc/sites/default/files/2025-11/Public%20Holidays%20%28No.4%29%20Order%2C%202025%20%28S.I.%2082%20of%202025%29.pdf)
+        * [S.I. 2 of 2026](https://web.archive.org/web/20261218095007/https://www.nationalassembly.sc/sites/default/files/2026-01/SI%202%202026%20-%20Public%20Holiday%20Order%202026.pdf)
+        * [Abolition of Slavery Day](https://web.archive.org/web/20260905105838/https://statehouse.gov.sc/cabinet-decisions/6714/cabinet-business-wednesday-14th-january-2026)
+        * [S.I. 50 of 2026](https://web.archive.org/web/20261218095419/https://www.gazette.sc/sites/default/files/2026-06/SI%2050%202026%20-%20Public%20Holiday%20%28No.%202%29%20Order%202026.pdf)
+        * [50th Anniversary of Independence](https://web.archive.org/web/20261218095429/https://statehouse.gov.sc/news/7056/30-june-declared-public-holiday-as-seychelles-marks-50-years-of-independence)
 
     All Election Dates usually proceed from the Outer Islands first, then the Inner Islands, and
     the main capital, Mahé, on the last day. The current implementation only uses the last day,
-    as officially decreed in 2007, 2011, 2015, and 2020.
+    as officially decreed in 2007, 2011, 2015, 2020, and 2025.
     """
 
     # Bridge Public Holiday.
@@ -146,6 +154,9 @@ class SeychellesStaticHolidays:
 
     # General Election Day.
     general_election_day = tr("General Election Day")
+
+    # Abolition of Slavery Day.
+    name_abolition_of_slavery_day = tr("Abolition of Slavery Day")
 
     special_public_holidays = {
         2007: (MAY, 12, presidential_election_day),
@@ -165,4 +176,19 @@ class SeychellesStaticHolidays:
             (OCT, 24, general_election_day),
             (OCT, 26, bridge_public_holiday),
         ),
+        2025: (
+            (SEP, 27, general_election_day),
+            (OCT, 11, presidential_election_day),
+            (OCT, 13, bridge_public_holiday),
+            (OCT, 27, bridge_public_holiday),
+        ),
+        2026: (
+            (FEB, 1, name_abolition_of_slavery_day),
+            # 50th Anniversary of Independence.
+            (JUN, 30, tr("50th Anniversary of Independence")),
+        ),
+    }
+
+    special_public_holidays_observed = {
+        2026: (FEB, 2, name_abolition_of_slavery_day),
     }

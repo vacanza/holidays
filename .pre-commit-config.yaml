@@ -27,13 +27,13 @@ repos:
           - --py311-plus
 
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: ef6cf06c079dd6b299dfc720b0f14400c9d168e1  # v0.17.5
+    rev: 9026c9127e153371d7a78dfcb0c45ae2046a3d10  # v0.17.6
     hooks:
       - id: ruff-check
       - id: ruff-format
 
   - repo: https://github.com/igorshubovych/markdownlint-cli
-    rev: cbcdc463be5464e25e3e955a511599a67b9b987f  # v0.50.0
+    rev: bf6d1792b8bc7f6cc93f10cc27735a4cb0c38e47  # v0.50.1
     hooks:
       - id: markdownlint
         args:
@@ -62,11 +62,11 @@ repos:
     hooks:
       - id: mypy
         additional_dependencies:
-          - types-polib==1.2.0.20261115
-          - types-python-dateutil==2.9.0.20261116
+          - types-polib==1.2.0.20261122
+          - types-python-dateutil==2.9.0.20261122
 
   - repo: https://github.com/tox-dev/pyproject-fmt
-    rev: 44297c38117367c60ae9aeb270694de876ddcddf  # v2.31.1
+    rev: 6047d757bd7d8cf96bb6abdad75b15edd93f489b  # v2.31.4
     hooks:
       - id: pyproject-fmt
 

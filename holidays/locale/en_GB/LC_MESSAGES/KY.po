@@ -14,11 +14,11 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.77\n"
+"Project-Id-Version: Holidays 0.112\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2025-07-08 16:24+0000\n"
-"PO-Revision-Date: 2025-07-08 16:24+0000\n"
-"Last-Translator: Abheelash Mishra <abheelashdev@gmail.com>\n"
+"PO-Revision-Date: 2026-12-23 09:43+0900\n"
+"Last-Translator: Baek Seunghyeon <hyunever100@gmail.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: en_GB\n"
 "MIME-Version: 1.0\n"
@@ -60,12 +60,12 @@ msgstr ""
 msgid "Discovery Day"
 msgstr ""
 
-#. Queen's Birthday.
-msgid "Queen's Birthday"
-msgstr ""
-
 #. King's Birthday.
 msgid "King's Birthday"
+msgstr ""
+
+#. Queen's Birthday.
+msgid "Queen's Birthday"
 msgstr ""
 
 #. Constitution Day.

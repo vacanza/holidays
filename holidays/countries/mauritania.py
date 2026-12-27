@@ -10,7 +10,9 @@
 #  Website: https://github.com/vacanza/holidays
 #  License: MIT (see LICENSE file)
 
-from holidays.calendars.gregorian import FRI, SAT
+from datetime import date
+
+from holidays.calendars.gregorian import OCT, FRI, SAT, SUN
 from holidays.groups import InternationalHolidays, IslamicHolidays
 from holidays.helpers import tr
 from holidays.holiday_base import HolidayBase
@@ -24,14 +26,14 @@ class Mauritania(HolidayBase, InternationalHolidays, IslamicHolidays):
         * <https://web.archive.org/web/20250408205543/https://www.timeanddate.com/holidays/mauritania/>
         * <https://web.archive.org/web/20261130042809/https://www.mauritanie.fr/culture/jours-feries.html>
         * <https://web.archive.org/web/20260606111703/https://www.comptoirdesvoyages.fr/guide/mauritanie/quand-partir-en-mauritanie/les-jours-feries-en-mauritanie/4830>
+        * [Weekend change, September 2014](https://web.archive.org/web/20261218111512/https://www.voaafrique.com/a/en-mauritanie-le-weekend-va-changer/2447189.html)
     """
 
     country = "MR"
     default_language = "ar"
     # %s (estimated).
     estimated_label = tr("%s (تقديري)")
-    supported_languages = ("ar", "en_US", "fr", "hi", "ur_PK")
-    weekend = {FRI, SAT}
+    supported_languages = ("ar", "bn", "en_US", "fr", "hi", "ur_PK")
 
     def __init__(self, *args, islamic_show_estimated: bool = True, **kwargs):
         """
@@ -43,6 +45,10 @@ class Mauritania(HolidayBase, InternationalHolidays, IslamicHolidays):
         InternationalHolidays.__init__(self)
         IslamicHolidays.__init__(self, show_estimated=islamic_show_estimated)
         super().__init__(*args, **kwargs)
+
+    def _get_weekend(self, dt: date) -> set[int]:
+        # Mauritania switches from FRI-SAT to SAT-SUN on Oct 1, 2014.
+        return {SAT, SUN} if dt >= date(2014, OCT, 1) else {FRI, SAT}
 
     def _populate_public_holidays(self):
         # New Year's Day.

@@ -1,0 +1,95 @@
+#  holidays
+#  --------
+#  A fast, efficient Python library for generating country, province and state
+#  specific sets of holidays on the fly. It aims to make determining whether a
+#  specific date is a holiday as fast and flexible as possible.
+#
+#  Authors: Vacanza Team and individual contributors (see CONTRIBUTORS file)
+#           dr-prodigy <dr.prodigy.github@gmail.com> (c) 2017-2023
+#           ryanss <ryanssdev@icloud.com> (c) 2014-2017
+#  Website: https://github.com/vacanza/holidays
+#  License: MIT (see LICENSE file)
+#
+# Fiji holidays kn localization.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Holidays 0.111\n"
+"Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
+"POT-Creation-Date: 2026-12-06 01:58+0530\n"
+"PO-Revision-Date: 2026-12-13 22:05+0530\n"
+"Last-Translator: Nayan Sharma <nayansharma8123@gmail.com>\n"
+"Language-Team: Holidays Localization Team\n"
+"Language: kn\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Lingva 5.0.7\n"
+"X-Source-Language: en_FJ\n"
+
+#. %s (estimated).
+#, c-format
+msgid "%s (estimated)"
+msgstr "%s (ಅಂದಾಜು)"
+
+#. %s (observed).
+#, c-format
+msgid "%s (observed)"
+msgstr "%s (ಆಚರಿಸಲಾಗಿದೆ)"
+
+#. %s (observed, estimated).
+#, c-format
+msgid "%s (observed, estimated)"
+msgstr "%s (ಆಚರಿಸಲಾಗಿದೆ, ಅಂದಾಜು)"
+
+#. New Year's Day.
+msgid "New Year's Day"
+msgstr "ಹೊಸ ವರ್ಷದ ದಿನ"
+
+#. Good Friday.
+msgid "Good Friday"
+msgstr "ಗುಡ್ ಫ್ರೈಡೆ"
+
+#. Easter Saturday.
+msgid "Easter Saturday"
+msgstr "ಈಸ್ಟರ್ ಶನಿವಾರ"
+
+#. Easter Monday.
+msgid "Easter Monday"
+msgstr "ಈಸ್ಟರ್ ಸೋಮವಾರ"
+
+#. National Sports Day.
+msgid "National Sports Day"
+msgstr "ರಾಷ್ಟ್ರೀಯ ಕ್ರೀಡಾ ದಿನ"
+
+#. Constitution Day.
+msgid "Constitution Day"
+msgstr "ಸಂವಿಧಾನ ದಿನ"
+
+#. Girmit Day.
+msgid "Girmit Day"
+msgstr "ಗಿರ್ಮಿಟ್ ದಿನ"
+
+#. Ratu Sir Lala Sukuna Day.
+msgid "Ratu Sir Lala Sukuna Day"
+msgstr "ರತು ಸರ್ ಲಾಲಾ ಸುಕುನಾ ದಿನ"
+
+#. Fiji Day.
+msgid "Fiji Day"
+msgstr "ಫಿಜಿ ದಿನ"
+
+#. Diwali.
+msgid "Diwali"
+msgstr "ದೀಪಾವಳಿ"
+
+#. Christmas Day.
+msgid "Christmas Day"
+msgstr "ಕ್ರಿಸ್ಮಸ್ ದಿನ"
+
+#. Boxing Day.
+msgid "Boxing Day"
+msgstr "ಬಾಕ್ಸಿಂಗ್ ಡೇ"
+
+#. Prophet's Birthday.
+msgid "Prophet Mohammed's Birthday"
+msgstr "ಈದ್ ಮಿಲಾದ್-ಉನ್-ನಬಿ"

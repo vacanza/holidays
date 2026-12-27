@@ -22,7 +22,7 @@ class TestSeychelles(CommonCountryTests, TestCase):
         super().setUpClass(Seychelles)
 
     def test_special_holidays(self):
-        self.assertHoliday(
+        dts = (
             "2007-05-12",
             "2011-05-21",
             "2011-10-01",
@@ -33,7 +33,16 @@ class TestSeychelles(CommonCountryTests, TestCase):
             "2020-01-03",
             "2020-10-24",
             "2020-10-26",
+            "2025-09-27",
+            "2025-10-11",
+            "2025-10-13",
+            "2025-10-27",
+            "2026-02-01",
+            "2026-06-30",
         )
+        obs_dts = ("2026-02-02",)
+        self.assertHoliday(dts, obs_dts)
+        self.assertNoNonObservedHoliday(obs_dts)
 
     def test_new_years_day(self):
         self.assertHolidayName("New Year's Day", (f"{year}-01-01" for year in self.full_range))
@@ -314,59 +323,112 @@ class TestSeychelles(CommonCountryTests, TestCase):
             ("2023-12-25", "Christmas Day"),
         )
 
+    def test_2025(self):
+        self.assertHolidaysInYear(
+            2025,
+            ("2025-01-01", "New Year's Day"),
+            ("2025-01-02", "New Year Holiday"),
+            ("2025-04-18", "Good Friday"),
+            ("2025-04-19", "Easter Saturday"),
+            ("2025-04-21", "Easter Monday"),
+            ("2025-05-01", "Labour Day"),
+            ("2025-06-18", "Constitution Day"),
+            ("2025-06-19", "The Fete Dieu"),
+            ("2025-06-29", "Independence (National) Day"),
+            ("2025-06-30", "Independence (National) Day (observed)"),
+            ("2025-08-15", "Assumption Day"),
+            ("2025-09-27", "General Election Day"),
+            ("2025-10-11", "Presidential Election Day"),
+            ("2025-10-13", "Bridge Public Holiday"),
+            ("2025-10-27", "Bridge Public Holiday"),
+            ("2025-11-01", "All Saints Day"),
+            ("2025-12-08", "The Feast of the Immaculate Conception"),
+            ("2025-12-25", "Christmas Day"),
+        )
+
     def test_l10n_default(self):
-        # https://www.psb.gov.sc/public-holidays
         self.assertLocalizedHolidays(
-            ("2024-01-01", "New Year's Day"),
-            ("2024-01-02", "New Year Holiday"),
-            ("2024-03-29", "Good Friday"),
-            ("2024-03-30", "Easter Saturday"),
-            ("2024-04-01", "Easter Monday"),
-            ("2024-05-01", "Labour Day"),
-            ("2024-05-30", "The Fete Dieu"),
-            ("2024-06-18", "Constitution Day"),
-            ("2024-06-29", "Independence (National) Day"),
-            ("2024-08-15", "Assumption Day"),
-            ("2024-11-01", "All Saints Day"),
-            ("2024-12-08", "The Feast of the Immaculate Conception"),
-            ("2024-12-09", "The Feast of the Immaculate Conception (observed)"),
-            ("2024-12-25", "Christmas Day"),
+            ("2026-01-01", "New Year's Day"),
+            ("2026-01-02", "New Year Holiday"),
+            ("2026-02-01", "Abolition of Slavery Day"),
+            ("2026-02-02", "Abolition of Slavery Day (observed)"),
+            ("2026-04-03", "Good Friday"),
+            ("2026-04-04", "Easter Saturday"),
+            ("2026-04-06", "Easter Monday"),
+            ("2026-05-01", "Labour Day"),
+            ("2026-06-04", "The Fete Dieu"),
+            ("2026-06-18", "Constitution Day"),
+            ("2026-06-29", "Independence (National) Day"),
+            ("2026-06-30", "50th Anniversary of Independence"),
+            ("2026-08-15", "Assumption Day"),
+            ("2026-11-01", "All Saints Day"),
+            ("2026-11-02", "All Saints Day (observed)"),
+            ("2026-12-08", "The Feast of the Immaculate Conception"),
+            ("2026-12-25", "Christmas Day"),
+        )
+
+    def test_l10n_bn(self):
+        self.assertLocalizedHolidays(
+            "bn",
+            ("2026-01-01", "নববর্ষের দিন"),
+            ("2026-01-02", "নববর্ষের ছুটি"),
+            ("2026-02-01", "দাসপ্রথা বিলোপ দিবস"),
+            ("2026-02-02", "দাসপ্রথা বিলোপ দিবস (পালিত)"),
+            ("2026-04-03", "গুড ফ্রাইডে"),
+            ("2026-04-04", "পবিত্র শনিবার"),
+            ("2026-04-06", "ইস্টারের পরের সোমবার"),
+            ("2026-05-01", "শ্রমিক দিবস"),
+            ("2026-06-04", "করপাস ক্রিস্টি"),
+            ("2026-06-18", "সংবিধান দিবস"),
+            ("2026-06-29", "স্বাধীনতা (জাতীয়) দিবস"),
+            ("2026-06-30", "স্বাধীনতার ৫০তম বার্ষিকী"),
+            ("2026-08-15", "মরিয়মকে স্বর্গে গ্রহণের পর্ব"),
+            ("2026-11-01", "অল সেন্টস ডে"),
+            ("2026-11-02", "অল সেন্টস ডে (পালিত)"),
+            ("2026-12-08", "মরিয়মের নিষ্কলঙ্ক গর্ভধারণের পর্ব"),
+            ("2026-12-25", "বড়দিন"),
         )
 
     def test_l10n_en_us(self):
         self.assertLocalizedHolidays(
             "en_US",
-            ("2024-01-01", "New Year's Day"),
-            ("2024-01-02", "New Year Holiday"),
-            ("2024-03-29", "Good Friday"),
-            ("2024-03-30", "Easter Saturday"),
-            ("2024-04-01", "Easter Monday"),
-            ("2024-05-01", "Labor Day"),
-            ("2024-05-30", "Corpus Christi"),
-            ("2024-06-18", "Constitution Day"),
-            ("2024-06-29", "Independence (National) Day"),
-            ("2024-08-15", "Assumption Day"),
-            ("2024-11-01", "All Saints' Day"),
-            ("2024-12-08", "Immaculate Conception"),
-            ("2024-12-09", "Immaculate Conception (observed)"),
-            ("2024-12-25", "Christmas Day"),
+            ("2026-01-01", "New Year's Day"),
+            ("2026-01-02", "New Year Holiday"),
+            ("2026-02-01", "Abolition of Slavery Day"),
+            ("2026-02-02", "Abolition of Slavery Day (observed)"),
+            ("2026-04-03", "Good Friday"),
+            ("2026-04-04", "Easter Saturday"),
+            ("2026-04-06", "Easter Monday"),
+            ("2026-05-01", "Labor Day"),
+            ("2026-06-04", "Corpus Christi"),
+            ("2026-06-18", "Constitution Day"),
+            ("2026-06-29", "Independence (National) Day"),
+            ("2026-06-30", "50th Anniversary of Independence"),
+            ("2026-08-15", "Assumption Day"),
+            ("2026-11-01", "All Saints' Day"),
+            ("2026-11-02", "All Saints' Day (observed)"),
+            ("2026-12-08", "Immaculate Conception"),
+            ("2026-12-25", "Christmas Day"),
         )
 
     def test_l10n_fr(self):
         self.assertLocalizedHolidays(
             "fr",
-            ("2024-01-01", "Jour de l'an"),
-            ("2024-01-02", "Congé du Nouvel An"),
-            ("2024-03-29", "Vendredi saint"),
-            ("2024-03-30", "Samedi saint"),
-            ("2024-04-01", "Lundi de Pâques"),
-            ("2024-05-01", "Fête du Travail"),
-            ("2024-05-30", "Fête-Dieu"),
-            ("2024-06-18", "Jour de la Constitution"),
-            ("2024-06-29", "Jour de l'indépendance (Fête nationale)"),
-            ("2024-08-15", "Assomption"),
-            ("2024-11-01", "Toussaint"),
-            ("2024-12-08", "Immaculée Conception"),
-            ("2024-12-09", "Immaculée Conception (observé)"),
-            ("2024-12-25", "Noël"),
+            ("2026-01-01", "Jour de l'an"),
+            ("2026-01-02", "Congé du Nouvel An"),
+            ("2026-02-01", "Journée de l'abolition de l'esclavage"),
+            ("2026-02-02", "Journée de l'abolition de l'esclavage (observé)"),
+            ("2026-04-03", "Vendredi saint"),
+            ("2026-04-04", "Samedi saint"),
+            ("2026-04-06", "Lundi de Pâques"),
+            ("2026-05-01", "Fête du Travail"),
+            ("2026-06-04", "Fête-Dieu"),
+            ("2026-06-18", "Jour de la Constitution"),
+            ("2026-06-29", "Jour de l'indépendance (Fête nationale)"),
+            ("2026-06-30", "50e anniversaire de l'indépendance"),
+            ("2026-08-15", "Assomption"),
+            ("2026-11-01", "Toussaint"),
+            ("2026-11-02", "Toussaint (observé)"),
+            ("2026-12-08", "Immaculée Conception"),
+            ("2026-12-25", "Noël"),
         )

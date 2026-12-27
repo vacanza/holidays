@@ -142,10 +142,7 @@ class Sweden(HolidayBase, ChristianHolidays, InternationalHolidays):
         # Second Day of Christmas.
         self._add_christmas_day_two(tr("Annandag jul"))
 
-    def _populate_common_holidays(self):
-        super()._populate_common_holidays()
-
-        if self.include_sundays and PUBLIC in self.categories:
+        if self.include_sundays:
             for dt in _get_all_sundays(self._year):
                 if dt not in self:
                     # Sunday.

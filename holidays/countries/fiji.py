@@ -11,7 +11,7 @@
 #  License: MIT (see LICENSE file)
 
 from holidays.calendars import _CustomHinduHolidays, _CustomIslamicHolidays
-from holidays.calendars.gregorian import AUG, SEP, OCT, NOV, DEC
+from holidays.calendars.gregorian import MAY, AUG, SEP, OCT, NOV, DEC
 from holidays.constants import PUBLIC, WORKDAY
 from holidays.groups import (
     ChristianHolidays,
@@ -54,13 +54,8 @@ class Fiji(
          * [2016](https://web.archive.org/web/20160520212352/http://www.fiji.gov.fj:80/Media-Center/Press-Releases/GOVERNMENT-APPROVES-2016-PUBLIC-HOLIDAYS.aspx?)
          * [2017](https://web.archive.org/web/20250319202817/https://www.fiji.gov.fj/Media-Centre/News/GOVERNMENT-APPROVES-2017-PUBLIC-HOLIDAYS)
          * [2018](https://web.archive.org/web/20180727205733/http://www.employment.gov.fj/images/Laws/Press%20Release%20-%20Government%20Approves%202018%20Public%20Holidays.pdf)
-         * [2019](https://web.archive.org/web/20191018023027/https://www.fiji.gov.fj/About-Fiji/Public-Holidays)
-         * [2020](https://web.archive.org/web/20210103183942/https://www.fiji.gov.fj/About-Fiji/Public-Holidays)
-         * [2021-2022](https://web.archive.org/web/20221223004409/https://www.fiji.gov.fj/About-Fiji/Public-Holidays)
-         * [2023](https://web.archive.org/web/20231129154609/https://www.fiji.gov.fj/About-Fiji/Public-Holidays)
-         * [2024](https://web.archive.org/web/20250121185434/https://www.fiji.gov.fj/About-Fiji/Public-Holidays)
-         * [2025](https://web.archive.org/web/20250318092311/https://www.fiji.gov.fj/About-Fiji/Public-Holidays)
-         * [2026](https://web.archive.org/web/20260411180504/https://www.fiji.gov.fj/About-Fiji/Public-Holidays)
+         * [2019-2026](https://web.archive.org/web/20260411180504/https://www.fiji.gov.fj/About-Fiji/Public-Holidays)
+         * [2027](https://web.archive.org/web/20261221091351/https://www.fiji.gov.fj/Public-Holidays/)
     """
 
     country = "FJ"
@@ -74,7 +69,7 @@ class Fiji(
     observed_estimated_label = tr("%s (observed, estimated)")
     # Act No. 13 of 2015
     start_year = 2016
-    supported_languages = ("en_FJ", "en_US", "hi", "ur_PK")
+    supported_languages = ("en_FJ", "en_US", "hi", "kn", "ta", "ur_PK")
 
     def __init__(self, *args, islamic_show_estimated: bool = True, **kwargs):
         """
@@ -117,8 +112,12 @@ class Fiji(
         if self._year >= 2023:
             # Girmit Day.
             name = tr("Girmit Day")
-            if self._year == 2026:
-                self._add_holiday_may_15(name)
+            dates_obs = {
+                2026: (MAY, 15),
+                2027: (MAY, 14),
+            }
+            if dt := dates_obs.get(self._year):
+                self._add_holiday(name, dt)
             else:
                 self._move_holiday_forced(self._add_holiday_may_14(name), rule=ALL_TO_NEAREST_MON)
 
@@ -179,11 +178,12 @@ class FijiHinduHolidays(_CustomHinduHolidays):
         2024: (NOV, 1),
         2025: (OCT, 21),
         2026: (NOV, 8),
+        2027: (OCT, 29),
     }
 
 
 class FijiIslamicHolidays(_CustomIslamicHolidays):
-    MAWLID_DATES_CONFIRMED_YEARS = (2016, 2026)
+    MAWLID_DATES_CONFIRMED_YEARS = (2016, 2027)
     MAWLID_DATES = {
         2016: (DEC, 12),
         2017: (DEC, 2),
@@ -194,6 +194,7 @@ class FijiIslamicHolidays(_CustomIslamicHolidays):
         2024: (SEP, 16),
         2025: (SEP, 6),
         2026: (AUG, 24),
+        2027: (AUG, 16),
     }
 
 
@@ -204,7 +205,10 @@ class FijiStaticHolidays:
         * [Gazette Notice No. 95 of 2026](https://web.archive.org/web/20261108131146/https://www.parliament.gov.fj/wp-content/uploads/2026/10/GN-95-Declaration-of-Public-Holidays-for-2026-.pdf)
     """
 
+    # Fiji Day.
+    name_fiji_day = tr("Fiji Day")
+
     special_public_holidays_observed = {
-        # Fiji Day.
-        2026: (OCT, 12, tr("Fiji Day")),
+        2026: (OCT, 12, name_fiji_day),
+        2027: (OCT, 11, name_fiji_day),
     }
