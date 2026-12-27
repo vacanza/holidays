@@ -2067,6 +2067,13 @@ code when available. The following financial markets are available:
 <td></td>
 </tr>
 <tr>
+<td>Ghana Stock Exchange</td>
+<td>XGHA</td>
+<td>Ghana Stock Exchange (GSE) market holidays</td>
+<td><strong>en_GH</strong>, en_US, ur_PK</td>
+<td></td>
+</tr>
+<tr>
 <td>Ho Chi Minh City Stock Exchange</td>
 <td>XSTC</td>
 <td>Ho Chi Minh City Stock Exchange (HOSE) market holidays</td>
