@@ -1,0 +1,111 @@
+#  holidays
+#  --------
+#  A fast, efficient Python library for generating country, province and state
+#  specific sets of holidays on the fly. It aims to make determining whether a
+#  specific date is a holiday as fast and flexible as possible.
+#
+#  Authors: Vacanza Team and individual contributors (see CONTRIBUTORS file)
+#           dr-prodigy <dr.prodigy.github@gmail.com> (c) 2017-2023
+#           ryanss <ryanssdev@icloud.com> (c) 2014-2017
+#  Website: https://github.com/vacanza/holidays
+#  License: MIT (see LICENSE file)
+#
+# Mauritius holidays bn localization.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Holidays 0.112\n"
+"Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
+"POT-Creation-Date: 2026-12-28 00:48+0530\n"
+"PO-Revision-Date: 2026-12-28 00:48+0530\n"
+"Last-Translator: Farhan Mallik <farhanmallick2005@gmail.com>\n"
+"Language-Team: Holidays Localization Team\n"
+"Language: bn\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Lingva 5.0.7\n"
+"X-Source-Language: en_MU\n"
+
+#. %s (estimated).
+#, c-format
+msgid "%s (estimated)"
+msgstr "%s (আনুমানিক)"
+
+#. %s (observed, estimated).
+#, c-format
+msgid "%s (observed, estimated)"
+msgstr "%s (পালিত, আনুমানিক)"
+
+#. %s (observed).
+#, c-format
+msgid "%s (observed)"
+msgstr "%s (পালিত)"
+
+#. New Year's Day.
+msgid "New Year's Day"
+msgstr "নববর্ষের দিন"
+
+#. Day after New Year's Day.
+msgid "Day after New Year's Day"
+msgstr "নববর্ষের পরের দিন"
+
+#. Abolition of Slavery.
+msgid "Abolition of Slavery"
+msgstr "দাসপ্রথা বিলোপ"
+
+#. Independence and Republic Day.
+msgid "Independence and Republic Day"
+msgstr "স্বাধীনতা ও প্রজাতন্ত্র দিবস"
+
+#. Labor Day.
+msgid "Labour Day"
+msgstr "শ্রমিক দিবস"
+
+#. Assumption Day.
+msgid "Assumption of the Blessed Virgin Mary"
+msgstr "মরিয়মকে স্বর্গে গ্রহণের পর্ব"
+
+#. All Saints' Day.
+msgid "All Saints' Day"
+msgstr "অল সেন্টস ডে"
+
+#. Arrival of Indentured Laborers.
+msgid "Arrival of Indentured Labourers"
+msgstr "চুক্তিবদ্ধ শ্রমিকদের আগমন"
+
+#. Christmas Day.
+msgid "Christmas Day"
+msgstr "বড়দিন"
+
+#. Chinese Spring Festival.
+msgid "Chinese Spring Festival"
+msgstr "চীনা বসন্ত উৎসব"
+
+#. Eid al-Fitr.
+msgid "Eid-ul-Fitr"
+msgstr "ঈদুল ফিতর"
+
+#. Thaipusam.
+msgid "Thaipoosam Cavadee"
+msgstr "থাইপুসাম কাভাদি"
+
+#. Maha Shivaratri.
+msgid "Maha Shivaratree"
+msgstr "মহাশিবরাত্রি"
+
+#. Ugadi.
+msgid "Ougadi"
+msgstr "উগাদি"
+
+#. Ganesh Chaturthi.
+msgid "Ganesh Chaturthi"
+msgstr "গণেশ চতুর্থী"
+
+#. Diwali.
+msgid "Divali"
+msgstr "দীপাবলি"
+
+#. Public Holiday.
+msgid "Public Holiday"
+msgstr "সাধারণ ছুটি"
