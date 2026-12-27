@@ -337,6 +337,8 @@ class India(
         StaticHolidays.__init__(self, cls=IndiaStaticHolidays)
         super().__init__(*args, **kwargs)
 
+    JANMASHTAMI_VAISHNAVA = "Janmashtami (Vaishnava)"
+
     def _populate_public_holidays(self):
         if self._year >= 1950:
             # Republic Day.
@@ -388,7 +390,7 @@ class India(
 
         if self._year not in self.janmashtami_optional_years:
             # Janmashtami (Vaishnava).
-            self._add_janmashtami(tr("Janmashtami (Vaishnava)"))
+            self._add_janmashtami(tr(JANMASHTAMI_VAISHNAVA))
 
         if self._normalized_subdiv not in {"KL", "WB"}:
             # Dussehra.
@@ -532,7 +534,7 @@ class India(
 
         if self._year in self.janmashtami_optional_years:
             # Janmashtami (Vaishnava).
-            self._add_janmashtami(tr("Janmashtami (Vaishnava)"))
+            self._add_janmashtami(tr(JANMASHTAMI_VAISHNAVA))
 
         if self._normalized_subdiv != "MH":
             self._add_ganesh_chaturthi(
@@ -664,11 +666,11 @@ class India(
                     date(2027, MAR, 23), self.tr("Holi")
                 )
                 self._remove_ap_government_holiday(
-                    date(2027, AUG, 25), self.tr("Janmashtami (Vaishnava)")
+                    date(2027, AUG, 25), self.tr("JANMASHTAMI_VAISHNAVA")
                 )
 
             self._add_holiday("Holi", (MAR, 22))
-            self._add_holiday("Janmashtami (Vaishnava)", (AUG, 24))
+            self._add_holiday("JANMASHTAMI_VAISHNAVA", (AUG, 24))
 
 
     def _populate_subdiv_ap_optional_holidays(self):

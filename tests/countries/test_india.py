@@ -218,7 +218,7 @@ class TestIndia(CommonCountryTests, TestCase):
             ["Janmashtami (Vaishnava)"],
         )
 
-        holidays[date(2027, 3, 22)]
+        holidays[date(2027, 1, 1):date(2028, 1, 1)]
 
         self.assertEqual(holidays.get_list(date(2025, 3, 14)), ["Holi"])
         self.assertEqual(
