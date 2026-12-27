@@ -17,7 +17,9 @@ permissions: {}
 jobs:
   check-contribution:
     name: Check contribution
-    if: github.repository == 'vacanza/holidays'
+    if: >-
+      github.repository == 'vacanza/holidays' &&
+      github.event.pull_request.number > 4943
     permissions:
       contents: read
       issues: read
