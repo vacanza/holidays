@@ -78,7 +78,7 @@ class India(
             * <https://web.archive.org/web/20251214133200/https://andamannicobar.gov.in/admin-pannel/othersdoc/1-29-Holiday%20List%202026%20Gazette.pdf>
         * Andhra Pradesh:
             * <https://web.archive.org/web/20260608074309/https://www.veerayeehr.com/wp-content/uploads/2025/12/Andhra-Pradesh-Holiday-List-2026.pdf>
-            * <https://apgenco.gov.in/asset/docs/file1/fileupload_261204_ea9bf866d98db73eb0909fa9c1cc1b11.pdf>
+            * <https://archive.org/details/fileupload_261204_ea9bf866d98db73eb0909fa9c1cc1b11>
         * Arunachal Pradesh:
             * <https://web.archive.org/web/20260822103542/https://only30sec.com/wp-content/uploads/2026/01/Arunachal-Pradesh-state-Govt.-2026-holidays-list-pdf-Bank-General-Public-Restricted-holidays.pdf>
         * Assam:
@@ -337,8 +337,6 @@ class India(
         StaticHolidays.__init__(self, cls=IndiaStaticHolidays)
         super().__init__(*args, **kwargs)
 
-    JANMASHTAMI_VAISHNAVA = "Janmashtami (Vaishnava)"
-
     def _populate_public_holidays(self):
         if self._year >= 1950:
             # Republic Day.
@@ -372,7 +370,8 @@ class India(
             # Maha Shivaratri.
             self._add_maha_shivaratri(tr("Maha Shivaratri"))
 
-        if self._year not in self.holi_optional_years and self._normalized_subdiv != "MH":
+        if (self._year not in self.holi_optional_years and self._normalized_subdiv != "MH" and
+             not (self._year == 2027 and self._normalized_subdiv == "AP" and PUBLIC not in self.categories)):
             # Holi.
             self._add_holi(tr("Holi"))
 
@@ -388,9 +387,10 @@ class India(
         # Buddha Purnima.
         self._add_buddha_purnima(tr("Buddha Purnima"))
 
-        if self._year not in self.janmashtami_optional_years:
+        if (self._year not in self.janmashtami_optional_years and
+             not (self._year == 2027 and self._normalized_subdiv == "AP" and PUBLIC not in self.categories)):
             # Janmashtami (Vaishnava).
-            self._add_janmashtami(tr(JANMASHTAMI_VAISHNAVA))
+            self._add_janmashtami(tr("Janmashtami (Vaishnava)"))
 
         if self._normalized_subdiv not in {"KL", "WB"}:
             # Dussehra.
@@ -534,7 +534,7 @@ class India(
 
         if self._year in self.janmashtami_optional_years:
             # Janmashtami (Vaishnava).
-            self._add_janmashtami(tr(JANMASHTAMI_VAISHNAVA))
+            self._add_janmashtami(tr("Janmashtami (Vaishnava)"))
 
         if self._normalized_subdiv != "MH":
             self._add_ganesh_chaturthi(
@@ -616,17 +616,6 @@ class India(
     def _populate_subdiv_ap_public_holidays(self):
         pass
 
-    def _remove_ap_government_holiday(self, dt, name):
-        names = self.get_list(dt)
-        if name not in names:
-            return
-
-        names.remove(name)
-        if names:
-            dict.__setitem__(self, dt, HOLIDAY_NAME_DELIMITER.join(names))
-        else:
-            dict.pop(self, dt, None)
-
     def _populate_subdiv_ap_government_holidays(self):
         self._populate_public_holidays()
 
@@ -658,19 +647,6 @@ class India(
 
         # Durgashtami.
         self._add_maha_ashtami(tr("Durgashtami"))
-
-        # As per Andhra Pradesh Government G.O.Rt.No.2231 dated 30-11-2026.
-        if self._year == 2027:
-            if PUBLIC not in self.categories:
-                self._remove_ap_government_holiday(
-                    date(2027, MAR, 23), self.tr("Holi")
-                )
-                self._remove_ap_government_holiday(
-                    date(2027, AUG, 25), self.tr("JANMASHTAMI_VAISHNAVA")
-                )
-
-            self._add_holiday("Holi", (MAR, 22))
-            self._add_holiday("JANMASHTAMI_VAISHNAVA", (AUG, 24))
 
 
     def _populate_subdiv_ap_optional_holidays(self):
@@ -2439,6 +2415,13 @@ class IndiaStaticHolidays:
     }
 
     special_od_government_holidays = {2026: (MAR, 27, name_ram_navami)}
+
+    special_ap_government_holidays = {
+        2027: (
+            (MAR, 22, tr("Holi")),
+            (AUG, 24, tr("Janmashtami (Vaishnava)")),
+        )
+    }
 
     special_od_public_holidays = {2026: (MAR, 27, name_ram_navami)}
 

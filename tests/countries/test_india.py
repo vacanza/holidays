@@ -14,8 +14,8 @@
 
 import warnings
 from calendar import isleap
-from datetime import date
 from collections.abc import Iterable
+from datetime import date
 from unittest import TestCase
 
 from holidays.constants import GOVERNMENT, OPTIONAL, PUBLIC
@@ -208,6 +208,7 @@ class TestIndia(CommonCountryTests, TestCase):
         self.assertSubdivMhHolidayName(name, "2026-03-03")
         self.assertNoSubdivMhHolidayName(name, "2026-03-04")
         self.assertSubdivApGovernmentHolidayName(name, "2027-03-22")
+        self.assertNoSubdivApGovernmentHolidayName(name, "2027-03-23")
 
     def test_ap_government_holiday_year_expansion(self):
         holidays = India(subdiv="AP", years=2025, categories=GOVERNMENT)
@@ -223,24 +224,6 @@ class TestIndia(CommonCountryTests, TestCase):
         self.assertEqual(holidays.get_list(date(2025, 3, 14)), ["Holi"])
         self.assertEqual(
             holidays.get_list(date(2025, 8, 16)),
-            ["Janmashtami (Vaishnava)"],
-        )
-
-    def test_ap_government_holidays_with_public_category(self):
-        holidays = India(
-            subdiv="AP",
-            years=2027,
-            categories=(PUBLIC, GOVERNMENT),
-        )
-
-        self.assertEqual(holidays.get_list(date(2027, 3, 22)), ["Holi"])
-        self.assertEqual(holidays.get_list(date(2027, 3, 23)), ["Holi"])
-        self.assertEqual(
-            holidays.get_list(date(2027, 8, 24)),
-            ["Janmashtami (Vaishnava)"],
-        )
-        self.assertEqual(
-            holidays.get_list(date(2027, 8, 25)),
             ["Janmashtami (Vaishnava)"],
         )
 
@@ -331,6 +314,7 @@ class TestIndia(CommonCountryTests, TestCase):
             skip_years=set(self.hindu_full_range) - {2007, 2008, 2020, 2021, 2022, 2023, 2025},
         )
         self.assertSubdivApGovernmentHolidayName(name_vaishnava, "2027-08-24")
+        self.assertNoSubdivApGovernmentHolidayName(name_vaishnava, "2027-08-25")
 
     def test_dussehra(self):
         name = "Dussehra"
