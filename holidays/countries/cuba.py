@@ -45,7 +45,7 @@ class Cuba(ObservedHolidayBase, ChristianHolidays, InternationalHolidays):
     default_language = "es"
     # %s (observed).
     observed_label = tr("%s (observado)")
-    supported_languages = ("en_US", "es", "uk")
+    supported_languages = ("en_US", "es", "hi", "uk")
     # This calendar only works from 1959 onwards.
     start_year = 1959
 
