@@ -337,6 +337,12 @@ class TestAzerbaijan(CommonCountryTests, WorkingDayTests, TestCase):
             "2022-05-03",
             "2023-04-21",
             "2023-04-22",
+            "2024-04-10",
+            "2024-04-11",
+            "2025-03-30",
+            "2025-03-31",
+            "2026-03-20",
+            "2026-03-21",
             "2027-03-09",
             "2027-03-10",
         )
@@ -353,6 +359,8 @@ class TestAzerbaijan(CommonCountryTests, WorkingDayTests, TestCase):
             "2018-06-19",
             "2020-05-26",
             "2023-04-24",
+            "2026-03-26",
+            "2026-03-30",
         )
         self.assertHolidayName(f"{name} (müşahidə olunur)", obs_dts)
         self.assertNoNonObservedHoliday(obs_dts)
@@ -371,6 +379,12 @@ class TestAzerbaijan(CommonCountryTests, WorkingDayTests, TestCase):
             "2022-07-10",
             "2023-06-28",
             "2023-06-29",
+            "2024-06-16",
+            "2024-06-17",
+            "2025-06-06",
+            "2025-06-07",
+            "2026-05-27",
+            "2026-05-28",
             "2027-05-16",
             "2027-05-17",
         )
@@ -386,6 +400,7 @@ class TestAzerbaijan(CommonCountryTests, WorkingDayTests, TestCase):
             "2022-07-12",
             "2024-06-19",
             "2025-06-09",
+            "2026-05-29",
             "2027-05-18",
             # Special Cases.
             "2007-01-03",
