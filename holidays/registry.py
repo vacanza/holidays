@@ -342,6 +342,7 @@ FINANCIAL: RegistryDict = {
     "prague_stock_exchange": ("PragueStockExchange", "XPRA", "BCPP"),
     "qatar_stock_exchange": ("QatarStockExchange", "DSMD", "QSE"),
     "saudi_exchange": ("SaudiExchange", "XSAU"),
+    "shanghai_futures_exchange": ("ShanghaiFuturesExchange", "XSGE", "SHFE"),
     "shanghai_stock_exchange": ("ShanghaiStockExchange", "XSHG", "SSE"),
     "shenzhen_stock_exchange": ("ShenzhenStockExchange", "XSHE", "SZSE"),
     "sifma": ("SIFMA", "XSIF", "USGS"),

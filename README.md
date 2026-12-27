@@ -2256,6 +2256,13 @@ code when available. The following financial markets are available:
 <td></td>
 </tr>
 <tr>
+<td>Shanghai Futures Exchange</td>
+<td>XSGE</td>
+<td>Shanghai Futures Exchange (SHFE) market holidays</td>
+<td>en_US, ko, th, <strong>zh_CN</strong>, zh_TW</td>
+<td></td>
+</tr>
+<tr>
 <td>Shanghai Stock Exchange</td>
 <td>XSHG</td>
 <td>Shanghai Stock Exchange (SSE) market holidays</td>
