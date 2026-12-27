@@ -36,12 +36,12 @@ msgstr "%s (అంచనా)"
 #. %s (observed, estimated).
 #, c-format
 msgid "%s (observed, estimated)"
-msgstr "%s (పాటించబడుతుంది, అంచనా)"
+msgstr "%s (ప్రత్యామ్నాయ సెలవు, అంచనా)"
 
 #. %s (observed).
 #, c-format
 msgid "%s (observed)"
-msgstr "%s (పాటించబడుతుంది)"
+msgstr "%s (ప్రత్యామ్నాయ సెలవు)"
 
 #. New Year's Day.
 msgid "New Year's Day"
