@@ -75,6 +75,7 @@ class TestBangladesh(CommonCountryTests, TestCase):
         self.assertHolidayName(
             name,
             "2005-05-22",
+            "2009-05-09",
             "2013-05-23",
             "2014-05-13",
             "2015-05-03",
@@ -100,6 +101,7 @@ class TestBangladesh(CommonCountryTests, TestCase):
         self.assertHolidayName(
             name,
             "2005-08-26",
+            "2010-09-01",
             "2012-08-09",
             "2014-08-17",
             "2015-09-05",
@@ -124,6 +126,7 @@ class TestBangladesh(CommonCountryTests, TestCase):
         self.assertHolidayName(
             name,
             "2005-10-13",
+            "2013-10-14",
             "2014-10-04",
             "2015-10-22",
             "2016-10-11",

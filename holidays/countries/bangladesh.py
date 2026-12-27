@@ -173,9 +173,10 @@ class BGD(Bangladesh):
 
 
 class BangladeshHinduHolidays(_CustomHinduHolidays):
-    # Confirmed against Bangladesh Bank / MoPA holiday notifications (2005, 2012-2027).
+    # Confirmed against Bangladesh Bank / MoPA holiday notifications (2005, 2009-2010, 2012-2027).
     BUDDHA_PURNIMA_DATES = {
         2005: (MAY, 22),
+        2009: (MAY, 9),
         2013: (MAY, 23),
         2014: (MAY, 13),
         2015: (MAY, 3),
@@ -189,6 +190,7 @@ class BangladeshHinduHolidays(_CustomHinduHolidays):
 
     DUSSEHRA_DATES = {
         2005: (OCT, 13),
+        2013: (OCT, 14),
         2014: (OCT, 4),
         2020: (OCT, 26),
         2024: (OCT, 13),
@@ -198,6 +200,7 @@ class BangladeshHinduHolidays(_CustomHinduHolidays):
 
     JANMASHTAMI_DATES = {
         2005: (AUG, 26),
+        2010: (SEP, 1),
         2012: (AUG, 9),
         2014: (AUG, 17),
         2017: (AUG, 14),
