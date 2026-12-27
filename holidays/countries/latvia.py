@@ -45,7 +45,9 @@ class Latvia(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, Stat
     def __init__(self, *args, **kwargs):
         ChristianHolidays.__init__(self)
         InternationalHolidays.__init__(self)
-        StaticHolidays.__init__(self, LatviaStaticHolidays)
+        StaticHolidays.__init__(
+            self, (LatviaStaticHolidays, *kwargs.pop("static_holidays_classes", ()))
+        )
         kwargs.setdefault("observed_rule", SAT_SUN_TO_NEXT_MON)
         # Law of May 24, 2007.
         kwargs.setdefault("observed_since", 2007)

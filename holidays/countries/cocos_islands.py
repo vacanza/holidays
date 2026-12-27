@@ -58,6 +58,8 @@ class CocosIslands(
         * [2023 Eid al-Adha](https://web.archive.org/web/20240804112114/https://www.infrastructure.gov.au/sites/default/files/documents/a06-2023_community_bulletin_-_change_of_public_holiday_date_for_hari_raya_haji_2023.pdf)
         * [2024](https://web.archive.org/web/20250207203100/https://www.infrastructure.gov.au/sites/default/files/documents/a12-2023-2024-public-holidays-cocos-k-islands.pdf)
         * [2025](https://web.archive.org/web/20250413083314/https://www.infrastructure.gov.au/sites/default/files/documents/a21-2024-administrator-community-bulletin-cki-public-holidays-2025.pdf)
+        * [2026](https://web.archive.org/web/20261224113553/https://www.infrastructure.gov.au/sites/default/files/documents/community-bulletin-cki-public-holidays-2026.pdf)
+        * [2027](https://web.archive.org/web/20261224113553/https://www.infrastructure.gov.au/sites/default/files/documents/2027-public-holidays-cocos-keeling-islands-a15-2026-24-july-2026-pdf.pdf)
     """
 
     country = "CC"
@@ -121,6 +123,7 @@ class CocosIslands(
             2022: (JUN, 6),
             2023: (JUN, 6),
             2024: (JUN, 6),
+            2027: (JUN, 7),
         }
         name = (
             # King's Birthday.
@@ -237,4 +240,5 @@ class CocosIslandsStaticHolidays:
     special_public_holidays_observed = {
         2019: (APR, 10, tr("Act of Self Determination Day")),
         2025: (JUN, 6, tr("Eid al-Adha")),
+        2026: (APR, 7, tr("Act of Self Determination Day")),
     }
