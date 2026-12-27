@@ -200,7 +200,6 @@ class BritishVirginIslandsStaticHolidays:
         * [2019](https://web.archive.org/web/20250417134346/https://www.bvi.gov.vg/media-centre/public-holiday-be-observed-funeral-late-honourable-ralph-t-o-neal-obe)
         * [2022](https://web.archive.org/web/20250315174707/https://www.bvi.gov.vg/media-centre/public-holiday-observe-her-majesty-s-platinum-jubilee)
         * [2023](https://web.archive.org/web/20250505073654/https://bvi.gov.vg/media-centre/may-8-and-june-16-declared-public-holidays)
-        * [2026](https://web.archive.org/web/20261222205334/https://gov.vg/sites/default/files/2025-11/press_release_cabinet_approves_2026_public_holidays.pdf)
     """
 
     special_public_holidays = {
