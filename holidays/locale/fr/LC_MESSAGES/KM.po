@@ -87,7 +87,3 @@ msgstr "Id-El-Kabir"
 #. National Holiday.
 msgid "Jour férié national"
 msgstr "Jour férié national"
-
-#. Election Partial Day Holiday.
-msgid "Journée chômée partielle d'élection"
-msgstr "Journée chômée partielle d'élection"
