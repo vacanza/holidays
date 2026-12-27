@@ -206,6 +206,7 @@ class TestIndia(CommonCountryTests, TestCase):
         # SUBDIVS.
         self.assertSubdivMhHolidayName(name, "2026-03-03")
         self.assertNoSubdivMhHolidayName(name, "2026-03-04")
+        self.assertSubdivApGovernmentHolidayName(name, "2027-03-22")
 
     def test_ram_navami(self):
         name = "Ram Navami"
@@ -293,6 +294,7 @@ class TestIndia(CommonCountryTests, TestCase):
             category=OPTIONAL,
             skip_years=set(self.hindu_full_range) - {2007, 2008, 2020, 2021, 2022, 2023, 2025},
         )
+        self.assertSubdivApGovernmentHolidayName(name_vaishnava, "2027-08-24")
 
     def test_dussehra(self):
         name = "Dussehra"

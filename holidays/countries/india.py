@@ -638,6 +638,14 @@ class India(
         # Durgashtami.
         self._add_maha_ashtami(tr("Durgashtami"))
 
+        # As per Andhra Pradesh Government G.O.Rt.No.2231 dated 30-11-2026.
+        if self._year == 2027:
+            self.pop_named(tr("Holi"), lookup="exact")
+            self._add_holiday(tr("Holi"), (MAR, 22))
+
+            self.pop_named(tr("Janmashtami (Vaishnava)"), lookup="exact")
+            self._add_holiday(tr("Janmashtami (Vaishnava)"), (AUG, 24))
+
     def _populate_subdiv_ap_optional_holidays(self):
         # Boxing Day.
         self._add_christmas_day_two(tr("Boxing Day"))
