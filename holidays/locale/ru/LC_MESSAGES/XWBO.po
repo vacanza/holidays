@@ -41,7 +41,7 @@ msgstr "День труда"
 
 #. Pentecost Monday.
 msgid "Pfingstmontag"
-msgstr "Понедельник после Троицы"
+msgstr "Духов день"
 
 #. National Day.
 msgid "Nationalfeiertag"

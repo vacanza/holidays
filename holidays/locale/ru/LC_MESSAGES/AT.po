@@ -33,7 +33,7 @@ msgstr "Новый год"
 
 #. Epiphany.
 msgid "Heilige Drei Könige"
-msgstr "Праздник трёх волхвов"
+msgstr "Богоявление"
 
 #. Easter Monday.
 msgid "Ostermontag"
@@ -49,7 +49,7 @@ msgstr "Вознесение Господне"
 
 #. Pentecost Monday.
 msgid "Pfingstmontag"
-msgstr "Понедельник после Троицы"
+msgstr "Духов день"
 
 #. Saint Peter and Saint Paul's Day.
 msgid "Peter und Paul"
