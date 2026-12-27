@@ -61,7 +61,7 @@ msgstr "ఈద్-ఉల్-ఫితర్ రెండవ రోజు"
 
 #. Eid al-Adha.
 msgid "Hari Raya Haji"
-msgstr "ఈద్-ఉల్-జుహా (బక్రీద్)"
+msgstr "ఈద్-ఉల్-జుహా"
 
 #. Good Friday.
 msgid "Good Friday"
