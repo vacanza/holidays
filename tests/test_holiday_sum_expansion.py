@@ -179,3 +179,78 @@ class TestHolidaySumExpansion(TestCase):
         combined.years = {2026}
         self.assertEqual(combined.get("2026-01-01"), "Z; B")
         self.assertNotIn("2026-01-01", other)
+
+    def test_operand_removal_after_manual_addition(self):
+        first = HolidayBase(years=2026)
+        first["2026-01-01"] = "A"
+        combined = first + HolidayBase(years=2026)
+        combined["2026-01-01"] = "C"
+        first.pop("2026-01-01")
+
+        combined.years = {2026}
+
+        self.assertEqual(combined["2026-01-01"], "C")
+
+    def test_operand_replacement_after_repeated_additions(self):
+        first = HolidayBase(years=2026)
+        first["2026-01-01"] = "A"
+        combined = first + HolidayBase(years=2026)
+        combined["2026-01-01"] = "C"
+        combined["2026-01-01"] = "B; C"
+        first.pop("2026-01-01")
+        first["2026-01-01"] = "D"
+
+        combined.years = {2026, 2027}
+
+        self.assertEqual(combined["2026-01-01"], "B; C; D")
+
+    def test_pop_named_keeps_only_explicit_additions_after_operand_change(self):
+        first = HolidayBase(years=2026)
+        first["2026-01-01"] = "A; B"
+        combined = first + HolidayBase(years=2026)
+        combined["2026-01-01"] = "C; Delete"
+        combined.pop_named("Delete", lookup="exact")
+        combined.pop_named("A", lookup="exact")
+        first.pop("2026-01-01")
+        first["2026-01-01"] = "A; D"
+
+        combined.years = {2026}
+
+        self.assertEqual(combined["2026-01-01"], "C; D")
+
+    def test_expansion_refreshes_operand_names(self):
+        first = HolidayBase(years=2026)
+        first["2026-01-01"] = "A"
+        combined = first + HolidayBase(years=2026)
+        combined["2026-01-01"] = "C"
+        first.pop("2026-01-01")
+        first["2026-01-01"] = "D"
+
+        combined.get("2027-01-01")
+
+        self.assertEqual(combined["2026-01-01"], "C; D")
+
+    def test_pop_named_removes_last_explicit_name(self):
+        first = HolidayBase(years=2026)
+        first["2026-01-01"] = "A"
+        combined = first + HolidayBase(years=2026)
+        combined["2026-01-01"] = "C"
+        combined.pop_named("C", lookup="exact")
+        first.pop("2026-01-01")
+
+        combined.years = {2026}
+
+        self.assertNotIn("2026-01-01", combined)
+
+    def test_pop_named_removes_only_name_across_rebuild(self):
+        first = HolidayBase(years=2026)
+        first["2026-01-01"] = "New Year"
+        combined = first + HolidayBase(years=2026)
+
+        self.assertEqual(combined.pop_named("New Year", lookup="exact"), [date(2026, 1, 1)])
+        self.assertNotIn("2026-01-01", combined)
+
+        combined.years = {2026, 2027}
+
+        self.assertNotIn("2026-01-01", combined)
+        self.assertIn("2026-01-01", first)

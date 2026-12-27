@@ -1358,11 +1358,11 @@ class HolidayBase(dict[date, str]):
         popped = []
         for dt in dict.fromkeys(dts):
             holiday_names = self[dt].split(HOLIDAY_NAME_DELIMITER)
-            self.pop(dt)
             popped.append(dt)
 
             # Keep the rest of holidays falling on the same date.
             if use_exact_name:
+                self.pop(dt)
                 continue
             match lookup:
                 case "contains":
@@ -1387,10 +1387,14 @@ class HolidayBase(dict[date, str]):
                     holiday_names = [
                         name for name in holiday_names if not name.startswith(holiday_name)
                     ]
-            if holiday_names:
-                self[dt] = HOLIDAY_NAME_DELIMITER.join(holiday_names)
+            self._pop_named_date(dt, holiday_names)
 
         return popped
+
+    def _pop_named_date(self, dt: date, retained: list[str]) -> None:
+        self.pop(dt)
+        if retained:
+            self[dt] = HOLIDAY_NAME_DELIMITER.join(retained)
 
     def setdefault(  # type: ignore[override]
         self, key: DateLike, default: str | None = None
@@ -1561,12 +1565,30 @@ class HolidaySum(HolidayBase):
             self._removed_names.add((dt, name))
 
     def __setitem__(self, key: DateLike, value: str) -> None:
-        # pop_named() writes the retained names back through this path.
         dt = self.__keytransform__(key)
         super().__setitem__(dt, value)
         for name in value.split(HOLIDAY_NAME_DELIMITER):
             self._removed_names.discard((dt, name))
-        self._added_names[dt] = self[dt]
+        # Only user assignments survive independently of the live operands.
+        if dt in self._added_names:
+            names = set(self._added_names[dt].split(HOLIDAY_NAME_DELIMITER))
+            names.update(value.split(HOLIDAY_NAME_DELIMITER))
+            value = HOLIDAY_NAME_DELIMITER.join(sorted(names))
+        self._added_names[dt] = value
+
+    def _pop_named_date(self, dt: date, retained: list[str]) -> None:
+        # Retaining an operand name does not make it an explicit addition.
+        original = super().pop(dt)
+        for name in original.split(HOLIDAY_NAME_DELIMITER):
+            if name not in retained:
+                self._removed_names.add((dt, name))
+        if dt in self._added_names:
+            explicit = self._added_names.pop(dt).split(HOLIDAY_NAME_DELIMITER)
+            remaining = [name for name in explicit if name in retained]
+            if remaining:
+                self._added_names[dt] = HOLIDAY_NAME_DELIMITER.join(remaining)
+        if retained:
+            super().__setitem__(dt, HOLIDAY_NAME_DELIMITER.join(retained))
 
     def setdefault(  # type: ignore[override]
         self, key: DateLike, default: str | None = None
@@ -1600,24 +1622,29 @@ class HolidaySum(HolidayBase):
         self._record_removal(dt, value)
         return dt, value
 
+    def _merge_operand(self, operand: HolidayBase) -> None:
+        # Operand values are not explicit edits to the combined calendar.
+        for dt, value in operand.items():
+            if self._removed_names:
+                names = [
+                    name
+                    for name in value.split(HOLIDAY_NAME_DELIMITER)
+                    if (dt, name) not in self._removed_names
+                ]
+                if not names:
+                    continue
+                value = HOLIDAY_NAME_DELIMITER.join(names)
+            super().__setitem__(dt, value)
+
     def _populate(self, year):
+        # Refresh names removed or replaced in the operands since the last lookup.
+        dict.clear(self)
         for operand in self.holidays:
             if year not in operand.years:
                 operand.years.add(year)
                 operand._populate(year)
-            # Operand values are not explicit edits to the combined calendar.
-            for dt, value in operand.items():
-                if self._removed_names:
-                    names = [
-                        name
-                        for name in value.split(HOLIDAY_NAME_DELIMITER)
-                        if (dt, name) not in self._removed_names
-                    ]
-                    if not names:
-                        continue
-                    value = HOLIDAY_NAME_DELIMITER.join(names)
-                super().__setitem__(dt, value)
+            self._merge_operand(operand)
 
         for dt, name in self._added_names.items():
-            if dt.year == year or not self.expand:
+            if dt.year in self.years or not self.expand:
                 super().__setitem__(dt, name)
