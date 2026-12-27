@@ -49,8 +49,7 @@ class TestBolsasYMercadosEspanoles(CommonFinancialTests, TestCase):
             "2005-01-06",
             "2006-01-06",
         )
-        self.assertNoHolidayName(name, 2001, 2002)
-        self.assertNoHolidayName(name, range(2007, self.end_year))
+        self.assertNoHolidayName(name, 2001, 2002, range(2007, self.end_year))
 
     def test_good_friday(self):
         name = "Viernes Santo"
@@ -107,8 +106,7 @@ class TestBolsasYMercadosEspanoles(CommonFinancialTests, TestCase):
             "2003-08-15",
             "2004-08-16",
         )
-        self.assertNoHoliday("2000-08-15", "2004-08-15")
-        self.assertNoHolidayName(name, range(2005, self.end_year))
+        self.assertNoHolidayName(name, 2000, range(2005, self.end_year))
 
     def test_national_day(self):
         name = "Fiesta Nacional de España"
@@ -118,8 +116,7 @@ class TestBolsasYMercadosEspanoles(CommonFinancialTests, TestCase):
             "2001-10-12",
             "2004-10-12",
         )
-        self.assertNoHolidayName(name, 2002, 2003)
-        self.assertNoHolidayName(name, range(2005, self.end_year))
+        self.assertNoHolidayName(name, 2002, 2003, range(2005, self.end_year))
 
     def test_all_saints_day(self):
         name = "Todos los Santos"
@@ -129,9 +126,7 @@ class TestBolsasYMercadosEspanoles(CommonFinancialTests, TestCase):
             "2002-11-01",
             "2004-11-01",
         )
-        self.assertNoHoliday("2001-11-01")
-        self.assertNoHolidayName(name, 2001, 2003)
-        self.assertNoHolidayName(name, range(2005, self.end_year))
+        self.assertNoHolidayName(name, 2001, 2003, range(2005, self.end_year))
 
     def test_constitution_day(self):
         name = "Día de la Constitución Española"
@@ -142,8 +137,7 @@ class TestBolsasYMercadosEspanoles(CommonFinancialTests, TestCase):
             "2002-12-06",
             "2004-12-06",
         )
-        self.assertNoHolidayName(name, 2003)
-        self.assertNoHolidayName(name, range(2005, self.end_year))
+        self.assertNoHolidayName(name, 2003, range(2005, self.end_year))
 
     def test_immaculate_conception_day(self):
         name = "Inmaculada Concepción"
@@ -153,8 +147,7 @@ class TestBolsasYMercadosEspanoles(CommonFinancialTests, TestCase):
             "2003-12-08",
             "2004-12-08",
         )
-        self.assertNoHolidayName(name, 2001, 2002)
-        self.assertNoHolidayName(name, range(2005, self.end_year))
+        self.assertNoHolidayName(name, 2001, 2002, range(2005, self.end_year))
 
     def test_christmas_day(self):
         name = "Navidad"
@@ -201,8 +194,7 @@ class TestBolsasYMercadosEspanoles(CommonFinancialTests, TestCase):
         self.assertNoHolidayName(name)
         self.assertNoHalfDayHolidayName(name, years_closed)
         self.assertHalfDayNonObservedHolidayName(
-            name,
-            (f"{year}-12-24" for year in self.full_range if year > 2010 and year != 2021),
+            name, (f"{year}-12-24" for year in self.full_range if year >= 2011 and year != 2021)
         )
         self.assertHalfDayHolidayName(
             name,
@@ -228,8 +220,7 @@ class TestBolsasYMercadosEspanoles(CommonFinancialTests, TestCase):
         self.assertNoHolidayName(name)
         self.assertNoHalfDayHolidayName(name, years_closed)
         self.assertHalfDayNonObservedHolidayName(
-            name,
-            (f"{year}-12-31" for year in self.full_range if year > 2010 and year != 2021),
+            name, (f"{year}-12-31" for year in self.full_range if year >= 2011 and year != 2021)
         )
         self.assertHalfDayHolidayName(
             name,

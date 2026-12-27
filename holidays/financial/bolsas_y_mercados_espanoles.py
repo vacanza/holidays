@@ -13,11 +13,7 @@
 from holidays.constants import HALF_DAY, PUBLIC
 from holidays.groups import ChristianHolidays, InternationalHolidays
 from holidays.helpers import tr
-from holidays.observed_holiday_base import (
-    ObservedHolidayBase,
-    SAT_SUN_TO_NONE,
-    SUN_TO_NEXT_MON,
-)
+from holidays.observed_holiday_base import ObservedHolidayBase, SUN_TO_NEXT_MON, SAT_SUN_TO_NONE
 
 
 class BolsasYMercadosEspanoles(ObservedHolidayBase, ChristianHolidays, InternationalHolidays):
@@ -27,7 +23,7 @@ class BolsasYMercadosEspanoles(ObservedHolidayBase, ChristianHolidays, Internati
         [2000](https://web.archive.org/web/20040618185722/http://www.bolsamadrid.es/esp/bolsamadrid/calendario/anyo.asp?anyo=2000)
         [2001](https://web.archive.org/web/20011114223014/http://www.bolsamadrid.es/esp/bolsamadrid/calendario/anyo.asp?anyo=2001)
         [2002](https://web.archive.org/web/20020220043140/http://www.bolsamadrid.es/esp/bolsamadrid/calendario/anyo.asp?anyo=2002)
-        [2003](https://web.archive.org/web/20030103134645/http://www.bolsamadrid.es/esp/bolsamadrid/calendario/anyo.asp)
+        [2003](https://web.archive.org/web/20040405081313/http://www.bolsamadrid.es/esp/bolsamadrid/calendario/anyo.asp?anyo=2003)
         [2004](https://web.archive.org/web/20041207110853/http://www.bolsamadrid.es/esp/bolsamadrid/calendario/anyo.asp?anyo=2004)
         [2005](https://web.archive.org/web/20050924040818/http://www.bolsamadrid.es/esp/bolsamadrid/calendario/anyo.asp?anyo=2005)
         [2006](https://web.archive.org/web/20060829212853/http://www.bolsamadrid.es/esp/bolsamadrid/calendario/anyo.asp?anyo=2006)
@@ -65,10 +61,6 @@ class BolsasYMercadosEspanoles(ObservedHolidayBase, ChristianHolidays, Internati
         kwargs.setdefault("observed_rule", SAT_SUN_TO_NONE)
         super().__init__(*args, **kwargs)
 
-    def _is_year_end_closed(self) -> bool:
-        """Return `True` if markets are closed on December 24 and 31, not just closing early."""
-        return self._year <= 2010 or self._year == 2021
-
     def _populate_public_holidays(self) -> None:
         # New Year's Day.
         self._move_holiday(self._add_new_years_day(tr("Año Nuevo")))
@@ -86,14 +78,14 @@ class BolsasYMercadosEspanoles(ObservedHolidayBase, ChristianHolidays, Internati
         # Labor Day.
         self._move_holiday(self._add_labor_day(tr("Día del Trabajo")))
 
-        if 2001 <= self._year <= 2004:
-            self._move_holiday(
-                # Assumption Day.
-                self._add_assumption_of_mary_day(tr("Asunción de la Virgen")),
-                rule=SUN_TO_NEXT_MON,
-            )
-
         if self._year <= 2004:
+            if self._year >= 2001:
+                self._move_holiday(
+                    # Assumption Day.
+                    self._add_assumption_of_mary_day(tr("Asunción de la Virgen")),
+                    rule=SUN_TO_NEXT_MON,
+                )
+
             # National Day.
             self._move_holiday(self._add_columbus_day(tr("Fiesta Nacional de España")))
 
@@ -104,12 +96,10 @@ class BolsasYMercadosEspanoles(ObservedHolidayBase, ChristianHolidays, Internati
             # Constitution Day.
             self._move_holiday(self._add_holiday_dec_6(tr("Día de la Constitución Española")))
 
-            self._move_holiday(
-                # Immaculate Conception.
-                self._add_immaculate_conception_day(tr("Inmaculada Concepción"))
-            )
+            # Immaculate Conception.
+            self._move_holiday(self._add_immaculate_conception_day(tr("Inmaculada Concepción")))
 
-        if self._is_year_end_closed():
+        if self._year <= 2010 or self._year == 2021:
             # Christmas Eve.
             self._move_holiday(self._add_christmas_eve(tr("Nochebuena")))
 
@@ -123,7 +113,7 @@ class BolsasYMercadosEspanoles(ObservedHolidayBase, ChristianHolidays, Internati
         self._move_holiday(self._add_christmas_day_two(tr("San Esteban")))
 
     def _populate_half_day_holidays(self) -> None:
-        if self._is_year_end_closed():
+        if self._year <= 2010 or self._year == 2021:
             return None
 
         # %s (markets close at 14:00 CET).
