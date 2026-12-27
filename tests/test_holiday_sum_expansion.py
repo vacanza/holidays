@@ -90,3 +90,92 @@ class TestHolidaySumExpansion(TestCase):
 
         self.assertNotIn("2026-01-01", combined)
         self.assertEqual(combined.get("2026-02-03"), "Office closed")
+
+    def test_partial_removal_survives_rebuild(self):
+        first = HolidayBase(years=2026)
+        second = HolidayBase(years=2026)
+        first["2026-01-01"] = "A"
+        second["2026-01-01"] = "B"
+        combined = first + second
+        combined.pop_named("A", lookup="exact")
+
+        combined.years = {2026, 2027}
+
+        self.assertEqual(combined.get("2026-01-01"), "B")
+
+    def test_new_name_on_partially_removed_date(self):
+        first = HolidayBase(years=2026)
+        first["2026-01-01"] = "A; B"
+        combined = first + HolidayBase(years=2026)
+        combined.pop_named("A", lookup="exact")
+        first["2026-01-01"] = "Gamma"
+
+        combined.get("2027-01-01")
+
+        self.assertEqual(combined.get("2026-01-01"), "B; Gamma")
+
+    def test_reinsertion_survives_rebuild(self):
+        first = HolidayBase(years=2026)
+        first["2026-01-01"] = "A"
+        combined = first + HolidayBase(years=2026)
+        combined.pop("2026-01-01")
+        combined["2026-01-01"] = "Replacement"
+
+        combined.years = {2026, 2027}
+
+        self.assertEqual(combined.get("2026-01-01"), "Replacement")
+
+    def test_rebuild_calls_subclass_clear(self):
+        class Calendar(HolidayBase):
+            clear_count = 0
+
+            def clear(self):
+                self.clear_count += 1
+                super().clear()
+
+        calendar = Calendar(years=2026)
+        calendar.years = {2026, 2027}
+        self.assertEqual(calendar.clear_count, 1)
+
+    def test_setdefault_survives_rebuild(self):
+        first = HolidayBase(years=2026)
+        first["2026-01-01"] = "A"
+        combined = first + HolidayBase(years=2026)
+        combined.pop("2026-01-01")
+        self.assertIsNone(combined.setdefault("2026-01-01"))
+        self.assertEqual(combined.setdefault("2026-01-01", "B"), "B")
+        self.assertEqual(combined.setdefault("2026-01-01", "C"), "B")
+
+        combined.years = {2026, 2027}
+
+        self.assertEqual(combined.get("2026-01-01"), "B")
+
+    def test_clear_discards_manual_additions_outside_current_years(self):
+        combined = HolidayBase(years=2026) + HolidayBase(years=2026)
+        combined["2027-01-01"] = "Manual"
+        combined.years = {2026}
+
+        combined.clear()
+        combined.years = {2027}
+
+        self.assertNotIn("2027-01-01", combined)
+
+    def test_preserve_name_order_for_single_operand(self):
+        first = HolidayBase(years=2026)
+        first["2026-01-01"] = "Z; A"
+        combined = first + HolidayBase(years=2026)
+
+        self.assertEqual(combined.get("2026-01-01"), "Z; A")
+
+    def test_replacement_order_and_copy_isolation(self):
+        first = HolidayBase(years=2026)
+        first["2026-01-01"] = "A"
+        combined = first + HolidayBase(years=2026)
+        combined.pop("2026-01-01")
+        combined["2026-01-01"] = "Z; B"
+        other = combined.copy()
+        other.clear()
+
+        combined.years = {2026}
+        self.assertEqual(combined.get("2026-01-01"), "Z; B")
+        self.assertNotIn("2026-01-01", other)
