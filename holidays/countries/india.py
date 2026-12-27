@@ -614,6 +614,17 @@ class India(
     def _populate_subdiv_ap_public_holidays(self):
         pass
 
+    def _remove_ap_government_holiday(self, dt, name):
+        names = self.get_list(dt)
+        if name not in names:
+            return
+
+        names.remove(name)
+        if names:
+            dict.__setitem__(self, dt, HOLIDAY_NAME_DELIMITER.join(names))
+        else:
+            dict.pop(self, dt, None)
+
     def _populate_subdiv_ap_government_holidays(self):
         self._populate_public_holidays()
 
@@ -648,20 +659,13 @@ class India(
 
         # As per Andhra Pradesh Government G.O.Rt.No.2231 dated 30-11-2026.
         if self._year == 2027:
-            corrections = (
-                (date(2027, MAR, 23), self.tr("Holi")),
-                (date(2027, AUG, 25), self.tr("Janmashtami (Vaishnava)")),
-            )
-
             if PUBLIC not in self.categories:
-                for dt, name in corrections:
-                    names = self.get_list(dt)
-                    if name in names:
-                        names.remove(name)
-                        if names:
-                            dict.__setitem__(self, dt, HOLIDAY_NAME_DELIMITER.join(names))
-                        else:
-                            dict.pop(self, dt, None)
+                self._remove_ap_government_holiday(
+                    date(2027, MAR, 23), self.tr("Holi")
+                )
+                self._remove_ap_government_holiday(
+                    date(2027, AUG, 25), self.tr("Janmashtami (Vaishnava)")
+                )
 
             self._add_holiday("Holi", (MAR, 22))
             self._add_holiday("Janmashtami (Vaishnava)", (AUG, 24))
