@@ -17,7 +17,7 @@ msgstr ""
 "Project-Id-Version: Holidays 0.112\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2025-02-28 02:31+0530\n"
-"PO-Revision-Date: 2026-12-28 10:42+0530\n"
+"PO-Revision-Date: 2026-12-28 11:31+0530\n"
 "Last-Translator: Nikita Deb <nikitadeb.0707@gmail.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: en_IN\n"
@@ -1107,4 +1107,6 @@ msgstr ""
 
 #. Kazi Nazrul Jayanti.
 msgid "Kazi Nazrul Jayanti"
-msgstr ""
+msgstr "Kazi Nazrul Jayanti"
+
+

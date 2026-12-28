@@ -17,7 +17,7 @@ msgstr ""
 "Project-Id-Version: Holidays 0.112\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2025-02-28 01:24+0530\n"
-"PO-Revision-Date: 2026-12-28 10:42+0530\n"
+"PO-Revision-Date: 2026-12-28 11:31+0530\n"
 "Last-Translator: Nikita Deb <nikitadeb.0707@gmail.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: hi\n"
@@ -1108,3 +1108,5 @@ msgstr "राम मंदिर प्राण प्रतिष्ठा"
 #. Kazi Nazrul Jayanti.
 msgid "Kazi Nazrul Jayanti"
 msgstr "काज़ी नज़रूल जयंती"
+
+

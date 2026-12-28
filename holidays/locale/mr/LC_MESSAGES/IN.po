@@ -17,7 +17,7 @@ msgstr ""
 "Project-Id-Version: Holidays 0.112\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2026-03-29 00:37+0530\n"
-"PO-Revision-Date: 2026-12-28 10:42+0530\n"
+"PO-Revision-Date: 2026-12-28 11:31+0530\n"
 "Last-Translator: Nikita Deb <nikitadeb.0707@gmail.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: mr\n"
@@ -286,8 +286,7 @@ msgstr "जमात-उल-विदा"
 
 #. First Flag Hoisting of Independent India by Netaji Subhas Chandra Bose.
 msgid "First Flag Hoisting of Independent India by Netaji Subhas Chandra Bose"
-msgstr ""
-"नेताजी सुभाषचंद्र बोस यांनी स्वतंत्र भारतात प्रथम ध्वजारोहण केलेला दिवस"
+msgstr "नेताजी सुभाषचंद्र बोस यांनी स्वतंत्र भारतात प्रथम ध्वजारोहण केलेला दिवस"
 
 #. Babu Jagjivan Ram's Birthday.
 msgid "Babu Jagjivan Ram's Jayanti"
@@ -1104,3 +1103,7 @@ msgstr "केरळ विधानसभा निवडणूक दिवस
 #. Ram Mandir Pran Pratishtha.
 msgid "Ram Mandir Pran Pratishtha"
 msgstr "राम मंदिर प्राणप्रतिष्ठा"
+
+#. Kazi Nazrul Jayanti.
+msgid "Kazi Nazrul Jayanti"
+msgstr "काझी नजरुल जयंती"
