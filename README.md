@@ -1449,7 +1449,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>RO</td>
 <td></td>
 <td>en_US, <strong>ro</strong>, uk</td>
-<td></td>
+<td>GOVERNMENT</td>
 </tr>
 <tr>
 <td>Russia</td>

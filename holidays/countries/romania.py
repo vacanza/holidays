@@ -10,13 +10,15 @@
 #  Website: https://github.com/vacanza/holidays
 #  License: MIT (see LICENSE file)
 
+from holidays.calendars.gregorian import JAN, APR, MAY, JUN, AUG, NOV, DEC
 from holidays.calendars.julian_revised import JULIAN_REVISED_CALENDAR
-from holidays.groups import ChristianHolidays, InternationalHolidays
+from holidays.constants import GOVERNMENT, PUBLIC
+from holidays.groups import ChristianHolidays, InternationalHolidays, StaticHolidays
 from holidays.helpers import tr
 from holidays.holiday_base import HolidayBase
 
 
-class Romania(HolidayBase, ChristianHolidays, InternationalHolidays):
+class Romania(HolidayBase, ChristianHolidays, InternationalHolidays, StaticHolidays):
     """Romania holidays.
 
     References:
@@ -35,11 +37,13 @@ class Romania(HolidayBase, ChristianHolidays, InternationalHolidays):
     default_language = "ro"
     # Law No. 75 of Jul 12, 1996.
     start_year = 1997
+    supported_categories = (GOVERNMENT, PUBLIC)
     supported_languages = ("en_US", "ro", "uk")
 
     def __init__(self, *args, **kwargs):
         ChristianHolidays.__init__(self, JULIAN_REVISED_CALENDAR)
         InternationalHolidays.__init__(self)
+        StaticHolidays.__init__(self, RomaniaStaticHolidays)
         super().__init__(*args, **kwargs)
 
     def _populate_public_holidays(self):
@@ -111,3 +115,54 @@ class RO(Romania):
 
 class ROU(Romania):
     pass
+
+
+class RomaniaStaticHolidays:
+    """Romania special holidays.
+
+    Days off for public sector employees, set by Government Decisions. Since 2019, Article 139 (4)
+    of the Labor Code requires them to be set by January 15 of each year.
+
+    References:
+        * [Law No. 153 of Jul 24, 2019](https://web.archive.org/web/20260711195315/https://legislatie.just.ro/Public/DetaliiDocumentAfis/216612)
+        * 2019:
+            * [Government Decision No. 171 of Mar 29, 2019](https://web.archive.org/web/20261228065502/https://lege5.ro/Gratuit/gmzdkojqgmza/hotararea-nr-171-2019-privind-stabilirea-zilei-de-30-aprilie-2019-ca-zi-libera)
+            * [Government Decision No. 557 of Jul 31, 2019](https://web.archive.org/web/20250517003218/https://e-juridic.manager.ro/articole/oficial-16-august-2019-zi-libera-hg-nr-557-a-fost-publicata-in-monitor-26322.html)
+        * [2019-2020](https://web.archive.org/web/20261228065523/https://lege5.ro/gratuit/gm2tmmbuge3q/hotararea-nr-970-2019-privind-stabilirea-zilelor-de-27-decembrie-2019-si-3-ianuarie-2020-ca-zile-libere)
+        * [2021](https://web.archive.org/web/20220916202210/https://legislatie.just.ro/Public/DetaliiDocument/248848)
+        * [2022](https://web.archive.org/web/20260120142256/https://legislatie.just.ro/Public/DetaliiDocument/251037)
+        * [2023](https://web.archive.org/web/20260105062231/https://legislatie.just.ro/Public/DetaliiDocument/263268)
+        * [2024](https://web.archive.org/web/20250810005235/https://legislatie.just.ro/Public/DetaliiDocument/277690)
+        * [2025](https://web.archive.org/web/20250917045207/https://legislatie.just.ro/Public/DetaliiDocument/293478)
+        * [2027](https://web.archive.org/web/20261227171332/https://alba24.ro/wp-content/uploads/2026/12/HG-zile-libere-2027.pdf)
+    """
+
+    # Day off.
+    day_off = tr("Zi liberă")
+
+    special_government_holidays = {
+        2019: (
+            (APR, 30, day_off),
+            (AUG, 16, day_off),
+            (DEC, 27, day_off),
+        ),
+        2020: (JAN, 3, day_off),
+        2021: (NOV, 29, day_off),
+        2022: (DEC, 2, day_off),
+        2023: (
+            (JAN, 23, day_off),
+            (JUN, 2, day_off),
+            (AUG, 14, day_off),
+        ),
+        2024: (
+            (MAY, 2, day_off),
+            (AUG, 16, day_off),
+            (DEC, 27, day_off),
+        ),
+        2025: (MAY, 2, day_off),
+        2027: (
+            (JAN, 8, day_off),
+            (MAY, 31, day_off),
+            (NOV, 29, day_off),
+        ),
+    }

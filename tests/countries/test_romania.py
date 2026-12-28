@@ -12,6 +12,7 @@
 
 from unittest import TestCase
 
+from holidays.constants import GOVERNMENT
 from holidays.countries.romania import Romania
 from tests.common import CommonCountryTests
 
@@ -20,6 +21,11 @@ class TestRomania(CommonCountryTests, TestCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass(Romania)
+
+    def test_no_holidays(self):
+        super().test_no_holidays()
+
+        self.assertNoHolidays(Romania(categories=GOVERNMENT, years=range(self.start_year, 2019)))
 
     def test_new_years_day(self):
         self.assertHolidayName(
@@ -126,6 +132,28 @@ class TestRomania(CommonCountryTests, TestCase):
             (f"{year}-12-26" for year in self.full_range),
         )
 
+    def test_special_government(self):
+        dts = (
+            "2019-04-30",
+            "2019-08-16",
+            "2019-12-27",
+            "2020-01-03",
+            "2021-11-29",
+            "2022-12-02",
+            "2023-01-23",
+            "2023-06-02",
+            "2023-08-14",
+            "2024-05-02",
+            "2024-08-16",
+            "2024-12-27",
+            "2025-05-02",
+            "2027-01-08",
+            "2027-05-31",
+            "2027-11-29",
+        )
+        self.assertGovernmentHolidayName("Zi liberă", dts)
+        self.assertNoHoliday(dts)
+
     def test_2020(self):
         # https://publicholidays.ro/2020-dates/
         self.assertHolidayDatesInYear(
@@ -200,6 +228,7 @@ class TestRomania(CommonCountryTests, TestCase):
             ("2025-04-20", "Paștele"),
             ("2025-04-21", "Paștele"),
             ("2025-05-01", "Ziua Muncii"),
+            ("2025-05-02", "Zi liberă"),
             ("2025-06-01", "Ziua Copilului"),
             ("2025-06-08", "Rusaliile"),
             ("2025-06-09", "Rusaliile"),
@@ -222,6 +251,7 @@ class TestRomania(CommonCountryTests, TestCase):
             ("2025-04-20", "Easter"),
             ("2025-04-21", "Easter"),
             ("2025-05-01", "Labor Day"),
+            ("2025-05-02", "Day off"),
             ("2025-06-01", "Children's Day"),
             ("2025-06-08", "Pentecost"),
             ("2025-06-09", "Pentecost"),
@@ -244,6 +274,7 @@ class TestRomania(CommonCountryTests, TestCase):
             ("2025-04-20", "Великдень"),
             ("2025-04-21", "Великдень"),
             ("2025-05-01", "День праці"),
+            ("2025-05-02", "Вихідний день"),
             ("2025-06-01", "День захисту дітей"),
             ("2025-06-08", "Пʼятидесятниця"),
             ("2025-06-09", "Пʼятидесятниця"),
