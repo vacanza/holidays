@@ -48,8 +48,7 @@ class India(
     InternationalHolidays,
     IslamicHolidays,
     PersianCalendarHolidays,
-    StaticHolidays,
-):
+    StaticHolidays):
     """India holidays.
 
     References:
@@ -374,11 +373,12 @@ class India(
 
         # Mahavira's Birthday.
         self._add_mahavir_jayanti(tr("Mahavir Jayanti"))
+        
+        if self._normalized_subdiv != "GJ":
+            # Buddha Purnima.
+            self._add_buddha_purnima(tr("Buddha Purnima"))
 
-        # Buddha Purnima.
-        self._add_buddha_purnima(tr("Buddha Purnima"))
-
-        if self._year not in self.janmashtami_optional_years:
+         if self._year not in self.janmashtami_optional_years:
             # Janmashtami (Vaishnava).
             self._add_janmashtami(tr("Janmashtami (Vaishnava)"))
 
@@ -1033,6 +1033,9 @@ class India(
 
         # Adi Shankaracharya's Birthday.
         self._add_adi_shankaracharya_jayanti(tr("Adi Shankaracharya's Jayanti"))
+
+        # Buddha Purnima.
+        self._add_buddha_purnima(tr("Buddha Purnima"))
 
         # Guru Arjun Dev's Martyrdom Day.
         self._add_guru_arjun_dev_martyrdom_day(tr("Guru Arjun Dev's Shaheedi Diwas"))

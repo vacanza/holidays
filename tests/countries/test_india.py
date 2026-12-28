@@ -253,6 +253,8 @@ class TestIndia(CommonCountryTests, TestCase):
             "2025-05-12",
         )
         self._assertHinduHolidayHelper(name, dts)
+        self.assertNoSubdivGjHolidayName(name)
+        self.assertSubdivGjOptionalHolidayName(name, "2025-05-12", "2026-05-01", "2027-05-20")
 
     def test_janmashtami(self):
         name_vaishnava = "Janmashtami (Vaishnava)"
