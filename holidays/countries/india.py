@@ -160,7 +160,7 @@ class India(
             * <https://web.archive.org/web/20260704120047/https://spiderimg.amarujala.com/assets/applications/2025/12/24/holidays-list-2026_694beebe1007a.pdf>
         * West Bengal:
             * <https://web.archive.org/web/20260825190250/https://only30sec.com/wp-content/uploads/2025/12/West-Bengal-state-Govt.-2026-holidays-list-pdf-Bank-General-Public-Restricted-holidays.pdf>
-            * <https://finance.wb.gov.in/writereaddata/4418-F(P2).pdf>
+            * <https://archive.org/details/west-bengal-government-holidays-2027-notification-4418-f-p2>
     """
 
     country = "IN"
