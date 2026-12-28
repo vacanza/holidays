@@ -24,13 +24,9 @@ class StockExchangeOfMauritius(Mauritius):
     and closes early at 12:00 p.m. MUT (GMT+4) on Christmas Eve and New Year's Eve.
 
     References:
-        * [2020](https://web.archive.org/web/20200921182913/https://www.stockexchangeofmauritius.com/about-us/market-holidays)
-        * [2021-2022](https://web.archive.org/web/20211018005858/https://www.stockexchangeofmauritius.com/about-us/market-holidays)
-        * [2022-2023](https://web.archive.org/web/20221208154619/https://www.stockexchangeofmauritius.com/about-us/market-holidays)
-        * [2023-2024](https://web.archive.org/web/20231224062058/https://www.stockexchangeofmauritius.com/about-us/market-holidays)
+        * [2020-2023](https://web.archive.org/web/20231224062058/https://www.stockexchangeofmauritius.com/about-us/market-holidays)
         * [2024](https://web.archive.org/web/20241114151246/https://www.stockexchangeofmauritius.com/about-us/trading-holidays)
-        * [2025](https://web.archive.org/web/20250406022729/https://www.stockexchangeofmauritius.com/about-us/trading-settlement-holidays)
-        * [2026-2027](https://web.archive.org/web/20261228185156/https://www.stockexchangeofmauritius.com/about-us/trading-settlement-holidays)
+        * [2025-2027](https://web.archive.org/web/20261228185156/https://www.stockexchangeofmauritius.com/about-us/trading-settlement-holidays)
     """
 
     country = None  # type: ignore[assignment]
@@ -73,8 +69,7 @@ class StockExchangeOfMauritiusStaticHolidays:
     """Stock Exchange of Mauritius (SEM) special holidays.
 
     References:
-        * [2022-2023](https://web.archive.org/web/20221208154619/https://www.stockexchangeofmauritius.com/about-us/market-holidays)
-        * [2023-2024](https://web.archive.org/web/20231224062058/https://www.stockexchangeofmauritius.com/about-us/market-holidays)
+        * [2022-2024](https://web.archive.org/web/20231224062058/https://www.stockexchangeofmauritius.com/about-us/market-holidays)
     """
 
     # New Year's Day.
