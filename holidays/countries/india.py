@@ -2007,6 +2007,9 @@ class India(
 
     # Tamil Nadu.
     def _populate_subdiv_tn_public_holidays(self):
+        # New Year's Day.
+        self._add_new_years_day(tr("New Year's Day"))
+
         # May Day.
         self._add_labor_day(tr("May Day"))
 
@@ -2029,6 +2032,9 @@ class India(
 
             # Uzhavar Thirunal.
             self._add_holiday(tr("Uzhavar Thirunal"), _timedelta(pongal_dt, +2))
+
+        # Telugu New Year's Day.
+        self._add_gudi_padwa(tr("Ugadi"))
 
         # Tamil New Year.
         self._add_puthandu(tr("Puthandu"))
