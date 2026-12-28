@@ -2132,6 +2132,7 @@ class India(
                         self.pop(holiday_date, None)
 
                 self._add_holiday(tr(new_name), (month, day))
+            self.pop_named("Milad-un-Nabi", lookup="iexact")
 
     def _populate_subdiv_ts_optional_holidays(self):
         if self._year == 2027:
