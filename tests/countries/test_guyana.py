@@ -198,6 +198,7 @@ class TestGuyana(CommonCountryTests, TestCase):
             "2023-11-12",
             "2024-10-31",
             "2025-10-20",
+            "2027-10-28",
         )
         self.assertHolidayName(name, range(2001, 2036))
         dt = (

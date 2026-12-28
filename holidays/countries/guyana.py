@@ -45,6 +45,7 @@ class Guyana(
         * [2021-2025](https://web.archive.org/web/20250614200338/https://moha.gov.gy/public-holidays/)
         * [2026 Eid al-Adha](https://web.archive.org/web/20261221141209/https://officialegazette.gov.gy/api/pdf/55f4ee2b-0150-486c-b4ee-2b0150a86c57.pdf#page=166)
         * [2026 Prophet's Birthday](https://web.archive.org/web/20261221141223/https://moha.gov.gy/wp-content/uploads/2026/08/Youmun-nabi-2026.pdf)
+        * [2027 Deepavali](https://web.archive.org/web/20261228101026/https://moha.gov.gy/public-holidays-2027/)
 
     The holidays below are not part of the latest Public Holidays Act but have been notified
     every year as a holiday by Gazette notifications for many years. The earliest and latest
@@ -184,6 +185,7 @@ class GuyanaHinduHolidays(_CustomHinduHolidays):
         2023: (NOV, 12),
         2024: (OCT, 31),
         2025: (OCT, 20),
+        2027: (OCT, 28),
     }
 
     # https://web.archive.org/web/20250324205940/https://www.timeanddate.com/holidays/guyana/phagwah
