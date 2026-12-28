@@ -1106,4 +1106,4 @@ msgstr "ৰাম মন্দিৰ প্ৰাণ প্ৰতিষ্ঠা
 
 #. Kazi Nazrul Jayanti.
 msgid "Kazi Nazrul Jayanti"
-msgstr "কাজী নজরুল জয়ন্তী"
+msgstr "কাজী নজৰুল জয়ন্তী"
