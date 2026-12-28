@@ -21,55 +21,12 @@ class TestBolsaMexicanaDeValores(CommonFinancialTests, TestCase):
     def setUpClass(cls):
         super().setUpClass(BolsaMexicanaDeValores)
 
+    def test_code(self):
+        self.assertTrue(hasattr(self.holidays, "market"))
+        self.assertIsNone(self.holidays.country)
+
     def test_special_holidays(self):
         self.assertHoliday("2010-09-17")
-
-    def test_new_years_day(self):
-        name = "Año Nuevo"
-        self.assertNonObservedHolidayName(name, (f"{year}-01-01" for year in self.full_range))
-        self.assertHolidayName(
-            name,
-            "2020-01-01",
-            "2021-01-01",
-            "2024-01-01",
-            "2025-01-01",
-        )
-        self.assertNoHoliday(
-            "2022-01-01",
-            "2023-01-01",
-        )
-
-    def test_constitution_day(self):
-        name = "Día de la Constitución"
-        self.assertNonObservedHolidayName(
-            name, (f"{year}-02-05" for year in range(self.start_year, 2006))
-        )
-        self.assertHolidayName(
-            name,
-            "2020-02-03",
-            "2021-02-01",
-            "2022-02-07",
-            "2023-02-06",
-            "2024-02-05",
-            "2025-02-03",
-        )
-        self.assertHolidayName(name, range(2006, self.end_year))
-
-    def test_benito_juarez_birthday(self):
-        name = "Natalicio de Benito Juárez"
-        self.assertNonObservedHolidayName(
-            name, (f"{year}-03-21" for year in range(self.start_year, 2007))
-        )
-        self.assertHolidayName(
-            name,
-            "2020-03-16",
-            "2021-03-15",
-            "2022-03-21",
-            "2023-03-20",
-            "2024-03-18",
-            "2025-03-17",
-        )
-        self.assertHolidayName(name, range(2007, self.end_year))
 
     def test_holy_thursday(self):
         name = "Jueves Santo"
@@ -97,119 +54,36 @@ class TestBolsaMexicanaDeValores(CommonFinancialTests, TestCase):
         )
         self.assertHolidayName(name, self.full_range)
 
-    def test_labor_day(self):
-        name = "Día del Trabajo"
-        self.assertNonObservedHolidayName(name, (f"{year}-05-01" for year in self.full_range))
-        self.assertHolidayName(
-            name,
-            "2020-05-01",
-            "2023-05-01",
-            "2024-05-01",
-            "2025-05-01",
-        )
-        self.assertNoHoliday(
-            "2021-05-01",
-            "2022-05-01",
-        )
-
-    def test_independence_day(self):
-        name = "Día de la Independencia"
-        self.assertNonObservedHolidayName(name, (f"{year}-09-16" for year in self.full_range))
-        self.assertHolidayName(
-            name,
-            "2020-09-16",
-            "2021-09-16",
-            "2022-09-16",
-            "2024-09-16",
-            "2025-09-16",
-        )
-        self.assertNoHoliday(
-            "2023-09-16",
-        )
-
-    def test_change_of_federal_government(self):
-        name = "Transmisión del Poder Ejecutivo Federal"
-        self.assertHolidayName(
-            name,
-            "2006-12-01",
-            "2024-10-01",
-            "2030-10-01",
-        )
-        self.assertNonObservedHolidayName(
-            name,
-            "2012-12-01",
-            "2018-12-01",
-        )
-        self.assertNoHolidayName(
-            name,
-            (f"{year}-12-01" for year in range(self.start_year, 2024) if (year - 1970) % 6 > 0),
-            (f"{year}-12-01" for year in range(2024, self.end_year)),
-            (f"{year}-10-01" for year in range(2024, self.end_year) if (year - 1970) % 6 > 0),
-            (f"{year}-10-01" for year in range(self.start_year, 2024)),
-        )
-
     def test_day_of_the_dead(self):
         name = "Día de Muertos"
-        self.assertNonObservedHolidayName(
-            name, (f"{year}-11-02" for year in range(2006, self.end_year))
-        )
-        self.assertNoHolidayName(name, range(self.start_year, 2006))
+        years_absent = {2008, 2013, 2014, 2019, 2024, 2025, 2030, 2031, 2036, 2041, 2042, 2047}
+        self.assertNoHolidayName(name, range(self.start_year, 2006), years_absent)
         self.assertHolidayName(
             name,
-            "2020-11-02",
-            "2021-11-02",
-            "2022-11-02",
-            "2023-11-02",
+            (f"{year}-11-02" for year in range(2006, self.end_year) if year not in years_absent),
         )
-        self.assertNoHoliday(
-            "2024-11-02",
-            "2025-11-02",
-        )
-
-    def test_revolution_day(self):
-        name = "Día de la Revolución"
-        self.assertNonObservedHolidayName(
-            name, (f"{year}-11-20" for year in range(self.start_year, 2006))
-        )
-        self.assertHolidayName(
-            name,
-            "2020-11-16",
-            "2021-11-15",
-            "2022-11-21",
-            "2023-11-20",
-            "2024-11-18",
-            "2025-11-17",
-        )
-        self.assertHolidayName(name, range(2006, self.end_year))
 
     def test_bank_employee_day(self):
         name = "Día del Empleado Bancario"
-        self.assertNonObservedHolidayName(name, (f"{year}-12-12" for year in self.full_range))
+        years_absent = {
+            2004,
+            2009,
+            2010,
+            2015,
+            2020,
+            2021,
+            2026,
+            2027,
+            2032,
+            2037,
+            2038,
+            2043,
+            2048,
+            2049,
+        }
+        self.assertNoHolidayName(name, years_absent)
         self.assertHolidayName(
-            name,
-            "2022-12-12",
-            "2023-12-12",
-            "2024-12-12",
-            "2025-12-12",
-        )
-        self.assertNoHoliday(
-            "2020-12-12",
-            "2021-12-12",
-        )
-
-    def test_christmas_day(self):
-        name = "Navidad"
-        self.assertNonObservedHolidayName(name, (f"{year}-12-25" for year in self.full_range))
-        self.assertHolidayName(
-            name,
-            "2020-12-25",
-            "2023-12-25",
-            "2024-12-25",
-            "2025-12-25",
-        )
-        self.assertNoHoliday(
-            "2021-12-25",
-            "2022-12-25",
+            name, (f"{year}-12-12" for year in self.full_range if year not in years_absent)
         )
 
     def test_2025(self):
@@ -256,6 +130,38 @@ class TestBolsaMexicanaDeValores(CommonFinancialTests, TestCase):
             ("2024-11-18", "Revolution Day"),
             ("2024-12-12", "Bank Employee Day"),
             ("2024-12-25", "Christmas Day"),
+        )
+
+    def test_l10n_hi(self):
+        self.assertLocalizedHolidays(
+            "hi",
+            ("2024-01-01", "नव वर्ष दिवस"),
+            ("2024-02-05", "संविधान दिवस"),
+            ("2024-03-18", "बेनिटो हुआरेज़ जयंती"),
+            ("2024-03-28", "मॉन्डी गुरुवार"),
+            ("2024-03-29", "गुड फ्राइडे"),
+            ("2024-05-01", "मज़दूर दिवस"),
+            ("2024-09-16", "स्वतंत्रता दिवस"),
+            ("2024-10-01", "संघीय कार्यपालिका का हस्तांतरण"),
+            ("2024-11-18", "क्रांति दिवस"),
+            ("2024-12-12", "बैंक कर्मचारी दिवस"),
+            ("2024-12-25", "क्रिसमस दिवस"),
+        )
+
+    def test_l10n_th(self):
+        self.assertLocalizedHolidays(
+            "th",
+            ("2024-01-01", "วันขึ้นปีใหม่"),
+            ("2024-02-05", "วันรัฐธรรมนูญ"),
+            ("2024-03-18", "วันคล้ายวันเกิดเบนิโต ฮัวเรซ"),
+            ("2024-03-28", "วันพฤหัสศักดิ์สิทธิ์"),
+            ("2024-03-29", "วันศุกร์ประเสริฐ"),
+            ("2024-05-01", "วันแรงงาน"),
+            ("2024-09-16", "วันประกาศอิสรภาพ"),
+            ("2024-10-01", "วันเปลี่ยนผ่านรัฐบาลกลาง"),
+            ("2024-11-18", "วันปฏิวัติเม็กซิโก"),
+            ("2024-12-12", "วันหยุดพนักงานธนาคาร"),
+            ("2024-12-25", "วันคริสต์มาส"),
         )
 
     def test_l10n_uk(self):

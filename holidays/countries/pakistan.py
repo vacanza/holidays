@@ -63,7 +63,7 @@ class Pakistan(HolidayBase, InternationalHolidays, IslamicHolidays, StaticHolida
     estimated_label = tr("%s (estimated)")
     # Achieved Independence on August 14th, 1947.
     start_year = 1948
-    supported_languages = ("en_PK", "en_US", "ur_PK")
+    supported_languages = ("en_PK", "en_US", "hi", "ur_PK")
 
     def __init__(self, *args, islamic_show_estimated: bool = True, **kwargs):
         """

@@ -42,10 +42,10 @@ clean:
 	@rm -rf .mypy_cache .pytest_cache dist
 
 doc:
-	$(UV_RUN_CMD) properdocs build -f .properdocs.yml
+	$(UV_RUN_CMD) mkdocs build
 
 doc-serve:
-	$(UV_RUN_CMD) properdocs serve -f .properdocs.yml
+	$(UV_RUN_CMD) mkdocs serve
 
 icalendar:
 	$(UV_RUN_CMD) scripts/l10n/generate_mo_files.py

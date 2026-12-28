@@ -35,23 +35,25 @@ class SolomonIslands(
         * [2023](https://web.archive.org/web/20240810050725/https://solomons.gov.sb/wp-content/uploads/2022/12/Gaz-No.-324-Wednesday-21st-December-2022-1.pdf)
         * [2024](https://web.archive.org/web/20240727124555/https://solomons.gov.sb/wp-content/uploads/2024/02/Gaz-No.-15-Monday-12th-FEBRUARY-2024.pdf)
         * [2025](https://web.archive.org/web/20250615054517/https://solomons.gov.sb/wp-content/uploads/2024/11/Gaz-No.-178-Monday-25th-November-2024.pdf)
+        * [2026](https://web.archive.org/web/20260430042841/https://solomons.gov.sb/wp-content/uploads/2025/11/Gaz-No.-157-Wednesday-5th-November-2025.pdf)
+        * [Malaita Province Day 2026](https://web.archive.org/web/20261223182330/https://solomons.gov.sb/wp-content/uploads/2026/08/Gaz-No.-114-Monday-10th-August-2026.pdf)
 
     About the day appointed for the celebration of the Anniversary of the Birthday of the
     Sovereign:
 
     * Up to 2022, the Queen's Birthday was typically observed on the second Saturday of
-        June, with the preceding Friday designated as a public holiday. From 2023 onward,
-        the King's Birthday has been marked on the Friday before the third Saturday in
-        June. Although there has been no amendment to the Public Holidays Act to explicitly
-        state this change, the pattern is evident in the annual government gazettes and
-        supported by information from the relevant [Wikipedia
-        entry](https://en.wikipedia.org/wiki/King's_Official_Birthday#Solomon_Islands).
-    * There are a few exceptions to this rule:
+        June, with the preceding Friday designated as a public holiday. The King's Birthday
+        was marked on the Friday before the third Saturday in June in 2023 and 2024, and has
+        been marked on the Friday before the second Saturday in June since 2025. The Public
+        Holidays Act does not fix the date, it only refers to the day appointed for the
+        celebration.
+    * Exceptions and sources for particular years:
         * [Queen's Birthday 2022](https://web.archive.org/web/20240727184251/https://solomons.gov.sb/wp-content/uploads/2022/05/Gaz-No.-171-Friday-27th-May-2022.pdf)
         * According to the holidays schedule for 2024, King's Birthday was celebrated on
           the 3rd saturday of June (June 15) and the preceding Friday was observed as a
           public holiday.
         * [King's Birthday 2025](https://web.archive.org/web/20250615054519/https://solomons.gov.sb/wp-content/uploads/2025/04/Gaz-No.-33-Wednesday-9th-April-2025.pdf)
+        * [King's Birthday 2026](https://web.archive.org/web/20261223182653/https://solomons.gov.sb/wp-content/uploads/2026/06/Kings-Birthday-Prgram-2026-Booklet-Final.pdf)
 
     Province Days are not listed in the Public Holidays Act but are consistently announced
     in the official gazette each year.
@@ -127,14 +129,14 @@ class SolomonIslands(
         )
         sovereign_birthday_dates = {
             2022: (JUN, 3),
-            2025: (JUN, 13),
+            2023: (JUN, 16),
         }
         if dt := sovereign_birthday_dates.get(self._year):
             self._add_holiday(name, dt)
         elif self._year == 2024:
             self._add_observed(self._add_holiday_3rd_sat_of_jun(name))
-        elif self._year >= 2023:
-            self._add_holiday_1_day_prior_3rd_sat_of_jun(name)
+        elif self._year >= 2025:
+            self._add_holiday_1_day_prior_2nd_sat_of_jun(name)
         else:
             self._add_observed(self._add_holiday_2nd_sat_of_jun(name))
 
@@ -175,7 +177,11 @@ class SolomonIslands(
 
     def _populate_subdiv_ml_public_holidays(self):
         # Malaita Province Day.
-        self._add_observed(self._add_holiday_aug_15(tr("Malaita Province Day")))
+        name = tr("Malaita Province Day")
+        if self._year == 2026:
+            self._add_holiday_nov_18(name)
+        else:
+            self._add_observed(self._add_holiday_aug_15(name))
 
     def _populate_subdiv_rb_public_holidays(self):
         # Rennell and Bellona Province Day.

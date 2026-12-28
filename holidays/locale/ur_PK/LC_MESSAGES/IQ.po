@@ -1,0 +1,149 @@
+#  holidays
+#  --------
+#  A fast, efficient Python library for generating country, province and state
+#  specific sets of holidays on the fly. It aims to make determining whether a
+#  specific date is a holiday as fast and flexible as possible.
+#
+#  Authors: Vacanza Team and individual contributors (see CONTRIBUTORS file)
+#           dr-prodigy <dr.prodigy.github@gmail.com> (c) 2017-2023
+#           ryanss <ryanssdev@icloud.com> (c) 2014-2017
+#  Website: https://github.com/vacanza/holidays
+#  License: MIT (see LICENSE file)
+#
+# Iraq holidays ur_PK localization.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Holidays 0.111\n"
+"Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
+"POT-Creation-Date: 2026-12-09 15:47+0500\n"
+"PO-Revision-Date: 2026-12-10 22:11+0500\n"
+"Last-Translator: Syed Ahmer Shah <syedahmershahofficial@gmail.com>\n"
+"Language-Team: Holidays Localization Team\n"
+"Language: ur_PK\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Lingva 5.0.7\n"
+"X-Source-Language: ar\n"
+
+#. %s (estimated).
+#, c-format
+msgid "%s (تقديري)"
+msgstr "%s (اندازاً)"
+
+#. New Year's Day.
+msgid "رأس السنة الميلادية"
+msgstr "نئے سال کا دن"
+
+#. Army Day.
+msgid "عيد الجيش"
+msgstr "فوج کا دن"
+
+#. February 8 Revolution.
+msgid "ثورة 8 شباط"
+msgstr "8 فروری کا انقلاب"
+
+#. Commemoration of the Saddam Baath crimes against the Iraqi people.
+msgid "ذكرى جرائم البعث والأنفال والهجوم على حلبجة"
+msgstr "بعث کے جرائم، انفال اور حلبجہ پر حملے کی یاد"
+
+#. Nowruz.
+msgid "عيد نوروز"
+msgstr "نوروز"
+
+#. Labor Day.
+msgid "عيد العمال العالمي"
+msgstr "یوم مزدور"
+
+#. July 14 Revolution.
+msgid "ثورة 14 تموز"
+msgstr "14 جولائی کا انقلاب"
+
+#. July 17 Revolution.
+msgid "ثورة 17 تموز"
+msgstr "17 جولائی کا انقلاب"
+
+#. Islamic New Year.
+msgid "رأس السنة الهجرية"
+msgstr "اسلامی نیا سال"
+
+#. Ashura.
+msgid "عاشوراء"
+msgstr "عاشورہ"
+
+#. Prophet's Birthday.
+msgid "المولد النبوي الشريف"
+msgstr "عید میلاد النبی"
+
+#. Eid al-Fitr.
+msgid "عيد الفطر"
+msgstr "عید الفطر"
+
+#. Day of Arafah.
+msgid "يوم عرفة"
+msgstr "یوم عرفہ"
+
+#. Eid al-Adha.
+msgid "عيد الأضحى"
+msgstr "عید الاضحی"
+
+#. Eid al-Ghadir.
+msgid "عيد الغدير"
+msgstr "عید غدیر"
+
+#. Easter Sunday.
+msgid "أحد الفصح"
+msgstr "ایسٹر اتوار"
+
+#. Easter Monday.
+msgid "إثنين الفصح"
+msgstr "ایسٹر پیر"
+
+#. Christmas Day.
+msgid "عيد الميلاد"
+msgstr "کرسمس کا دن"
+
+#. Pesach.
+msgid "عيد الفصح"
+msgstr "یہودی عید فسح"
+
+#. Yom Kippur.
+msgid "عيد الغفران"
+msgstr "یوم کپور"
+
+#. Sukkot.
+msgid "عيد المظلة"
+msgstr "عید خیام"
+
+#. Great Feast.
+msgid "يوما عيد البنجة"
+msgstr "عید کبیر"
+
+#. Feast of Creation.
+msgid "عيد الخليقة"
+msgstr "عید تخلیق"
+
+#. Little Feast.
+msgid "عيد الصغير"
+msgstr "عید صغیر"
+
+#. Prophet Yahya's Birthday.
+msgid "مولد النبي يحيى عليه السلام"
+msgstr "حضرت یحییٰ کی ولادت"
+
+#. Yazidi New Year.
+msgid "رأس السنة الإيزيدية"
+msgstr "ایزدی نیا سال"
+
+#. Yazidi Summer Festival.
+msgid "مهرجان الصيف اليزيدي"
+msgstr "ایزدی موسم گرما کا تہوار"
+
+#. Feast of the Assembly.
+msgid "عيد الجمعية"
+msgstr "عید اجتماع"
+
+#. Feast of Êzî.
+msgid "عيد إيزي"
+msgstr "عید ایزی"

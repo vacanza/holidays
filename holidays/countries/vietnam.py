@@ -170,7 +170,8 @@ class VietnamStaticHolidays:
         * [2018-2019](https://web.archive.org/web/20250427182343/https://thuvienphapluat.vn/cong-van/EN/Lao-dong-Tien-luong/Official-Dispatch-6519-VPCP-KGVX-2018-national-holidays-for-public-sector-employees/387625/tieng-anh.aspx)
         * [2024](https://web.archive.org/web/20241002165957/https://thuvienphapluat.vn/cong-van/EN/Lao-dong-Tien-luong/Official-Dispatch-2450-VPCP-KGVX-2024-swap-of-working-days-during-the-Reunification-Day/606458/tieng-anh.aspx)
         * [2025](https://web.archive.org/web/20250812111011/https://thuvienphapluat.vn/van-ban/EN/Lao-dong-Tien-luong/Announcement-6150-TB-BLDTBXH-2024-Lunar-New-Year-in-2025-of-officials-public-employees/634997/tieng-anh.aspx)
-        * [2026](https://web.archive.org/web/20260812072838/https://thuvienphapluat.vn/hoi-dap-phap-luat/lich-nghi-le-quoc-khanh-29-hai-quan-nam-2026-nhu-the-nao-138100727.html)
+        * [2026 New Year](https://web.archive.org/web/20260121194259/https://vneconomy.vn/chinh-phu-dong-y-nghi-4-ngay-dip-tet-duong-lich-2026.htm)
+        * [2026 National Day](https://web.archive.org/web/20260812072838/https://thuvienphapluat.vn/hoi-dap-phap-luat/lich-nghi-le-quoc-khanh-29-hai-quan-nam-2026-nhu-the-nao-138100727.html)
     """
 
     # Substituted date format.
@@ -195,5 +196,8 @@ class VietnamStaticHolidays:
         2019: (APR, 29, MAY, 4),
         2024: (APR, 29, MAY, 4),
         2025: (MAY, 2, APR, 26),
-        2026: (AUG, 31, AUG, 22),
+        2026: (
+            (JAN, 2, JAN, 10),
+            (AUG, 31, AUG, 22),
+        ),
     }

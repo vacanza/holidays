@@ -131,6 +131,9 @@ class TestMalaysia(CommonCountryTests, TestCase):
                 "2007-01-02",
             )
 
+        self.assertSubdiv10Holiday("2026-10-25", "2026-10-26")
+        self.assertNoSubdiv10NonObservedHoliday("2026-10-26")
+
         self.assertSubdiv13Holiday("2018-05-17", "2018-05-18")
 
         for subdiv in ("14", "15", "16"):
@@ -484,6 +487,8 @@ class TestMalaysia(CommonCountryTests, TestCase):
             "2023-06-28",
             "2024-06-16",
             "2025-06-06",
+            # Eid al-Adha falls on 2072-01-01.
+            "2071-12-31",
         )
         for subdiv, holidays in self.subdiv_islamic_no_estimated_holidays.items():
             match subdiv:

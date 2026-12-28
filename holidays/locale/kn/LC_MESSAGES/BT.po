@@ -1,0 +1,101 @@
+#  holidays
+#  --------
+#  A fast, efficient Python library for generating country, province and state
+#  specific sets of holidays on the fly. It aims to make determining whether a
+#  specific date is a holiday as fast and flexible as possible.
+#
+#  Authors: Vacanza Team and individual contributors (see CONTRIBUTORS file)
+#           dr-prodigy <dr.prodigy.github@gmail.com> (c) 2017-2023
+#           ryanss <ryanssdev@icloud.com> (c) 2014-2017
+#  Website: https://github.com/vacanza/holidays
+#  License: MIT (see LICENSE file)
+#
+# Bhutan holidays kn localization.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Holidays 0.112\n"
+"Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
+"POT-Creation-Date: 2026-10-30 20:31+0530\n"
+"PO-Revision-Date: 2026-12-17 12:46+0530\n"
+"Last-Translator: Nayan Sharma <nayansharma8123@gmail.com>\n"
+"Language-Team: Holidays Localization Team\n"
+"Language: kn\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Lingva 5.0.7\n"
+"X-Source-Language: dz\n"
+
+#. %s (estimated).
+#, c-format
+msgid "%s (ཚོད་དཔག་གི།)"
+msgstr "%s (ಅಂದಾಜು)"
+
+#. Birth Anniversary of His Majesty the King.
+msgid "མི་དབང་མངའ་བདག་རིན་པོ་ཆེའི་འཁྲུངས་སྐར་དུས་ཆེན་ངལ་གསོལ།"
+msgstr "ಭೂತಾನ್ ಮಹಾರಾಜರ ಜನ್ಮದಿನ"
+
+#. Birth Anniversary of the 3rd Druk Gyalpo.
+msgid "མི་དབང་འབྲུག་རྒྱལ་གསུམ་པའི་འཁྲུངས་སྐར་དུས་ཆེན་ངལ་གསོལ།"
+msgstr "ಮೂರನೇ ಡ್ರುಕ್ ಗ್ಯಾಲ್ಪೊ ಅವರ ಜನ್ಮದಿನ"
+
+#. Coronation of His Majesty the King.
+msgid "མི་དབང་མངའ་བདག་རིན་པོ་ཆེའི་གསེར་ཁྲི་མངའ་གསོལ་གྱི་དུས་ཆེན་ངལ་གསོལ།"
+msgstr "ಭೂತಾನ್ ಮಹಾರಾಜರ ಪಟ್ಟಾಭಿಷೇಕ ದಿನ"
+
+#. Birth Anniversary of the 4th Druk Gyalpo - Constitution Day.
+msgid "མི་དབང་འབྲུག་རྒྱལ་བཞི་པའི་འཁྲུངས་སྐར་དུས་ཆེན་ངལ་གསོལ།"
+msgstr "ನಾಲ್ಕನೇ ಡ್ರುಕ್ ಗ್ಯಾಲ್ಪೊ ಅವರ ಜನ್ಮದಿನ - ಸಂವಿಧಾನ ದಿನ"
+
+#. National Day.
+msgid "རྒྱལ་ཡོངས་དུས་ཆེན་གྱི་ངལ་གསོལ།"
+msgstr "ರಾಷ್ಟ್ರೀಯ ದಿನ"
+
+#. Winter Solstice.
+msgid "དགུན་ཉི་ལྡོག་གི་ངལ་གསོལ།"
+msgstr "ಚಳಿಗಾಲದ ಅಯನಾಂತ"
+
+#. Traditional Day of Offering.
+msgid "སྔར་སྲོལ་འབུལ་བའི་ལོ་གསར་གྱི་ངལ་གསོལ།"
+msgstr "ಸಾಂಪ್ರದಾಯಿಕ ಅರ್ಪಣೆಯ ದಿನ"
+
+#. Losar.
+msgid "གནམ་ལོ་གསར་ཚེས་ཀྱིས་དུས་སྟོན་ངལ་གསོལ།"
+msgstr "ಲೋಸಾರ್"
+
+#. Death Anniversary of Zhabdrung.
+msgid "མཐུ་ཆེན་ཆོས་ཀྱི་རྒྱལ་པོའི་དུས་ཆེན་ངལ་གསོལ།"
+msgstr "ಝಾಬ್ದ್ರುಂಗ್ ಅವರ ಪುಣ್ಯತಿಥಿ"
+
+#. Lord Buddha's Parinirvana.
+msgid "སངས་རྒྱས་བཅོམ་ལྡན་འདས་ཀྱི་དུས་ཆེན་ལྔ་འཛོམས་ངལ་གསོལ།"
+msgstr "ಭಗವಾನ್ ಬುದ್ಧರ ಪರಿನಿರ್ವಾಣ ದಿನ"
+
+#. Birth Anniversary of Guru Rinpoche.
+msgid "ཨོ་རྒྱན་གུ་རུ་རིན་པོ་ཆེའི་འཁྲུངས་སྐར་དུས་ཆེན་ངལ་གསོ།"
+msgstr "ಗುರು ರಿನ್‌ಪೋಚೆ ಜಯಂತಿ"
+
+#. First Sermon of Lord Buddha.
+msgid "སྟོན་པ་མཆོག་ཝ་ར་ན་སིར་བདེན་བཞིའི་ཆོས་འཁོར་བསྐོར་བའི་དུས་ཆེན་ངལ་གསོ།"
+msgstr "ಭಗವಾನ್ ಬುದ್ಧರ ಮೊದಲ ಧರ್ಮೋಪದೇಶದ ದಿನ"
+
+#. Blessed Rainy Day.
+msgid "རྒྱལ་ཡོངས་ཁྲུས་བབས་ངལ་གསོ།"
+msgstr "ಪವಿತ್ರ ಸ್ನಾನದ ದಿನ"
+
+#. Dassain.
+msgid "ལྷོ་མཚམས་ད་སའིན་ངལ་གསོ།"
+msgstr "ದಸರಾ"
+
+#. Descending Day of Lord Buddha.
+msgid "རྒྱལ་བ་ལྷ་ལས་བབས་པའི་དུས་ཆེན་ངལ་གསོ།"
+msgstr "ಭಗವಾನ್ ಬುದ್ಧರು ಸ್ವರ್ಗದಿಂದ ಭೂಮಿಗೆ ಇಳಿದ ದಿನ"
+
+#. Thimphu Drubchoe.
+msgid "ཐིམ་རྫོང་ལྷ་མོའི་དངོས་འཆམ་མཇལ་རྒྱུའི་ངལ་གསོ།"
+msgstr "ಥಿಂಪು ಡ್ರುಬ್ಚೋ"
+
+#. Thimphu Tshechu.
+msgid "ཐིམ་ཕུ་ཚེས་བཅུའི་ངལ་གསོ།"
+msgstr "ಥಿಂಪು ತ್ಶೆಚು"

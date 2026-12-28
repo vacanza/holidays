@@ -6,8 +6,11 @@
 
 <!--
   Describe the big picture of your changes.
-  Don't forget to link your PR to an existing issue if any.
+  Link your PR to an issue assigned to you (e.g. `Closes #ISSUE_NUMBER`),
+  otherwise it will be closed automatically.
 -->
+
+Closes #ISSUE_NUMBER
 
 Your PR description goes here.
 

@@ -154,6 +154,7 @@ class ZambiaStaticHolidays:
        * [The Public Holidays (Declaration) (No. 2) Notice, 2021](https://web.archive.org/web/20260618090354/https://media.zambialii.org/media/legislation/20849/source_file/208ddaf910039a7b/zm-act-si-2021-71-publication-document.pdf)
        * [The Public Holidays (Declaration) (No. 4) Notice, 2021](https://web.archive.org/web/20260618085534/https://media.zambialii.org/media/legislation/20635/source_file/a028171d09918fdf/zm-act-si-2021-73-publication-document.pdf)
        * [The Public Holidays (Declaration) Notice, 2022](https://web.archive.org/web/20260618090121/https://media.zambialii.org/media/legislation/20676/source_file/01907c24e7d34f3e/zm-act-si-2022-20-publication-document.pdf)
+       * [Declaration of 1st September, 2026 as a Public Holiday](https://web.archive.org/web/20261223102757/https://www.cabinet.gov.zm/?p=11600)
     """
 
     # Bridge Public Holiday.
@@ -192,4 +193,5 @@ class ZambiaStaticHolidays:
         ),
         # State Funeral of Rupiah Banda.
         2022: (MAR, 18, tr("State Funeral of Rupiah Banda")),
+        2026: (SEP, 1, name_inauguration_ceremony),
     }

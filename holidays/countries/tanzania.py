@@ -111,7 +111,7 @@ class Tanzania(
     observed_label = tr("Badala ya %s")
     # %s (observed, estimated).
     observed_estimated_label = tr("Badala ya %s (makisio)")
-    supported_languages = ("en_US", "sw")
+    supported_languages = ("en_US", "kn", "sw")
     # Public Holidays Ordinance (Amendment) Act, 1964.
     start_year = 1965
 

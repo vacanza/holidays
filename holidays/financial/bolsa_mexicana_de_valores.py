@@ -11,14 +11,12 @@
 #  License: MIT (see LICENSE file)
 
 from holidays.calendars.gregorian import SEP
-from holidays.groups import ChristianHolidays, InternationalHolidays, StaticHolidays
+from holidays.countries.mexico import Mexico
+from holidays.groups import StaticHolidays
 from holidays.helpers import tr
-from holidays.observed_holiday_base import ObservedHolidayBase, SAT_SUN_TO_NONE
 
 
-class BolsaMexicanaDeValores(
-    ObservedHolidayBase, ChristianHolidays, InternationalHolidays, StaticHolidays
-):
+class BolsaMexicanaDeValores(Mexico, StaticHolidays):
     """Bolsa Mexicana de Valores (BMV) holidays.
 
     References:
@@ -53,37 +51,23 @@ class BolsaMexicanaDeValores(
         * [2026](https://web.archive.org/web/20260217214228/https://www.bmv.com.mx/es/grupo-bmv/calendario-de-dias-festivos)
     """
 
+    country = None  # type: ignore[assignment]
     market = "XMEX"
-    default_language = "es"
-    supported_languages = ("en_US", "es", "uk")
+    parent_entity = Mexico
     start_year = 2001
 
     def __init__(self, *args, **kwargs):
-        ChristianHolidays.__init__(self)
-        InternationalHolidays.__init__(self)
         StaticHolidays.__init__(self, BolsaMexicanaDeValoresStaticHolidays)
-        kwargs.setdefault("observed_rule", SAT_SUN_TO_NONE)
         super().__init__(*args, **kwargs)
 
+    def _add_holiday(self, name, *args):
+        if self._is_weekend(*args):
+            return None
+
+        return super()._add_holiday(name, *args)
+
     def _populate_public_holidays(self):
-        # New Year's Day.
-        self._move_holiday(self._add_new_years_day(tr("Año Nuevo")))
-
-        # Constitution Day.
-        name = tr("Día de la Constitución")
-        if self._year >= 2006:
-            self._add_holiday_1st_mon_of_feb(name)
-        else:
-            self._move_holiday(self._add_holiday_feb_5(name))
-
-        # Benito Juárez's birthday.
-        name = tr("Natalicio de Benito Juárez")
-        # no 2006 due to celebration of the 200th anniversary
-        # of Benito Juárez in 2006
-        if self._year >= 2007:
-            self._add_holiday_3rd_mon_of_mar(name)
-        else:
-            self._move_holiday(self._add_holiday_mar_21(name))
+        super()._populate_public_holidays()
 
         # Maundy Thursday.
         self._add_holy_thursday(tr("Jueves Santo"))
@@ -91,36 +75,12 @@ class BolsaMexicanaDeValores(
         # Good Friday.
         self._add_good_friday(tr("Viernes Santo"))
 
-        # Labor Day.
-        self._move_holiday(self._add_labor_day(tr("Día del Trabajo")))
-
-        # Independence Day.
-        self._move_holiday(self._add_holiday_sep_16(tr("Día de la Independencia")))
-
-        if (self._year - 1970) % 6 == 0:
-            # Change of Federal Government.
-            name = tr("Transmisión del Poder Ejecutivo Federal")
-            if self._year >= 2024:
-                self._move_holiday(self._add_holiday_oct_1(name))
-            else:
-                self._move_holiday(self._add_holiday_dec_1(name))
-
         if self._year >= 2006:
             # Day of the Dead.
-            self._move_holiday(self._add_holiday_nov_2(tr("Día de Muertos")))
-
-        # Revolution Day.
-        name = tr("Día de la Revolución")
-        if self._year >= 2006:
-            self._add_holiday_3rd_mon_of_nov(name)
-        else:
-            self._move_holiday(self._add_holiday_nov_20(name))
+            self._add_holiday_nov_2(tr("Día de Muertos"))
 
         # Bank Employee Day.
-        self._move_holiday(self._add_holiday_dec_12(tr("Día del Empleado Bancario")))
-
-        # Christmas Day.
-        self._move_holiday(self._add_christmas_day(tr("Navidad")))
+        self._add_holiday_dec_12(tr("Día del Empleado Bancario"))
 
 
 class XMEX(BolsaMexicanaDeValores):

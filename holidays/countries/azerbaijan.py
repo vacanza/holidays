@@ -32,6 +32,7 @@ class Azerbaijan(ObservedHolidayBase, InternationalHolidays, IslamicHolidays, St
         * <https://az.wikipedia.org/wiki/Azərbaycanın_dövlət_bayramları_və_xüsusi_günləri>
         * <https://web.archive.org/web/20221007162312/https://sosial.gov.az/en/prod-calendar>
         * <https://web.archive.org/web/20251211151027/https://sosial.gov.az/az/faydali/istehsalat-teqvimi>
+        * [Cabinet of Ministers Decision No. 418 of 16.12.2026](https://web.archive.org/web/20261227061550/https://nk.gov.az/uploads/doc/docs/6b226f97ae739.pdf)
     """
 
     country = "AZ"
@@ -203,7 +204,7 @@ class AZE(Azerbaijan):
 
 
 class AzerbaijanIslamicHolidays(_CustomIslamicHolidays):
-    EID_AL_ADHA_DATES_CONFIRMED_YEARS = (2002, 2026)
+    EID_AL_ADHA_DATES_CONFIRMED_YEARS = (2002, 2027)
     EID_AL_ADHA_DATES = {
         2002: (FEB, 21),
         2005: (JAN, 22),
@@ -214,7 +215,7 @@ class AzerbaijanIslamicHolidays(_CustomIslamicHolidays):
         2019: (AUG, 12),
     }
 
-    EID_AL_FITR_DATES_CONFIRMED_YEARS = (2002, 2026)
+    EID_AL_FITR_DATES_CONFIRMED_YEARS = (2002, 2027)
     EID_AL_FITR_DATES = {
         2002: (DEC, 4),
         2007: (OCT, 12),
