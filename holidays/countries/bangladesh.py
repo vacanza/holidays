@@ -40,7 +40,7 @@ class Bangladesh(
         * <https://web.archive.org/web/20251118113843/https://publicholidays.com.bd/>
         * [2008 Buddha Purnima](https://web.archive.org/web/20190619201829/https://www.bb.org.bd/mediaroom/circulars/dos/may142008dosl04.pdf)
         * [2009](https://web.archive.org/web/20190619194353/https://www.bb.org.bd/mediaroom/circulars/fid/jan152009fidl03.pdf)
-        * [2010 Janmashtami](https://web.archive.org/web/20190619224811/https://www.bb.org.bd/mediaroom/circulars/dos/aug262010dosl09.pdf)
+        * [2010 Janmashtami](https://www.hinduismtoday.com/hpi/2010/09/02/hindus-in-bangladesh-celebrate-janmashtami/)
         * [2013](https://web.archive.org/web/20190619230730/https://www.bb.org.bd/mediaroom/circulars/dos/nov222012dosl19.pdf)
         * [2014](https://web.archive.org/web/20190619183017/https://www.bb.org.bd/mediaroom/circulars/dos/nov132013dosl21e.pdf)
         * [2015](https://web.archive.org/web/20150513124259/https://www.bb.org.bd/mediaroom/circulars/dos/nov192014dosl28e.pdf)
