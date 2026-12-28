@@ -439,7 +439,8 @@ class India(
             self._add_lohri(tr("Lohri"))
 
         # Makar Sankranti.
-        self._add_makar_sankranti(tr("Makar Sankranti"))
+        if not (self._year == 2027 and self._normalized_subdiv == "TS"):
+            self._add_makar_sankranti(tr("Makar Sankranti"))
 
         if self._year >= 2021 and self._year != 2023:
             # Magh Bihu.
@@ -486,7 +487,8 @@ class India(
         self._add_gudi_padwa(tr("Gudi Padwa"))
 
         # Ugadi.
-        self._add_gudi_padwa(tr("Ugadi"))
+        if not (self._year == 2027 and self._normalized_subdiv == "TS"):
+            self._add_gudi_padwa(tr("Ugadi"))
 
         if self._ram_navami and self._is_sunday(self._ram_navami):
             # Ram Navami.
@@ -2045,141 +2047,28 @@ class India(
         pass
 
     def _populate_subdiv_ts_government_holidays(self):
-        self._populate_public_holidays()
+        if self._year != 2027:
+            self._populate_public_holidays()
 
-        if self._year == 2027:
-            # Move Mahavir Jayanti and Buddha Purnima to optional holidays.
-            self.pop_named("Mahavir Jayanti", lookup="iexact")
-            self.pop_named("Buddha Purnima", lookup="iexact")
+            # Babu Jagjivan Ram's Birthday.
+            self._add_holiday_apr_5(tr("Babu Jagjivan Ram's Jayanti"))
 
-            # Correct existing general holiday dates.
-            self.pop_named("Holi", lookup="iexact")
-            self._add_holiday(tr("Holi"), (MAR, 22))
-            self.pop_named("Janmashtami (Vaishnava)", lookup="iexact")
-            self._add_holiday(tr("Janmashtami (Vaishnava)"), (AUG, 26))
-            self.pop_named("Muharram", lookup="iexact")
-            self._add_holiday(tr("Muharram"), (JUN, 15))
+            # Boxing Day.
+            self._add_christmas_day_two(tr("Boxing Day"))
 
-            # Move Makar Sankranti and Ugadi to general holidays.
-            self._add_holiday(tr("Makar Sankranti"), (JAN, 15))
-            self._add_holiday(tr("Ugadi"), (APR, 7))
-
-        # Babu Jagjivan Ram's Birthday.
-        self._add_holiday_apr_5(tr("Babu Jagjivan Ram's Jayanti"))
-
-        # Boxing Day.
-        self._add_christmas_day_two(tr("Boxing Day"))
-
-        # 2027 general holidays.
-        if self._year == 2027:
-            # Bhogi.
-            self._add_holiday(tr("Bhogi"), (JAN, 14))
-            # Following Day of Ramzan.
-            self._add_holiday(tr("Following Day of Ramzan"), (MAR, 11))
-            # Following Day of Vijaya Dasami.
-            self._add_holiday(tr("Following Day of Vijaya Dasami"), (OCT, 10))
-
-        # Hindu holidays.
-
-        # Bonalu.
-        self._add_bonalu(tr("Bonalu"))
-
-        # Ganesh Chaturthi.
-        self._add_ganesh_chaturthi(tr("Ganesh Chaturthi"))
-
-        # Bathukamma.
-        if self._year == 2027:
-            self._add_holiday(tr("Bathukamma"), (OCT, 7))
-        else:
+            # Hindu holidays.
+            self._add_bonalu(tr("Bonalu"))
+            self._add_ganesh_chaturthi(tr("Ganesh Chaturthi"))
             self._add_bathukamma(tr("Bathukamma"))
 
-        # Telangana 2027 official general holiday names.
-        if self._year == 2027:
-            # Source: Telangana G.O.Rt.No.1743, General Administration (Spl.E)
-            # Department, dated 28-11-2026.
-            # Archived copy: https://archive.org/details/2709imguf-telanaganholidaylist-27
-            official_names = (
-                ("Makar Sankranti", "Sankranti", (JAN, 15)),
-                ("Id-ul-Fitr", "Eidul Fitr (Ramzan)", (MAR, 10)),
-                ("Babu Jagjivan Ram's Jayanti", "Babu Jagjivan Ram's Birthday", (APR, 5)),
-                ("Dr. B. R. Ambedkar's Jayanti", "Dr.B.R. Ambedkar's Birthday", (APR, 14)),
-                ("Ram Navami", "Sri Rama Navami", (APR, 15)),
-                ("Id-ul-Zuha (Bakrid)", "Eidul Azha (Bakrid)", (MAY, 17)),
-                ("Muharram", "Shahadat Imam Hussain (R.A) 10th Moharam", (JUN, 15)),
-                ("Milad-un-Nabi", "Eid Miladun Nabi", (AUG, 15)),
-                ("Janmashtami (Vaishnava)", "Sri Krishna Astami", (AUG, 26)),
-                ("Ganesh Chaturthi", "Vinayaka Chavithi", (SEP, 4)),
-                ("Mahatma Gandhi's Jayanti", "Mahatma Gandhi Jayanthi", (OCT, 2)),
-                ("Bathukamma", "Saddula Bathukamma (Durgashtami)", (OCT, 7)),
-                ("Dussehra", "Vijaya Dasami/Dushera", (OCT, 9)),
-                ("Diwali (Deepavali)", "Deepavali", (OCT, 29)),
-                ("Guru Nanak's Jayanti", "Kartika Purnima/Guru Nanak's Jayanthi", (NOV, 14)),
-                ("Boxing Day", "Following Day of Christmas (Boxing Day)", (DEC, 26)),
-            )
-            for old_name, new_name, (month, day) in official_names:
-                holiday_date = f"2027-{month:02d}-{day:02d}"
-                existing = self.get(holiday_date)
-
-                if existing:
-                    remaining = [
-                        name
-                        for name in existing.split("; ")
-                        if name.lower() != old_name.lower()
-                    ]
-                    if remaining:
-                        self[holiday_date] = "; ".join(remaining)
-                    else:
-                        self.pop(holiday_date, None)
-
-                self._add_holiday(tr(new_name), (month, day))
-            self.pop_named("Milad-un-Nabi", lookup="iexact")
-
     def _populate_subdiv_ts_optional_holidays(self):
-        if self._year == 2027:
-            # Move Makar Sankranti and Ugadi out of optional holidays.
-            self.pop_named("Makar Sankranti", lookup="iexact")
-            self.pop_named("Ugadi", lookup="iexact")
-
-            # Move Mahavir Jayanti and Buddha Purnima into optional holidays.
-            self._add_mahavir_jayanti(tr("Mahavir Jayanti"))
-            self._add_buddha_purnima(tr("Buddha Purnima"))
         # Hindu holidays.
-
-        # Kanuma.
         self._add_vassi_uttarayan(tr("Kanuma"))
-
-        # Varalakshmi Vratam.
         self._add_varalakshmi_vratam(tr("Varalakshmi Vratam"))
 
         # Islamic holidays.
-
-        # Isra' and Mi'raj.
         self._add_isra_and_miraj_day(tr("Shab-I-Miraj"))
-
-        # Eid al-Ghadir.
         self._add_eid_al_ghadir_day(tr("Eid-e-Ghadeer"))
-
-        # 2027 optional holidays.
-        if self._year == 2027:
-            # Shab-e-Barat.
-            self._add_holiday(tr("Shab-e-Barat"), (JAN, 24))
-            # Shahadat Hzt Ali.
-            self._add_holiday(tr("Shahadat Hzt Ali"), (FEB, 28))
-            # Shab-e-Qader.
-            self._add_holiday(tr("Shab-e-Qader"), (MAR, 7))
-            # 9th Moharram.
-            self._add_holiday(tr("9th Moharram"), (JUN, 14))
-            # Arbaeen.
-            self._add_holiday(tr("Arbaeen"), (JUL, 25))
-            # Yaz Dahum Shareef.
-            self._add_holiday(tr("Yaz Dahum Shareef"), (SEP, 13))
-            # Basava Jayanthi.
-            self._add_holiday(tr("Basava Jayanthi"), (MAY, 9))
-            # Birthday of Hzt. Syed Mohammed Juvanpuri Mahdi Ma'ud (A.S.).
-            self._add_holiday(
-                tr("Birthday of Hzt. Syed Mohammed Juvanpuri Mahdi Ma'ud (A.S.)"),
-                (OCT, 15),
-            )
 
     # Tripura.
     def _populate_subdiv_tr_public_holidays(self):
@@ -2502,6 +2391,53 @@ class IndiaStaticHolidays:
     special_mh_public_holidays = {
         # Ram Mandir Pran Pratishtha.
         2024: (JAN, 22, tr("Ram Mandir Pran Pratishtha")),
+    }
+
+    special_ts_government_holidays = {
+        2027: (
+            (JAN, 14, tr("Bhogi")),
+            (JAN, 15, tr("Sankranti")),
+            (JAN, 26, tr("Republic Day")),
+            (MAR, 6, tr("Maha Shivaratri")),
+            (MAR, 10, tr("Eidul Fitr (Ramzan)")),
+            (MAR, 11, tr("Following Day of Ramzan")),
+            (MAR, 22, tr("Holi")),
+            (MAR, 26, tr("Good Friday")),
+            (APR, 5, tr("Babu Jagjivan Ram's Birthday")),
+            (APR, 7, tr("Ugadi")),
+            (APR, 14, tr("Dr.B.R. Ambedkar's Birthday")),
+            (APR, 15, tr("Sri Rama Navami")),
+            (MAY, 17, tr("Eidul Azha (Bakrid)")),
+            (JUN, 15, tr("Shahadat Imam Hussain (R.A) 10th Moharam")),
+            (AUG, 2, tr("Bonalu")),
+            (AUG, 15, tr("Eid Miladun Nabi")),
+            (AUG, 15, tr("Independence Day")),
+            (AUG, 26, tr("Sri Krishna Astami")),
+            (SEP, 4, tr("Vinayaka Chavithi")),
+            (OCT, 2, tr("Mahatma Gandhi Jayanthi")),
+            (OCT, 7, tr("Saddula Bathukamma (Durgashtami)")),
+            (OCT, 9, tr("Vijaya Dasami/Dushera")),
+            (OCT, 10, tr("Following Day of Vijaya Dasami")),
+            (OCT, 29, tr("Deepavali")),
+            (NOV, 14, tr("Kartika Purnima/Guru Nanak's Jayanthi")),
+            (DEC, 25, tr("Christmas")),
+            (DEC, 26, tr("Following Day of Christmas (Boxing Day)")),
+        )
+    }
+
+    special_ts_optional_holidays = {
+        2027: (
+            (JAN, 24, tr("Shab-e-Barat")),
+            (FEB, 28, tr("Shahadat Hzt Ali")),
+            (MAR, 7, tr("Shab-e-Qader")),
+            (APR, 19, tr("Mahavir Jayanti")),
+            (MAY, 9, tr("Basava Jayanthi")),
+            (MAY, 20, tr("Buddha Purnima")),
+            (JUN, 14, tr("9th Moharram")),
+            (JUL, 25, tr("Arbaeen")),
+            (SEP, 13, tr("Yaz Dahum Shareef")),
+            (OCT, 15, tr("Birthday of Hzt. Syed Mohammed Juvanpuri Mahdi Ma'ud (A.S.)")),
+        )
     }
 
     special_od_government_holidays = {2026: (MAR, 27, name_ram_navami)}
