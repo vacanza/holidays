@@ -2094,6 +2094,9 @@ class India(
 
         # Telangana 2027 official general holiday names.
         if self._year == 2027:
+            # Source: Telangana G.O.Rt.No.1743, General Administration (Spl.E)
+            # Department, dated 28-11-2026.
+            # Archived copy: https://archive.org/details/2709imguf-telanaganholidaylist-27
             official_names = (
                 ("Makar Sankranti", "Sankranti", (JAN, 15)),
                 ("Id-ul-Fitr", "Eidul Fitr (Ramzan)", (MAR, 10)),
