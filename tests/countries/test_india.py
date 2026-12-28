@@ -2374,6 +2374,12 @@ class TestIndia(CommonCountryTests, TestCase):
 
         self.assertNoHolidayName("Makar Sankranti", optional)
         self.assertNoHolidayName("Ugadi", optional)
+        self.assertHolidayName("Basava Jayanthi", optional, ("2027-05-09",))
+        self.assertHolidayName(
+            "Birthday of Hzt. Syed Mohammed Juvanpuri Mahdi Ma'ud (A.S.)",
+            optional,
+            ("2027-10-15",),
+        )
 
     def test_late_nar_bahadur_bhandari_jayanti(self):
         name = "Late Nar Bahadur Bhandari's Jayanti"

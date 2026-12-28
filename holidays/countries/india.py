@@ -2131,6 +2131,13 @@ class India(
             self._add_holiday(tr("Arbaeen"), (JUL, 25))
             # Yaz Dahum Shareef.
             self._add_holiday(tr("Yaz Dahum Shareef"), (SEP, 13))
+            # Basava Jayanthi.
+            self._add_holiday(tr("Basava Jayanthi"), (MAY, 9))
+            # Birthday of Hzt. Syed Mohammed Juvanpuri Mahdi Ma'ud (A.S.).
+            self._add_holiday(
+                tr("Birthday of Hzt. Syed Mohammed Juvanpuri Mahdi Ma'ud (A.S.)"),
+                (OCT, 15),
+            )
 
     # Tripura.
     def _populate_subdiv_tr_public_holidays(self):
