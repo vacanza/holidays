@@ -184,6 +184,7 @@ class GuyanaHinduHolidays(_CustomHinduHolidays):
         2023: (NOV, 12),
         2024: (OCT, 31),
         2025: (OCT, 20),
+        2027: (OCT, 28),
     }
 
     # https://web.archive.org/web/20250324205940/https://www.timeanddate.com/holidays/guyana/phagwah
