@@ -131,6 +131,9 @@ class TestMalaysia(CommonCountryTests, TestCase):
                 "2007-01-02",
             )
 
+        self.assertSubdiv10Holiday("2026-10-25", "2026-10-26")
+        self.assertNoSubdiv10NonObservedHoliday("2026-10-26")
+
         self.assertSubdiv13Holiday("2018-05-17", "2018-05-18")
 
         for subdiv in ("14", "15", "16"):
