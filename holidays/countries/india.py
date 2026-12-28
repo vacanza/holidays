@@ -2082,6 +2082,12 @@ class India(
 
     # Tripura.
     def _populate_subdiv_tr_public_holidays(self):
+        # Kazi Nazrul Jayanti.
+        if self._year in {2017, 2021, 2022, 2023, 2025, 2026}:
+            self._add_holiday(tr("Kazi Nazrul Jayanti"), MAY, 26)
+        elif self._year == 2020:
+            self._add_holiday(tr("Kazi Nazrul Jayanti"), MAY, 25)
+
         # Netaji Subhas Chandra Bose's Birthday.
         self._add_holiday_jan_23(tr("Netaji Subhas Chandra Bose's Jayanti"))
 
