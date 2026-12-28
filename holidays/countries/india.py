@@ -2085,7 +2085,7 @@ class India(
         # Kazi Nazrul Jayanti.
         name = tr("Kazi Nazrul Jayanti")
         if self._year in {2017, 2021, 2022, 2023, 2025, 2026}:
-            self._add_holiday(name), MAY, 26)
+            self._add_holiday(name, MAY, 26)
         elif self._year == 2020:
             self._add_holiday(name), MAY, 25)
 
