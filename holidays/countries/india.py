@@ -70,7 +70,8 @@ class India(
         * Andaman and Nicobar Islands:
             * <https://web.archive.org/web/20251214133200/https://andamannicobar.gov.in/admin-pannel/othersdoc/1-29-Holiday%20List%202026%20Gazette.pdf>
         * Andhra Pradesh:
-            * <https://web.archive.org/web/20260608074309/https://www.veerayeehr.com/wp-content/uploads/2025/12/Andhra-Pradesh-Holiday-List-2026.pdf>
+            * [2026](https://web.archive.org/web/20260608074309/https://www.veerayeehr.com/wp-content/uploads/2025/12/Andhra-Pradesh-Holiday-List-2026.pdf)
+            * [2027](https://web.archive.org/web/20261227123151/https://apgenco.gov.in/asset/docs/file1/fileupload_261204_ea9bf866d98db73eb0909fa9c1cc1b11.pdf)
         * Arunachal Pradesh:
             * <https://web.archive.org/web/20260822103542/https://only30sec.com/wp-content/uploads/2026/01/Arunachal-Pradesh-state-Govt.-2026-holidays-list-pdf-Bank-General-Public-Restricted-holidays.pdf>
         * Assam:
@@ -362,7 +363,11 @@ class India(
             # Maha Shivaratri.
             self._add_maha_shivaratri(tr("Maha Shivaratri"))
 
-        if self._year not in self.holi_optional_years and self._normalized_subdiv != "MH":
+        if (
+            self._year not in self.holi_optional_years
+            and self._normalized_subdiv != "MH"
+            and not (self._year == 2027 and self._normalized_subdiv == "AP")
+        ):
             # Holi.
             self._add_holi(tr("Holi"))
 
@@ -378,7 +383,9 @@ class India(
         # Buddha Purnima.
         self._add_buddha_purnima(tr("Buddha Purnima"))
 
-        if self._year not in self.janmashtami_optional_years:
+        if self._year not in self.janmashtami_optional_years and not (
+            self._year == 2027 and self._normalized_subdiv == "AP"
+        ):
             # Janmashtami (Vaishnava).
             self._add_janmashtami(tr("Janmashtami (Vaishnava)"))
 
@@ -2345,6 +2352,12 @@ class IndiaStaticHolidays:
     # Shri Panchami.
     name_shri_panchami = tr("Shri Panchami")
 
+    # Holi.
+    name_holi = tr("Holi")
+
+    # Janmashtami (Vaishnava).
+    name_janmashtami_vaishnava = tr("Janmashtami (Vaishnava)")
+
     # Ram Navami.
     name_ram_navami = tr("Ram Navami")
 
@@ -2383,6 +2396,20 @@ class IndiaStaticHolidays:
             (SEP, 6, name_janmashtami_smarta),
         ),
         2025: (AUG, 15, name_janmashtami_smarta),
+    }
+
+    special_ap_government_holidays = {
+        2027: (
+            (MAR, 22, name_holi),
+            (AUG, 24, name_janmashtami_vaishnava),
+        ),
+    }
+
+    special_ap_public_holidays = {
+        2027: (
+            (MAR, 22, name_holi),
+            (AUG, 24, name_janmashtami_vaishnava),
+        ),
     }
 
     special_as_public_holidays = {
