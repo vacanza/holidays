@@ -39,31 +39,32 @@ class Guyana(
     """Guyana holidays.
 
     References:
-        * [Public Holidays Amendment Act 1967](https://web.archive.org/web/20241125073357/https://parliament.gov.gy/documents/bills/11264-bill_6_of_1967_public_holidays.pdf)
-        * [Public Holidays Amendment Act 1969](https://web.archive.org/web/20250424211718/https://parliament.gov.gy/documents/bills/11891-bill_26_of_1969_1.pdf)
-        * [Public Holidays Act Consolidated as of 2012](https://web.archive.org/web/20250608202320/https://mola.gov.gy/laws/Volume%206%20Cap.%2018.01%20-%2023.011696968337.pdf)
-        * [2021-2025](https://web.archive.org/web/20250614200338/https://moha.gov.gy/public-holidays/)
-        * [2026 Eid al-Adha](https://web.archive.org/web/20261221141209/https://officialegazette.gov.gy/api/pdf/55f4ee2b-0150-486c-b4ee-2b0150a86c57.pdf#page=166)
-        * [2026 Prophet's Birthday](https://web.archive.org/web/20261221141223/https://moha.gov.gy/wp-content/uploads/2026/08/Youmun-nabi-2026.pdf)
+- [Public Holidays Amendment Act 1967](https://web.archive.org/web/20241125073357/https://parliament.gov.gy/documents/bills/11264-bill_6_of_1967_public_holidays.pdf)
+- [Public Holidays Amendment Act 1969](https://web.archive.org/web/20250424211718/https://parliament.gov.gy/documents/bills/11891-bill_26_of_1969_1.pdf)
+- [Public Holidays Act Consolidated as of 2012](https://web.archive.org/web/20250608202320/https://mola.gov.gy/laws/Volume%206%20Cap.%2018.01%20-%2023.011696968337.pdf)
+- [2021-2025](https://web.archive.org/web/20250614200338/https://moha.gov.gy/public-holidays/)
+- [2026 Eid al-Adha](https://web.archive.org/web/20261221141209/https://officialegazette.gov.gy/api/pdf/55f4ee2b-0150-486c-b4ee-2b0150a86c57.pdf#page=166)
+- [2026 Prophet's Birthday](https://web.archive.org/web/20261221141223/https://moha.gov.gy/wp-content/uploads/2026/08/Youmun-nabi-2026.pdf)
+- [2027 Public Holidays](https://web.archive.org/web/20261228165401/https://moha.gov.gy/wp-content/uploads/2026/11/892211758_1843345086999032_370430594195267550_n.jpg)
 
     The holidays below are not part of the latest Public Holidays Act but have been notified
     every year as a holiday by Gazette notifications for many years. The earliest and latest
     available notifications for each are linked below.
 
-    * Independence Day:
-        * [Extraordinary Gazette 14 May 2016](https://web.archive.org/web/20250210091920/https://officialgazette.gov.gy/images/gazettes-files/Extraordinary-gazette_14may161.pdf)
-        * [Extraordinary Gazette 10 May 2025](https://web.archive.org/web/20250611200312/https://officialgazette.gov.gy/images/gazette2025/may/Extra_10MAY2025NotiPHA.pdf)
-    * CARICOM Day:
-        * [Extraordinary Gazette 29 June 2016](https://web.archive.org/web/20250209205727/https://officialgazette.gov.gy/images/gazettes-files/Extraordinary-gazette_29jun16.pdf)
-        * [Extraordinary Gazette 22 June 2024](https://web.archive.org/web/20250209154128/https://officialgazette.gov.gy/images/gazette2024/jun/Extra_22JUNE2024NotiPHA.pdf)
-    * Arrival Day:
-        * [Extraordinary Gazette 16 April 2019](https://web.archive.org/web/20221118182239/https://officialgazette.gov.gy/images/gazette2019/apr/Extra_20APRIL2019NotPubHol.pdf)
-        * [Extraordinary Gazette 26 April 2025](https://web.archive.org/web/20250611200310/https://officialgazette.gov.gy/images/gazette2025/apr/Extra_26APRIL2025PHA.pdf)
-    * Commonwealth Day / Emancipation Day:
-        * No amendment act removing Commonwealth Day and adding Emancipation Day it has been that
+- Independence Day:
+  - [Extraordinary Gazette 14 May 2016](https://web.archive.org/web/20250210091920/https://officialgazette.gov.gy/images/gazettes-files/Extraordinary-gazette_14may161.pdf)
+  - [Extraordinary Gazette 10 May 2025](https://web.archive.org/web/20250611200312/https://officialgazette.gov.gy/images/gazette2025/may/Extra_10MAY2025NotiPHA.pdf)
+- CARICOM Day:
+  - [Extraordinary Gazette 29 June 2016](https://web.archive.org/web/20250209205727/https://officialgazette.gov.gy/images/gazettes-files/Extraordinary-gazette_29jun16.pdf)
+  - [Extraordinary Gazette 22 June 2024](https://web.archive.org/web/20250209154128/https://officialgazette.gov.gy/images/gazette2024/jun/Extra_22JUNE2024NotiPHA.pdf)
+- Arrival Day:
+  - [Extraordinary Gazette 16 April 2019](https://web.archive.org/web/20221118182239/https://officialgazette.gov.gy/images/gazette2019/apr/Extra_20APRIL2019NotPubHol.pdf)
+  - [Extraordinary Gazette 26 April 2025](https://web.archive.org/web/20250611200310/https://officialgazette.gov.gy/images/gazette2025/apr/Extra_26APRIL2025PHA.pdf)
+- Commonwealth Day / Emancipation Day:
+  - No amendment act removing Commonwealth Day and adding Emancipation Day it has been that
           way in annual Gazette notifications for years.
-        * [Extraordinary Gazette 21 July 2016](https://web.archive.org/web/20250211095036/https://officialgazette.gov.gy/images/gazettes-files/Extraordinary-gazette_21jul16.pdf)
-        * [Extraordinary Gazette 16 July 2022](https://web.archive.org/web/20231214011437/https://officialgazette.gov.gy/images/gazette2022/jul/Extra_16JULY2022NotificPHA.pdf)
+- [Extraordinary Gazette 21 July 2016](https://web.archive.org/web/20250211095036/https://officialgazette.gov.gy/images/gazettes-files/Extraordinary-gazette_21jul16.pdf)
+- [Extraordinary Gazette 16 July 2022](https://web.archive.org/web/20231214011437/https://officialgazette.gov.gy/images/gazette2022/jul/Extra_16JULY2022NotificPHA.pdf)
     """
 
     country = "GY"
@@ -184,6 +185,8 @@ class GuyanaHinduHolidays(_CustomHinduHolidays):
         2023: (NOV, 12),
         2024: (OCT, 31),
         2025: (OCT, 20),
+        2026: (NOV, 8),
+        2027: (OCT, 28),
     }
 
     # https://web.archive.org/web/20250324205940/https://www.timeanddate.com/holidays/guyana/phagwah
@@ -210,6 +213,7 @@ class GuyanaHinduHolidays(_CustomHinduHolidays):
         2024: (MAR, 25),
         2025: (MAR, 14),
         2026: (MAR, 3),
+        2027: (MAR, 22),
     }
 
 
@@ -250,7 +254,7 @@ class GuyanaStaticHolidays(StaticHolidays):
     """Guyana special holidays.
 
     References:
-        * [Public Holiday](https://web.archive.org/web/20250207012131/https://officialgazette.gov.gy/images/gazette2020/feb/Extra_27FEBRUARY2020NotPholA.pdf)
+- [Public Holiday](https://web.archive.org/web/20250207012131/https://officialgazette.gov.gy/images/gazette2020/feb/Extra_27FEBRUARY2020NotPholA.pdf)
     """
 
     special_public_holidays = {
