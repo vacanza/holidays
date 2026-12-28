@@ -2046,6 +2046,23 @@ class India(
     def _populate_subdiv_ts_government_holidays(self):
         self._populate_public_holidays()
 
+        if self._year == 2027:
+            # Move Mahavir Jayanti and Buddha Purnima to optional holidays.
+            self.pop_named("Mahavir Jayanti", lookup="iexact")
+            self.pop_named("Buddha Purnima", lookup="iexact")
+
+            # Correct existing general holiday dates.
+            self.pop_named("Holi", lookup="iexact")
+            self._add_holiday(tr("Holi"), (MAR, 22))
+            self.pop_named("Janmashtami (Vaishnava)", lookup="iexact")
+            self._add_holiday(tr("Janmashtami (Vaishnava)"), (AUG, 26))
+            self.pop_named("Muharram", lookup="iexact")
+            self._add_holiday(tr("Muharram"), (JUN, 15))
+
+            # Move Makar Sankranti and Ugadi to general holidays.
+            self._add_holiday(tr("Makar Sankranti"), (JAN, 15))
+            self._add_holiday(tr("Ugadi"), (APR, 7))
+
         # Babu Jagjivan Ram's Birthday.
         self._add_holiday_apr_5(tr("Babu Jagjivan Ram's Jayanti"))
 
@@ -2070,9 +2087,20 @@ class India(
         self._add_ganesh_chaturthi(tr("Ganesh Chaturthi"))
 
         # Bathukamma.
-        self._add_bathukamma(tr("Bathukamma"))
+        if self._year == 2027:
+            self._add_holiday(tr("Bathukamma"), (OCT, 7))
+        else:
+            self._add_bathukamma(tr("Bathukamma"))
 
     def _populate_subdiv_ts_optional_holidays(self):
+        if self._year == 2027:
+            # Move Makar Sankranti and Ugadi out of optional holidays.
+            self.pop_named("Makar Sankranti", lookup="iexact")
+            self.pop_named("Ugadi", lookup="iexact")
+
+            # Move Mahavir Jayanti and Buddha Purnima into optional holidays.
+            self._add_mahavir_jayanti(tr("Mahavir Jayanti"))
+            self._add_buddha_purnima(tr("Buddha Purnima"))
         # Hindu holidays.
 
         # Kanuma.

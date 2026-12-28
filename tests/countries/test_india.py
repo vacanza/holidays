@@ -2351,6 +2351,30 @@ class TestIndia(CommonCountryTests, TestCase):
         )
         self.assertSubdivTsGovernmentHolidayName("Bathukamma", dts)
 
+    def test_ts_2027_government_and_optional_holiday_corrections(self):
+        government = India(years=2027, subdiv="TS", categories={"government"})
+        optional = India(years=2027, subdiv="TS", categories={"optional"})
+
+        for name, day in (
+            ("Makar Sankranti", "2027-01-15"),
+            ("Holi", "2027-03-22"),
+            ("Ugadi", "2027-04-07"),
+            ("Janmashtami (Vaishnava)", "2027-08-26"),
+            ("Bathukamma", "2027-10-07"),
+            ("Muharram", "2027-06-15"),
+        ):
+            self.assertHolidayName(name, government, (day,))
+
+        for name, day in (
+            ("Mahavir Jayanti", "2027-04-19"),
+            ("Buddha Purnima", "2027-05-20"),
+        ):
+            self.assertHolidayName(name, optional, (day,))
+            self.assertNoHolidayName(name, government)
+
+        self.assertNoHolidayName("Makar Sankranti", optional)
+        self.assertNoHolidayName("Ugadi", optional)
+
     def test_late_nar_bahadur_bhandari_jayanti(self):
         name = "Late Nar Bahadur Bhandari's Jayanti"
         self.assertNoHolidayName(name)
