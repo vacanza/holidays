@@ -11,7 +11,7 @@
 #  License: MIT (see LICENSE file)
 
 from holidays.calendars import _CustomIslamicHolidays
-from holidays.calendars.gregorian import JAN, MAR, NOV, DEC
+from holidays.calendars.gregorian import JAN, FEB, MAR, MAY, NOV, DEC
 from holidays.groups import (
     BurmeseCalendarHolidays,
     ChineseCalendarHolidays,
@@ -120,7 +120,11 @@ class Myanmar(
 
         # Myanmar New Year.
         name = tr("မြန်မာနှစ်သစ်ကူး ရုံးပိတ်ရက်များ")
-        if self._year >= 2024:
+        if self._year == 2027:
+            self._add_myanmar_new_year(name, extra_days_before=3, extra_days_after=5)
+        elif self._year == 2026:
+            self._add_myanmar_new_year(name, extra_days_before=2, extra_days_after=6)
+        elif self._year >= 2024:
             self._add_myanmar_new_year(name, extra_days_after=8)
         elif self._year >= 2022:
             self._add_myanmar_new_year(name, extra_days_before=4)
@@ -174,6 +178,9 @@ class MyanmarStaticHolidays:
 
     References:
         * [2025](https://web.archive.org/web/20241221214023/https://www.gnlm.com.mm/govt-designates-continuous-public-days-for-2024-2025-to-ease-travel-and-extend-leisure/)
+        * [2026](https://web.archive.org/web/20261228041458/https://www.scbmm.com/en/about-us/national-holiday)
+        * [2027](https://web.archive.org/web/20261101021534/https://www.thestar.com.my/aseanplus/aseanplus-news/2026/10/31/myanmar-to-have-34-public-holidays-in-2027-including-nine-day-thingyan-break)
+        * [2027 (including replacement workdays)](https://web.archive.org/web/20261228041848/https://moip.gov.mm/assets/jsondata/public-holiday.json)
     """
 
     # Substituted date format.
@@ -182,12 +189,37 @@ class MyanmarStaticHolidays:
     # Day off (substituted from %s).
     substituted_label = tr("အလုပ်ပိတ်ရက် (%s မှ ပြန်လဲထားသည်)")
 
+    # New Year's Day.
+    new_years_day = tr("နိုင်ငံတကာနှစ်သစ်ကူးနေ့")
+
+    # Union Day.
+    union_day = tr("ပြည်ထောင်စုနေ့")
+
+    # Full Moon Day of Tazaungmon.
+    tazaungmon_full_moon_day = tr("တန်ဆောင်တိုင်လပြည့်နေ့")
+
+    # Karen New Year.
+    karen_new_year = tr("ကရင်နှစ်သစ်ကူးနေ့")
+
     special_public_holidays = {
         2024: (DEC, 31, JAN, 11, 2025),
         2025: (
             (MAR, 12, MAR, 22),
             (MAR, 14, MAR, 29),
             (NOV, 3, NOV, 8),
-            (DEC, 26, JAN, 3, 2026),
+            # Initially announced as JAN 3, 2026.
+            (DEC, 26, JAN, 10, 2026),
+        ),
+        2026: (
+            (JAN, 2, new_years_day),
+            (FEB, 13, union_day),
+            (FEB, 16, FEB, 21),
+            (NOV, 23, tazaungmon_full_moon_day),
+        ),
+        2027: (
+            (MAR, 1, MAR, 6),
+            (MAY, 21, MAY, 29),
+            (NOV, 22, NOV, 27),
+            (DEC, 27, karen_new_year),
         ),
     }
