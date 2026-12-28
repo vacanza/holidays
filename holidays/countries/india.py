@@ -2255,8 +2255,6 @@ class India(
         }
         # Mahanavami.
         name = tr("Mahanavami")
-        if self._year == 2027:
-            self._add_holiday_oct_8(name)
         mahanavami_dt = (
             self._add_holiday(name, dt)
             if (dt := mahanavami_dates.get(self._year))
@@ -2424,4 +2422,9 @@ class IndiaStaticHolidays:
     special_uk_public_holidays = {
         2002: (DEC, 8, name_guru_tegh_bahadur_martyrdom_day),
         2003: (NOV, 28, name_guru_tegh_bahadur_martyrdom_day),
+    }
+
+    special_wb_public_holidays = {
+        # Mahanavami.
+        2027: (OCT, 8, tr("Mahanavami")),
     }
