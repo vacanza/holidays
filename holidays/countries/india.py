@@ -2052,6 +2052,15 @@ class India(
         # Boxing Day.
         self._add_christmas_day_two(tr("Boxing Day"))
 
+        # 2027 general holidays.
+        if self._year == 2027:
+            # Bhogi.
+            self._add_holiday(tr("Bhogi"), (JAN, 14))
+            # Following Day of Ramzan.
+            self._add_holiday(tr("Following Day of Ramzan"), (MAR, 11))
+            # Following Day of Vijaya Dasami.
+            self._add_holiday(tr("Following Day of Vijaya Dasami"), (OCT, 10))
+
         # Hindu holidays.
 
         # Bonalu.
@@ -2079,6 +2088,21 @@ class India(
 
         # Eid al-Ghadir.
         self._add_eid_al_ghadir_day(tr("Eid-e-Ghadeer"))
+
+        # 2027 optional holidays.
+        if self._year == 2027:
+            # Shab-e-Barat.
+            self._add_holiday(tr("Shab-e-Barat"), (JAN, 24))
+            # Shahadat Hzt Ali.
+            self._add_holiday(tr("Shahadat Hzt Ali"), (FEB, 28))
+            # Shab-e-Qader.
+            self._add_holiday(tr("Shab-e-Qader"), (MAR, 7))
+            # 9th Moharram.
+            self._add_holiday(tr("9th Moharram"), (JUN, 14))
+            # Arbaeen.
+            self._add_holiday(tr("Arbaeen"), (JUL, 25))
+            # Yaz Dahum Shareef.
+            self._add_holiday(tr("Yaz Dahum Shareef"), (SEP, 13))
 
     # Tripura.
     def _populate_subdiv_tr_public_holidays(self):
