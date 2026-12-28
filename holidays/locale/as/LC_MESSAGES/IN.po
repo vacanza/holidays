@@ -14,11 +14,11 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.112\n"
+"Project-Id-Version: Holidays 0.111\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2026-12-13 23:56+0530\n"
-"PO-Revision-Date: 2026-12-28 11:31+0530\n"
-"Last-Translator: Nikita Deb <nikitadeb.0707@gmail.com>\n"
+"PO-Revision-Date: 2026-12-13 23:57+0530\n"
+"Last-Translator: Himanshu Kumar Sahu <himanshusahu100@gmail.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: as\n"
 "MIME-Version: 1.0\n"
@@ -1103,13 +1103,3 @@ msgstr "কেৰালা বিধানসভা নিৰ্বাচন দ
 #. Ram Mandir Pran Pratishtha.
 msgid "Ram Mandir Pran Pratishtha"
 msgstr "ৰাম মন্দিৰ প্ৰাণ প্ৰতিষ্ঠা"
-
-#. Kazi Nazrul Jayanti.
-msgid "Kazi Nazrul Jayanti"
-<<<<<<< HEAD
-msgstr "কাজী নজৰুল জয়ন্তী"
-=======
-msgstr "কাজী নজরুল জয়ন্তী"
-
-
->>>>>>> c68cec2b (Update TR Kazi Nazrul Jayanti entries and l10n)
