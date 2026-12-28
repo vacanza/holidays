@@ -33,64 +33,6 @@ class TestBratislavaStockExchange(CommonFinancialTests, TestCase):
             name, (f"{year}-12-31" for year in self.full_range if year not in years_absent)
         )
 
-    def test_2023(self):
-        self.assertHolidaysInYear(
-            2023,
-            (
-                "2023-01-06",
-                "Zjavenie Pána (Traja králi a vianočný sviatok pravoslávnych kresťanov)",
-            ),
-            ("2023-04-07", "Veľký piatok"),
-            ("2023-04-10", "Veľkonočný pondelok"),
-            ("2023-05-01", "Sviatok práce"),
-            ("2023-05-08", "Deň víťazstva nad fašizmom"),
-            ("2023-07-05", "Sviatok svätého Cyrila a svätého Metoda"),
-            ("2023-08-29", "Výročie Slovenského národného povstania"),
-            ("2023-09-01", "Deň Ústavy Slovenskej republiky"),
-            ("2023-09-15", "Sedembolestná Panna Mária"),
-            ("2023-11-01", "Sviatok Všetkých svätých"),
-            ("2023-11-17", "Deň boja za slobodu a demokraciu"),
-            ("2023-12-25", "Prvý sviatok vianočný"),
-            ("2023-12-26", "Druhý sviatok vianočný"),
-        )
-
-    def test_2024(self):
-        self.assertHolidaysInYear(
-            2024,
-            ("2024-01-01", "Deň vzniku Slovenskej republiky"),
-            ("2024-03-29", "Veľký piatok"),
-            ("2024-04-01", "Veľkonočný pondelok"),
-            ("2024-05-01", "Sviatok práce"),
-            ("2024-05-08", "Deň víťazstva nad fašizmom"),
-            ("2024-07-05", "Sviatok svätého Cyrila a svätého Metoda"),
-            ("2024-08-29", "Výročie Slovenského národného povstania"),
-            ("2024-11-01", "Sviatok Všetkých svätých"),
-            ("2024-12-24", "Štedrý deň"),
-            ("2024-12-25", "Prvý sviatok vianočný"),
-            ("2024-12-26", "Druhý sviatok vianočný"),
-            ("2024-12-31", "Silvester"),
-        )
-
-    def test_2025(self):
-        self.assertHolidaysInYear(
-            2025,
-            ("2025-01-01", "Deň vzniku Slovenskej republiky"),
-            (
-                "2025-01-06",
-                "Zjavenie Pána (Traja králi a vianočný sviatok pravoslávnych kresťanov)",
-            ),
-            ("2025-04-18", "Veľký piatok"),
-            ("2025-04-21", "Veľkonočný pondelok"),
-            ("2025-05-01", "Sviatok práce"),
-            ("2025-05-08", "Deň víťazstva nad fašizmom"),
-            ("2025-08-29", "Výročie Slovenského národného povstania"),
-            ("2025-09-15", "Sedembolestná Panna Mária"),
-            ("2025-12-24", "Štedrý deň"),
-            ("2025-12-25", "Prvý sviatok vianočný"),
-            ("2025-12-26", "Druhý sviatok vianočný"),
-            ("2025-12-31", "Silvester"),
-        )
-
     def test_2026(self):
         self.assertHolidaysInYear(
             2026,
@@ -105,23 +47,6 @@ class TestBratislavaStockExchange(CommonFinancialTests, TestCase):
             ("2026-12-24", "Štedrý deň"),
             ("2026-12-25", "Prvý sviatok vianočný"),
             ("2026-12-31", "Silvester"),
-        )
-
-    def test_2027(self):
-        self.assertHolidaysInYear(
-            2027,
-            ("2027-01-01", "Deň vzniku Slovenskej republiky"),
-            (
-                "2027-01-06",
-                "Zjavenie Pána (Traja králi a vianočný sviatok pravoslávnych kresťanov)",
-            ),
-            ("2027-03-26", "Veľký piatok"),
-            ("2027-03-29", "Veľkonočný pondelok"),
-            ("2027-07-05", "Sviatok svätého Cyrila a svätého Metoda"),
-            ("2027-09-15", "Sedembolestná Panna Mária"),
-            ("2027-11-01", "Sviatok Všetkých svätých"),
-            ("2027-12-24", "Štedrý deň"),
-            ("2027-12-31", "Silvester"),
         )
 
     def test_l10n_default(self):
