@@ -2087,7 +2087,7 @@ class India(
         if self._year in {2017, 2021, 2022, 2023, 2025, 2026}:
             self._add_holiday(name, MAY, 26)
         elif self._year == 2020:
-            self._add_holiday(name), MAY, 25)
+            self._add_holiday(name, MAY, 25)
 
         # Netaji Subhas Chandra Bose's Birthday.
         self._add_holiday_jan_23(tr("Netaji Subhas Chandra Bose's Jayanti"))
