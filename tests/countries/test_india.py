@@ -1630,9 +1630,12 @@ class TestIndia(CommonCountryTests, TestCase):
         self.assertNoHolidayName(name)
         for subdiv, holidays in self.subdiv_government_holidays.items():
             if subdiv in {"AP", "TS"}:
-                self.assertHolidayName(
-                    name, holidays, (f"{year}-04-05" for year in self.full_range)
-                )
+                dates = (f"{year}-04-05" for year in self.full_range if year != 2027)
+                self.assertHolidayName(name, holidays, dates)
+                if subdiv == "TS":
+                    self.assertHolidayName(
+                        "Babu Jagjivan Ram's Birthday", holidays, ("2027-04-05",)
+                    )
             else:
                 self.assertNoHolidayName(name, holidays)
 
@@ -2356,12 +2359,12 @@ class TestIndia(CommonCountryTests, TestCase):
         optional = India(years=2027, subdiv="TS", categories={"optional"})
 
         for name, day in (
-            ("Makar Sankranti", "2027-01-15"),
+            ("Sankranti", "2027-01-15"),
             ("Holi", "2027-03-22"),
             ("Ugadi", "2027-04-07"),
-            ("Janmashtami (Vaishnava)", "2027-08-26"),
-            ("Bathukamma", "2027-10-07"),
-            ("Muharram", "2027-06-15"),
+            ("Sri Krishna Astami", "2027-08-26"),
+            ("Saddula Bathukamma (Durgashtami)", "2027-10-07"),
+            ("Shahadat Imam Hussain (R.A) 10th Moharam", "2027-06-15"),
         ):
             self.assertHolidayName(name, government, (day,))
 
@@ -2372,7 +2375,7 @@ class TestIndia(CommonCountryTests, TestCase):
             self.assertHolidayName(name, optional, (day,))
             self.assertNoHolidayName(name, government)
 
-        self.assertNoHolidayName("Makar Sankranti", optional)
+        self.assertNoHolidayName("Sankranti", optional)
         self.assertNoHolidayName("Ugadi", optional)
         self.assertHolidayName("Basava Jayanthi", optional, ("2027-05-09",))
         self.assertHolidayName(
@@ -2747,7 +2750,10 @@ class TestIndia(CommonCountryTests, TestCase):
             name_boxing_day, (f"{year}-12-26" for year in self.full_range)
         )
         self.assertSubdivTsGovernmentHolidayName(
-            name_boxing_day, (f"{year}-12-26" for year in self.full_range)
+            name_boxing_day, (f"{year}-12-26" for year in self.full_range if year != 2027)
+        )
+        self.assertSubdivTsGovernmentHolidayName(
+            "Following Day of Christmas (Boxing Day)", ("2027-12-26",)
         )
         self.assertSubdivArOptionalHolidayName(
             name_lingri_niki_sii_donyi_polo_yullo, (f"{year}-12-26" for year in self.full_range)

@@ -2092,6 +2092,43 @@ class India(
         else:
             self._add_bathukamma(tr("Bathukamma"))
 
+        # Telangana 2027 official general holiday names.
+        if self._year == 2027:
+            official_names = (
+                ("Makar Sankranti", "Sankranti", (JAN, 15)),
+                ("Id-ul-Fitr", "Eidul Fitr (Ramzan)", (MAR, 10)),
+                ("Babu Jagjivan Ram's Jayanti", "Babu Jagjivan Ram's Birthday", (APR, 5)),
+                ("Dr. B. R. Ambedkar's Jayanti", "Dr.B.R. Ambedkar's Birthday", (APR, 14)),
+                ("Ram Navami", "Sri Rama Navami", (APR, 15)),
+                ("Id-ul-Zuha (Bakrid)", "Eidul Azha (Bakrid)", (MAY, 17)),
+                ("Muharram", "Shahadat Imam Hussain (R.A) 10th Moharam", (JUN, 15)),
+                ("Milad-un-Nabi", "Eid Miladun Nabi", (AUG, 15)),
+                ("Janmashtami (Vaishnava)", "Sri Krishna Astami", (AUG, 26)),
+                ("Ganesh Chaturthi", "Vinayaka Chavithi", (SEP, 4)),
+                ("Mahatma Gandhi's Jayanti", "Mahatma Gandhi Jayanthi", (OCT, 2)),
+                ("Bathukamma", "Saddula Bathukamma (Durgashtami)", (OCT, 7)),
+                ("Dussehra", "Vijaya Dasami/Dushera", (OCT, 9)),
+                ("Diwali (Deepavali)", "Deepavali", (OCT, 29)),
+                ("Guru Nanak's Jayanti", "Kartika Purnima/Guru Nanak's Jayanthi", (NOV, 14)),
+                ("Boxing Day", "Following Day of Christmas (Boxing Day)", (DEC, 26)),
+            )
+            for old_name, new_name, (month, day) in official_names:
+                holiday_date = f"2027-{month:02d}-{day:02d}"
+                existing = self.get(holiday_date)
+
+                if existing:
+                    remaining = [
+                        name
+                        for name in existing.split("; ")
+                        if name.lower() != old_name.lower()
+                    ]
+                    if remaining:
+                        self[holiday_date] = "; ".join(remaining)
+                    else:
+                        self.pop(holiday_date, None)
+
+                self._add_holiday(tr(new_name), (month, day))
+
     def _populate_subdiv_ts_optional_holidays(self):
         if self._year == 2027:
             # Move Makar Sankranti and Ugadi out of optional holidays.
