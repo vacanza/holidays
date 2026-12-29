@@ -21,6 +21,17 @@ class TestLiberia(CommonCountryTests, TestCase):
     def setUpClass(cls):
         super().setUpClass(Liberia)
 
+    def test_2026_observed_holidays(self):
+        self.assertHolidayName("Independence Day (observed)", "2026-07-27")
+        self.assertHolidayName("Tubman Administration Goodwill Day (observed)", "2026-11-30")
+        self.assertHolidayName("Independence Day", "2026-07-26")
+        self.assertHolidayName("Tubman Administration Goodwill Day", "2026-11-29")
+        non_observed = Liberia(years=2026, observed=False)
+        self.assertNotIn("2026-07-27", non_observed)
+        self.assertNotIn("2026-11-30", non_observed)
+        self.assertIn("2026-07-26", non_observed)
+        self.assertIn("2026-11-29", non_observed)
+
     def test_new_years_day(self):
         self.assertHolidayName("New Year's Day", (f"{year}-01-01" for year in self.full_range))
 
@@ -128,9 +139,11 @@ class TestLiberia(CommonCountryTests, TestCase):
             ("2026-04-10", "Fasting and Prayer Day"),
             ("2026-05-14", "National Unification and Integration Day"),
             ("2026-07-26", "Independence Day"),
+            ("2026-07-27", "Independence Day (observed)"),
             ("2026-08-24", "National Flag Day"),
             ("2026-11-05", "Thanksgiving Day"),
             ("2026-11-29", "Tubman Administration Goodwill Day"),
+            ("2026-11-30", "Tubman Administration Goodwill Day (observed)"),
             ("2026-12-25", "Christmas Day"),
         )
 
@@ -144,9 +157,11 @@ class TestLiberia(CommonCountryTests, TestCase):
             ("2026-04-10", "Fasting and Prayer Day"),
             ("2026-05-14", "National Unification and Integration Day"),
             ("2026-07-26", "Independence Day"),
+            ("2026-07-27", "Independence Day (observed)"),
             ("2026-08-24", "National Flag Day"),
             ("2026-11-05", "Thanksgiving Day"),
             ("2026-11-29", "Tubman Administration Goodwill Day"),
+            ("2026-11-30", "Tubman Administration Goodwill Day (observed)"),
             ("2026-12-25", "Christmas Day"),
         )
 
@@ -160,8 +175,10 @@ class TestLiberia(CommonCountryTests, TestCase):
             ("2026-04-10", "روزے اور دعا کا دن"),
             ("2026-05-14", "قومی اتحاد اور یکجہتی کا دن"),
             ("2026-07-26", "یوم آزادی"),
+            ("2026-07-27", "یوم آزادی (منایا گیا)"),
             ("2026-08-24", "قومی پرچم کا دن"),
             ("2026-11-05", "یوم تشکر"),
             ("2026-11-29", "ٹب مین انتظامیہ کا یوم خیر سگالی"),
+            ("2026-11-30", "ٹب مین انتظامیہ کا یوم خیر سگالی (منایا گیا)"),
             ("2026-12-25", "کرسمس کا دن"),
         )

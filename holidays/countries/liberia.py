@@ -10,12 +10,13 @@
 #  Website: https://github.com/vacanza/holidays
 #  License: MIT (see LICENSE file)
 
-from holidays.groups import ChristianHolidays, InternationalHolidays
+from holidays.calendars.gregorian import JUL, NOV
+from holidays.groups import ChristianHolidays, InternationalHolidays, StaticHolidays
 from holidays.helpers import tr
-from holidays.holiday_base import HolidayBase
+from holidays.observed_holiday_base import ObservedHolidayBase
 
 
-class Liberia(HolidayBase, ChristianHolidays, InternationalHolidays):
+class Liberia(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, StaticHolidays):
     """Liberia holidays.
 
     References:
@@ -27,12 +28,15 @@ class Liberia(HolidayBase, ChristianHolidays, InternationalHolidays):
 
     country = "LR"
     default_language = "en_LR"
+    # %s (observed).
+    observed_label = tr("%s (observed)")
     start_year = 1957
     supported_languages = ("en_LR", "en_US", "ur_PK")
 
     def __init__(self, *args, **kwargs):
         ChristianHolidays.__init__(self)
         InternationalHolidays.__init__(self)
+        StaticHolidays.__init__(self, LiberiaStaticHolidays)
         super().__init__(*args, **kwargs)
 
     def _populate_public_holidays(self):
@@ -81,3 +85,21 @@ class LR(Liberia):
 
 class LBR(Liberia):
     pass
+
+
+class LiberiaStaticHolidays:
+    """Liberia special holidays.
+
+    References:
+        * [2026 Independence Day observance](https://mofa.gov.lr/media/press-releases/president-boakai-declares-sunday-july-26-2026-179-independence-day)
+        * [2026 Tubman birthday observance](https://mofa.gov.lr/media/press-releases/president-boakai-declares-november-29-2026-former-president-tubman-131st-birth)
+    """
+
+    special_public_holidays_observed = {
+        2026: (
+            # Independence Day.
+            (JUL, 27, tr("Independence Day")),
+            # Tubman Administration Goodwill Day.
+            (NOV, 30, tr("Tubman Administration Goodwill Day")),
+        ),
+    }

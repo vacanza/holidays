@@ -27,6 +27,11 @@ msgstr ""
 "Generated-By: Lingva 5.0.7\n"
 "X-Source-Language: en_LR\n"
 
+#. %s (observed).
+#, c-format
+msgid "%s (observed)"
+msgstr "%s (observed)"
+
 #. New Year's Day.
 msgid "New Year's Day"
 msgstr "New Year's Day"
