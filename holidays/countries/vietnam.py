@@ -58,6 +58,7 @@ class Vietnam(ObservedHolidayBase, ChineseCalendarHolidays, InternationalHoliday
         * [Labor Code 2019 (Art. 112) (en)](https://web.archive.org/web/20250108181808/https://vbpl.vn/TW/pages/vbpqen-toanvan.aspx?ItemID=11135)
         * [Labor Code 2019 (Art. 112) (vi)](https://web.archive.org/web/20250221171552/https://vbpl.vn/TW/Pages/vbpq-van-ban-goc.aspx?ItemID=139264)
         * [Resolution No. 80-NQ/TW](https://web.archive.org/web/20261004022807/https://news.laodong.vn/thoi-su/thong-nhat-chon-ngay-2411-la-ngay-van-hoa-viet-nam-nghi-huong-luong-1639996.ldo)
+        * [Law amending the Labor Code (2026)](https://web.archive.org/web/20261229162404/https://moj.gov.vn/portal/tin-tuc/chi-tiet/bo-sung-2-ngay-nghi-uoc-huong-nguyen-luong-toy2w9952f.html)
     """
 
     country = "VN"
@@ -145,6 +146,10 @@ class Vietnam(ObservedHolidayBase, ChineseCalendarHolidays, InternationalHoliday
         dts_observed.add(sep_2 := self._add_holiday_sep_2(name))
         if self._year >= 2021:
             self._add_holiday(name, self._get_observed_date(sep_2, NATIONAL_DAY_RULE))
+
+        if self._year >= 2027:
+            # War Invalids and Martyrs' Day.
+            dts_observed.add(self._add_holiday_jul_27(tr("Ngày Thương binh, liệt sĩ")))
 
         if self._year >= 2026:
             # Vietnam Cultural Day.

@@ -210,6 +210,17 @@ class TestVietnam(CommonCountryTests, WorkingDayTests, TestCase):
         self.assertHolidayName(f"{name} (nghỉ bù)", obs_dts)
         self.assertNoNonObservedHoliday(obs_dts)
 
+    def test_war_invalids_and_martyrs_day(self):
+        name = "Ngày Thương binh, liệt sĩ"
+        self.assertHolidayName(name, (f"{year}-07-27" for year in range(2027, self.end_year)))
+        self.assertNoHolidayName(name, range(self.start_year, 2027))
+        obs_dts = (
+            "2030-07-29",
+            "2031-07-28",
+        )
+        self.assertHolidayName(f"{name} (nghỉ bù)", obs_dts)
+        self.assertNoNonObservedHoliday(obs_dts)
+
     def test_vietnam_cultural_day(self):
         name = "Ngày Văn hóa Việt Nam"
         self.assertHolidayName(name, (f"{year}-11-24" for year in range(2026, self.end_year)))

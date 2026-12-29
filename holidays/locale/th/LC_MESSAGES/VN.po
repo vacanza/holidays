@@ -95,6 +95,10 @@ msgstr "วันแรงงานสากล"
 msgid "Quốc khánh"
 msgstr "วันชาติเวียตนาม"
 
+#. War Invalids and Martyrs' Day.
+msgid "Ngày Thương binh, liệt sĩ"
+msgstr "วันทหารพิการและวีรชน"
+
 #. Vietnam Cultural Day.
 msgid "Ngày Văn hóa Việt Nam"
 msgstr "วันวัฒนธรรมเวียดนาม"
