@@ -2035,7 +2035,7 @@ code when available. The following financial markets are available:
 <td>Dhaka Stock Exchange</td>
 <td>XDHA</td>
 <td>Dhaka Stock Exchange (DSE) holidays</td>
-<td><strong>bn</strong>, en_US</td>
+<td>ar, <strong>bn</strong>, en_BD, en_US, hi, kn, ur_PK</td>
 <td></td>
 </tr>
 <tr>
