@@ -29,20 +29,20 @@ msgstr ""
 
 #. Election and Referendum.
 msgid "নির্বাচন ও গণভোট"
-msgstr ""
+msgstr "الانتخابات والاستفتاء"
 
 #. Exchange Holiday.
 msgid "এক্সচেঞ্জ হলিডে"
-msgstr ""
+msgstr "عطلة البورصة"
 
 #. Eid al-Fitr.
 msgid "ঈদুল ফিতর"
-msgstr ""
+msgstr "عيد الفطر"
 
 #. Eid al-Adha.
 msgid "ঈদুল আজহা"
-msgstr ""
+msgstr "عيد الأضحى"
 
 #. Durga Puja.
 msgid "দূর্গাপূজা"
-msgstr ""
+msgstr "دورغا بوجا"
