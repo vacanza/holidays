@@ -49,7 +49,7 @@ class India(
     IslamicHolidays,
     PersianCalendarHolidays,
     StaticHolidays,
-):
+    ):
     """India holidays.
 
     References:
@@ -374,7 +374,7 @@ class India(
 
         # Mahavira's Birthday.
         self._add_mahavir_jayanti(tr("Mahavir Jayanti"))
-        
+
         if self._normalized_subdiv != "GJ":
             # Buddha Purnima.
             self._add_buddha_purnima(tr("Buddha Purnima"))
