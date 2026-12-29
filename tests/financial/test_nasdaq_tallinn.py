@@ -53,7 +53,7 @@ class TestNasdaqTallinn(CommonFinancialTests, TestCase):
 
     def test_new_years_eve(self):
         name = "vana-aastaõhtu"
-        years_absent = {2022, 2023, 2028, 2033, 2034, 2039, 2044, 2045}
+        years_absent = {2011, 2016, 2017, 2022, 2023, 2028, 2033, 2034, 2039, 2044, 2045}
         self.assertNoHolidayName(name, years_absent)
         self.assertHolidayName(
             name, (f"{year}-12-31" for year in self.full_range if year not in years_absent)

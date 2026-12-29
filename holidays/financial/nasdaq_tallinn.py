@@ -23,19 +23,14 @@ class NasdaqTallinn(Estonia):
 
     References:
         * [Trading Day Structure and Phases](https://web.archive.org/web/20261010164412/https://nasdaqbaltic.com/market-information/trading-day/)
-        * [2021](https://web.archive.org/web/20211206223540/https://nasdaqbaltic.com/statistics/en/calendar?holidays=1)
-        * [2022](https://web.archive.org/web/20221205065109/https://www.nasdaqbaltic.com/statistics/en/calendar?holidays=1)
-        * [2023](https://web.archive.org/web/20231210125418/https://www.nasdaqbaltic.com/statistics/en/calendar?holidays=1)
-        * [2024](https://web.archive.org/web/20241203052551/https://nasdaqbaltic.com/statistics/en/calendar?holidays=1)
-        * [2025](https://web.archive.org/web/20251211024604/https://www.nasdaqbaltic.com/statistics/en/calendar?holidays=1)
-        * [2026](https://web.archive.org/web/20261205085920/https://nasdaqbaltic.com/statistics/en/calendar?holidays=1)
+        * [Trading Calendar](https://web.archive.org/web/20261205085920/https://nasdaqbaltic.com/statistics/en/calendar?holidays=1)
     """
 
     country = None  # type: ignore[assignment]
     market = "XTAL"
     parent_entity = Estonia
     supported_categories = (PUBLIC,)  # type: ignore[assignment]
-    start_year = 2021
+    start_year = 2008
 
     def _add_holiday(self, name, *args):
         if self._is_weekend(*args):
