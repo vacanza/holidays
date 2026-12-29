@@ -71,6 +71,7 @@ class India(
             * <https://web.archive.org/web/20251214133200/https://andamannicobar.gov.in/admin-pannel/othersdoc/1-29-Holiday%20List%202026%20Gazette.pdf>
         * Andhra Pradesh:
             * <https://web.archive.org/web/20260608074309/https://www.veerayeehr.com/wp-content/uploads/2025/12/Andhra-Pradesh-Holiday-List-2026.pdf>
+            * [2027](https://knowledge.legalitysimplified.com/kapi/attachment/circularamendment/Notification_regarding_List_of_Holidays_for_the_year_2027_in_Andhra_Pradesh.pdf)
         * Arunachal Pradesh:
             * <https://web.archive.org/web/20260822103542/https://only30sec.com/wp-content/uploads/2026/01/Arunachal-Pradesh-state-Govt.-2026-holidays-list-pdf-Bank-General-Public-Restricted-holidays.pdf>
         * Assam:
@@ -373,10 +374,14 @@ class India(
             self._add_ram_navami(tr("Ram Navami"))
 
         # Mahavira's Birthday.
-        self._add_mahavir_jayanti(tr("Mahavir Jayanti"))
+        # Optional holiday in Andhra Pradesh in 2027 (G.O.Rt.No.2231, Annexure-II).
+        if not (self._year == 2027 and self._normalized_subdiv == "AP"):
+            self._add_mahavir_jayanti(tr("Mahavir Jayanti"))
 
         # Buddha Purnima.
-        self._add_buddha_purnima(tr("Buddha Purnima"))
+        # Optional holiday in Andhra Pradesh in 2027 (G.O.Rt.No.2231, Annexure-II).
+        if not (self._year == 2027 and self._normalized_subdiv == "AP"):
+            self._add_buddha_purnima(tr("Buddha Purnima"))
 
         if self._year not in self.janmashtami_optional_years:
             # Janmashtami (Vaishnava).
@@ -639,6 +644,13 @@ class India(
         self._add_maha_ashtami(tr("Durgashtami"))
 
     def _populate_subdiv_ap_optional_holidays(self):
+        if self._year == 2027:
+            # Mahavira's Birthday.
+            self._add_mahavir_jayanti(tr("Mahavir Jayanti"))
+
+            # Buddha Purnima.
+            self._add_buddha_purnima(tr("Buddha Purnima"))
+
         # Boxing Day.
         self._add_christmas_day_two(tr("Boxing Day"))
 

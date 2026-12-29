@@ -2705,6 +2705,24 @@ class TestIndia(CommonCountryTests, TestCase):
         )
         self.assertSubdivMpOptionalHolidayName(name, (f"{year}-12-18" for year in self.full_range))
 
+    def test_mahavir_jayanti_and_buddha_purnima_ap_2027(self):
+        # Both are optional holidays in Andhra Pradesh in 2027:
+        # G.O.Rt.No.2231 dated 30-11-2026, Annexure-II entries 10 and 14.
+        for name, dts in (
+            ("Mahavir Jayanti", ("2026-03-31", "2028-04-07")),
+            ("Buddha Purnima", ("2026-05-01", "2028-05-08")),
+        ):
+            self.assertSubdivApGovernmentHolidayName(name, dts)
+
+        self.assertNoSubdivApGovernmentHoliday("2027-04-19", "2027-05-20")
+        self.assertNoSubdivApHoliday("2027-04-19", "2027-05-20")
+        self.assertSubdivApOptionalHolidayName("Mahavir Jayanti", "2027-04-19")
+        self.assertSubdivApOptionalHolidayName("Buddha Purnima", "2027-05-20")
+
+        # Other subdivisions keep the national dates.
+        self.assertSubdivTsGovernmentHolidayName("Mahavir Jayanti", "2027-04-19")
+        self.assertSubdivTsGovernmentHolidayName("Buddha Purnima", "2027-05-20")
+
     def test_udham_singh_jayanti(self):
         name = "Shaheed Udham Singh's Jayanti"
         name_boxing_day = "Boxing Day"
