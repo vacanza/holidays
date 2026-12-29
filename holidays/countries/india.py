@@ -48,7 +48,8 @@ class India(
     InternationalHolidays,
     IslamicHolidays,
     PersianCalendarHolidays,
-    StaticHolidays):
+    StaticHolidays,
+):
     """India holidays.
 
     References:
