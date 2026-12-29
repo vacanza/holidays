@@ -23,7 +23,10 @@ class BahrainBourse(Bahrain):
     BHB follows the Bahrain public holidays and trades from Sunday to Thursday.
 
     References:
-        * [Official Holidays](https://bahrainbourse.com/en/Corporate%20Profile/AboutUs/Pages/Official-Holidays.aspx)
+        * [New Year's Day 2026](https://web.archive.org/web/20261229173155/https://bahrainbourse.com/en/News%20and%20Events/MarketMessages/pages/MarketMsg1495.aspx)
+        * [Islamic New Year 2026](https://web.archive.org/web/20261229173037/https://bahrainbourse.com/en/News%20and%20Events/MarketMessages/pages/MarketMsg1699.aspx)
+        * [Prophet's Birthday 2026](https://web.archive.org/web/20261229173049/https://bahrainbourse.com/en/News%20and%20Events/MarketMessages/pages/MarketMsg1813.aspx)
+        * [National Day 2026](https://web.archive.org/web/20261229174014/https://bahrainbourse.com/en/News%20and%20Events/MarketMessages/pages/MarketMsg2026.aspx)
         * [Trading Hours](https://web.archive.org/web/20260513225214/https://bahrainbourse.com/en/Corporate%20Profile/AboutUs/Pages/Trading-Hours.aspx)
     """
 
