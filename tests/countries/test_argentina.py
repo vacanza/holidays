@@ -786,14 +786,38 @@ class TestArgentina(CommonCountryTests, TestCase):
     def test_plebiscite_1902_trevelin(self):
         name = "Plebiscito 1902 Trevelin"
         self.assertNoHolidayName(name)
+        mov_dts = (
+            "2030-04-29",
+            "2031-04-28",
+        )
+        orig_moved_dts = (
+            "2030-04-30",
+            "2031-04-30",
+        )
         for subdiv, holidays in self.subdiv_holidays.items():
             if subdiv == "U":
                 self.assertHolidayName(
-                    name, holidays, (f"{year}-04-30" for year in range(1984, self.end_year))
+                    name, holidays, (f"{year}-04-30" for year in range(1984, 2027))
                 )
+                self.assertHolidayName(
+                    name,
+                    holidays,
+                    "2027-04-30",
+                    "2028-04-30",
+                    "2029-04-30",
+                    *mov_dts,
+                    "2032-04-30",
+                    "2037-04-30",
+                )
+                self.assertNoHolidayName(name, holidays, orig_moved_dts)
+                self.assertHolidayName(name, holidays, range(1984, self.end_year))
                 self.assertNoHolidayName(name, holidays, range(self.start_year, 1984))
             else:
                 self.assertNoHolidayName(name, holidays)
+        self.assertSubdivUNonObservedHolidayName(
+            name, (f"{year}-04-30" for year in range(1984, self.end_year))
+        )
+        self.assertNoSubdivUNonObservedHoliday(mov_dts)
 
     def test_anniversary_of_arrival_of_first_welsh_settlers(self):
         name = "Aniversario del arribo de los primeros colonizadores galeses"
@@ -810,26 +834,83 @@ class TestArgentina(CommonCountryTests, TestCase):
     def test_national_petroleum_day(self):
         name = "Día del Petróleo Nacional"
         self.assertNoHolidayName(name)
+        mov_dts = (
+            "2028-12-11",
+            "2029-12-17",
+            "2030-12-16",
+            "2033-12-12",
+        )
+        orig_moved_dts = (
+            "2028-12-13",
+            "2029-12-13",
+            "2030-12-13",
+            "2033-12-13",
+        )
         for subdiv, holidays in self.subdiv_holidays.items():
             if subdiv == "U":
                 self.assertHolidayName(
-                    name, holidays, (f"{year}-12-13" for year in range(1984, self.end_year))
+                    name, holidays, (f"{year}-12-13" for year in range(1984, 2026))
                 )
+                self.assertHolidayName(
+                    name,
+                    holidays,
+                    "2026-12-13",
+                    "2027-12-13",
+                    *mov_dts,
+                    "2031-12-13",
+                    "2032-12-13",
+                )
+                self.assertNoHolidayName(name, holidays, orig_moved_dts)
+                self.assertHolidayName(name, holidays, range(1984, self.end_year))
                 self.assertNoHolidayName(name, holidays, range(self.start_year, 1984))
             else:
                 self.assertNoHolidayName(name, holidays)
+        self.assertSubdivUNonObservedHolidayName(
+            name, (f"{year}-12-13" for year in range(1984, self.end_year))
+        )
+        self.assertNoSubdivUNonObservedHoliday(mov_dts)
 
     def test_tehuelches_and_mapuches_declare_loyalty(self):
         name = "Tehuelches y Mapuches declaran lealtad a la bandera Argentina"
         self.assertNoHolidayName(name)
+        mov_dts = (
+            "2026-11-02",
+            "2027-11-01",
+            "2028-11-06",
+            "2032-11-01",
+            "2033-11-07",
+            "2034-11-06",
+        )
+        orig_moved_dts = (
+            "2026-11-03",
+            "2027-11-03",
+            "2028-11-03",
+            "2032-11-03",
+            "2033-11-03",
+            "2034-11-03",
+        )
         for subdiv, holidays in self.subdiv_holidays.items():
             if subdiv == "U":
                 self.assertHolidayName(
-                    name, holidays, (f"{year}-11-03" for year in range(2015, self.end_year))
+                    name, holidays, (f"{year}-11-03" for year in range(2015, 2026))
                 )
+                self.assertHolidayName(
+                    name,
+                    holidays,
+                    *mov_dts,
+                    "2029-11-03",
+                    "2030-11-03",
+                    "2031-11-03",
+                )
+                self.assertNoHolidayName(name, holidays, orig_moved_dts)
+                self.assertHolidayName(name, holidays, range(2015, self.end_year))
                 self.assertNoHolidayName(name, holidays, range(self.start_year, 2015))
             else:
                 self.assertNoHolidayName(name, holidays)
+        self.assertSubdivUNonObservedHolidayName(
+            name, (f"{year}-11-03" for year in range(2015, self.end_year))
+        )
+        self.assertNoSubdivUNonObservedHoliday(mov_dts)
 
     def test_day_of_province_of_tierra_del_fuego(self):
         name = "Día de la Provincia de Tierra del Fuego, Antártida e Islas del Atlántico Sur"
