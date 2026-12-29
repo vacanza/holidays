@@ -56,8 +56,16 @@ class TestIndia(CommonCountryTests, TestCase):
             categories=GOVERNMENT,
             language="te",
         )
-        self.assertEqual(holidays["2027-04-05"], '\u0c2c\u0c3e\u0c2c\u0c41 \u0c1c\u0c17\u0c4d\u0c1c\u0c40\u0c35\u0c28\u0c4d \u0c30\u0c3e\u0c2e\u0c4d \u0c1c\u0c2f\u0c02\u0c24\u0c3f')
-        self.assertEqual(holidays["2027-10-02"], '\u0c2e\u0c39\u0c3e\u0c24\u0c4d\u0c2e\u0c3e \u0c17\u0c3e\u0c02\u0c27\u0c40 \u0c1c\u0c2f\u0c02\u0c24\u0c3f')
+        self.assertEqual(
+            holidays["2027-04-05"],
+            "\u0c2c\u0c3e\u0c2c\u0c41 \u0c1c\u0c17\u0c4d\u0c1c\u0c40\u0c35\u0c28\u0c4d "
+            "\u0c30\u0c3e\u0c2e\u0c4d \u0c1c\u0c2f\u0c02\u0c24\u0c3f",
+        )
+        self.assertEqual(
+            holidays["2027-10-02"],
+            "\u0c2e\u0c39\u0c3e\u0c24\u0c4d\u0c2e\u0c3e "
+            "\u0c17\u0c3e\u0c02\u0c27\u0c40 \u0c1c\u0c2f\u0c02\u0c24\u0c3f",
+        )
 
     def test_hindu_calendar_out_of_range_warning(self):
         with warnings.catch_warnings():
@@ -2378,7 +2386,7 @@ class TestIndia(CommonCountryTests, TestCase):
             ("Ugadi", "2027-04-07"),
             ("Sri Krishna Astami", "2027-08-26"),
             ("Saddula Bathukamma (Durgashtami)", "2027-10-07"),
-            ("Shahadat Imam Hussain (R.A) 10th Moharam", "2027-06-15"),
+            ("Shahadat Imam Hussain (R.A) 10th Moharam", "2027-06-16"),
         ):
             self.assertHolidayName(name, government, (day,))
 
@@ -2412,11 +2420,11 @@ class TestIndia(CommonCountryTests, TestCase):
         # remain available only when PUBLIC is also selected.
         self.assertHolidayName("Holi", government, ("2027-03-22",))
         self.assertHolidayName(
-            "Shahadat Imam Hussain (R.A) 10th Moharam", government, ("2027-06-15",)
+            "Shahadat Imam Hussain (R.A) 10th Moharam", government, ("2027-06-16",)
         )
         self.assertHolidayName("Sri Krishna Astami", government, ("2027-08-26",))
         self.assertNotIn("2027-03-23", government)
-        self.assertNotIn("2027-06-16", government)
+        self.assertNotIn("2027-06-15", government)
         self.assertNotIn("2027-08-25", government)
 
         # Selecting multiple categories combines their independent calendars.
