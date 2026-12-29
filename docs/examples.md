@@ -892,7 +892,7 @@ Prepend "HOLIDAYS_" to the default file name:
 holidays-ics US --years 2021-2030 --categories unofficial --subdiv TX --language th --output-template "HOLIDAYS_{all}.ics"
 ```
 
-Include the `;LANGUAGE=` attribute in `SUMMARY` fields (requires an explicit `--language`):
+Include `LANGUAGE` attribute in `SUMMARY` fields (requires an explicit `--language`):
 
 ```shell
 holidays-ics US --language en_US --show-language

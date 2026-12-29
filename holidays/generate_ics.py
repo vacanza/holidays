@@ -64,7 +64,7 @@ class IcsGenerator:
         parser.add_argument(
             "--show-language",
             action="store_true",
-            help="Include the ;LANGUAGE= attribute in SUMMARY fields (requires --language)",
+            help="Include LANGUAGE attribute in SUMMARY fields (requires --language)",
         )
         parser.add_argument(
             "--refresh-interval-weeks",
