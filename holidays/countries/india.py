@@ -378,7 +378,7 @@ class India(
             # Buddha Purnima.
             self._add_buddha_purnima(tr("Buddha Purnima"))
 
-         if self._year not in self.janmashtami_optional_years:
+        if self._year not in self.janmashtami_optional_years:
             # Janmashtami (Vaishnava).
             self._add_janmashtami(tr("Janmashtami (Vaishnava)"))
 
