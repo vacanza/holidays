@@ -152,7 +152,7 @@ class India(
             * <https://web.archive.org/web/20260224050455/https://transport.telangana.gov.in/html/registration-districtcodes.html>
             * <https://web.archive.org/web/20250219131214/https://www.thehindu.com/news/national/telangana/cm-firm-on-having-states-identity-as-tg-not-ts/article68187923.ece>
             * <https://web.archive.org/web/20260822101015/https://only30sec.com/wp-content/uploads/2025/12/Telangana-state-Govt.-2026-holidays-list-pdf-Bank-General-Public-Restricted-holidays.pdf>
-            * <https://archive.org/details/2709imguf-telanaganholidaylist-27>
+            * <https://archive.org/details/2709imguf-telanaganaholidaylist-27/mode/1up>
         * Tripura:
             * <https://archive.org/details/notificationregarding-listof-holidays-fy-2026in-tripuradated-01012026-govt.of-tripura_202609>
         * Uttar Pradesh:

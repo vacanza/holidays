@@ -2379,7 +2379,7 @@ class TestIndia(CommonCountryTests, TestCase):
             self.assertHolidayName(name, optional, (day,))
             self.assertNoHolidayName(name, government)
 
-        self.assertNoHolidayName("Sankranti", optional)
+        self.assertNoHolidayName("Makar Sankranti", optional)
         self.assertNoHolidayName("Ugadi", optional)
         self.assertHolidayName("Basava Jayanthi", optional, ("2027-05-09",))
         self.assertHolidayName(
