@@ -1630,7 +1630,7 @@ class TestIndia(CommonCountryTests, TestCase):
         self.assertNoHolidayName(name)
         for subdiv, holidays in self.subdiv_government_holidays.items():
             if subdiv in {"AP", "TS"}:
-                dates = (f"{year}-04-05" for year in self.full_range if year != 2027)
+                dates = (f"{year}-04-05" for year in self.full_range if not (subdiv == "TS" and year == 2027))
                 self.assertHolidayName(name, holidays, dates)
                 if subdiv == "TS":
                     self.assertHolidayName(
