@@ -49,6 +49,16 @@ class TestIndia(CommonCountryTests, TestCase):
                 India(subdiv=subdiv2, years=2023).keys(),
             )
 
+    def test_telangana_2027_telugu_translations(self):
+        holidays = India(
+            years=2027,
+            subdiv="TS",
+            categories=GOVERNMENT,
+            language="te",
+        )
+        self.assertEqual(holidays["2027-04-05"], '\u0c2c\u0c3e\u0c2c\u0c41 \u0c1c\u0c17\u0c4d\u0c1c\u0c40\u0c35\u0c28\u0c4d \u0c30\u0c3e\u0c2e\u0c4d \u0c1c\u0c2f\u0c02\u0c24\u0c3f')
+        self.assertEqual(holidays["2027-10-02"], '\u0c2e\u0c39\u0c3e\u0c24\u0c4d\u0c2e\u0c3e \u0c17\u0c3e\u0c02\u0c27\u0c40 \u0c1c\u0c2f\u0c02\u0c24\u0c3f')
+
     def test_hindu_calendar_out_of_range_warning(self):
         with warnings.catch_warnings():
             warnings.simplefilter("default", UserWarning)

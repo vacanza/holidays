@@ -1103,3 +1103,107 @@ msgstr "కేరళ శాసనసభ ఎన్నికల రోజు"
 #. Ram Mandir Pran Pratishtha.
 msgid "Ram Mandir Pran Pratishtha"
 msgstr "రామ మందిర ప్రాణ ప్రతిష్ఠ"
+
+#. Babu Jagjivan Ram's Birthday.
+msgid "Babu Jagjivan Ram's Birthday"
+msgstr "బాబు జగ్జీవన్ రామ్ జయంతి"
+
+#. Mahatma Gandhi's Birthday.
+msgid "Mahatma Gandhi Jayanthi"
+msgstr "మహాత్మా గాంధీ జయంతి"
+
+#. Telangana 2027 holiday translation.
+msgid "Eidul Fitr (Ramzan)"
+msgstr "ఈద్-ఉల్-ఫితర్"
+
+#. Telangana 2027 holiday translation.
+msgid "Dr.B.R. Ambedkar's Birthday"
+msgstr "డా. బి.ఆర్. అంబేద్కర్ జయంతి"
+
+#. Telangana 2027 holiday translation.
+msgid "Sri Rama Navami"
+msgstr "శ్రీరామనవమి"
+
+#. Telangana 2027 holiday translation.
+msgid "Eidul Azha (Bakrid)"
+msgstr "ఈద్-ఉల్-జుహా (బక్రీద్)"
+
+#. Telangana 2027 holiday translation.
+msgid "Eid Miladun Nabi"
+msgstr "మిలాద్-ఉన్-నబీ"
+
+#. Telangana 2027 holiday translation.
+msgid "Vinayaka Chavithi"
+msgstr "వినాయక చవితి"
+
+#. Telangana 2027 holiday translation.
+msgid "Vijaya Dasami/Dushera"
+msgstr "విజయదశమి"
+
+#. Telangana 2027 holiday translation.
+msgid "Deepavali"
+msgstr "దీపావళి"
+
+#. Telangana 2027 holiday translation.
+msgid "Kartika Purnima/Guru Nanak's Jayanthi"
+msgstr "గురునానక్ జయంతి"
+
+#. Draft Telugu translation for Telangana 2027; review terminology.
+msgid "Sankranti"
+msgstr "సంక్రాంతి"
+
+#. Draft Telugu translation for Telangana 2027; review terminology.
+msgid "Following Day of Ramzan"
+msgstr "రంజాన్ అనంతర దినం"
+
+#. Draft Telugu translation for Telangana 2027; review terminology.
+msgid "Shahadat Imam Hussain (R.A) 10th Moharam"
+msgstr "ఇమామ్ హుస్సేన్ (ర.అ.) షహాదత్ (10వ మొహర్రం)"
+
+#. Draft Telugu translation for Telangana 2027; review terminology.
+msgid "Sri Krishna Astami"
+msgstr "శ్రీకృష్ణాష్టమి"
+
+#. Draft Telugu translation for Telangana 2027; review terminology.
+msgid "Saddula Bathukamma (Durgashtami)"
+msgstr "సద్దుల బతుకమ్మ (దుర్గాష్టమి)"
+
+#. Draft Telugu translation for Telangana 2027; review terminology.
+msgid "Following Day of Vijaya Dasami"
+msgstr "విజయదశమి మరుసటి రోజు"
+
+#. Draft Telugu translation for Telangana 2027; review terminology.
+msgid "Following Day of Christmas (Boxing Day)"
+msgstr "క్రిస్మస్ మరుసటి రోజు (బాక్సింగ్ డే)"
+
+#. Draft Telugu translation for Telangana 2027; review terminology.
+msgid "Shab-e-Barat"
+msgstr "షబ్-ఎ-బరాత్"
+
+#. Draft Telugu translation for Telangana 2027; review terminology.
+msgid "Shahadat Hzt Ali"
+msgstr "హజ్రత్ అలీ షహాదత్"
+
+#. Draft Telugu translation for Telangana 2027; review terminology.
+msgid "Shab-e-Qader"
+msgstr "షబ్-ఎ-ఖదర్"
+
+#. Draft Telugu translation for Telangana 2027; review terminology.
+msgid "Basava Jayanthi"
+msgstr "బసవ జయంతి"
+
+#. Draft Telugu translation for Telangana 2027; review terminology.
+msgid "9th Moharram"
+msgstr "9వ మొహర్రం"
+
+#. Draft Telugu translation for Telangana 2027; review terminology.
+msgid "Arbaeen"
+msgstr "అర్బయిన్"
+
+#. Draft Telugu translation for Telangana 2027; review terminology.
+msgid "Yaz Dahum Shareef"
+msgstr "యాజ్ దహుం షరీఫ్"
+
+#. Draft Telugu translation for Telangana 2027; review terminology.
+msgid "Birthday of Hzt. Syed Mohammed Juvanpuri Mahdi Ma'ud (A.S.)"
+msgstr "హజ్రత్ సయ్యద్ మొహమ్మద్ జువాన్‌పురి మహ్దీ మౌద్ (అ.స.) జన్మదినం"
