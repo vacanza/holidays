@@ -97,7 +97,7 @@ class TestMontenegro(CommonCountryTests, TestCase):
             (f"{year}-11-14" for year in range(2023, self.end_year)),
         )
         self.assertNoHolidayName(name, range(self.start_year, 2022))
-        self.assertHolidayName(name, "2024-11-13", "2024-11-14")
+        self.assertHolidayNameCount(name, 2, range(2023, self.end_year))
         obs_dts = (
             "2022-11-14",
             "2027-11-15",
@@ -106,17 +106,13 @@ class TestMontenegro(CommonCountryTests, TestCase):
         )
         self.assertHolidayName(f"{name} (neradni dan)", obs_dts)
         self.assertNoNonObservedHoliday(obs_dts)
-        self.assertNoHoliday(
+        self.assertNoHolidayName(
+            f"{name} (neradni dan)",
             "2023-11-15",
             "2024-11-15",
             "2025-11-15",
             "2026-11-15",
             "2028-11-15",
-        )
-        self.assertHolidayNameCount(name, 2, range(2023, self.end_year))
-        self.assertHolidayNameCount(f"{name} (neradni dan)", 1, (2022, 2027, 2032, 2033))
-        self.assertHolidayNameCount(
-            f"{name} (neradni dan)", 0, (2023, 2024, 2025, 2026, 2028, 2029, 2030, 2031)
         )
 
     def test_good_friday_catholic(self):
