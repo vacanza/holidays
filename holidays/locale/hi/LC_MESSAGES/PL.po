@@ -105,7 +105,7 @@ msgstr "क्रिसमस की पूर्व संध्या"
 
 #. Christmas Day.
 msgid "Boże Narodzenie (pierwszy dzień)"
-msgstr "क्रिसमस दिवस"
+msgstr "क्रिसमस"
 
 #. Second Day of Christmas.
 msgid "Boże Narodzenie (drugi dzień)"
