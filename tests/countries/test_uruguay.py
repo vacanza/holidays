@@ -31,6 +31,7 @@ class TestUruguay(CommonCountryTests, TestCase):
             "2010-03-01",
             "2015-03-01",
             "2020-03-01",
+            "2025-03-01",
         )
 
     def test_new_years_day(self):
