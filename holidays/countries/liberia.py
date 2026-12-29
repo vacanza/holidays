@@ -33,11 +33,32 @@ class Liberia(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, Sta
     start_year = 1957
     supported_languages = ("en_LR", "en_US", "ur_PK")
 
-    def __init__(self, *args, **kwargs):
+    def __init__(
+        self,
+        years=None,
+        expand=True,  # noqa: FBT002 - Preserve HolidayBase positional compatibility.
+        observed=True,  # noqa: FBT002 - Preserve HolidayBase positional compatibility.
+        subdiv=None,
+        prov=None,
+        state=None,
+        language=None,
+        categories=None,
+        **kwargs,
+    ):
         ChristianHolidays.__init__(self)
         InternationalHolidays.__init__(self)
         StaticHolidays.__init__(self, LiberiaStaticHolidays)
-        super().__init__(*args, **kwargs)
+        super().__init__(
+            years=years,
+            expand=expand,
+            observed=observed,
+            subdiv=subdiv,
+            prov=prov,
+            state=state,
+            language=language,
+            categories=categories,
+            **kwargs,
+        )
 
     def _populate_public_holidays(self):
         # New Year's Day.

@@ -12,7 +12,7 @@
 
 from unittest import TestCase
 
-from holidays.countries.liberia import Liberia
+from holidays.countries.liberia import LR, LBR, Liberia
 from tests.common import CommonCountryTests
 
 
@@ -20,6 +20,26 @@ class TestLiberia(CommonCountryTests, TestCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass(Liberia)
+
+    def test_positional_constructor_arguments(self):
+        for cls in (Liberia, LR, LBR):
+            with self.subTest(cls=cls):
+                calendar = cls(2026)
+                self.assertEqual(calendar.years, {2026})
+                self.assertEqual(len(calendar), 13)
+                self.assertEqual(calendar["2026-07-27"], "Independence Day (observed)")
+                calendar = cls(2026, False, False)  # noqa: FBT003 - Test positional compatibility.
+                self.assertEqual(calendar.years, {2026})
+                self.assertFalse(calendar.expand)
+                self.assertFalse(calendar.observed)
+                self.assertEqual(len(calendar), 11)
+                self.assertNotIn("2026-07-27", calendar)
+                self.assertNotIn("2026-11-30", calendar)
+                calendar = cls(2026, False, True, None, None, None, "ur_PK", "public")  # noqa: FBT003
+                self.assertEqual(calendar.language, "ur_PK")
+                self.assertEqual(calendar.categories, {"public"})
+                self.assertFalse(calendar.expand)
+                self.assertEqual(calendar["2026-07-27"], "یوم آزادی (منایا گیا)")
 
     def test_2026_observed_holidays(self):
         self.assertHolidayName("Independence Day (observed)", "2026-07-27")
