@@ -21,9 +21,9 @@ class TestBrasilBolsaBalcao(CommonFinancialTests, TestCase):
     def setUpClass(cls):
         super().setUpClass(BrasilBolsaBalcao)
 
-    def test_universal_fraternization_day(self):
-        name = "Confraternização Universal"
-        self.assertHolidayName(name, (f"{year}-01-01" for year in self.full_range))
+    def test_code(self):
+        self.assertTrue(hasattr(self.holidays, "market"))
+        self.assertIsNone(self.holidays.country)
 
     def test_carnival(self):
         name = "Carnaval"
@@ -55,31 +55,6 @@ class TestBrasilBolsaBalcao(CommonFinancialTests, TestCase):
         self.assertHolidayName(name, range(self.start_year, 2000))
         self.assertNoHolidayName(name, range(2000, self.end_year))
 
-    def test_good_friday(self):
-        name = "Sexta-feira Santa"
-        self.assertHolidayName(
-            name,
-            "2020-04-10",
-            "2021-04-02",
-            "2022-04-15",
-            "2023-04-07",
-            "2024-03-29",
-        )
-        self.assertHolidayName(name, self.full_range)
-
-    def test_tiradentes_day(self):
-        name = "Tiradentes"
-        years_absent = {1931, 1932}
-        self.assertHolidayName(
-            name, (f"{year}-04-21" for year in self.full_range if year not in years_absent)
-        )
-        self.assertNoHolidayName(name, years_absent)
-
-    def test_workers_day(self):
-        name = "Dia do Trabalhador"
-        self.assertHolidayName(name, (f"{year}-05-01" for year in range(1925, self.end_year)))
-        self.assertNoHolidayName(name, range(self.start_year, 1925))
-
     def test_corpus_christi_day(self):
         name = "Corpus Christi"
         self.assertHolidayName(
@@ -92,37 +67,14 @@ class TestBrasilBolsaBalcao(CommonFinancialTests, TestCase):
         )
         self.assertHolidayName(name, self.full_range)
 
-    def test_independence_day(self):
-        name = "Independência do Brasil"
-        self.assertHolidayName(name, (f"{year}-09-07" for year in self.full_range))
-
-    def test_our_lady_of_aparecida(self):
-        name = "Nossa Senhora Aparecida"
-        self.assertHolidayName(name, (f"{year}-10-12" for year in range(1980, self.end_year)))
-        self.assertNoHolidayName(name, range(self.start_year, 1980))
-
-    def test_all_souls_day(self):
-        name = "Finados"
-        self.assertHolidayName(name, (f"{year}-11-02" for year in self.full_range))
-
-    def test_republic_proclamation_day(self):
-        name = "Proclamação da República"
-        self.assertHolidayName(name, (f"{year}-11-15" for year in self.full_range))
-
-    def test_national_day_of_zumbi_and_black_awareness(self):
-        name = "Dia Nacional de Zumbi e da Consciência Negra"
-        self.assertHolidayName(name, (f"{year}-11-20" for year in range(2024, self.end_year)))
-        self.assertNoHolidayName(name, range(self.start_year, 2024))
-
     def test_christmas_eve(self):
         name = "Véspera de Natal"
-        self.assertHolidayName(name, (f"{year}-12-24" for year in range(2018, self.end_year)))
-        self.assertNoHolidayName(name, range(self.start_year, 2018))
-
-    def test_christmas_day(self):
-        name = "Natal"
-        self.assertHolidayName(name, (f"{year}-12-25" for year in range(1922, self.end_year)))
-        self.assertNoHolidayName(name, range(self.start_year, 1922))
+        years_absent = {2022, 2023, 2028, 2033, 2034, 2039, 2044, 2045}
+        self.assertNoHolidayName(name, range(self.start_year, 2018), years_absent)
+        self.assertHolidayName(
+            name,
+            (f"{year}-12-24" for year in range(2018, self.end_year) if year not in years_absent),
+        )
 
     def test_last_business_day_of_year(self):
         name = "Último dia útil do ano"
@@ -144,27 +96,22 @@ class TestBrasilBolsaBalcao(CommonFinancialTests, TestCase):
         self.assertNoHolidayName(name, range(self.start_year, 2018))
 
     def test_2022(self):
-        self.assertHolidays(
-            BrasilBolsaBalcao(years=2022),
-            ("2022-01-01", "Confraternização Universal"),
+        self.assertHolidaysInYear(
+            2022,
             ("2022-02-28", "Carnaval"),
             ("2022-03-01", "Carnaval"),
             ("2022-04-15", "Sexta-feira Santa"),
             ("2022-04-21", "Tiradentes"),
-            ("2022-05-01", "Dia do Trabalhador"),
             ("2022-06-16", "Corpus Christi"),
             ("2022-09-07", "Independência do Brasil"),
             ("2022-10-12", "Nossa Senhora Aparecida"),
             ("2022-11-02", "Finados"),
             ("2022-11-15", "Proclamação da República"),
-            ("2022-12-24", "Véspera de Natal"),
-            ("2022-12-25", "Natal"),
             ("2022-12-30", "Último dia útil do ano"),
         )
 
     def test_l10n_default(self):
         self.assertLocalizedHolidays(
-            ("2023-01-01", "Confraternização Universal"),
             ("2023-02-20", "Carnaval"),
             ("2023-02-21", "Carnaval"),
             ("2023-04-07", "Sexta-feira Santa"),
@@ -175,7 +122,6 @@ class TestBrasilBolsaBalcao(CommonFinancialTests, TestCase):
             ("2023-10-12", "Nossa Senhora Aparecida"),
             ("2023-11-02", "Finados"),
             ("2023-11-15", "Proclamação da República"),
-            ("2023-12-24", "Véspera de Natal"),
             ("2023-12-25", "Natal"),
             ("2023-12-29", "Último dia útil do ano"),
         )
@@ -183,7 +129,6 @@ class TestBrasilBolsaBalcao(CommonFinancialTests, TestCase):
     def test_l10n_en_us(self):
         self.assertLocalizedHolidays(
             "en_US",
-            ("2023-01-01", "Universal Fraternization Day"),
             ("2023-02-20", "Carnival"),
             ("2023-02-21", "Carnival"),
             ("2023-04-07", "Good Friday"),
@@ -194,15 +139,30 @@ class TestBrasilBolsaBalcao(CommonFinancialTests, TestCase):
             ("2023-10-12", "Our Lady of Aparecida"),
             ("2023-11-02", "All Souls' Day"),
             ("2023-11-15", "Republic Proclamation Day"),
-            ("2023-12-24", "Christmas Eve"),
             ("2023-12-25", "Christmas Day"),
             ("2023-12-29", "Last Business Day of the Year"),
+        )
+
+    def test_l10n_th(self):
+        self.assertLocalizedHolidays(
+            "th",
+            ("2023-02-20", "เทศกาลคาร์นิวัล"),
+            ("2023-02-21", "เทศกาลคาร์นิวัล"),
+            ("2023-04-07", "วันศุกร์ประเสริฐ"),
+            ("2023-04-21", "วันตีราเดนตีส"),
+            ("2023-05-01", "วันแรงงาน"),
+            ("2023-06-08", "วันสมโภชพระคริสตวรกาย"),
+            ("2023-09-07", "วันประกาศอิสรภาพบราซิล"),
+            ("2023-10-12", "วันสมโภชแม่พระแห่งอาปาเรซีดา"),
+            ("2023-11-02", "วันภาวนาอุทิศแด่ผู้ล่วงลับ"),
+            ("2023-11-15", "วันประกาศสถาปนาสาธารณรัฐ"),
+            ("2023-12-25", "วันคริสต์มาส"),
+            ("2023-12-29", "วันทำการสุดท้ายของปี"),
         )
 
     def test_l10n_uk(self):
         self.assertLocalizedHolidays(
             "uk",
-            ("2023-01-01", "День всесвітнього братання"),
             ("2023-02-20", "Карнавал"),
             ("2023-02-21", "Карнавал"),
             ("2023-04-07", "Страсна пʼятниця"),
@@ -213,7 +173,6 @@ class TestBrasilBolsaBalcao(CommonFinancialTests, TestCase):
             ("2023-10-12", "День Богоматері Апаресіди"),
             ("2023-11-02", "День усіх померлих"),
             ("2023-11-15", "День проголошення республіки"),
-            ("2023-12-24", "Святий вечір"),
             ("2023-12-25", "Різдво Христове"),
             ("2023-12-29", "Останній робочий день року"),
         )

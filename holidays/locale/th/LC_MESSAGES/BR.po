@@ -1,0 +1,272 @@
+#  holidays
+#  --------
+#  A fast, efficient Python library for generating country, province and state
+#  specific sets of holidays on the fly. It aims to make determining whether a
+#  specific date is a holiday as fast and flexible as possible.
+#
+#  Authors: Vacanza Team and individual contributors (see CONTRIBUTORS file)
+#           dr-prodigy <dr.prodigy.github@gmail.com> (c) 2017-2023
+#           ryanss <ryanssdev@icloud.com> (c) 2014-2017
+#  Website: https://github.com/vacanza/holidays
+#  License: MIT (see LICENSE file)
+#
+# Brazil holidays th localization.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Holidays 0.111\n"
+"Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
+"POT-Creation-Date: 2026-12-14 16:15+0800\n"
+"PO-Revision-Date: 2026-12-14 16:15+0800\n"
+"Last-Translator: PPsyrius <ppsyrius@ppsyrius.dev>\n"
+"Language-Team: Holidays Localization Team\n"
+"Language: th\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Lingva 5.0.7\n"
+"X-Source-Language: pt_BR\n"
+
+#. Universal Fraternization Day.
+msgid "Confraternização Universal"
+msgstr "วันภราดรภาพสากล"
+
+#. Republic Constitution Day.
+msgid "Constituição da República"
+msgstr "วันรัฐธรรมนูญแห่งสาธารณรัฐ"
+
+#. Good Friday.
+msgid "Sexta-feira Santa"
+msgstr "วันศุกร์ประเสริฐ"
+
+#. Tiradentes' Day.
+msgid "Tiradentes"
+msgstr "วันตีราเดนตีส"
+
+#. Worker's Day.
+msgid "Dia do Trabalhador"
+msgstr "วันแรงงาน"
+
+#. Discovery of Brazil.
+msgid "Descobrimento do Brasil"
+msgstr "วันค้นพบบราซิล"
+
+#. Abolition of slavery in Brazil.
+msgid "Abolição da escravidão no Brasil"
+msgstr "วันเลิกทาสในบราซิล"
+
+#. Freedom and Independence of American Peoples.
+msgid "Liberdade e Independência dos Povos Americanos"
+msgstr "วันเสรีภาพและอิสรภาพของประชาชนชาวอเมริกัน"
+
+#. Independence Day.
+msgid "Independência do Brasil"
+msgstr "วันประกาศอิสรภาพบราซิล"
+
+#. Discovery of America.
+msgid "Descobrimento da América"
+msgstr "วันค้นพบทวีปอเมริกา"
+
+#. Our Lady of Aparecida.
+msgid "Nossa Senhora Aparecida"
+msgstr "วันสมโภชแม่พระแห่งอาปาเรซีดา"
+
+#. All Souls' Day.
+msgid "Finados"
+msgstr "วันภาวนาอุทิศแด่ผู้ล่วงลับ"
+
+#. Republic Proclamation Day.
+msgid "Proclamação da República"
+msgstr "วันประกาศสถาปนาสาธารณรัฐ"
+
+#. National Day of Zumbi and Black Awareness.
+msgid "Dia Nacional de Zumbi e da Consciência Negra"
+msgstr "วันซุมบีและสำนึกรู้เรื่องคนผิวสีแห่งชาติ"
+
+#. Christmas Day.
+msgid "Natal"
+msgstr "วันคริสต์มาส"
+
+#. Carnival.
+msgid "Carnaval"
+msgstr "เทศกาลคาร์นิวัล"
+
+#. Ash Wednesday.
+msgid "Quarta-feira de Cinzas"
+msgstr "วันพุธรับเถ้า"
+
+#. Corpus Christi.
+msgid "Corpus Christi"
+msgstr "วันสมโภชพระคริสตวรกาย"
+
+#. Public Servant's Day.
+msgid "Dia do Servidor Público"
+msgstr "วันข้าราชการพลเรือน"
+
+#. Christmas Eve.
+msgid "Véspera de Natal"
+msgstr "วันคริสต์มาสอีฟ"
+
+#. New Year's Eve.
+msgid "Véspera de Ano-Novo"
+msgstr "วันสิ้นปี"
+
+#. Evangelical Day.
+msgid "Dia do Evangélico"
+msgstr "วันอีแวนเจลิคัล"
+
+#. International Women's Day.
+msgid "Dia Internacional da Mulher"
+msgstr "วันสตรีสากล"
+
+#. Founding of Acre.
+msgid "Aniversário do Acre"
+msgstr "วันสถาปนารัฐอาครี"
+
+#. Amazonia Day.
+msgid "Dia da Amazônia"
+msgstr "วันแอมะซอน"
+
+#. Signing of the Petropolis Treaty.
+msgid "Assinatura do Tratado de Petrópolis"
+msgstr "วันลงนามสนธิสัญญาเปโตรโปลิส"
+
+#. Saint John's Day.
+msgid "São João"
+msgstr "วันสมโภชนักบุญยอห์น"
+
+#. Saint Peter's Day.
+msgid "São Pedro"
+msgstr "วันสมโภชนักบุญเปโตร"
+
+#. Political Emancipation of Alagoas.
+msgid "Emancipação Política de Alagoas"
+msgstr "วันประกาศอิสรภาพทางการเมืองของรัฐอาลาโกอัส"
+
+#. Black Awareness Day.
+msgid "Consciência Negra"
+msgstr "วันสำนึกรู้เรื่องคนผิวสี"
+
+#. Elevation of Amazonas to province.
+msgid "Elevação do Amazonas à categoria de província"
+msgstr "วันยกฐานะอามาโซนัสขึ้นเป็นจังหวัด"
+
+#. Saint Joseph's Day.
+msgid "São José"
+msgstr "วันสมโภชนักบุญโยเซฟ"
+
+#. Saint James' Day.
+msgid "São Tiago"
+msgstr "วันสมโภชนักบุญยากอบ"
+
+#. Creation of the Federal Territory.
+msgid "Criação do Território Federal"
+msgstr "วันก่อตั้งดินแดนสหพันธรัฐ"
+
+#. Bahia Independence Day.
+msgid "Independência da Bahia"
+msgstr "วันประกาศอิสรภาพรัฐบาเยีย"
+
+#. Abolition of slavery in Ceará.
+msgid "Abolição da escravidão no Ceará"
+msgstr "วันเลิกทาสในรัฐเซอารา"
+
+#. Our Lady of Assumption.
+msgid "Nossa Senhora da Assunção"
+msgstr "วันสมโภชแม่พระรับเกียรติยกขึ้นสวรรค์"
+
+#. Founding of Brasilia.
+msgid "Fundação de Brasília"
+msgstr "วันสถาปนากรุงบราซิเลีย"
+
+#. Our Lady of Penha.
+msgid "Nossa Senhora da Penha"
+msgstr "วันสมโภชแม่พระแห่งเปญา"
+
+#. Foundation of Goiás city.
+msgid "Fundação da cidade de Goiás"
+msgstr "วันสถาปนาเมืองโกยาส"
+
+#. Foundation of Goiânia.
+msgid "Pedra fundamental de Goiânia"
+msgstr "วันสถาปนาเมืองโกยาเนีย"
+
+#. Maranhão joining to independence of Brazil.
+msgid "Adesão do Maranhão à independência do Brasil"
+msgstr "วันเข้าร่วมการประกาศอิสรภาพบราซิลของรัฐมารันเญา"
+
+#. Tiradentes' Execution.
+msgid "Execução de Tiradentes"
+msgstr "วันประหารชีวิตตีราเดนตีส"
+
+#. State Creation Day.
+msgid "Criação do Estado"
+msgstr "วันก่อตั้งรัฐ"
+
+#. Grão-Pará joining to independence of Brazil.
+msgid "Adesão do Grão-Pará à independência do Brasil"
+msgstr "วันเข้าร่วมการประกาศอิสรภาพบราซิลของกรัง-ปารา"
+
+#. State Founding Day.
+msgid "Fundação do Estado"
+msgstr "วันสถาปนารัฐ"
+
+#. Pernambuco Revolution of 1817.
+msgid "Revolução Pernambucana de 1817"
+msgstr "วันปฏิวัติเปร์นังบูกู ค.ศ. 1817"
+
+#. Piauí Day.
+msgid "Dia do Piauí"
+msgstr "วันรัฐปีเอาอี"
+
+#. Our Lady of Rocio.
+msgid "Nossa Senhora do Rocio"
+msgstr "วันสมโภชแม่พระแห่งโรซีอู"
+
+#. Political Emancipation of Paraná.
+msgid "Emancipação do Paraná"
+msgstr "วันประกาศอิสรภาพทางการเมืองของรัฐปารานา"
+
+#. Saint George's Day.
+msgid "São Jorge"
+msgstr "วันสมโภชนักบุญจอร์จ"
+
+#. Rio Grande do Norte Day.
+msgid "Dia do Rio Grande do Norte"
+msgstr "วันรัฐฮิวกรังจีดูนอร์ชี"
+
+#. Uruaçu and Cunhaú Martyrs Day.
+msgid "Mártires de Cunhaú e Uruaçu"
+msgstr "วันมรณสักขีแห่งกูเญาและอูรูอาซู"
+
+#. Gaucho Day.
+msgid "Dia do Gaúcho"
+msgstr "วันกาอูชู"
+
+#. Santa Catarina State Day.
+msgid "Dia do Estado de Santa Catarina"
+msgstr "วันรัฐซานตากาตารีนา"
+
+#. Saint Catherine of Alexandria Day.
+msgid "Dia de Santa Catarina de Alexandria"
+msgstr "วันสมโภชนักบุญแคเธอรินแห่งอะเล็กซานเดรีย"
+
+#. Sergipe Political Emancipation Day.
+msgid "Emancipação política de Sergipe"
+msgstr "วันประกาศอิสรภาพทางการเมืองของรัฐแซร์จีปี"
+
+#. Constitutionalist Revolution.
+msgid "Revolução Constitucionalista"
+msgstr "วันปฏิวัติรัฐธรรมนูญนิยม"
+
+#. São Paulo City Anniversary.
+msgid "Aniversário da Cidade de São Paulo"
+msgstr "วันครบรอบสถาปนาเมืองเซาเปาลู"
+
+#. Autonomy Day.
+msgid "Dia da Autonomia"
+msgstr "วันปกครองตนเอง"
+
+#. Our Lady of Nativity.
+msgid "Nossa Senhora da Natividade"
+msgstr "วันฉลองแม่พระบังเกิด"

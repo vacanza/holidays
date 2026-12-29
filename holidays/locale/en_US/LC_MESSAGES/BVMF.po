@@ -14,11 +14,11 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.109\n"
+"Project-Id-Version: Holidays 0.111\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2024-10-15 20:48+0300\n"
-"PO-Revision-Date: 2026-11-11 12:13+0530\n"
-"Last-Translator: Ananya Patel <ananya.patel@iitgn.ac.in>\n"
+"PO-Revision-Date: 2026-12-14 16:05+0800\n"
+"Last-Translator: PPsyrius <ppsyrius@ppsyrius.dev>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: en_US\n"
 "MIME-Version: 1.0\n"
@@ -28,10 +28,6 @@ msgstr ""
 "X-Generator: Poedit 3.5\n"
 "X-Source-Language: pt_BR\n"
 
-#. Universal Fraternization Day.
-msgid "Confraternização Universal"
-msgstr "Universal Fraternization Day"
-
 #. Carnival.
 msgid "Carnaval"
 msgstr "Carnival"
@@ -40,49 +36,13 @@ msgstr "Carnival"
 msgid "Quinta-feira Santa"
 msgstr "Holy Thursday"
 
-#. Good Friday.
-msgid "Sexta-feira Santa"
-msgstr "Good Friday"
-
-#. Tiradentes' Day.
-msgid "Tiradentes"
-msgstr "Tiradentes' Day"
-
-#. Worker's Day.
-msgid "Dia do Trabalhador"
-msgstr "Worker's Day"
-
 #. Corpus Christi.
 msgid "Corpus Christi"
 msgstr "Corpus Christi"
 
-#. Independence Day.
-msgid "Independência do Brasil"
-msgstr "Independence Day"
-
-#. Our Lady of Aparecida.
-msgid "Nossa Senhora Aparecida"
-msgstr "Our Lady of Aparecida"
-
-#. All Souls' Day.
-msgid "Finados"
-msgstr "All Souls' Day"
-
-#. Republic Proclamation Day.
-msgid "Proclamação da República"
-msgstr "Republic Proclamation Day"
-
-#. National Day of Zumbi and Black Awareness.
-msgid "Dia Nacional de Zumbi e da Consciência Negra"
-msgstr "National Day of Zumbi and Black Awareness"
-
 #. Christmas Eve.
 msgid "Véspera de Natal"
 msgstr "Christmas Eve"
-
-#. Christmas Day.
-msgid "Natal"
-msgstr "Christmas Day"
 
 #. Last Business Day of the Year.
 msgid "Último dia útil do ano"

@@ -10,12 +10,12 @@
 #  Website: https://github.com/vacanza/holidays
 #  License: MIT (see LICENSE file)
 
-from holidays.groups import ChristianHolidays, InternationalHolidays
+from holidays.constants import PUBLIC
+from holidays.countries.brazil import Brazil
 from holidays.helpers import tr
-from holidays.observed_holiday_base import ObservedHolidayBase
 
 
-class BrasilBolsaBalcao(ObservedHolidayBase, ChristianHolidays, InternationalHolidays):
+class BrasilBolsaBalcao(Brazil):
     """Brasil, Bolsa, Balcão holidays.
 
     References:
@@ -36,22 +36,25 @@ class BrasilBolsaBalcao(ObservedHolidayBase, ChristianHolidays, InternationalHol
         * [Calendario de negociação B3](https://web.archive.org/web/20250126154858/https://www.b3.com.br/pt_br/solucoes/plataformas/puma-trading-system/para-participantes-e-traders/calendario-de-negociacao/feriados/)
     """
 
+    country = None  # type: ignore[assignment]
     market = "BVMF"
-    default_language = "pt_BR"
-    supported_languages = ("en_US", "pt_BR", "uk")
+    parent_entity = Brazil
+    subdivisions = ()  # type: ignore[assignment]
+    subdivisions_aliases = {}  # type: ignore[assignment]
+    supported_categories = (PUBLIC,)  # type: ignore[assignment]
     # Decreto n. 155-B, de 14.01.1890
     # Curiously enough, 1890 is also the year of foundation of the
     # São Paulo Stock Exchange, which would later become the B3.
     start_year = 1890
 
-    def __init__(self, *args, **kwargs) -> None:
-        ChristianHolidays.__init__(self)
-        InternationalHolidays.__init__(self)
-        super().__init__(*args, **kwargs)
+    def _add_holiday(self, name, *args):
+        if self._is_weekend(*args):
+            return None
+
+        return super()._add_holiday(name, *args)
 
     def _populate_public_holidays(self):
-        # Universal Fraternization Day.
-        self._add_new_years_day(tr("Confraternização Universal"))
+        super()._populate_public_holidays()
 
         # Carnival.
         carnival_name = tr("Carnaval")
@@ -63,53 +66,14 @@ class BrasilBolsaBalcao(ObservedHolidayBase, ChristianHolidays, InternationalHol
             # Holy Thursday.
             self._add_holy_thursday(tr("Quinta-feira Santa"))
 
-        # Good Friday.
-        self._add_good_friday(tr("Sexta-feira Santa"))
-
-        # Tiradentes' Day was revoked by president Getúlio Vargas in
-        # december of 1930, through Decreto n. 19.488, but reinstated
-        # by the same president in 1933, through Decreto n. 22.647.
-        if self._year not in {1931, 1932}:
-            # Tiradentes' Day.
-            self._add_holiday_apr_21(tr("Tiradentes"))
-
-        if self._year >= 1925:
-            # Worker's Day.
-            self._add_labor_day(tr("Dia do Trabalhador"))
-
         # Corpus Christi.
         self._add_corpus_christi_day(tr("Corpus Christi"))
-
-        # Independence Day.
-        self._add_holiday_sep_7(tr("Independência do Brasil"))
-
-        # Lei n. 6.802, de 30.06.1980
-        if self._year >= 1980:
-            # Our Lady of Aparecida.
-            self._add_holiday_oct_12(tr("Nossa Senhora Aparecida"))
-
-        # All Souls' Day.
-        self._add_all_souls_day(tr("Finados"))
-
-        # Republic Proclamation Day.
-        self._add_holiday_nov_15(tr("Proclamação da República"))
-
-        # Lei n. 14.759, de 21.12.2023
-        if self._year >= 2024:
-            # National Day of Zumbi and Black Awareness.
-            self._add_holiday_nov_20(tr("Dia Nacional de Zumbi e da Consciência Negra"))
 
         # Ofício Circular 021/2017-DO, de 22.11.2017
         if self._year >= 2018:
             # Christmas Eve.
             self._add_christmas_eve(tr("Véspera de Natal"))
 
-        if self._year >= 1922:
-            # Christmas Day.
-            self._add_christmas_day(tr("Natal"))
-
-        # Ofício Circular 021/2017-DO, de 22.11.2017
-        if self._year >= 2018:
             self._add_holiday(
                 # Last Business Day of the Year.
                 tr("Último dia útil do ano"),
