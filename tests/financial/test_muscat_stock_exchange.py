@@ -64,6 +64,7 @@ class TestMuscatStockExchange(CommonFinancialTests, TestCase):
             "2026-03-20",
             "2026-03-21",
             "2026-05-29",
+            "2027-03-12",
         )
 
     def test_2024(self):

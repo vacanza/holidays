@@ -131,8 +131,11 @@ class TestMalaysia(CommonCountryTests, TestCase):
                 "2007-01-02",
             )
 
+        self.assertSubdiv10Holiday("2026-10-25", "2026-10-26")
+        self.assertNoSubdiv10NonObservedHoliday("2026-10-26")
+
         self.assertSubdiv13Holiday("2018-05-17", "2018-05-18", "2026-06-04")
-        self.assertNoNonObservedHoliday(self.subdiv_holidays_non_observed["13"], "2026-06-04")
+        self.assertNoSubdiv13NonObservedHoliday("2026-06-04")
 
         for subdiv in ("14", "15", "16"):
             self.assertHoliday(self.subdiv_holidays[subdiv], "2021-12-03")
@@ -544,6 +547,7 @@ class TestMalaysia(CommonCountryTests, TestCase):
             "2023-01-24",
             "2023-04-24",
             "2024-02-12",
+            "2024-07-08",
             "2025-09-01",
         )
         self.assertHoliday(dts)
@@ -770,11 +774,14 @@ class TestMalaysia(CommonCountryTests, TestCase):
         for subdiv, holidays in self.subdiv_holidays.items():
             if subdiv == "08":
                 self.assertHolidayName(
-                    name, holidays, (f"{year}-11-27" for year in range(self.start_year, 2018))
+                    name, holidays, (f"{year}-04-19" for year in range(1984, 2015))
                 )
                 self.assertHolidayName(
                     name,
                     holidays,
+                    "2015-11-27",
+                    "2016-11-04",
+                    "2017-11-03",
                     "2018-11-02",
                     "2019-11-01",
                     "2020-11-06",
@@ -784,7 +791,16 @@ class TestMalaysia(CommonCountryTests, TestCase):
                     "2024-11-01",
                     "2025-11-07",
                 )
-                self.assertHolidayName(name, holidays, range(2018, self.end_year))
+                self.assertHolidayName(name, holidays, range(2015, self.end_year))
+                self.assertNoHolidayName(name, holidays, range(self.start_year, 1984))
+                obs_dts = (
+                    "1987-04-20",
+                    "1992-04-20",
+                    "1998-04-20",
+                    "2009-04-20",
+                )
+                self.assertHoliday(holidays, obs_dts)
+                self.assertNoSubdiv08NonObservedHoliday(obs_dts)
             else:
                 self.assertNoHolidayName(name, holidays)
 
@@ -1054,6 +1070,7 @@ class TestMalaysia(CommonCountryTests, TestCase):
             ("2024-06-03", "Hari Keputeraan Rasmi Seri Paduka Baginda Yang di-Pertuan Agong"),
             ("2024-06-17", "Hari Raya Qurban"),
             ("2024-07-07", "Awal Muharam"),
+            ("2024-07-08", "Cuti Awal Muharam"),
             ("2024-08-31", "Hari Kebangsaan"),
             ("2024-09-16", "Hari Keputeraan Nabi Muhammad S.A.W.; Hari Malaysia"),
             ("2024-12-25", "Hari Krismas"),

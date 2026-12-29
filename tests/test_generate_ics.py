@@ -423,6 +423,15 @@ class TestGenerateIcs(TestCase):
 
             self.assertTrue((temp_dir / "AT_BANK_2025.ics").exists())
 
+    def test_generate_with_spaced_categories(self):
+        with self.temp_cwd() as temp_dir:
+            with self.argv("US", "--categories", " public, Unofficial ", "--years", "2025"):
+                IcsGenerator().run()
+
+            content = (temp_dir / "US_PUBLIC_UNOFFICIAL_2025.ics").read_text(encoding="utf-8")
+            self.assertIn("DTSTART;VALUE=DATE:20250101\n", content)  # New Year's Day.
+            self.assertIn("DTSTART;VALUE=DATE:20250511\n", content)  # Mother's Day.
+
     def test_filename_language_categories_subdivision(self):
         with self.temp_cwd() as temp_dir:
             with self.argv(

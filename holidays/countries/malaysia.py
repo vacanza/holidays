@@ -123,6 +123,8 @@ class Malaysia(
             * [2026](https://web.archive.org/web/20251010011859/https://www.sabah.gov.my/gazette/docs/003152.pdf)
         * Sarawak:
             * [2026 changes](https://web.archive.org/web/20260812021753/https://lawnet.sarawak.gov.my/lawnet_file/Subsidiary/SUB_Issue%20No.%2044_L.N.%20202%20PUBLICHOLIDAY.pdf)
+        * Selangor:
+            * [2026](https://web.archive.org/web/20260308234057/https://www.selangor.gov.my/selangor/resources/PDF/Surat%20Hebahan/Surat_Hebahan_SUK_Bil_02_Tahun_2026_Hari_Kelepasan_Am_Negeri_Selangor_Tahun_2026.pdf)
 
     Section 3 of Holidays Act 1951:
     > If any day specified in the Schedule falls on Sunday then the day following shall be
@@ -264,7 +266,7 @@ class Malaysia(
 
         if self._year >= 1995:
             # Islamic New Year.
-            self._add_islamic_new_year_day(tr("Awal Muharam"))
+            self.dts_observed.update(self._add_islamic_new_year_day(tr("Awal Muharam")))
 
         # Prophet Muhammad's Birthday.
         self.dts_observed.update(self._add_mawlid_day(tr("Hari Keputeraan Nabi Muhammad S.A.W.")))
@@ -327,8 +329,10 @@ class Malaysia(
             self._add_holiday_mar_23(tr("Hari Keputeraan Sultan Johor"))
 
         if self._year >= 2011:
-            # The Sultan of Johor Hol.
-            self._add_hari_hol_johor(tr("Hari Hol Almarhum Sultan Iskandar"))
+            self.dts_observed.update(
+                # The Sultan of Johor Hol.
+                self._add_hari_hol_johor(tr("Hari Hol Almarhum Sultan Iskandar"))
+            )
 
         # Beginning of Ramadan.
         self.dts_observed.update(self._add_ramadan_beginning_day(tr("Awal Ramadan")))
@@ -502,10 +506,12 @@ class Malaysia(
 
         # Birthday of the Sultan of Perak.
         name = tr("Hari Keputeraan Sultan Perak")
-        if self._year >= 2018:
+        if self._year >= 2016:
             self._add_holiday_1st_fri_of_nov(name)
-        else:
+        elif self._year == 2015:
             self._add_holiday_nov_27(name)
+        elif self._year >= 1984:
+            self.dts_observed.add(self._add_holiday_apr_19(name))
 
         # Nuzul Al-Quran Day.
         self.dts_observed.update(self._add_nuzul_al_quran_day(tr("Hari Nuzul Al-Quran")))
@@ -802,7 +808,6 @@ class MalaysiaIslamicHolidays(_CustomIslamicMabimsHolidays):
         2014: (NOV, 29),
         2015: (NOV, 19),
         2016: (NOV, 7),
-        2017: (OCT, 27),
         2020: (SEP, 24),
         2022: (SEP, 3),
         2023: (AUG, 23),
@@ -874,6 +879,9 @@ class MalaysiaStaticHolidays:
 
     # Eid al-Fitr (additional holiday).
     eid_al_fitr_additional_holiday = tr("Hari Raya Puasa (pergantian hari)")
+
+    # Silver Jubilee of the Sultan of Selangor.
+    silver_jubilee_sultan_of_selangor = tr("Sambutan Jubli Perak Pemerintahan Sultan Selangor")
 
     special_public_holidays = {
         1999: (NOV, 29, general_election_additional_holiday),
@@ -995,9 +1003,11 @@ class MalaysiaStaticHolidays:
             (MAY, 10, additional_holiday),
             (MAY, 11, additional_holiday),
         ),
+        2026: (OCT, 25, silver_jubilee_sultan_of_selangor),
     }
     special_10_public_holidays_observed = {
         2007: (JAN, 2, eid_al_adha),
+        2026: (OCT, 26, silver_jubilee_sultan_of_selangor),
     }
 
     special_11_public_holidays = {

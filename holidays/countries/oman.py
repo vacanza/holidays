@@ -110,6 +110,8 @@ class Oman(HolidayBase, IslamicHolidays, StaticHolidays):
             * [Holidays](https://web.archive.org/web/20260103125455/https://www.omanobserver.om/article/1181777/oman/labour/except-for-eids-oman-announces-public-holidays-for-2026)
             * [Eid al-Fitr](https://web.archive.org/web/20260312222356/https://timesofoman.com/article/169350-eid-al-fitr-holidays-announced-in-oman-1)
             * [Eid al-Adha](https://web.archive.org/web/20260615230939/https://www.omanobserver.om/article/1189816/oman/community/eid-al-adha-holidays-announced-in-oman)
+        * 2027:
+            * [Holidays](https://web.archive.org/web/20261223194109/https://omannews.gov.om/topics/ar/3/show/478661)
     """
 
     country = "OM"
@@ -155,6 +157,7 @@ class Oman(HolidayBase, IslamicHolidays, StaticHolidays):
                 2023: (JAN, 12),
                 2025: (JAN, 12),
                 2026: (JAN, 15),
+                2027: (JAN, 14),
             }
             self._add_holiday(
                 # Sultan's Accession Day.
@@ -186,6 +189,7 @@ class Oman(HolidayBase, IslamicHolidays, StaticHolidays):
                 2023: (NOV, 22),
                 2025: (NOV, 26),
                 2026: (NOV, 25),
+                2027: (NOV, 24),
             }
             dt = self._add_holiday(name, dates_obs.get(self._year, (NOV, 20)))
             self._add_holiday(name, _timedelta(dt, +1))
@@ -225,7 +229,7 @@ class OMN(Oman):
 
 class OmanIslamicHolidays(_CustomIslamicHolidays):
     # https://web.archive.org/web/20240911084650/https://www.timeanddate.com/holidays/oman/muharram-new-year
-    HIJRI_NEW_YEAR_DATES_CONFIRMED_YEARS = (2014, 2026)
+    HIJRI_NEW_YEAR_DATES_CONFIRMED_YEARS = (2014, 2027)
     HIJRI_NEW_YEAR_DATES = {
         2015: (OCT, 15),
         2016: (OCT, 3),
@@ -240,7 +244,7 @@ class OmanIslamicHolidays(_CustomIslamicHolidays):
     }
 
     # https://web.archive.org/web/20240810230306/https://www.timeanddate.com/holidays/oman/prophet-birthday
-    MAWLID_DATES_CONFIRMED_YEARS = (2014, 2026)
+    MAWLID_DATES_CONFIRMED_YEARS = (2014, 2027)
     MAWLID_DATES = {
         2014: (JAN, 14),
         2015: ((JAN, 3), (DEC, 24)),
@@ -252,10 +256,11 @@ class OmanIslamicHolidays(_CustomIslamicHolidays):
         2023: (SEP, 28),
         2025: (SEP, 7),
         2026: (AUG, 27),
+        2027: (AUG, 15),
     }
 
     # https://web.archive.org/web/20241231191036/https://www.timeanddate.com/holidays/oman/isra-miraj
-    ISRA_AND_MIRAJ_DATES_CONFIRMED_YEARS = (2014, 2026)
+    ISRA_AND_MIRAJ_DATES_CONFIRMED_YEARS = (2014, 2027)
     ISRA_AND_MIRAJ_DATES = {
         2014: (MAY, 27),
         2015: (MAY, 17),
@@ -266,18 +271,20 @@ class OmanIslamicHolidays(_CustomIslamicHolidays):
         2023: (FEB, 19),
         2025: (JAN, 30),
         2026: (JAN, 18),
+        2027: ((JAN, 13), (DEC, 26)),
     }
 
     # https://web.archive.org/web/20240913230603/https://www.timeanddate.com/holidays/oman/eid-al-adha
-    EID_AL_ADHA_DATES_CONFIRMED_YEARS = (2014, 2026)
+    EID_AL_ADHA_DATES_CONFIRMED_YEARS = (2014, 2027)
     EID_AL_ADHA_DATES = {
         2015: (SEP, 24),
         2016: (SEP, 12),
         2024: (JUN, 17),
+        2027: (MAY, 17),
     }
 
     # https://web.archive.org/web/20241231191036/https://www.timeanddate.com/holidays/oman/eid-al-fitr
-    EID_AL_FITR_DATES_CONFIRMED_YEARS = (2014, 2026)
+    EID_AL_FITR_DATES_CONFIRMED_YEARS = (2014, 2027)
     EID_AL_FITR_DATES = {
         2014: (JUL, 29),
         2015: (JUL, 18),
@@ -285,10 +292,11 @@ class OmanIslamicHolidays(_CustomIslamicHolidays):
         2019: (JUN, 5),
         2023: (APR, 22),
         2025: (MAR, 31),
+        2027: (MAR, 10),
     }
 
     # https://web.archive.org/web/20240814104839/https://www.timeanddate.com/holidays/oman/ramadan-begins
-    RAMADAN_BEGINNING_DATES_CONFIRMED_YEARS = (2023, 2026)
+    RAMADAN_BEGINNING_DATES_CONFIRMED_YEARS = (2023, 2027)
     RAMADAN_BEGINNING_DATES = {
         2014: (JUN, 29),
         2016: (JUN, 7),
