@@ -33,7 +33,7 @@ class DhakaStockExchange(Bangladesh):
     market = "XDHA"
     parent_entity = Bangladesh
     supported_categories = (PUBLIC,)  # type: ignore[assignment]
-    supported_languages = ("bn", "en_US")
+    supported_languages = ("bn", "en_US")  # type: ignore[assignment]
     start_year = 2026
 
     def __init__(self, *args, **kwargs):
