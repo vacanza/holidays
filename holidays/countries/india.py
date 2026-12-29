@@ -113,6 +113,7 @@ class India(
         * Madhya Pradesh:
             * <https://archive.org/details/madhya-pradesh-government-2026-holidays-notification>
         * Maharashtra:
+            * [2027](https://bombaychamber.com/wp-content/uploads/2026/12/Public-Holiday-2027.pdf)
             * <https://web.archive.org/web/20260327070656/https://www.mcgm.gov.in/irj/go/km/docs/documents/HomePage%20Data/Whats%20New/Public%20Holidays%202026.pdf>
             * <https://web.archive.org/web/20250810032520/https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=57166>
             * <https://web.archive.org/web/20240122000000/https://economictimes.indiatimes.com/news/india/ram-mandir-inauguration-maharashtra-govt-declares-public-holiday-on-january-22/articleshow/106991491.cms>
@@ -1389,6 +1390,7 @@ class India(
 
         holi_dates = {
             2026: (MAR, 3),
+            2027: (MAR, 22),
         }
         # Holi.
         name = tr("Holi")
