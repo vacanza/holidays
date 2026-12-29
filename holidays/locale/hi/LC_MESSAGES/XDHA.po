@@ -37,7 +37,7 @@ msgstr "एक्सचेंज अवकाश"
 
 #. Eid al-Fitr.
 msgid "ঈদুল ফিতর"
-msgstr "ईद-उल-फ़ितर"
+msgstr "ईद-उल-फितर"
 
 #. Eid al-Adha.
 msgid "ঈদুল আজহা"

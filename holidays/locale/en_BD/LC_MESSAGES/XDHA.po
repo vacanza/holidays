@@ -37,11 +37,11 @@ msgstr "Exchange Holiday"
 
 #. Eid al-Fitr.
 msgid "ঈদুল ফিতর"
-msgstr "Eid al-Fitr"
+msgstr "Eid-ul-Fitr"
 
 #. Eid al-Adha.
 msgid "ঈদুল আজহা"
-msgstr "Eid al-Adha"
+msgstr "Eid-ul-Adha"
 
 #. Durga Puja.
 msgid "দূর্গাপূজা"

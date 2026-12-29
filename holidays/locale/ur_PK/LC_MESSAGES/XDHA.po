@@ -41,7 +41,7 @@ msgstr "عید الفطر"
 
 #. Eid al-Adha.
 msgid "ঈদুল আজহা"
-msgstr "عید الاضحیٰ"
+msgstr "عید الاضحی"
 
 #. Durga Puja.
 msgid "দূর্গাপূজা"

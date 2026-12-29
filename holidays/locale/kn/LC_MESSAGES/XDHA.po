@@ -37,11 +37,11 @@ msgstr "ಎಕ್ಸ್‌ಚೇಂಜ್ ರಜೆ"
 
 #. Eid al-Fitr.
 msgid "ঈদুল ফিতর"
-msgstr "ಈದ್-ಉಲ್-ಫಿತರ್"
+msgstr "ಈದ್ ಅಲ್-ಫಿತರ್"
 
 #. Eid al-Adha.
 msgid "ঈদুল আজহা"
-msgstr "ಈದ್-ಉಲ್-ಅಜಾ"
+msgstr "ಈದ್ ಅಲ್-ಅಧಾ"
 
 #. Durga Puja.
 msgid "দূর্গাপূজা"
