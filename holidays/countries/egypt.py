@@ -21,7 +21,7 @@ from holidays.groups import (
     StaticHolidays,
 )
 from holidays.helpers import tr
-from holidays.observed_holiday_base import ObservedHolidayBase, ObservedRule
+from holidays.observed_holiday_base import ObservedHolidayBase, ObservedRule, FRI_TO_NEXT_THU
 
 EG_OBSERVED_RULE = ObservedRule({MON: +3, TUE: +2, WED: +1, SUN: +4})
 
@@ -39,6 +39,10 @@ class Egypt(
         * [National Holidays (French)](https://web.archive.org/web/20250608173134/https://www.presidency.eg/fr/مصر/العطلات-الرسمية/)
         * [Ministerial Decision 1193](https://web.archive.org/web/20250423073350/https://manshurat.org/node/44922)
         * [2026 Eid al-Fitr](https://web.archive.org/web/20260331062747/https://sis.gov.eg/en/media-center/news/dar-al-ifta-announces-friday-as-the-first-day-of-eidul-fitr/)
+        * [2026 Eid al-Adha](https://web.archive.org/web/20261222205250/https://www.cairo.gov.eg/en/news/2026/may/19-2026/d1c50de4c7d743e9b9bcd7f5971a4e6b)
+        * [2026 Islamic New Year](https://web.archive.org/web/20261222205316/https://www.cairo.gov.eg/en/news/2026/june/9_june/de4fb420b9864472ae90cbef4d019f05)
+        * [2026 Labor Day](https://web.archive.org/web/20261222205154/https://www.cairo.gov.eg/en/news/news-eng/2026/fda45a85d7f446c1b4cd55e0f8259f4e)
+        * [2026 Prophet's Birthday](https://web.archive.org/web/20261222205223/https://www.cairo.gov.eg/en/news/2026/august/18/de610148a17d4867b142201cdca78d7e)
     """
 
     country = "EG"
@@ -99,7 +103,10 @@ class Egypt(
 
         # Labor Day.
         if self._year != 2024:
-            self._move_holiday(self._add_labor_day(tr("عيد العمال")))
+            self._move_holiday(
+                self._add_labor_day(tr("عيد العمال")),
+                rule=FRI_TO_NEXT_THU if self._year == 2026 else None,
+            )
 
         if self._year >= 2014:
             # June 30 Revolution Day.
@@ -122,7 +129,9 @@ class Egypt(
             self._move_holiday(dt)
 
         # Prophet's Birthday.
-        self._add_mawlid_day(tr("المولد النبوي الشريف"))
+        for dt in self._add_mawlid_day(tr("المولد النبوي الشريف")):
+            if self._year == 2026:
+                self._move_holiday(dt)
 
         # Eid al-Fitr.
         name = tr("عيد الفطر المبارك")
@@ -167,7 +176,7 @@ class EGY(Egypt):
 
 
 class EgyptIslamicHolidays(_CustomIslamicHolidays):
-    EID_AL_ADHA_DATES_CONFIRMED_YEARS = (2020, 2025)
+    EID_AL_ADHA_DATES_CONFIRMED_YEARS = (2020, 2026)
     EID_AL_ADHA_DATES = {
         2022: (JUL, 10),
     }
@@ -177,12 +186,12 @@ class EgyptIslamicHolidays(_CustomIslamicHolidays):
         2022: (MAY, 1),
     }
 
-    HIJRI_NEW_YEAR_DATES_CONFIRMED_YEARS = (2020, 2025)
+    HIJRI_NEW_YEAR_DATES_CONFIRMED_YEARS = (2020, 2026)
     HIJRI_NEW_YEAR_DATES = {
         2021: (AUG, 11),
     }
 
-    MAWLID_DATES_CONFIRMED_YEARS = (2020, 2025)
+    MAWLID_DATES_CONFIRMED_YEARS = (2020, 2026)
     MAWLID_DATES = {
         2023: (SEP, 28),
     }
@@ -213,6 +222,7 @@ class EgyptStaticHolidays:
             (JUL, 13, eid_al_adha),
             (JUL, 14, eid_al_adha),
         ),
+        2026: (MAY, 31, eid_al_adha),
     }
 
     special_public_holidays_observed = {

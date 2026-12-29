@@ -110,6 +110,7 @@ class TestEgypt(CommonCountryTests, TestCase):
             "2022-05-05",
             "2023-05-04",
             "2024-05-05",
+            "2026-05-07",
         )
         self.assertHolidayName(f"{name} (يوم تعويضي)", obs_dts)
         self.assertNoNonObservedHoliday(obs_dts)
@@ -167,6 +168,7 @@ class TestEgypt(CommonCountryTests, TestCase):
             "2021-08-12",
             "2023-07-20",
             "2024-07-11",
+            "2026-06-18",
         )
         self.assertHolidayName(f"{name} (يوم تعويضي)", obs_dts)
         self.assertNoNonObservedHoliday(obs_dts)
@@ -182,7 +184,12 @@ class TestEgypt(CommonCountryTests, TestCase):
             "2024-09-15",
             "2025-09-04",
         )
-        self.assertIslamicNoEstimatedHolidayName(name, self.full_range)
+        self.assertNonObservedHolidayName(name, "2026-08-25")
+        self.assertIslamicNoEstimatedNonObservedHolidayName(name, self.full_range)
+
+        obs_dt = ("2026-08-27",)
+        self.assertHolidayName(f"{name} (يوم تعويضي)", obs_dt)
+        self.assertNoNonObservedHoliday(obs_dt)
 
     def test_eid_al_fitr(self):
         name = "عيد الفطر المبارك"
@@ -244,6 +251,7 @@ class TestEgypt(CommonCountryTests, TestCase):
             "2023-06-27",
             "2024-06-15",
             "2025-06-05",
+            "2026-05-26",
         )
         self.assertIslamicNoEstimatedHolidayName(name, self.full_range)
 
@@ -273,6 +281,10 @@ class TestEgypt(CommonCountryTests, TestCase):
             "2025-06-06",
             "2025-06-07",
             "2025-06-08",
+            "2026-05-27",
+            "2026-05-28",
+            "2026-05-29",
+            "2026-05-31",
         )
         self.assertIslamicNoEstimatedHolidayName(name, self.full_range)
 
@@ -290,6 +302,7 @@ class TestEgypt(CommonCountryTests, TestCase):
             "2023-07-01",
             "2024-06-19",
             "2025-06-09",
+            "2026-05-30",
         )
         self.assertGovernmentIslamicNoEstimatedHolidayName(name, range(2018, self.end_year))
         self.assertNoGovernmentIslamicNoEstimatedHolidayName(name, range(self.start_year, 2018))
