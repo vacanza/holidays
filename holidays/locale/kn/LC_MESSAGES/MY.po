@@ -249,7 +249,7 @@ msgstr "ಈದ್ ಅಲ್-ಫಿತ್ರ್ (ಹೆಚ್ಚುವರಿ ರ�
 
 #. Silver Jubilee of the Sultan of Selangor.
 msgid "Sambutan Jubli Perak Pemerintahan Sultan Selangor"
-msgstr ""
+msgstr "ಸೆಲಂಗೋರ್ ಸುಲ್ತಾನರ ಆಳ್ವಿಕೆಯ ಬೆಳ್ಳಿ ಜಯಂತಿ ಆಚರಣೆ"
 
 #. Day of Installation of the 15th Yang di-Pertuan Agong.
 msgid "Hari Pertabalan Yang di-Pertuan Agong ke-15"
