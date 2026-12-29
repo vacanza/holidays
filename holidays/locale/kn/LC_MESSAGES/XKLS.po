@@ -14,11 +14,11 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.111\n"
+"Project-Id-Version: Holidays 0.112\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2026-11-28 09:30+0530\n"
-"PO-Revision-Date: 2026-12-04 22:29+0530\n"
-"Last-Translator: Minal Padala <minalpadala8789@gmail.com>\n"
+"PO-Revision-Date: 2026-12-29 12:37+0530\n"
+"Last-Translator: minalpadala8789-ctrl <minalpadala8789@gmail.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: kn\n"
 "MIME-Version: 1.0\n"
@@ -26,10 +26,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Lingva 5.0.7\n"
 "X-Source-Language: ms_MY\n"
-
-#. Islamic New Year.
-msgid "Awal Muharam"
-msgstr "ಇಸ್ಲಾಮಿಕ್ ಹೊಸ ವರ್ಷ"
 
 #. Day of Installation of the 13th Yang di-Pertuan Agong.
 msgid "Hari Pertabalan Yang di-Pertuan Agong ke-13"
@@ -46,3 +42,6 @@ msgstr "ಈದ್ ಅಲ್-ಫಿತ್ರ್"
 #. Day of Installation of the 14th Yang di-Pertuan Agong.
 msgid "Hari Pertabalan Yang di-Pertuan Agong ke-14"
 msgstr "14ನೇ ಯಾಂಗ್ ಡಿ-ಪೆರ್ಟುವಾನ್ ಅಗಾಂಗ್ ಅವರ ಪಟ್ಟಾಭಿಷೇಕದ ದಿನ"
+
+#~ msgid "Awal Muharam"
+#~ msgstr "ಇಸ್ಲಾಮಿಕ್ ಹೊಸ ವರ್ಷ"

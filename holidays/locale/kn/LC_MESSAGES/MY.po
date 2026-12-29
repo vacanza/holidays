@@ -14,11 +14,11 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.105\n"
+"Project-Id-Version: Holidays 0.112\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2024-10-01 15:58+0700\n"
-"PO-Revision-Date: 2026-09-08 23:06+0300\n"
-"Last-Translator: Minal Padala <minalpadala8789@gmail.com>\n"
+"PO-Revision-Date: 2026-12-29 12:37+0530\n"
+"Last-Translator: minalpadala8789-ctrl <minalpadala8789@gmail.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: kn\n"
 "MIME-Version: 1.0\n"
@@ -166,6 +166,7 @@ msgstr "ಈದ್ ಅಲ್-ಫಿತ್ರ್ (ಮೂರನೇ ದಿನ)"
 #. Birthday of the Sultan of Negeri Sembilan.
 msgid "Hari Keputeraan Yang di-Pertuan Besar Negeri Sembilan"
 msgstr "ಯಾಂಗ್ ಡಿ-ಪೆರ್ತುವಾನ್ ಬೆಸಾರ್ ನೆಗೇರಿ ಸೆಂಬಿಲಾನ್ ಅವರ ಜನ್ಮದಿನ"
+
 #. The Sultan of Pahang Hol.
 msgid "Hari Hol Sultan Pahang"
 msgstr "ಪಹಾಂಗ್ ಸುಲ್ತಾನರ ಹೋಲ್ ದಿನ"
@@ -246,6 +247,10 @@ msgstr "ಮಲೇಷ್ಯಾ ಕಪ್ ರಜೆ"
 msgid "Hari Raya Puasa (pergantian hari)"
 msgstr "ಈದ್ ಅಲ್-ಫಿತ್ರ್ (ಹೆಚ್ಚುವರಿ ರಜೆ)"
 
+#. Silver Jubilee of the Sultan of Selangor.
+msgid "Sambutan Jubli Perak Pemerintahan Sultan Selangor"
+msgstr ""
+
 #. Day of Installation of the 15th Yang di-Pertuan Agong.
 msgid "Hari Pertabalan Yang di-Pertuan Agong ke-15"
 msgstr "15ನೇ ಯಾಂಗ್ ಡಿ-ಪೆರ್ಟುವಾನ್ ಅಗಾಂಗ್ ಅವರ ಪಟ್ಟಾಭಿಷೇಕದ ದಿನ"
@@ -257,4 +262,3 @@ msgstr "2017 SEA ಗೇಮ್ಸ್ ಸ್ಮರಣಾರ್ಥ ಹೆಚ್ಚ�
 #. Day of Installation of the 16th Yang di-Pertuan Agong.
 msgid "Hari Pertabalan Yang di-Pertuan Agong ke-16"
 msgstr "16ನೇ ಯಾಂಗ್ ಡಿ-ಪೆರ್ಟುವಾನ್ ಅಗಾಂಗ್ ಅವರ ಪಟ್ಟಾಭಿಷೇಕದ ದಿನ"
-
