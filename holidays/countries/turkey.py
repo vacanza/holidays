@@ -139,9 +139,9 @@ class Turkey(HolidayBase, InternationalHolidays, IslamicHolidays, StaticHolidays
                 )
 
         self._add_holiday_oct_28(
-            # Republic Day.
             self._format_holiday_name(
                 begin_1pm_label if self._year >= 1981 else begin_afternoon_label,
+                # Republic Day.
                 tr("Cumhuriyet Bayramı"),
             )
         )

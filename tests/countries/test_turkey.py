@@ -55,8 +55,9 @@ class TestTurkey(CommonCountryTests, TestCase):
         self.assertHolidayName(name_1939, (f"{year}-05-19" for year in range(1939, 1981)))
         self.assertHolidayName(name_1981, (f"{year}-05-19" for year in range(1981, self.end_year)))
         self.assertNoHoliday(f"{year}-05-19" for year in range(self.start_year, 1939))
-        self.assertNoHolidayName(name_1939, range(self.start_year, 1939))
-        self.assertNoHolidayName(name_1939, range(1981, self.end_year))
+        self.assertNoHolidayName(
+            name_1939, range(self.start_year, 1939), range(1981, self.end_year)
+        )
         self.assertNoHolidayName(name_1981, range(self.start_year, 1981))
 
     def test_freedom_and_constitution_day(self):
