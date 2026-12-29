@@ -30,7 +30,6 @@ from holidays.observed_holiday_base import (
     ObservedHolidayBase,
     SAT_TO_NEXT_MON,
     SUN_TO_NEXT_MON,
-    SUN_TO_NEXT_TUE,
     SAT_SUN_TO_NEXT_MON_TUE,
 )
 
@@ -41,13 +40,16 @@ class BosniaAndHerzegovina(
     """Bosnia and Herzegovina holidays.
 
     References:
+        * <https://fbihvlada.gov.ba/bs/fmrsp-3-januar-neradni-dan-11386>
+        * <https://fbihvlada.gov.ba/hr/obiljezavanje-praznika-rada-neradni-dani-subota-nedjelja-i-ponedjeljak>
         * <https://en.wikipedia.org/wiki/Public_holidays_in_Bosnia_and_Herzegovina>
         * <https://web.archive.org/web/20250415045455/https://www.paragraf.ba/neradni-dani-fbih.html>
         * <https://web.archive.org/web/20250415085409/https://www.paragraf.ba/neradni-dani-republike-srpske.html>
         * <https://web.archive.org/web/20250414212923/https://www.paragraf.ba/neradni-dani-brcko.html>
 
     Observed holidays rules:
-        * BIH: if first day of New Year's Day and Labor Day fall on Sunday, observed on Tuesday.
+        * BIH: if either of the first two days of January or May falls on Sunday,
+          the third day of that month is also a holiday.
         * BRC: if holiday fall on Sunday, observed on next working day.
         * SRP: if second day of New Year's Day and Labor Day fall on Sunday, observed on Monday.
     """
@@ -126,7 +128,7 @@ class BosniaAndHerzegovina(
     def _populate_subdiv_bih_public_holidays(self):
         # New Year's Day.
         name = tr("Nova godina")
-        self._add_observed(self._add_new_years_day(name), rule=SUN_TO_NEXT_TUE)
+        self._add_observed(self._add_new_years_day(name), name=name, rule=SAT_SUN_TO_NEXT_MON_TUE)
         self._add_new_years_day_two(name)
 
         # Orthodox Christmas Eve.
@@ -152,7 +154,7 @@ class BosniaAndHerzegovina(
 
         # International Labor Day.
         name = tr("Međunarodni praznik rada")
-        self._add_observed(self._add_labor_day(name), rule=SUN_TO_NEXT_TUE)
+        self._add_observed(self._add_labor_day(name), name=name, rule=SAT_SUN_TO_NEXT_MON_TUE)
         self._add_labor_day_two(name)
 
         # Victory Day.
