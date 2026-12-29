@@ -26,6 +26,7 @@ class TestRomania(CommonCountryTests, TestCase):
         super().test_no_holidays()
 
         self.assertNoHolidays(Romania(categories=GOVERNMENT, years=range(self.start_year, 2019)))
+        self.assertNoHolidays(Romania(categories=GOVERNMENT, years=2026))
 
     def test_new_years_day(self):
         self.assertHolidayName(
