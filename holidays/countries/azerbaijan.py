@@ -145,13 +145,13 @@ class Azerbaijan(ObservedHolidayBase, InternationalHolidays, IslamicHolidays, St
 
         if self._year >= 1993:
             # Eid al-Fitr.
-            name = tr("Ramazan bayrami")
+            name = tr("Ramazan bayramı")
             dts_bairami.update(self._add_eid_al_fitr_day(name))
             if self._year >= 2006:
                 dts_bairami.update(self._add_eid_al_fitr_day_two(name))
 
             # Eid al-Adha.
-            name = tr("Qurban bayrami")
+            name = tr("Qurban bayramı")
             dts_bairami.update(self._add_eid_al_adha_day(name))
             if self._year >= 2007:
                 dts_bairami.update(self._add_eid_al_adha_day_two(name))
@@ -162,7 +162,7 @@ class Azerbaijan(ObservedHolidayBase, InternationalHolidays, IslamicHolidays, St
         if self.observed and self._year >= 2006:
             self._populate_observed(dts_observed.union(dts_bairami), multiple=True)
 
-            bayrami_names = (self.tr("Qurban bayrami"), self.tr("Ramazan bayrami"))
+            bayrami_names = (self.tr("Qurban bayramı"), self.tr("Ramazan bayramı"))
             # 6. If the holidays of Qurban and Ramadan coincide with another holiday
             # that is not considered a working day, the next working day is considered a rest day.
             for dt_observed in sorted(dts_bairami.difference(dts_non_observed)):
@@ -251,7 +251,7 @@ class AzerbaijanStaticHolidays:
         * <https://web.archive.org/web/20250421013220/https://www.msk.gov.az/en/elections/pages/municipal-elections/belediyye-29-01-2025>
     """
 
-    eid_al_adha = tr("Qurban bayrami")
+    eid_al_adha = tr("Qurban bayramı")
 
     # Substituted date format.
     substituted_date_format = tr("%d.%m.%Y")

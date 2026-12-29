@@ -323,7 +323,7 @@ class TestAzerbaijan(CommonCountryTests, WorkingDayTests, TestCase):
         self.assertNoNonObservedHoliday(obs_dts)
 
     def test_eid_al_fitr(self):
-        name = "Ramazan bayrami"
+        name = "Ramazan bayramı"
         self.assertHolidayName(
             name,
             "2005-11-03",
@@ -366,7 +366,7 @@ class TestAzerbaijan(CommonCountryTests, WorkingDayTests, TestCase):
         self.assertNoNonObservedHoliday(obs_dts)
 
     def test_eid_al_adha(self):
-        name = "Qurban bayrami"
+        name = "Qurban bayramı"
         self.assertHolidayName(
             name,
             "2006-01-10",
@@ -459,18 +459,18 @@ class TestAzerbaijan(CommonCountryTests, WorkingDayTests, TestCase):
             ("2022-03-23", "Novruz bayramı"),
             ("2022-03-24", "Novruz bayramı"),
             ("2022-03-25", "Novruz bayramı (müşahidə olunur)"),
-            ("2022-05-02", "Ramazan bayrami"),
-            ("2022-05-03", "Ramazan bayrami"),
+            ("2022-05-02", "Ramazan bayramı"),
+            ("2022-05-03", "Ramazan bayramı"),
             ("2022-05-09", "Faşizm üzərində qələbə günü"),
             ("2022-05-28", "Müstəqillik Günü"),
             ("2022-05-30", "Müstəqillik Günü (müşahidə olunur)"),
             ("2022-06-15", "Azərbaycan xalqının milli qurtuluş günü"),
             ("2022-06-26", "Azərbaycan Respublikasının Silahlı Qüvvələri günü"),
             ("2022-06-27", "Azərbaycan Respublikasının Silahlı Qüvvələri günü (müşahidə olunur)"),
-            ("2022-07-09", "Qurban bayrami"),
-            ("2022-07-10", "Qurban bayrami"),
-            ("2022-07-11", "Qurban bayrami (müşahidə olunur)"),
-            ("2022-07-12", "Qurban bayrami (müşahidə olunur)"),
+            ("2022-07-09", "Qurban bayramı"),
+            ("2022-07-10", "Qurban bayramı"),
+            ("2022-07-11", "Qurban bayramı (müşahidə olunur)"),
+            ("2022-07-12", "Qurban bayramı (müşahidə olunur)"),
             ("2022-11-07", "İstirahət günü (05.11.2022 ilə əvəz edilmişdir)"),
             ("2022-11-08", "Zəfər Günü"),
             ("2022-11-09", "Azərbaycan Respublikasının Dövlət bayrağı günü"),
@@ -499,17 +499,17 @@ class TestAzerbaijan(CommonCountryTests, WorkingDayTests, TestCase):
             ("2023-03-22", "Novruz bayramı"),
             ("2023-03-23", "Novruz bayramı"),
             ("2023-03-24", "Novruz bayramı"),
-            ("2023-04-21", "Ramazan bayrami"),
-            ("2023-04-22", "Ramazan bayrami"),
-            ("2023-04-24", "Ramazan bayrami (müşahidə olunur)"),
+            ("2023-04-21", "Ramazan bayramı"),
+            ("2023-04-22", "Ramazan bayramı"),
+            ("2023-04-24", "Ramazan bayramı (müşahidə olunur)"),
             ("2023-05-09", "Faşizm üzərində qələbə günü"),
             ("2023-05-28", "Müstəqillik Günü"),
             ("2023-05-29", "Müstəqillik Günü (müşahidə olunur)"),
             ("2023-06-15", "Azərbaycan xalqının milli qurtuluş günü"),
             ("2023-06-26", "Azərbaycan Respublikasının Silahlı Qüvvələri günü"),
             ("2023-06-27", "İstirahət günü (24.06.2023 ilə əvəz edilmişdir)"),
-            ("2023-06-28", "Qurban bayrami"),
-            ("2023-06-29", "Qurban bayrami"),
+            ("2023-06-28", "Qurban bayramı"),
+            ("2023-06-29", "Qurban bayramı"),
             ("2023-06-30", "İstirahət günü (25.06.2023 ilə əvəz edilmişdir)"),
             ("2023-09-27", "Anım Günü"),
             ("2023-10-18", "Müstəqilliyin Bərpası Günü"),
