@@ -287,6 +287,7 @@ COUNTRIES: RegistryDict = {
 }
 
 FINANCIAL: RegistryDict = {
+    "abu_dhabi_securities_exchange": ("AbuDhabiSecuritiesExchange", "XADS", "ADX"),
     "australian_securities_exchange": ("AustralianSecuritiesExchange", "XASX", "ASX"),
     "bolsa_de_valores_de_colombia": ("BolsaDeValoresDeColombia", "XBOG", "BVC"),
     "bolsa_mexicana_de_valores": ("BolsaMexicanaDeValores", "XMEX", "BMV"),
@@ -295,6 +296,7 @@ FINANCIAL: RegistryDict = {
     "bombay_stock_exchange": ("BombayStockExchange", "XBOM", "BSE"),
     "borsa_istanbul": ("BorsaIstanbul", "XIST", "BIST"),
     "brasil_bolsa_balcao": ("BrasilBolsaBalcao", "BVMF", "B3"),
+    "bratislava_stock_exchange": ("BratislavaStockExchange", "XBRA", "BSSE"),
     "budapest_stock_exchange": ("BudapestStockExchange", "XBUD", "BET"),
     "bursa_malaysia": ("BursaMalaysia", "XKLS", "MYX"),
     "chicago_mercantile_exchange": ("ChicagoMercantileExchange", "XCME", "CME"),

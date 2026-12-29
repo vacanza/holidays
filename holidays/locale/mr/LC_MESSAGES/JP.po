@@ -1,0 +1,129 @@
+#  holidays
+#  --------
+#  A fast, efficient Python library for generating country, province and state
+#  specific sets of holidays on the fly. It aims to make determining whether a
+#  specific date is a holiday as fast and flexible as possible.
+#
+#  Authors: Vacanza Team and individual contributors (see CONTRIBUTORS file)
+#           dr-prodigy <dr.prodigy.github@gmail.com> (c) 2017-2023
+#           ryanss <ryanssdev@icloud.com> (c) 2014-2017
+#  Website: https://github.com/vacanza/holidays
+#  License: MIT (see LICENSE file)
+#
+# Japan holidays mr localization.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Holidays 0.112\n"
+"Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
+"POT-Creation-Date: 2023-07-23 15:45+0300\n"
+"PO-Revision-Date: 2026-12-20 12:00+0530\n"
+"Last-Translator: Vaishnavi Bardapure <bardapurevaishnavi1@gmail.com>\n"
+"Language-Team: Holidays Localization Team\n"
+"Language: mr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Lingua 4.15.0\n"
+"X-Generator: Poedit 3.7\n"
+"X-Source-Language: ja\n"
+
+#. Substitute Holiday.
+msgid "振替休日"
+msgstr "पर्यायी सुट्टी"
+
+#. National Holiday.
+msgid "国民の休日"
+msgstr "राष्ट्रीय सुट्टी"
+
+#. New Year's Day.
+msgid "元日"
+msgstr "नवीन वर्षाचा दिवस"
+
+#. Coming of Age Day.
+msgid "成人の日"
+msgstr "प्रौढत्व दिन"
+
+#. Foundation Day.
+msgid "建国記念の日"
+msgstr "राष्ट्रीय स्थापना दिन"
+
+#. Emperor's Birthday.
+msgid "天皇誕生日"
+msgstr "सम्राटाचा वाढदिवस"
+
+#. Vernal Equinox Day.
+msgid "春分の日"
+msgstr "वसंत संपात दिन"
+
+#. Showa Day.
+msgid "昭和の日"
+msgstr "शोवा दिन"
+
+#. Constitution Day.
+msgid "憲法記念日"
+msgstr "संविधान दिन"
+
+#. Greenery Day.
+msgid "みどりの日"
+msgstr "हरित दिन"
+
+#. Children's Day.
+msgid "こどもの日"
+msgstr "बाल दिन"
+
+#. Marine Day.
+msgid "海の日"
+msgstr "समुद्र दिन"
+
+#. Mountain Day.
+msgid "山の日"
+msgstr "पर्वत दिन"
+
+#. Respect for the Aged Day.
+msgid "敬老の日"
+msgstr "ज्येष्ठ नागरिक आदर दिन"
+
+#. Autumnal Equinox Day.
+msgid "秋分の日"
+msgstr "शरद संपात दिन"
+
+#. Sports Day.
+msgid "スポーツの日"
+msgstr "क्रीडा दिन"
+
+#. Physical Education Day.
+msgid "体育の日"
+msgstr "शारीरिक शिक्षण दिन"
+
+#. Culture Day.
+msgid "文化の日"
+msgstr "संस्कृती दिन"
+
+#. Labor Thanksgiving Day.
+msgid "勤労感謝の日"
+msgstr "कामगार आभार दिन"
+
+#. Bank Holiday.
+msgid "銀行休業日"
+msgstr "बँक सुट्टी"
+
+#. The Crown Prince marriage ceremony.
+msgid "結婚の儀"
+msgstr "युवराजाचा विवाह सोहळा"
+
+#. State Funeral of Emperor Shōwa.
+msgid "大喪の礼"
+msgstr "सम्राट शोवा यांचे शासकीय इतमामात अंत्यसंस्कार"
+
+#. Enthronement ceremony.
+msgid "即位礼正殿の儀"
+msgstr "राज्यारोहण सोहळा"
+
+#. Enthronement day.
+msgid "天皇の即位の日"
+msgstr "सम्राटाचा राज्यारोहण दिन"
+
+#. Enthronement ceremony.
+msgid "即位礼正殿の儀が行われる日"
+msgstr "सम्राटाचा राज्यारोहण सोहळा दिन"

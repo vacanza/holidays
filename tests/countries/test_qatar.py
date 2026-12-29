@@ -57,6 +57,17 @@ class TestQatar(CommonCountryTests, TestCase):
         name = "اليوم الوطني لقطر"
         self.assertHolidayName(name, (f"{year}-12-18" for year in range(2007, self.end_year)))
         self.assertNoHolidayName(name, range(self.start_year, 2007))
+        self.assertHolidayName(
+            name,
+            "2013-12-19",
+            "2015-12-20",
+            "2017-12-17",
+            "2019-12-19",
+            "2020-12-17",
+            "2021-12-19",
+            "2023-12-17",
+            "2024-12-19",
+        )
 
     def test_eid_al_fitr(self):
         name = "عيد الفطر"

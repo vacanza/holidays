@@ -125,6 +125,7 @@ class TestSwitzerland(CommonCountryTests, TestCase):
         # When holiday present in NE.
         ne_years = {1978, 1984, 1989, 1995, 2006, 2012, 2017, 2023, 2034, 2040, 2045}
         self.assertSubdivNeHolidayName(name, (f"{year}-01-02" for year in ne_years))
+        self.assertSubdivNeNonObservedHolidayName(name, (f"{year}-01-02" for year in ne_years))
         self.assertNoSubdivNeHoliday(
             f"{year}-01-02" for year in self.full_range if year not in ne_years
         )
@@ -531,10 +532,11 @@ class TestSwitzerland(CommonCountryTests, TestCase):
                 self.assertNoHolidayName(name, holidays)
 
         # When holiday present in NE.
-        ne_years_have = {1977, 1983, 1988, 1994, 2005, 2011, 2016, 2022, 2033, 2039, 2044}
-        self.assertSubdivNeHolidayName(name, (f"{year}-12-26" for year in ne_years_have))
+        ne_years = {1977, 1983, 1988, 1994, 2005, 2011, 2016, 2022, 2033, 2039, 2044}
+        self.assertSubdivNeHolidayName(name, (f"{year}-12-26" for year in ne_years))
+        self.assertSubdivNeNonObservedHolidayName(name, (f"{year}-12-26" for year in ne_years))
         self.assertNoSubdivNeHoliday(
-            f"{year}-12-26" for year in self.full_range if year not in ne_years_have
+            f"{year}-12-26" for year in self.full_range if year not in ne_years
         )
 
         # When holiday not present in AI, AR, UR.
@@ -567,6 +569,11 @@ class TestSwitzerland(CommonCountryTests, TestCase):
             self.assertHolidayName(
                 name,
                 self.subdiv_holidays[subdiv],
+                (year for year in self.full_range if year not in ai_ar_ur_years_dont),
+            )
+            self.assertNonObservedHolidayName(
+                name,
+                self.subdiv_holidays_non_observed[subdiv],
                 (year for year in self.full_range if year not in ai_ar_ur_years_dont),
             )
             self.assertNoHoliday(

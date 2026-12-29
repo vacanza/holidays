@@ -130,8 +130,9 @@ class TestBhutan(CommonCountryTests, TestCase):
             "2023-06-28",
             "2024-06-16",
             "2025-07-05",
+            "2027-07-13",
         )
-        self.assertHolidayName(name, range(self.start_year, 2027), range(2028, self.end_year))
+        self.assertHolidayName(name, self.full_range)
 
     def test_first_sermon_lord_buddha(self):
         name = "སྟོན་པ་མཆོག་ཝ་ར་ན་སིར་བདེན་བཞིའི་ཆོས་འཁོར་བསྐོར་བའི་དུས་ཆེན་ངལ་གསོ།"
@@ -174,8 +175,10 @@ class TestBhutan(CommonCountryTests, TestCase):
             "2023-10-24",
             "2024-10-12",
             "2025-10-02",
+            "2026-10-21",
+            "2027-10-10",
         )
-        self.assertHolidayName(name, (*range(self.start_year, 2012), *range(2014, 2025)))
+        self.assertHolidayName(name, range(self.start_year, 2028))
 
     def test_descending_day_lord_buddha(self):
         name = "རྒྱལ་བ་ལྷ་ལས་བབས་པའི་དུས་ཆེན་ངལ་གསོ།"
@@ -204,6 +207,7 @@ class TestBhutan(CommonCountryTests, TestCase):
                     "2023-09-20",
                     "2024-09-09",
                     "2025-09-28",
+                    "2027-10-06",
                 )
                 self.assertHolidayName(name, holidays, self.full_range)
             else:
@@ -316,6 +320,33 @@ class TestBhutan(CommonCountryTests, TestCase):
             ("2024-11-11", "Birth Anniversary of the 4th Druk Gyalpo - Constitution Day"),
             ("2024-11-22", "Descending Day of Lord Buddha"),
             ("2024-12-17", "National Day"),
+        )
+
+    def test_l10n_hi(self):
+        self.assertLocalizedHolidays(
+            "hi",
+            ("2024-01-02", "शीतकालीन अयनांत"),
+            ("2024-01-12", "पारंपरिक अर्पण दिवस"),
+            ("2024-02-10", "लोसार"),
+            ("2024-02-11", "लोसार"),
+            ("2024-02-21", "महामहिम राजा की जयंती"),
+            ("2024-02-22", "महामहिम राजा की जयंती"),
+            ("2024-02-23", "महामहिम राजा की जयंती"),
+            ("2024-04-18", "झाबद्रुंग की पुण्यतिथि"),
+            ("2024-05-02", "तीसरे द्रुक ग्यालपो की जयंती"),
+            ("2024-05-23", "भगवान बुद्ध का परिनिर्वाण दिवस"),
+            ("2024-06-16", "गुरु रिनपोछे की जयंती"),
+            ("2024-07-10", "भगवान बुद्ध का प्रथम धर्मोपदेश दिवस"),
+            ("2024-09-09", "थिम्पू द्रुबचो"),
+            ("2024-09-13", "थिम्पू त्शेचु"),
+            ("2024-09-14", "थिम्पू त्शेचु"),
+            ("2024-09-15", "थिम्पू त्शेचु"),
+            ("2024-09-23", "पावन वर्षा दिवस"),
+            ("2024-10-12", "दशैं"),
+            ("2024-11-01", "महामहिम राजा का राज्याभिषेक दिवस"),
+            ("2024-11-11", "चौथे द्रुक ग्यालपो की जयंती - संविधान दिवस"),
+            ("2024-11-22", "भगवान बुद्ध का स्वर्ग से अवतरण दिवस"),
+            ("2024-12-17", "राष्ट्रीय दिवस"),
         )
 
     def test_l10n_kn(self):

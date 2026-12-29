@@ -62,6 +62,8 @@ class TestIsleOfMan(CommonCountryTests, TestCase):
             "2023-06-02",
             "2024-06-07",
             "2025-06-06",
+            "2027-06-11",
+            "2028-06-09",
         )
         self.assertHolidayName(name, self.full_range)
 

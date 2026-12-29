@@ -28,9 +28,13 @@ if TYPE_CHECKING:
     from holidays.holiday_base import HolidayBase
 
 # iCal-specific constants
-CONTENT_LINE_MAX_LENGTH = 75
 CONTENT_LINE_DELIMITER = "\r\n"
 CONTENT_LINE_DELIMITER_WRAP = f"{CONTENT_LINE_DELIMITER} "
+CONTENT_LINE_MAX_LENGTH = 75
+# C0 (except HTAB) and DEL control characters are not allowed in a `TEXT` value.
+# LF is not matched here as line breaks are escaped separately.
+CONTROL_CHARACTERS_PATTERN = re.compile(r"[\x00-\x08\x0b-\x1f\x7f]")
+LINE_BREAK_PATTERN = re.compile(r"\r\n|[\n\r\x0b\x0c\x1c-\x1e\x85\u2028\u2029]")
 UID_DOMAIN = "holidays.vacanza.dev"
 UID_NAMESPACE = uuid.uuid5(uuid.NAMESPACE_DNS, UID_DOMAIN)
 
@@ -214,6 +218,12 @@ class ICalExporter:
     def _escape_text(self, text: str) -> str:
         """Escape special characters in a `TEXT` value per RFC 5545.
 
+        Backslashes, semicolons and commas are backslash-escaped, line breaks
+        (anything `str.splitlines` treats as a line boundary, e.g. `CRLF`, `CR`,
+        `LF`, `U+0085`, `U+2028`, `U+2029`) are encoded as a literal `\\n`
+        (trailing ones included), and the remaining control characters (except
+        `HTAB`) are removed, as they are not allowed in a `TEXT` value.
+
         Args:
             text:
                 The text to escape.
@@ -221,7 +231,13 @@ class ICalExporter:
         Returns:
             The escaped text.
         """
-        return text.replace("\\", "\\\\").replace(",", "\\,")
+        return (
+            CONTROL_CHARACTERS_PATTERN.sub("", LINE_BREAK_PATTERN.sub("\n", text))
+            .replace("\\", "\\\\")
+            .replace(";", "\\;")
+            .replace(",", "\\,")
+            .replace("\n", "\\n")
+        )
 
     def _fold_line(self, line: str) -> str:
         """Fold long lines according to RFC 5545.
@@ -295,7 +311,9 @@ class ICalExporter:
         yield f"DTSTART;VALUE=DATE:{dt:%Y%m%d}"
         yield f"DURATION:P{holiday_length}D"
         if len(self.holidays.categories) == 1:
-            yield f"CATEGORIES:{next(iter(self.holidays.categories)).upper()}"
+            yield self._fold_line(
+                f"CATEGORIES:{self._escape_text(next(iter(self.holidays.categories)).upper())}"
+            )
         yield "END:VEVENT"
 
     def generate(self, return_bytes: bool = False) -> str | bytes:

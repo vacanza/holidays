@@ -13,6 +13,11 @@
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:  # Static analysis only. Runtime names are loaded lazily below.
+    from holidays.financial.abu_dhabi_securities_exchange import (
+        AbuDhabiSecuritiesExchange,
+        XADS,
+        ADX,
+    )
     from holidays.financial.australian_securities_exchange import (
         AustralianSecuritiesExchange,
         XASX,
@@ -33,6 +38,7 @@ if TYPE_CHECKING:  # Static analysis only. Runtime names are loaded lazily below
     from holidays.financial.bombay_stock_exchange import BombayStockExchange, XBOM, BSE
     from holidays.financial.borsa_istanbul import BorsaIstanbul, XIST, BIST
     from holidays.financial.brasil_bolsa_balcao import BrasilBolsaBalcao, BVMF, B3
+    from holidays.financial.bratislava_stock_exchange import BratislavaStockExchange, XBRA, BSSE
     from holidays.financial.budapest_stock_exchange import BudapestStockExchange, XBUD, BET
     from holidays.financial.bursa_malaysia import BursaMalaysia, XKLS, MYX
     from holidays.financial.chicago_mercantile_exchange import ChicagoMercantileExchange, XCME, CME

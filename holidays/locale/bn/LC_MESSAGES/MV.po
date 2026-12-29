@@ -1,0 +1,93 @@
+#  holidays
+#  --------
+#  A fast, efficient Python library for generating country, province and state
+#  specific sets of holidays on the fly. It aims to make determining whether a
+#  specific date is a holiday as fast and flexible as possible.
+#
+#  Authors: Vacanza Team and individual contributors (see CONTRIBUTORS file)
+#           dr-prodigy <dr.prodigy.github@gmail.com> (c) 2017-2023
+#           ryanss <ryanssdev@icloud.com> (c) 2014-2017
+#  Website: https://github.com/vacanza/holidays
+#  License: MIT (see LICENSE file)
+#
+# Maldives holidays bn localization.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Holidays 0.112\n"
+"Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
+"POT-Creation-Date: 2026-12-16 23:52+0530\n"
+"PO-Revision-Date: 2026-12-17 00:07+0530\n"
+"Last-Translator: Farhan Mallik <farhanmallick2005@gmail.com>\n"
+"Language-Team: Holidays Localization Team\n"
+"Language: bn\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Lingva 5.0.7\n"
+"X-Source-Language: dv\n"
+
+#. %s (estimated).
+#, c-format
+msgid "%s (އަންދާޒާކުރި)"
+msgstr "%s (আনুমানিক)"
+
+#. New Year's Day.
+msgid "މީލާދީ އާ އަހަރު ފެށޭ ދުވަސް"
+msgstr "নববর্ষের দিন"
+
+#. International Worker's Day.
+msgid "ބައިނަލްއަޤްވާމީ މަސައްކަތްތެރިންގެ ދުވަސް"
+msgstr "আন্তর্জাতিক শ্রমিক দিবস"
+
+#. Independence Day.
+msgid "މިނިވަން ދުވަސް"
+msgstr "স্বাধীনতা দিবস"
+
+#. Victory Day.
+msgid "ނަޞްރުގެ ދުވަސް"
+msgstr "বিজয় দিবস"
+
+#. Republic Day.
+msgid "ޖުމްހޫރީ ދުވަސް"
+msgstr "প্রজাতন্ত্র দিবস"
+
+#. First Day of Ramadan.
+msgid "ރަމަޟާން މަސް ފެށޭ ދުވަސް"
+msgstr "রমজানের প্রথম দিন"
+
+#. Eid al-Fitr.
+msgid "ފިޠުރުޢީދު ދުވަސް"
+msgstr "ঈদুল ফিতর"
+
+#. Eid al-Fitr Holiday.
+msgid "ފިޠުރުޢީދުގެ މުނާސަބަތުގައި"
+msgstr "ঈদুল ফিতরের ছুটি"
+
+#. Day of Arafah.
+msgid "ޙައްޖުދުވަސް"
+msgstr "আরাফাত দিবস"
+
+#. Eid al-Adha.
+msgid "އަޟްޙާޢީދު ދުވަސް"
+msgstr "ঈদুল আজহা"
+
+#. Eid al-Adha Holiday.
+msgid "އަޟްޙާޢީދުގެ މުނާސަބަތުގައި"
+msgstr "ঈদুল আজহার ছুটি"
+
+#. Islamic New Year.
+msgid "ހިޖުރީ އާ އަހަރު ފެށޭ ދުވަސް"
+msgstr "ইসলামি নববর্ষ"
+
+#. National Day.
+msgid "ޤައުމީ ދުވަސް"
+msgstr "জাতীয় দিবস"
+
+#. Prophet's Birthday.
+msgid "ކީރިތި ރަސޫލާގެ ޢީދުމީލާދު"
+msgstr "ঈদে মিলাদুন্নবী"
+
+#. The Day Maldives Embraced Islam.
+msgid "ރާއްޖެ އިސްލާމްވީ ދުވަސް"
+msgstr "মালদ্বীপের ইসলাম গ্রহণের দিন"

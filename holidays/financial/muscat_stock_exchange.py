@@ -10,7 +10,7 @@
 #  Website: https://github.com/vacanza/holidays
 #  License: MIT (see LICENSE file)
 
-from holidays.calendars.gregorian import FEB, OCT
+from holidays.calendars.gregorian import FEB, APR, OCT
 from holidays.constants import PUBLIC
 from holidays.countries.oman import Oman
 from holidays.groups import StaticHolidays
@@ -31,7 +31,7 @@ class MuscatStockExchange(Oman):
     market = "XMUS"
     parent_entity = Oman
     supported_categories = (PUBLIC,)  # type: ignore[assignment]
-    start_year = 2020
+    start_year = 2014
 
     def __init__(self, *args, **kwargs):
         StaticHolidays.__init__(self, MuscatStockExchangeStaticHolidays)
@@ -57,6 +57,7 @@ class MuscatStockExchangeStaticHolidays:
     """Muscat Stock Exchange (MSX) special holidays.
 
     References:
+        * [April 2019 trading cancellation](https://web.archive.org/web/20261216152508/https://www.omanobserver.om/ampArticle/33867)
         * [Cyclone Shaheen 2021](https://web.archive.org/web/20261213124308/https://timesofoman.com/article/107442-cyclone-shaheen-two-days-holiday-declared-in-oman)
         * [MSX Closure 2021](https://web.archive.org/web/20261213124302/https://www.mubasher.info/news/21256293/)
         * [Weather 2024](https://web.archive.org/web/20261213124306/https://www.omanobserver.om/article/1149504/oman/weather/monday-declared-official-holiday-due-to-weather-conditions)
@@ -66,6 +67,7 @@ class MuscatStockExchangeStaticHolidays:
     market_closure = tr("إغلاق السوق")
 
     special_public_holidays = {
+        2019: (APR, 11, market_closure),
         2021: (
             (OCT, 3, market_closure),
             (OCT, 4, market_closure),
