@@ -1,0 +1,132 @@
+#  holidays
+#  --------
+#  A fast, efficient Python library for generating country, province and state
+#  specific sets of holidays on the fly. It aims to make determining whether a
+#  specific date is a holiday as fast and flexible as possible.
+#
+#  Authors: Vacanza Team and individual contributors (see CONTRIBUTORS file)
+#           dr-prodigy <dr.prodigy.github@gmail.com> (c) 2017-2023
+#           ryanss <ryanssdev@icloud.com> (c) 2014-2017
+#  Website: https://github.com/vacanza/holidays
+#  License: MIT (see LICENSE file)
+#
+# Poland holidays hi localization.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Holidays 0.112\n"
+"Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
+"POT-Creation-Date: 2023-02-15 08:13-0800\n"
+"PO-Revision-Date: 2026-12-29 10:40+0530\n"
+"Last-Translator: Hit Depani <depanihit09@gmail.com>\n"
+"Language-Team: Holidays Localization Team\n"
+"Language: hi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Lingva 5.0.7\n"
+"X-Source-Language: pl\n"
+
+#. New Year's Day.
+msgid "Nowy Rok"
+msgstr "नए साल का दिन"
+
+#. Epiphany.
+msgid "Święto Trzech Króli"
+msgstr "एपिफेनी"
+
+#. Candlemas.
+msgid "Oczyszczenie Najświętszej Marii Panny"
+msgstr "कैंडलमस"
+
+#. Easter Sunday.
+msgid "Niedziela Wielkanocna"
+msgstr "ईस्टर रविवार"
+
+#. Easter Monday.
+msgid "Poniedziałek Wielkanocny"
+msgstr "ईस्टर सोमवार"
+
+#. National Day.
+msgid "Święto Państwowe"
+msgstr "राष्ट्रीय दिवस"
+
+#. National Day of the Third of May.
+msgid "Święto Narodowe Trzeciego Maja"
+msgstr "तीन मई का राष्ट्रीय दिवस"
+
+#. National Victory and Freedom Day.
+msgid "Narodowe Święto Zwycięstwa i Wolności"
+msgstr "राष्ट्रीय विजय और स्वतंत्रता दिवस"
+
+#. Ascension Day.
+msgid "Wniebowstąpienie Pańskie"
+msgstr "स्वर्गारोहण दिवस"
+
+#. Pentecost.
+msgid "Zielone Świątki"
+msgstr "पेंतेकोस्त"
+
+#. Pentecost Monday.
+msgid "Drugi dzień Zielonych Świątek"
+msgstr "पेंतेकोस्त सोमवार"
+
+#. Corpus Christi.
+msgid "Dzień Bożego Ciała"
+msgstr "कॉर्पस क्रिस्टी"
+
+#. Saints Peter and Paul Day.
+msgid "Uroczystość Świętych Apostołów Piotra i Pawła"
+msgstr "संत पीटर और पॉल दिवस"
+
+#. National Day of Rebirth of Poland.
+msgid "Narodowe Święto Odrodzenia Polski"
+msgstr "पोलैंड के पुनर्जन्म का राष्ट्रीय दिवस"
+
+#. Assumption Day.
+msgid "Wniebowzięcie Najświętszej Marii Panny"
+msgstr "धन्य कुँवारी मरियम का स्वर्गारोहण"
+
+#. All Saints' Day.
+msgid "Uroczystość Wszystkich Świętych"
+msgstr "सर्व संत दिवस"
+
+#. National Independence Day.
+msgid "Narodowe Święto Niepodległości"
+msgstr "राष्ट्रीय स्वतंत्रता दिवस"
+
+#. Immaculate Conception of the Blessed Virgin Mary.
+msgid "Niepokalane Poczęcie Najświętszej Marii Panny"
+msgstr "धन्य कुँवारी मरियम का निष्कलंक गर्भाधान"
+
+#. Christmas Eve.
+msgid "Wigilia Bożego Narodzenia"
+msgstr "क्रिसमस की पूर्व संध्या"
+
+#. Christmas Day.
+msgid "Boże Narodzenie (pierwszy dzień)"
+msgstr "क्रिसमस दिवस"
+
+#. Second Day of Christmas.
+msgid "Boże Narodzenie (drugi dzień)"
+msgstr "क्रिसमस का दूसरा दिन"
+
+#. Winter Break.
+msgid "Ferie zimowe"
+msgstr "शीतकालीन अवकाश"
+
+#. Spring Break.
+msgid "Wiosenna przerwa świąteczna"
+msgstr "वसंत अवकाश"
+
+#. Summer Break.
+msgid "Ferie letnie"
+msgstr "ग्रीष्मकालीन अवकाश"
+
+#. Christmas Break.
+msgid "Zimowa przerwa świąteczna"
+msgstr "क्रिसमस अवकाश"
+
+#. National Independence Day - 100th anniversary.
+msgid "Narodowe Święto Niepodległości - 100-lecie"
+msgstr "राष्ट्रीय स्वतंत्रता दिवस - 100वीं वर्षगाँठ"
