@@ -32,6 +32,7 @@ class Azerbaijan(ObservedHolidayBase, InternationalHolidays, IslamicHolidays, St
         * <https://az.wikipedia.org/wiki/Azərbaycanın_dövlət_bayramları_və_xüsusi_günləri>
         * <https://web.archive.org/web/20221007162312/https://sosial.gov.az/en/prod-calendar>
         * <https://web.archive.org/web/20251211151027/https://sosial.gov.az/az/faydali/istehsalat-teqvimi>
+        * [Cabinet of Ministers Decision No. 418 of 16.12.2026](https://web.archive.org/web/20261227061550/https://nk.gov.az/uploads/doc/docs/6b226f97ae739.pdf)
     """
 
     country = "AZ"
@@ -144,13 +145,13 @@ class Azerbaijan(ObservedHolidayBase, InternationalHolidays, IslamicHolidays, St
 
         if self._year >= 1993:
             # Eid al-Fitr.
-            name = tr("Ramazan bayrami")
+            name = tr("Ramazan bayramı")
             dts_bairami.update(self._add_eid_al_fitr_day(name))
             if self._year >= 2006:
                 dts_bairami.update(self._add_eid_al_fitr_day_two(name))
 
             # Eid al-Adha.
-            name = tr("Qurban bayrami")
+            name = tr("Qurban bayramı")
             dts_bairami.update(self._add_eid_al_adha_day(name))
             if self._year >= 2007:
                 dts_bairami.update(self._add_eid_al_adha_day_two(name))
@@ -161,7 +162,7 @@ class Azerbaijan(ObservedHolidayBase, InternationalHolidays, IslamicHolidays, St
         if self.observed and self._year >= 2006:
             self._populate_observed(dts_observed.union(dts_bairami), multiple=True)
 
-            bayrami_names = (self.tr("Qurban bayrami"), self.tr("Ramazan bayrami"))
+            bayrami_names = (self.tr("Qurban bayramı"), self.tr("Ramazan bayramı"))
             # 6. If the holidays of Qurban and Ramadan coincide with another holiday
             # that is not considered a working day, the next working day is considered a rest day.
             for dt_observed in sorted(dts_bairami.difference(dts_non_observed)):
@@ -203,7 +204,7 @@ class AZE(Azerbaijan):
 
 
 class AzerbaijanIslamicHolidays(_CustomIslamicHolidays):
-    EID_AL_ADHA_DATES_CONFIRMED_YEARS = (2002, 2026)
+    EID_AL_ADHA_DATES_CONFIRMED_YEARS = (2002, 2027)
     EID_AL_ADHA_DATES = {
         2002: (FEB, 21),
         2005: (JAN, 22),
@@ -214,7 +215,7 @@ class AzerbaijanIslamicHolidays(_CustomIslamicHolidays):
         2019: (AUG, 12),
     }
 
-    EID_AL_FITR_DATES_CONFIRMED_YEARS = (2002, 2026)
+    EID_AL_FITR_DATES_CONFIRMED_YEARS = (2002, 2027)
     EID_AL_FITR_DATES = {
         2002: (DEC, 4),
         2007: (OCT, 12),
@@ -250,7 +251,7 @@ class AzerbaijanStaticHolidays:
         * <https://web.archive.org/web/20250421013220/https://www.msk.gov.az/en/elections/pages/municipal-elections/belediyye-29-01-2025>
     """
 
-    eid_al_adha = tr("Qurban bayrami")
+    eid_al_adha = tr("Qurban bayramı")
 
     # Substituted date format.
     substituted_date_format = tr("%d.%m.%Y")
