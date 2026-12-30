@@ -50,13 +50,13 @@ class TestTurkey(CommonCountryTests, TestCase):
         self.assertNoHolidayName(name_2009, range(self.start_year, 2009))
 
     def test_ataturk_youth_and_sports_day(self):
-        name_1936 = "Gençlik ve Spor Bayramı"
+        name_1939 = "Gençlik ve Spor Bayramı"
         name_1981 = "Atatürk'ü Anma, Gençlik ve Spor Bayramı"
-        self.assertHolidayName(
-            name_1936, (f"{year}-05-19" for year in range(self.start_year, 1981))
-        )
+        self.assertHolidayName(name_1939, (f"{year}-05-19" for year in range(1939, 1981)))
         self.assertHolidayName(name_1981, (f"{year}-05-19" for year in range(1981, self.end_year)))
-        self.assertNoHolidayName(name_1936, range(1981, self.end_year))
+        self.assertNoHolidayName(
+            name_1939, range(self.start_year, 1939), range(1981, self.end_year)
+        )
         self.assertNoHolidayName(name_1981, range(self.start_year, 1981))
 
     def test_freedom_and_constitution_day(self):
@@ -79,9 +79,16 @@ class TestTurkey(CommonCountryTests, TestCase):
             (f"{year}-10-29" for year in self.full_range),
             (f"{year}-10-30" for year in range(self.start_year, 1981)),
         )
+        name_1936 = f"{name} (öğleden sonra)"
+        name_1981 = f"{name} (saat 13.00'ten)"
         self.assertHalfDayHolidayName(
-            f"{name} (saat 13.00'ten)", (f"{year}-10-28" for year in self.full_range)
+            name_1936, (f"{year}-10-28" for year in range(self.start_year, 1981))
         )
+        self.assertHalfDayHolidayName(
+            name_1981, (f"{year}-10-28" for year in range(1981, self.end_year))
+        )
+        self.assertNoHalfDayHolidayName(name_1936, range(1981, self.end_year))
+        self.assertNoHalfDayHolidayName(name_1981, range(self.start_year, 1981))
 
     def test_eid_al_fitr(self):
         name = "Ramazan Bayramı"

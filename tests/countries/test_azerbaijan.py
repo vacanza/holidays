@@ -323,7 +323,7 @@ class TestAzerbaijan(CommonCountryTests, WorkingDayTests, TestCase):
         self.assertNoNonObservedHoliday(obs_dts)
 
     def test_eid_al_fitr(self):
-        name = "Ramazan bayrami"
+        name = "Ramazan bayramı"
         self.assertHolidayName(
             name,
             "2005-11-03",
@@ -337,6 +337,14 @@ class TestAzerbaijan(CommonCountryTests, WorkingDayTests, TestCase):
             "2022-05-03",
             "2023-04-21",
             "2023-04-22",
+            "2024-04-10",
+            "2024-04-11",
+            "2025-03-30",
+            "2025-03-31",
+            "2026-03-20",
+            "2026-03-21",
+            "2027-03-09",
+            "2027-03-10",
         )
         self.assertIslamicNoEstimatedHolidayNameCount(
             name, 1, range(1993, 2000), range(2001, 2006)
@@ -351,12 +359,14 @@ class TestAzerbaijan(CommonCountryTests, WorkingDayTests, TestCase):
             "2018-06-19",
             "2020-05-26",
             "2023-04-24",
+            "2026-03-26",
+            "2026-03-30",
         )
         self.assertHolidayName(f"{name} (müşahidə olunur)", obs_dts)
         self.assertNoNonObservedHoliday(obs_dts)
 
     def test_eid_al_adha(self):
-        name = "Qurban bayrami"
+        name = "Qurban bayramı"
         self.assertHolidayName(
             name,
             "2006-01-10",
@@ -369,6 +379,14 @@ class TestAzerbaijan(CommonCountryTests, WorkingDayTests, TestCase):
             "2022-07-10",
             "2023-06-28",
             "2023-06-29",
+            "2024-06-16",
+            "2024-06-17",
+            "2025-06-06",
+            "2025-06-07",
+            "2026-05-27",
+            "2026-05-28",
+            "2027-05-16",
+            "2027-05-17",
         )
         self.assertIslamicNoEstimatedHolidayNameCount(name, 1, range(1993, 2006))
         self.assertIslamicNoEstimatedHolidayNameCount(
@@ -382,12 +400,14 @@ class TestAzerbaijan(CommonCountryTests, WorkingDayTests, TestCase):
             "2022-07-12",
             "2024-06-19",
             "2025-06-09",
+            "2026-05-29",
+            "2027-05-18",
             # Special Cases.
             "2007-01-03",
             "2007-01-05",
             "2072-01-05",
         )
-        self.assertIslamicNoEstimatedHolidayName(f"{name} (müşahidə olunur)", obs_dts)
+        self.assertHolidayName(f"{name} (müşahidə olunur)", obs_dts)
         self.assertNoNonObservedHoliday(obs_dts)
 
     def test_2021(self):
@@ -439,18 +459,18 @@ class TestAzerbaijan(CommonCountryTests, WorkingDayTests, TestCase):
             ("2022-03-23", "Novruz bayramı"),
             ("2022-03-24", "Novruz bayramı"),
             ("2022-03-25", "Novruz bayramı (müşahidə olunur)"),
-            ("2022-05-02", "Ramazan bayrami"),
-            ("2022-05-03", "Ramazan bayrami"),
+            ("2022-05-02", "Ramazan bayramı"),
+            ("2022-05-03", "Ramazan bayramı"),
             ("2022-05-09", "Faşizm üzərində qələbə günü"),
             ("2022-05-28", "Müstəqillik Günü"),
             ("2022-05-30", "Müstəqillik Günü (müşahidə olunur)"),
             ("2022-06-15", "Azərbaycan xalqının milli qurtuluş günü"),
             ("2022-06-26", "Azərbaycan Respublikasının Silahlı Qüvvələri günü"),
             ("2022-06-27", "Azərbaycan Respublikasının Silahlı Qüvvələri günü (müşahidə olunur)"),
-            ("2022-07-09", "Qurban bayrami"),
-            ("2022-07-10", "Qurban bayrami"),
-            ("2022-07-11", "Qurban bayrami (müşahidə olunur)"),
-            ("2022-07-12", "Qurban bayrami (müşahidə olunur)"),
+            ("2022-07-09", "Qurban bayramı"),
+            ("2022-07-10", "Qurban bayramı"),
+            ("2022-07-11", "Qurban bayramı (müşahidə olunur)"),
+            ("2022-07-12", "Qurban bayramı (müşahidə olunur)"),
             ("2022-11-07", "İstirahət günü (05.11.2022 ilə əvəz edilmişdir)"),
             ("2022-11-08", "Zəfər Günü"),
             ("2022-11-09", "Azərbaycan Respublikasının Dövlət bayrağı günü"),
@@ -479,17 +499,17 @@ class TestAzerbaijan(CommonCountryTests, WorkingDayTests, TestCase):
             ("2023-03-22", "Novruz bayramı"),
             ("2023-03-23", "Novruz bayramı"),
             ("2023-03-24", "Novruz bayramı"),
-            ("2023-04-21", "Ramazan bayrami"),
-            ("2023-04-22", "Ramazan bayrami"),
-            ("2023-04-24", "Ramazan bayrami (müşahidə olunur)"),
+            ("2023-04-21", "Ramazan bayramı"),
+            ("2023-04-22", "Ramazan bayramı"),
+            ("2023-04-24", "Ramazan bayramı (müşahidə olunur)"),
             ("2023-05-09", "Faşizm üzərində qələbə günü"),
             ("2023-05-28", "Müstəqillik Günü"),
             ("2023-05-29", "Müstəqillik Günü (müşahidə olunur)"),
             ("2023-06-15", "Azərbaycan xalqının milli qurtuluş günü"),
             ("2023-06-26", "Azərbaycan Respublikasının Silahlı Qüvvələri günü"),
             ("2023-06-27", "İstirahət günü (24.06.2023 ilə əvəz edilmişdir)"),
-            ("2023-06-28", "Qurban bayrami"),
-            ("2023-06-29", "Qurban bayrami"),
+            ("2023-06-28", "Qurban bayramı"),
+            ("2023-06-29", "Qurban bayramı"),
             ("2023-06-30", "İstirahət günü (25.06.2023 ilə əvəz edilmişdir)"),
             ("2023-09-27", "Anım Günü"),
             ("2023-10-18", "Müstəqilliyin Bərpası Günü"),
