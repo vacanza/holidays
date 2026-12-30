@@ -12,6 +12,7 @@
 
 from unittest import TestCase
 
+from holidays.constants import PUBLIC
 from holidays.financial.pakistan_stock_exchange import PakistanStockExchange
 from tests.common import CommonFinancialTests
 
@@ -24,6 +25,11 @@ class TestPakistanStockExchange(CommonFinancialTests, TestCase):
     def test_code(self):
         self.assertTrue(hasattr(self.holidays, "market"))
         self.assertIsNone(getattr(self.holidays, "country", None))
+
+    def test_no_bank_holidays(self):
+        self.assertEqual(PakistanStockExchange.supported_categories, (PUBLIC,))
+        self.assertNoHolidayName("Bank Holiday")
+        self.assertNoHolidayName("Bank Holiday for Zakat Deduction")
 
     def test_jumuatul_wida(self):
         name = "Juma-tul-Wida"

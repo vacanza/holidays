@@ -10,6 +10,7 @@
 #  Website: https://github.com/vacanza/holidays
 #  License: MIT (see LICENSE file)
 
+from holidays.constants import PUBLIC
 from holidays.countries.pakistan import Pakistan
 from holidays.helpers import tr
 
@@ -50,6 +51,7 @@ class PakistanStockExchange(Pakistan):
     market = "XKAR"
     parent_entity = Pakistan
     start_year = 2016
+    supported_categories = (PUBLIC,)  # type: ignore[assignment]
 
     def _populate_public_holidays(self):
         super()._populate_public_holidays()

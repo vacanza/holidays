@@ -10,14 +10,21 @@
 #  Website: https://github.com/vacanza/holidays
 #  License: MIT (see LICENSE file)
 
+from datetime import date
+
 from holidays.calendars import _CustomIslamicHolidays
 from holidays.calendars.gregorian import JAN, FEB, MAR, APR, MAY, JUN, JUL, AUG, SEP, OCT, NOV, DEC
+from holidays.constants import BANK, PUBLIC
 from holidays.groups import InternationalHolidays, IslamicHolidays, StaticHolidays
 from holidays.helpers import tr
-from holidays.holiday_base import HolidayBase
+from holidays.observed_holiday_base import (
+    ObservedHolidayBase,
+    SAT_SUN_TO_NEXT_MON,
+    SUN_TO_NEXT_MON,
+)
 
 
-class Pakistan(HolidayBase, InternationalHolidays, IslamicHolidays, StaticHolidays):
+class Pakistan(ObservedHolidayBase, InternationalHolidays, IslamicHolidays, StaticHolidays):
     """Pakistan holidays.
 
     References:
@@ -55,6 +62,100 @@ class Pakistan(HolidayBase, InternationalHolidays, IslamicHolidays, StaticHolida
             * [2015](https://web.archive.org/web/20180224012356/http://www.sbp.org.pk/bprd/2015/CL35.htm)
         * Eid-ul-Fitr:
             * [2012](https://web.archive.org/web/20200223215054/http://www.sbp.org.pk/bprd/2012/CL20.htm)
+
+    Bank holidays (State Bank of Pakistan circulars):
+        * January 1:
+            * [2004](https://web.archive.org/web/20200106091204/http://www.sbp.org.pk/bpd/2003/CL34.htm)
+            * [2005](https://web.archive.org/web/20200705144419/http://www.sbp.org.pk/bpd/2004/CL49.htm)
+            * [2006](https://web.archive.org/web/20200219001216/http://www.sbp.org.pk/bpd/2005/CL47.htm)
+            * [2007](https://web.archive.org/web/20100602041542/http://www.sbp.org.pk/bpd/2006/CL32.htm)
+            * [2008](https://web.archive.org/web/20191228085424/http://www.sbp.org.pk/bprd/2007/CL40.htm)
+            * [2009](https://web.archive.org/web/20191228085529/http://www.sbp.org.pk/bprd/2008/CL38.htm)
+            * [2010 (list of 2009 circulars)](https://web.archive.org/web/20200713084625/http://www.sbp.org.pk/bprd/2009/index.htm)
+            * [2011](https://web.archive.org/web/20190909144741/http://www.sbp.org.pk/bprd/2010/CL33.htm)
+            * [2012](https://web.archive.org/web/20190608005728/http://www.sbp.org.pk/bprd/2011/CL29.htm)
+            * [2013](https://web.archive.org/web/20200223214743/http://www.sbp.org.pk/bprd/2012/CL29.htm)
+            * [2014](https://web.archive.org/web/20200108084034/http://www.sbp.org.pk/bprd/2013/CL36.htm)
+            * [2015](https://web.archive.org/web/20180224025025/http://www.sbp.org.pk/bprd/2014/CL39.htm)
+            * [2016](https://web.archive.org/web/20180224012400/http://www.sbp.org.pk/bprd/2015/CL36.htm)
+            * [2017](https://web.archive.org/web/20260206032353/https://www.sbp.org.pk/bprd/2016/CL39.htm)
+            * [2018](https://web.archive.org/web/20260218234833/https://www.sbp.org.pk/bprd/2017/CL36.htm)
+            * [2019](https://web.archive.org/web/20260217233032/https://www.sbp.org.pk/bprd/2018/CL26.htm)
+            * [2020](https://web.archive.org/web/20260206031827/https://www.sbp.org.pk/bprd/2019/CL28.htm)
+            * [2021](https://web.archive.org/web/20260208060300/https://www.sbp.org.pk/bprd/2020/CL51.htm)
+            * [2022](https://web.archive.org/web/20260207203120/https://www.sbp.org.pk/bprd/2021/CL34.htm)
+            * [2023](https://web.archive.org/web/20230626223617/https://www.sbp.org.pk/bprd/2022/CL38.htm)
+            * [2024](https://web.archive.org/web/20260219004145/https://www.sbp.org.pk/bprd/2023/CL25.htm)
+            * [2025](https://web.archive.org/web/20251016054903/https://www.sbp.org.pk/bprd/2024/CL25.htm)
+            * [2026](https://web.archive.org/web/20260208052524/https://www.sbp.org.pk/bprd/2025/CL26.htm)
+        * July 1:
+            * [2002](https://web.archive.org/web/20200704202309/http://www.sbp.org.pk/bpd/2002/CL14.htm)
+            * [2003](https://web.archive.org/web/20200704202942/http://www.sbp.org.pk/bpd/2003/CL22.htm)
+            * [2004](https://web.archive.org/web/20200705143907/http://www.sbp.org.pk/bpd/2004/CL24.htm)
+            * [2005](https://web.archive.org/web/20200219000205/http://www.sbp.org.pk/bpd/2005/CL24.htm)
+            * [2006](https://web.archive.org/web/20100602041342/http://www.sbp.org.pk/bpd/2006/CL11.htm)
+            * [2007](https://web.archive.org/web/20191228085256/http://www.sbp.org.pk/bprd/2007/CL18.htm)
+            * [2008](https://web.archive.org/web/20191228084701/http://www.sbp.org.pk/bprd/2008/CL17.htm)
+            * [2009](https://web.archive.org/web/20130419005616/http://www.sbp.org.pk/bprd/2009/CL17.htm)
+            * [2010](https://web.archive.org/web/20190909144640/http://www.sbp.org.pk/bprd/2010/CL14.htm)
+            * [2011](https://web.archive.org/web/20190608005449/http://www.sbp.org.pk/bprd/2011/CL14.htm)
+            * [2012](https://web.archive.org/web/20200223214728/http://www.sbp.org.pk/bprd/2012/CL13.htm)
+            * [2013](https://web.archive.org/web/20200108083219/http://www.sbp.org.pk/bprd/2013/CL15.htm)
+            * [2014](https://web.archive.org/web/20180224025137/http://www.sbp.org.pk/bprd/2014/CL21.htm)
+            * [2015](https://web.archive.org/web/20180224012245/http://www.sbp.org.pk/bprd/2015/CL19.htm)
+            * [2016](https://web.archive.org/web/20200117040707/http://www.sbp.org.pk/bprd/2016/CL21.htm)
+            * [2017](https://web.archive.org/web/20260206053706/https://www.sbp.org.pk/bprd/2017/CL21.htm)
+            * [2018](https://web.archive.org/web/20230801093545/https://www.sbp.org.pk/bprd/2018/CL10.htm)
+            * [2019](https://web.archive.org/web/20260206031719/https://www.sbp.org.pk/bprd/2019/CL17.htm)
+            * [2020](https://web.archive.org/web/20260206141936/https://www.sbp.org.pk/bprd/2020/CL27.htm)
+            * [2021](https://web.archive.org/web/20260219001433/https://www.sbp.org.pk/bprd/2021/CL23.htm)
+            * [2022](https://web.archive.org/web/20230629061549/https://www.sbp.org.pk/bprd/2022/CL21.htm)
+            * [2023](https://web.archive.org/web/20250722174528/https://www.sbp.org.pk/bprd/2023/CL13.htm)
+            * [2024](https://web.archive.org/web/20260219002516/https://www.sbp.org.pk/bprd/2024/CL12.htm)
+            * [2025](https://web.archive.org/web/20251206235006/https://www.sbp.org.pk/bprd/2025/CL15.htm)
+            * [2026](https://web.archive.org/web/20260701144644/https://www.sbp.org.pk/assets/documents/press-release/Pr-24-Jun-2026-1.pdf)
+        * Zakat deduction:
+            * [2002](https://web.archive.org/web/20200704202424/http://www.sbp.org.pk/bpd/2002/CL30.htm)
+            * [2003](https://web.archive.org/web/20200704203023/http://www.sbp.org.pk/bpd/2003/CL30.htm)
+            * [2004](https://web.archive.org/web/20200705144338/http://www.sbp.org.pk/bpd/2004/CL38.htm)
+            * [2005](https://web.archive.org/web/20200219000822/http://www.sbp.org.pk/bpd/2005/CL38.htm)
+            * [2006](https://web.archive.org/web/20100602041438/http://www.sbp.org.pk/bpd/2006/CL20.htm)
+            * [2007](https://web.archive.org/web/20191228084444/http://www.sbp.org.pk/bprd/2007/CL28.htm)
+            * [2008](https://web.archive.org/web/20191228085104/http://www.sbp.org.pk/bprd/2008/CL23.htm)
+            * [2009](https://web.archive.org/web/20130419005647/http://www.sbp.org.pk/bprd/2009/CL24.htm)
+            * [2010](https://web.archive.org/web/20190908001647/http://www.sbp.org.pk/bprd/2010/CL17.htm)
+            * [2011](https://web.archive.org/web/20190608005455/http://www.sbp.org.pk/bprd/2011/CL17.htm)
+            * [2012](https://web.archive.org/web/20200223214908/http://www.sbp.org.pk/bprd/2012/CL17.htm)
+            * [2013](https://web.archive.org/web/20200108083542/http://www.sbp.org.pk/bprd/2013/CL16.htm)
+            * [2014](https://web.archive.org/web/20180224025009/http://www.sbp.org.pk/bprd/2014/CL22.htm)
+            * [2015](https://web.archive.org/web/20180224012229/http://www.sbp.org.pk/bprd/2015/CL16.htm)
+            * [2016](https://web.archive.org/web/20200117040439/http://www.sbp.org.pk/bprd/2016/CL16.htm)
+            * [2017](https://web.archive.org/web/20260206032011/https://www.sbp.org.pk/bprd/2017/CL17.htm)
+            * [2018](https://web.archive.org/web/20191230030005/http://www.sbp.org.pk/bprd/2018/CL7.htm)
+            * [2019](https://web.archive.org/web/20260207202635/https://www.sbp.org.pk/bprd/2019/CL10.htm)
+            * [2020](https://web.archive.org/web/20260206193849/https://www.sbp.org.pk/bprd/2020/CL21.htm)
+            * [2021](https://web.archive.org/web/20210425235444/https://www.sbp.org.pk/bprd/2021/CL8.htm)
+            * [2022](https://web.archive.org/web/20260206061120/https://www.sbp.org.pk/bprd/2022/CL6.htm)
+            * [2023](https://web.archive.org/web/20260207201038/https://www.sbp.org.pk/bprd/2023/CL4.htm)
+            * [2024](https://web.archive.org/web/20260208102332/https://www.sbp.org.pk/bprd/2024/CL4.htm)
+            * [2025](https://web.archive.org/web/20260206031600/https://www.sbp.org.pk/bprd/2025/CL5.htm)
+            * [2026](https://web.archive.org/web/20260221212903/https://www.sbp.org.pk/bprd/2026/CL4.htm)
+        * First day of Ramadan:
+            * [2012](https://web.archive.org/web/20150621043127/http://www.dawn.com/news/735863/ramazan-moon-sighted-in-pakistan)
+            * [2013](https://web.archive.org/web/20130930001452/http://tribune.com.pk/story/575148/moon-sighted-ramazan-begins-on-thursday/)
+            * [2014](https://web.archive.org/web/20140815173345/http://www.dawn.com/news/1115806)
+            * [2015](https://web.archive.org/web/20151109235148/http://www.dawn.com/news/1188761)
+            * [2016](https://web.archive.org/web/20160612225542/http://www.dawn.com/news/1263115)
+            * [2017](https://web.archive.org/web/20170528224708/https://www.dawn.com/news/1335573)
+            * [2018](https://web.archive.org/web/20180710222743/https://www.thenews.com.pk/latest/317522-ramazan-begins-as-moon-sighted-in-pakistan)
+            * [2019](https://web.archive.org/web/20190830014059/https://www.dawn.com/news/1480448)
+            * [2020](https://web.archive.org/web/20200510071059/https://www.dawn.com/news/1551648)
+            * [2021](https://web.archive.org/web/20210913111120/https://www.dawn.com/news/1618028)
+            * [2022](https://web.archive.org/web/20230215163353/https://www.dawn.com/news/1683073)
+            * [2023](https://web.archive.org/web/20240228193407/https://www.brecorder.com/news/40232902)
+            * [2024](https://web.archive.org/web/20240415232024/https://www.dawn.com/news/1820928)
+            * [2025](https://web.archive.org/web/20250404010712/https://www.dawn.com/news/1894878)
+            * [2026](https://web.archive.org/web/20260223093543/https://www.dawn.com/news/1974092)
     """
 
     country = "PK"
@@ -63,6 +164,7 @@ class Pakistan(HolidayBase, InternationalHolidays, IslamicHolidays, StaticHolida
     estimated_label = tr("%s (estimated)")
     # Achieved Independence on August 14th, 1947.
     start_year = 1948
+    supported_categories = (BANK, PUBLIC)
     supported_languages = ("en_PK", "en_US", "hi", "ur_PK")
 
     def __init__(self, *args, islamic_show_estimated: bool = True, **kwargs):
@@ -135,6 +237,37 @@ class Pakistan(HolidayBase, InternationalHolidays, IslamicHolidays, StaticHolida
         self._add_ashura_eve(name)
         self._add_ashura_day(name)
 
+    def _populate_bank_holidays(self):
+        # Banks are closed for public dealing, but their staff attend work as usual.
+        # The earliest available State Bank of Pakistan circulars are from 2002.
+        if self._year <= 2001:
+            return None
+
+        # Saturday has been treated as a non-working day for banks since 2012.
+        rule = SAT_SUN_TO_NEXT_MON if self._year >= 2012 else SUN_TO_NEXT_MON
+
+        # Bank Holiday.
+        name = tr("Bank Holiday")
+        # In 2007 it was observed on January 3, right after Eid al-Adha.
+        if self._year >= 2004 and self._year != 2007:
+            self._add_holiday(name, self._get_observed_date(date(self._year, JAN, 1), rule))
+        self._add_holiday(name, self._get_observed_date(date(self._year, JUL, 1), rule))
+
+        # Zakat is deducted from bank accounts on the first day of Ramadan.
+        # In 2014 banks were told to treat that day (June 30) as a normal working day.
+        # In 2023 it coincided with Pakistan Day, so the bank holiday was moved to March 24.
+        if self._year not in {2014, 2023}:
+            self._add_islamic_calendar_holiday_set(
+                # Bank Holiday for Zakat Deduction.
+                tr("Bank Holiday for Zakat Deduction"),
+                [
+                    (self._get_observed_date(dt, rule), is_estimated)
+                    for dt, is_estimated in self._islamic_calendar.ramadan_beginning_dates(
+                        self._year
+                    )
+                ],
+            )
+
 
 class PK(Pakistan):
     pass
@@ -197,6 +330,13 @@ class PakistanIslamicHolidays(_CustomIslamicHolidays):
         2025: (SEP, 6),
     }
 
+    RAMADAN_BEGINNING_DATES_CONFIRMED_YEARS = (2012, 2026)
+    RAMADAN_BEGINNING_DATES = {
+        2013: (JUL, 11),
+        2014: (JUN, 30),
+        2023: (MAR, 23),
+    }
+
 
 class PakistanStaticHolidays:
     """Pakistan special holidays.
@@ -244,6 +384,11 @@ class PakistanStaticHolidays:
 
     # General Election Day.
     general_election_day = tr("General Election Day")
+
+    special_bank_holidays = {
+        2007: (JAN, 3, tr("Bank Holiday")),
+        2023: (MAR, 24, tr("Bank Holiday for Zakat Deduction")),
+    }
 
     special_public_holidays = {
         2007: (OCT, 16, eid_al_fitr),

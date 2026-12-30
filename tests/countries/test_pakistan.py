@@ -12,6 +12,7 @@
 
 from unittest import TestCase
 
+from holidays.constants import BANK, PUBLIC
 from holidays.countries.pakistan import Pakistan
 from tests.common import CommonCountryTests
 
@@ -20,6 +21,11 @@ class TestPakistan(CommonCountryTests, TestCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass(Pakistan)
+
+    def test_no_holidays(self):
+        super().test_no_holidays()
+
+        self.assertNoHolidays(Pakistan(categories=BANK, years=range(self.start_year, 2002)))
 
     def test_special_holidays(self):
         self.assertHolidayName(
@@ -212,6 +218,118 @@ class TestPakistan(CommonCountryTests, TestCase):
         )
         self.assertIslamicNoEstimatedHolidayName(name, self.full_range)
 
+    def test_bank_holiday(self):
+        name = "Bank Holiday"
+        self.assertNoHolidayName(name)
+        self.assertBankHolidayName(
+            name,
+            # New Year.
+            "2004-01-01",
+            "2005-01-01",
+            "2006-01-02",
+            "2007-01-03",
+            "2008-01-01",
+            "2009-01-01",
+            "2010-01-01",
+            "2011-01-01",
+            "2012-01-02",
+            "2013-01-01",
+            "2014-01-01",
+            "2015-01-01",
+            "2016-01-01",
+            "2017-01-02",
+            "2018-01-01",
+            "2019-01-01",
+            "2020-01-01",
+            "2021-01-01",
+            "2022-01-03",
+            "2023-01-02",
+            "2024-01-01",
+            "2025-01-01",
+            "2026-01-01",
+            # July 1.
+            "2002-07-01",
+            "2003-07-01",
+            "2004-07-01",
+            "2005-07-01",
+            "2006-07-01",
+            "2007-07-02",
+            "2008-07-01",
+            "2009-07-01",
+            "2010-07-01",
+            "2011-07-01",
+            "2012-07-02",
+            "2013-07-01",
+            "2014-07-01",
+            "2015-07-01",
+            "2016-07-01",
+            "2017-07-03",
+            "2018-07-02",
+            "2019-07-01",
+            "2020-07-01",
+            "2021-07-01",
+            "2022-07-01",
+            "2023-07-03",
+            "2024-07-01",
+            "2025-07-01",
+            "2026-07-01",
+        )
+        self.assertNoBankHoliday(
+            "2003-01-01",
+            "2006-01-01",
+            "2007-01-01",
+            "2007-07-01",
+            "2012-01-01",
+            "2012-07-01",
+            "2017-01-01",
+            "2017-07-01",
+            "2018-07-01",
+            "2022-01-01",
+            "2023-01-01",
+            "2023-07-01",
+        )
+        self.assertBankHolidayName(name, range(2002, self.end_year))
+        self.assertNoBankHolidayName(name, range(self.start_year, 2002))
+
+    def test_zakat_deduction_bank_holiday(self):
+        name = "Bank Holiday for Zakat Deduction"
+        self.assertNoHolidayName(name)
+        self.assertBankHolidayName(
+            name,
+            "2012-07-23",
+            "2013-07-11",
+            "2015-06-19",
+            "2016-06-07",
+            "2017-05-29",
+            "2018-05-17",
+            "2019-05-07",
+            "2020-04-27",
+            "2021-04-14",
+            "2022-04-04",
+            "2023-03-24",
+            "2024-03-12",
+            "2025-03-03",
+            "2026-02-19",
+        )
+        self.assertNoBankHoliday(
+            "2012-07-21",
+            "2014-06-30",
+            "2017-05-28",
+            "2020-04-25",
+            "2022-04-03",
+            "2023-03-23",
+            "2025-03-02",
+        )
+        self.assertNoBankHolidayName(name, range(self.start_year, 2002), 2014)
+        # Sunday to Monday.
+        self.assertBankHolidayName(f"{name} (estimated)", "2006-09-25", "2009-08-24")
+
+    def test_bank_and_public_holidays(self):
+        # Moving the bank holiday must not remove a public holiday on the original date.
+        holidays = Pakistan(categories=(BANK, PUBLIC), years=2023)
+        self.assertEqual(holidays["2023-07-01"], "Eid-ul-Adha")
+        self.assertEqual(holidays["2023-07-03"], "Bank Holiday")
+
     def test_2002(self):
         self.assertHolidaysInYear(
             2002,
@@ -257,8 +375,10 @@ class TestPakistan(CommonCountryTests, TestCase):
 
     def test_l10n_default(self):
         self.assertLocalizedHolidays(
+            ("2024-01-01", "Bank Holiday"),
             ("2024-02-05", "Kashmir Solidarity Day"),
             ("2024-02-08", "General Election Day"),
+            ("2024-03-12", "Bank Holiday for Zakat Deduction"),
             ("2024-03-23", "Pakistan Day"),
             ("2024-04-10", "Eid-ul-Fitr"),
             ("2024-04-11", "Eid-ul-Fitr"),
@@ -268,6 +388,7 @@ class TestPakistan(CommonCountryTests, TestCase):
             ("2024-06-17", "Eid-ul-Adha"),
             ("2024-06-18", "Eid-ul-Adha"),
             ("2024-06-19", "Eid-ul-Adha"),
+            ("2024-07-01", "Bank Holiday"),
             ("2024-07-16", "Ashura"),
             ("2024-07-17", "Ashura"),
             ("2024-08-14", "Independence Day"),
@@ -279,8 +400,10 @@ class TestPakistan(CommonCountryTests, TestCase):
     def test_l10n_en_us(self):
         self.assertLocalizedHolidays(
             "en_US",
+            ("2024-01-01", "Bank Holiday"),
             ("2024-02-05", "Kashmir Solidarity Day"),
             ("2024-02-08", "General Election Day"),
+            ("2024-03-12", "Bank Holiday for Zakat Deduction"),
             ("2024-03-23", "Pakistan Day"),
             ("2024-04-10", "Eid al-Fitr"),
             ("2024-04-11", "Eid al-Fitr"),
@@ -290,6 +413,7 @@ class TestPakistan(CommonCountryTests, TestCase):
             ("2024-06-17", "Eid al-Adha"),
             ("2024-06-18", "Eid al-Adha"),
             ("2024-06-19", "Eid al-Adha"),
+            ("2024-07-01", "Bank Holiday"),
             ("2024-07-16", "Ashura"),
             ("2024-07-17", "Ashura"),
             ("2024-08-14", "Independence Day"),
@@ -301,8 +425,10 @@ class TestPakistan(CommonCountryTests, TestCase):
     def test_l10n_hi(self):
         self.assertLocalizedHolidays(
             "hi",
+            ("2024-01-01", "बैंक अवकाश"),
             ("2024-02-05", "कश्मीर एकजुटता दिवस"),
             ("2024-02-08", "आम चुनाव दिवस"),
+            ("2024-03-12", "ज़कात कटौती के लिए बैंक अवकाश"),
             ("2024-03-23", "पाकिस्तान दिवस"),
             ("2024-04-10", "ईद-उल-फितर"),
             ("2024-04-11", "ईद-उल-फितर"),
@@ -312,6 +438,7 @@ class TestPakistan(CommonCountryTests, TestCase):
             ("2024-06-17", "ईद-उल-ज़ुहा"),
             ("2024-06-18", "ईद-उल-ज़ुहा"),
             ("2024-06-19", "ईद-उल-ज़ुहा"),
+            ("2024-07-01", "बैंक अवकाश"),
             ("2024-07-16", "मुहर्रम"),
             ("2024-07-17", "मुहर्रम"),
             ("2024-08-14", "स्वतंत्रता दिवस"),
@@ -323,8 +450,10 @@ class TestPakistan(CommonCountryTests, TestCase):
     def test_l10n_ur_pk(self):
         self.assertLocalizedHolidays(
             "ur_PK",
+            ("2024-01-01", "بینک تعطیل"),
             ("2024-02-05", "یوم یکجہتی کشمیر"),
             ("2024-02-08", "عام انتخابات کا دن"),
+            ("2024-03-12", "زکوٰۃ کی کٹوتی کے لیے بینک تعطیل"),
             ("2024-03-23", "یوم پاکستان"),
             ("2024-04-10", "عید الفطر"),
             ("2024-04-11", "عید الفطر"),
@@ -334,6 +463,7 @@ class TestPakistan(CommonCountryTests, TestCase):
             ("2024-06-17", "عید الاضحی"),
             ("2024-06-18", "عید الاضحی"),
             ("2024-06-19", "عید الاضحی"),
+            ("2024-07-01", "بینک تعطیل"),
             ("2024-07-16", "عاشورہ"),
             ("2024-07-17", "عاشورہ"),
             ("2024-08-14", "یوم آزادی"),
