@@ -40,6 +40,8 @@ class Brazil(ObservedHolidayBase, ChristianHolidays, InternationalHolidays):
         * Rio de Janeiro:
             * [Lei n. 5198, de 05.03.2008](https://web.archive.org/web/20160303175842/http://alerjln1.alerj.rj.gov.br/CONTLEI.NSF/c8aa0900025feef6032564ec0060dfff/1baf90ca125ff96f8325740a00776600)
             * [Lei n. 5243, de 14.05.2008](https://web.archive.org/web/20201106190517/http://alerjln1.alerj.rj.gov.br/contlei.nsf/351902c88b9f0cde03256bcf00607a5b/063f7c027766eab48325744a007a4ab0)
+        * Rio de Janeiro Capital:
+            * [Lei Municipal n. 5.146, de 07.01.2010](https://aplicnt.camara.rj.gov.br/APL/Legislativos/contlei.nsf/50ad008247b8f030032579ea0073d588/16c43624769762c003257706007313af)
         * São Paulo Capital:
             * [Lei Municipal n. 13.707, de 07.01.2004](https://web.archive.org/web/20250519045554/http://legislacao.prefeitura.sp.gov.br/leis/lei-13707-de-7-de-janeiro-de-2004/consolidado)
             * [Anexo Único Integrante do Decreto n. 56.756, de 04.01.2016](https://web.archive.org/web/20251224031221/https://legislacao.prefeitura.sp.gov.br/leis/decreto-56756-de-04-de-janeiro-de-2016/anexo/5ec3d7a71411926001a56c56/Anexo%20Único%20do%20Decreto%20nº%2056.756_2016.pdf)
@@ -78,6 +80,7 @@ class Brazil(ObservedHolidayBase, ChristianHolidays, InternationalHolidays):
         "SP",
         "TO",
         # Cities.
+        "Rio de Janeiro Capital",
         "São Paulo Capital",
     )
     subdivisions_aliases = {
@@ -369,6 +372,14 @@ class Brazil(ObservedHolidayBase, ChristianHolidays, InternationalHolidays):
         if 2002 <= self._year <= 2023:
             # Black Awareness Day.
             self._add_holiday_nov_20(tr("Consciência Negra"))
+
+    def _populate_subdiv_rio_de_janeiro_capital_public_holidays(self):
+        self._populate_subdiv_rj_public_holidays()
+
+        # Lei Municipal n. 5.146, de 07.01.2010.
+        if self._year >= 2010:
+            # Saint Sebastian's Day.
+            self._add_holiday_jan_20(tr("São Sebastião"))
 
     def _populate_subdiv_rn_public_holidays(self):
         if self._year >= 2000:

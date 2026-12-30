@@ -118,6 +118,7 @@ class TestBrazil(CommonCountryTests, TestCase):
             "AP": 2008,
             "MT": 2003,
             "RJ": 2002,
+            "Rio de Janeiro Capital": 2002,
             "São Paulo Capital": 2004,
         }
         for subdiv, holidays in self.subdiv_holidays.items():
@@ -158,7 +159,7 @@ class TestBrazil(CommonCountryTests, TestCase):
 
         # PUBLIC.
         for subdiv, holidays in self.subdiv_holidays.items():
-            if subdiv == "RJ":
+            if subdiv in {"RJ", "Rio de Janeiro Capital"}:
                 self.assertHolidayName(
                     name,
                     holidays,
@@ -634,11 +635,23 @@ class TestBrazil(CommonCountryTests, TestCase):
         name = "São Jorge"
         self.assertNoHolidayName(name)
         for subdiv, holidays in self.subdiv_holidays.items():
-            if subdiv == "RJ":
+            if subdiv in {"RJ", "Rio de Janeiro Capital"}:
                 self.assertHolidayName(
                     name, holidays, (f"{year}-04-23" for year in range(2008, self.end_year))
                 )
                 self.assertNoHolidayName(name, holidays, range(1996, 2008))
+            else:
+                self.assertNoHolidayName(name, holidays)
+
+    def test_saint_sebastians_day(self):
+        name = "São Sebastião"
+        self.assertNoHolidayName(name)
+        for subdiv, holidays in self.subdiv_holidays.items():
+            if subdiv == "Rio de Janeiro Capital":
+                self.assertHolidayName(
+                    name, holidays, (f"{year}-01-20" for year in range(2010, self.end_year))
+                )
+                self.assertNoHolidayName(name, holidays, range(self.start_year, 2010))
             else:
                 self.assertNoHolidayName(name, holidays)
 
@@ -791,6 +804,7 @@ class TestBrazil(CommonCountryTests, TestCase):
         self.assertLocalizedHolidays(
             ("2023-01-01", "Confraternização Universal"),
             ("2023-01-04", "Criação do Estado"),
+            ("2023-01-20", "São Sebastião"),
             ("2023-01-23", "Dia do Evangélico"),
             ("2023-01-25", "Aniversário da Cidade de São Paulo"),
             ("2023-02-20", "Carnaval"),
@@ -853,6 +867,7 @@ class TestBrazil(CommonCountryTests, TestCase):
             "en_US",
             ("2023-01-01", "Universal Fraternization Day"),
             ("2023-01-04", "State Creation Day"),
+            ("2023-01-20", "Saint Sebastian's Day"),
             ("2023-01-23", "Evangelical Day"),
             ("2023-01-25", "São Paulo City Anniversary"),
             ("2023-02-20", "Carnival"),
@@ -912,6 +927,7 @@ class TestBrazil(CommonCountryTests, TestCase):
             "uk",
             ("2023-01-01", "День всесвітнього братання"),
             ("2023-01-04", "День створення штату"),
+            ("2023-01-20", "День Святого Себастьяна"),
             ("2023-01-23", "Євангельський день"),
             ("2023-01-25", "Річниця міста Сан-Паулу"),
             ("2023-02-20", "Карнавал"),

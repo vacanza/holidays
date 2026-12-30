@@ -14,10 +14,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.107\n"
+"Project-Id-Version: Holidays 0.111\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2024-10-15 20:48+0300\n"
-"PO-Revision-Date: 2026-10-11 21:41-0300\n"
+"PO-Revision-Date: 2026-12-15 10:54+0530\n"
 "Last-Translator: Luiz Felipe Fonseca <fonseca@me.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: en_US\n"
@@ -231,6 +231,10 @@ msgstr "Political Emancipation of Paraná"
 #. Saint George's Day.
 msgid "São Jorge"
 msgstr "Saint George's Day"
+
+#. Saint Sebastian's Day.
+msgid "São Sebastião"
+msgstr "Saint Sebastian's Day"
 
 #. Rio Grande do Norte Day.
 msgid "Dia do Rio Grande do Norte"
