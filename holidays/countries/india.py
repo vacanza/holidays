@@ -142,6 +142,7 @@ class India(
             * <https://web.archive.org/web/20260216022835/https://punjab.gov.in/wp-content/uploads/2025/12/Calender-2026.pdf>
         * Rajasthan:
             * <https://web.archive.org/web/20260718191708/https://rajasthancalendar.co.in/wp-content/uploads/2025/12/Rajasthan-Govt-Calendar-2026.pdf>
+            * [2027](https://gad.rajasthan.gov.in/writereaddata/OrdersCirculars/202612040240009977110Holidayorder-2027.pdf)
         * Sikkim:
             * <https://web.archive.org/web/20260827185054/https://only30sec.com/wp-content/uploads/2025/11/Sikkim-state-Govt.-2026-holidays-list-pdf-Bank-General-Public-Restricted-holidays.pdf>
         * Tamil Nadu:
@@ -426,12 +427,16 @@ class India(
 
         # Hindu holidays.
 
-        # Guru Gobind Singh's Birthday.
-        name = tr("Guru Gobind Singh's Jayanti")
-        if 2005 <= self._year <= 2011:
-            self._add_holiday_jan_5(name)
-        else:
-            self._add_guru_gobind_singh_jayanti(name)
+        # Public holidays in Rajasthan in 2027.
+        is_rj_2027 = self._year == 2027 and self._normalized_subdiv == "RJ"
+
+        if not is_rj_2027:
+            # Guru Gobind Singh's Birthday.
+            name = tr("Guru Gobind Singh's Jayanti")
+            if 2005 <= self._year <= 2011:
+                self._add_holiday_jan_5(name)
+            else:
+                self._add_guru_gobind_singh_jayanti(name)
 
         if 2020 <= self._year <= 2022 or self._year == 2024:
             # Lohri.
@@ -526,7 +531,7 @@ class India(
             # Janmashtami (Vaishnava).
             self._add_janmashtami(tr("Janmashtami (Vaishnava)"))
 
-        if self._normalized_subdiv != "MH":
+        if self._normalized_subdiv != "MH" and not is_rj_2027:
             self._add_ganesh_chaturthi(
                 # Ganesh Chaturthi / Vinayak Chaturthi.
                 tr("Ganesh Chaturthi / Vinayak Chaturthi")
@@ -1911,6 +1916,13 @@ class India(
         self._add_holiday_sep_11(tr("Khejarli's Shaheedi Diwas"))
 
         # Hindu Holidays.
+
+        if self._year == 2027:
+            # Guru Gobind Singh's Birthday.
+            self._add_guru_gobind_singh_jayanti(tr("Guru Gobind Singh's Jayanti"))
+
+            # Ganesh Chaturthi.
+            self._add_ganesh_chaturthi(tr("Ganesh Chaturthi"))
 
         # Holika Dahan.
         self._add_holika_dahan(tr("Holika Dahan"))

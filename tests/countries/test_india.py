@@ -64,6 +64,7 @@ class TestIndia(CommonCountryTests, TestCase):
         category: str = PUBLIC,
         hindu_range: Iterable[int] | None = None,
         skip_years: set[int] | None = None,
+        skip_subdivs: set[str] | None = None,
         subdivs: set[str] | None = None,
     ):
         """Once HinduHolidays properly supports full Hindu calendar range,
@@ -91,6 +92,8 @@ class TestIndia(CommonCountryTests, TestCase):
                 - range(2000, 2005)
                 - (2002, 2007, 2010)
             skip_years: Years to skip in holiday assertions.
+            skip_subdivs: Subdivision codes to skip in subdivision holiday
+                assertions (e.g., when they are covered by a separate test).
             subdivs: Subdivision codes to assert for. If None, asserts
                 national holidays instead.
 
@@ -111,6 +114,8 @@ class TestIndia(CommonCountryTests, TestCase):
 
         if subdivs:
             for subdiv, holidays in current_subdiv_holidays.items():
+                if skip_subdivs and subdiv in skip_subdivs:
+                    continue
                 if subdiv in subdivs:
                     self.assertHolidayName(name, holidays, dts)
                     self.assertHolidayName(name, holidays, effective_range)
@@ -127,6 +132,47 @@ class TestIndia(CommonCountryTests, TestCase):
             self.assertHolidayName(name, current_holidays, dts)
             self.assertHolidayName(name, current_holidays, effective_range)
             self.assertNoHolidayName(name, current_holidays, absent_range)
+
+    def _assertRajasthan2027PublicHoliday(  # noqa: N802
+        self, name: str, name_optional: str, dt: str
+    ):
+        """Assert that a nationwide optional holiday is public in Rajasthan in 2027 only.
+
+        Args:
+            name: Holiday name in the Rajasthan public category.
+            name_optional: Holiday name in the nationwide optional category.
+            dt: Holiday date.
+
+        """
+        other_years = set(self.full_range) - {2027}
+
+        # PUBLIC.
+        rj_holidays = self.subdiv_holidays["RJ"]
+        self.assertHolidayName(name, rj_holidays, dt)
+        self.assertNoHolidayName(name, rj_holidays, other_years)
+        self.assertNoHoliday(self.holidays, dt)
+
+        # OPTIONAL.
+        rj_optional_holidays = self.subdiv_optional_holidays["RJ"]
+        self.assertNoHolidayName(name_optional, rj_optional_holidays, 2027)
+        self.assertEqual(
+            {
+                holiday_dt
+                for holiday_dt in self.holidays_optional.get_named(name_optional, lookup="exact")
+                if holiday_dt.year != 2027
+            },
+            set(rj_optional_holidays.get_named(name_optional, lookup="exact")),
+        )
+        # Other optional holidays on the same date are preserved.
+        self.assertEqual(
+            set(self.holidays_optional.get_list(dt)) - {name_optional},
+            set(rj_optional_holidays.get_list(dt)),
+        )
+        # Nationwide and other subdivisions' classification is unchanged.
+        self.assertOptionalHolidayName(name_optional, dt)
+        for subdiv, holidays in self.subdiv_optional_holidays.items():
+            if subdiv != "RJ" and not (subdiv == "MH" and "Ganesh" in name):
+                self.assertHolidayName(name_optional, holidays, dt)
 
     # PUBLIC HOLIDAYS.
 
@@ -446,7 +492,10 @@ class TestIndia(CommonCountryTests, TestCase):
         self.assertOptionalHolidayName(name, (f"{year}-01-05" for year in fixed_years))
         self.assertOptionalHolidayName(name, "2011-12-31")
         # SUBDIVS.
-        self._assertHinduHolidayHelper(name, dts, subdivs={"CH", "PB"}, skip_years=skip_years)
+        self._assertHinduHolidayHelper(
+            name, dts, skip_years=skip_years, skip_subdivs={"RJ"}, subdivs={"CH", "PB"}
+        )
+        self._assertRajasthan2027PublicHoliday(name, name, "2027-01-15")
 
     def test_lohri(self):
         name = "Lohri"
@@ -893,8 +942,12 @@ class TestIndia(CommonCountryTests, TestCase):
         # SUBDIVS.
         self._assertHinduHolidayHelper(name_common, dts_common, subdivs={"DH"})
         self._assertHinduHolidayHelper(
-            name_ganesh, dts_common, subdivs={"GA", "KA", "LD", "MH", "PY", "TN"}
+            name_ganesh,
+            dts_common,
+            skip_subdivs={"RJ"},
+            subdivs={"GA", "KA", "LD", "MH", "PY", "TN"},
         )
+        self._assertRajasthan2027PublicHoliday(name_ganesh, name_common, "2027-09-04")
         self.assertNoSubdivMhOptionalHolidayName(name_common)
         self.assertNoSubdivMhOptionalHolidayName(name_vinayak)
         self.assertNoSubdivMhHoliday(dts_vinayak)
