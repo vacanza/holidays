@@ -268,6 +268,10 @@ msgstr ""
 msgid "Dia da Autonomia"
 msgstr ""
 
+#. Our Lord of Bonfim Day.
+msgid "Dia do Senhor do Bonfim"
+msgstr ""
+
 #. Our Lady of Nativity.
 msgid "Nossa Senhora da Natividade"
 msgstr ""
