@@ -136,7 +136,7 @@ class France(HolidayBase, ChristianHolidays, InternationalHolidays):
         "Wallis-et-Futuna": "WF",
     }
     supported_categories: tuple[str, ...] = (PUBLIC, SCHOOL)
-    supported_languages = ("en_US", "fr", "th", "uk")
+    supported_languages = ("en_US", "fr", "th", "uk","hi")
     _deprecated_subdivisions = (
         "Alsace-Moselle",
         "GES",
