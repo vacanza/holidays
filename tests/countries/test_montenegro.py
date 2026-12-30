@@ -21,9 +21,6 @@ class TestMontenegro(CommonCountryTests, TestCase):
     def setUpClass(cls):
         super().setUpClass(Montenegro)
 
-    def test_special_holidays(self):
-        self.assertHoliday("2024-11-14")
-
     def test_new_years_day(self):
         name = "Nova godina"
         self.assertHolidayName(
@@ -94,14 +91,29 @@ class TestMontenegro(CommonCountryTests, TestCase):
 
     def test_njegos_day(self):
         name = "Njegošev dan"
-        self.assertHolidayName(name, (f"{year}-11-13" for year in range(2022, self.end_year)))
+        self.assertHolidayName(
+            name,
+            (f"{year}-11-13" for year in range(2022, self.end_year)),
+            (f"{year}-11-14" for year in range(2023, self.end_year)),
+        )
         self.assertNoHolidayName(name, range(self.start_year, 2022))
+        self.assertHolidayNameCount(name, 2, range(2023, self.end_year))
         obs_dts = (
             "2022-11-14",
-            "2033-11-14",
+            "2027-11-15",
+            "2032-11-15",
+            "2033-11-15",
         )
         self.assertHolidayName(f"{name} (neradni dan)", obs_dts)
         self.assertNoNonObservedHoliday(obs_dts)
+        self.assertNoHolidayName(
+            f"{name} (neradni dan)",
+            "2023-11-15",
+            "2024-11-15",
+            "2025-11-15",
+            "2026-11-15",
+            "2028-11-15",
+        )
 
     def test_good_friday_catholic(self):
         name = "Veliki petak"
@@ -341,6 +353,7 @@ class TestMontenegro(CommonCountryTests, TestCase):
             ("2023-09-26", "Jom Kipur"),
             ("2023-11-01", "Svi Sveti"),
             ("2023-11-13", "Njegošev dan"),
+            ("2023-11-14", "Njegošev dan"),
             ("2023-12-24", "Badnji dan"),
             ("2023-12-25", "Božić"),
             ("2023-12-26", "Božić"),
@@ -378,6 +391,7 @@ class TestMontenegro(CommonCountryTests, TestCase):
             ("2023-09-26", "Yom Kippur"),
             ("2023-11-01", "All Saints' Day"),
             ("2023-11-13", "Njegos Day"),
+            ("2023-11-14", "Njegos Day"),
             ("2023-12-24", "Christmas Eve"),
             ("2023-12-25", "Christmas"),
             ("2023-12-26", "Christmas"),
@@ -415,6 +429,7 @@ class TestMontenegro(CommonCountryTests, TestCase):
             ("2023-09-26", "Йом Кіпур"),
             ("2023-11-01", "День усіх святих"),
             ("2023-11-13", "День Нєґоша"),
+            ("2023-11-14", "День Нєґоша"),
             ("2023-12-24", "Святий вечір"),
             ("2023-12-25", "Різдво Христове"),
             ("2023-12-26", "Різдво Христове"),

@@ -11,7 +11,7 @@
 #  License: MIT (see LICENSE file)
 
 from holidays.calendars import _CustomIslamicHolidays
-from holidays.calendars.gregorian import GREGORIAN_CALENDAR, JUN, JUL, AUG, SEP, OCT, NOV
+from holidays.calendars.gregorian import GREGORIAN_CALENDAR, JUN, JUL, AUG, SEP, OCT
 from holidays.calendars.julian import JULIAN_CALENDAR
 from holidays.constants import CATHOLIC, HEBREW, ISLAMIC, ORTHODOX, PUBLIC, WORKDAY
 from holidays.groups import (
@@ -19,7 +19,6 @@ from holidays.groups import (
     HebrewCalendarHolidays,
     InternationalHolidays,
     IslamicHolidays,
-    StaticHolidays,
 )
 from holidays.helpers import tr
 from holidays.observed_holiday_base import ObservedHolidayBase, SUN_TO_NEXT_MON, SUN_TO_NEXT_TUE
@@ -31,14 +30,16 @@ class Montenegro(
     HebrewCalendarHolidays,
     InternationalHolidays,
     IslamicHolidays,
-    StaticHolidays,
 ):
     """Montenegro holidays.
 
     References:
         * <https://en.wikipedia.org/wiki/Public_holidays_in_Montenegro>
         * [Zakon o državnim i drugim praznicima](https://web.archive.org/web/20241227132503/https://wapi.gov.me/download-preview/927f23a3-db4e-4f65-9f29-ce3c9dde0c90?version=1.0)
+        * [Sl. list CG, br. 3/2023 (2023 amendment)](https://www.sluzbenilist.me/propisi/336467)
+        * [Sl. list CG, br. 30/2023 (2023 corrigendum)](https://www.sluzbenilist.me/propisi/323952)
         * [Zakon o svetkovanju vjerskih praznika](https://web.archive.org/web/20250427181807/https://wapi.gov.me/download-preview/4f0b05a4-c85b-4eb2-bc29-0ad8363a9ba3?version=1.0)
+        * [Vlada Crne Gore - Mišljenje 07-7363/4 (28 Dec 2022)](https://wapi.gov.me/download/295d7fde-f063-4c1e-8188-3398aab9f653?version=1.0)
     """
 
     country = "ME"
@@ -66,7 +67,6 @@ class Montenegro(
         IslamicHolidays.__init__(
             self, cls=MontenegroIslamicHolidays, show_estimated=islamic_show_estimated
         )
-        StaticHolidays.__init__(self, cls=MontenegroStaticHolidays)
         kwargs.setdefault("observed_rule", SUN_TO_NEXT_MON)
         super().__init__(*args, **kwargs)
 
@@ -93,7 +93,12 @@ class Montenegro(
 
         if self._year >= 2022:
             # Njegos Day.
-            self._add_observed(self._add_holiday_nov_13(tr("Njegošev dan")))
+            name = tr("Njegošev dan")
+            if self._year >= 2023:
+                self._add_observed(self._add_holiday_nov_13(name), rule=SUN_TO_NEXT_TUE)
+                self._add_observed(self._add_holiday_nov_14(name))
+            else:
+                self._add_observed(self._add_holiday_nov_13(name))
 
     def _populate_catholic_holidays(self):
         # Good Friday.
@@ -178,10 +183,4 @@ class MontenegroIslamicHolidays(_CustomIslamicHolidays):
         2015: (JUL, 18),
         2016: (JUL, 7),
         2017: (JUN, 26),
-    }
-
-
-class MontenegroStaticHolidays:
-    special_public_holidays = {
-        2024: (NOV, 14, tr("Njegošev dan")),
     }
