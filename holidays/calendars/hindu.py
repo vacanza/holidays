@@ -81,6 +81,7 @@ SHRI_VALLABHACHARYA_JAYANTI = "SHRI_VALLABHACHARYA_JAYANTI"
 SONAM_LOSAR = "SONAM_LOSAR"
 SWAMI_DAYANAND_SARASWATI_JAYANTI = "SWAMI_DAYANAND_SARASWATI_JAYANTI"
 TAMU_LOSAR = "TAMU_LOSAR"
+TEJA_DASHAMI = "TEJA_DASHAMI"
 THAIPUSAM = "THAIPUSAM"
 TULSIDAS_JAYANTI = "TULSIDAS_JAYANTI"
 VAISAKHI = "VAISAKHI"
@@ -2704,6 +2705,52 @@ class _HinduLunisolar:
         2032: (DEC, 30),
     }
 
+    # Teja Dashami: Bhadrapada Shukla Dashami. In Rajasthan it is a public holiday that is
+    # shared with Ramdev Jayanti (and, from 2021, Khejarli Shaheedi Diwas).
+    # The 2018-2027 dates follow the official Rajasthan General Administration (Group-6)
+    # public holiday notifications (see the Rajasthan references in the India class).
+    # The other dates are calculated as the day on which Dashami prevails at local sunrise.
+    # 2013: Dashami begins after sunrise and ends before the next one, so the day it begins
+    # is used.
+    # 2017: Dashami covers two sunrises (31 Aug and 1 Sep), the first one is used.
+    TEJA_DASHAMI_DATES = {
+        2001: (AUG, 28),
+        2002: (SEP, 16),
+        2003: (SEP, 5),
+        2004: (SEP, 23),
+        2005: (SEP, 13),
+        2006: (SEP, 3),
+        2007: (SEP, 22),
+        2008: (SEP, 10),
+        2009: (AUG, 30),
+        2010: (SEP, 17),
+        2011: (SEP, 7),
+        2012: (SEP, 25),
+        2013: (SEP, 14),
+        2014: (SEP, 4),
+        2015: (SEP, 23),
+        2016: (SEP, 12),
+        2017: (AUG, 31),
+        2018: (SEP, 19),
+        2019: (SEP, 8),
+        2020: (AUG, 28),
+        2021: (SEP, 16),
+        2022: (SEP, 5),
+        2023: (SEP, 25),
+        2024: (SEP, 13),
+        2025: (SEP, 2),
+        2026: (SEP, 21),
+        2027: (SEP, 10),
+        2028: (AUG, 29),
+        2029: (SEP, 17),
+        2030: (SEP, 7),
+        2031: (SEP, 26),
+        2032: (SEP, 15),
+        2033: (SEP, 4),
+        2034: (SEP, 23),
+        2035: (SEP, 12),
+    }
+
     THAIPUSAM_DATES = {
         1901: (FEB, 3),
         1902: (JAN, 24),
@@ -3345,6 +3392,9 @@ class _HinduLunisolar:
 
     def tamu_losar_date(self, year: int) -> tuple[date | None, bool]:
         return self._get_holiday(TAMU_LOSAR, year)
+
+    def teja_dashami_date(self, year: int) -> tuple[date | None, bool]:
+        return self._get_holiday(TEJA_DASHAMI, year)
 
     def thaipusam_date(self, year: int) -> tuple[date | None, bool]:
         return self._get_holiday(THAIPUSAM, year)

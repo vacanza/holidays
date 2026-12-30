@@ -1125,6 +1125,19 @@ class HinduCalendarHolidays(EasternCalendarHolidays):
             name, self._hindu_calendar.tamu_losar_date(self._year)
         )
 
+    def _add_teja_dashami(self, name) -> date | None:
+        """
+        Add Teja Dashami.
+
+        Teja Dashami commemorates the folk deity Veer Tejaji. It falls on the tenth day
+        (Dashami) of the Shukla Paksha of the Hindu month of Bhadrapada (August/September).
+        In Rajasthan it is observed together with Ramdev Jayanti.
+        https://en.wikipedia.org/wiki/Tejaji
+        """
+        return self._add_hindu_calendar_holiday(
+            name, self._hindu_calendar.teja_dashami_date(self._year)
+        )
+
     def _add_thaipusam(self, name) -> date | None:
         """
         Add Thaipusam.
