@@ -44,7 +44,7 @@ class Guyana(
         * [Public Holidays Act Consolidated as of 2012](https://web.archive.org/web/20250608202320/https://mola.gov.gy/laws/Volume%206%20Cap.%2018.01%20-%2023.011696968337.pdf)
         * [2021-2027](https://web.archive.org/web/20261230141544/https://moha.gov.gy/public-holidays/)
         * [2027 Public Holidays](https://web.archive.org/web/20261228165401/https://moha.gov.gy/wp-content/uploads/2026/11/892211758_1843345086999032_370430594195267550_n.jpg)
-    
+        
     The holidays below are not part of the latest Public Holidays Act but have been notified
     every year as a holiday by Gazette notifications for many years. The earliest and latest
     available notifications for each are linked below.
