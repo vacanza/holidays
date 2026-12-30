@@ -231,18 +231,15 @@ class Slovenia(HolidayBase, ChristianHolidays, InternationalHolidays, StaticHoli
         # Art. 8(4)-(6) & Art. 18.a(2): One-week Winter Break (Mon-Fri) starting from the 3rd
         # Monday of February (Jan 30 in 2023 due to the FIS Nordic World Ski Championships in
         # Planica), alternating annually between Vzhodna and Zahodna.
-        winter_break_first_monday = (
+        winter_break_start = (
             date(2023, JAN, 30)
             if self._year == 2023
             else _get_nth_weekday_of_month(3, MON, FEB, self._year)
         )
-        is_second_week = (self._year % 2 == 0) == (self._normalized_subdiv == "Vzhodna")
-        self._add_multiday_holiday(
-            _timedelta(winter_break_first_monday, 7 if is_second_week else 0),
-            5,
-            # Winter Break.
-            name=tr("zimske počitnice"),
-        )
+        if (self._year % 2 == 0) == (self._normalized_subdiv == "Vzhodna"):
+            winter_break_start = _timedelta(winter_break_start, 7)
+        # Winter Break.
+        self._add_multiday_holiday(winter_break_start, 5, name=tr("zimske počitnice"))
 
         # Art. 8(7): Apr 27 → May 2 (May 1 when May 2 falls on a Saturday).
         self._add_multiday_holiday(
