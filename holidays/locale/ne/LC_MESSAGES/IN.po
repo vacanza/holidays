@@ -17,8 +17,8 @@ msgstr ""
 "Project-Id-Version: Holidays 0.112\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2026-12-13 23:53+0530\n"
-"PO-Revision-Date: 2026-12-13 23:53+0530\n"
-"Last-Translator: Himanshu Kumar Sahu <himanshusahu100@gmail.com>\n"
+"PO-Revision-Date: 2026-12-28 11:31+0530\n"
+"Last-Translator: Nikita Deb <nikitadeb.0707@gmail.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: ne\n"
 "MIME-Version: 1.0\n"
@@ -1103,3 +1103,7 @@ msgstr "केरल विधानसभा निर्वाचन दिव
 #. Ram Mandir Pran Pratishtha.
 msgid "Ram Mandir Pran Pratishtha"
 msgstr "राम मन्दिर प्राण प्रतिष्ठा"
+
+#. Kazi Nazrul Jayanti.
+msgid "Kazi Nazrul Jayanti"
+msgstr "काजी नजरुल जयन्ती"

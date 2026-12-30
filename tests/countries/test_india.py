@@ -2141,6 +2141,25 @@ class TestIndia(CommonCountryTests, TestCase):
         self._assertHinduHolidayHelper(name, dts, category=OPTIONAL, subdivs={"KA", "TS"})
         self.assertSubdivApGovernmentHolidayName(name, dts)
 
+    def test_kazi_nazrul_jayanti(self):
+        name = "Kazi Nazrul Jayanti"
+        self.assertNoHolidayName(name)
+        dts = (
+            "2017-05-26",
+            "2020-05-25",
+            "2021-05-26",
+            "2022-05-26",
+            "2023-05-26",
+            "2025-05-26",
+            "2026-05-26",
+        )
+        for subdiv, holidays in self.subdiv_holidays.items():
+            if subdiv == "TR":
+                self.assertHolidayName(name, holidays, dts)
+                self.assertNoHolidayName(name, holidays, 2018, 2019, 2024)
+            else:
+                self.assertNoHolidayName(name, holidays)
+
     def test_kharchi_puja(self):
         name = "Kharchi Puja"
         dts = (
