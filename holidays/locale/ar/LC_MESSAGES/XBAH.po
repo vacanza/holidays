@@ -42,3 +42,7 @@ msgstr ""
 #. Ashura.
 msgid "عاشوراء"
 msgstr ""
+
+#. New Year's Day.
+msgid "رأس السنة الميلادية"
+msgstr ""

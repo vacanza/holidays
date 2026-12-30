@@ -10,7 +10,7 @@
 #  Website: https://github.com/vacanza/holidays
 #  License: MIT (see LICENSE file)
 
-from holidays.calendars.gregorian import MAR, MAY, JUN
+from holidays.calendars.gregorian import JAN, MAR, MAY, JUN
 from holidays.constants import PUBLIC
 from holidays.countries.bahrain import Bahrain
 from holidays.groups import StaticHolidays
@@ -64,6 +64,7 @@ class BahrainBourseStaticHolidays:
         * [Labor Day 2026](https://web.archive.org/web/20261224110542/https://bahrainbourse.com/en/News%20and%20Events/MarketMessages/pages/MarketMsg1645.aspx)
         * [Eid al-Adha 2026](https://web.archive.org/web/20261224110633/https://bahrainbourse.com/en/News%20and%20Events/MarketMessages/pages/MarketMsg1669.aspx)
         * [Ashura 2026](https://web.archive.org/web/20261224111229/https://bahrainbourse.com/en/News%20and%20Events/MarketMessages/pages/MarketMsg1703.aspx)
+        * [New Year's Day 2027](http://archive.today/2026.12.30-150733/https://bahrainbourse.com/en/News%20and%20Events/MarketMessages/pages/MarketMsg2051.aspx)
     """
 
     # Eid al-Fitr.
@@ -83,4 +84,6 @@ class BahrainBourseStaticHolidays:
             # Ashura.
             (JUN, 28, tr("عاشوراء")),
         ),
+        # New Year's Day.
+        2027: (JAN, 3, tr("رأس السنة الميلادية")),
     }

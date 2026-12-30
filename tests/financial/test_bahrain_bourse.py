@@ -60,6 +60,11 @@ class TestBahrainBourse(CommonFinancialTests, TestCase):
             ("2026-12-17", "العيد الوطني"),
         )
 
+    def test_2027(self):
+        self.assertHolidayName("رأس السنة الميلادية", "2027-01-03")
+        self.assertNoHoliday("2027-01-01")
+        self.assertHolidayName("يوم العهد والولاء", "2027-06-01")
+
     def test_l10n_default(self):
         self.assertLocalizedHolidays(
             ("2026-01-01", "رأس السنة الميلادية"),

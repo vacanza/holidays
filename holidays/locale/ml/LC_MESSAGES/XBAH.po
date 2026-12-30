@@ -42,3 +42,7 @@ msgstr "തൊഴിലാളി ദിനം"
 #. Ashura.
 msgid "عاشوراء"
 msgstr "ആശൂറാഅ്"
+
+#. New Year's Day.
+msgid "رأس السنة الميلادية"
+msgstr "പുതുവത്സര ദിനം"
