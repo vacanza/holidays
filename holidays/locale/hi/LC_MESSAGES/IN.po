@@ -1104,3 +1104,11 @@ msgstr "केरल विधानसभा चुनाव दिवस"
 #. Ram Mandir Pran Pratishtha.
 msgid "Ram Mandir Pran Pratishtha"
 msgstr "राम मंदिर प्राण प्रतिष्ठा"
+
+#. Sri Rama Navami.
+msgid "Sri Rama Navami"
+msgstr "रामनवमी"
+
+#. Sri Krishna Astami.
+msgid "Sri Krishna Astami"
+msgstr "जन्माष्टमी (वैष्णव)"
