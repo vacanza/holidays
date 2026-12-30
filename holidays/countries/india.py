@@ -64,7 +64,7 @@ class India(
         * <https://web.archive.org/web/20261129164506/https://utilities.cept.gov.in/dop/pdfbind.ashx?id=15435>
         * <https://web.archive.org/web/20220517110319/https://www.referencer.in/HolidayList.aspx>
         * <https://web.archive.org/web/20260618194243/https://www.scribd.com/document/921146658/Govt-Holiday-List-07>
-        * <https://surveyofindia.gov.in/UserFiles/files/List%20of%20Holidays-2027.pdf>
+        * [2027](https://web.archive.org/web/20261206090237/https://utilities.cept.gov.in/dop/pdfbind.ashx?id=15435)
         * <https://web.archive.org/web/20260620201925/https://www.sci.gov.in/calendar>
         * <https://web.archive.org/web/20260620202110/https://bombayhighcourt.nic.in/hccalender.php>
         * <https://web.archive.org/web/20260620202127/https://www.allahabadhighcourt.in/Calendar>
@@ -445,8 +445,11 @@ class India(
         if self._year >= 2021 and self._year != 2023:
             # Magh Bihu.
             name = tr("Magh Bihu")
-            if self._year == 2027:
-                self._add_makar_sankranti(name)
+            dates = {
+                2027: (JAN, 14),
+            } 
+            if dt := dates.get(self._year):
+                self._add_holiday(name, dt)
             else:
                 self._add_pongal(name)
 
@@ -510,7 +513,14 @@ class India(
         self._add_vaisakhi(tr("Vaisakhi"))
 
         # Vishu.
-        self._add_vishu(tr("Vishu"))
+        name = tr("Vishu")
+        dates = {
+            2027: (APR, 14),
+        }
+        if dt := dates.get(self._year):
+            self._add_holiday(name, dt)
+        else:
+            self._add_vishu(name)
 
         if self._year >= 2008:
             # Guru Rabindranath's Birthday.
