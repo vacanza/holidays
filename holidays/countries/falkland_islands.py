@@ -31,6 +31,8 @@ class FalklandIslands(
 
     References:
         * <https://en.wikipedia.org/wiki/Public_holidays_in_the_Falkland_Islands>
+        * [Falkland Islands Gazette, 1983](https://web.archive.org/web/20240512010238/https://laws.gov.gs/wp-content/uploads/2022/03/1983.pdf)
+        * [Interpretation and General Clauses Ordinance 1977](https://web.archive.org/web/20250403043909/https://legislation.gov.fk/download/pdf/c3ee4aa8-57d0-45b4-8b8d-733c7cf49d7d/3833047c-67cf-40f7-af1a-430e31673722/fiord-1977-14_2024-10-10.pdf)
         * [January 31st, 2023 Amendment](https://web.archive.org/web/20250704040815/https://www.falklands.gov.fk/legalservices/statute-law-commissioner/gazettes-supplements/2023/supplements-2023?task=download.send&id=140)
         * <https://web.archive.org/web/20241201174202/https://www.timeanddate.com/holidays/falkland-islands/2025>
         * [Falkland Day](https://web.archive.org/web/20250325025508/https://www.daysoftheyear.com/days/falklands-day/)
@@ -39,6 +41,7 @@ class FalklandIslands(
         * [Governor's Office Stanley](https://web.archive.org/web/20250704040807/https://www.gov.uk/world/organisations/governors-office-stanley/office/governors-office-stanley)
         * [2020-2023](https://web.archive.org/web/20220805134148/http://www.falklands.gov.fk/policy/jdownloads/Reports%20&%20Publications/Public%20Health,%20Social%20and%20Community%20Publications/Falkland%20Islands%20Public%20Holidays%202020-2023.pdf)
         * [2023-2026](https://web.archive.org/web/20250402143330/https://www.falklands.gov.fk/policy/downloads?task=download.send&id=186:falkland-islands-public-holidays-2023-2026&catid=12)
+        * [2026-2029](https://web.archive.org/web/20260107141145/https://www.gov.fk/wp-content/uploads/2026/01/Falkland-Islands-Public-Holidays-2026-2029.pdf)
     """
 
     country = "FK"
@@ -81,6 +84,9 @@ class FalklandIslands(
         if self._year >= 2022:
             # King's Birthday.
             self._add_observed(self._add_holiday_nov_14(tr("HM The King's Birthday")))
+
+        # Battle Day.
+        self._add_observed(self._add_holiday_dec_8(tr("Battle Day")))
 
         self._add_observed(
             # Christmas Day.

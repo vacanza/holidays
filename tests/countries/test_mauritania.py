@@ -52,6 +52,21 @@ class TestMauritania(CommonCountryTests, TestCase):
             ("2023-11-28", "عيد الاستقلال"),
         )
 
+    def test_weekend(self):
+        for dt in (
+            "2014-09-26",  # FRI.
+            "2014-09-27",  # SAT.
+            "2014-10-04",  # SAT.
+            "2014-10-05",  # SUN.
+        ):
+            self.assertTrue(self.holidays.is_weekend(dt))
+
+        for dt in (
+            "2014-09-28",  # SUN.
+            "2014-10-03",  # FRI.
+        ):
+            self.assertFalse(self.holidays.is_weekend(dt))
+
     def test_l10n_default(self):
         self.assertLocalizedHolidays(
             ("2024-01-01", "رأس السنة الميلادية"),

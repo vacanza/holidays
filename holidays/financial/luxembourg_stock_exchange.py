@@ -36,7 +36,7 @@ class LuxembourgStockExchange(HolidayBase, ChristianHolidays, InternationalHolid
     market = "XLUX"
     default_language = "lb"
     supported_categories = (HALF_DAY, PUBLIC)
-    supported_languages = ("de", "en_US", "fr", "lb", "uk")
+    supported_languages = ("de", "en_US", "fr", "lb", "uk", "ur_PK")
     start_year = 2023
 
     # %s (markets close at 14:05 CET).

@@ -80,6 +80,7 @@ class NationalStockExchangeOfIndia(
         "pa",
         "ta",
         "te",
+        "ur_PK",
     )
     start_year = 2001
 
