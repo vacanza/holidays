@@ -2408,7 +2408,7 @@ class IndiaStaticHolidays:
             (APR, 14, tr("Dr.B.R. Ambedkar's Birthday")),
             (APR, 15, tr("Sri Rama Navami")),
             (MAY, 17, tr("Eidul Azha (Bakrid)")),
-            (JUN, 16, tr("Shahadat Imam Hussain (R.A) 10th Moharam")),
+            (JUN, 15, tr("Shahadat Imam Hussain (R.A) 10th Moharam")),
             (AUG, 2, tr("Bonalu")),
             (AUG, 15, tr("Eid Miladun Nabi")),
             (AUG, 15, tr("Independence Day")),

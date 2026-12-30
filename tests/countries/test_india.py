@@ -2386,7 +2386,7 @@ class TestIndia(CommonCountryTests, TestCase):
             ("Ugadi", "2027-04-07"),
             ("Sri Krishna Astami", "2027-08-26"),
             ("Saddula Bathukamma (Durgashtami)", "2027-10-07"),
-            ("Shahadat Imam Hussain (R.A) 10th Moharam", "2027-06-16"),
+            ("Shahadat Imam Hussain (R.A) 10th Moharam", "2027-06-15"),
         ):
             self.assertHolidayName(name, government, (day,))
 
@@ -2420,11 +2420,11 @@ class TestIndia(CommonCountryTests, TestCase):
         # remain available only when PUBLIC is also selected.
         self.assertHolidayName("Holi", government, ("2027-03-22",))
         self.assertHolidayName(
-            "Shahadat Imam Hussain (R.A) 10th Moharam", government, ("2027-06-16",)
+            "Shahadat Imam Hussain (R.A) 10th Moharam", government, ("2027-06-15",)
         )
         self.assertHolidayName("Sri Krishna Astami", government, ("2027-08-26",))
         self.assertNotIn("2027-03-23", government)
-        self.assertNotIn("2027-06-15", government)
+        self.assertNotIn("2027-06-16", government)
         self.assertNotIn("2027-08-25", government)
 
         # Selecting multiple categories combines their independent calendars.
