@@ -14,11 +14,11 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.109\n"
+"Project-Id-Version: Holidays 0.111\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2024-10-15 20:48+0300\n"
-"PO-Revision-Date: 2026-11-11 12:13+0530\n"
-"Last-Translator: Ananya Patel <ananya.patel@iitgn.ac.in>\n"
+"PO-Revision-Date: 2026-12-14 09:18-0300\n"
+"Last-Translator: Caio Castro <caio.castro@gscap.com.br>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: pt_BR\n"
 "MIME-Version: 1.0\n"
@@ -32,8 +32,24 @@ msgstr ""
 msgid "Confraternização Universal"
 msgstr ""
 
+#. São Paulo City Anniversary.
+msgid "Aniversário da Cidade de São Paulo"
+msgstr ""
+
+#. Constitutionalist Revolution.
+msgid "Revolução Constitucionalista"
+msgstr ""
+
+#. Black Awareness Day.
+msgid "Consciência Negra"
+msgstr ""
+
 #. Carnival.
 msgid "Carnaval"
+msgstr ""
+
+#. Ash Wednesday.
+msgid "Quarta-feira de Cinzas"
 msgstr ""
 
 #. Holy Thursday.
@@ -76,14 +92,26 @@ msgstr ""
 msgid "Dia Nacional de Zumbi e da Consciência Negra"
 msgstr ""
 
-#. Christmas Eve.
-msgid "Véspera de Natal"
-msgstr ""
-
 #. Christmas Day.
 msgid "Natal"
 msgstr ""
 
+#. Christmas Eve.
+msgid "Véspera de Natal"
+msgstr ""
+
 #. Last Business Day of the Year.
 msgid "Último dia útil do ano"
+msgstr ""
+
+#. General Election Day.
+msgid "Dia de eleições gerais"
+msgstr ""
+
+#. Municipal Election Day.
+msgid "Dia de eleições municipais"
+msgstr ""
+
+#. FIFA World Cup 2014 Opening Match.
+msgid "Jogo de abertura da Copa do Mundo FIFA 2014"
 msgstr ""
