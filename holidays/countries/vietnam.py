@@ -149,7 +149,8 @@ class Vietnam(ObservedHolidayBase, ChineseCalendarHolidays, InternationalHoliday
 
         if self._year >= 2027:
             # War Invalids and Martyrs' Day.
-            dts_observed.add(self._add_holiday_jul_27(tr("Ngày Thương binh, liệt sĩ")))
+            name = tr("Ngày Tổ quốc tri ân - Ngày Thương binh, liệt sĩ")
+            dts_observed.add(self._add_holiday_jul_27(name))
 
         if self._year >= 2026:
             # Vietnam Cultural Day.

@@ -211,7 +211,7 @@ class TestVietnam(CommonCountryTests, WorkingDayTests, TestCase):
         self.assertNoNonObservedHoliday(obs_dts)
 
     def test_war_invalids_and_martyrs_day(self):
-        name = "Ngày Thương binh, liệt sĩ"
+        name = "Ngày Tổ quốc tri ân - Ngày Thương binh, liệt sĩ"
         self.assertHolidayName(name, (f"{year}-07-27" for year in range(2027, self.end_year)))
         self.assertNoHolidayName(name, range(self.start_year, 2027))
         obs_dts = (

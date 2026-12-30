@@ -96,7 +96,7 @@ msgid "Quốc khánh"
 msgstr "National Day"
 
 #. War Invalids and Martyrs' Day.
-msgid "Ngày Thương binh, liệt sĩ"
+msgid "Ngày Tổ quốc tri ân - Ngày Thương binh, liệt sĩ"
 msgstr "War Invalids and Martyrs' Day"
 
 #. Vietnam Cultural Day.
