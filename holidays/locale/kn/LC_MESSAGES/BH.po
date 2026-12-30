@@ -14,11 +14,11 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.111\n"
+"Project-Id-Version: Holidays 0.112\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2026-11-07 20:52+0530\n"
-"PO-Revision-Date: 2026-12-07 02:45+0530\n"
-"Last-Translator: Nayan Sharma <nayansharma8123@gmail.com>\n"
+"PO-Revision-Date: 2026-12-28 10:00+0900\n"
+"Last-Translator: Baek Seunghyeon <hyunever100@gmail.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: kn\n"
 "MIME-Version: 1.0\n"
@@ -39,6 +39,10 @@ msgstr "ಹೊಸ ವರ್ಷದ ದಿನ"
 #. Labor Day.
 msgid "عيد العمال"
 msgstr "ಕಾರ್ಮಿಕರ ದಿನ"
+
+#. Day of Pledge and Loyalty.
+msgid "يوم العهد والولاء"
+msgstr "ಪ್ರತಿಜ್ಞೆ ಮತ್ತು ನಿಷ್ಠೆಯ ದಿನ"
 
 #. National Day.
 msgid "العيد الوطني"

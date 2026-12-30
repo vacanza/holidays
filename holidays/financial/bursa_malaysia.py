@@ -24,8 +24,7 @@ class BursaMalaysia(ChildEntity, Malaysia):
     The exchange follows Malaysian federal public holidays observed in the
     Federal Territory of Kuala Lumpur. Weekend holidays are excluded; when a
     public holiday falls on Sunday, the following Monday observed holiday
-    is kept. Malaysia does not observe Awal Muharam, but Bursa still closes
-    on the following Monday when it falls on Sunday.
+    is kept.
 
     References:
         * [2006](https://web.archive.org/web/20060716155250/http://www.bursamalaysia.com:80/website/bm/about_us/our_holidays.html)
@@ -64,9 +63,6 @@ class BursaMalaysia(ChildEntity, Malaysia):
         super().__init__(*args, **kwargs)
 
     def _populate_subdiv_holidays(self) -> None:
-        # Islamic New Year.
-        self.dts_observed.update(self._add_islamic_new_year_day(tr("Awal Muharam")))
-
         super()._populate_subdiv_holidays()
 
         for dt in tuple(self.keys()):

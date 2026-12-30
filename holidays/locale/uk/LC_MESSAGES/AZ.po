@@ -96,11 +96,11 @@ msgid "Dünya azərbaycanlılarının həmrəyliyi günü"
 msgstr "Всесвітній день солідарності азербайджанців"
 
 #. Eid al-Fitr.
-msgid "Ramazan bayrami"
+msgid "Ramazan bayramı"
 msgstr "Рамазан-байрам"
 
 #. Eid al-Adha.
-msgid "Qurban bayrami"
+msgid "Qurban bayramı"
 msgstr "Курбан-байрам"
 
 #. Memorial Day.

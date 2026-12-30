@@ -1,0 +1,36 @@
+name: Check contribution
+
+on:
+  pull_request_target:
+    types:
+      - edited
+      - opened
+      - reopened
+      - synchronize
+
+concurrency:
+  cancel-in-progress: true
+  group: ${{ github.repository }}-check-contribution-${{ github.event.pull_request.number }}
+
+permissions: {}
+
+jobs:
+  check-contribution:
+    name: Check contribution
+    if: >-
+      github.repository == 'vacanza/holidays' &&
+      github.event.pull_request.number > 4943
+    permissions:
+      contents: read
+      issues: read
+      pull-requests: write
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 5
+    steps:
+      - name: Check contribution requirements
+        uses: arkid15r/check-contribution-action@ddb1c69c216514e1bbc365303d104142b7bc6197  # v0.1.11
+        with:
+          check_for: issue_assignee, issue_reference
+          close_on: issue_assignee, issue_reference
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          skip_users_file_path: .github/check-contribution-skip-usernames.txt
