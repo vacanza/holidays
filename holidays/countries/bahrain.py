@@ -30,9 +30,7 @@ class Bahrain(HolidayBase, InternationalHolidays, IslamicHolidays):
             * [2024](https://web.archive.org/web/20260615200243/https://www.crownprince.bh/en/news/79125/)
             * [2025](https://web.archive.org/web/20261104213801/https://www.pmo.gov.bh/en/article/hrh-the-crown-prince-and-prime-minister-issues-ashura-holiday-circular-1447)
             * [2026](https://web.archive.org/web/20261101110613/https://www.crownprince.bh/en/news/100053/)
-        * Day of Pledge and Loyalty:
-            * [Decree 54 of 2026](https://web.archive.org/web/20261228004410/https://www.lloc.gov.bh/Legislation/HTM/D5426)
-            * [Cabinet announcement](https://web.archive.org/web/20261012133113/https://www.crownprince.bh/en/news/102834/)
+        * [Day of Pledge and Loyalty](https://web.archive.org/web/20261228004410/https://www.lloc.gov.bh/Legislation/HTM/D5426)
         * 2026:
             * [Eid al-Fitr](https://web.archive.org/web/20260315194357/https://www.pmo.gov.bh/en/article/hrh-the-crown-prince-and-prime-minister-issues-circular-on-the-eid-al-fitr-holidays-1447)
             * [Eid al-Adha](https://web.archive.org/web/20261101110839/https://www.pmo.gov.bh/en/article/hrh-the-crown-prince-and-prime-minister-issues-circular-on-the-eid-al-adha-holiday-2026)
