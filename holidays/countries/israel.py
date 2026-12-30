@@ -11,9 +11,6 @@
 #  License: MIT (see LICENSE file)
 
 from holidays.calendars.gregorian import (
-    _timedelta,
-    FRI,
-    SAT,
     JAN,
     FEB,
     MAR,
@@ -26,6 +23,9 @@ from holidays.calendars.gregorian import (
     OCT,
     NOV,
     DEC,
+    FRI,
+    SAT,
+    _timedelta,
 )
 from holidays.constants import OPTIONAL, PUBLIC, SCHOOL
 from holidays.groups import HebrewCalendarHolidays, StaticHolidays
