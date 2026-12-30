@@ -47,7 +47,7 @@ class Zambia(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, Stat
     observed_label = tr("%s (observed)")
     # Public Holidays (Amendment) Act, 1983 came into effect on April 8th, 1983.
     start_year = 1984
-    supported_languages = ("en_US", "en_ZM", "ur_PK")
+    supported_languages = ("en_US", "en_ZM", "kn", "ur_PK")
 
     def __init__(self, *args, **kwargs):
         ChristianHolidays.__init__(self)
