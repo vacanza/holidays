@@ -25,8 +25,34 @@ class TestRomania(CommonCountryTests, TestCase):
     def test_no_holidays(self):
         super().test_no_holidays()
 
-        self.assertNoHolidays(Romania(categories=GOVERNMENT, years=range(self.start_year, 2019)))
-        self.assertNoHolidays(Romania(categories=GOVERNMENT, years=2026))
+        self.assertNoHolidays(Romania(categories=GOVERNMENT, years=range(self.start_year, 2018)))
+
+    def test_special_holidays(self):
+        dts = (
+            "2018-04-30",
+            "2018-08-16",
+            "2018-08-17",
+            "2018-12-24",
+            "2018-12-31",
+            "2019-04-30",
+            "2019-08-16",
+            "2019-12-27",
+            "2020-01-03",
+            "2021-11-29",
+            "2022-12-02",
+            "2023-01-23",
+            "2023-06-02",
+            "2023-08-14",
+            "2024-05-02",
+            "2024-08-16",
+            "2024-12-27",
+            "2025-05-02",
+            "2027-01-08",
+            "2027-05-31",
+            "2027-11-29",
+        )
+        self.assertGovernmentHolidayName("Zi liberă", dts)
+        self.assertNoHoliday(dts)
 
     def test_new_years_day(self):
         self.assertHolidayName(
@@ -133,28 +159,6 @@ class TestRomania(CommonCountryTests, TestCase):
             (f"{year}-12-26" for year in self.full_range),
         )
 
-    def test_special_government(self):
-        dts = (
-            "2019-04-30",
-            "2019-08-16",
-            "2019-12-27",
-            "2020-01-03",
-            "2021-11-29",
-            "2022-12-02",
-            "2023-01-23",
-            "2023-06-02",
-            "2023-08-14",
-            "2024-05-02",
-            "2024-08-16",
-            "2024-12-27",
-            "2025-05-02",
-            "2027-01-08",
-            "2027-05-31",
-            "2027-11-29",
-        )
-        self.assertGovernmentHolidayName("Zi liberă", dts)
-        self.assertNoHoliday(dts)
-
     def test_2020(self):
         # https://publicholidays.ro/2020-dates/
         self.assertHolidayDatesInYear(
@@ -252,7 +256,7 @@ class TestRomania(CommonCountryTests, TestCase):
             ("2025-04-20", "Easter"),
             ("2025-04-21", "Easter"),
             ("2025-05-01", "Labor Day"),
-            ("2025-05-02", "Day off"),
+            ("2025-05-02", "Non-working day"),
             ("2025-06-01", "Children's Day"),
             ("2025-06-08", "Pentecost"),
             ("2025-06-09", "Pentecost"),

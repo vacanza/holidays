@@ -125,22 +125,33 @@ class RomaniaStaticHolidays:
 
     References:
         * [Law No. 153 of Jul 24, 2019](https://web.archive.org/web/20260711195315/https://legislatie.just.ro/Public/DetaliiDocumentAfis/216612)
+        * 2018:
+            * [1](https://lege5.ro/Gratuit/gi3tmnrxhayq/hotararea-nr-207-2018-privind-stabilirea-zilei-de-30-aprilie-2018-ca-zi-libera)
+            * [2](https://lege5.ro/Gratuit/gi4tanbrgmza/hotararea-nr-595-2018-privind-stabilirea-zilelor-de-16-si-17-august-2018-ca-zile-libere)
+            * [3](https://legislatie.just.ro/Public/DetaliiDocument/208909)
         * 2019:
-            * [Government Decision No. 171 of Mar 29, 2019](https://web.archive.org/web/20261228065502/https://lege5.ro/Gratuit/gmzdkojqgmza/hotararea-nr-171-2019-privind-stabilirea-zilei-de-30-aprilie-2019-ca-zi-libera)
-            * [Government Decision No. 557 of Jul 31, 2019](https://web.archive.org/web/20250517003218/https://e-juridic.manager.ro/articole/oficial-16-august-2019-zi-libera-hg-nr-557-a-fost-publicata-in-monitor-26322.html)
-        * [2019-2020](https://web.archive.org/web/20261228065523/https://lege5.ro/gratuit/gm2tmmbuge3q/hotararea-nr-970-2019-privind-stabilirea-zilelor-de-27-decembrie-2019-si-3-ianuarie-2020-ca-zile-libere)
+            * [1](https://legislatie.just.ro/Public/DetaliiDocument/212303)
+            * [2](https://legislatie.just.ro/Public/DetaliiDocument/216787)
+        * [2019-2020](https://legislatie.just.ro/Public/DetaliiDocument/221155)
         * [2021](https://web.archive.org/web/20220916202210/https://legislatie.just.ro/Public/DetaliiDocument/248848)
         * [2022](https://web.archive.org/web/20260120142256/https://legislatie.just.ro/Public/DetaliiDocument/251037)
         * [2023](https://web.archive.org/web/20260105062231/https://legislatie.just.ro/Public/DetaliiDocument/263268)
         * [2024](https://web.archive.org/web/20250810005235/https://legislatie.just.ro/Public/DetaliiDocument/277690)
         * [2025](https://web.archive.org/web/20250917045207/https://legislatie.just.ro/Public/DetaliiDocument/293478)
-        * [2027](https://web.archive.org/web/20261227171332/https://alba24.ro/wp-content/uploads/2026/12/HG-zile-libere-2027.pdf)
+        * [2027](https://legislatie.just.ro/Public/DetaliiDocument/317368)
     """
 
-    # Day off.
+    # Non-working day.
     day_off = tr("Zi liberă")
 
     special_government_holidays = {
+        2018: (
+            (APR, 30, day_off),
+            (AUG, 16, day_off),
+            (AUG, 17, day_off),
+            (DEC, 24, day_off),
+            (DEC, 31, day_off),
+        ),
         2019: (
             (APR, 30, day_off),
             (AUG, 16, day_off),

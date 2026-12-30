@@ -17,7 +17,7 @@ msgstr ""
 "Project-Id-Version: Holidays 0.112\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2023-03-22 18:35+0200\n"
-"PO-Revision-Date: 2026-12-28 12:25+0530\n"
+"PO-Revision-Date: 2026-12-30 19:42+0530\n"
 "Last-Translator: ~Jhellico <jhellico@gmail.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: ro\n"
@@ -80,6 +80,6 @@ msgstr ""
 msgid "Crăciunul"
 msgstr ""
 
-#. Day off.
+#. Non-working day.
 msgid "Zi liberă"
 msgstr ""
