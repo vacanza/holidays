@@ -1111,4 +1111,4 @@ msgstr "रामनवमी"
 
 #. Sri Krishna Astami.
 msgid "Sri Krishna Astami"
-msgstr "जन्माष्टमी (वैष्णव)"
+msgstr "श्रीकृष्ण जन्माष्टमी"
