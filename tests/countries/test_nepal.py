@@ -26,6 +26,7 @@ class TestNepal(CommonCountryTests, TestCase):
         cls.workday_holidays = Nepal(categories=WORKDAY, years=years)
 
     def test_special_holidays(self):
+        name_dashain_holiday = "दशैं बिदा"
         name_day_of_national_mourning = "राष्ट्रिय शोक दिवस"
         name_tihar_holiday = "तिहार बिदा"
 
@@ -40,6 +41,8 @@ class TestNepal(CommonCountryTests, TestCase):
             ("2023-11-16", name_tihar_holiday),
             ("2024-11-04", name_tihar_holiday),
             ("2025-10-24", name_tihar_holiday),
+            ("2026-10-19", name_dashain_holiday),
+            ("2026-11-12", name_tihar_holiday),
         ):
             self.assertHolidayName(name, dt)
 
@@ -56,6 +59,8 @@ class TestNepal(CommonCountryTests, TestCase):
             "2023-01-30",
             "2024-01-30",
             "2025-01-29",
+            "2026-01-30",
+            "2027-01-30",
         )
         self.assertHolidayName(name, dt)
         self.assertHolidayName(name, range(2010, 2019), range(2021, 2034))
@@ -184,6 +189,8 @@ class TestNepal(CommonCountryTests, TestCase):
             "2023-02-21",
             "2024-03-11",
             "2025-02-28",
+            "2026-02-18",
+            "2027-03-09",
         )
         self.assertHolidayName(name, dt)
         self.assertHolidayName(name, range(2010, 2036))
@@ -330,6 +337,7 @@ class TestNepal(CommonCountryTests, TestCase):
             "2023-10-21",
             "2024-10-10",
             "2025-09-29",
+            "2026-10-17",
         )
         self.assertHolidayName(name, dt)
         self.assertHolidayName(name, range(2010, 2036))
@@ -344,6 +352,7 @@ class TestNepal(CommonCountryTests, TestCase):
             "2023-10-22",
             "2024-10-11",
             "2025-09-30",
+            "2026-10-18",
         )
         self.assertHolidayName(name, dt)
         self.assertHolidayName(name, range(2010, 2036))
@@ -358,6 +367,7 @@ class TestNepal(CommonCountryTests, TestCase):
             "2023-10-23",
             "2024-10-11",
             "2025-10-01",
+            "2026-10-20",
         )
         self.assertHolidayName(name, dt)
         self.assertHolidayName(name, range(2010, 2036))
@@ -372,6 +382,7 @@ class TestNepal(CommonCountryTests, TestCase):
             "2023-10-24",
             "2024-10-12",
             "2025-10-02",
+            "2026-10-21",
         )
         self.assertHolidayName(name, dt)
         self.assertHolidayName(name, range(2010, 2036))
@@ -386,6 +397,7 @@ class TestNepal(CommonCountryTests, TestCase):
             "2023-10-25",
             "2024-10-13",
             "2025-10-03",
+            "2026-10-22",
         )
         self.assertHolidayName(name, dt)
         self.assertHolidayName(name, range(2010, 2036))
@@ -398,6 +410,7 @@ class TestNepal(CommonCountryTests, TestCase):
             "2023-10-26",
             "2024-10-14",
             "2025-10-04",
+            "2026-10-23",
         )
         self.assertHolidayName(name, dt)
         self.assertHolidayName(name, range(2010, 2019), range(2021, 2036))
@@ -492,6 +505,32 @@ class TestNepal(CommonCountryTests, TestCase):
         )
         self.assertHolidayName(name, dt)
         self.assertHolidayName(name, range(2010, 2036))
+
+    def test_udhauli_parva(self):
+        name = "उधौली पर्व"
+        dt = (
+            "2022-12-08",
+            "2023-12-26",
+            "2024-12-15",
+            "2025-12-04",
+            "2026-12-24",
+        )
+        self.assertHolidayName(name, dt)
+        self.assertHolidayName(name, range(2022, 2036))
+        self.assertNoHolidayName(name, range(2010, 2022))
+
+    def test_yomari_punhi(self):
+        name = "योमरी पुन्हि"
+        dt = (
+            "2022-12-08",
+            "2023-12-26",
+            "2024-12-15",
+            "2025-12-04",
+            "2026-12-24",
+        )
+        self.assertHolidayName(name, dt)
+        self.assertHolidayName(name, range(2022, 2036))
+        self.assertNoHolidayName(name, range(2010, 2022))
 
     def test_tamu_lhochhar(self):
         name = "तमु ल्हाेसार"
@@ -599,8 +638,50 @@ class TestNepal(CommonCountryTests, TestCase):
             ("2025-10-23", "भाइटीका"),
             ("2025-10-24", "तिहार बिदा"),
             ("2025-10-27", "छठ पर्व"),
+            ("2025-12-04", "उधौली पर्व; योमरी पुन्हि"),
             ("2025-12-25", "क्रिसमसको दिन"),
             ("2025-12-30", "तमु ल्हाेसार"),
+        )
+
+    def test_2026(self):
+        self.assertHolidaysInYear(
+            2026,
+            ("2026-01-11", "पृथ्वी जयन्ती"),
+            ("2026-01-15", "माघे संक्रान्ति"),
+            ("2026-01-19", "सोनम ल्होछार"),
+            ("2026-01-30", "शहीद दिवस"),
+            ("2026-02-15", "महाशिवरात्रि"),
+            ("2026-02-18", "ग्याल्पो ल्होसार"),
+            ("2026-02-19", "राष्ट्रिय प्रजातन्त्र दिवस"),
+            ("2026-03-02", "फागुपूर्णिमा"),
+            ("2026-03-03", "फागुपूर्णिमा (तराई)"),
+            ("2026-03-08", "अन्तर्राष्ट्रिय महिला दिवस"),
+            ("2026-03-21", "ईद (ईद उल फित्र)"),
+            ("2026-03-27", "राम नवमी"),
+            ("2026-04-14", "नेपाली नयाँ वर्ष"),
+            ("2026-05-01", "अन्तर्राष्ट्रिय श्रम दिवस; बुद्ध जयन्ती"),
+            ("2026-05-28", "बकर ईद (ईद उल अजहा)"),
+            ("2026-05-29", "गणतन्त्र दिवस"),
+            ("2026-08-28", "जनै पूर्णिमा"),
+            ("2026-09-04", "श्रीकृष्ण जन्माष्टमी"),
+            ("2026-09-19", "संविधान दिवस"),
+            ("2026-10-11", "घटस्थापना"),
+            ("2026-10-17", "फुलपाती"),
+            ("2026-10-18", "महा अष्टमी"),
+            ("2026-10-19", "दशैं बिदा"),
+            ("2026-10-20", "महा नवमी"),
+            ("2026-10-21", "विजया दशमी"),
+            ("2026-10-22", "एकादशी (दशैं)"),
+            ("2026-10-23", "दुवादशी (दशैं)"),
+            ("2026-11-08", "लक्ष्मीपूजा"),
+            ("2026-11-09", "गाई तिहार"),
+            ("2026-11-10", "गोवर्धन पूजा; म्ह पूजा"),
+            ("2026-11-11", "भाइटीका"),
+            ("2026-11-12", "तिहार बिदा"),
+            ("2026-11-15", "छठ पर्व"),
+            ("2026-12-24", "उधौली पर्व; योमरी पुन्हि"),
+            ("2026-12-25", "क्रिसमसको दिन"),
+            ("2026-12-30", "तमु ल्हाेसार"),
         )
 
     def test_l10n_bn(self):
@@ -637,6 +718,7 @@ class TestNepal(CommonCountryTests, TestCase):
             ("2024-11-03", "ভাইটিকা"),
             ("2024-11-04", "তিহার ছুটি"),
             ("2024-11-07", "ছট পর্ব"),
+            ("2024-12-15", "উধৌলি পর্ব; য়োমরি পুন্হি"),
             ("2024-12-25", "বড়দিন"),
             ("2024-12-30", "তমু লহোসার"),
         )
@@ -674,6 +756,7 @@ class TestNepal(CommonCountryTests, TestCase):
             ("2024-11-03", "भाइटीका"),
             ("2024-11-04", "तिहार बिदा"),
             ("2024-11-07", "छठ पर्व"),
+            ("2024-12-15", "उधौली पर्व; योमरी पुन्हि"),
             ("2024-12-25", "क्रिसमसको दिन"),
             ("2024-12-30", "तमु ल्हाेसार"),
         )
@@ -712,6 +795,7 @@ class TestNepal(CommonCountryTests, TestCase):
             ("2024-11-03", "Bhai Tika"),
             ("2024-11-04", "Tihar Holiday"),
             ("2024-11-07", "Chhath Parva"),
+            ("2024-12-15", "Udhauli Parva; Yomari Punhi"),
             ("2024-12-25", "Christmas Day"),
             ("2024-12-30", "Tamu Lhochhar"),
         )
@@ -750,6 +834,7 @@ class TestNepal(CommonCountryTests, TestCase):
             ("2024-11-03", "ભાઈ ટીકા"),
             ("2024-11-04", "તિહાર રજા"),
             ("2024-11-07", "છઠ પર્વ"),
+            ("2024-12-15", "ઉધૌલી પર્વ; યોમરી પુન્હિ"),
             ("2024-12-25", "નાતાલ"),
             ("2024-12-30", "તામુ લ્હોસાર"),
         )
@@ -788,6 +873,7 @@ class TestNepal(CommonCountryTests, TestCase):
             ("2024-11-03", "भाई टीका"),
             ("2024-11-04", "तिहार अवकाश"),
             ("2024-11-07", "छठ पर्व"),
+            ("2024-12-15", "उधौली पर्व; योमरी पुन्हि"),
             ("2024-12-25", "क्रिसमस"),
             ("2024-12-30", "तमु ल्होसार"),
         )
@@ -826,6 +912,7 @@ class TestNepal(CommonCountryTests, TestCase):
             ("2024-11-03", "ಭಾಯಿ ತಿಕಾ"),
             ("2024-11-04", "ತಿಹಾರ್ ರಜೆ"),
             ("2024-11-07", "ಛತ್ ಹಬ್ಬ"),
+            ("2024-12-15", "ಉಧೌಲಿ ಪರ್ವ; ಯೋಮರಿ ಪುನ್ಹಿ"),
             ("2024-12-25", "ಕ್ರಿಸ್ಮಸ್ ದಿನ"),
             ("2024-12-30", "ತಾಮು ಲ್ಹೋಸಾರ್"),
         )
@@ -864,6 +951,7 @@ class TestNepal(CommonCountryTests, TestCase):
             ("2024-11-03", "भाऊ टीका"),
             ("2024-11-04", "तिहार सुट्टी"),
             ("2024-11-07", "छठ पर्व"),
+            ("2024-12-15", "उधौली पर्व; योमरी पुन्हि"),
             ("2024-12-25", "ख्रिसमस"),
             ("2024-12-30", "तामु लोछार"),
         )
