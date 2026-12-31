@@ -728,6 +728,7 @@ class TestUnitedStates(CommonCountryTests, TestCase):
             "NY",
             "OH",
             "PA",
+            "UM",
             "UT",
             "WV",
         }
