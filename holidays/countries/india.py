@@ -447,7 +447,7 @@ class India(
             name = tr("Magh Bihu")
             dates = {
                 2027: (JAN, 14),
-            } 
+            }
             if dt := dates.get(self._year):
                 self._add_holiday(name, dt)
             else:

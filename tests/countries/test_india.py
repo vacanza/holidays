@@ -723,8 +723,19 @@ class TestIndia(CommonCountryTests, TestCase):
             "2025-04-14",
         )
         self._assertHinduHolidayHelper(name, dts, category=OPTIONAL)
+        self.assertOptionalHolidayName(name, "2027-04-14")
+        self.assertNoOptionalHolidayName(name, "2027-04-15")
         # SUBDIVS.
+        dts = (
+            "2020-04-14",
+            "2021-04-14",
+            "2022-04-15",
+            "2023-04-15",
+            "2024-04-14",
+            "2025-04-14",
+        )
         self._assertHinduHolidayHelper(name, dts, subdivs={"KL", "PY"})
+        self.assertHolidayName(name, self.subdiv_holidays["KL"], "2027-04-15")
         dts = (
             "2020-04-15",
             "2021-04-15",
