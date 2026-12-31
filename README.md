@@ -1063,7 +1063,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Liechtenstein</td>
 <td>LI</td>
 <td></td>
-<td><strong>de</strong>, en_US, uk</td>
+<td><strong>de</strong>, en_US, hi, uk</td>
 <td>BANK</td>
 </tr>
 <tr>

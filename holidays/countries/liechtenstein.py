@@ -27,7 +27,7 @@ class Liechtenstein(HolidayBase, ChristianHolidays, InternationalHolidays):
     country = "LI"
     default_language = "de"
     supported_categories = (BANK, PUBLIC)
-    supported_languages = ("de", "en_US", "uk")
+    supported_languages = ("de", "en_US", "hi", "uk")
 
     def __init__(self, *args, **kwargs) -> None:
         ChristianHolidays.__init__(self)
