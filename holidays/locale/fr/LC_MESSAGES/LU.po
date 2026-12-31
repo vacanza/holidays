@@ -42,7 +42,7 @@ msgstr "Fête du Travail"
 
 #. Europe Day.
 msgid "Europadag"
-msgstr "Jour de l'Europe"
+msgstr "Journée de l'Europe"
 
 #. Ascension Day.
 msgid "Christi Himmelfaart"

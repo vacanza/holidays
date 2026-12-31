@@ -53,7 +53,7 @@ class TestDjibouti(CommonCountryTests, TestCase):
 
     def test_eid_al_fitr(self):
         name = "Eid al-Fitr"
-        name_day2 = "Eid al-Fitr deuxième jour"
+        name_day2 = "Deuxième jour de l'Aïd el-Fitr"
         self.assertIslamicNoEstimatedHolidayName(
             name,
             "2020-05-24",
@@ -81,7 +81,7 @@ class TestDjibouti(CommonCountryTests, TestCase):
 
     def test_eid_al_adha(self):
         name = "Eid al-Adha"
-        name_day2 = "Eid al-Adha deuxième jour"
+        name_day2 = "Deuxième jour de l'Aïd el-Adha"
         self.assertIslamicNoEstimatedHolidayName(
             name,
             "2020-07-31",
@@ -127,12 +127,12 @@ class TestDjibouti(CommonCountryTests, TestCase):
             ("2019-04-03", "Al Isra et Al Mirague (estimé)"),
             ("2019-05-01", "Fête du travail"),
             ("2019-06-04", "Eid al-Fitr (estimé)"),
-            ("2019-06-05", "Eid al-Fitr deuxième jour (estimé)"),
+            ("2019-06-05", "Deuxième jour de l'Aïd el-Fitr (estimé)"),
             ("2019-06-27", "Fête de l'indépendance"),
             ("2019-06-28", "Fête de l'indépendance deuxième jour"),
             ("2019-08-10", "Arafat (estimé)"),
             ("2019-08-11", "Eid al-Adha (estimé)"),
-            ("2019-08-12", "Eid al-Adha deuxième jour (estimé)"),
+            ("2019-08-12", "Deuxième jour de l'Aïd el-Adha (estimé)"),
             ("2019-08-31", "Nouvel an musulman (estimé)"),
             ("2019-11-09", "Anniversaire du prophète Muhammad (estimé)"),
             ("2019-12-25", "Noël"),
@@ -144,12 +144,12 @@ class TestDjibouti(CommonCountryTests, TestCase):
             ("2022-02-28", "Al Isra et Al Mirague (estimé)"),
             ("2022-05-01", "Fête du travail"),
             ("2022-05-02", "Eid al-Fitr (estimé)"),
-            ("2022-05-03", "Eid al-Fitr deuxième jour (estimé)"),
+            ("2022-05-03", "Deuxième jour de l'Aïd el-Fitr (estimé)"),
             ("2022-06-27", "Fête de l'indépendance"),
             ("2022-06-28", "Fête de l'indépendance deuxième jour"),
             ("2022-07-08", "Arafat (estimé)"),
             ("2022-07-09", "Eid al-Adha (estimé)"),
-            ("2022-07-10", "Eid al-Adha deuxième jour (estimé)"),
+            ("2022-07-10", "Deuxième jour de l'Aïd el-Adha (estimé)"),
             ("2022-07-30", "Nouvel an musulman (estimé)"),
             ("2022-10-08", "Anniversaire du prophète Muhammad (estimé)"),
             ("2022-12-25", "Noël"),

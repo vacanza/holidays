@@ -61,7 +61,7 @@ msgid "Eid al-Fitr"
 msgstr "عید الفطر"
 
 #. Eid al-Fitr Holiday.
-msgid "Eid al-Fitr deuxième jour"
+msgid "Deuxième jour de l'Aïd el-Fitr"
 msgstr "عید الفطر کی تعطیل"
 
 #. Day of Arafah.
@@ -73,7 +73,7 @@ msgid "Eid al-Adha"
 msgstr "عید الاضحی"
 
 #. Eid al-Adha Holiday.
-msgid "Eid al-Adha deuxième jour"
+msgid "Deuxième jour de l'Aïd el-Adha"
 msgstr "عید الاضحی کی تعطیل"
 
 #. Islamic New Year.
