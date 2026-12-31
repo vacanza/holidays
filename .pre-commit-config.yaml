@@ -62,7 +62,7 @@ repos:
     hooks:
       - id: mypy
         additional_dependencies:
-          - types-polib==1.2.0.20261122
+          - types-polib==1.2.0.20261202
           - types-python-dateutil==2.9.0.20261122
 
   - repo: https://github.com/tox-dev/pyproject-fmt
