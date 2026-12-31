@@ -48,6 +48,7 @@ class Spain(
         * [2024](https://web.archive.org/web/20240401192304/https://www.boe.es/buscar/doc.php?id=BOE-A-2023-22014)
         * [2025](https://web.archive.org/web/20241226214918/https://www.boe.es/buscar/doc.php?id=BOE-A-2024-21316)
         * [2026](https://web.archive.org/web/20251028115438/https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-21667)
+        * [2027](https://web.archive.org/web/20261223075759/https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21254)
 
     Subdivisions Holidays References:
         * Barcelona:
@@ -1000,7 +1001,7 @@ class ESP(Spain):
 
 
 class SpainIslamicHolidays(_CustomIslamicHolidays):
-    EID_AL_ADHA_DATES_CONFIRMED_YEARS = (2010, 2026)
+    EID_AL_ADHA_DATES_CONFIRMED_YEARS = (2010, 2027)
     EID_AL_ADHA_DATES = {
         2010: (NOV, 17),
         2012: (OCT, 25),
@@ -1010,12 +1011,14 @@ class SpainIslamicHolidays(_CustomIslamicHolidays):
         2019: (AUG, 12),
         2023: (JUN, 29),
         2024: (JUN, 17),
+        2027: (MAY, 17),
     }
 
-    EID_AL_FITR_DATES_CONFIRMED_YEARS = (2022, 2026)
+    EID_AL_FITR_DATES_CONFIRMED_YEARS = (2022, 2027)
     EID_AL_FITR_DATES = {
         2022: (MAY, 3),
         2025: (MAR, 31),
+        2027: (MAR, 10),
     }
 
 

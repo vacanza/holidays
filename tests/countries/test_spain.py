@@ -283,6 +283,16 @@ class TestSpain(CommonCountryTests, TestCase):
             "Fiesta del Sacrificio-Aid Al Adha", range(self.start_year, 2010)
         )
 
+    def test_islamic_2027(self):
+        self.assertSubdivCeHolidayName(
+            "Fiesta de Culminación del Ramadán-Eidul Fitr", "2027-03-10"
+        )
+        self.assertSubdivCeHolidayName("Fiesta del Sacrificio-Eidul Adha", "2027-05-17")
+        self.assertSubdivMlHolidayName("Fiesta del Eid Fitr", "2027-03-10")
+        self.assertSubdivMlHolidayName("Fiesta del Sacrificio-Aid Al Adha", "2027-05-17")
+        self.assertNoSubdivCeHoliday("2027-03-09", "2027-05-16")
+        self.assertNoSubdivMlHoliday("2027-03-09", "2027-05-16")
+
     def test_variable_holidays_2008(self):
         province_days = {
             (JAN, 7): {"AN", "AR", "AS", "CE", "CL", "CM", "CN", "EX", "MD", "ML"},
