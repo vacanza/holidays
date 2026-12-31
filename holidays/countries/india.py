@@ -2063,6 +2063,18 @@ class India(
         # Bathukamma.
         self._add_bathukamma(tr("Bathukamma"))
 
+        # Following day of Vijaya Dasami.
+        self._add_hindu_calendar_holiday(
+            tr("Following day of Vijaya Dasami"),
+            self._hindu_calendar.dussehra_date(self._year),
+            days_delta=1,
+        )
+
+        # Islamic holidays.
+
+        # Following day of Ramzan.
+        self._add_eid_al_fitr_day_two(tr("Following day of Ramzan"))
+
     def _populate_subdiv_ts_optional_holidays(self):
         # Hindu holidays.
 
