@@ -10,10 +10,11 @@
 #  Website: https://github.com/vacanza/holidays
 #  License: MIT (see LICENSE file)
 
-from holidays.calendars import _CustomIslamicHolidays
-from holidays.calendars.gregorian import JAN, MAR, APR, AUG, SEP, FRI, SAT
+from holidays.calendars import _CustomHinduHolidays, _CustomIslamicHolidays
+from holidays.calendars.gregorian import JAN, MAR, APR, MAY, AUG, SEP, OCT, FRI, SAT
 from holidays.groups import (
     ChristianHolidays,
+    HinduCalendarHolidays,
     InternationalHolidays,
     IslamicHolidays,
     StaticHolidays,
@@ -23,7 +24,12 @@ from holidays.holiday_base import HolidayBase
 
 
 class Bangladesh(
-    HolidayBase, ChristianHolidays, InternationalHolidays, IslamicHolidays, StaticHolidays
+    HolidayBase,
+    ChristianHolidays,
+    HinduCalendarHolidays,
+    InternationalHolidays,
+    IslamicHolidays,
+    StaticHolidays,
 ):
     """Bangladesh holidays.
 
@@ -32,6 +38,12 @@ class Bangladesh(
         * <https://en.wikipedia.org/wiki/Public_holidays_in_Bangladesh>
         * <https://web.archive.org/web/20260427032339/https://cgbdsydney.gov.bd/about-us/holidays/>
         * <https://web.archive.org/web/20251118113843/https://publicholidays.com.bd/>
+        * <https://web.archive.org/web/20260613125246/https://www.bb.org.bd/en/index.php/mediaroom/holiday>
+        * [2007 Buddha Purnima amendment](https://web.archive.org/web/20190619221508/https://www.bb.org.bd/mediaroom/circulars/dos/apr2907dosl06.pdf)
+        * [2008 Buddha Purnima amendment](https://web.archive.org/web/20190619201829/https://www.bb.org.bd/mediaroom/circulars/dos/may142008dosl04.pdf)
+        * [2010 Janmashtami amendment](https://web.archive.org/web/20190619224811/https://www.bb.org.bd/mediaroom/circulars/dos/aug262010dosl09.pdf)
+        * [2012 Buddha Purnima amendment](https://web.archive.org/web/20190619185833/https://www.bb.org.bd/mediaroom/circulars/dos/apr292012dosl05.pdf)
+        * [2015 Durga Puja amendment](https://web.archive.org/web/20190619205523/https://www.bb.org.bd/mediaroom/circulars/dos/oct142015dosl16.pdf)
         * [2024 Aug 15 cancellation](https://web.archive.org/web/20260509172057/https://mopa.gov.bd/pages/public-holiday/১৫-আগস্ট-এর-সাধারণ-ছুটি-বাতিল-d058d4-694139b3a31054345f0e63ec)
         * [2025](https://web.archive.org/web/20260509170842/https://mopa.gov.bd/pages/public-holiday/২০২৫-খ্রিষ্টাব্দের-ছুটির-তালিকার-প্রজ্ঞাপন-db46da-694139b2a31054345f0e63a5)
         * [2025 Prophet's Birthday](https://web.archive.org/web/20260509171151/https://mopa.gov.bd/pages/public-holiday/পবিত্র-ঈদ-ই-মিলাদুন্নবী-সা-উপলক্ষ্যে-সাধারণ-ছুটির-নির্ধারিত-2540c3-694139b2a31054345f0e6348)
@@ -60,6 +72,7 @@ class Bangladesh(
         the corresponding dates in the Umm al-Qura calendar.
         """
         ChristianHolidays.__init__(self)
+        HinduCalendarHolidays.__init__(self, cls=BangladeshHinduHolidays)
         InternationalHolidays.__init__(self)
         IslamicHolidays.__init__(
             self,
@@ -132,6 +145,19 @@ class Bangladesh(
         self._add_eid_al_adha_day_two(name)
         self._add_eid_al_adha_day_three(name)
 
+        # Buddha Purnima (Boishakhi Purnima).
+        self._add_buddha_purnima(tr("বুদ্ধ পূর্ণিমা (বৈশাখী পূর্ণিমা)"))
+
+        # Janmashtami.
+        self._add_janmashtami(tr("জন্মাষ্টমী"))
+
+        if self._year >= 2025:
+            # Durga Puja (Nabami).
+            self._add_maha_navami(tr("দুর্গাপূজা (নবমী)"))
+
+        # Durga Puja (Bijoya Dashami).
+        self._add_dussehra(tr("দুর্গাপূজা (বিজয়া দশমী)"))
+
 
 class BD(Bangladesh):
     pass
@@ -139,6 +165,66 @@ class BD(Bangladesh):
 
 class BGD(Bangladesh):
     pass
+
+
+class BangladeshHinduHolidays(_CustomHinduHolidays):
+    # Official BB circulars (2002, 2005-2027) and MoPA notifications (2020, 2025-2027).
+    # 2001, 2003, and 2004 follow Vaisakha Purnima dates where BB circulars are unavailable.
+    BUDDHA_PURNIMA_DATES = {
+        2001: (MAY, 7),
+        2002: (MAY, 25),
+        2003: (MAY, 16),
+        2004: (MAY, 4),
+        2005: (MAY, 22),
+        2006: (MAY, 11),
+        # Amended from May 20 via DOS Circular Letter No. 04/2008.
+        2008: (MAY, 19),
+        2009: (MAY, 9),
+        2013: (MAY, 23),
+        2014: (MAY, 13),
+        2015: (MAY, 3),
+        2018: (APR, 29),
+        2020: (MAY, 6),
+        2022: (MAY, 15),
+        2023: (MAY, 4),
+        2024: (MAY, 22),
+        2025: (MAY, 11),
+    }
+
+    # Official BB circulars (2005-2024) and MoPA notifications (2020, 2025-2027).
+    DUSSEHRA_DATES = {
+        2005: (OCT, 13),
+        2013: (OCT, 14),
+        2014: (OCT, 4),
+        # Amended from Oct 23 to Oct 22 via DOS Circular Letter No. 16/2015.
+        2015: (OCT, 22),
+        2020: (OCT, 26),
+        2024: (OCT, 13),
+        2026: (OCT, 21),
+        2027: (OCT, 10),
+    }
+
+    # Official BB circulars (2005-2024) and DOS Circular Letter No. 09/2010.
+    JANMASHTAMI_DATES = {
+        2005: (AUG, 26),
+        2009: (AUG, 13),
+        # Amended from Aug 15 to Sep 2 (DOS 05/2010) and then Sep 1 (DOS 09/2010).
+        2010: (SEP, 1),
+        2012: (AUG, 9),
+        2014: (AUG, 17),
+        2017: (AUG, 14),
+        2018: (SEP, 2),
+        2019: (AUG, 23),
+        2020: (AUG, 11),
+        2022: (AUG, 18),
+        2023: (SEP, 6),
+    }
+
+    # MoPA public holiday notifications (2025-2027).
+    MAHA_NAVAMI_DATES = {
+        2026: (OCT, 20),
+        2027: (OCT, 9),
+    }
 
 
 class BangladeshIslamicHolidays(_CustomIslamicHolidays):
@@ -180,10 +266,21 @@ class BangladeshStaticHolidays:
     References:
         * [2024 Jan 7 Election Day](https://web.archive.org/web/20260509181553/https://mopa.gov.bd/pages/public-holiday/দ্বাদশ-জাতীয়-সংসদ-নির্বাচন-উপলক্ষ্যে-০৭-জানুয়ারি-২০২৪-তারিখ-331623-694139b3a31054345f0e63e8)
         * [2024 Aug 5-7 holidays](https://web.archive.org/web/20260509180928/https://mopa.gov.bd/pages/public-holiday/০৫-আগস্ট-২০২৪-০৬-আগস্ট-২০২৪-ও-০৭-আগস্ট-২০২৪-তারিখ-নির্বাহী-আদেশে-58d844-694139b3a31054345f0e6400)
+        * [2024 Oct 10 Durga Puja](https://web.archive.org/web/20260813160905/https://www.bb.org.bd/mediaroom/circulars/dos/oct082024dosl25.pdf)
+        * [2026 Durga Puja workday swap](https://web.archive.org/web/20261218095031/https://www.bb.org.bd/mediaroom/circulars/sdad/oct112026sdadl15.pdf)
     """
+
+    # Date format used for substituted holidays.
+    substituted_date_format = tr("%d/%m/%Y")
+
+    # Day off (substituted from %s).
+    substituted_label = tr("ছুটির দিন (%s থেকে প্রতিস্থাপিত)")
 
     # Public Holiday.
     public_holiday_name = tr("সাধারণ ছুটি")
+
+    # Durga Puja.
+    durga_puja_name = tr("দুর্গাপূজা")
 
     special_public_holidays = {
         2024: (
@@ -191,5 +288,7 @@ class BangladeshStaticHolidays:
             (AUG, 5, public_holiday_name),
             (AUG, 6, public_holiday_name),
             (AUG, 7, public_holiday_name),
+            (OCT, 10, durga_puja_name),
         ),
+        2026: (OCT, 22, OCT, 17),
     }

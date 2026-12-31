@@ -13,10 +13,10 @@
 from unittest import TestCase
 
 from holidays.countries.bangladesh import Bangladesh
-from tests.common import CommonCountryTests
+from tests.common import CommonCountryTests, WorkingDayTests
 
 
-class TestBangladesh(CommonCountryTests, TestCase):
+class TestBangladesh(CommonCountryTests, WorkingDayTests, TestCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass(Bangladesh)
@@ -29,6 +29,30 @@ class TestBangladesh(CommonCountryTests, TestCase):
             "2024-08-06",
             "2024-08-07",
         )
+        self.assertHolidayName("দুর্গাপূজা", "2024-10-10")
+        self.assertNoHoliday("2023-10-10", "2025-10-10")
+
+    def test_substituted_holidays(self):
+        self.assertHolidayName(
+            "ছুটির দিন (17/10/2026 থেকে প্রতিস্থাপিত)",
+            "2026-10-22",
+        )
+        for language, expected in (
+            ("ar", "يوم عطلة (استبدل من 17/10/2026)"),
+            ("en_BD", "Day off (substituted from 17/10/2026)"),
+            ("en_US", "Day off (substituted from 10/17/2026)"),
+            ("hi", "अवकाश (17/10/2026 से प्रतिस्थापित)"),
+            ("kn", "ರಜೆ ದಿನ (17/10/2026 ರಿಂದ ಬದಲಾಯಿಸಲಾಗಿದೆ)"),
+            ("ur_PK", "تعطیل (17/10/2026 سے تبدیل شدہ)"),
+        ):
+            self.assertHolidayName(
+                expected, Bangladesh(language=language, years=2026), "2026-10-22"
+            )
+
+    def test_workdays(self):
+        self.assertWorkingDay("2026-10-17")
+        self.assertNoHoliday("2026-10-17")
+        self.assertFalse(self.holidays.is_working_day("2026-10-22"))
 
     def test_martyrs_day_and_international_mother_language_day(self):
         self.assertHolidayName(
@@ -179,6 +203,154 @@ class TestBangladesh(CommonCountryTests, TestCase):
         )
         self.assertIslamicNoEstimatedHolidayNameCount(name, 6, exception_years)
 
+    def test_buddha_purnima(self):
+        name = "বুদ্ধ পূর্ণিমা (বৈশাখী পূর্ণিমা)"
+        self.assertHolidayName(
+            name,
+            "2001-05-07",
+            "2002-05-25",
+            "2003-05-16",
+            "2004-05-04",
+            "2005-05-22",
+            "2006-05-11",
+            "2007-05-02",
+            "2008-05-19",
+            "2009-05-09",
+            "2010-05-27",
+            "2011-05-17",
+            "2012-05-06",
+            "2013-05-23",
+            "2014-05-13",
+            "2015-05-03",
+            "2016-05-21",
+            "2017-05-10",
+            "2018-04-29",
+            "2019-05-18",
+            "2020-05-06",
+            "2021-05-26",
+            "2022-05-15",
+            "2023-05-04",
+            "2024-05-22",
+            "2025-05-11",
+            "2026-05-01",
+            "2027-05-20",
+        )
+        self.assertHolidayNameCount(name, 1, range(2001, 2036))
+        self.assertNoHolidayName(name, range(self.start_year, 2001))
+        self.assertNoHolidayName(name, range(2036, self.end_year))
+        self.assertNoHoliday("2008-05-20", "2012-06-04")
+        self.assertEqual("মে দিবস", self.holidays["2007-05-01"])
+        self.assertHolidayName("মে দিবস", "2026-05-01")
+
+    def test_janmashtami(self):
+        name = "জন্মাষ্টমী"
+        self.assertHolidayName(
+            name,
+            "2001-08-12",
+            "2002-08-31",
+            "2003-08-20",
+            "2004-09-07",
+            "2005-08-26",
+            "2006-08-16",
+            "2007-09-04",
+            "2008-08-24",
+            "2009-08-13",
+            "2010-09-01",
+            "2011-08-22",
+            "2012-08-09",
+            "2013-08-28",
+            "2014-08-17",
+            "2015-09-05",
+            "2016-08-25",
+            "2017-08-14",
+            "2018-09-02",
+            "2019-08-23",
+            "2020-08-11",
+            "2021-08-30",
+            "2022-08-18",
+            "2023-09-06",
+            "2024-08-26",
+            "2025-08-16",
+            "2026-09-04",
+            "2027-08-25",
+        )
+        self.assertHolidayNameCount(name, 1, range(2001, 2036))
+        self.assertNoHolidayName(name, range(self.start_year, 2001))
+        self.assertNoHolidayName(name, range(2036, self.end_year))
+        self.assertNoHoliday("2010-09-02")
+        self.assertEqual("জাতীয় শোক দিবস", self.holidays["2010-08-15"])
+
+    def test_durga_puja_nabami(self):
+        name = "দুর্গাপূজা (নবমী)"
+        self.assertHolidayName(
+            name,
+            "2025-10-01",
+            "2026-10-20",
+            "2027-10-09",
+        )
+        self.assertHolidayNameCount(name, 1, range(2025, 2036))
+        self.assertNoHolidayName(name, range(self.start_year, 2025))
+        self.assertNoHolidayName(name, range(2036, self.end_year))
+        self.assertNoHoliday("2026-10-19")
+        for language, expected in (
+            ("ar", "دورغا بوجا (نابامي)"),
+            ("en_BD", "Durga Puja (Nabami)"),
+            ("en_US", "Durga Puja (Nabami)"),
+            ("hi", "दुर्गा पूजा (नवमी)"),
+            ("kn", "ದುರ್ಗಾ ಪೂಜೆ (ನವಮಿ)"),
+            ("ur_PK", "درگا پوجا (نومی)"),
+        ):
+            self.assertHolidayName(
+                expected, Bangladesh(language=language, years=2025), "2025-10-01"
+            )
+
+    def test_durga_puja_bijoya_dashami(self):
+        name = "দুর্গাপূজা (বিজয়া দশমী)"
+        self.assertHolidayName(
+            name,
+            "2001-10-26",
+            "2002-10-15",
+            "2003-10-05",
+            "2004-10-22",
+            "2005-10-13",
+            "2006-10-02",
+            "2007-10-21",
+            "2008-10-09",
+            "2009-09-28",
+            "2010-10-17",
+            "2011-10-06",
+            "2012-10-24",
+            "2013-10-14",
+            "2014-10-04",
+            "2015-10-22",
+            "2016-10-11",
+            "2017-09-30",
+            "2018-10-19",
+            "2019-10-08",
+            "2020-10-26",
+            "2021-10-15",
+            "2022-10-05",
+            "2023-10-24",
+            "2024-10-13",
+            "2025-10-02",
+            "2026-10-21",
+            "2027-10-10",
+        )
+        self.assertHolidayNameCount(name, 1, range(2001, 2036))
+        self.assertNoHolidayName(name, range(self.start_year, 2001))
+        self.assertNoHolidayName(name, range(2036, self.end_year))
+        self.assertNoHoliday("2015-10-23")
+
+    def test_hindu_holidays_not_estimated(self):
+        bd_no_est = Bangladesh(years=range(2001, 2036), islamic_show_estimated=False)
+        for name in (
+            "বুদ্ধ পূর্ণিমা (বৈশাখী পূর্ণিমা)",
+            "জন্মাষ্টমী",
+            "দুর্গাপূজা (বিজয়া দশমী)",
+        ):
+            self.assertHolidayNameCount(name, 1, bd_no_est, range(2001, 2036))
+        self.assertHolidayNameCount("দুর্গাপূজা (নবমী)", 1, bd_no_est, range(2025, 2036))
+
     def test_l10n_default(self):
         self.assertLocalizedHolidays(
             ("2024-01-07", "সাধারণ ছুটি"),
@@ -193,6 +365,7 @@ class TestBangladesh(CommonCountryTests, TestCase):
             ("2024-04-12", "ঈদুল ফিতর"),
             ("2024-04-14", "পহেলা বৈশাখ"),
             ("2024-05-01", "মে দিবস"),
+            ("2024-05-22", "বুদ্ধ পূর্ণিমা (বৈশাখী পূর্ণিমা)"),
             ("2024-06-17", "ঈদুল আজহা"),
             ("2024-06-18", "ঈদুল আজহা"),
             ("2024-06-19", "ঈদুল আজহা"),
@@ -201,7 +374,10 @@ class TestBangladesh(CommonCountryTests, TestCase):
             ("2024-08-06", "সাধারণ ছুটি"),
             ("2024-08-07", "সাধারণ ছুটি"),
             ("2024-08-15", "জাতীয় শোক দিবস"),
+            ("2024-08-26", "জন্মাষ্টমী"),
             ("2024-09-16", "ঈদে মিলাদুন্নবী"),
+            ("2024-10-10", "দুর্গাপূজা"),
+            ("2024-10-13", "দুর্গাপূজা (বিজয়া দশমী)"),
             ("2024-12-16", "বিজয় দিবস"),
             ("2024-12-25", "বড়দিন"),
         )
@@ -221,6 +397,7 @@ class TestBangladesh(CommonCountryTests, TestCase):
             ("2024-04-12", "عيد الفطر"),
             ("2024-04-14", "رأس السنة البنغالية"),
             ("2024-05-01", "الأول من مايو"),
+            ("2024-05-22", "بوذا بورنيما (بويساخي بورنيما)"),
             ("2024-06-17", "عيد الأضحى"),
             ("2024-06-18", "عيد الأضحى"),
             ("2024-06-19", "عيد الأضحى"),
@@ -229,7 +406,10 @@ class TestBangladesh(CommonCountryTests, TestCase):
             ("2024-08-06", "عطلة رسمية"),
             ("2024-08-07", "عطلة رسمية"),
             ("2024-08-15", "اليوم الوطني للحداد"),
+            ("2024-08-26", "جانماشتامي"),
             ("2024-09-16", "المولد النبوي الشريف"),
+            ("2024-10-10", "دورغا بوجا"),
+            ("2024-10-13", "دورغا بوجا (بيجويا داشامي)"),
             ("2024-12-16", "عيد النصر"),
             ("2024-12-25", "عيد الميلاد"),
         )
@@ -249,6 +429,7 @@ class TestBangladesh(CommonCountryTests, TestCase):
             ("2024-04-12", "Eid-ul-Fitr"),
             ("2024-04-14", "Pohela Boishakh"),
             ("2024-05-01", "May Day"),
+            ("2024-05-22", "Buddha Purnima (Boishakhi Purnima)"),
             ("2024-06-17", "Eid-ul-Adha"),
             ("2024-06-18", "Eid-ul-Adha"),
             ("2024-06-19", "Eid-ul-Adha"),
@@ -257,7 +438,10 @@ class TestBangladesh(CommonCountryTests, TestCase):
             ("2024-08-06", "Public Holiday"),
             ("2024-08-07", "Public Holiday"),
             ("2024-08-15", "National Mourning Day"),
+            ("2024-08-26", "Janmashtami"),
             ("2024-09-16", "Eid-e-Miladunnabi"),
+            ("2024-10-10", "Durga Puja"),
+            ("2024-10-13", "Durga Puja (Bijoya Dashami)"),
             ("2024-12-16", "Victory Day"),
             ("2024-12-25", "Christmas Day"),
         )
@@ -277,6 +461,7 @@ class TestBangladesh(CommonCountryTests, TestCase):
             ("2024-04-12", "Eid al-Fitr"),
             ("2024-04-14", "Bengali New Year's Day"),
             ("2024-05-01", "May Day"),
+            ("2024-05-22", "Buddha Purnima (Boishakhi Purnima)"),
             ("2024-06-17", "Eid al-Adha"),
             ("2024-06-18", "Eid al-Adha"),
             ("2024-06-19", "Eid al-Adha"),
@@ -285,7 +470,10 @@ class TestBangladesh(CommonCountryTests, TestCase):
             ("2024-08-06", "Public Holiday"),
             ("2024-08-07", "Public Holiday"),
             ("2024-08-15", "National Mourning Day"),
+            ("2024-08-26", "Janmashtami"),
             ("2024-09-16", "Prophet's Birthday"),
+            ("2024-10-10", "Durga Puja"),
+            ("2024-10-13", "Durga Puja (Bijoya Dashami)"),
             ("2024-12-16", "Victory Day"),
             ("2024-12-25", "Christmas Day"),
         )
@@ -305,6 +493,7 @@ class TestBangladesh(CommonCountryTests, TestCase):
             ("2024-04-12", "ईद-उल-फितर"),
             ("2024-04-14", "पोहेला बोइशाख"),
             ("2024-05-01", "मई दिवस"),
+            ("2024-05-22", "बुद्ध पूर्णिमा (बैसाखी पूर्णिमा)"),
             ("2024-06-17", "ईद-उल-ज़ुहा"),
             ("2024-06-18", "ईद-उल-ज़ुहा"),
             ("2024-06-19", "ईद-उल-ज़ुहा"),
@@ -313,7 +502,10 @@ class TestBangladesh(CommonCountryTests, TestCase):
             ("2024-08-06", "सार्वजनिक अवकाश"),
             ("2024-08-07", "सार्वजनिक अवकाश"),
             ("2024-08-15", "राष्ट्रीय शोक दिवस"),
+            ("2024-08-26", "जन्माष्टमी"),
             ("2024-09-16", "मिलाद-उन-नबी"),
+            ("2024-10-10", "दुर्गा पूजा"),
+            ("2024-10-13", "दुर्गा पूजा (विजयादशमी)"),
             ("2024-12-16", "विजय दिवस"),
             ("2024-12-25", "क्रिसमस"),
         )
@@ -333,6 +525,7 @@ class TestBangladesh(CommonCountryTests, TestCase):
             ("2024-04-12", "ಈದ್ ಅಲ್-ಫಿತರ್"),
             ("2024-04-14", "ಪೊಹೆಲಾ ಬೊಯಿಶಾಖ್"),
             ("2024-05-01", "ಕಾರ್ಮಿಕರ ದಿನ"),
+            ("2024-05-22", "ಬುದ್ಧ ಪೂರ್ಣಿಮೆ (ಬೈಶಾಖಿ ಪೂರ್ಣಿಮೆ)"),
             ("2024-06-17", "ಈದ್ ಅಲ್-ಅಧಾ"),
             ("2024-06-18", "ಈದ್ ಅಲ್-ಅಧಾ"),
             ("2024-06-19", "ಈದ್ ಅಲ್-ಅಧಾ"),
@@ -341,7 +534,10 @@ class TestBangladesh(CommonCountryTests, TestCase):
             ("2024-08-06", "ಸಾರ್ವಜನಿಕ ರಜೆ"),
             ("2024-08-07", "ಸಾರ್ವಜನಿಕ ರಜೆ"),
             ("2024-08-15", "ರಾಷ್ಟ್ರೀಯ ಶೋಕ ದಿನ"),
+            ("2024-08-26", "ಜನ್ಮಾಷ್ಟಮಿ"),
             ("2024-09-16", "ಈದ್ ಮಿಲಾದ್-ಉನ್-ನಬಿ"),
+            ("2024-10-10", "ದುರ್ಗಾ ಪೂಜೆ"),
+            ("2024-10-13", "ದುರ್ಗಾ ಪೂಜೆ (ವಿಜಯದಶಮಿ)"),
             ("2024-12-16", "ವಿಜಯ ದಿನ"),
             ("2024-12-25", "ಕ್ರಿಸ್ಮಸ್ ದಿನ"),
         )
@@ -361,6 +557,7 @@ class TestBangladesh(CommonCountryTests, TestCase):
             ("2024-04-12", "عید الفطر"),
             ("2024-04-14", "بنگالی نئے سال کا دن"),
             ("2024-05-01", "یوم مئی"),
+            ("2024-05-22", "بدھ پورنیما (بیساکھی پورنیما)"),
             ("2024-06-17", "عید الاضحی"),
             ("2024-06-18", "عید الاضحی"),
             ("2024-06-19", "عید الاضحی"),
@@ -369,7 +566,10 @@ class TestBangladesh(CommonCountryTests, TestCase):
             ("2024-08-06", "عام تعطیل"),
             ("2024-08-07", "عام تعطیل"),
             ("2024-08-15", "قومی یوم سوگ"),
+            ("2024-08-26", "جنم اشٹمی"),
             ("2024-09-16", "عید میلاد النبی"),
+            ("2024-10-10", "درگا پوجا"),
+            ("2024-10-13", "درگا پوجا (وجیا دشمی)"),
             ("2024-12-16", "یوم فتح"),
             ("2024-12-25", "کرسمس کا دن"),
         )
