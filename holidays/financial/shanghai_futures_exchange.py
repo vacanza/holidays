@@ -24,14 +24,38 @@ class ShanghaiFuturesExchange(ShanghaiStockExchange):
     a holiday closure. This class covers full-day closures only.
 
     References:
-        * [2025 Chinese New Year](https://www.shfe.com.cn/publicnotice/notice/202501/t20250122_824396.html)
-        * [2025 National Day and Mid-Autumn Festival](https://www.shfe.com.cn/publicnotice/notice/202509/t20250924_829115.html)
+        * <https://www.shfe.com.cn/services/calenderandholidays/holiday/>
+
+    Historical data:
+        * [2006](https://www.shfe.com.cn/publicnotice/notice/200512/t20051223_785122.html)
+        * [2007](https://www.shfe.com.cn/publicnotice/notice/200612/t20061221_785782.html)
+        * [2008](https://www.shfe.com.cn/publicnotice/notice/200712/t20071226_786474.html)
+        * [2009](https://www.shfe.com.cn/publicnotice/notice/200812/t20081223_787009.html)
+        * [2010](https://www.shfe.com.cn/publicnotice/notice/200912/t20091223_787612.html)
+        * [2011](https://www.shfe.com.cn/publicnotice/notice/201012/t20101227_788124.html)
+        * [2012](https://www.shfe.com.cn/publicnotice/notice/201112/t20111221_788769.html)
+        * [2013](https://www.shfe.com.cn/publicnotice/notice/201212/t20121221_789366.html)
+        * [2014](https://www.shfe.com.cn/publicnotice/notice/201312/t20131224_790109.html)
+        * [2015](https://www.shfe.com.cn/publicnotice/notice/201412/t20141224_790742.html)
+        * [2015 changes](https://www.shfe.com.cn/publicnotice/notice/201506/t20150604_791001.html)
+        * [2016](https://www.shfe.com.cn/publicnotice/notice/201512/t20151224_791285.html)
+        * [2017](https://www.shfe.com.cn/publicnotice/notice/201612/t20161223_792067.html)
+        * [2018](https://www.shfe.com.cn/publicnotice/notice/201712/t20171222_792839.html)
+        * [2019](https://www.shfe.com.cn/publicnotice/notice/201812/t20181221_794040.html)
+        * [2019 changes](https://www.shfe.com.cn/publicnotice/notice/201904/t20190415_794430.html)
+        * [2020](https://www.shfe.com.cn/publicnotice/notice/201912/t20191224_795447.html)
+        * [2020 changes](https://www.shfe.com.cn/publicnotice/notice/202001/t20200127_795578.html)
+        * [2021](https://www.shfe.com.cn/publicnotice/notice/202012/t20201223_796877.html)
+        * [2022](https://www.shfe.com.cn/publicnotice/notice/202112/t20211217_798298.html)
+        * [2023](https://www.shfe.com.cn/publicnotice/notice/202212/t20221227_799690.html)
+        * [2024](https://www.shfe.com.cn/eng/CircularNews/Circular/202312/t20231226_827352.html)
+        * [2025](https://www.shfe.com.cn/publicnotice/notice/202412/t20241223_824109.html)
         * [2026](https://www.shfe.com.cn/publicnotice/notice/202512/t20251217_829805.html)
         * [2027](https://www.shfe.com.cn/publicnotice/notice/202612/t20261218_834543.html)
-        * [Closures and night sessions, 2026-2027](https://marketsopen.today/shfe/)
     """
 
     market = "XSGE"
+    # SHFE notices for 2003-2005 list closures that the inherited calendar does not have.
     start_year = 2006
 
 
