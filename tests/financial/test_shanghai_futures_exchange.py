@@ -29,6 +29,9 @@ class TestShanghaiFuturesExchange(CommonFinancialTests, TestCase):
     def test_trading_days(self):
         # Number of days with SHFE trades, counted from daily contract data.
         trading_days = {
+            2003: 241,
+            2004: 243,
+            2005: 242,
             2006: 243,
             2007: 242,
             2008: 246,
@@ -57,6 +60,28 @@ class TestShanghaiFuturesExchange(CommonFinancialTests, TestCase):
                 actual += self.holidays.is_working_day(dt)
                 dt += timedelta(days=1)
             self.assertEqual(actual, expected, year)
+
+    def test_special_holidays(self):
+        # Closures announced by SHFE that the Shanghai Stock Exchange calendar does not include.
+        self.assertHoliday(
+            "2003-01-30",
+            "2003-01-31",
+            "2003-05-08",
+            "2003-05-09",
+            "2004-01-19",
+            "2004-01-20",
+            "2004-01-21",
+            "2005-02-07",
+            "2005-02-08",
+        )
+        self.assertNoHoliday(
+            "2003-01-29",
+            "2003-05-12",
+            "2004-01-16",
+            "2004-01-29",
+            "2005-02-04",
+            "2005-02-16",
+        )
 
     def test_2027(self):
         # Weekday closures announced by SHFE for 2027.

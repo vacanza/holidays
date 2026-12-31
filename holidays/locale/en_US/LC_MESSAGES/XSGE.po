@@ -17,7 +17,7 @@ msgstr ""
 "Project-Id-Version: Holidays 0.112\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2026-12-27 16:00+0800\n"
-"PO-Revision-Date: 2026-12-27 16:00+0800\n"
+"PO-Revision-Date: 2026-12-31 20:59+0800\n"
 "Last-Translator: Bruce Wang <hello@futuresclock.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: en_US\n"
@@ -26,3 +26,15 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Lingva 5.0.7\n"
 "X-Source-Language: zh_CN\n"
+
+#. Chinese New Year's Eve.
+msgid "农历除夕"
+msgstr "Chinese New Year's Eve"
+
+#. Chinese New Year Extended Holiday.
+msgid "春节延长假期"
+msgstr "Chinese New Year Extended Holiday"
+
+#. Labor Day.
+msgid "劳动节"
+msgstr "Labor Day"

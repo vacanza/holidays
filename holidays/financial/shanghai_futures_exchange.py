@@ -10,15 +10,17 @@
 #  Website: https://github.com/vacanza/holidays
 #  License: MIT (see LICENSE file)
 
+from holidays.calendars.gregorian import JAN, FEB, MAY
 from holidays.financial.shanghai_stock_exchange import ShanghaiStockExchange
+from holidays.helpers import tr
 
 
 class ShanghaiFuturesExchange(ShanghaiStockExchange):
     """Shanghai Futures Exchange (SHFE) holidays.
 
     Mainland China futures exchanges close on the same days as the stock exchanges, so this
-    class reuses the Shanghai Stock Exchange calendar and provides SHFE-specific market codes
-    and translations.
+    class reuses the Shanghai Stock Exchange calendar and adds the SHFE closures of 2003-2005
+    that it does not include.
 
     The night session belongs to the next trading day and is not held on the evening before
     a holiday closure. This class covers full-day closures only.
@@ -27,6 +29,10 @@ class ShanghaiFuturesExchange(ShanghaiStockExchange):
         * <https://www.shfe.com.cn/services/calenderandholidays/holiday/>
 
     Historical data:
+        * [2003](https://www.shfe.com.cn/publicnotice/notice/200212/t20021214_783762.html)
+        * [2003 changes](https://www.shfe.com.cn/publicnotice/notice/200304/t20030429_783837.html)
+        * [2004](https://www.shfe.com.cn/publicnotice/notice/200312/t20031225_784078.html)
+        * [2005](https://www.shfe.com.cn/publicnotice/notice/200412/t20041223_784575.html)
         * [2006](https://www.shfe.com.cn/publicnotice/notice/200512/t20051223_785122.html)
         * [2007](https://www.shfe.com.cn/publicnotice/notice/200612/t20061221_785782.html)
         * [2008](https://www.shfe.com.cn/publicnotice/notice/200712/t20071226_786474.html)
@@ -55,8 +61,35 @@ class ShanghaiFuturesExchange(ShanghaiStockExchange):
     """
 
     market = "XSGE"
-    # SHFE notices for 2003-2005 list closures that the inherited calendar does not have.
-    start_year = 2006
+    start_year = 2003
+
+    # Chinese New Year's Eve.
+    chinese_new_years_eve = tr("农历除夕")
+
+    # Chinese New Year Extended Holiday.
+    chinese_new_year_extended = tr("春节延长假期")
+
+    # Labor Day.
+    labor_day = tr("劳动节")
+
+    special_public_holidays = {
+        2003: (
+            (JAN, 30, chinese_new_year_extended),
+            (JAN, 31, chinese_new_years_eve),
+            # Labor Day closure extended because of SARS.
+            (MAY, 8, labor_day),
+            (MAY, 9, labor_day),
+        ),
+        2004: (
+            (JAN, 19, chinese_new_year_extended),
+            (JAN, 20, chinese_new_year_extended),
+            (JAN, 21, chinese_new_years_eve),
+        ),
+        2005: (
+            (FEB, 7, chinese_new_year_extended),
+            (FEB, 8, chinese_new_years_eve),
+        ),
+    }
 
 
 class XSGE(ShanghaiFuturesExchange):
