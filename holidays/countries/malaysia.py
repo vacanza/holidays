@@ -100,12 +100,17 @@ class Malaysia(
         * [2027](https://web.archive.org/web/20260904160020/https://www.kabinet.gov.my/storage/2026/08/HKA_2027.pdf)
 
     Subdivisions Holidays References:
+        * Johor:
+            * [Malaysia Cup holiday (May 25, 2026)](https://web.archive.org/web/20260609031601/https://mediadigitaljohor.gov.my/jdt-juara-piala-malaysia-johor-umum-cuti-peristiwa-25-mei/)
+            * [Additional holiday (Jul 13, 2026)](https://web.archive.org/web/20260809220526/https://berita.rtm.gov.my/nasional/senarai-berita-nasional/senarai-artikel/johor-isytihar-esok-sebagai-hari-cuti-peristiwa/)
         * Kedah:
             * [Birthday of the Sultan in 2026 has been moved to Jul 5](https://web.archive.org/web/20260613161531/https://www.kedah.gov.my/wp-content/uploads/2026/05/DOC070526-07052026114442.pdf)
         * Labuan:
             * [Labuan Federal Territory](https://web.archive.org/web/20151117024115/http://www.dvs.gov.my/c/document_library/get_file?uuid=01e32808-0a2b-4369-9747-2021f14012c9&groupId=16746)
             * [P.U. (A) 511/2005](https://web.archive.org/web/20140109101936/http://www.kabinet.gov.my/images/stories/kelepasanam/Perintah_WP_Labuan_%5BPU_A_5112005%5D.pdf)
             * [P.U. (A) 438/2012](https://web.archive.org/web/20140109095456/http://www.kabinet.gov.my/images/stories/kelepasanam/Perintah_WP_Labuan_Deepavali_PUA438_2012.pdf)
+        * Negeri Sembilan:
+            * [Additional holiday (Aug 3, 2026)](https://berita.rtm.gov.my/nasional/senarai-berita-nasional/senarai-artikel/cuti-peristiwa-n-sembilan-tidak-wajib-bagi-sektor-swasta/)
         * Sabah:
             * [2001](https://web.archive.org/web/20230605164302/https://www.sabah.gov.my/gazette/docs/000207.pdf)
             * [2002](https://web.archive.org/web/20230605173234/https://www.sabah.gov.my/gazette/docs/000968.pdf)
@@ -909,6 +914,10 @@ class MalaysiaStaticHolidays:
             (MAY, 10, additional_holiday),
             (MAY, 13, additional_holiday),
         ),
+        2026: (
+            (MAY, 25, malaysia_cup_holiday),
+            (JUL, 13, additional_holiday),
+        ),
     }
     special_01_public_holidays_observed = {
         2022: (MAY, 4, labor_day),
@@ -953,6 +962,7 @@ class MalaysiaStaticHolidays:
             (MAY, 10, additional_holiday),
             (MAY, 11, additional_holiday),
         ),
+        2026: (AUG, 3, additional_holiday),
     }
     special_05_public_holidays_observed = {
         2007: (JAN, 2, eid_al_adha),
