@@ -1,0 +1,109 @@
+#  holidays
+#  --------
+#  A fast, efficient Python library for generating country, province and state
+#  specific sets of holidays on the fly. It aims to make determining whether a
+#  specific date is a holiday as fast and flexible as possible.
+#
+#  Authors: Vacanza Team and individual contributors (see CONTRIBUTORS file)
+#           dr-prodigy <dr.prodigy.github@gmail.com> (c) 2017-2023
+#           ryanss <ryanssdev@icloud.com> (c) 2014-2017
+#  Website: https://github.com/vacanza/holidays
+#  License: MIT (see LICENSE file)
+#
+# China holidays hi localization.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Holidays 0.112\n"
+"Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
+"POT-Creation-Date: 2026-12-25 15:15+0530\n"
+"PO-Revision-Date: 2026-12-25 15:21+0530\n"
+"Last-Translator: Vandana4346 <vandana.kumari4346@gmail.com>\n"
+"Language-Team: Holidays Localization Team\n"
+"Language: hi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Lingva 5.0.7\n"
+"X-Source-Language: zh_CN\n"
+
+#. %s (estimated).
+#, c-format
+msgid "%s（推定）"
+msgstr "%s (अनुमानित)"
+
+#. %s (observed, estimated).
+#, c-format
+msgid "%s（补假，推定）"
+msgstr "%s (मनाया गया, अनुमानित)"
+
+#. %s (observed).
+#, c-format
+msgid "%s（补假）"
+msgstr "%s (मनाया गया)"
+
+#. New Year's Day.
+msgid "元旦"
+msgstr "नए साल का दिन"
+
+#. Chinese New Year (Spring Festival).
+msgid "春节"
+msgstr "चीनी नव वर्ष (वसंत महोत्सव)"
+
+#. Chinese New Year's Eve.
+msgid "农历除夕"
+msgstr "चीनी नव वर्ष की पूर्व संध्या"
+
+#. Labor Day.
+msgid "劳动节"
+msgstr "मजदूर दिवस"
+
+#. National Day.
+msgid "国庆节"
+msgstr "राष्ट्रीय दिवस"
+
+#. Tomb-Sweeping Day.
+msgid "清明节"
+msgstr "कब्र-सफाई दिवस"
+
+#. Dragon Boat Festival.
+msgid "端午节"
+msgstr "ड्रैगन बोट महोत्सव"
+
+#. Mid-Autumn Festival.
+msgid "中秋节"
+msgstr "मध्य-शरद महोत्सव"
+
+#. International Women's Day.
+msgid "国际妇女节"
+msgstr "अंतर्राष्ट्रीय महिला दिवस"
+
+#. Youth Day.
+msgid "五四青年节"
+msgstr "युवा दिवस"
+
+#. Children's Day.
+msgid "六一儿童节"
+msgstr "बाल दिवस"
+
+#. Army Day.
+msgid "建军节"
+msgstr "सेना दिवस"
+
+#. Substituted date format.
+msgid "%Y-%m-%d"
+msgstr "%Y-%m-%d"
+
+#. Day off (substituted from %s).
+#, c-format
+msgid "休息日（由 %s 调休）"
+msgstr "अवकाश दिवस (%s से प्रतिस्थापित)"
+
+#. Chinese New Year (Spring Festival) Extended Holiday.
+msgid "春节延长假期"
+msgstr "चीनी नव वर्ष (वसंत महोत्सव) विस्तारित अवकाश"
+
+#. 70th Anniversary of the Victory of the Chinese People's War of Resistance against Japanese
+#. Aggression and the World Anti-Fascist War.
+msgid "中国人民抗日战争暨世界反法西斯战争胜利70周年纪念日"
+msgstr "जापानी आक्रमण के विरुद्ध चीनी जन प्रतिरोध युद्ध और विश्व फासीवाद-विरोधी युद्ध में विजय की 70वीं वर्षगांठ"
