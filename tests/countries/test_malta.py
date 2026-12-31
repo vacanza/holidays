@@ -152,7 +152,7 @@ class TestMalta(CommonCountryTests, TestCase):
             ("2023-12-13", "Republic Day"),
             ("2023-12-25", "Christmas Day"),
         )
-    
+
     def test_l10n_hi(self):
         self.assertLocalizedHolidays(
             "hi",
