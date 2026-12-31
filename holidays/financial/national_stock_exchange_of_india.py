@@ -61,7 +61,7 @@ class NationalStockExchangeOfIndia(
         * [2024](https://web.archive.org/web/20250821071650/https://nsearchives.nseindia.com/content/circulars/CMTR59722.pdf)
         * [2025](https://web.archive.org/web/20250624132016/https://nsearchives.nseindia.com/content/circulars/CMTR65587.pdf)
         * [2026](https://web.archive.org/web/20260308055957/https://nsearchives.nseindia.com/content/circulars/CMTR71775.pdf)
-        * [2027](https://nsearchives.nseindia.com/content/circulars/CMTR78111.pdf)
+        * [2027](https://web.archive.org/web/20261231125605/https://nsearchives.nseindia.com/content/circulars/CMTR78111.pdf)
     """
 
     market = "XNSE"
