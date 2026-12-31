@@ -203,7 +203,12 @@ class TestIndia(CommonCountryTests, TestCase):
         self._assertHinduHolidayHelper(
             name, dts, category=OPTIONAL, skip_years=set(self.hindu_full_range) - skip_years
         )
+
         # SUBDIVS.
+        self.assertSubdivApHolidayName(name, "2027-03-22")
+        self.assertNoSubdivApHolidayName(name, "2027-03-23")
+        self.assertSubdivApGovernmentHolidayName(name, "2027-03-22")
+        self.assertNoSubdivApGovernmentHolidayName(name, "2027-03-23")
         self.assertSubdivMhHolidayName(name, "2026-03-03")
         self.assertNoSubdivMhHolidayName(name, "2026-03-04")
 
@@ -293,6 +298,12 @@ class TestIndia(CommonCountryTests, TestCase):
             category=OPTIONAL,
             skip_years=set(self.hindu_full_range) - {2007, 2008, 2020, 2021, 2022, 2023, 2025},
         )
+
+        # SUBDIVS.
+        self.assertSubdivApHolidayName(name_vaishnava, "2027-08-24")
+        self.assertNoSubdivApHolidayName(name_vaishnava, "2027-08-25")
+        self.assertSubdivApGovernmentHolidayName(name_vaishnava, "2027-08-24")
+        self.assertNoSubdivApGovernmentHolidayName(name_vaishnava, "2027-08-25")
 
     def test_dussehra(self):
         name = "Dussehra"
