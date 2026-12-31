@@ -64,6 +64,7 @@ class Spain(
             * [2024](https://web.archive.org/web/20251029111341/https://dogc.gencat.cat/ca/document-del-dogc/?documentId=974872)
             * [2025](https://web.archive.org/web/20250104133137/https://dogc.gencat.cat/ca/document-del-dogc/?documentId=1003280)
             * [2026](https://web.archive.org/web/20251220145400/https://dogc.gencat.cat/ca/document-del-dogc/?documentId=1032232)
+            * [2027](https://web.archive.org/web/20261216132328/https://dogc.gencat.cat/ca/document-del-dogc/?documentId=1061695)
         * Ceuta:
             * Official Calendars:
                 * [2018](https://web.archive.org/web/20251029132255/https://sede.ceuta.es/controlador/controlador?modulo=info&cmd=calendario&year=2018)
@@ -115,7 +116,7 @@ class Spain(
 
     Holidays checked with official sources for 2008-2026 only.
 
-    Barcelona city holidays checked with official sources for 2012-2026 only.
+    Barcelona city holidays checked with official sources for 2012-2027 only.
     """
 
     country = "ES"

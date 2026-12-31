@@ -1326,6 +1326,7 @@ class TestSpain(CommonCountryTests, TestCase):
             "2024-05-20",
             "2025-06-09",
             "2026-05-25",
+            "2027-05-17",
         )
         self.assertSubdivBarcelonaHolidayName(name, range(2012, self.end_year))
         self.assertNoSubdivBarcelonaHolidayName(name, "2015-05-25", "2023-05-29")
