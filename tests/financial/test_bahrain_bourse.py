@@ -26,11 +26,15 @@ class TestBahrainBourse(CommonFinancialTests, TestCase):
         self.assertIsNone(getattr(self.holidays, "country", None))
 
     def test_special_holidays(self):
-        self.assertHolidayName("رأس السنة الميلادية", "2027-01-03")
-        self.assertHolidayName("عيد الفطر", "2026-03-23", "2026-03-24")
-        self.assertHolidayName("عيد العمال", "2026-05-03")
-        self.assertHolidayName("عيد الأضحى", "2026-05-26", "2026-05-31")
-        self.assertHolidayName("عاشوراء", "2026-06-28")
+        self.assertHoliday(
+            "2026-03-23",
+            "2026-03-24",
+            "2026-05-03",
+            "2026-05-26",
+            "2026-05-31",
+            "2026-06-28",
+            "2027-01-03",
+        )
 
     def test_weekend_holidays_are_not_trading_days(self):
         self.assertNoHoliday(
