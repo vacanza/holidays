@@ -120,14 +120,13 @@ class ROU(Romania):
 class RomaniaStaticHolidays:
     """Romania special holidays.
 
-    Days off for public sector employees, set by Government Decisions. Since 2019, Article 139 (4)
-    of the Labor Code requires them to be set by January 15 of each year.
+    Non-working days for public sector employees, set by Government Decisions.
 
     References:
         * [Law No. 153 of Jul 24, 2019](https://web.archive.org/web/20260711195315/https://legislatie.just.ro/Public/DetaliiDocumentAfis/216612)
         * 2018:
-            * [1](https://lege5.ro/Gratuit/gi3tmnrxhayq/hotararea-nr-207-2018-privind-stabilirea-zilei-de-30-aprilie-2018-ca-zi-libera)
-            * [2](https://lege5.ro/Gratuit/gi4tanbrgmza/hotararea-nr-595-2018-privind-stabilirea-zilelor-de-16-si-17-august-2018-ca-zile-libere)
+            * [1](https://legislatie.just.ro/Public/DetaliiDocument/199733)
+            * [2](https://legislatie.just.ro/Public/DetaliiDocument/203588)
             * [3](https://legislatie.just.ro/Public/DetaliiDocument/208909)
         * 2019:
             * [1](https://legislatie.just.ro/Public/DetaliiDocument/212303)
