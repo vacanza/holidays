@@ -40,6 +40,7 @@ class ZagrebStockExchange(Croatia, StaticHolidays):
 
     country = None  # type: ignore[assignment]
     market = "XZAG"
+    supported_languages = ("en_US", "hr", "uk")
     parent_entity = Croatia
     start_year = 2015
 

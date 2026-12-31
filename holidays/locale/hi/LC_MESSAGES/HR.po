@@ -15,6 +15,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Holidays 0.111\n"
+"Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2023-06-27 13:17+0300\n"
 "PO-Revision-Date: 2026-12-31 20:30+0530\n"
 "Last-Translator: Nakul Chaurasia <nakulchaurasia.dev@gmail.com>\n"
@@ -80,7 +81,7 @@ msgstr "ऑल सेंट्स दिवस"
 
 #. Remembrance Day.
 msgid "Dan sjećanja na žrtve Domovinskog rata i Dan sjećanja na žrtvu Vukovara i Škabrnje"
-msgstr "स्मरण दिवस"
+msgstr "क्रोएशियाई स्वतंत्रता युद्ध के पीड़ितों तथा वुकोवार और श्काब्रन्या के पीड़ितों की स्मृति का दिवस"
 
 #. Christmas Day.
 msgid "Božić"
