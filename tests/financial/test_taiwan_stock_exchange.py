@@ -26,6 +26,32 @@ class TestTaiwanStockExchange(CommonFinancialTests, TestCase):
         self.assertTrue(hasattr(self.holidays, "market"))
         self.assertIsNone(getattr(self.holidays, "country", None))
 
+    def test_special_holidays(self):
+        self.assertHolidayName(
+            "颱風休市",
+            "2008-07-28",
+            "2008-09-29",
+            "2009-08-07",
+            "2012-08-02",
+            "2013-08-21",
+            "2014-07-23",
+            "2015-07-10",
+            "2015-09-29",
+            "2016-07-08",
+            "2016-09-27",
+            "2016-09-28",
+            "2019-08-09",
+            "2019-09-30",
+            "2023-08-03",
+            "2024-07-24",
+            "2024-07-25",
+            "2024-10-02",
+            "2024-10-03",
+            "2024-10-31",
+            "2026-07-10",
+            "2026-10-23",
+        )
+
     def test_labor_day(self):
         name = "勞動節"
         self.assertHolidayName(name, (f"{year}-05-01" for year in range(2008, 2026)))
@@ -101,8 +127,13 @@ class TestTaiwanStockExchange(CommonFinancialTests, TestCase):
             ("2024-04-05", "兒童節（調整放假）"),
             ("2024-05-01", "勞動節"),
             ("2024-06-10", "端午節"),
+            ("2024-07-24", "颱風休市"),
+            ("2024-07-25", "颱風休市"),
             ("2024-09-17", "中秋節"),
+            ("2024-10-02", "颱風休市"),
+            ("2024-10-03", "颱風休市"),
             ("2024-10-10", "國慶日"),
+            ("2024-10-31", "颱風休市"),
         )
 
     def test_l10n_en_us(self):
@@ -123,8 +154,13 @@ class TestTaiwanStockExchange(CommonFinancialTests, TestCase):
             ("2024-04-05", "Children's Day (Adjusted Holiday)"),
             ("2024-05-01", "Labor Day"),
             ("2024-06-10", "Dragon Boat Festival"),
+            ("2024-07-24", "Market Closed due to Typhoon"),
+            ("2024-07-25", "Market Closed due to Typhoon"),
             ("2024-09-17", "Mid-Autumn Festival"),
+            ("2024-10-02", "Market Closed due to Typhoon"),
+            ("2024-10-03", "Market Closed due to Typhoon"),
             ("2024-10-10", "National Day"),
+            ("2024-10-31", "Market Closed due to Typhoon"),
         )
 
     def test_l10n_ko(self):
@@ -145,8 +181,13 @@ class TestTaiwanStockExchange(CommonFinancialTests, TestCase):
             ("2024-04-05", "아동절 (휴장일 조정)"),
             ("2024-05-01", "노동절"),
             ("2024-06-10", "단오절"),
+            ("2024-07-24", "태풍으로 인한 증시 휴장"),
+            ("2024-07-25", "태풍으로 인한 증시 휴장"),
             ("2024-09-17", "중추절"),
+            ("2024-10-02", "태풍으로 인한 증시 휴장"),
+            ("2024-10-03", "태풍으로 인한 증시 휴장"),
             ("2024-10-10", "국경일"),
+            ("2024-10-31", "태풍으로 인한 증시 휴장"),
         )
 
     def test_l10n_th(self):
@@ -167,8 +208,13 @@ class TestTaiwanStockExchange(CommonFinancialTests, TestCase):
             ("2024-04-05", "ชดเชยวันเด็กแห่งชาติ"),
             ("2024-05-01", "วันแรงงาน"),
             ("2024-06-10", "วันไหว้บ๊ะจ่าง"),
+            ("2024-07-24", "ตลาดปิดทำการเนื่องจากพายุไต้ฝุ่น"),
+            ("2024-07-25", "ตลาดปิดทำการเนื่องจากพายุไต้ฝุ่น"),
             ("2024-09-17", "วันไหว้พระจันทร์"),
+            ("2024-10-02", "ตลาดปิดทำการเนื่องจากพายุไต้ฝุ่น"),
+            ("2024-10-03", "ตลาดปิดทำการเนื่องจากพายุไต้ฝุ่น"),
             ("2024-10-10", "วันชาติสาธารณรัฐจีน(ไต้หวัน)"),
+            ("2024-10-31", "ตลาดปิดทำการเนื่องจากพายุไต้ฝุ่น"),
         )
 
     def test_l10n_zh_cn(self):
@@ -189,6 +235,11 @@ class TestTaiwanStockExchange(CommonFinancialTests, TestCase):
             ("2024-04-05", "儿童节（补假）"),
             ("2024-05-01", "劳动节"),
             ("2024-06-10", "端午节"),
+            ("2024-07-24", "台风休市"),
+            ("2024-07-25", "台风休市"),
             ("2024-09-17", "中秋节"),
+            ("2024-10-02", "台风休市"),
+            ("2024-10-03", "台风休市"),
             ("2024-10-10", "国庆日"),
+            ("2024-10-31", "台风休市"),
         )
