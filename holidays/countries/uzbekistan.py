@@ -147,7 +147,7 @@ class UzbekistanStaticHolidays:
         * [2024](https://web.archive.org/web/20250522053835/https://lex.uz/docs/-6704048)
         * [2025](https://web.archive.org/web/20250422135040/https://lex.uz/docs/-7275687)
         * [2025-2026](https://web.archive.org/web/20251227000438/https://lex.uz/docs/-7938920)
-        * [2027](https://lex.uz/uz/docs/-8705373)
+        * [2027](https://web.archive.org/web/20261230213118/https://lex.uz/uz/docs/-8705373)
     """
 
     # Substituted date format.
