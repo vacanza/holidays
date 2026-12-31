@@ -48,7 +48,7 @@ class Cameroon(
     observed_label = tr("%s (observé)")
     # On 1 January 1960, French Cameroun gained independence from France.
     start_year = 1960
-    supported_languages = ("en_CM", "en_US", "fr")
+    supported_languages = ("en_CM", "en_US", "fr", "kn")
 
     def __init__(self, *args, islamic_show_estimated: bool = True, **kwargs):
         """
