@@ -12,7 +12,7 @@
 
 from unittest import TestCase
 
-from holidays.constants import ARMENIAN, BANK, GOVERNMENT, HEBREW, ISLAMIC
+from holidays.constants import ARMENIAN, BANK, GOVERNMENT, HEBREW, ISLAMIC, PUBLIC
 from holidays.countries.argentina import Argentina
 from tests.common import CommonCountryTests
 
@@ -818,6 +818,14 @@ class TestArgentina(CommonCountryTests, TestCase):
             name, (f"{year}-04-30" for year in range(1984, self.end_year))
         )
         self.assertNoSubdivUNonObservedHoliday(mov_dts)
+
+        # When Pesach coincides with a movable Wednesday April 30 (e.g., 2081),
+        # only the plebiscite entry moves to Monday April 28.
+        ar_2081 = Argentina(subdiv="U", categories=(PUBLIC, HEBREW), years=2081)
+        self.assertHolidayName(name, ar_2081, "2081-04-28")
+        self.assertNoHolidayName(name, ar_2081, "2081-04-30")
+        self.assertHolidayName("Pascua Judía (Pésaj)", ar_2081, "2081-04-30")
+        self.assertNoHolidayName("Pascua Judía (Pésaj)", ar_2081, "2081-04-28")
 
     def test_anniversary_of_arrival_of_first_welsh_settlers(self):
         name = "Aniversario del arribo de los primeros colonizadores galeses"

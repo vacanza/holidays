@@ -604,12 +604,18 @@ class Argentina(
         # Law I-85.
         if self._year >= 1984:
             # Plebiscite 1902 Trevelin.
-            apr_30 = self._add_holiday_apr_30(tr("Plebiscito 1902 Trevelin"))
+            name = tr("Plebiscito 1902 Trevelin")
             # Under Law I-857 (Arts. 3-5), April 30 transfers only from Tue/Wed to the
             # previous Monday; Thu/Fri stay because May 1 (Labor Day) creates a continuous
-            # rest period with the weekend.
-            if self._year >= 2027:
-                self._move_holiday(apr_30, rule=TUE_WED_TO_PREV_MON, show_observed_label=False)
+            # rest period with the weekend. Use _add_observed to avoid shifting other
+            # category holidays (e.g., Pesach on April 30, 2081) sharing the same date.
+            if not (
+                self._year >= 2027
+                and self._add_observed(
+                    (APR, 30), name=name, rule=TUE_WED_TO_PREV_MON, show_observed_label=False
+                )[0]
+            ):
+                self._add_holiday_apr_30(name)
 
             # Immovable under Law I-857 (Art. 2).
             self._add_holiday_jul_28(
@@ -618,20 +624,24 @@ class Argentina(
             )
 
             # National Petroleum Day.
-            dec_13 = self._add_holiday_dec_13(tr("Día del Petróleo Nacional"))
+            name = tr("Día del Petróleo Nacional")
             # Law I-857 (Arts. 3-4), Decree 1620/2026.
-            if self._year >= 2026:
-                self._move_holiday(dec_13, show_observed_label=False)
+            if not (
+                self._year >= 2026
+                and self._add_observed((DEC, 13), name=name, show_observed_label=False)[0]
+            ):
+                self._add_holiday_dec_13(name)
 
         # Law I-547.
         if self._year >= 2015:
-            nov_3 = self._add_holiday_nov_3(
-                # Tehuelches and Mapuches declare loyalty to the Argentine flag.
-                tr("Tehuelches y Mapuches declaran lealtad a la bandera Argentina")
-            )
+            # Tehuelches and Mapuches declare loyalty to the Argentine flag.
+            name = tr("Tehuelches y Mapuches declaran lealtad a la bandera Argentina")
             # Law I-857 (Arts. 3-4, 8), Decree 1620/2026, Decree 1814/2026.
-            if self._year >= 2026:
-                self._move_holiday(nov_3, show_observed_label=False)
+            if not (
+                self._year >= 2026
+                and self._add_observed((NOV, 3), name=name, show_observed_label=False)[0]
+            ):
+                self._add_holiday_nov_3(name)
 
     def _populate_subdiv_v_public_holidays(self):
         """Tierra del Fuego holidays."""
