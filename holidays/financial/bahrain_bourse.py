@@ -64,7 +64,7 @@ class BahrainBourseStaticHolidays:
         * [Labor Day 2026](https://web.archive.org/web/20261224110542/https://bahrainbourse.com/en/News%20and%20Events/MarketMessages/pages/MarketMsg1645.aspx)
         * [Eid al-Adha 2026](https://web.archive.org/web/20261224110633/https://bahrainbourse.com/en/News%20and%20Events/MarketMessages/pages/MarketMsg1669.aspx)
         * [Ashura 2026](https://web.archive.org/web/20261224111229/https://bahrainbourse.com/en/News%20and%20Events/MarketMessages/pages/MarketMsg1703.aspx)
-        * [New Year's Day 2027](http://archive.today/2026.12.30-150733/https://bahrainbourse.com/en/News%20and%20Events/MarketMessages/pages/MarketMsg2051.aspx)
+        * [New Year's Day 2027](https://web.archive.org/web/20261230164741/https://bahrainbourse.com/en/News%20and%20Events/MarketMessages/pages/MarketMsg2051.aspx)
     """
 
     # Eid al-Fitr.

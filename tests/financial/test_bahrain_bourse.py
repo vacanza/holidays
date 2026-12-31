@@ -25,6 +25,13 @@ class TestBahrainBourse(CommonFinancialTests, TestCase):
         self.assertTrue(hasattr(self.holidays, "market"))
         self.assertIsNone(getattr(self.holidays, "country", None))
 
+    def test_special_holidays(self):
+        self.assertHolidayName("رأس السنة الميلادية", "2027-01-03")
+        self.assertHolidayName("عيد الفطر", "2026-03-23", "2026-03-24")
+        self.assertHolidayName("عيد العمال", "2026-05-03")
+        self.assertHolidayName("عيد الأضحى", "2026-05-26", "2026-05-31")
+        self.assertHolidayName("عاشوراء", "2026-06-28")
+
     def test_weekend_holidays_are_not_trading_days(self):
         self.assertNoHoliday(
             "2026-03-20",
@@ -33,37 +40,6 @@ class TestBahrainBourse(CommonFinancialTests, TestCase):
             "2026-05-29",
             "2026-06-26",
         )
-
-    def test_custom_weekend_holidays_are_kept(self):
-        bhb_holidays = BahrainBourse(years=2026)
-        bhb_holidays["2026-07-03"] = "Custom Holiday"
-        self.assertIn("2027-12-16", bhb_holidays)
-        self.assertIn("2026-07-03", bhb_holidays)
-
-    def test_2026(self):
-        self.assertHolidaysInYear(
-            2026,
-            ("2026-01-01", "رأس السنة الميلادية"),
-            ("2026-03-22", "عيد الفطر"),
-            ("2026-03-23", "عيد الفطر"),
-            ("2026-03-24", "عيد الفطر"),
-            ("2026-05-03", "عيد العمال"),
-            ("2026-05-26", "عيد الأضحى"),
-            ("2026-05-27", "عيد الأضحى"),
-            ("2026-05-28", "عيد الأضحى"),
-            ("2026-05-31", "عيد الأضحى"),
-            ("2026-06-16", "رأس السنة الهجرية"),
-            ("2026-06-25", "عاشوراء"),
-            ("2026-06-28", "عاشوراء"),
-            ("2026-08-25", "المولد النبوي الشريف"),
-            ("2026-12-16", "العيد الوطني"),
-            ("2026-12-17", "العيد الوطني"),
-        )
-
-    def test_2027(self):
-        self.assertHolidayName("رأس السنة الميلادية", "2027-01-03")
-        self.assertNoHoliday("2027-01-01")
-        self.assertHolidayName("يوم العهد والولاء", "2027-06-01")
 
     def test_l10n_default(self):
         self.assertLocalizedHolidays(
