@@ -28,7 +28,7 @@ class Croatia(HolidayBase, ChristianHolidays, InternationalHolidays):
 
     country = "HR"
     default_language = "hr"
-    supported_languages = ("en_US", "hr", "uk")
+    supported_languages = ("en_US", "hr", "uk","hi")
     start_year = 1992
 
     def __init__(self, *args, **kwargs):

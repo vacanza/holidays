@@ -552,7 +552,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Croatia</td>
 <td>HR</td>
 <td></td>
-<td>en_US, <strong>hr</strong>, uk</td>
+<td>en_US, hi, <strong>hr</strong>, uk</td>
 <td></td>
 </tr>
 <tr>
