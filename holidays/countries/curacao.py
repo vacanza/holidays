@@ -110,13 +110,12 @@ class Curacao(ObservedHolidayBase, ChristianHolidays, InternationalHolidays):
         self._add_ascension_thursday(tr("Dia di Asenshon"))
 
         # Domingo di Pentekòstès.
-        # Status: Removed
-        # Exists in Labor Regulation 2000.
-        # Presumed to be removed from 2010 onwards.
+        # Status: In-Use.
+        # Article 23(1)(f) of the Labor Regulation 2000, retained in the
+        # consolidated text published in 2022 (P.B. 2022, no. 123 GT).
 
-        if self._year <= 2009:
-            # Pentecost.
-            self._add_pentecost(tr("Domingo di Pentekòstès"))
+        # Pentecost.
+        self._add_pentecost(tr("Domingo di Pentekòstès"))
 
         # Dia di Himno i Bandera.
         # Status: In-Use.
