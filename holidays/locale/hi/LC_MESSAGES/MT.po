@@ -14,7 +14,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.111\n"
+"Project-Id-Version: Holidays 0.112\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2023-06-27 19:10+0700\n"
 "PO-Revision-Date: 2026-12-03 18:00+0000\n"
@@ -33,7 +33,7 @@ msgstr "नव वर्ष का दिन"
 
 #. Feast of Saint Paul's Shipwreck.
 msgid "Il-Festa tan-Nawfraġju ta' San Pawl"
-msgstr "संत पॉल के जहाज दुर्घटनाग्रस्त होने का पर्व"
+msgstr "संत पॉल के जहाज के दुर्घटनाग्रस्त होने का पर्व"
 
 #. Feast of Saint Joseph.
 msgid "Il-Festa ta' San Ġużepp"
