@@ -14,10 +14,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.100\n"
+"Project-Id-Version: Holidays 0.112\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2023-03-22 18:35+0200\n"
-"PO-Revision-Date: 2026-06-30 23:20+0300\n"
+"PO-Revision-Date: 2026-12-31 14:23+0530\n"
 "Last-Translator: ~Jhellico <jhellico@gmail.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: uk\n"
@@ -79,3 +79,7 @@ msgstr "Національний день Румунії"
 #. Christmas Day.
 msgid "Crăciunul"
 msgstr "Різдво Христове"
+
+#. Non-working day.
+msgid "Zi liberă"
+msgstr "Неробочий день"

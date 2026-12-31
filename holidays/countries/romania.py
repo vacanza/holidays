@@ -10,13 +10,15 @@
 #  Website: https://github.com/vacanza/holidays
 #  License: MIT (see LICENSE file)
 
+from holidays.calendars.gregorian import JAN, APR, MAY, JUN, AUG, NOV, DEC
 from holidays.calendars.julian_revised import JULIAN_REVISED_CALENDAR
-from holidays.groups import ChristianHolidays, InternationalHolidays
+from holidays.constants import GOVERNMENT, PUBLIC
+from holidays.groups import ChristianHolidays, InternationalHolidays, StaticHolidays
 from holidays.helpers import tr
 from holidays.holiday_base import HolidayBase
 
 
-class Romania(HolidayBase, ChristianHolidays, InternationalHolidays):
+class Romania(HolidayBase, ChristianHolidays, InternationalHolidays, StaticHolidays):
     """Romania holidays.
 
     References:
@@ -35,11 +37,13 @@ class Romania(HolidayBase, ChristianHolidays, InternationalHolidays):
     default_language = "ro"
     # Law No. 75 of Jul 12, 1996.
     start_year = 1997
+    supported_categories = (GOVERNMENT, PUBLIC)
     supported_languages = ("en_US", "ro", "uk")
 
     def __init__(self, *args, **kwargs):
         ChristianHolidays.__init__(self, JULIAN_REVISED_CALENDAR)
         InternationalHolidays.__init__(self)
+        StaticHolidays.__init__(self, RomaniaStaticHolidays)
         super().__init__(*args, **kwargs)
 
     def _populate_public_holidays(self):
@@ -111,3 +115,64 @@ class RO(Romania):
 
 class ROU(Romania):
     pass
+
+
+class RomaniaStaticHolidays:
+    """Romania special holidays.
+
+    Non-working days for public sector employees, set by Government Decisions.
+
+    References:
+        * [Law No. 153 of Jul 24, 2019](https://web.archive.org/web/20260711195315/https://legislatie.just.ro/Public/DetaliiDocumentAfis/216612)
+        * 2018:
+            * [1](https://legislatie.just.ro/Public/DetaliiDocument/199733)
+            * [2](https://legislatie.just.ro/Public/DetaliiDocument/203588)
+            * [3](https://legislatie.just.ro/Public/DetaliiDocument/208909)
+        * 2019:
+            * [1](https://legislatie.just.ro/Public/DetaliiDocument/212303)
+            * [2](https://legislatie.just.ro/Public/DetaliiDocument/216787)
+        * [2019-2020](https://legislatie.just.ro/Public/DetaliiDocument/221155)
+        * [2021](https://web.archive.org/web/20220916202210/https://legislatie.just.ro/Public/DetaliiDocument/248848)
+        * [2022](https://web.archive.org/web/20260120142256/https://legislatie.just.ro/Public/DetaliiDocument/251037)
+        * [2023](https://web.archive.org/web/20260105062231/https://legislatie.just.ro/Public/DetaliiDocument/263268)
+        * [2024](https://web.archive.org/web/20250810005235/https://legislatie.just.ro/Public/DetaliiDocument/277690)
+        * [2025](https://web.archive.org/web/20250917045207/https://legislatie.just.ro/Public/DetaliiDocument/293478)
+        * [2027](https://legislatie.just.ro/Public/DetaliiDocument/317368)
+    """
+
+    # Non-working day.
+    day_off = tr("Zi liberă")
+
+    special_government_holidays = {
+        2018: (
+            (APR, 30, day_off),
+            (AUG, 16, day_off),
+            (AUG, 17, day_off),
+            (DEC, 24, day_off),
+            (DEC, 31, day_off),
+        ),
+        2019: (
+            (APR, 30, day_off),
+            (AUG, 16, day_off),
+            (DEC, 27, day_off),
+        ),
+        2020: (JAN, 3, day_off),
+        2021: (NOV, 29, day_off),
+        2022: (DEC, 2, day_off),
+        2023: (
+            (JAN, 23, day_off),
+            (JUN, 2, day_off),
+            (AUG, 14, day_off),
+        ),
+        2024: (
+            (MAY, 2, day_off),
+            (AUG, 16, day_off),
+            (DEC, 27, day_off),
+        ),
+        2025: (MAY, 2, day_off),
+        2027: (
+            (JAN, 8, day_off),
+            (MAY, 31, day_off),
+            (NOV, 29, day_off),
+        ),
+    }
