@@ -1193,23 +1193,30 @@ class HolidayBase(dict[date, str]):
             raise AttributeError(f"Unknown direction: {direction}")
 
         dt = self.__keytransform__(datetime.now().date() if target_date is None else target_date)
-        if self.expand:
-            if direction == "forward" and (next_year := dt.year + 1) not in self.years:
-                self.years.add(next_year)
-                self._populate(next_year)
-            elif direction == "backward" and (previous_year := dt.year - 1) not in self.years:
-                self.years.add(previous_year)
-                self._populate(previous_year)
-
         sorted_dates = sorted(self.keys())
         position = (
             bisect_right(sorted_dates, dt)
             if direction == "forward"
             else bisect_left(sorted_dates, dt) - 1
         )
+        found_in_target_year = (
+            0 <= position < len(sorted_dates) and sorted_dates[position].year == dt.year
+        )
+        if self.expand and not found_in_target_year:
+            adjacent_year = dt.year + 1 if direction == "forward" else dt.year - 1
+            if adjacent_year not in self.years:
+                self.years.add(adjacent_year)
+                self._populate(adjacent_year)
+                sorted_dates = sorted(self.keys())
+                position = (
+                    bisect_right(sorted_dates, dt)
+                    if direction == "forward"
+                    else bisect_left(sorted_dates, dt) - 1
+                )
+
         if 0 <= position < len(sorted_dates):
-            dt = sorted_dates[position]
-            return dt, self[dt]
+            closest_date = sorted_dates[position]
+            return closest_date, self[closest_date]
 
         return None
 
