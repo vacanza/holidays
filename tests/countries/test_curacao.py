@@ -38,6 +38,7 @@ class TestCuracao(CommonCountryTests, TestCase):
             ("2016-04-27", "Dia di Rey"),
             ("2016-05-02", "Dia di Obrero"),
             ("2016-05-05", "Dia di Asenshon"),
+            ("2016-05-15", "Domingo di Pentekòstès"),
             ("2016-07-02", "Dia di Himno i Bandera"),
             ("2016-10-10", "Dia di Pais Kòrsou"),
             ("2016-12-25", "Pasku di Nasementu"),
@@ -203,9 +204,11 @@ class TestCuracao(CommonCountryTests, TestCase):
             "2007-05-27",
             "2008-05-11",
             "2009-05-31",
+            "2010-05-23",
+            "2026-05-24",
+            "2027-05-16",
         )
-        self.assertHolidayName(name, range(self.start_year, 2010))
-        self.assertNoHolidayName(name, range(2010, self.end_year))
+        self.assertHolidayName(name, self.full_range)
 
     def test_national_anthem_and_flag_day(self):
         name = "Dia di Himno i Bandera"
@@ -241,6 +244,7 @@ class TestCuracao(CommonCountryTests, TestCase):
             ("2023-04-27", "Dia di Rey"),
             ("2023-05-01", "Dia di Obrero"),
             ("2023-05-18", "Dia di Asenshon"),
+            ("2023-05-28", "Domingo di Pentekòstès"),
             ("2023-07-02", "Dia di Himno i Bandera"),
             ("2023-10-10", "Dia di Pais Kòrsou"),
             ("2023-12-25", "Pasku di Nasementu"),
@@ -259,6 +263,7 @@ class TestCuracao(CommonCountryTests, TestCase):
             ("2023-04-27", "King's Day"),
             ("2023-05-01", "Labor Day"),
             ("2023-05-18", "Ascension Day"),
+            ("2023-05-28", "Pentecost"),
             ("2023-07-02", "National Anthem and Flag Day"),
             ("2023-10-10", "Curaçao Day"),
             ("2023-12-25", "Christmas Day"),
@@ -277,6 +282,7 @@ class TestCuracao(CommonCountryTests, TestCase):
             ("2023-04-27", "Koningsdag"),
             ("2023-05-01", "Dag van de Arbeid"),
             ("2023-05-18", "Hemelvaartsdag"),
+            ("2023-05-28", "Pinksterzondag"),
             ("2023-07-02", "Nationale vlag en volkslied"),
             ("2023-10-10", "Dag van Land Curaçao"),
             ("2023-12-25", "Eerste kerstdag"),
@@ -295,6 +301,7 @@ class TestCuracao(CommonCountryTests, TestCase):
             ("2023-04-27", "День короля"),
             ("2023-05-01", "День праці"),
             ("2023-05-18", "Вознесіння Господнє"),
+            ("2023-05-28", "Пʼятидесятниця"),
             ("2023-07-02", "День державного гімну та прапора"),
             ("2023-10-10", "День Кюрасао"),
             ("2023-12-25", "Різдво Христове"),
