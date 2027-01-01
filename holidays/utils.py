@@ -35,7 +35,7 @@ from holidays.registry import EntityLoader
 
 def country_holidays(
     country: str,
-    subdiv: str | None = None,
+    subdiv: str | tuple[str, ...] | None = None,
     years: int | Iterable[int] | None = None,
     expand: bool = True,
     observed: bool = True,
@@ -56,6 +56,8 @@ def country_holidays(
         subdiv:
             The subdivision (e.g. state or province) as a ISO 3166-2 code
             or its alias; not implemented for all countries (see documentation).
+            Pass a tuple of two or more subdivisions to return a
+            [`HolidaySum`][holidays.holiday_base.HolidaySum].
 
         years:
             The year(s) to pre-calculate holidays for at instantiation.
