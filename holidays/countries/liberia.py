@@ -13,10 +13,10 @@
 from holidays.calendars.gregorian import JUL, NOV
 from holidays.groups import ChristianHolidays, InternationalHolidays, StaticHolidays
 from holidays.helpers import tr
-from holidays.observed_holiday_base import ObservedHolidayBase
+from holidays.holiday_base import HolidayBase
 
 
-class Liberia(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, StaticHolidays):
+class Liberia(HolidayBase, ChristianHolidays, InternationalHolidays, StaticHolidays):
     """Liberia holidays.
 
     References:
@@ -28,37 +28,14 @@ class Liberia(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, Sta
 
     country = "LR"
     default_language = "en_LR"
-    # %s (observed).
-    observed_label = tr("%s (observed)")
     start_year = 1957
     supported_languages = ("en_LR", "en_US", "ur_PK")
 
-    def __init__(
-        self,
-        years=None,
-        expand=True,  # noqa: FBT002 - Preserve HolidayBase positional compatibility.
-        observed=True,  # noqa: FBT002 - Preserve HolidayBase positional compatibility.
-        subdiv=None,
-        prov=None,
-        state=None,
-        language=None,
-        categories=None,
-        **kwargs,
-    ):
+    def __init__(self, *args, **kwargs):
         ChristianHolidays.__init__(self)
         InternationalHolidays.__init__(self)
         StaticHolidays.__init__(self, LiberiaStaticHolidays)
-        super().__init__(
-            years=years,
-            expand=expand,
-            observed=observed,
-            subdiv=subdiv,
-            prov=prov,
-            state=state,
-            language=language,
-            categories=categories,
-            **kwargs,
-        )
+        super().__init__(*args, **kwargs)
 
     def _populate_public_holidays(self):
         # New Year's Day.
@@ -116,11 +93,12 @@ class LiberiaStaticHolidays:
         * [2026 Tubman birthday observance](https://mofa.gov.lr/media/press-releases/president-boakai-declares-november-29-2026-former-president-tubman-131st-birth)
     """
 
-    special_public_holidays_observed = {
+    # National Holiday.
+    national_holiday = tr("National Holiday")
+
+    special_public_holidays = {
         2026: (
-            # Independence Day.
-            (JUL, 27, tr("Independence Day")),
-            # Tubman Administration Goodwill Day.
-            (NOV, 30, tr("Tubman Administration Goodwill Day")),
+            (JUL, 27, national_holiday),
+            (NOV, 30, national_holiday),
         ),
     }

@@ -27,11 +27,6 @@ msgstr ""
 "Generated-By: Lingva 5.0.7\n"
 "X-Source-Language: en_LR\n"
 
-#. %s (observed).
-#, c-format
-msgid "%s (observed)"
-msgstr "%s (منایا گیا)"
-
 #. New Year's Day.
 msgid "New Year's Day"
 msgstr "نئے سال کا دن"
@@ -79,3 +74,7 @@ msgstr "ٹب مین انتظامیہ کا یوم خیر سگالی"
 #. Christmas Day.
 msgid "Christmas Day"
 msgstr "کرسمس کا دن"
+
+#. National Holiday.
+msgid "National Holiday"
+msgstr "قومی تعطیل"

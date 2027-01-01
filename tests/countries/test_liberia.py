@@ -27,28 +27,29 @@ class TestLiberia(CommonCountryTests, TestCase):
                 calendar = cls(2026)
                 self.assertEqual(calendar.years, {2026})
                 self.assertEqual(len(calendar), 13)
-                self.assertEqual(calendar["2026-07-27"], "Independence Day (observed)")
+                self.assertEqual(calendar["2026-07-27"], "National Holiday")
                 calendar = cls(2026, False, False)  # noqa: FBT003 - Test positional compatibility.
                 self.assertEqual(calendar.years, {2026})
                 self.assertFalse(calendar.expand)
                 self.assertFalse(calendar.observed)
-                self.assertEqual(len(calendar), 11)
-                self.assertNotIn("2026-07-27", calendar)
-                self.assertNotIn("2026-11-30", calendar)
+                self.assertEqual(len(calendar), 13)
+                self.assertIn("2026-07-27", calendar)
+                self.assertIn("2026-11-30", calendar)
                 calendar = cls(2026, False, True, None, None, None, "ur_PK", "public")  # noqa: FBT003
                 self.assertEqual(calendar.language, "ur_PK")
                 self.assertEqual(calendar.categories, {"public"})
                 self.assertFalse(calendar.expand)
-                self.assertEqual(calendar["2026-07-27"], "یوم آزادی (منایا گیا)")
+                self.assertEqual(calendar["2026-07-27"], "قومی تعطیل")
 
-    def test_2026_observed_holidays(self):
-        self.assertHolidayName("Independence Day (observed)", "2026-07-27")
-        self.assertHolidayName("Tubman Administration Goodwill Day (observed)", "2026-11-30")
+    def test_special_holidays(self):
+        self.assertHolidayName("National Holiday", "2026-07-27")
+        self.assertHolidayName("National Holiday", "2026-11-30")
+        self.assertNoHolidayName("National Holiday", set(self.full_range) - {2026})
         self.assertHolidayName("Independence Day", "2026-07-26")
         self.assertHolidayName("Tubman Administration Goodwill Day", "2026-11-29")
         non_observed = Liberia(years=2026, observed=False)
-        self.assertNotIn("2026-07-27", non_observed)
-        self.assertNotIn("2026-11-30", non_observed)
+        self.assertEqual(non_observed["2026-07-27"], "National Holiday")
+        self.assertEqual(non_observed["2026-11-30"], "National Holiday")
         self.assertIn("2026-07-26", non_observed)
         self.assertIn("2026-11-29", non_observed)
 
@@ -159,11 +160,11 @@ class TestLiberia(CommonCountryTests, TestCase):
             ("2026-04-10", "Fasting and Prayer Day"),
             ("2026-05-14", "National Unification and Integration Day"),
             ("2026-07-26", "Independence Day"),
-            ("2026-07-27", "Independence Day (observed)"),
+            ("2026-07-27", "National Holiday"),
             ("2026-08-24", "National Flag Day"),
             ("2026-11-05", "Thanksgiving Day"),
             ("2026-11-29", "Tubman Administration Goodwill Day"),
-            ("2026-11-30", "Tubman Administration Goodwill Day (observed)"),
+            ("2026-11-30", "National Holiday"),
             ("2026-12-25", "Christmas Day"),
         )
 
@@ -177,11 +178,11 @@ class TestLiberia(CommonCountryTests, TestCase):
             ("2026-04-10", "Fasting and Prayer Day"),
             ("2026-05-14", "National Unification and Integration Day"),
             ("2026-07-26", "Independence Day"),
-            ("2026-07-27", "Independence Day (observed)"),
+            ("2026-07-27", "National Holiday"),
             ("2026-08-24", "National Flag Day"),
             ("2026-11-05", "Thanksgiving Day"),
             ("2026-11-29", "Tubman Administration Goodwill Day"),
-            ("2026-11-30", "Tubman Administration Goodwill Day (observed)"),
+            ("2026-11-30", "National Holiday"),
             ("2026-12-25", "Christmas Day"),
         )
 
@@ -195,10 +196,10 @@ class TestLiberia(CommonCountryTests, TestCase):
             ("2026-04-10", "روزے اور دعا کا دن"),
             ("2026-05-14", "قومی اتحاد اور یکجہتی کا دن"),
             ("2026-07-26", "یوم آزادی"),
-            ("2026-07-27", "یوم آزادی (منایا گیا)"),
+            ("2026-07-27", "قومی تعطیل"),
             ("2026-08-24", "قومی پرچم کا دن"),
             ("2026-11-05", "یوم تشکر"),
             ("2026-11-29", "ٹب مین انتظامیہ کا یوم خیر سگالی"),
-            ("2026-11-30", "ٹب مین انتظامیہ کا یوم خیر سگالی (منایا گیا)"),
+            ("2026-11-30", "قومی تعطیل"),
             ("2026-12-25", "کرسمس کا دن"),
         )
