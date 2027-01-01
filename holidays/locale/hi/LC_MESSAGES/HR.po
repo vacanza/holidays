@@ -1,0 +1,92 @@
+#  holidays
+#  --------
+#  A fast, efficient Python library for generating country, province and state
+#  specific sets of holidays on the fly. It aims to make determining whether a
+#  specific date is a holiday as fast and flexible as possible.
+#
+#  Authors: Vacanza Team and individual contributors (see CONTRIBUTORS file)
+#           dr-prodigy <dr.prodigy.github@gmail.com> (c) 2017-2023
+#           ryanss <ryanssdev@icloud.com> (c) 2014-2017
+#  Website: https://github.com/vacanza/holidays
+#  License: MIT (see LICENSE file)
+#
+# Croatia holidays hi localization.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Holidays 0.111\n"
+"Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
+"POT-Creation-Date: 2023-06-27 13:17+0300\n"
+"PO-Revision-Date: 2026-12-31 20:30+0530\n"
+"Last-Translator: Nakul Chaurasia <nakulchaurasia.dev@gmail.com>\n"
+"Language-Team: Holidays Localization Team\n"
+"Language: hi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Lingua 4.15.0\n"
+"X-Source-Language: hr\n"
+
+#. New Year's Day.
+msgid "Nova godina"
+msgstr "नव वर्ष दिवस"
+
+#. Epiphany.
+msgid "Bogojavljenje ili Sveta tri kralja"
+msgstr "एपिफेनी"
+
+#. Easter Sunday.
+msgid "Uskrs"
+msgstr "ईस्टर रविवार"
+
+#. Easter Monday.
+msgid "Uskrsni ponedjeljak"
+msgstr "ईस्टर सोमवार"
+
+#. Corpus Christi.
+msgid "Tijelovo"
+msgstr "कॉर्पस क्रिस्टी"
+
+#. Labor Day.
+msgid "Praznik rada"
+msgstr "मजदूर दिवस"
+
+#. Statehood Day.
+msgid "Dan državnosti"
+msgstr "राज्यत्व दिवस"
+
+#. Anti-Fascist Struggle Day.
+msgid "Dan antifašističke borbe"
+msgstr "फासीवाद-विरोधी संघर्ष दिवस"
+
+#. Victory and Homeland Thanksgiving Day and Croatian Veterans Day.
+msgid "Dan pobjede i domovinske zahvalnosti i Dan hrvatskih branitelja"
+msgstr "विजय और मातृभूमि धन्यवाद दिवस तथा क्रोएशियाई पूर्व सैनिक दिवस"
+
+#. Victory and Homeland Thanksgiving Day.
+msgid "Dan pobjede i domovinske zahvalnosti"
+msgstr "विजय और मातृभूमि धन्यवाद दिवस"
+
+#. Assumption Day.
+msgid "Velika Gospa"
+msgstr "असम्प्शन दिवस"
+
+#. Independence Day.
+msgid "Dan neovisnosti"
+msgstr "स्वतंत्रता दिवस"
+
+#. All Saints' Day.
+msgid "Svi sveti"
+msgstr "ऑल सेंट्स दिवस"
+
+#. Remembrance Day.
+msgid "Dan sjećanja na žrtve Domovinskog rata i Dan sjećanja na žrtvu Vukovara i Škabrnje"
+msgstr "क्रोएशियाई स्वतंत्रता युद्ध के पीड़ितों तथा वुकोवार और श्काब्रन्या के पीड़ितों की स्मृति का दिवस"
+
+#. Christmas Day.
+msgid "Božić"
+msgstr "क्रिसमस दिवस"
+
+#. Saint Stephen's Day.
+msgid "Sveti Stjepan"
+msgstr "सेंट स्टीफन दिवस"
