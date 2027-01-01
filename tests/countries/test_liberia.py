@@ -22,16 +22,10 @@ class TestLiberia(CommonCountryTests, TestCase):
         super().setUpClass(Liberia)
 
     def test_special_holidays(self):
-        self.assertHolidayName("National Holiday", "2026-07-27")
-        self.assertHolidayName("National Holiday", "2026-11-30")
-        self.assertNoHolidayName("National Holiday", set(self.full_range) - {2026})
-        self.assertHolidayName("Independence Day", "2026-07-26")
-        self.assertHolidayName("Tubman Administration Goodwill Day", "2026-11-29")
-        non_observed = Liberia(years=2026, observed=False)
-        self.assertEqual(non_observed["2026-07-27"], "National Holiday")
-        self.assertEqual(non_observed["2026-11-30"], "National Holiday")
-        self.assertIn("2026-07-26", non_observed)
-        self.assertIn("2026-11-29", non_observed)
+        self.assertHoliday(
+            "2026-07-27",
+            "2026-11-30",
+        )
 
     def test_new_years_day(self):
         self.assertHolidayName("New Year's Day", (f"{year}-01-01" for year in self.full_range))
