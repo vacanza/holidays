@@ -1594,9 +1594,9 @@ any) in brackets, available languages and additional holiday categories. All cou
 <tr>
 <td>Slovenia</td>
 <td>SI</td>
-<td></td>
+<td>Regions: Vzhodna (East, Vzhodna Slovenija), Zahodna (West, Zahodna Slovenija)</td>
 <td>en_US, <strong>sl</strong>, uk</td>
-<td>WORKDAY</td>
+<td>SCHOOL, WORKDAY</td>
 </tr>
 <tr>
 <td>Solomon Islands</td>
