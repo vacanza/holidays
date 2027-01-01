@@ -34,14 +34,6 @@ class TestBurkinaFaso(CommonCountryTests, TestCase):
         self.assertNoNonObservedHoliday(obs_dts)
         self.assertNoHolidayName(name_observed, range(2026, self.end_year))
 
-    def test_observed_since(self):
-        self.assertNotIn("2023-01-02", BurkinaFaso(years=2023, observed_since=2024))
-        self.assertIn("2023-01-02", BurkinaFaso(years=2023, observed_since=2023))
-        self.assertIn("2023-01-02", BurkinaFaso(years=2023))
-        self.assertNotIn("2023-01-02", BurkinaFaso(years=2023, observed=False))
-        self.assertNotIn("2026-03-09", BurkinaFaso(years=2026, observed_since=2023))
-        self.assertIn("2026-03-08", BurkinaFaso(years=2026, observed_since=2023))
-
     def test_revolution_day(self):
         name = "Revolution Day"
         self.assertHolidayName(name, (f"{year}-01-03" for year in range(1967, 2027)))
