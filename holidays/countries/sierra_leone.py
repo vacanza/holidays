@@ -35,7 +35,7 @@ class SierraLeone(ObservedHolidayBase, ChristianHolidays, InternationalHolidays,
     observed_label = tr("%s (observed)")
     # %s (observed, estimated).
     observed_estimated_label = tr("%s (observed, estimated)")
-    supported_languages = ("en_SL", "en_US")
+    supported_languages = ("en_SL", "en_US", "ur_PK")
     # Sierra Leone gained independence on April 27, 1961.
     start_year = 1962
 
