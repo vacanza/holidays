@@ -584,45 +584,39 @@ class TestSlovenia(CommonCountryTests, TestCase):
         )
 
     def _assert_school_l10n(self, language, *expected):
-        for subdiv, dt, name in expected:
-            self.assertHolidayName(
-                name,
-                Slovenia(subdiv=subdiv, years=2025, language=language, categories=SCHOOL),
-                dt,
-            )
+        holidays = Slovenia(subdiv="Vzhodna", years=2025, language=language, categories=SCHOOL)
+        for dt, name in expected:
+            self.assertHolidayName(name, holidays, dt)
 
     def test_l10n_default_school(self):
         self._assert_school_l10n(
             None,
-            ("Vzhodna", "2025-01-01", "novoletne počitnice"),
-            ("Vzhodna", "2025-01-03", "pouka prost dan"),
-            ("Vzhodna", "2025-02-17", "zimske počitnice"),
-            ("Zahodna", "2025-02-24", "zimske počitnice"),
-            ("Vzhodna", "2025-04-27", "prvomajske počitnice"),
-            ("Vzhodna", "2025-06-26", "poletne počitnice"),
-            ("Vzhodna", "2025-10-27", "jesenske počitnice"),
+            ("2025-01-01", "novoletne počitnice"),
+            ("2025-01-03", "pouka prost dan"),
+            ("2025-02-17", "zimske počitnice"),
+            ("2025-04-27", "prvomajske počitnice"),
+            ("2025-06-26", "poletne počitnice"),
+            ("2025-10-27", "jesenske počitnice"),
         )
 
     def test_l10n_en_us_school(self):
         self._assert_school_l10n(
             "en_US",
-            ("Vzhodna", "2025-01-01", "New Year Break"),
-            ("Vzhodna", "2025-01-03", "School-Free Day"),
-            ("Vzhodna", "2025-02-17", "Winter Break"),
-            ("Zahodna", "2025-02-24", "Winter Break"),
-            ("Vzhodna", "2025-04-27", "May Day Break"),
-            ("Vzhodna", "2025-06-26", "Summer Break"),
-            ("Vzhodna", "2025-10-27", "Autumn Break"),
+            ("2025-01-01", "New Year Break"),
+            ("2025-01-03", "School-Free Day"),
+            ("2025-02-17", "Winter Break"),
+            ("2025-04-27", "May Day Break"),
+            ("2025-06-26", "Summer Break"),
+            ("2025-10-27", "Autumn Break"),
         )
 
     def test_l10n_uk_school(self):
         self._assert_school_l10n(
             "uk",
-            ("Vzhodna", "2025-01-01", "Новорічні канікули"),
-            ("Vzhodna", "2025-01-03", "Вільний від навчання день"),
-            ("Vzhodna", "2025-02-17", "Зимові канікули"),
-            ("Zahodna", "2025-02-24", "Зимові канікули"),
-            ("Vzhodna", "2025-04-27", "Першотравневі канікули"),
-            ("Vzhodna", "2025-06-26", "Літні канікули"),
-            ("Vzhodna", "2025-10-27", "Осінні канікули"),
+            ("2025-01-01", "Новорічні канікули"),
+            ("2025-01-03", "Вільний від навчання день"),
+            ("2025-02-17", "Зимові канікули"),
+            ("2025-04-27", "Першотравневі канікули"),
+            ("2025-06-26", "Літні канікули"),
+            ("2025-10-27", "Осінні канікули"),
         )

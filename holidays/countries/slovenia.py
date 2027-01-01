@@ -20,7 +20,6 @@ from holidays.calendars.gregorian import (
     JUN,
     AUG,
     OCT,
-    NOV,
     DEC,
     MON,
     _get_nth_weekday_from,
@@ -264,33 +263,16 @@ class Slovenia(HolidayBase, ChristianHolidays, InternationalHolidays, StaticHoli
         # Art. 8(2): One-week Autumn Break (Mon-Fri) around Oct 31 and Nov 1 (extended through
         # Nov 8 in 2020 by ministerial decision and through Nov 1 in the 2021/2022 MIZŠ schedule).
         autumn_break_start = _get_nth_weekday_from(-1, MON, date(self._year, OCT, 31))
+        autumn_break_length = {
+            2020: 14,
+            2021: 8,
+        }
         self._add_multiday_holiday(
             autumn_break_start,
-            (date(self._year, NOV, 8 if self._year == 2020 else 1) - autumn_break_start).days + 1
-            if self._year in {2020, 2021}
-            else 5,
+            autumn_break_length.get(self._year, 5),
             # Autumn Break.
             name=tr("jesenske počitnice"),
         )
-
-        # Art. 7(2): Additional school-free days designated by the Minister in the annual
-        # instructions. In 2023, Apr 26 was granted only to Zahodna because Feb 8 (Prešeren's Day)
-        # fell during Zahodna's winter break.
-        school_free_days = {
-            2020: (JAN, 3),
-            2021: (APR, 26),
-            2022: (FEB, 7),
-            2024: (MAY, 3),
-            2025: (JAN, 3),
-            2027: (APR, 26),
-        }
-        if dt := (
-            (APR, 26)
-            if self._year == 2023 and self._normalized_subdiv == "Zahodna"
-            else school_free_days.get(self._year)
-        ):
-            # School-Free Day.
-            self._add_holiday(tr("pouka prost dan"), dt)
 
 
 class SI(Slovenia):
@@ -302,7 +284,34 @@ class SVN(Slovenia):
 
 
 class SloveniaStaticHolidays:
+    """Slovenia special holidays."""
+
+    # School-Free Day.
+    school_free_day = tr("pouka prost dan")
+
     special_public_holidays = {
         # Solidarity Day.
         2023: (AUG, 14, tr("dan solidarnosti")),
+    }
+
+    # Art. 7(2): Additional school-free days designated by the Minister in the annual
+    # instructions. In 2023, Apr 26 was granted only to Zahodna because Feb 8 (Prešeren's Day)
+    # fell during Zahodna's winter break.
+    special_vzhodna_school_holidays = {
+        2020: (JAN, 3, school_free_day),
+        2021: (APR, 26, school_free_day),
+        2022: (FEB, 7, school_free_day),
+        2024: (MAY, 3, school_free_day),
+        2025: (JAN, 3, school_free_day),
+        2027: (APR, 26, school_free_day),
+    }
+
+    special_zahodna_school_holidays = {
+        2020: (JAN, 3, school_free_day),
+        2021: (APR, 26, school_free_day),
+        2022: (FEB, 7, school_free_day),
+        2023: (APR, 26, school_free_day),
+        2024: (MAY, 3, school_free_day),
+        2025: (JAN, 3, school_free_day),
+        2027: (APR, 26, school_free_day),
     }
