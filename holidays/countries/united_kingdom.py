@@ -26,10 +26,10 @@ class UnitedKingdom(ObservedHolidayBase, ChristianHolidays, InternationalHoliday
     """United Kingdom holidays.
 
     References:
-        * <https://en.wikipedia.org/wiki/Public_holidays_in_the_United_Kingdom>
-        * <https://archive.org/details/treatiseonbanki00walk/page/334/mode/2up>
-        * <https://web.archive.org/web/20250426173714/https://www.gov.uk/bank-holidays>
-        * <https://web.archive.org/web/20250423223001/https://www.timeanddate.com/holidays/uk>
+- <https://en.wikipedia.org/wiki/Public_holidays_in_the_United_Kingdom>
+- <https://archive.org/details/treatiseonbanki00walk/page/334/mode/2up>
+- <https://web.archive.org/web/20250426173714/https://www.gov.uk/bank-holidays>
+- <https://web.archive.org/web/20250423223001/https://www.timeanddate.com/holidays/uk>
 
     The Anniversary of the Battle of the Boyne bank holiday is proclaimed annually by the
     Secretary of State for Northern Ireland.
@@ -53,7 +53,7 @@ class UnitedKingdom(ObservedHolidayBase, ChristianHolidays, InternationalHoliday
         "Scotland": "SCT",
         "Wales": "WLS",
     }
-    supported_languages = ("en_GB", "en_US", "hi", "th", "ur_PK")
+    supported_languages = ("en_GB", "en_US", "hi", "te", "th", "ur_PK")
     # Bank Holidays Act 1871.
     start_year = 1872
     _deprecated_subdivisions = ("UK",)
@@ -161,8 +161,8 @@ class UnitedKingdom(ObservedHolidayBase, ChristianHolidays, InternationalHoliday
         )
 
         if self._year >= 1974:
+            # Boxing Day.
             self._add_observed(
-                # Boxing Day.
                 self._add_christmas_day_two(tr("Boxing Day")),
                 rule=SAT_SUN_TO_NEXT_MON_TUE,
             )
