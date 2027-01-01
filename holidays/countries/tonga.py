@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from holidays.calendars.gregorian import SEP, NOV, DEC
+from holidays.calendars.gregorian import MAR, SEP, NOV, DEC
 from holidays.groups import ChristianHolidays, InternationalHolidays, StaticHolidays
 from holidays.helpers import tr
 from holidays.observed_holiday_base import (
@@ -212,6 +212,7 @@ class TongaStaticHolidays:
         * <https://web.archive.org/web/20250414072115/https://www.stuff.co.nz/sport/league/99338959/tonga-government-declares-public-holiday-over-rugby-league-teams-deeds>
         * <https://web.archive.org/web/20250414072128/https://www.rnz.co.nz/international/pacific-news/398653/tonga-declares-public-holiday-for-pm-pohiva-s-state-funeral>
         * <https://web.archive.org/web/20250414072316/https://www.nrl.com/news/2019/11/06/tonga-declare-public-holiday-for-woolfs-winning-warriors/>
+        * <https://pmo.gov.to/special-public-holiday-to-commemorate-the-100th-centennial-anniversary-of-queen-salote-college/>
     """
 
     # Special Cases.
@@ -226,6 +227,8 @@ class TongaStaticHolidays:
             (SEP, 19, tr("Meʻafakaʻeiki ʻo e Siteiti ʻAkilisi Pōhiva")),
             (NOV, 15, rugby_special_holidays),
         ),
+        # Queen Salote College Centennial.
+        2026: (MAR, 12, tr("ʻAho malolo fakamanatu ʻo e taʻu 100 ʻo e Kolisi Kuini Salote")),
     }
     # Special Case for 2021
     special_public_holidays_observed = {
