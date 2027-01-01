@@ -79,6 +79,9 @@ class Argentina(
         * Chubut:
             * [Law I-85](https://web.archive.org/web/20240926052315/https://digesto.legislaturadelchubut.gob.ar/public/rama/1/ley/85)
             * [Law I-547](https://web.archive.org/web/20250422154722/https://www.argentina.gob.ar/normativa/provincial/ley-547-123456789-0abc-defg-745-0001uvorpyel/actualizacion)
+            * [Law I-857](https://boletin.chubut.gov.ar/archivos/boletines/Octubre%2022,%202026.pdf)
+            * [Decree 1620/2026](https://boletin.chubut.gov.ar/archivos/boletines/Octubre%2023,%202026.pdf)
+            * [Decree 1814/2026](https://boletin.chubut.gov.ar/archivos/boletines/Noviembre%2024,%202026.pdf)
         * Corrientes:
             * [Law 5874](https://web.archive.org/web/20250415160018/https://www.argentina.gob.ar/normativa/provincial/ley-5874-123456789-0abc-defg-478-5000wvorpyel/actualizacion)
             * [Law 5884](https://web.archive.org/web/20250415204439/https://www.argentina.gob.ar/normativa/provincial/ley-5884-123456789-0abc-defg-488-5000wvorpyel/actualizacion)
@@ -598,24 +601,49 @@ class Argentina(
     def _populate_subdiv_u_public_holidays(self):
         """Chubut holidays."""
 
+        def add_movable_holiday(dt, name, since, rule=None):
+            if self._year >= since:
+                is_observed, _ = self._add_observed(dt, name, rule=rule, show_observed_label=False)
+                if is_observed:
+                    return
+            self._add_holiday(name, dt)
+
         # Law I-85.
         if self._year >= 1984:
-            # Plebiscite 1902 Trevelin.
-            self._add_holiday_apr_30(tr("Plebiscito 1902 Trevelin"))
+            # Under Law I-857 (Arts. 3-5), April 30 transfers only from Tue/Wed to the
+            # previous Monday; Thu/Fri stay because May 1 (Labor Day) creates a continuous
+            # rest period with the weekend. Use _add_observed to avoid shifting other
+            # category holidays (e.g., Pesach on April 30, 2081) sharing the same date.
+            add_movable_holiday(
+                (APR, 30),
+                # Plebiscite 1902 Trevelin.
+                tr("Plebiscito 1902 Trevelin"),
+                2027,
+                rule=TUE_WED_TO_PREV_MON,
+            )
 
+            # Immovable under Law I-857 (Art. 2).
             self._add_holiday_jul_28(
                 # Anniversary of the arrival of the first Welsh settlers.
                 tr("Aniversario del arribo de los primeros colonizadores galeses")
             )
 
-            # National Petroleum Day.
-            self._add_holiday_dec_13(tr("Día del Petróleo Nacional"))
+            # Law I-857 (Arts. 3-4), Decree 1620/2026.
+            add_movable_holiday(
+                (DEC, 13),
+                # National Petroleum Day.
+                tr("Día del Petróleo Nacional"),
+                2026,
+            )
 
         # Law I-547.
         if self._year >= 2015:
-            self._add_holiday_nov_3(
+            # Law I-857 (Arts. 3-4, 8), Decree 1620/2026, Decree 1814/2026.
+            add_movable_holiday(
+                (NOV, 3),
                 # Tehuelches and Mapuches declare loyalty to the Argentine flag.
-                tr("Tehuelches y Mapuches declaran lealtad a la bandera Argentina")
+                tr("Tehuelches y Mapuches declaran lealtad a la bandera Argentina"),
+                2026,
             )
 
     def _populate_subdiv_v_public_holidays(self):
