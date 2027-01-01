@@ -1449,7 +1449,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>RO</td>
 <td></td>
 <td>en_US, <strong>ro</strong>, uk</td>
-<td></td>
+<td>GOVERNMENT</td>
 </tr>
 <tr>
 <td>Russia</td>
@@ -2260,6 +2260,13 @@ code when available. The following financial markets are available:
 <td>XSAU</td>
 <td>Saudi Exchange (Tadawul) market holidays</td>
 <td><strong>ar</strong>, bn, en_US, hi, ml, mr, ur_PK</td>
+<td></td>
+</tr>
+<tr>
+<td>Shanghai Futures Exchange</td>
+<td>XSGE</td>
+<td>Shanghai Futures Exchange (SHFE) market holidays</td>
+<td>en_US, ko, th, <strong>zh_CN</strong>, zh_TW</td>
 <td></td>
 </tr>
 <tr>
