@@ -1,0 +1,161 @@
+#  holidays
+#  --------
+#  A fast, efficient Python library for generating country, province and state
+#  specific sets of holidays on the fly. It aims to make determining whether a
+#  specific date is a holiday as fast and flexible as possible.
+#
+#  Authors: Vacanza Team and individual contributors (see CONTRIBUTORS file)
+#           dr-prodigy <dr.prodigy.github@gmail.com> (c) 2017-2023
+#           ryanss <ryanssdev@icloud.com> (c) 2014-2017
+#  Website: https://github.com/vacanza/holidays
+#  License: MIT (see LICENSE file)
+#
+# Reserve Bank of India (RBI) holidays en_US localization.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Holidays 0.112\n"
+"Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
+"POT-Creation-Date: 2026-12-25 01:08+0000\n"
+"PO-Revision-Date: 2026-12-25 01:08+0000\n"
+"Last-Translator: Jitesh Gulati <jiteshgulati805@gmail.com>\n"
+"Language-Team: Holidays Localization Team\n"
+"Language: en_US\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Lingva 5.0.7\n"
+"X-Source-Language: en_IN\n"
+
+#. %s (estimated).
+#, c-format
+msgid "%s (estimated)"
+msgstr "%s (estimated)"
+
+#. Republic Day.
+msgid "Republic Day"
+msgstr "Republic Day"
+
+#. Chhatrapati Shivaji Maharaj Jayanti.
+msgid "Chhatrapati Shivaji Maharaj Jayanti"
+msgstr "Chhatrapati Shivaji Maharaj's Birthday"
+
+#. Annual Closing of Bank Accounts.
+msgid "Annual Closing of Bank Accounts"
+msgstr "Annual Closing of Bank Accounts"
+
+#. Good Friday.
+msgid "Good Friday"
+msgstr "Good Friday"
+
+#. Dr. B. R. Ambedkar Jayanti.
+msgid "Dr. Baba Saheb Ambedkar Jayanti"
+msgstr "Dr. B. R. Ambedkar Jayanti"
+
+#. Maharashtra Day.
+msgid "Maharashtra Day"
+msgstr "Maharashtra Day"
+
+#. Annual Closing of RBI.
+msgid "Annual Closing of RBI"
+msgstr "Annual Closing of RBI"
+
+#. Independence Day.
+msgid "Independence Day"
+msgstr "Independence Day"
+
+#. Mahatma Gandhi Jayanti.
+msgid "Mahatma Gandhi Jayanti"
+msgstr "Mahatma Gandhi Jayanti"
+
+#. Christmas.
+msgid "Christmas"
+msgstr "Christmas Day"
+
+#. Maha Shivaratri.
+msgid "Maha Shivaratri"
+msgstr "Maha Shivaratri"
+
+#. Holi.
+msgid "Holi"
+msgstr "Holi"
+
+#. Gudi Padwa.
+msgid "Gudi Padwa"
+msgstr "Gudi Padwa"
+
+#. Ram Navami.
+msgid "Ram Navami"
+msgstr "Ram Navami"
+
+#. Mahavir Jayanti.
+msgid "Mahavir Jayanti"
+msgstr "Mahavir Jayanti"
+
+#. Buddha Purnima.
+msgid "Buddha Purnima"
+msgstr "Buddha Purnima"
+
+#. Parsi New Year (Shahenshahi).
+msgid "Parsi New Year (Shahenshahi)"
+msgstr "Parsi New Year (Shahenshahi)"
+
+#. Ganesh Chaturthi.
+msgid "Ganesh Chaturthi"
+msgstr "Ganesh Chaturthi"
+
+#. Dussehra.
+msgid "Dussehra"
+msgstr "Dussehra"
+
+#. Diwali Laxmi Pujan.
+msgid "Diwali Laxmi Pujan"
+msgstr "Diwali Laxmi Pujan"
+
+#. Diwali Balipratipada.
+msgid "Diwali Balipratipada"
+msgstr "Diwali Balipratipada"
+
+#. Guru Nanak Jayanti.
+msgid "Guru Nanak Jayanti"
+msgstr "Guru Nanak Jayanti"
+
+#. Ashura.
+msgid "Muharram"
+msgstr "Muharram"
+
+#. Prophet's Birthday.
+msgid "Id-E-Milad"
+msgstr "Prophet's Birthday"
+
+#. Eid al-Fitr.
+msgid "Id-Ul-Fitr (Ramadan Eid)"
+msgstr "Eid al-Fitr"
+
+#. Eid al-Adha.
+msgid "Bakri Id"
+msgstr "Eid al-Adha"
+
+#. Half-Yearly Closing of Bank Accounts.
+msgid "Half-Yearly Closing of Bank Accounts"
+msgstr "Half-Yearly Closing of Bank Accounts"
+
+#. Parliamentary General Election.
+msgid "Parliamentary General Election"
+msgstr "Parliamentary General Election"
+
+#. Maharashtra Assembly Election.
+msgid "Maharashtra Assembly Election"
+msgstr "Maharashtra Assembly Election"
+
+#. Maharashtra Municipal Corporation Election.
+msgid "Maharashtra Municipal Corporation Election"
+msgstr "Maharashtra Municipal Corporation Election"
+
+#. Day of Mourning for Lata Mangeshkar.
+msgid "Day of Mourning for Lata Mangeshkar"
+msgstr "Day of Mourning for Lata Mangeshkar"
+
+#. Ram Mandir Pran Pratishtha.
+msgid "Ram Mandir Pran Pratishtha"
+msgstr "Ram Mandir Pran Pratishtha"
