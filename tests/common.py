@@ -636,7 +636,7 @@ class TestCase:
 
         if language:
             self.set_language(language)
-        for language in (language, "invalid", ""):
+        for language in (language, None) if language else (None, "invalid", ""):
             self._assertLocalizedHolidays(
                 localized_holidays, categories=categories, language=language
             )
