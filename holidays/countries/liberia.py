@@ -28,7 +28,7 @@ class Liberia(HolidayBase, ChristianHolidays, InternationalHolidays):
     country = "LR"
     default_language = "en_LR"
     start_year = 1957
-    supported_languages = ("en_LR", "en_US", "ur_PK")
+    supported_languages = ("en_LR", "en_US", "hi", "ur_PK")
 
     def __init__(self, *args, **kwargs):
         ChristianHolidays.__init__(self)
