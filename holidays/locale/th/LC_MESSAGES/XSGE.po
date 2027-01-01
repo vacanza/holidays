@@ -31,7 +31,7 @@ msgstr ""
 msgid "农历除夕"
 msgstr "วันก่อนวันตรุษจีน"
 
-#. Chinese New Year Extended Holiday.
+#. Chinese New Year (Spring Festival) Extended Holiday.
 msgid "春节延长假期"
 msgstr "หยุดพิเศษวันตรุษจีน"
 

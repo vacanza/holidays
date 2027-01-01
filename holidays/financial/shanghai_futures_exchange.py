@@ -66,7 +66,7 @@ class ShanghaiFuturesExchange(ShanghaiStockExchange):
     # Chinese New Year's Eve.
     chinese_new_years_eve = tr("农历除夕")
 
-    # Chinese New Year Extended Holiday.
+    # Chinese New Year (Spring Festival) Extended Holiday.
     chinese_new_year_extended = tr("春节延长假期")
 
     # Labor Day.
