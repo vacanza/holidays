@@ -1434,7 +1434,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Qatar</td>
 <td>QA</td>
 <td></td>
-<td><strong>ar_QA</strong>, en_US, hi, kn, ml, ur_PK</td>
+<td><strong>ar_QA</strong>, bn, en_US, hi, kn, ml, ur_PK</td>
 <td>BANK</td>
 </tr>
 <tr>
