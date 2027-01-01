@@ -63,7 +63,7 @@ class BurkinaFaso(ObservedHolidayBase, ChristianHolidays, InternationalHolidays,
 
     def _is_observed(self, dt: date) -> bool:
         # Law 001-2026/ALT removed the day off after a holiday that falls on Sunday.
-        return dt < date(2026, JAN, 9)
+        return dt.year <= 2025
 
     def _populate_public_holidays(self):
         # New Year's Day.

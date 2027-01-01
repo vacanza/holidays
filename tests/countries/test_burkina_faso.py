@@ -37,8 +37,7 @@ class TestBurkinaFaso(CommonCountryTests, TestCase):
     def test_revolution_day(self):
         name = "Revolution Day"
         self.assertHolidayName(name, (f"{year}-01-03" for year in range(1967, 2027)))
-        self.assertNoHolidayName(name, range(self.start_year, 1967))
-        self.assertNoHolidayName(name, range(2027, self.end_year))
+        self.assertNoHolidayName(name, range(self.start_year, 1967), range(2027, self.end_year))
         obs_dts = (
             "2010-01-04",
             "2016-01-04",
@@ -117,8 +116,7 @@ class TestBurkinaFaso(CommonCountryTests, TestCase):
         name = "Martyrs' Day"
         name_observed = f"{name} (observed)"
         self.assertHolidayName(name, (f"{year}-10-31" for year in range(2016, 2026)))
-        self.assertNoHolidayName(name, range(self.start_year, 2016))
-        self.assertNoHolidayName(name, range(2026, self.end_year))
+        self.assertNoHolidayName(name, range(self.start_year, 2016), range(2026, self.end_year))
         obs_dts = ("2021-11-01",)
         self.assertHolidayName(name_observed, obs_dts)
         self.assertNoNonObservedHolidayName(name_observed, obs_dts)
