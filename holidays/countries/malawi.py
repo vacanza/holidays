@@ -33,7 +33,7 @@ class Malawi(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, Stat
     # %s (observed).
     observed_label = tr("%s (observed)")
     start_year = 2000
-    supported_languages = ("en_MW", "en_US", "ur_PK")
+    supported_languages = ("en_MW", "en_US", "hi", "ur_PK")
 
     def __init__(self, *args, **kwargs):
         ChristianHolidays.__init__(self)
