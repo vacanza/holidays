@@ -272,7 +272,7 @@ class _HinduLunisolar:
     # https://web.archive.org/web/20240804044401/https://www.timeanddate.com/holidays/india/buddha-purnima
     BUDDHA_PURNIMA_DATES = {
         2001: (APR, 30),
-        2002: (MAY, 19),
+        2002: (MAY, 26),
         2003: (MAY, 8),
         2004: (MAY, 26),
         2005: (MAY, 23),

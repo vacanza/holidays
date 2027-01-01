@@ -253,6 +253,7 @@ class TestIndia(CommonCountryTests, TestCase):
             "2025-05-12",
         )
         self._assertHinduHolidayHelper(name, dts)
+        self.assertHolidayName(name, "2002-05-26")
 
     def test_janmashtami(self):
         name_vaishnava = "Janmashtami (Vaishnava)"
