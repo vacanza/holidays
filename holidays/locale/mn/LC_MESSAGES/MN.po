@@ -14,11 +14,11 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.96\n"
+"Project-Id-Version: Holidays 0.112\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2025-06-04 01:56+0530\n"
-"PO-Revision-Date: 2026-04-12 19:22+0300\n"
-"Last-Translator: ~Jhellico <jhellico@gmail.com>\n"
+"PO-Revision-Date: 2027-01-02 00:45+0800\n"
+"Last-Translator: ~Lhamsuren <50574735+Lhamsuren@users.noreply.github.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: mn\n"
 "MIME-Version: 1.0\n"
@@ -143,4 +143,17 @@ msgstr ""
 
 #. National Freedom Day.
 msgid "Үндэсний эрх чөлөөний өдөр"
+msgstr ""
+
+#. Substituted date format.
+msgid "%Y.%m.%d"
+msgstr ""
+
+#. Day off (substituted from %s).
+#, c-format
+msgid "Шилжүүлсэн амралтын өдөр (нөхөж ажиллах өдөр: %s)"
+msgstr ""
+
+#. Additional day off by Government decision.
+msgid "Засгийн газрын шийдвэрээр нэмэлт амралтын өдөр"
 msgstr ""
