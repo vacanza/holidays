@@ -499,68 +499,6 @@ class TestAustria(CommonCountryTests, TestCase):
     def test_school_holidays_require_subdivision(self):
         self.assertNoSchoolHolidays(self.test_class(categories=SCHOOL, years=2026))
 
-    def test_l10n_school(self):
-        # Wien: the 1st February week and the earlier Hauptferien.
-        dts = (
-            "2026-02-02",
-            "2026-03-28",
-            "2026-05-23",
-            "2026-07-04",
-            "2026-10-27",
-            "2026-12-24",
-        )
-        for language, names in (
-            (
-                "de",
-                (
-                    "Semesterferien",
-                    "Osterferien",
-                    "Pfingstferien",
-                    "Hauptferien",
-                    "Herbstferien",
-                    "Weihnachtsferien",
-                ),
-            ),
-            (
-                "en_US",
-                (
-                    "Semester Break",
-                    "Easter Break",
-                    "Whit Break",
-                    "Summer Break",
-                    "Autumn Break",
-                    "Christmas Break",
-                ),
-            ),
-            (
-                "th",
-                (
-                    "ปิดเทอมภาคเรียน",
-                    "ปิดเทอมอีสเตอร์",
-                    "ปิดเทอมเพ็นเทคอสต์",
-                    "ปิดเทอมฤดูร้อน",
-                    "ปิดเทอมฤดูใบไม้ร่วง",
-                    "ปิดเทอมคริสต์มาส",
-                ),
-            ),
-            (
-                "uk",
-                (
-                    "Семестрові канікули",
-                    "Великодні канікули",
-                    "Канікули на Трійцю",
-                    "Літні канікули",
-                    "Осінні канікули",
-                    "Різдвяні канікули",
-                ),
-            ),
-        ):
-            holidays = self.test_class(
-                subdiv="9", categories=SCHOOL, years=2026, language=language
-            )
-            for dt, name in zip(dts, names):
-                self.assertEqual(name, holidays[dt], (language, dt))
-
     def test_l10n_default(self):
         self.assertLocalizedHolidays(
             ("2022-01-01", "Neujahr"),
@@ -670,4 +608,54 @@ class TestAustria(CommonCountryTests, TestCase):
             ("2022-12-26", "День Святого Стефана"),
             ("2022-12-31", "Переддень Нового року"),
             categories=(BANK, PROTESTANT, PUBLIC),
+        )
+
+    def _assert_school_l10n(self, language, *expected):
+        # Wien: the 1st February week and the earlier Hauptferien.
+        holidays = Austria(subdiv="9", years=2026, language=language, categories=SCHOOL)
+        for dt, name in expected:
+            self.assertHolidayName(name, holidays, dt)
+
+    def test_l10n_default_school(self):
+        self._assert_school_l10n(
+            None,
+            ("2026-02-02", "Semesterferien"),
+            ("2026-03-28", "Osterferien"),
+            ("2026-05-23", "Pfingstferien"),
+            ("2026-07-04", "Hauptferien"),
+            ("2026-10-27", "Herbstferien"),
+            ("2026-12-24", "Weihnachtsferien"),
+        )
+
+    def test_l10n_en_us_school(self):
+        self._assert_school_l10n(
+            "en_US",
+            ("2026-02-02", "Semester Break"),
+            ("2026-03-28", "Easter Break"),
+            ("2026-05-23", "Whit Break"),
+            ("2026-07-04", "Summer Break"),
+            ("2026-10-27", "Autumn Break"),
+            ("2026-12-24", "Christmas Break"),
+        )
+
+    def test_l10n_th_school(self):
+        self._assert_school_l10n(
+            "th",
+            ("2026-02-02", "ปิดเทอมภาคเรียน"),
+            ("2026-03-28", "ปิดเทอมอีสเตอร์"),
+            ("2026-05-23", "ปิดเทอมเพ็นเทคอสต์"),
+            ("2026-07-04", "ปิดเทอมฤดูร้อน"),
+            ("2026-10-27", "ปิดเทอมฤดูใบไม้ร่วง"),
+            ("2026-12-24", "ปิดเทอมคริสต์มาส"),
+        )
+
+    def test_l10n_uk_school(self):
+        self._assert_school_l10n(
+            "uk",
+            ("2026-02-02", "Семестрові канікули"),
+            ("2026-03-28", "Великодні канікули"),
+            ("2026-05-23", "Канікули на Трійцю"),
+            ("2026-07-04", "Літні канікули"),
+            ("2026-10-27", "Осінні канікули"),
+            ("2026-12-24", "Різдвяні канікули"),
         )
