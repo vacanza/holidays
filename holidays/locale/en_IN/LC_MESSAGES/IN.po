@@ -14,11 +14,11 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.110\n"
+"Project-Id-Version: Holidays 0.112\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2025-02-28 02:31+0530\n"
-"PO-Revision-Date: 2026-11-26 16:23+0000\n"
-"Last-Translator: Shikha Bhadoria <shikhabhadoria9@gmail.com>\n"
+"PO-Revision-Date: 2027-01-01 16:36+0000\n"
+"Last-Translator: Jay Soni <jaysoni9549@gmail.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: en_IN\n"
 "MIME-Version: 1.0\n"
@@ -110,6 +110,7 @@ msgid "Id-ul-Zuha (Bakrid)"
 msgstr ""
 
 #. New Year's Day.
+#. New Year's Day / Gaan-Ngai.
 msgid "New Year's Day"
 msgstr ""
 
@@ -749,32 +750,72 @@ msgstr ""
 msgid "U Kiang Nongbah's Death Anniversary"
 msgstr ""
 
-#. Maharaja Gambhir Singh's Death Anniversary.
-msgid "Maharaja Gambhir Singh's Death Anniversary"
+#. Gaan-Ngai.
+msgid "Gaan-Ngai"
 msgstr ""
 
 #. Lui Ngai Ni.
 msgid "Lui Ngai Ni"
 msgstr ""
 
-#. Khongjom Day.
-msgid "Khongjom Day"
+#. Kang (Rathajatra).
+msgid "Kang (Rathajatra)"
 msgstr ""
 
 #. Patriot's Day.
 msgid "Patriot's Day"
 msgstr ""
 
+#. Yaosang 2nd Day.
+msgid "Yaosang 2nd Day"
+msgstr ""
+
+#. Yearly Closing of Banks Account.
+msgid "Yearly Closing of Banks Account"
+msgstr ""
+
+#. Sajibu Nongmapanba (Cheiraoba).
+msgid "Sajibu Nongmapanba (Cheiraoba)"
+msgstr ""
+
+#. Cheiraoba.
+msgid "Cheiraoba"
+msgstr ""
+
+#. Imoinu.
+msgid "Imoinu"
+msgstr ""
+
+#. Durga Ashtami.
+msgid "Durga Ashtami"
+msgstr ""
+
+#. Ningol Chakkouba.
+msgid "Ningol Chakkouba"
+msgstr ""
+
+#. Maharaja Gambhir Singh's Death Anniversary.
+msgid "Maharaja Gambhir Singh's Death Anniversary"
+msgstr ""
+
+#. Khongjom Day.
+msgid "Khongjom Day"
+msgstr ""
+
 #. Nupi-Lal.
 msgid "Nupi-Lal"
 msgstr ""
 
-#. Gaan-Ngai.
-msgid "Gaan-Ngai"
-msgstr ""
-
 #. Mera Chaoren Houba.
 msgid "Mera Chaoren Houba"
+msgstr ""
+
+#. Jananeta Irawat Birth Day.
+msgid "Jananeta Irawat Birth Day"
+msgstr ""
+
+#. Mera Houchongba.
+msgid "Mera Houchongba"
 msgstr ""
 
 #. Players' Day.

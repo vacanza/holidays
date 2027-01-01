@@ -14,11 +14,11 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.110\n"
+"Project-Id-Version: Holidays 0.112\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2025-02-28 01:24+0530\n"
-"PO-Revision-Date: 2026-11-26 16:23+0000\n"
-"Last-Translator: Shikha Bhadoria <shikhabhadoria9@gmail.com>\n"
+"PO-Revision-Date: 2027-01-01 16:36+0000\n"
+"Last-Translator: Jay Soni <jaysoni9549@gmail.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: gu\n"
 "MIME-Version: 1.0\n"
@@ -110,6 +110,7 @@ msgid "Id-ul-Zuha (Bakrid)"
 msgstr "ઈદ-ઉલ-ઝુહા (બકરી ઈદ)"
 
 #. New Year's Day.
+#. New Year's Day / Gaan-Ngai.
 msgid "New Year's Day"
 msgstr "નવા વર્ષનો દિવસ"
 
@@ -749,33 +750,73 @@ msgstr "ક્રિસમસ પર્વ"
 msgid "U Kiang Nongbah's Death Anniversary"
 msgstr "યુ કિયાંગ નૉંગબાહની પુણ્યતિથિ"
 
-#. Maharaja Gambhir Singh's Death Anniversary.
-msgid "Maharaja Gambhir Singh's Death Anniversary"
-msgstr "મહારાજા ગંભીર સિંહની પુણ્યતિથિ"
+#. Gaan-Ngai.
+msgid "Gaan-Ngai"
+msgstr "ગાન-ન્ગાઈ"
 
 #. Lui Ngai Ni.
 msgid "Lui Ngai Ni"
 msgstr "લુઈ નગાઈ ની"
 
-#. Khongjom Day.
-msgid "Khongjom Day"
-msgstr "ખોંગજોમ દિવસ"
+#. Kang (Rathajatra).
+msgid "Kang (Rathajatra)"
+msgstr "કાંગ (રથયાત્રા)"
 
 #. Patriot's Day.
 msgid "Patriot's Day"
 msgstr "દેશભક્ત દિવસ"
 
+#. Yaosang 2nd Day.
+msgid "Yaosang 2nd Day"
+msgstr "યાઓસાંગનો બીજો દિવસ"
+
+#. Yearly Closing of Banks Account.
+msgid "Yearly Closing of Banks Account"
+msgstr "બેંકના ખાતાઓનું વાર્ષિક સમાપન"
+
+#. Sajibu Nongmapanba (Cheiraoba).
+msgid "Sajibu Nongmapanba (Cheiraoba)"
+msgstr "સજીબુ નોંગમાપાનબા (ચેઇરાઓબા)"
+
+#. Cheiraoba.
+msgid "Cheiraoba"
+msgstr "ચેઇરાઓબા"
+
+#. Imoinu.
+msgid "Imoinu"
+msgstr "ઇમોઇનુ"
+
+#. Durga Ashtami.
+msgid "Durga Ashtami"
+msgstr "દુર્ગા અષ્ટમી"
+
+#. Ningol Chakkouba.
+msgid "Ningol Chakkouba"
+msgstr "નિંગોલ ચક્કૌબા"
+
+#. Maharaja Gambhir Singh's Death Anniversary.
+msgid "Maharaja Gambhir Singh's Death Anniversary"
+msgstr "મહારાજા ગંભીર સિંહની પુણ્યતિથિ"
+
+#. Khongjom Day.
+msgid "Khongjom Day"
+msgstr "ખોંગજોમ દિવસ"
+
 #. Nupi-Lal.
 msgid "Nupi-Lal"
 msgstr "નુપી-લાલ"
 
-#. Gaan-Ngai.
-msgid "Gaan-Ngai"
-msgstr "ગાન-ન્ગાઈ"
-
 #. Mera Chaoren Houba.
 msgid "Mera Chaoren Houba"
 msgstr "મેરા ચાઓરેન હૌબા"
+
+#. Jananeta Irawat Birth Day.
+msgid "Jananeta Irawat Birth Day"
+msgstr "જનનેતા ઇરાવતની જન્મજયંતિ"
+
+#. Mera Houchongba.
+msgid "Mera Houchongba"
+msgstr "મેરા હોઉચોંગબા"
 
 #. Players' Day.
 msgid "Players' Day"

@@ -387,7 +387,11 @@ class India(
             self._add_dussehra(tr("Dussehra"))
 
         # Diwali.
-        self._add_diwali_india(tr("Diwali (Deepavali)"))
+        name = tr("Diwali (Deepavali)")
+        if self._normalized_subdiv == "MN" and self._year == 2026:
+            self._add_holiday(name, (NOV, 9))
+        else:
+            self._add_diwali_india(name)
 
         # Guru Nanak's Birthday.
         self._add_guru_nanak_jayanti(tr("Guru Nanak's Jayanti"))
@@ -1452,10 +1456,92 @@ class India(
 
     # Manipur.
     def _populate_subdiv_mn_public_holidays(self):
-        pass
+        self._populate_subdiv_mn_general_public_holidays()
+
+        if self._year in (2026, 2027):
+            # New Year's Day / Gaan-Ngai.
+            self._add_new_years_day(tr("New Year's Day"))
+            name = tr("Gaan-Ngai")
+            dates = {
+                2026: (JAN, 1),
+                2027: (JAN, 20),
+            }
+            self._add_holiday(name, dates[self._year])
+
+            # Lui Ngai Ni.
+            self._add_holiday_feb_15(tr("Lui Ngai Ni"))
+
+            # May Day.
+            self._add_labor_day(tr("May Day"))
+
+            # Kang (Rathajatra).
+            self._add_rath_yatra(tr("Kang (Rathajatra)"))
+
+            # Patriot's Day.
+            self._add_holiday_aug_13(tr("Patriot's Day"))
+
+            # Kut.
+            self._add_holiday_nov_1(tr("Kut"))
+
+            # Yaosang 2nd Day.
+            name = tr("Yaosang 2nd Day")
+            dates = {
+                2026: (MAR, 4),
+                2027: (MAR, 23),
+            }
+            self._add_holiday(name, dates[self._year])
+
+            # Yearly Closing of Banks Account.
+            self._add_holiday_apr_1(tr("Yearly Closing of Banks Account"))
+
+    def _populate_subdiv_mn_general_public_holidays(self):
+        # Sajibu Nongmapanba (Cheiraoba).
+        name = tr("Sajibu Nongmapanba (Cheiraoba)")
+        dates = {
+            2026: (MAR, 19),
+            2027: (APR, 7),
+        }
+        if dt := dates.get(self._year):
+            self._add_holiday(name, dt)
+
+        # Cheiraoba.
+        name = tr("Cheiraoba")
+        dates = {
+            2026: (APR, 14),
+            2027: (APR, 14),
+        }
+        if dt := dates.get(self._year):
+            self._add_holiday(name, dt)
+
+        # Imoinu.
+        name = tr("Imoinu")
+        dates = {
+            2027: (JAN, 19),
+        }
+        if dt := dates.get(self._year):
+            self._add_holiday(name, dt)
+
+        # Durga Ashtami.
+        name = tr("Durga Ashtami")
+        dates = {
+            2026: (OCT, 19),
+            2027: (OCT, 8),
+        }
+        if dt := dates.get(self._year):
+            self._add_holiday(name, dt)
+
+        # Ningol Chakkouba.
+        name = tr("Ningol Chakkouba")
+        dates = {
+            2026: (NOV, 11),
+            2027: (OCT, 31),
+        }
+        if dt := dates.get(self._year):
+            self._add_holiday(name, dt)
 
     def _populate_subdiv_mn_government_holidays(self):
         self._populate_public_holidays()
+        self._populate_subdiv_mn_general_public_holidays()
 
         # New Year's Day.
         self._add_new_years_day(tr("New Year's Day"))
@@ -1482,6 +1568,18 @@ class India(
         # Nupi-Lal.
         self._add_holiday_dec_12(tr("Nupi-Lal"))
 
+        if self._year in (2026, 2027):
+            # Yaosang 2nd Day.
+            name = tr("Yaosang 2nd Day")
+            dates = {
+                2026: (MAR, 4),
+                2027: (MAR, 23),
+            }
+            self._add_holiday(name, dates[self._year])
+
+            # Yearly Closing of Banks Account.
+            self._add_holiday_apr_1(tr("Yearly Closing of Banks Account"))
+
         # Hindu Holidays.
 
         # Gaan-Ngai.
@@ -1490,11 +1588,40 @@ class India(
         # Holika Dahan.
         self._add_holika_dahan(tr("Holika Dahan"))
 
-        # Rath Yatra.
-        self._add_rath_yatra(tr("Rath Yatra"))
+        # Kang (Rathajatra).
+        name = tr("Kang (Rathajatra)" if self._year in (2026, 2027) else "Rath Yatra")
+        self._add_rath_yatra(name)
 
         # Mera Chaoren Houba.
-        self._add_sharad_navratri(tr("Mera Chaoren Houba"))
+        name = tr("Mera Chaoren Houba")
+        dates = {
+            2026: (OCT, 11),
+            2027: (OCT, 1),
+        }
+        if dt := dates.get(self._year):
+            self._add_holiday(name, dt)
+        else:
+            self._add_sharad_navratri(name)
+
+        # General holidays.
+
+        # Jananeta Irawat Birth Day.
+        name = tr("Jananeta Irawat Birth Day")
+        dates = {
+            2026: (SEP, 30),
+            2027: (SEP, 30),
+        }
+        if dt := dates.get(self._year):
+            self._add_holiday(name, dt)
+
+        # Mera Houchongba.
+        name = tr("Mera Houchongba")
+        dates = {
+            2026: (OCT, 26),
+            2027: (OCT, 15),
+        }
+        if dt := dates.get(self._year):
+            self._add_holiday(name, dt)
 
     def _populate_subdiv_mn_optional_holidays(self):
         # Players' Day.
