@@ -35,7 +35,7 @@ class Gambia(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, Isla
     # %s (observed, estimated).
     observed_estimated_label = tr("%s (observed, estimated)")
     start_year = 1966
-    supported_languages = ("en_GM", "en_US")
+    supported_languages = ("en_GM", "en_US", "hi")
 
     def __init__(self, *args, islamic_show_estimated: bool = True, **kwargs):
         """
