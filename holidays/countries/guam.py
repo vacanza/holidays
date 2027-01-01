@@ -24,6 +24,7 @@ class Guam(ChildEntity, UnitedStates):
 
     country = "GU"
     parent_entity = UnitedStates
+    supported_languages = ("en_US", "th")
     # Became a U.S. Territory on April 11th, 1899.
     start_year = 1900
     supported_categories = (PUBLIC, UNOFFICIAL)

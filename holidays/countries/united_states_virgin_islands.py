@@ -24,6 +24,7 @@ class UnitedStatesVirginIslands(ChildEntity, UnitedStates):
 
     country = "VI"
     parent_entity = UnitedStates
+    supported_languages = ("en_US", "th")
     # Became a U.S. Territory since March 31st, 1917.
     start_year = 1918
     supported_categories = (PUBLIC, UNOFFICIAL)

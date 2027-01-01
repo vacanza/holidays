@@ -24,6 +24,7 @@ class UnitedStatesMinorOutlyingIslands(ChildEntity, UnitedStates):
 
     country = "UM"
     parent_entity = UnitedStates
+    supported_languages = ("en_US", "th")
     # The first islands were claimed via Guano Islands Act on August 18th, 1856.
     start_year = 1857
     supported_categories = (PUBLIC, UNOFFICIAL)

@@ -23,6 +23,7 @@ class PuertoRico(ChildEntity, UnitedStates):
 
     country = "PR"
     parent_entity = UnitedStates
+    supported_languages = ("en_US", "th")
     # Art. 387 of the 1902 Political Code of Puerto Rico.
     start_year = 1903
 
