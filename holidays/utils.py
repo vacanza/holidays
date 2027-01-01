@@ -282,7 +282,6 @@ def _list_localized_entities(entity_codes: Iterable[str]) -> dict[str, list[str]
     return localized_countries
 
 
-@cache
 def list_localized_countries(include_aliases: bool = True) -> dict[str, list[str]]:
     """Get all localized countries and languages they support.
 
@@ -295,10 +294,14 @@ def list_localized_countries(include_aliases: bool = True) -> dict[str, list[str
         list of supported languages (either ISO 639-1 or a combination of ISO 639-1
         and ISO 3166-1 codes joined with "_").
     """
-    return _list_localized_entities(EntityLoader.get_country_codes(include_aliases))
+    return deepcopy(_cached_list_localized_countries(include_aliases))
 
 
 @cache
+def _cached_list_localized_countries(include_aliases: bool) -> dict[str, list[str]]:
+    return _list_localized_entities(EntityLoader.get_country_codes(include_aliases))
+
+
 def list_localized_financial(include_aliases: bool = True) -> dict[str, list[str]]:
     """Get all localized financial markets and languages they support.
 
@@ -310,6 +313,11 @@ def list_localized_financial(include_aliases: bool = True) -> dict[str, list[str
         A dictionary where key is a market code and value is a list of supported
         subdivision codes.
     """
+    return deepcopy(_cached_list_localized_financial(include_aliases))
+
+
+@cache
+def _cached_list_localized_financial(include_aliases: bool) -> dict[str, list[str]]:
     return _list_localized_entities(EntityLoader.get_financial_codes(include_aliases))
 
 
@@ -332,7 +340,6 @@ def _list_supported_entities(entity_codes: Iterable[str]) -> dict[str, list[str]
     }
 
 
-@cache
 def list_supported_countries(include_aliases: bool = True) -> dict[str, list[str]]:
     """Get all supported countries and their subdivisions.
 
@@ -344,10 +351,14 @@ def list_supported_countries(include_aliases: bool = True) -> dict[str, list[str
         A dictionary where key is an ISO 3166-1 alpha-2 country code and value
         is a list of supported subdivision codes.
     """
-    return _list_supported_entities(EntityLoader.get_country_codes(include_aliases))
+    return deepcopy(_cached_list_supported_countries(include_aliases))
 
 
 @cache
+def _cached_list_supported_countries(include_aliases: bool) -> dict[str, list[str]]:
+    return _list_supported_entities(EntityLoader.get_country_codes(include_aliases))
+
+
 def list_supported_financial(include_aliases: bool = True) -> dict[str, list[str]]:
     """Get all supported financial markets and their subdivisions.
 
@@ -359,6 +370,11 @@ def list_supported_financial(include_aliases: bool = True) -> dict[str, list[str
         A dictionary where key is a market code and value is a list of supported
         subdivision codes.
     """
+    return deepcopy(_cached_list_supported_financial(include_aliases))
+
+
+@cache
+def _cached_list_supported_financial(include_aliases: bool) -> dict[str, list[str]]:
     return _list_supported_entities(EntityLoader.get_financial_codes(include_aliases))
 
 
