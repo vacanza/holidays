@@ -116,3 +116,8 @@ class TestIslamicLunar(TestCase):
             (self.calendar.eid_al_fitr_dates, date(2100, DEC, 3)),
         ):
             self.assertIn((dt, True), list(holiday_func(dt.year)))
+
+    def test_negative_delta_across_year_boundary(self):
+        """A January 1 date shifted one day back falls on December 31 of the previous year."""
+        calendar = _IslamicLunar(calendar_delta_days=-1)
+        self.assertIn((date(1967, DEC, 31), True), list(calendar.eid_al_fitr_dates(1967)))

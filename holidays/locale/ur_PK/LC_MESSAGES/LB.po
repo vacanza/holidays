@@ -1,0 +1,139 @@
+#  holidays
+#  --------
+#  A fast, efficient Python library for generating country, province and state
+#  specific sets of holidays on the fly. It aims to make determining whether a
+#  specific date is a holiday as fast and flexible as possible.
+#
+#  Authors: Vacanza Team and individual contributors (see CONTRIBUTORS file)
+#           dr-prodigy <dr.prodigy.github@gmail.com> (c) 2017-2023
+#           ryanss <ryanssdev@icloud.com> (c) 2014-2017
+#  Website: https://github.com/vacanza/holidays
+#  License: MIT (see LICENSE file)
+#
+# Lebanon holidays ur_PK localization.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Holidays 0.111\n"
+"Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
+"POT-Creation-Date: 2026-12-09 15:22+0500\n"
+"PO-Revision-Date: 2026-12-09 15:23+0500\n"
+"Last-Translator: Syed Ahmer Shah <syedahmershahofficial@gmail.com>\n"
+"Language-Team: Holidays Localization Team\n"
+"Language: ur_PK\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Lingva 5.0.7\n"
+"X-Source-Language: ar\n"
+
+#. %s (estimated).
+#, c-format
+msgid "%s (تقديري)"
+msgstr "%s (اندازاً)"
+
+#. %s (observed).
+#, c-format
+msgid "%s (يوم تعويضي)"
+msgstr "%s (منایا گیا)"
+
+#. %s (observed, estimated).
+#, c-format
+msgid "%s (يوم تعويضي تقديري)"
+msgstr "%s (منایا گیا، اندازاً)"
+
+#. New Year's Day.
+msgid "رأس السنة الميلادية"
+msgstr "نئے سال کا دن"
+
+#. Armenian Orthodox Christmas Day.
+msgid "عيد الميلاد عند الطوائف الارمنية الارثوذكسية"
+msgstr "آرمینیائی آرتھوڈوکس کرسمس کا دن"
+
+#. Saint Maron's Day.
+msgid "عيد مار مارون"
+msgstr "سینٹ مارون کا دن"
+
+#. Feast of the Annunciation.
+msgid "عيد بشارة السيدة مريم العذراء"
+msgstr "کنواری مریم کی بشارت کا دن"
+
+#. Catholic Good Friday.
+msgid "الجمعة العظيمة عند الطوائف الكاثوليكية"
+msgstr "کیتھولک گڈ فرائیڈے"
+
+#. Orthodox Good Friday.
+msgid "الجمعة العظيمة عند الطوائف الأرثوذكسية"
+msgstr "آرتھوڈوکس گڈ فرائیڈے"
+
+#. Orthodox Holy Saturday.
+msgid "سبت النور للطائفة الأرثوذكسية"
+msgstr "آرتھوڈوکس مقدس ہفتہ"
+
+#. Catholic Easter Monday.
+msgid "اثنين الفصح عند الطوائف الكاثوليكية"
+msgstr "کیتھولک ایسٹر پیر"
+
+#. Orthodox Easter Monday.
+msgid "اثنين الفصح عند الطوائف الأرثوذكسية"
+msgstr "آرتھوڈوکس ایسٹر پیر"
+
+#. Orthodox Easter Tuesday.
+msgid "ثلاثاء الفصح للطوائف الأرثوذكسية"
+msgstr "آرتھوڈوکس ایسٹر منگل"
+
+#. Labor Day.
+msgid "عيد العمل"
+msgstr "یوم مزدور"
+
+#. Martyrs' Day.
+msgid "عيد الشهداء"
+msgstr "شہداء کا دن"
+
+#. Resistance and Liberation Day.
+msgid "عيد المقاومة والتحرير"
+msgstr "مزاحمت اور نجات کا دن"
+
+#. Assumption Day.
+msgid "عيد انتقال العذراء"
+msgstr "عروج مریم کا دن"
+
+#. All Saints' Day.
+msgid "عيد جميع القديسين"
+msgstr "تمام مقدسین کا دن"
+
+#. Independence Day.
+msgid "ذكرى الاستقلال"
+msgstr "یوم آزادی"
+
+#. Christmas Day.
+msgid "عيد الميلاد"
+msgstr "کرسمس کا دن"
+
+#. Islamic New Year Day.
+msgid "عيد رأس السنة الهجرية"
+msgstr "اسلامی نیا سال"
+
+#. Ashura.
+msgid "عاشوراء"
+msgstr "عاشورہ"
+
+#. Prophet's Birthday.
+msgid "ذكرى المولد النبوي الشريف"
+msgstr "عید میلاد النبی"
+
+#. Eid al-Fitr.
+msgid "عيد الفطر"
+msgstr "عید الفطر"
+
+#. Eid al-Adha.
+msgid "عيد الأضحى"
+msgstr "عید الاضحی"
+
+#. Rafik Hariri Memorial Day.
+msgid "يوم ذكرى رفيق الحريري"
+msgstr "رفیق حریری کی یاد کا دن"
+
+#. Anniversary of the tragedy of Beirut port explosion.
+msgid "ذكرى مأساة انفجار مرفأ بيروت"
+msgstr "بیروت بندرگاہ دھماکے کے سانحے کی یاد"

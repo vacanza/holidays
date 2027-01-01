@@ -19,35 +19,35 @@ from tests.common import CommonCountryTests
 class TestVaticanCity(CommonCountryTests, TestCase):
     @classmethod
     def setUpClass(cls):
-        super().setUpClass(VaticanCity, years=range(1929, 2050))
+        super().setUpClass(VaticanCity)
 
     def test_solemnity_of_mary_mother_of_god(self):
         self.assertHolidayName(
             "Solennità di Maria Santissima Madre di Dio",
-            (f"{year}-01-01" for year in range(1929, 2050)),
+            (f"{year}-01-01" for year in self.full_range),
         )
 
     def test_epiphany(self):
         self.assertHolidayName(
-            "Epifania del Signore", (f"{year}-01-06" for year in range(1929, 2050))
+            "Epifania del Signore", (f"{year}-01-06" for year in self.full_range)
         )
 
     def test_anniversary_of_the_foundation_of_vatican_city(self):
         self.assertHolidayName(
             "Anniversario della istituzione dello Stato della Città del Vaticano",
-            (f"{year}-02-11" for year in range(1929, 2050)),
+            (f"{year}-02-11" for year in self.full_range),
         )
 
     def test_anniversary_election_of_holy_father(self):
         name = "Anniversario dell'Elezione del Santo Padre"
-        self.assertHolidayName(name, (f"{year}-02-06" for year in range(1929, 1940)))
+        self.assertHolidayName(name, (f"{year}-02-06" for year in range(self.start_year, 1940)))
         self.assertHolidayName(name, (f"{year}-03-02" for year in range(1940, 1959)))
         self.assertHolidayName(name, (f"{year}-10-28" for year in range(1959, 1963)))
         self.assertHolidayName(name, (f"{year}-06-21" for year in range(1964, 1979)))
         self.assertHolidayName(name, (f"{year}-10-16" for year in range(1979, 2005)))
         self.assertHolidayName(name, (f"{year}-04-19" for year in range(2006, 2013)))
         self.assertHolidayName(name, (f"{year}-03-13" for year in range(2014, 2026)))
-        self.assertHolidayName(name, (f"{year}-05-08" for year in range(2026, 2050)))
+        self.assertHolidayName(name, (f"{year}-05-08" for year in range(2026, self.end_year)))
         self.assertNoHolidayName(name, 1963, 2005, 2013)
 
     def test_name_day_of_holy_father(self):
@@ -55,11 +55,11 @@ class TestVaticanCity(CommonCountryTests, TestCase):
         self.assertHolidayName(name, (f"{year}-11-04" for year in range(1978, 2005)))
         self.assertHolidayName(name, (f"{year}-03-19" for year in range(2006, 2013)))
         self.assertHolidayName(name, (f"{year}-04-23" for year in range(2013, 2026)))
-        self.assertHolidayName(name, (f"{year}-09-17" for year in range(2025, 2050)))
-        self.assertNoHolidayName(name, range(1929, 1978), 2005)
+        self.assertHolidayName(name, (f"{year}-09-17" for year in range(2025, self.end_year)))
+        self.assertNoHolidayName(name, range(self.start_year, 1978), 2005)
 
     def test_saint_josephs_day(self):
-        self.assertHolidayName("San Giuseppe", (f"{year}-03-19" for year in range(1929, 2050)))
+        self.assertHolidayName("San Giuseppe", (f"{year}-03-19" for year in self.full_range))
 
     def test_maundy_thursday(self):
         name = "Giovedì Santo"
@@ -73,7 +73,7 @@ class TestVaticanCity(CommonCountryTests, TestCase):
             "2024-03-28",
             "2025-04-17",
         )
-        self.assertHolidayName(name, range(1929, 2050))
+        self.assertHolidayName(name, self.full_range)
 
     def test_good_friday(self):
         name = "Venerdì Santo"
@@ -87,7 +87,7 @@ class TestVaticanCity(CommonCountryTests, TestCase):
             "2024-03-29",
             "2025-04-18",
         )
-        self.assertHolidayName(name, range(1929, 2050))
+        self.assertHolidayName(name, self.full_range)
 
     def test_holy_saturday(self):
         name = "Sabato Santo"
@@ -101,7 +101,7 @@ class TestVaticanCity(CommonCountryTests, TestCase):
             "2024-03-30",
             "2025-04-19",
         )
-        self.assertHolidayName(name, range(1929, 2050))
+        self.assertHolidayName(name, self.full_range)
 
     def test_easter_sunday(self):
         name = "Pasqua di Resurrezione"
@@ -115,7 +115,7 @@ class TestVaticanCity(CommonCountryTests, TestCase):
             "2024-03-31",
             "2025-04-20",
         )
-        self.assertHolidayName(name, range(1929, 2050))
+        self.assertHolidayName(name, self.full_range)
 
     def test_easter_monday(self):
         name = "Lunedì dell'Angelo"
@@ -129,7 +129,7 @@ class TestVaticanCity(CommonCountryTests, TestCase):
             "2024-04-01",
             "2025-04-21",
         )
-        self.assertHolidayName(name, range(1929, 2050))
+        self.assertHolidayName(name, self.full_range)
 
     def test_easter_tuesday(self):
         name = "Martedì in Albis"
@@ -143,7 +143,7 @@ class TestVaticanCity(CommonCountryTests, TestCase):
             "2024-04-02",
             "2025-04-22",
         )
-        self.assertHolidayName(name, range(1929, 2050))
+        self.assertHolidayName(name, self.full_range)
 
     def test_ascension_day(self):
         name = "Ascensione del Signore"
@@ -157,7 +157,7 @@ class TestVaticanCity(CommonCountryTests, TestCase):
             "2024-05-09",
             "2025-05-29",
         )
-        self.assertHolidayName(name, range(1929, 2050))
+        self.assertHolidayName(name, self.full_range)
 
     def test_corpus_domini(self):
         name = "Corpus Domini"
@@ -171,12 +171,12 @@ class TestVaticanCity(CommonCountryTests, TestCase):
             "2024-05-30",
             "2025-06-19",
         )
-        self.assertHolidayName(name, range(1929, 2050))
+        self.assertHolidayName(name, self.full_range)
 
     def test_saint_joseph_the_workers_day(self):
         name = "San Giuseppe Artigiano"
-        self.assertHolidayName(name, (f"{year}-05-01" for year in range(1955, 2050)))
-        self.assertNoHolidayName(name, range(1929, 1955))
+        self.assertHolidayName(name, (f"{year}-05-01" for year in range(1955, self.end_year)))
+        self.assertNoHolidayName(name, range(self.start_year, 1955))
 
     def test_solemnity_of_pentecost(self):
         name = "Solennità della Pentecoste"
@@ -190,7 +190,7 @@ class TestVaticanCity(CommonCountryTests, TestCase):
             "2024-05-19",
             "2025-06-08",
         )
-        self.assertHolidayName(name, range(1929, 2050))
+        self.assertHolidayName(name, self.full_range)
 
     def test_solemnity_of_holy_trinity(self):
         name = "Solennità della Santissima Trinità"
@@ -204,50 +204,48 @@ class TestVaticanCity(CommonCountryTests, TestCase):
             "2024-05-26",
             "2025-06-15",
         )
-        self.assertHolidayName(name, range(1929, 2050))
+        self.assertHolidayName(name, self.full_range)
 
     def test_saints_peter_and_paul_day(self):
         self.assertHolidayName(
-            "Santi Pietro e Paolo", (f"{year}-06-29" for year in range(1929, 2050))
+            "Santi Pietro e Paolo", (f"{year}-06-29" for year in self.full_range)
         )
 
     def test_assumption_day(self):
         self.assertHolidayName(
             "Vigilia dell'Assunzione di Maria Santissima",
-            (f"{year}-08-14" for year in range(1929, 2050)),
+            (f"{year}-08-14" for year in self.full_range),
         )
         self.assertHolidayName(
-            "Assunzione di Maria Santissima", (f"{year}-08-15" for year in range(1929, 2050))
+            "Assunzione di Maria Santissima", (f"{year}-08-15" for year in self.full_range)
         )
         self.assertHolidayName(
             "Giorno Successivo all'Assunzione di Maria Santissima",
-            (f"{year}-08-16" for year in range(1929, 2050)),
+            (f"{year}-08-16" for year in self.full_range),
         )
 
     def test_all_saints_day(self):
-        self.assertHolidayName("Tutti i Santi", (f"{year}-11-01" for year in range(1929, 2050)))
+        self.assertHolidayName("Tutti i Santi", (f"{year}-11-01" for year in self.full_range))
 
     def test_all_souls_day(self):
         self.assertHolidayName(
-            "Tutti i Fedeli Defunti", (f"{year}-11-02" for year in range(1929, 2050))
+            "Tutti i Fedeli Defunti", (f"{year}-11-02" for year in self.full_range)
         )
 
     def test_immaculate_conception(self):
         self.assertHolidayName(
-            "Immacolata Concezione", (f"{year}-12-08" for year in range(1929, 2050))
+            "Immacolata Concezione", (f"{year}-12-08" for year in self.full_range)
         )
 
     def test_christmas_days(self):
-        self.assertHolidayName(
-            "Vigilia di Natale", (f"{year}-12-24" for year in range(1929, 2050))
-        )
-        self.assertHolidayName("Natale", (f"{year}-12-25" for year in range(1929, 2050)))
-        self.assertHolidayName("Santo Stefano", (f"{year}-12-26" for year in range(1929, 2050)))
-        self.assertHolidayName("San Giovanni", (f"{year}-12-27" for year in range(1929, 2050)))
+        self.assertHolidayName("Vigilia di Natale", (f"{year}-12-24" for year in self.full_range))
+        self.assertHolidayName("Natale", (f"{year}-12-25" for year in self.full_range))
+        self.assertHolidayName("Santo Stefano", (f"{year}-12-26" for year in self.full_range))
+        self.assertHolidayName("San Giovanni", (f"{year}-12-27" for year in self.full_range))
 
     def test_last_day_of_the_year(self):
         self.assertHolidayName(
-            "Ultimo giorno dell'anno", (f"{year}-12-31" for year in range(1929, 2050))
+            "Ultimo giorno dell'anno", (f"{year}-12-31" for year in self.full_range)
         )
 
     def test_2020(self):

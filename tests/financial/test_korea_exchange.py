@@ -26,6 +26,10 @@ class TestKoreaExchange(CommonFinancialTests, TestCase):
         self.assertTrue(hasattr(self.holidays, "market"))
         self.assertIsNone(getattr(self.holidays, "country", None))
 
+    def test_special_holidays(self):
+        self.assertHolidayName("연초휴장일", "2000-01-03")
+        self.assertHolidayName("연말휴장일", "2000-12-27", "2000-12-28")
+
     def test_workers_day(self):
         name = "근로자의날"
         years_absent = {2004, 2005, 2010, 2011, 2016, 2021, 2022}

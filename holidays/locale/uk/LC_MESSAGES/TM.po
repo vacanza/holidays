@@ -1,0 +1,104 @@
+#  holidays
+#  --------
+#  A fast, efficient Python library for generating country, province and state
+#  specific sets of holidays on the fly. It aims to make determining whether a
+#  specific date is a holiday as fast and flexible as possible.
+#
+#  Authors: Vacanza Team and individual contributors (see CONTRIBUTORS file)
+#           dr-prodigy <dr.prodigy.github@gmail.com> (c) 2017-2023
+#           ryanss <ryanssdev@icloud.com> (c) 2014-2017
+#  Website: https://github.com/vacanza/holidays
+#  License: MIT (see LICENSE file)
+#
+# Turkmenistan holidays uk localization.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Holidays 0.111\n"
+"Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
+"POT-Creation-Date: 2026-12-09 21:04+0000\n"
+"PO-Revision-Date: 2026-12-09 21:04+0000\n"
+"Last-Translator: Shikha Bhadoria <shikhabhadoria9@gmail.com>\n"
+"Language-Team: Holidays Localization Team\n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Lingva 5.0.7\n"
+"X-Source-Language: tk\n"
+
+#. %s (estimated).
+#, c-format
+msgid "%s (çak edilýär)"
+msgstr "%s (приблизна дата)"
+
+#. %s (observed).
+#, c-format
+msgid "%s (dynç güni)"
+msgstr "%s (вихідний)"
+
+#. %s (observed, estimated).
+#, c-format
+msgid "%s (dynç güni, çak edilýär)"
+msgstr "%s (вихідний, приблизна дата)"
+
+#. New Year's Day.
+msgid "Täze ýyl"
+msgstr "Новий рік"
+
+#. State Flag Day.
+msgid "Türkmenistanyň Döwlet baýdagynyň güni"
+msgstr "День державного прапора Туркменістану"
+
+#. Spring Festival.
+msgid "Milli bahar baýramy"
+msgstr "Національне свято весни"
+
+#. International Women's Day.
+msgid "Halkara zenanlar güni"
+msgstr "Міжнародний жіночий день"
+
+#. Victory Day.
+msgid "1941-1945-nji ýyllaryň Beýik Watançylyk urşunda ýeňiş güni"
+msgstr "День Перемоги у Великій Вітчизняній війні 1941-1945 років"
+
+#. Constitution and State Flag Day.
+msgid "Türkmenistanyň Konstitusiýasynyň we Döwlet baýdagynyň güni"
+msgstr "День Конституції та Державного прапора Туркменістану"
+
+#. Day of the Constitution of Turkmenistan and Poetry of Magtymguly Pyragy.
+msgid ""
+"Türkmenistanyň Konstitusiýasynyň we Makhtumkuli Pyragynyň şygryýet güni"
+msgstr "День Конституції Туркменістану та поезії Махтумкулі Фрагі"
+
+#. Day of Revival, Unity and Poetry of Magtymguly Pyragy.
+msgid "Galkynyş, Agzybirlik we Magtymguly Pyragynyň şygryýet güni"
+msgstr "День відродження, єдності та поезії Махтумкулі Фрагі"
+
+#. Independence Day.
+msgid "Türkmenistanyň Garaşsyzlyk güni"
+msgstr "День незалежності Туркменістану"
+
+#. Memorial Day.
+msgid "Hatyra güni"
+msgstr "День памʼяті"
+
+#. National Memorial Day.
+msgid "Milli ýatlama güni"
+msgstr "Національний день памʼяті"
+
+#. International Neutrality Day.
+msgid "Halkara Bitaraplyk güni"
+msgstr "Міжнародний день нейтралітету"
+
+#. Eid al-Fitr.
+msgid "Oraza baýramy"
+msgstr "Рамазан-байрам"
+
+#. Eid al-Adha.
+msgid "Gurban baýramy"
+msgstr "Курбан-байрам"
+
+#. Non-working day.
+msgid "Iş güni däl"
+msgstr "Неробочий день"

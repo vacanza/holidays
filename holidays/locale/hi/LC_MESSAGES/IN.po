@@ -14,11 +14,11 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.110\n"
+"Project-Id-Version: Holidays 0.111\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2025-02-28 01:24+0530\n"
-"PO-Revision-Date: 2026-11-26 16:23+0000\n"
-"Last-Translator: Shikha Bhadoria <shikhabhadoria9@gmail.com>\n"
+"PO-Revision-Date: 2026-12-04 19:09+0530\n"
+"Last-Translator: Khushnuma Bano <b.khushnuma.6497@gmail.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: hi\n"
 "MIME-Version: 1.0\n"
@@ -147,7 +147,7 @@ msgstr "बसंत पंचमी / श्री पंचमी"
 
 #. Guru Ravi Das's Birthday.
 msgid "Guru Ravi Das's Jayanti"
-msgstr "गुरु रवि दास का जन्मदिन"
+msgstr "गुरु रविदास का जन्मदिन"
 
 #. Shivaji's Birthday.
 msgid "Shivaji's Jayanti"
@@ -175,7 +175,7 @@ msgstr "चेटी चंड"
 
 #. Gudi Padwa.
 msgid "Gudi Padwa"
-msgstr "गुडी पाडवा"
+msgstr "गुड़ी पड़वा"
 
 #. Ugadi.
 msgid "Ugadi"
@@ -187,7 +187,7 @@ msgstr "मेषदी (तमिल नव वर्ष दिवस)"
 
 #. Bohag Bihu.
 msgid "Bohag Bihu"
-msgstr "बोहाग बिहु"
+msgstr "बोहाग बिहू"
 
 #. Vaisakhadi.
 msgid "Vaisakhadi"
@@ -251,7 +251,7 @@ msgstr "महर्षि वाल्मीकि जयंती"
 
 #. Karaka Chaturthi (Karwa Chouth).
 msgid "Karaka Chaturthi (Karwa Chouth)"
-msgstr "कराका चतुर्थी (करवा चौथ)"
+msgstr "करक चतुर्थी (करवा चौथ)"
 
 #. Diwali (South India).
 msgid "Deepavali (South India)"
@@ -1051,7 +1051,7 @@ msgstr "चित्रगुप्त जयंती"
 
 #. Maharishi Kashyap and Maharaj Nishad Raj's Graha Birthday.
 msgid "Maharshi Kashyap and Maharaj Nishad Raj's Graha Jayanti"
-msgstr "महर्षि कश्यप और महाराज निषाद राज की ग्रह जयंती"
+msgstr "महर्षि कश्यप और महाराज निषाद राज गुह जयंती"
 
 #. Chandrashekhar's Birthday.
 msgid "Chandrashekhar's Jayanti"

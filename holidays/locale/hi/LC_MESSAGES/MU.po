@@ -14,11 +14,11 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.110\n"
+"Project-Id-Version: Holidays 0.111\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2026-11-22 10:00+0530\n"
-"PO-Revision-Date: 2026-11-22 10:00+0530\n"
-"Last-Translator: Dan Shinde <pravin113347@gmail.com>\n"
+"PO-Revision-Date: 2026-12-01 09:43+0100\n"
+"Last-Translator: Žiga Klemenčič <ziga.klemencic98@gmail.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: hi\n"
 "MIME-Version: 1.0\n"
@@ -31,6 +31,16 @@ msgstr ""
 #, c-format
 msgid "%s (estimated)"
 msgstr "%s (अनुमानित)"
+
+#. %s (observed, estimated).
+#, c-format
+msgid "%s (observed, estimated)"
+msgstr "%s (मनाया गया, अनुमानित)"
+
+#. %s (observed).
+#, c-format
+msgid "%s (observed)"
+msgstr "%s (मनाया गया)"
 
 #. New Year's Day.
 msgid "New Year's Day"

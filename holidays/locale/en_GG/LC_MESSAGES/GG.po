@@ -1,0 +1,137 @@
+#  holidays
+#  --------
+#  A fast, efficient Python library for generating country, province and state
+#  specific sets of holidays on the fly. It aims to make determining whether a
+#  specific date is a holiday as fast and flexible as possible.
+#
+#  Authors: Vacanza Team and individual contributors (see CONTRIBUTORS file)
+#           dr-prodigy <dr.prodigy.github@gmail.com> (c) 2017-2023
+#           ryanss <ryanssdev@icloud.com> (c) 2014-2017
+#  Website: https://github.com/vacanza/holidays
+#  License: MIT (see LICENSE file)
+#
+# Guernsey holidays.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Holidays 0.111\n"
+"Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
+"POT-Creation-Date: 2026-12-04 17:25+0500\n"
+"PO-Revision-Date: 2026-12-04 17:25+0500\n"
+"Last-Translator: Syed Ahmer Shah <syedahmershahofficial@gmail.com>\n"
+"Language-Team: Holidays Localization Team\n"
+"Language: en_GG\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Lingva 5.0.7\n"
+"X-Source-Language: en_GG\n"
+
+#. %s (substitute day).
+#, c-format
+msgid "%s (substitute day)"
+msgstr ""
+
+#. New Year's Day.
+msgid "New Year's Day"
+msgstr ""
+
+#. Good Friday.
+msgid "Good Friday"
+msgstr ""
+
+#. Easter Monday.
+msgid "Easter Monday"
+msgstr ""
+
+#. May Day Bank Holiday.
+msgid "May Day Bank Holiday"
+msgstr ""
+
+#. Spring Bank Holiday.
+msgid "Spring Bank Holiday"
+msgstr ""
+
+#. Pentecost Monday.
+msgid "Whit Monday"
+msgstr ""
+
+#. His Majesty's Birthday.
+msgid "His Majesty's Birthday"
+msgstr ""
+
+#. Summer Bank Holiday.
+msgid "Summer Bank Holiday"
+msgstr ""
+
+#. Christmas Day.
+msgid "Christmas Day"
+msgstr ""
+
+#. Boxing Day.
+msgid "Boxing Day"
+msgstr ""
+
+#. Liberation Day.
+msgid "Liberation Day"
+msgstr ""
+
+#. Special Day Off.
+msgid "Special Day Off"
+msgstr ""
+
+#. The visit of Her Majesty Queen Elizabeth II.
+msgid "The visit of Her Majesty Queen Elizabeth II"
+msgstr ""
+
+#. Millennium Celebrations.
+msgid "Millennium Celebrations"
+msgstr ""
+
+#. Silver Jubilee of King George V.
+msgid "Silver Jubilee of King George V"
+msgstr ""
+
+#. The Coronation of King George VI and Queen Elizabeth.
+msgid "The Coronation of King George VI and Queen Elizabeth"
+msgstr ""
+
+#. The Coronation of Queen Elizabeth II.
+msgid "The Coronation of Queen Elizabeth II"
+msgstr ""
+
+#. Silver Jubilee of Elizabeth II.
+msgid "Silver Jubilee of Elizabeth II"
+msgstr ""
+
+#. Wedding of Charles and Diana.
+msgid "Wedding of Charles and Diana"
+msgstr ""
+
+#. Golden Jubilee of Elizabeth II.
+msgid "Golden Jubilee of Elizabeth II"
+msgstr ""
+
+#. Wedding of William and Catherine.
+msgid "Wedding of William and Catherine"
+msgstr ""
+
+#. Diamond Jubilee of Elizabeth II.
+msgid "Diamond Jubilee of Elizabeth II"
+msgstr ""
+
+#. Queen's Platinum Jubilee Bank Holiday.
+msgid "Queen's Platinum Jubilee Bank Holiday"
+msgstr ""
+
+#. State Funeral of Queen Elizabeth II.
+msgid "State Funeral of Queen Elizabeth II"
+msgstr ""
+
+#. Extra Public Holiday for the Coronation of King Charles III.
+msgid "Extra Public Holiday for the Coronation of King Charles III"
+msgstr ""
+
+#. The visit of His Majesty King Charles III and Queen Camilla.
+msgid "The visit of His Majesty King Charles III and Queen Camilla"
+msgstr ""

@@ -11,6 +11,7 @@
 #  License: MIT (see LICENSE file)
 
 from holidays.groups import ChristianHolidays, InternationalHolidays
+from holidays.helpers import tr
 from holidays.observed_holiday_base import ObservedHolidayBase, SAT_TO_PREV_FRI, SUN_TO_NEXT_MON
 
 
@@ -34,10 +35,12 @@ class MarshallIslands(ObservedHolidayBase, ChristianHolidays, InternationalHolid
     """
 
     country = "MH"
+    default_language = "en_MH"
     # %s (observed).
-    observed_label = "%s Holiday"
+    observed_label = tr("%s Holiday")
     # Public Holiday Act 1988.
     start_year = 1989
+    supported_languages = ("en_MH", "en_US")
 
     def __init__(self, *args, **kwargs):
         ChristianHolidays.__init__(self)
@@ -47,7 +50,7 @@ class MarshallIslands(ObservedHolidayBase, ChristianHolidays, InternationalHolid
 
     def _populate_public_holidays(self):
         # New Year's Day.
-        name = "New Year's Day"
+        name = tr("New Year's Day")
         self._add_observed(self._add_new_years_day(name))
         self._add_observed(self._next_year_new_years_day, name=name)
 
@@ -58,45 +61,45 @@ class MarshallIslands(ObservedHolidayBase, ChristianHolidays, InternationalHolid
             self._add_observed(
                 self._add_holiday_mar_1(
                     # Memorial Day and Nuclear Survivors Remembrance Day.
-                    "Memorial Day and Nuclear Survivors Remembrance Day"
+                    tr("Memorial Day and Nuclear Survivors Remembrance Day")
                     if 2004 <= self._year <= 2005
                     # Nuclear Victims Remembrance Day.
-                    else "Nuclear Victims Remembrance Day"
+                    else tr("Nuclear Victims Remembrance Day")
                 )
             )
 
         # Good Friday.
-        self._add_good_friday("Good Friday")
+        self._add_good_friday(tr("Good Friday"))
 
         # Public Law 2005-35.
         if self._year >= 2006:
             # Constitution Day.
-            self._add_observed(self._add_holiday_may_1("Constitution Day"))
+            self._add_observed(self._add_holiday_may_1(tr("Constitution Day")))
 
         # Public Law 1995-134.
         if self._year >= 1996:
             # Fisherman's Day.
-            self._add_holiday_1st_fri_of_jul("Fisherman's Day")
+            self._add_holiday_1st_fri_of_jul(tr("Fisherman's Day"))
 
             # Dri-jerbal Day.
-            self._add_holiday_1st_fri_of_sep("Dri-jerbal Day")
+            self._add_holiday_1st_fri_of_sep(tr("Dri-jerbal Day"))
 
             # Manit Day.
-            self._add_holiday_last_fri_of_sep("Manit Day")
+            self._add_holiday_last_fri_of_sep(tr("Manit Day"))
 
         # President's Day.
-        self._add_observed(self._add_holiday_nov_17("President's Day"))
+        self._add_observed(self._add_holiday_nov_17(tr("President's Day")))
 
         # Public Law 2015-38.
         if self._year >= 2015 and self._year % 4 == 3:
             # General Election Day.
-            self._add_holiday_3rd_mon_of_nov("General Election Day")
+            self._add_holiday_3rd_mon_of_nov(tr("General Election Day"))
 
         # Gospel Day.
-        self._add_holiday_1st_fri_of_dec("Gospel Day")
+        self._add_holiday_1st_fri_of_dec(tr("Gospel Day"))
 
         # Christmas Day.
-        self._add_observed(self._add_christmas_day("Christmas Day"))
+        self._add_observed(self._add_christmas_day(tr("Christmas Day")))
 
 
 class HolidaysMH(MarshallIslands):

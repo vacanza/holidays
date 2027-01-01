@@ -1,0 +1,98 @@
+#  holidays
+#  --------
+#  A fast, efficient Python library for generating country, province and state
+#  specific sets of holidays on the fly. It aims to make determining whether a
+#  specific date is a holiday as fast and flexible as possible.
+#
+#  Authors: Vacanza Team and individual contributors (see CONTRIBUTORS file)
+#           dr-prodigy <dr.prodigy.github@gmail.com> (c) 2017-2023
+#           ryanss <ryanssdev@icloud.com> (c) 2014-2017
+#  Website: https://github.com/vacanza/holidays
+#  License: MIT (see LICENSE file)
+#
+# Turkey holidays ar localization.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Holidays 0.112\n"
+"Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
+"POT-Creation-Date: 2023-11-12 18:52+0200\n"
+"PO-Revision-Date: 2026-12-23 18:34+0200\n"
+"Last-Translator: Philopateer Shenouda <philosh45@gmail.com>\n"
+"Language-Team: Holidays Localization Team\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Source-Language: tr\n"
+
+#. %s (estimated).
+#, c-format
+msgid "%s (tahmini)"
+msgstr "%s (تقديري)"
+
+#. New Year's Day.
+msgid "Yılbaşı"
+msgstr "رأس السنة الميلادية"
+
+#. National Sovereignty and Children's Day.
+msgid "Ulusal Egemenlik ve Çocuk Bayramı"
+msgstr "عيد السيادة الوطنية والطفولة"
+
+#. National Sovereignty Day.
+msgid "Ulusal Egemenlik Bayramı"
+msgstr "عيد السيادة الوطنية"
+
+#. Spring Day.
+msgid "Bahar Bayramı"
+msgstr "عيد الربيع"
+
+#. Labor and Solidarity Day.
+msgid "Emek ve Dayanışma Günü"
+msgstr "عيد العمال والتضامن"
+
+#. Commemoration of Atatürk, Youth and Sports Day.
+msgid "Atatürk'ü Anma, Gençlik ve Spor Bayramı"
+msgstr "عيد إحياء ذكرى أتاتورك والشباب والرياضة"
+
+#. Youth and Sports Day.
+msgid "Gençlik ve Spor Bayramı"
+msgstr "عيد الشباب والرياضة"
+
+#. Freedom and Constitution Day.
+msgid "Hürriyet ve Anayasa Bayramı"
+msgstr "عيد الحرية والدستور"
+
+#. Democracy and National Unity Day.
+msgid "Demokrasi ve Millî Birlik Günü"
+msgstr "يوم الديمقراطية والوحدة الوطنية"
+
+#. Victory Day.
+msgid "Zafer Bayramı"
+msgstr "عيد النصر"
+
+#. Republic Day.
+msgid "Cumhuriyet Bayramı"
+msgstr "يوم الجمهورية"
+
+#. Eid al-Fitr.
+msgid "Ramazan Bayramı"
+msgstr "عيد الفطر"
+
+#. Eid al-Adha.
+msgid "Kurban Bayramı"
+msgstr "عيد الأضحى"
+
+#. %s (afternoon).
+#, c-format
+msgid "%s (öğleden sonra)"
+msgstr "%s (بعد الظهر)"
+
+#. %s (from 1pm).
+#, c-format
+msgid "%s (saat 13.00'ten)"
+msgstr "%s (ابتداءً من الساعة 13:00)"
+
+#. Public Holiday.
+msgid "Genel tatil"
+msgstr "عطلة رسمية"

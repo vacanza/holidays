@@ -45,7 +45,7 @@ class _Mandaean:
         if not start_date:
             return None
 
-        if not (1 <= month <= 13) or not (1 <= day <= 30) or (month == 13 and not (1 <= day <= 5)):
+        if not (1 <= month <= 13) or not (1 <= day <= 30) or (month == 13 and day > 5):
             return None
 
         if month < 9:

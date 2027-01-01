@@ -22,7 +22,11 @@ class TestLesotho(CommonCountryTests, TestCase):
         super().setUpClass(Lesotho)
 
     def test_special_holidays(self):
-        self.assertHoliday("2002-05-25")
+        self.assertHoliday(
+            "2002-05-25",
+            "2022-10-07",
+            "2023-09-29",
+        )
 
     def test_new_years_day(self):
         self.assertHolidayName("New Year's Day", (f"{year}-01-01" for year in self.full_range))
@@ -111,6 +115,7 @@ class TestLesotho(CommonCountryTests, TestCase):
             ("2022-05-26", "Ascension Day"),
             ("2022-07-17", "King's Birthday"),
             ("2022-10-04", "Independence Day"),
+            ("2022-10-07", "General Election Day"),
             ("2022-12-25", "Christmas Day"),
             ("2022-12-26", "Boxing Day"),
         )

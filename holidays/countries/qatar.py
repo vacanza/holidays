@@ -39,7 +39,7 @@ class Qatar(HolidayBase, InternationalHolidays, IslamicHolidays, StaticHolidays)
     estimated_label = tr("%s (تقديري)")
     start_year = 1971
     supported_categories = (BANK, PUBLIC)
-    supported_languages = ("ar_QA", "en_US", "hi", "ur_PK")
+    supported_languages = ("ar_QA", "en_US", "hi", "kn", "ml", "ur_PK")
     weekend = {FRI, SAT}
 
     def __init__(self, *args, islamic_show_estimated: bool = True, **kwargs):
@@ -127,9 +127,28 @@ class QatarStaticHolidays:
 
     References:
         * [New Year's Holiday](https://web.archive.org/web/20250119073018/https://www.expatica.com/qa/lifestyle/holidays/qatar-public-holidays-74585/)
+        * [National Day 2013](https://web.archive.org/web/20240721040426/https://dohanews.co/qatar-residents-hope-for-a-long-weekend-due-to-national-day/)
+        * [National Day 2015](https://web.archive.org/web/20160406014151/http://dohanews.co/sunday-dec-20-official-holiday-qatar/)
+        * [National Day 2017](https://web.archive.org/web/20201109030243/https://www.aljazeera.com/news/2017/12/18/qatar-marks-national-day-amid-gulf-crisis/)
+        * [National Day 2019](https://web.archive.org/web/20191219025621/https://www.iloveqatar.net/news/general/qatar-announces-official-holiday-for-national-day-2019)
+        * [National Day 2020](https://web.archive.org/web/20201221014255/https://thepeninsulaqatar.com/article/14/12/2020/Amiri-Diwan-announces-official-holiday-for-Qatar-National-Day-2020)
+        * [National Day 2021](https://web.archive.org/web/20250823041701/https://thepeninsulaqatar.com/article/15/12/2021/amiri-diwan-announces-official-holiday-for-qatar-national-day-2021)
+        * [National Day 2023](https://web.archive.org/web/20250506003637/https://diwan.gov.qa/briefing-room/news/general/statements/2023/december/13/amiri-diwan-announces-national-day-holiday)
+        * [National Day 2024](https://web.archive.org/web/20250225093244/https://thepeninsulaqatar.com/article/15/12/2024/amiri-diwan-announces-qatar-national-day-holiday)
     """
 
+    # Qatar National Day.
+    national_day = tr("اليوم الوطني لقطر")
+
     special_public_holidays = {
+        2013: (DEC, 19, national_day),
+        2015: (DEC, 20, national_day),
+        2017: (DEC, 17, national_day),
+        2019: (DEC, 19, national_day),
+        2020: (DEC, 17, national_day),
+        2021: (DEC, 19, national_day),
+        2023: (DEC, 17, national_day),
+        2024: (DEC, 19, national_day),
         # New Year's Holiday.
         2025: (JAN, 2, tr("عطلة رأس السنة")),
     }

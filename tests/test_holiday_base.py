@@ -10,17 +10,32 @@
 #  Website: https://github.com/vacanza/holidays
 #  License: MIT (see LICENSE file)
 
+import copy
 import pickle
 from datetime import date, datetime, timedelta
 from unittest import TestCase
+from unittest.mock import patch
 
-from holidays.calendars.gregorian import JAN, FEB, OCT, DEC, MON, TUE, SAT, SUN
+from holidays.calendars.gregorian import (
+    JAN,
+    FEB,
+    MAR,
+    APR,
+    MAY,
+    OCT,
+    DEC,
+    MON,
+    TUE,
+    SAT,
+    SUN,
+    WINTER_SOLSTICE,
+)
 from holidays.constants import HOLIDAY_NAME_DELIMITER, OPTIONAL, PUBLIC, SCHOOL
-from holidays.countries import HK, JP, NO, SA, SJ, UA, US
-from holidays.financial import XSAU
+from holidays.countries import HK, IM, JP, LV, NO, SA, SJ, UA, US
+from holidays.financial import XSAU, XWAR
 from holidays.groups.christian import ChristianHolidays
 from holidays.groups.custom import StaticHolidays
-from holidays.holiday_base import HolidayBase
+from holidays.holiday_base import HolidayBase, HolidaySum
 
 
 class EntityStubStaticHolidays:
@@ -49,6 +64,18 @@ class EntityInheritedStaticHolidays:
             (FEB, 12, FEB, 17),
             (OCT, 1, "Autumn Special Holiday"),
         ),
+    }
+
+
+class EntityFilteredStaticHolidays:
+    special_public_holidays = {
+        1991: (JAN, 8, None),
+        2024: (FEB, 19, None),
+        2222: (
+            (FEB, 2, None),
+            (FEB, 2, "Replaced Holiday"),
+        ),
+        3333: (FEB, 2, None),
     }
 
 
@@ -135,6 +162,7 @@ class CountryStub5(HolidayBase, ChristianHolidays):
 
 class CountryStub6(EntityStub, StaticHolidays):
     country = "CS6"
+    end_year = 3400
 
     def __init__(self, *args, **kwargs):
         StaticHolidays.__init__(
@@ -155,6 +183,14 @@ class CountryStub7(CountryStub6):
         super().__init__(*args, static_holidays_classes=(EntityInheritedStaticHolidays,), **kwargs)
 
 
+class CountryStub8(HolidayBase, StaticHolidays):
+    country = "CS8"
+
+    def __init__(self, static_holidays_classes=(), *args, **kwargs):
+        StaticHolidays.__init__(self, static_holidays_classes)
+        super().__init__(*args, **kwargs)
+
+
 class MarketStub1(EntityStub):
     market = "MS1"
 
@@ -165,8 +201,8 @@ class MarketStub2(EntityStub):
 
 class TestArgs(TestCase):
     def test_categories(self):
-        self.assertEqual({PUBLIC}, CountryStub1(categories=PUBLIC).categories)
-        self.assertEqual({PUBLIC, SCHOOL}, CountryStub1(categories=(PUBLIC, SCHOOL)).categories)
+        self.assertEqual(CountryStub1(categories=PUBLIC).categories, {PUBLIC})
+        self.assertEqual(CountryStub1(categories=(PUBLIC, SCHOOL)).categories, {PUBLIC, SCHOOL})
 
         self.assertRaises(ValueError, lambda: CountryStub1(categories=OPTIONAL))
         self.assertRaises(ValueError, lambda: CountryStub1(categories="UNSUPPORTED"))
@@ -207,6 +243,12 @@ class TestArgs(TestCase):
     def test_subdivision(self):
         self.assertEqual(CountryStub1(subdiv="Subdiv 1").subdiv, "Subdiv 1")
         self.assertEqual(CountryStub1(subdiv=3).subdiv, "3")
+        # Preserve ChildEntity subdivision mapping.
+        self.assertEqual(SJ().subdiv, "21")
+        # Translation fallback must not enable parent subdivisions.
+        self.assertRaises(NotImplementedError, lambda: IM(subdiv="ENG"))
+        self.assertRaises(NotImplementedError, lambda: IM(subdiv="UK"))
+        self.assertRaises(NotImplementedError, lambda: XWAR(subdiv="MZ"))
 
     def test_subdivisions_aliases(self):
         subdivisions_aliases = {
@@ -257,6 +299,8 @@ class TestArgs(TestCase):
         self.assertSetEqual(HolidayBase(years=(2013.0, 2015.0, 2015.0)).years, {2013, 2015})
         self.assertSetEqual(HolidayBase(years=2015).years, {2015})
         self.assertSetEqual(HolidayBase(years=2015.0).years, {2015})
+        self.assertSetEqual(HolidayBase(years="2015").years, {2015})
+        self.assertSetEqual(HolidayBase(years=iter((2013, 2015, 2015))).years, {2013, 2015})
 
 
 class TestCategories(TestCase):
@@ -300,8 +344,8 @@ class TestCategories(TestCase):
         for name in ("CC1 Holiday", "CC2 Holiday", "SD_1 CC_1 Holiday"):
             self.assertFalse(ccc_sd2.get_named(name, lookup="exact"), name)
 
+    @patch.object(CustomCategoryClass, "default_category", None)
     def test_no_default_category(self):
-        TestCategories.CustomCategoryClass.default_category = None
         self.assertRaises(ValueError, lambda: TestCategories.CustomCategoryClass(years=2024))
         self.assertRaises(
             ValueError, lambda: TestCategories.CustomCategoryClass(years=2024, subdiv="SD_1")
@@ -322,6 +366,334 @@ class TestCategories(TestCase):
                 self.assertEqual(ccc.categories, set(categories), category)
                 for dt in categories[category]:
                     self.assertIn(dt, ccc)
+
+
+class TestCopy(TestCase):
+    def test_copy_type_and_content(self):
+        hb = CountryStub1(years=2020)
+        hb_copy = hb.copy()
+
+        self.assertIs(type(hb_copy), CountryStub1)
+        self.assertIsNot(hb_copy, hb)
+        self.assertEqual(hb, hb_copy)
+
+        self.assertEqual(hb, copy.copy(hb))
+        self.assertIsNot(hb.years, copy.copy(hb).years)
+
+    def test_copy_mutable_attributes(self):
+        hb = CountryStub1(years=2020, categories=(PUBLIC, SCHOOL))
+        hb_copy = hb.copy()
+
+        for name in ("categories", "weekend", "weekend_workdays", "years"):
+            with self.subTest(name=name):
+                self.assertIsNot(getattr(hb, name), getattr(hb_copy, name))
+                self.assertSetEqual(getattr(hb, name), getattr(hb_copy, name))
+
+    def test_copy_no_shared_sets(self):
+        for hb in (
+            CountryStub1(years=2020),
+            CountryStub1(years=2020) + CountryStub2(years=2020),
+            HK(years=2020),
+        ):
+            hb_copy = hb.copy()
+            for name, value in hb.__dict__.items():
+                if isinstance(value, set):
+                    with self.subTest(name=name):
+                        self.assertIsNot(value, getattr(hb_copy, name))
+            self.assertIsNot(hb.weekend, hb_copy.weekend)
+
+    def test_copy_holidays_are_independent(self):
+        hb = CountryStub1(years=2020)
+        hb_copy = hb.copy()
+
+        hb_copy["2020-03-03"] = "Custom Holiday"
+        self.assertIn("2020-03-03", hb_copy)
+        self.assertNotIn("2020-03-03", hb)
+
+        hb["2020-03-04"] = "Another Custom Holiday"
+        self.assertIn("2020-03-04", hb)
+        self.assertNotIn("2020-03-04", hb_copy)
+
+    def test_copy_years(self):
+        hb = CountryStub1(years=2020)
+        hb_copy = hb.copy()
+
+        self.assertIn("2030-01-01", hb)
+        self.assertSetEqual(hb.years, {2020, 2030})
+        self.assertSetEqual(hb_copy.years, {2020})
+        self.assertIn("2030-01-01", hb_copy)
+        self.assertSetEqual(hb_copy.years, {2020, 2030})
+
+        hb_copy = hb.copy()
+        self.assertIn("2040-01-01", hb_copy)
+        self.assertSetEqual(hb_copy.years, {2020, 2030, 2040})
+        self.assertSetEqual(hb.years, {2020, 2030})
+        self.assertIn("2040-01-01", hb)
+
+    def test_copy_categories(self):
+        hb = CountryStub1(years=2020, categories=(PUBLIC, SCHOOL))
+        hb_copy = hb.copy()
+
+        hb_copy.categories.discard(SCHOOL)
+        self.assertSetEqual(hb_copy.categories, {PUBLIC})
+        self.assertSetEqual(hb.categories, {PUBLIC, SCHOOL})
+
+    def test_copy_weekend(self):
+        hb = CountryStub1(years=2020)
+        hb_copy = hb.copy()
+
+        hb_copy.weekend.discard(SAT)
+        self.assertSetEqual(hb_copy.weekend, {SUN})
+        self.assertSetEqual(hb.weekend, {SAT, SUN})
+        self.assertSetEqual(HolidayBase.weekend, {SAT, SUN})
+
+    def test_copy_weekend_workdays(self):
+        hb = CountryStub1(years=2020)
+        hb_copy = hb.copy()
+
+        hb_copy.weekend_workdays.add(date(2020, 1, 4))
+        self.assertNotIn(date(2020, 1, 4), hb.weekend_workdays)
+
+        hb_copy = hb.copy()
+        self.assertTrue(hb.is_working_day("2024-02-24"))
+        self.assertNotIn(2024, hb_copy.years)
+        self.assertNotIn(date(2024, 2, 24), hb_copy.weekend_workdays)
+        self.assertTrue(hb_copy.is_working_day("2024-02-24"))
+
+    def test_copy_observed_reassignment(self):
+        hb = CountryStub1(years=2012)
+        hb_copy = hb.copy()
+
+        hb_copy.observed = False
+        self.assertIn("2012-01-02", hb)
+        self.assertNotIn("2012-01-02", hb_copy)
+
+    def test_copy_sum(self):
+        hs = CountryStub1(years=2014) + CountryStub2(years=2015)
+        hs_copy = hs.copy()
+
+        self.assertEqual(hs, hs_copy)
+        self.assertIsNot(hs_copy.holidays, hs.holidays)
+        self.assertEqual(len(hs_copy.holidays), len(hs.holidays))
+        for operand, operand_copy in zip(hs.holidays, hs_copy.holidays):
+            self.assertIsNot(operand, operand_copy)
+            self.assertIsNot(operand.years, operand_copy.years)
+            self.assertEqual(operand, operand_copy)
+
+        for name in ("categories", "weekend", "weekend_workdays", "years"):
+            with self.subTest(name=name):
+                self.assertIsNot(getattr(hs, name), getattr(hs_copy, name))
+
+    def test_copy_sum_years(self):
+        hs = CountryStub1(years=2014) + CountryStub2(years=2015)
+        hs_copy = hs.copy()
+
+        self.assertIn("2030-03-01", hs)
+        self.assertSetEqual(hs.years, {2014, 2015, 2030})
+        self.assertSetEqual(hs_copy.years, {2014, 2015})
+        for operand in hs_copy.holidays:
+            self.assertNotIn(2030, operand.years)
+
+        self.assertIn("2030-03-01", hs_copy)
+        self.assertSetEqual(hs_copy.years, {2014, 2015, 2030})
+
+    def test_copy_sum_entity_attributes(self):
+        hs = CountryStub1(years=2014, subdiv="Subdiv 1") + CountryStub2(
+            years=2015, subdiv="Subdiv-3"
+        )
+        hs_copy = hs.copy()
+        for name in ("country", "subdiv"):
+            with self.subTest(name=name):
+                self.assertIsNot(getattr(hs, name), getattr(hs_copy, name))
+                self.assertListEqual(getattr(hs, name), getattr(hs_copy, name))
+
+        self.assertIs(hs_copy._entity_code, hs_copy.country)
+
+        hs = MarketStub1(years=2013) + MarketStub2(years=2014)
+        hs_copy = hs.copy()
+        self.assertIsNot(hs.market, hs_copy.market)
+        self.assertListEqual(hs.market, hs_copy.market)
+        self.assertIs(hs_copy._entity_code, hs_copy.market)
+
+        hs = CountryStub1(years=2014, subdiv="Subdiv 1") + CountryStub1(
+            years=2014, subdiv="Subdiv 2"
+        )
+        hs_copy = hs.copy()
+        self.assertEqual(hs_copy.country, "CS1")
+        self.assertIsNot(hs.subdiv, hs_copy.subdiv)
+        self.assertListEqual(hs.subdiv, hs_copy.subdiv)
+
+
+class TestDeepCopy(TestCase):
+    def test_deepcopy_type_and_content(self):
+        hb = CountryStub1(years=2020)
+        hb_copy = copy.deepcopy(hb)
+
+        self.assertIs(type(hb_copy), CountryStub1)
+        self.assertIsNot(hb_copy, hb)
+        self.assertEqual(hb, hb_copy)
+        self.assertDictEqual(dict(hb), dict(hb_copy))
+
+    def test_deepcopy_mutable_attributes(self):
+        hb = CountryStub1(years=2020, categories=(PUBLIC, SCHOOL))
+        hb_copy = copy.deepcopy(hb)
+
+        for name in ("categories", "weekend", "weekend_workdays", "years"):
+            with self.subTest(name=name):
+                self.assertIsNot(getattr(hb, name), getattr(hb_copy, name))
+                self.assertSetEqual(getattr(hb, name), getattr(hb_copy, name))
+
+    def test_deepcopy_holidays_are_independent(self):
+        hb = CountryStub1(years=2020)
+        hb_copy = copy.deepcopy(hb)
+
+        hb_copy["2020-03-03"] = "Custom Holiday"
+        self.assertIn("2020-03-03", hb_copy)
+        self.assertNotIn("2020-03-03", hb)
+
+        hb["2020-03-04"] = "Another Custom Holiday"
+        self.assertIn("2020-03-04", hb)
+        self.assertNotIn("2020-03-04", hb_copy)
+
+    def test_deepcopy_years(self):
+        hb = CountryStub1(years=2020)
+        hb_copy = copy.deepcopy(hb)
+
+        self.assertIn("2030-01-01", hb)
+        self.assertSetEqual(hb.years, {2020, 2030})
+        self.assertSetEqual(hb_copy.years, {2020})
+        self.assertIn("2030-01-01", hb_copy)
+        self.assertSetEqual(hb_copy.years, {2020, 2030})
+
+    def test_deepcopy_weekend(self):
+        hb = CountryStub1(years=2020)
+        hb_copy = copy.deepcopy(hb)
+
+        hb_copy.weekend.discard(SAT)
+        self.assertSetEqual(hb_copy.weekend, {SUN})
+        self.assertSetEqual(hb.weekend, {SAT, SUN})
+        self.assertSetEqual(HolidayBase.weekend, {SAT, SUN})
+
+        hk = HK(years=2020)
+        hk_copy = copy.deepcopy(hk)
+        self.assertSetEqual(hk_copy.weekend, {SUN})
+        self.assertIsNot(hk_copy.weekend, hk.weekend)
+
+    def test_deepcopy_weekend_workdays(self):
+        hb = CountryStub1(years=2020)
+        hb_copy = copy.deepcopy(hb)
+
+        hb_copy.weekend_workdays.add(date(2020, 1, 4))
+        self.assertNotIn(date(2020, 1, 4), hb.weekend_workdays)
+
+        self.assertTrue(hb.is_working_day("2024-02-24"))
+        self.assertNotIn(2024, hb_copy.years)
+        self.assertTrue(hb_copy.is_working_day("2024-02-24"))
+
+    def test_deepcopy_static_holidays(self):
+        hb = CountryStub1(years=2020)
+        hb_copy = copy.deepcopy(hb)
+
+        self.assertIsNot(hb.special_public_holidays, hb_copy.special_public_holidays)
+        self.assertDictEqual(hb.special_public_holidays, hb_copy.special_public_holidays)
+        # A new instance is not affected by the copy.
+        self.assertDictEqual(CountryStub1().special_public_holidays, hb.special_public_holidays)
+
+    def test_deepcopy_mixin_attributes(self):
+        hk = HK(years=2024, preferred_discretionary_holidays=(WINTER_SOLSTICE,))
+        hk_copy = copy.deepcopy(hk)
+
+        self.assertIsNot(
+            hk.preferred_discretionary_holidays, hk_copy.preferred_discretionary_holidays
+        )
+        self.assertSetEqual(
+            hk_copy.preferred_discretionary_holidays, hk.preferred_discretionary_holidays
+        )
+        self.assertEqual(hk, hk_copy)
+
+    def test_deepcopy_observed_reassignment(self):
+        hb = CountryStub1(years=2012)
+        hb_copy = copy.deepcopy(hb)
+
+        hb_copy.observed = False
+        self.assertIn("2012-01-02", hb)
+        self.assertNotIn("2012-01-02", hb_copy)
+
+    def test_deepcopy_localized_entity(self):
+        ua = UA(years=2024, language="uk")
+        ua_copy = copy.deepcopy(ua)
+
+        self.assertEqual(ua, ua_copy)
+        self.assertEqual(ua_copy.language, "uk")
+        self.assertEqual(ua_copy["2020-01-01"], ua["2020-01-01"])
+        # The translation function is only read, so it is shared.
+        self.assertIs(ua_copy.tr, ua.tr)
+
+    def test_deepcopy_sum(self):
+        hs = CountryStub1(years=2014) + CountryStub2(years=2015)
+        hs_copy = copy.deepcopy(hs)
+
+        self.assertIs(type(hs_copy), HolidaySum)
+        self.assertEqual(hs, hs_copy)
+        self.assertIsNot(hs_copy.holidays, hs.holidays)
+        for operand, operand_copy in zip(hs.holidays, hs_copy.holidays):
+            self.assertIsNot(operand, operand_copy)
+            self.assertIsNot(operand.years, operand_copy.years)
+            self.assertEqual(operand, operand_copy)
+
+        self.assertIn("2030-03-01", hs)
+        self.assertSetEqual(hs_copy.years, {2014, 2015})
+        for operand in hs_copy.holidays:
+            self.assertNotIn(2030, operand.years)
+
+        self.assertIn("2030-03-01", hs_copy)
+        self.assertSetEqual(hs_copy.years, {2014, 2015, 2030})
+
+    def test_deepcopy_sum_entity_attributes(self):
+        hs = CountryStub1(years=2014, subdiv="Subdiv 1") + CountryStub2(
+            years=2015, subdiv="Subdiv-3"
+        )
+        hs_copy = copy.deepcopy(hs)
+        for name in ("country", "subdiv"):
+            with self.subTest(name=name):
+                self.assertIsNot(getattr(hs, name), getattr(hs_copy, name))
+                self.assertListEqual(getattr(hs, name), getattr(hs_copy, name))
+        self.assertIs(hs_copy._entity_code, hs_copy.country)
+
+        hs = MarketStub1(years=2013) + MarketStub2(years=2014)
+        hs_copy = copy.deepcopy(hs)
+        self.assertIsNot(hs.market, hs_copy.market)
+        self.assertListEqual(hs.market, hs_copy.market)
+        self.assertIs(hs_copy._entity_code, hs_copy.market)
+
+    def test_deepcopy_memo(self):
+        operand = CountryStub1(years=2020)
+        hs_1 = operand + CountryStub2(years=2020)
+        hs_2 = operand + CountryStub3(years=2020)
+
+        # An operand shared by two sums is copied once.
+        hs_1_copy, hs_2_copy = copy.deepcopy([hs_1, hs_2])
+        self.assertIs(hs_1_copy.holidays[0], hs_2_copy.holidays[0])
+        self.assertIsNot(hs_1_copy.holidays[0], operand)
+
+        # Copying the same object twice within one call gives a single copy.
+        hb = CountryStub1(years=2020)
+        first, second = copy.deepcopy((hb, hb))
+        self.assertIs(first, second)
+        self.assertIsNot(first, hb)
+
+    def test_deepcopy_pickle_unaffected(self):
+        hb = CountryStub1(years=2020)
+        hb_copy = copy.deepcopy(hb)
+        loaded = pickle.loads(pickle.dumps(hb_copy))
+
+        self.assertEqual(loaded, hb)
+        # Copying leaves the original's state untouched: `weekend` stays a class attribute.
+        self.assertNotIn("weekend", hb.__getstate__())
+        # The copy owns its `weekend` set, which survives a pickle round trip.
+        self.assertIn("weekend", hb_copy.__getstate__())
+        self.assertSetEqual(loaded.weekend, hb_copy.weekend)
+        self.assertIsNot(loaded.weekend, HolidayBase.weekend)
 
 
 class TestReassignment(TestCase):
@@ -378,6 +750,19 @@ class TestReassignment(TestCase):
         self.assertSetEqual(hb.years, {2024, 2026})
         self.assertIn("2024-05-01", hb)
         self.assertIn("2026-05-01", hb)
+
+    def test_years_rejects_booleans(self):
+        hb = TestReassignment.CustomClass(years=2024)
+        holidays = dict(hb)
+
+        for years in (False, True, [False], (2026, True)):
+            with self.subTest(years=years):
+                with self.assertRaisesRegex(TypeError, r"Cannot use bool as a year\."):
+                    TestReassignment.CustomClass(years=years)
+                with self.assertRaisesRegex(TypeError, r"Cannot use bool as a year\."):
+                    hb.years = years
+                self.assertSetEqual(hb.years, {2024})
+                self.assertDictEqual(dict(hb), holidays)
 
     def test_years_on_empty_object(self):
         # An object without holidays yet is populated when years are assigned,
@@ -956,10 +1341,21 @@ class TestKeyTransforms(TestCase):
         self.assertEqual(self.hb.pop(1388725202), "Fake Holiday")
         self.assertNotIn(1388725201, self.hb)
 
+        self.assertEqual(self.hb[0], "New Year's Day")
+        self.assertEqual(self.hb[-31536000], "New Year's Day")
+        self.hb[-0.5] = "New Year's Eve"
+        self.assertEqual(self.hb[date(1969, 12, 31)], "New Year's Eve")
+
 
 class TestPop(TestCase):
     def setUp(self):
         self.hb = CountryStub1()
+
+    def test_default(self):
+        for default in (None, False, True, 0, "", object()):
+            with self.subTest(default=default):
+                self.assertIs(self.hb.pop("2014-01-02", default), default)
+                self.assertIs(self.hb.pop("2014-01-02", default=default), default)
 
     def test_exception(self):
         self.assertRaises(KeyError, lambda: self.hb.pop("2014-01-02"))
@@ -968,10 +1364,8 @@ class TestPop(TestCase):
         self.assertRaises(KeyError, lambda: self.hb.pop("2014-01-01"))
 
     def test_success(self):
-        self.assertFalse(self.hb.pop("2014-01-02", False))
-        self.assertTrue(self.hb.pop("2014-01-02", True))
         self.assertIn("2014-01-01", self.hb)
-        self.assertEqual(self.hb.pop("2014-01-01"), "New Year's Day")
+        self.assertEqual(self.hb.pop("2014-01-01", None), "New Year's Day")
         self.assertNotIn("2014-01-01", self.hb)
 
 
@@ -1228,6 +1622,32 @@ class TestSpecialHolidays(TestCase):
         self.assertIn("3333-02-02", self.hb)
         self.assertSetEqual(self.hb.years, {1111, 2222, 3333})
 
+    def test_composite_label(self):
+        class CompositeLabelHolidays:
+            special_public_holidays = {
+                2024: (JAN, 2, ("%s (special)", "New Year's Day")),
+            }
+
+        class CountryStub(HolidayBase, StaticHolidays):
+            country = "HB"
+
+            def __init__(self, cls, *args, **kwargs):
+                StaticHolidays.__init__(self, cls)
+                super().__init__(*args, **kwargs)
+
+        self.assertEqual(
+            CountryStub(CompositeLabelHolidays, years=2024).get("2024-01-02"),
+            "New Year's Day (special)",
+        )
+
+        # A composite label must be a `(fmt, inner)` pair.
+        for label in (("%s (special)",), ("%s (special)", "New Year's Day", "Extra")):
+            with self.subTest(label=label):
+                CompositeLabelHolidays.special_public_holidays = {2024: (JAN, 2, label)}
+                self.assertRaises(
+                    ValueError, lambda: CountryStub(CompositeLabelHolidays, years=2024)
+                )
+
 
 class TestSpecialHolidaysMultiple(TestCase):
     def test_special_holidays(self):
@@ -1264,6 +1684,298 @@ class TestSpecialHolidaysMultiple(TestCase):
         self.assertTrue(hb_parent.is_working_day("2024-02-24"))
         self.assertTrue(hb_inherited.is_working_day("2024-02-17"))
         self.assertTrue(hb_inherited.is_working_day("2024-02-24"))
+
+    def test_special_holidays_removal(self):
+        original_parent = dict(EntityStubStaticHolidays.special_public_holidays)
+        original_child = dict(EntityFilteredStaticHolidays.special_public_holidays)
+        hb_parent = CountryStub6()
+        hb_filtered = CountryStub6(static_holidays_classes=(EntityFilteredStaticHolidays,))
+
+        self.assertEqual(EntityStubStaticHolidays.special_public_holidays, original_parent)
+        self.assertEqual(EntityFilteredStaticHolidays.special_public_holidays, original_child)
+
+        self.assertIn(date(1991, JAN, 13), hb_parent.weekend_workdays)
+        self.assertNotIn(date(1991, JAN, 13), hb_filtered.weekend_workdays)
+        self.assertIn("1991-01-07", hb_filtered)
+        self.assertNotIn("1991-01-08", hb_filtered)
+
+        self.assertEqual(hb_parent["2222-02-02"], "Test holiday")
+        self.assertEqual(hb_filtered["2222-02-02"], "Replaced Holiday")
+
+        self.assertIn("3333-02-02", hb_parent)
+        self.assertNotIn("3333-02-02", hb_filtered)
+        self.assertNotIn(3333, hb_filtered.special_public_holidays)
+
+        self.assertIn("2024-02-19", hb_parent)
+        self.assertNotIn("2024-02-19", hb_filtered)
+        self.assertEqual(hb_filtered["2024-10-07"], "From 12/10/2024")
+        self.assertTrue(hb_parent.is_working_day("2024-02-24"))
+        self.assertFalse(hb_filtered.is_working_day("2024-02-24"))
+
+    def test_special_holidays_removal_in_first_source(self):
+        class FirstSourceRemoval:
+            special_school_holidays = {2023: (FEB, 1, "School Holiday")}
+            special_public_holidays = {
+                2023: ((FEB, 1, "Holiday"), (FEB, 1, None)),
+            }
+
+        sh = CountryStub8(FirstSourceRemoval)
+        self.assertEqual(sh.special_public_holidays, {})
+        self.assertEqual(sh.special_school_holidays, {2023: ((FEB, 1, "School Holiday"),)})
+
+    def test_special_holidays_removal_cross_year_and_readd(self):
+        class StubEntity(HolidayBase, StaticHolidays):
+            country = "STE"
+
+            def __init__(self, static_classes, *args, **kwargs) -> None:
+                StaticHolidays.__init__(self, static_classes)
+                super().__init__(*args, **kwargs)
+
+        class ParentCrossYear:
+            special_public_holidays = {2025: (JAN, 2, DEC, 28, 2024)}
+            substituted_date_format = "%d/%m/%Y"
+            substituted_label = "From %s"
+
+        class RemoveAll:
+            special_public_holidays = {2025: (JAN, 2, None)}
+
+        class AddLater:
+            special_public_holidays = {2025: (JAN, 2, "Re-added Holiday")}
+
+        hb_parent = StubEntity(ParentCrossYear)
+        self.assertIn(date(2024, DEC, 28), hb_parent.weekend_workdays)
+
+        hb_empty = StubEntity((ParentCrossYear, RemoveAll))
+        self.assertEqual(hb_empty.special_public_holidays, {})
+        self.assertNotIn(date(2024, DEC, 28), hb_empty.weekend_workdays)
+        self.assertNotIn("2025-01-02", hb_empty)
+
+        hb_readded = StubEntity((ParentCrossYear, RemoveAll, AddLater))
+        self.assertEqual(hb_readded["2025-01-02"], "Re-added Holiday")
+        self.assertNotIn(date(2024, DEC, 28), hb_readded.weekend_workdays)
+
+    def test_special_holidays_removal_resets_substituted(self):
+        class Substituted:
+            special_public_holidays = {2024: (FEB, 19, FEB, 24)}
+
+        class RemoveSubstituted:
+            special_public_holidays = {2024: (FEB, 19, None)}
+
+        class StubEntity(HolidayBase, StaticHolidays):
+            country = "STE"
+
+            def __init__(self, *args, **kwargs) -> None:
+                StaticHolidays.__init__(self, Substituted)
+                self.substituted_before = self.has_substituted_holidays
+                StaticHolidays.__init__(self, RemoveSubstituted)
+                super().__init__(*args, **kwargs)
+
+        # No `substituted_label` is required once the last substituted holiday is removed.
+        hb = StubEntity(years=2024)
+        self.assertTrue(hb.substituted_before)
+        self.assertFalse(hb.has_substituted_holidays)
+        self.assertNotIn("2024-02-19", hb)
+
+    def test_special_holidays_class_level(self):
+        class ClassLevelStatic(CountryStub8):
+            special_public_holidays = {
+                2023: (FEB, 1, "Class Holiday"),
+                2024: (MAR, 1, "Another Class Holiday"),
+            }
+
+        class ExtraHolidays:
+            special_public_holidays = {
+                2023: (FEB, 2, "Extra Holiday"),
+                2025: (APR, 1, "New Year Key Holiday"),
+            }
+
+        original = dict(ClassLevelStatic.special_public_holidays)
+
+        # The provided classes are merged into a copy of the class-level dictionary.
+        hb = ClassLevelStatic(ExtraHolidays, years=range(2023, 2026))
+        self.assertEqual(
+            hb.special_public_holidays,
+            {
+                2023: ((FEB, 1, "Class Holiday"), (FEB, 2, "Extra Holiday")),
+                2024: (MAR, 1, "Another Class Holiday"),
+                2025: ((APR, 1, "New Year Key Holiday"),),
+            },
+        )
+        for dt in ("2023-02-01", "2023-02-02", "2024-03-01", "2025-04-01"):
+            self.assertIn(dt, hb)
+
+        self.assertEqual(ClassLevelStatic.special_public_holidays, original)
+
+    def test_special_holidays_multiple_init(self):
+        class ParentStaticHolidays:
+            special_public_holidays = {
+                2024: (MAR, 4, "Holiday 1"),
+                2025: (JAN, 2, DEC, 28, 2024),
+            }
+            substituted_date_format = "%d/%m/%Y"
+            substituted_label = "From %s"
+
+        class ChildStaticHolidays:
+            special_public_holidays = {2024: (MAR, 6, "Holiday 2")}
+
+        class ChildRemovalStaticHolidays:
+            special_public_holidays = {2024: (MAR, 4, None)}
+
+        class Parent(HolidayBase, StaticHolidays):
+            country = "STP"
+
+            def __init__(self, *args, **kwargs) -> None:
+                StaticHolidays.__init__(self, ParentStaticHolidays)
+                super().__init__(*args, **kwargs)
+
+        class Child(Parent):
+            static_holidays_class = ChildStaticHolidays
+
+            def __init__(self, *args, **kwargs) -> None:
+                StaticHolidays.__init__(self, self.static_holidays_class)
+                super().__init__(*args, **kwargs)
+
+        class ChildRemoval(Child):
+            static_holidays_class = ChildRemovalStaticHolidays
+
+        # The classes are merged in the calls order.
+        hb = Child(years=2024)
+        self.assertEqual(
+            hb.special_public_holidays,
+            {
+                2024: ((MAR, 6, "Holiday 2"), (MAR, 4, "Holiday 1")),
+                2025: ((JAN, 2, DEC, 28, 2024),),
+            },
+        )
+        self.assertEqual(hb.weekend_workdays, {date(2024, DEC, 28)})
+
+        # So a removal entry doesn't affect the classes provided by the later calls.
+        with self.assertWarnsRegex(
+            UserWarning, r"ChildRemovalStaticHolidays\.special_public_holidays\[2024\]"
+        ):
+            hb = ChildRemoval(years=2024)
+        self.assertIn("2024-03-04", hb)
+
+    def test_special_holidays_removal_child_entity(self):
+        # A child entity excludes a special holiday of its parent.
+        class ChildStaticHolidays:
+            special_public_holidays = {2023: (MAY, 29, None)}
+
+        class Child(LV):
+            def __init__(self, *args, **kwargs):
+                super().__init__(*args, static_holidays_classes=(ChildStaticHolidays,), **kwargs)
+
+        parent = LV(years=2023)
+        child = Child(years=2023)
+
+        self.assertIn("2023-05-29", parent)
+        self.assertNotIn("2023-05-29", child)
+        # Other holidays are left in place, including special ones.
+        self.assertEqual(
+            {dt: name for dt, name in parent.items() if dt != date(2023, MAY, 29)}, dict(child)
+        )
+        self.assertIn("2023-07-10", child)
+
+    def test_special_holidays_removal_by_name(self):
+        class StubEntity(HolidayBase, StaticHolidays):
+            country = "STE"
+
+            def __init__(self, static_classes, *args, **kwargs) -> None:
+                StaticHolidays.__init__(self, static_classes)
+                super().__init__(*args, **kwargs)
+
+        class Parent:
+            special_public_holidays = {
+                2024: (
+                    (MAR, 4, "Holiday 1"),
+                    (MAR, 4, "Holiday 2"),
+                    (MAR, 5, "Holiday 3"),
+                    (MAR, 6, MAR, 9),
+                    (MAR, 6, "Holiday 4"),
+                ),
+            }
+            substituted_date_format = "%d/%m/%Y"
+            substituted_label = "From %s"
+
+        class RemoveOne:
+            special_public_holidays = {2024: (MAR, 4, None, "Holiday 1")}
+
+        class RemoveSeveral:
+            special_public_holidays = {
+                2024: (
+                    (MAR, 4, None, "Holiday 2"),
+                    (MAR, 5, None, "Holiday 3"),
+                    (MAR, 6, None, "Holiday 4"),
+                ),
+            }
+
+        original = dict(Parent.special_public_holidays)
+
+        # Only the named entry is removed.
+        hb = StubEntity((Parent, RemoveOne), years=2024)
+        self.assertEqual(
+            hb.special_public_holidays,
+            {
+                2024: (
+                    (MAR, 4, "Holiday 2"),
+                    (MAR, 5, "Holiday 3"),
+                    (MAR, 6, MAR, 9),
+                    (MAR, 6, "Holiday 4"),
+                ),
+            },
+        )
+        self.assertEqual(hb["2024-03-04"], "Holiday 2")
+        self.assertEqual(Parent.special_public_holidays, original)
+
+        # Substituted holidays on the same date are left in place.
+        hb = StubEntity((Parent, RemoveOne, RemoveSeveral), years=2024)
+        self.assertEqual(hb.special_public_holidays, {2024: ((MAR, 6, MAR, 9),)})
+        self.assertNotIn("2024-03-04", hb)
+        self.assertNotIn("2024-03-05", hb)
+        self.assertEqual(hb["2024-03-06"], "From 09/03/2024")
+        self.assertTrue(hb.is_working_day("2024-03-09"))
+
+    def test_special_holidays_removal_unmatched(self):
+        class Parent:
+            special_public_holidays = {2024: (FEB, 19, "Holiday")}
+            special_public_holidays_observed = {2024: (FEB, 20, "Holiday")}
+
+        class WrongDate:
+            special_public_holidays = {2024: (FEB, 18, None)}
+
+        class WrongYear:
+            special_public_holidays = {2023: (FEB, 19, None)}
+
+        class WrongDictionary:
+            special_public_holidays = {2024: (FEB, 20, None)}
+
+        class RemovedTwice:
+            special_public_holidays = {2024: ((FEB, 19, None), (FEB, 19, None))}
+
+        class WrongName:
+            special_public_holidays = {2024: (FEB, 19, None, "Another Holiday")}
+
+        for removal_cls, entry in (
+            (WrongDate, r"\[2024\]: removal entry \(2, 18, None\)"),
+            (WrongYear, r"\[2023\]: removal entry \(2, 19, None\)"),
+            (WrongDictionary, r"\[2024\]: removal entry \(2, 20, None\)"),
+            (RemovedTwice, r"\[2024\]: removal entry \(2, 19, None\)"),
+            (WrongName, r"\[2024\]: removal entry \(2, 19, None, 'Another Holiday'\)"),
+        ):
+            with (
+                self.subTest(removal_cls=removal_cls.__name__),
+                self.assertWarnsRegex(
+                    UserWarning,
+                    rf"{removal_cls.__name__}\.special_public_holidays{entry} does not match",
+                ),
+            ):
+                hb = CountryStub8((Parent, removal_cls))
+            # The other dictionary is left intact.
+            self.assertEqual(hb.special_public_holidays_observed, {2024: ((FEB, 20, "Holiday"),)})
+
+        # A removal affects only entries merged before it.
+        with self.assertWarnsRegex(UserWarning, r"WrongDate\.special_public_holidays\[2024\]"):
+            CountryStub8((WrongDate, Parent))
 
 
 class TestStandardMethods(TestCase):
@@ -1418,8 +2130,87 @@ class TestStandardMethods(TestCase):
             ],
         )
 
+    def test_getitem_timestamp_zero(self):
+        hb = CountryStub3()
+        hb["1970-01-01"] = "First Day"
+        hb["1970-01-02"] = "Second Day"
+        for zero in (0, 0.0):
+            with self.subTest(timestamp=repr(zero)):
+                self.assertListEqual(hb[zero:86400], [date(1970, 1, 1)])
+                self.assertListEqual(hb[zero:172800], [date(1970, 1, 1), date(1970, 1, 2)])
+                self.assertListEqual(hb[86400:zero], [date(1970, 1, 2)])
+                self.assertListEqual(hb[zero:zero], [])
+
+    def test_ior(self):
+        class KeysOnlyMapping:
+            def keys(self):
+                return ("2026-03-02",)
+
+            def __getitem__(self, key):
+                return "Custom Holiday"
+
+        new_year = date(2026, 1, 1)
+        custom_day = date(2026, 3, 2)
+
+        for key in (custom_day, datetime(2026, 3, 2, 12), "2026-03-02", 1772409600):
+            for other in ({key: "Custom Holiday"}, [(key, "Custom Holiday")]):
+                with self.subTest(other=other):
+                    hb = original = CountryStub1(years=2026)
+                    hb |= other
+                    self.assertIs(hb, original)
+                    self.assertEqual(hb[custom_day], "Custom Holiday")
+
+        for hb in (CountryStub1(), CountryStub1(years=2026)):
+            hb |= {new_year: "Custom Holiday"}
+            self.assertEqual(hb[new_year], "Custom Holiday; New Year's Day")
+
+        hb = CountryStub1(years=2026)
+        hb |= [(custom_day, "Custom Holiday"), ("2026-03-02", "Another Custom Holiday")]
+        hb |= [(custom_day, "Custom Holiday 2"), (custom_day, "Custom Holiday 3")]
+        self.assertEqual(
+            hb.get_list(custom_day),
+            ["Another Custom Holiday", "Custom Holiday", "Custom Holiday 2", "Custom Holiday 3"],
+        )
+
+        hb = CountryStub1(years=2026)
+        hb |= KeysOnlyMapping()
+        self.assertEqual(hb[custom_day], "Custom Holiday")
+
+        hb = CountryStub1(years=2026)
+        hb |= CountryStub1(years=2027)
+        self.assertIn(new_year, hb)
+        self.assertIn(date(2027, 1, 1), hb)
+        self.assertEqual(hb.years, {2026, 2027})
+
+        with self.assertRaises(TypeError):
+            hb |= 1
+
     def test_radd(self):
         self.assertRaises(TypeError, lambda: 1 + CountryStub1())
+
+    def test_setdefault(self):
+        day = date(2026, 1, 1)
+
+        hb = CountryStub1()
+        self.assertEqual(hb.setdefault(day, "Fallback"), "New Year's Day")
+        self.assertEqual(hb[day], "New Year's Day")
+        self.assertEqual(hb.setdefault("2026-01-01", "Fallback"), "New Year's Day")
+
+        hb = CountryStub1(years=2026)
+        self.assertEqual(hb.setdefault(day, "Fallback"), "New Year's Day")
+        self.assertEqual(hb[day], "New Year's Day")
+
+        self.assertEqual(hb.setdefault("2026-01-02", "Custom"), "Custom")
+        self.assertEqual(hb[date(2026, 1, 2)], "Custom")
+
+        self.assertIsNone(hb.setdefault("2026-01-03"))
+        self.assertIsNone(hb.setdefault("2026-01-03", None))
+        self.assertNotIn(date(2026, 1, 3), hb)
+        self.assertEqual(hb.setdefault(day), "New Year's Day")
+
+        hb = CountryStub1(expand=False)
+        self.assertEqual(hb.setdefault(day, "Fallback"), "Fallback")
+        self.assertEqual(hb.years, set())
 
     def test_setitem(self):
         self.assertEqual(len(self.hb), 0)

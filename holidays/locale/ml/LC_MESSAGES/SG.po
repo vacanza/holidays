@@ -1,0 +1,107 @@
+#  holidays
+#  --------
+#  A fast, efficient Python library for generating country, province and state
+#  specific sets of holidays on the fly. It aims to make determining whether a
+#  specific date is a holiday as fast and flexible as possible.
+#
+#  Authors: Vacanza Team and individual contributors (see CONTRIBUTORS file)
+#           dr-prodigy <dr.prodigy.github@gmail.com> (c) 2017-2023
+#           ryanss <ryanssdev@icloud.com> (c) 2014-2017
+#  Website: https://github.com/vacanza/holidays
+#  License: MIT (see LICENSE file)
+#
+# Singapore holidays ml localization.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Holidays 0.112\n"
+"Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
+"POT-Creation-Date: 2026-12-14 18:08+0000\n"
+"PO-Revision-Date: 2026-12-15 00:30+0530\n"
+"Last-Translator: Avinash S <avinashshiva475@gmail.com>\n"
+"Language-Team: Holidays Localization Team\n"
+"Language: ml\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Lingva 5.0.7\n"
+"X-Source-Language: en_SG\n"
+
+#. %s (estimated).
+#, c-format
+msgid "%s (estimated)"
+msgstr "%s (ഏകദേശം)"
+
+#. %s (observed, estimated).
+#, c-format
+msgid "%s (observed, estimated)"
+msgstr "%s (പകരം അവധി, ഏകദേശം)"
+
+#. %s (observed).
+#, c-format
+msgid "%s (observed)"
+msgstr "%s (പകരം അവധി)"
+
+#. New Year's Day.
+msgid "New Year's Day"
+msgstr "പുതുവത്സര ദിനം"
+
+#. Chinese New Year.
+msgid "Chinese New Year"
+msgstr "ചൈനീസ് പുതുവത്സരം"
+
+#. Eid al-Fitr.
+msgid "Hari Raya Puasa"
+msgstr "ചെറിയ പെരുന്നാൾ"
+
+#. Second Day of Eid al-Fitr.
+msgid "Second Day of Hari Raya Puasa"
+msgstr "ചെറിയ പെരുന്നാളിന്റെ രണ്ടാം ദിവസം"
+
+#. Eid al-Adha.
+msgid "Hari Raya Haji"
+msgstr "ബലിപെരുന്നാൾ"
+
+#. Good Friday.
+msgid "Good Friday"
+msgstr "ദുഃഖവെള്ളി"
+
+#. Holy Saturday.
+msgid "Holy Saturday"
+msgstr "ദുഃഖശനി"
+
+#. Easter Monday.
+msgid "Easter Monday"
+msgstr "ഈസ്റ്റർ തിങ്കളാഴ്ച"
+
+#. Labor Day.
+msgid "Labour Day"
+msgstr "തൊഴിലാളി ദിനം"
+
+#. Vesak Day.
+msgid "Vesak Day"
+msgstr "വെസാക് ദിനം"
+
+#. National Day.
+msgid "National Day"
+msgstr "ദേശീയ ദിനം"
+
+#. Diwali.
+msgid "Deepavali"
+msgstr "ദീപാവലി"
+
+#. Christmas Day.
+msgid "Christmas Day"
+msgstr "ക്രിസ്മസ് ദിനം"
+
+#. Boxing Day.
+msgid "Boxing Day"
+msgstr "ബോക്സിംഗ് ദിനം"
+
+#. Polling Day.
+msgid "Polling Day"
+msgstr "വോട്ടെടുപ്പ് ദിനം"
+
+#. SG50 Public Holiday.
+msgid "SG50 Public Holiday"
+msgstr "SG50 പൊതു അവധി"

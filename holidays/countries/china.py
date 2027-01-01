@@ -54,6 +54,7 @@ class China(ObservedHolidayBase, ChineseCalendarHolidays, InternationalHolidays,
         * [2024 changes (Order #795)](https://web.archive.org/web/20241130063225/https://www.gov.cn/gongbao/2024/issue_11726/202411/content_6989774.html)
         * [2025](https://web.archive.org/web/20241130063235/https://www.gov.cn/gongbao/2024/issue_11726/202411/content_6989767.html)
         * [2026](https://web.archive.org/web/20251125134126/https://www.gov.cn/gongbao/2025/issue_12406/202511/content_7048922.html)
+        * [2027](https://web.archive.org/web/20261105122745/https://www.gov.cn/zhengce/content/202611/content_7085101.htm)
 
     Checked With:
         * <https://web.archive.org/web/20250213085558/https://www.officeholidays.com/countries/china/2023>
@@ -76,7 +77,7 @@ class China(ObservedHolidayBase, ChineseCalendarHolidays, InternationalHolidays,
     observed_label = tr("%s（补假）")
     supported_categories: tuple[str, ...] = (PUBLIC, HALF_DAY)
     default_language = "zh_CN"
-    supported_languages = ("en_US", "th", "zh_CN", "zh_TW")
+    supported_languages = ("en_US", "ko", "th", "zh_CN", "zh_TW")
     # Proclamation of the People's Republic of China on Oct 1, 1949.
     start_year = 1950
 
@@ -466,6 +467,13 @@ class ChinaStaticHolidays:
             (MAY, 5, MAY, 9),  # Labor Day
             (OCT, 6, SEP, 20),  # National Day
             (OCT, 7, OCT, 10),  # National Day
+        ),
+        2027: (
+            (FEB, 11, JAN, 31),  # Spring Festival
+            (FEB, 12, FEB, 14),  # Spring Festival
+            (MAY, 5, MAY, 8),  # Labor Day
+            (OCT, 6, SEP, 26),  # National Day
+            (OCT, 7, OCT, 9),  # National Day
         ),
     }
 

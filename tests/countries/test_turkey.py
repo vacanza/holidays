@@ -24,7 +24,7 @@ class TestTurkey(CommonCountryTests, TestCase):
         super().setUpClass(Turkey)
 
     def test_special_holidays(self):
-        self.assertHoliday("1999-12-31")
+        self.assertHolidayName("Genel tatil", "1999-12-31")
 
     def test_new_years_day(self):
         self.assertHolidayName("Yılbaşı", (f"{year}-01-01" for year in self.full_range))
@@ -50,13 +50,13 @@ class TestTurkey(CommonCountryTests, TestCase):
         self.assertNoHolidayName(name_2009, range(self.start_year, 2009))
 
     def test_ataturk_youth_and_sports_day(self):
-        name_1936 = "Gençlik ve Spor Bayramı"
+        name_1939 = "Gençlik ve Spor Bayramı"
         name_1981 = "Atatürk'ü Anma, Gençlik ve Spor Bayramı"
-        self.assertHolidayName(
-            name_1936, (f"{year}-05-19" for year in range(self.start_year, 1981))
-        )
+        self.assertHolidayName(name_1939, (f"{year}-05-19" for year in range(1939, 1981)))
         self.assertHolidayName(name_1981, (f"{year}-05-19" for year in range(1981, self.end_year)))
-        self.assertNoHolidayName(name_1936, range(1981, self.end_year))
+        self.assertNoHolidayName(
+            name_1939, range(self.start_year, 1939), range(1981, self.end_year)
+        )
         self.assertNoHolidayName(name_1981, range(self.start_year, 1981))
 
     def test_freedom_and_constitution_day(self):
@@ -79,9 +79,16 @@ class TestTurkey(CommonCountryTests, TestCase):
             (f"{year}-10-29" for year in self.full_range),
             (f"{year}-10-30" for year in range(self.start_year, 1981)),
         )
+        name_1936 = f"{name} (öğleden sonra)"
+        name_1981 = f"{name} (saat 13.00'ten)"
         self.assertHalfDayHolidayName(
-            f"{name} (saat 13.00'ten)", (f"{year}-10-28" for year in self.full_range)
+            name_1936, (f"{year}-10-28" for year in range(self.start_year, 1981))
         )
+        self.assertHalfDayHolidayName(
+            name_1981, (f"{year}-10-28" for year in range(1981, self.end_year))
+        )
+        self.assertNoHalfDayHolidayName(name_1936, range(1981, self.end_year))
+        self.assertNoHalfDayHolidayName(name_1981, range(self.start_year, 1981))
 
     def test_eid_al_fitr(self):
         name = "Ramazan Bayramı"
@@ -212,6 +219,27 @@ class TestTurkey(CommonCountryTests, TestCase):
             ("2023-08-30", "Zafer Bayramı"),
             ("2023-10-28", "Cumhuriyet Bayramı (saat 13.00'ten)"),
             ("2023-10-29", "Cumhuriyet Bayramı"),
+        )
+
+    def test_l10n_ar(self):
+        self.assertLocalizedHolidays(
+            "ar",
+            ("2023-01-01", "رأس السنة الميلادية"),
+            ("2023-04-20", "عيد الفطر (ابتداءً من الساعة 13:00)"),
+            ("2023-04-21", "عيد الفطر"),
+            ("2023-04-22", "عيد الفطر"),
+            ("2023-04-23", "عيد السيادة الوطنية والطفولة; عيد الفطر"),
+            ("2023-05-01", "عيد العمال والتضامن"),
+            ("2023-05-19", "عيد إحياء ذكرى أتاتورك والشباب والرياضة"),
+            ("2023-06-27", "عيد الأضحى (ابتداءً من الساعة 13:00)"),
+            ("2023-06-28", "عيد الأضحى"),
+            ("2023-06-29", "عيد الأضحى"),
+            ("2023-06-30", "عيد الأضحى"),
+            ("2023-07-01", "عيد الأضحى"),
+            ("2023-07-15", "يوم الديمقراطية والوحدة الوطنية"),
+            ("2023-08-30", "عيد النصر"),
+            ("2023-10-28", "يوم الجمهورية (ابتداءً من الساعة 13:00)"),
+            ("2023-10-29", "يوم الجمهورية"),
         )
 
     def test_l10n_en_us(self):

@@ -61,13 +61,28 @@ class NationalStockExchangeOfIndia(
         * [2024](https://web.archive.org/web/20250821071650/https://nsearchives.nseindia.com/content/circulars/CMTR59722.pdf)
         * [2025](https://web.archive.org/web/20250624132016/https://nsearchives.nseindia.com/content/circulars/CMTR65587.pdf)
         * [2026](https://web.archive.org/web/20260308055957/https://nsearchives.nseindia.com/content/circulars/CMTR71775.pdf)
+        * [2027](https://web.archive.org/web/20261231125605/https://nsearchives.nseindia.com/content/circulars/CMTR78111.pdf)
     """
 
     market = "XNSE"
     default_language = "en_IN"
     # %s (estimated).
     estimated_label = tr("%s (estimated)")
-    supported_languages = ("bn", "en_IN", "en_US", "gu", "hi", "kn", "ml", "mr", "pa", "ta", "te")
+    supported_languages = (
+        "bn",
+        "en_IN",
+        "en_US",
+        "gu",
+        "hi",
+        "kn",
+        "ml",
+        "mr",
+        "or",
+        "pa",
+        "ta",
+        "te",
+        "ur_PK",
+    )
     start_year = 2001
 
     def __init__(self, *args, islamic_show_estimated: bool = True, **kwargs):
@@ -223,6 +238,7 @@ class NationalStockExchangeOfIndiaHinduHolidays(_CustomHinduHolidays):
     MAHAVIR_JAYANTI_DATES = {
         2010: (MAR, 28),
         2016: (APR, 19),
+        2027: (APR, 19),
     }
 
     RAM_NAVAMI_DATES = {
@@ -231,7 +247,7 @@ class NationalStockExchangeOfIndiaHinduHolidays(_CustomHinduHolidays):
 
 
 class NationalStockExchangeOfIndiaIslamicHolidays(_CustomIslamicHolidays):
-    ASHURA_DATES_CONFIRMED_YEARS = (2001, 2026)
+    ASHURA_DATES_CONFIRMED_YEARS = (2001, 2027)
     ASHURA_DATES = {
         2006: (FEB, 9),
         2008: (JAN, 19),
@@ -239,7 +255,7 @@ class NationalStockExchangeOfIndiaIslamicHolidays(_CustomIslamicHolidays):
         2018: (SEP, 20),
     }
 
-    EID_AL_ADHA_DATES_CONFIRMED_YEARS = (2001, 2026)
+    EID_AL_ADHA_DATES_CONFIRMED_YEARS = (2001, 2027)
     EID_AL_ADHA_DATES = {
         2003: (FEB, 13),
         2005: (JAN, 21),
@@ -250,7 +266,7 @@ class NationalStockExchangeOfIndiaIslamicHolidays(_CustomIslamicHolidays):
         2016: (SEP, 13),
     }
 
-    EID_AL_FITR_DATES_CONFIRMED_YEARS = (2001, 2026)
+    EID_AL_FITR_DATES_CONFIRMED_YEARS = (2001, 2027)
     EID_AL_FITR_DATES = {
         2002: (DEC, 7),
         2006: (OCT, 25),

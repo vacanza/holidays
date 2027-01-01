@@ -10,10 +10,10 @@
 #  Website: https://github.com/vacanza/holidays
 #  License: MIT (see LICENSE file)
 
-from holidays.calendars.gregorian import _timedelta
+from holidays.calendars.gregorian import DEC, _timedelta
 from holidays.calendars.julian_revised import JULIAN_REVISED_CALENDAR
 from holidays.constants import HALF_DAY, PUBLIC
-from holidays.groups import ChristianHolidays, InternationalHolidays
+from holidays.groups import ChristianHolidays, InternationalHolidays, StaticHolidays
 from holidays.helpers import tr
 from holidays.mixins.child_entity import ChildEntity
 from holidays.observed_holiday_base import (
@@ -25,7 +25,7 @@ from holidays.observed_holiday_base import (
 )
 
 
-class Euronext(ObservedHolidayBase, ChristianHolidays, InternationalHolidays):
+class Euronext(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, StaticHolidays):
     """Euronext holidays.
 
     Euronext cash and derivatives markets (Amsterdam, Athens, Brussels, Dublin, Lisbon,
@@ -35,7 +35,10 @@ class Euronext(ObservedHolidayBase, ChristianHolidays, InternationalHolidays):
     References:
         * [2019-2020](https://web.archive.org/web/20191229072655/https://www.euronext.com/en/trade/trading-hours-holidays)
         * [Oslo 2019-2020](https://web.archive.org/web/20191214032113/https://www.oslobors.no/ob_eng/Oslo-Boers/About-Oslo-Boers/Opening-hours)
+        * [Milan 2021](https://web.archive.org/web/20210731183820/https://www.borsaitaliana.it/borsaitaliana/calendario-e-orari-di-negoziazione/calendario-borsa-orari-di-negoziazione.htm)
+        * [Milan 2022](https://web.archive.org/web/20220117042810/https://www.borsaitaliana.it/borsaitaliana/calendario-e-orari-di-negoziazione/calendario-borsa-orari-di-negoziazione.en.htm)
         * [2021-2026](https://web.archive.org/web/20261014184052/https://www.euronext.com/en/trading/trading-hours-holidays)
+        * [2027 Euronext holiday calendar](https://web.archive.org/web/20261207042619/https://www.euronext.com/en/media/16439/download)
         * [Athens](https://web.archive.org/web/20260529145754/https://athens.euronext.com/en/trade/trading-model/calendar)
     """
 
@@ -44,7 +47,7 @@ class Euronext(ObservedHolidayBase, ChristianHolidays, InternationalHolidays):
     default_language = "en_GB"
     # Substitute for %s.
     observed_label = tr("Substitute for %s")
-    supported_languages = ("el", "en_GB", "en_US", "fr", "it", "nl", "no", "pt_PT", "uk")
+    supported_languages = ("el", "en_GB", "en_US", "fr", "it", "nl", "no", "pt_PT", "uk", "zh_CN")
     supported_categories = (HALF_DAY, PUBLIC)
     subdivisions: tuple[str, ...] = (
         "XAMS",  # Amsterdam.
@@ -61,6 +64,7 @@ class Euronext(ObservedHolidayBase, ChristianHolidays, InternationalHolidays):
     def __init__(self, *args, **kwargs):
         ChristianHolidays.__init__(self)
         InternationalHolidays.__init__(self)
+        StaticHolidays.__init__(self, EuronextStaticHolidays)
         kwargs.setdefault("observed_rule", SAT_SUN_TO_NONE)
         super().__init__(*args, **kwargs)
 
@@ -183,17 +187,19 @@ class Euronext(ObservedHolidayBase, ChristianHolidays, InternationalHolidays):
         )
 
     def _populate_subdiv_xmil_public_holidays(self):
-        if self._year <= 2022:
+        # Borsa Italiana joined Euronext in 2021.
+        if self._year <= 2020:
             return None
 
         # Assumption Day.
         self._move_holiday_forced(self._add_assumption_of_mary_day(tr("Assumption Day")))
 
-        # Christmas Eve.
-        self._move_holiday_forced(self._add_christmas_eve(tr("Christmas Eve")))
+        if self._year != 2027:
+            # Christmas Eve.
+            self._move_holiday_forced(self._add_christmas_eve(tr("Christmas Eve")))
 
-        # New Year's Eve.
-        self._move_holiday_forced(self._add_new_years_eve(tr("New Year's Eve")))
+            # New Year's Eve.
+            self._move_holiday_forced(self._add_new_years_eve(tr("New Year's Eve")))
 
     def _populate_subdiv_xosl_public_holidays(self):
         # Maundy Thursday.
@@ -222,6 +228,17 @@ class Euronext(ObservedHolidayBase, ChristianHolidays, InternationalHolidays):
             # Wednesday before Easter.
             self._format_holiday_name(close_1pm_label, tr("Wednesday before Easter"))
         )
+
+
+class EuronextStaticHolidays:
+    special_xmil_half_day_holidays = {
+        2027: (
+            # Christmas Eve.
+            (DEC, 24, tr("Christmas Eve")),
+            # New Year's Eve.
+            (DEC, 31, tr("New Year's Eve")),
+        ),
+    }
 
 
 class ENX(Euronext):

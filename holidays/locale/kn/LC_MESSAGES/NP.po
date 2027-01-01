@@ -78,7 +78,7 @@ msgstr "ನೇಪಾಳಿ ಹೊಸ ವರ್ಷ"
 
 #. International Labor Day.
 msgid "अन्तर्राष्ट्रिय श्रम दिवस"
-msgstr "ಅಂತರರಾಷ್ಟ್ರೀಯ ಕಾರ್ಮಿಕ ದಿನ"
+msgstr "ಅಂತರರಾಷ್ಟ್ರೀಯ ಕಾರ್ಮಿಕರ ದಿನ"
 
 #. Constitution Day.
 msgid "संविधान दिवस"

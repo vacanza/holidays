@@ -1,0 +1,1105 @@
+#  holidays
+#  --------
+#  A fast, efficient Python library for generating country, province and state
+#  specific sets of holidays on the fly. It aims to make determining whether a
+#  specific date is a holiday as fast and flexible as possible.
+#
+#  Authors: Vacanza Team and individual contributors (see CONTRIBUTORS file)
+#           dr-prodigy <dr.prodigy.github@gmail.com> (c) 2017-2023
+#           ryanss <ryanssdev@icloud.com> (c) 2014-2017
+#  Website: https://github.com/vacanza/holidays
+#  License: MIT (see LICENSE file)
+#
+# India holidays as localization.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Holidays 0.111\n"
+"Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
+"POT-Creation-Date: 2026-12-13 23:56+0530\n"
+"PO-Revision-Date: 2026-12-13 23:57+0530\n"
+"Last-Translator: Himanshu Kumar Sahu <himanshusahu100@gmail.com>\n"
+"Language-Team: Holidays Localization Team\n"
+"Language: as\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Lingva 5.0.7\n"
+"X-Source-Language: en_IN\n"
+
+#. %s (estimated).
+#, c-format
+msgid "%s (estimated)"
+msgstr "%s (আনুমানিক)"
+
+#. Republic Day.
+msgid "Republic Day"
+msgstr "গণৰাজ্য দিৱস"
+
+#. Good Friday.
+msgid "Good Friday"
+msgstr "গুড ফ্ৰাইডে"
+
+#. Dr. B. R. Ambedkar's Birthday.
+msgid "Dr. B. R. Ambedkar's Jayanti"
+msgstr "ড° বি. আৰ. আম্বেদকাৰৰ জয়ন্তী"
+
+#. Independence Day.
+msgid "Independence Day"
+msgstr "স্বাধীনতা দিৱস"
+
+#. Mahatma Gandhi's Birthday.
+msgid "Mahatma Gandhi's Jayanti"
+msgstr "মহাত্মা গান্ধীৰ জয়ন্তী"
+
+#. Christmas.
+msgid "Christmas"
+msgstr "বৰদিন"
+
+#. Maha Shivaratri.
+msgid "Maha Shivaratri"
+msgstr "মহা শিৱৰাত্ৰি"
+
+#. Holi.
+msgid "Holi"
+msgstr "ফাকুৱা (হোলী)"
+
+#. Ram Navami.
+msgid "Ram Navami"
+msgstr "ৰাম নৱমী"
+
+#. Mahavira's Birthday.
+msgid "Mahavir Jayanti"
+msgstr "মহাবীৰ জয়ন্তী"
+
+#. Buddha Purnima.
+msgid "Buddha Purnima"
+msgstr "বুদ্ধ পূৰ্ণিমা"
+
+#. Janmashtami (Vaishnava).
+msgid "Janmashtami (Vaishnava)"
+msgstr "জন্মাষ্টমী (বৈষ্ণৱ)"
+
+#. Dussehra.
+msgid "Dussehra"
+msgstr "বিজয়া দশমী"
+
+#. Diwali.
+msgid "Diwali (Deepavali)"
+msgstr "দীপাৱলী"
+
+#. Guru Nanak's Birthday.
+msgid "Guru Nanak's Jayanti"
+msgstr "গুৰু নানক জয়ন্তী"
+
+#. Ashura.
+msgid "Muharram"
+msgstr "মহৰম"
+
+#. Prophet's Birthday.
+msgid "Milad-un-Nabi"
+msgstr "মিলাদ-উন-নবী"
+
+#. Eid al-Fitr.
+msgid "Id-ul-Fitr"
+msgstr "ঈদ-উল-ফিটৰ"
+
+#. Eid al-Adha.
+msgid "Id-ul-Zuha (Bakrid)"
+msgstr "ঈদ-উজ-জোহা (বকৰীদ)"
+
+#. New Year's Day.
+msgid "New Year's Day"
+msgstr "নৱবৰ্ষৰ দিন"
+
+#. Easter Sunday.
+msgid "Easter Sunday"
+msgstr "ইষ্টাৰ দেওবাৰ"
+
+#. Christmas Eve.
+msgid "Christmas Eve"
+msgstr "বৰদিনৰ আগদিন"
+
+#. Guru Gobind Singh's Birthday.
+msgid "Guru Gobind Singh's Jayanti"
+msgstr "গুৰু গোবিন্দ সিঙৰ জয়ন্তী"
+
+#. Lohri.
+msgid "Lohri"
+msgstr "লোহৰী"
+
+#. Makar Sankranti.
+msgid "Makar Sankranti"
+msgstr "মকৰ সংক্ৰান্তি"
+
+#. Magh Bihu.
+msgid "Magh Bihu"
+msgstr "মাঘ বিহু"
+
+#. Pongal.
+msgid "Pongal"
+msgstr "পোংগল"
+
+#. Basant Panchami / Shri Panchami.
+msgid "Basant Panchami / Shri Panchami"
+msgstr "বসন্ত পঞ্চমী / শ্ৰী পঞ্চমী"
+
+#. Guru Ravi Das's Birthday.
+msgid "Guru Ravi Das's Jayanti"
+msgstr "গুৰু ৰবিদাসৰ জয়ন্তী"
+
+#. Shivaji's Birthday.
+msgid "Shivaji's Jayanti"
+msgstr "শিৱাজী জয়ন্তী"
+
+#. Swami Dayanand Saraswati's Birthday.
+msgid "Swami Dayanand Saraswati's Jayanti"
+msgstr "স্বামী দয়ানন্দ সৰস্বতীৰ জয়ন্তী"
+
+#. Dolyatra.
+msgid "Dolyatra"
+msgstr "দৌল যাত্ৰা"
+
+#. Holika Dahan.
+msgid "Holika Dahan"
+msgstr "হোলিকা দহন"
+
+#. Chaitra Sukladi.
+msgid "Chaitra Sukladi"
+msgstr "চৈত্ৰ শুক্লাদি"
+
+#. Cheti Chand.
+msgid "Cheti Chand"
+msgstr "চেতী চান্দ"
+
+#. Gudi Padwa.
+msgid "Gudi Padwa"
+msgstr "গুড়ি পাডৱা"
+
+#. Ugadi.
+msgid "Ugadi"
+msgstr "উগাদি"
+
+#. Meshadi (Tamil New Year's Day).
+msgid "Meshadi (Tamil New Year's Day)"
+msgstr "মেষাদি (তামিল নৱবৰ্ষ)"
+
+#. Bohag Bihu.
+msgid "Bohag Bihu"
+msgstr "ব'হাগ বিহু"
+
+#. Vaisakhadi.
+msgid "Vaisakhadi"
+msgstr "বৈশাখাদি"
+
+#. Vaisakhi.
+msgid "Vaisakhi"
+msgstr "বৈশাখী"
+
+#. Vishu.
+msgid "Vishu"
+msgstr "বিষু"
+
+#. Guru Rabindranath's Birthday.
+msgid "Guru Rabindranath's Jayanti"
+msgstr "গুৰু ৰবীন্দ্ৰনাথ জয়ন্তী"
+
+#. Rath Yatra.
+msgid "Rath Yatra"
+msgstr "ৰথ যাত্ৰা"
+
+#. Raksha Bandhan.
+msgid "Raksha Bandhan"
+msgstr "ৰক্ষা বন্ধন"
+
+#. Parsi New Year.
+msgid "Parsi New Year"
+msgstr "পাৰ্চী নৱবৰ্ষ"
+
+#. Onam.
+msgid "Onam"
+msgstr "ওণম"
+
+#. Ganesh Chaturthi / Vinayak Chaturthi.
+msgid "Ganesh Chaturthi / Vinayak Chaturthi"
+msgstr "গণেশ চতুৰ্থী / বিনায়ক চতুৰ্থী"
+
+#. Ganesh Chaturthi.
+msgid "Ganesh Chaturthi"
+msgstr "গণেশ চতুৰ্থী"
+
+#. Vinayak Chaturthi.
+msgid "Vinayak Chaturthi"
+msgstr "বিনায়ক চতুৰ্থী"
+
+#. Dussehra (Saptami).
+msgid "Dussehra (Saptami)"
+msgstr "দুৰ্গাপূজা (সপ্তমী)"
+
+#. Dussehra (Mahashtami).
+msgid "Dussehra (Mahashtami)"
+msgstr "দুৰ্গাপূজা (মহাষ্টমী)"
+
+#. Dussehra (Mahanavami).
+msgid "Dussehra (Mahanavami)"
+msgstr "দুৰ্গাপূজা (মহানৱমী)"
+
+#. Maharishi Valmiki's Birthday.
+msgid "Maharshi Valmiki's Jayanti"
+msgstr "মহৰ্ষি বাল্মীকিৰ জয়ন্তী"
+
+#. Karaka Chaturthi (Karwa Chouth).
+msgid "Karaka Chaturthi (Karwa Chouth)"
+msgstr "কৰক চতুৰ্থী (কৰৱা চৌথ)"
+
+#. Diwali (South India).
+msgid "Deepavali (South India)"
+msgstr "দীপাৱলী (দক্ষিণ ভাৰত)"
+
+#. Naraka Chaturdashi.
+msgid "Naraka Chaturdashi"
+msgstr "নৰক চতুৰ্দশী"
+
+#. Govardhan Puja.
+msgid "Govardhan Puja"
+msgstr "গোৱৰ্ধন পূজা"
+
+#. Bhai Duj.
+msgid "Bhai Duj"
+msgstr "ভাতৃ-দ্বিতীয়া"
+
+#. Pratihar Shashthi or Surya Shashthi (Chhath Puja).
+msgid "Pratihar Shashthi or Surya Shashthi (Chhath Puja)"
+msgstr "প্ৰতিহাৰ ষষ্ঠী বা সূৰ্য ষষ্ঠী (ছট পূজা)"
+
+#. Guru Tegh Bahadur's Martyrdom Day.
+msgid "Guru Tegh Bahadur's Shaheedi Diwas"
+msgstr "গুৰু তেগ বাহাদুৰৰ শ্বহীদ দিৱস"
+
+#. Ali's Birthday.
+msgid "Hazarat Ali's Birthday"
+msgstr "হজৰত আলীৰ জন্মদিন"
+
+#. Jumu'atul-Wida.
+msgid "Jamat-Ul-Vida"
+msgstr "জামাত-উল-বিদা"
+
+#. First Flag Hoisting of Independent India by Netaji Subhas Chandra Bose.
+msgid "First Flag Hoisting of Independent India by Netaji Subhas Chandra Bose"
+msgstr "নেতাজী সুভাষ চন্দ্ৰ বসুৰ দ্বাৰা স্বাধীন ভাৰতৰ প্ৰথম পতাকা উত্তোলন"
+
+#. Babu Jagjivan Ram's Birthday.
+msgid "Babu Jagjivan Ram's Jayanti"
+msgstr "বাবু জগজীৱন ৰামৰ জয়ন্তী"
+
+#. Bhogi.
+msgid "Bhogi"
+msgstr "ভোগী"
+
+#. Kanuma.
+msgid "Kanuma"
+msgstr "কনুমা"
+
+#. Varalakshmi Vratam.
+msgid "Varalakshmi Vratam"
+msgstr "বৰলক্ষ্মী ব্ৰত"
+
+#. Durgashtami.
+msgid "Durgashtami"
+msgstr "দুৰ্গাষ্টমী"
+
+#. Boxing Day.
+msgid "Boxing Day"
+msgstr "বক্সিং ডে"
+
+#. Isra' and Mi'raj.
+msgid "Shab-I-Miraj"
+msgstr "শ্বব-ই-মিৰাজ"
+
+#. Eid al-Ghadir.
+msgid "Eid-e-Ghadeer"
+msgstr "ঈদ-এ-গাদীৰ"
+
+#. Statehood Day.
+msgid "Statehood Day"
+msgstr "ৰাজ্য প্ৰতিষ্ঠা দিৱস"
+
+#. Indigenous Faith Day.
+msgid "Indigenous Faith Day"
+msgstr "খিলঞ্জীয়া বিশ্বাস দিৱস"
+
+#. Mahashtami.
+msgid "Mahashtami"
+msgstr "মহাষ্টমী"
+
+#. Lingri Niki Sii Donyi Polo Yullo.
+msgid "Lingri Niki Sii Donyi Polo Yullo"
+msgstr "লিংগ্ৰি নিকি ছি ডনি প'ল' য়ুল্ল'"
+
+#. Netaji Subhas Chandra Bose's Birthday.
+msgid "Netaji Subhas Chandra Bose's Jayanti"
+msgstr "নেতাজী সুভাষ চন্দ্ৰ বসুৰ জয়ন্তী"
+
+#. Me-Dam-Me-Phi.
+msgid "Me-Dam-Me-Phi"
+msgstr "মে-ডাম-মে-ফী"
+
+#. Sati Sadhani Day.
+msgid "Sati Sadhani Divas"
+msgstr "সতী সাধনী দিৱস"
+
+#. May Day.
+msgid "May Day"
+msgstr "মে' দিৱস"
+
+#. Lachit Day.
+msgid "Lachit Divas"
+msgstr "লাচিত দিৱস"
+
+#. Assam Day.
+msgid "Asom Divas"
+msgstr "অসম দিৱস"
+
+#. Silpi Day.
+msgid "Silpi Divas"
+msgstr "শিল্পী দিৱস"
+
+#. Gurudev Kalicharan Brahma's Birthday.
+msgid "Gurudev Kalicharan Brahma's Jayanti"
+msgstr "গুৰুদেৱ কালীচৰণ ব্ৰহ্মৰ জয়ন্তী"
+
+#. Bishnu Prasad Rabha's Death Anniversary.
+msgid "Bishnu Prasad Rabha's Death Anniversary"
+msgstr "বিষ্ণুপ্ৰসাদ ৰাভা দিৱস"
+
+#. Kut.
+msgid "Kut"
+msgstr "কুট"
+
+#. Martyrs' Day.
+msgid "Shaheedi Divas"
+msgstr "শ্বহীদ দিৱস"
+
+#. Wangala Festival.
+msgid "Wangala Festival"
+msgstr "ৱাংগালা উৎসৱ"
+
+#. Mahasaptami.
+msgid "Mahasaptami"
+msgstr "মহাসপ্তমী"
+
+#. Chhath Puja.
+msgid "Chhath Puja"
+msgstr "ছট পূজা"
+
+#. Arbaeen.
+msgid "Chehlum"
+msgstr "চেহলুম"
+
+#. Karpuri Thakur's Birthday.
+msgid "Karpuri Thakur's Jayanti"
+msgstr "কৰ্পূৰী ঠাকুৰৰ জয়ন্তী"
+
+#. Rajendra Prasad's Birthday.
+msgid "Rajendra Prasad's Jayanti"
+msgstr "ৰাজেন্দ্ৰ প্ৰসাদৰ জয়ন্তী"
+
+#. Hartalika Teej.
+msgid "Hartalika Teej"
+msgstr "হৰিতালিকা তীজ"
+
+#. Vishwakarma Puja.
+msgid "Vishwakarma Puja"
+msgstr "বিশ্বকৰ্মা পূজা"
+
+#. Anant Chaturdashi.
+msgid "Anant Chaturdashi"
+msgstr "অনন্ত চতুৰ্দশী"
+
+#. Jor Mela Fatehgarh Sahib.
+msgid "Jor Mela Fatehgarh Sahib"
+msgstr "জোৰ মেলা ফতেহগড় চাহিব"
+
+#. Guru Arjun Dev's Martyrdom Day.
+msgid "Guru Arjun Dev's Shaheedi Diwas"
+msgstr "গুৰু অৰ্জুন দেৱৰ শ্বহীদ দিৱস"
+
+#. Sant Kabir's Birthday.
+msgid "Sant Kabir's Jayanti"
+msgstr "সন্ত কবীৰৰ জয়ন্তী"
+
+#. Maharaj Agrasen's Birthday.
+msgid "Maharaj Agrasen's Jayanti"
+msgstr "মহাৰাজ অগ্ৰসেনৰ জয়ন্তী"
+
+#. International Day of the World's Indigenous Peoples.
+msgid "International Day of Adivasi Peoples"
+msgstr "আন্তঃৰাষ্ট্ৰীয় খিলঞ্জীয়া দিৱস"
+
+#. Guru Ghasidas's Birthday.
+msgid "Guru Ghasidas's Jayanti"
+msgstr "গুৰু ঘাছিদাসৰ জয়ন্তী"
+
+#. Maa Shakambhari's Birthday.
+msgid "Maa Shakambhari's Jayanti"
+msgstr "মা শাকম্ভৰী জয়ন্তী"
+
+#. Cherchera.
+msgid "Cherchera"
+msgstr "ছেৰছেৰা"
+
+#. Hareli.
+msgid "Hareli"
+msgstr "হাৰেলী"
+
+#. Savitribai Phule's Birthday.
+msgid "Savitribai Phule's Jayanti"
+msgstr "সাৱিত্ৰীবাই ফুলেৰ জয়ন্তী"
+
+#. Gend Singh's Martyrdom Day.
+msgid "Gend Singh's Shaheedi Diwas"
+msgstr "গেণ্ড সিঙৰ শ্বহীদ দিৱস"
+
+#. Veerangana Avantibai's Martyrdom Day.
+msgid "Veerangana Avantibai's Shaheedi Diwas"
+msgstr "বীৰাংগনা অৱন্তীবাইৰ শ্বহীদ দিৱস"
+
+#. Veerangana Durgavati's Martyrdom Day.
+msgid "Veerangana Durgavati's Shaheedi Diwas"
+msgstr "বীৰাংগনা দুৰ্গাৱতীৰ শ্বহীদ দিৱস"
+
+#. Shaheed Veer Narayan Singh's Martyrdom Day.
+msgid "Shaheed Veer Narayan Singh's Shaheedi Diwas"
+msgstr "শ্বহীদ বীৰ নাৰায়ণ সিঙৰ শ্বহীদ দিৱস"
+
+#. Shri Vallabhacharya's Birthday.
+msgid "Shri Vallabhacharya's Jayanti"
+msgstr "শ্ৰী বল্লভাচাৰ্যৰ জয়ন্তী"
+
+#. Lord Shri Parshuram's Birthday.
+msgid "Bhagvan Shri Parshuram's Jayanti"
+msgstr "ভগৱান শ্ৰী পৰশুৰাম জয়ন্তী"
+
+#. Adi Shankaracharya's Birthday.
+msgid "Adi Shankaracharya's Jayanti"
+msgstr "আদি শংকৰাচাৰ্যৰ জয়ন্তী"
+
+#. Maharana Pratap's Birthday.
+msgid "Maharana Pratap's Jayanti"
+msgstr "মহাৰাণা প্ৰতাপৰ জয়ন্তী"
+
+#. Mahesh Navami.
+msgid "Mahesh Navami"
+msgstr "মহেশ নৱমী"
+
+#. Naag Panchami.
+msgid "Naag Panchami"
+msgstr "নাগ পঞ্চমী"
+
+#. Harchath.
+msgid "Harchath"
+msgstr "হৰছঠ"
+
+#. Sarva Pitra Moksha Amavasya.
+msgid "Sarva Pitra Moksha Amavasya"
+msgstr "সৰ্ব পিতৃ মোক্ষ অমাৱস্যা"
+
+#. Maharaj Ajmodh Dev's Birthday.
+msgid "Maharaj Ajmodh Dev's Jayanti"
+msgstr "মহাৰাজ আজমোধ দেৱৰ জয়ন্তী"
+
+#. Sant Guru Tekchand Maharaj Samadhi Utsav.
+msgid "Sant Guru Tekchand Maharaj Samadhi Utsav"
+msgstr "সন্ত গুৰু টেকচন্দ মহাৰাজ সমাধি উৎসৱ"
+
+#. Dattatreya's Birthday.
+msgid "Dattatreya's Jayanti"
+msgstr "দত্তাত্ৰেয় জয়ন্তী"
+
+#. Parsi New Year (Shahenshahi).
+msgid "Parsi New Year (Shahenshahi)"
+msgstr "পাৰ্চী নৱবৰ্ষ (শ্বহেনশ্বাহী)"
+
+#. Saint Francis Xavier's Day.
+msgid "Saint Francis Xavier's Day"
+msgstr "ছেইণ্ট ফ্ৰান্সিছ জেভিয়াৰ দিৱস"
+
+#. Goa Liberation Day.
+msgid "Goa Liberation Day"
+msgstr "গোৱা মুক্তি দিৱস"
+
+#. Ganesh Chaturthi (Day 2).
+msgid "Ganesh Chaturthi (Day 2)"
+msgstr "গণেশ চতুৰ্থী (দ্বিতীয় দিন)"
+
+#. Saint Joseph Vaz's Day.
+msgid "Saint Joseph Vaz's Day"
+msgstr "ছেইণ্ট জোচেফ ভাজ দিৱস"
+
+#. Maundy Thursday.
+msgid "Maundy Thursday"
+msgstr "মণ্ডি বৃহস্পতিবাৰ"
+
+#. Sacred Heart.
+msgid "Feast of Sacred Heart of Jesus"
+msgstr "যীশুৰ পৱিত্ৰ হৃদয়ৰ উৎসৱ"
+
+#. All Souls' Day.
+msgid "All Souls' Day"
+msgstr "অল ছউলছ ডে"
+
+#. Immaculate Conception.
+msgid "Feast of Immaculate Conception of Mary"
+msgstr "মেৰীৰ নিষ্কলংক গৰ্ভধাৰণ উৎসৱ"
+
+#. New Year's Eve.
+msgid "New Year's Eve"
+msgstr "বৰ্ষশেষৰ দিন"
+
+#. Sardar Vallabhbhai Patel's Birthday.
+msgid "Sardar Vallabhbhai Patel's Jayanti"
+msgstr "চৰ্দাৰ বল্লভভাই পেটেলৰ জয়ন্তী"
+
+#. Uttarayan.
+msgid "Uttarayan"
+msgstr "উত্তৰায়ণ"
+
+#. Samvatsari Day.
+msgid "Samvatsari Day"
+msgstr "সংবৎসৰী দিৱস"
+
+#. Gujarati New Year.
+msgid "Vikram Samvat New Year"
+msgstr "বিক্ৰম সংবৎ নৱবৰ্ষ"
+
+#. Vassi Uttarayan.
+msgid "Vassi Uttarayan"
+msgstr "ৱাসী উত্তৰায়ণ"
+
+#. Hatkeshwar's Birthday.
+msgid "Hatkeshwar's Jayanti"
+msgstr "হাটকেশ্বৰ জয়ন্তী"
+
+#. Hanuman's Birthday.
+msgid "Hanuman's Jayanti"
+msgstr "হনুমান জয়ন্তী"
+
+#. Dev Diwali.
+msgid "Dev Diwali"
+msgstr "দেৱ দীপাৱলী"
+
+#. Shaheed-e-Azam Bhagat Singh, Sukhdev and Rajguru's Martyrdom Day.
+msgid "Shaheed-e-Azam Bhagat Singh, Sukhdev and Rajguru's Shaheedi Diwas"
+msgstr "শ্বহীদ-এ-আজম ভগত সিং, সুখদেৱ আৰু ৰাজগুৰুৰ শ্বহীদ দিৱস"
+
+#. Shaheed Udham Singh's Martyrdom Day.
+msgid "Shaheed Udham Singh's Shaheedi Diwas"
+msgstr "শ্বহীদ উধম সিঙৰ শ্বহীদ দিৱস"
+
+#. Haryana War Heroes' Martyrdom Day.
+msgid "Haryana War Heroes' Shaheedi Diwas"
+msgstr "হাৰিয়ানাৰ যুদ্ধ বীৰসকলৰ শ্বহীদ দিৱস"
+
+#. Haryana Day.
+msgid "Haryana Day"
+msgstr "হাৰিয়ানা দিৱস"
+
+#. Sir Chottu Ram's Birthday.
+msgid "Sir Chottu Ram's Jayanti"
+msgstr "ছাৰ ছোটু ৰামৰ জয়ন্তী"
+
+#. Vishwakarma Day.
+msgid "Vishwakarma Day"
+msgstr "বিশ্বকৰ্মা দিৱস"
+
+#. Akshay Tritiya.
+msgid "Akshay Tritiya"
+msgstr "অক্ষয় তৃতীয়া"
+
+#. Shaheed Udham Singh's Birthday.
+msgid "Shaheed Udham Singh's Jayanti"
+msgstr "শ্বহীদ উধম সিঙৰ জয়ন্তী"
+
+#. Himachal Day.
+msgid "Himachal Day"
+msgstr "হিমাচল দিৱস"
+
+#. Karwa Chouth.
+msgid "Karwa Chouth"
+msgstr "কৰৱা চৌথ"
+
+#. Maharaja Hari Singh's Birthday.
+msgid "Maharaja Hari Singh's Jayanti"
+msgstr "মহাৰাজা হৰি সিঙৰ জয়ন্তী"
+
+#. Accession Day.
+msgid "Accession Day"
+msgstr "চামিলকৰণ দিৱস"
+
+#. 1st Navratra.
+msgid "1st Navratra"
+msgstr "প্ৰথম নৱৰাত্ৰি"
+
+#. Baisakhi.
+msgid "Baisakhi"
+msgstr "বৈশাখী"
+
+#. Mahanavami.
+msgid "Mahanavami"
+msgstr "মহানৱমী"
+
+#. Nowruz.
+msgid "Nauroz"
+msgstr "নৱৰোজ"
+
+#. Karma Puja.
+msgid "Karma Puja"
+msgstr "কৰম পূজা"
+
+#. Labor Day.
+msgid "Majdoor Diwas"
+msgstr "শ্ৰমিক দিৱস"
+
+#. Hul Diwas.
+msgid "Hul Diwas"
+msgstr "হুল দিৱস"
+
+#. Karnataka Rajyotsava.
+msgid "Karnataka Rajyotsava"
+msgstr "কৰ্ণাটক ৰাজ্যোৎসৱ"
+
+#. Holy Saturday.
+msgid "Holy Saturday"
+msgstr "পৱিত্ৰ শনিবাৰ"
+
+#. Mannam's Birthday.
+msgid "Mannam's Jayanti"
+msgstr "মান্নাম জয়ন্তী"
+
+#. Ayyankali's Birthday.
+msgid "Ayyankali's Jayanti"
+msgstr "আয়ানকালিৰ জয়ন্তী"
+
+#. Shri Narayana Guru's Death Anniversary.
+msgid "Shri Narayana Guru's Death Anniversary"
+msgstr "শ্ৰী নাৰায়ণ গুৰুৰ মৃত্যু বাৰ্ষিকী"
+
+#. Karkadaka Vavu.
+msgid "Karkadaka Vavu"
+msgstr "কৰ্কটক ৱাভু"
+
+#. Onam (Day 2).
+msgid "Onam (Day 2)"
+msgstr "ওণম (দ্বিতীয় দিন)"
+
+#. Onam (Day 1).
+msgid "Onam (Day 1)"
+msgstr "ওণম (প্ৰথম দিন)"
+
+#. Onam (Day 3).
+msgid "Onam (Day 3)"
+msgstr "ওণম (তৃতীয় দিন)"
+
+#. Onam (Day 4).
+msgid "Onam (Day 4)"
+msgstr "ওণম (চতুৰ্থ দিন)"
+
+#. Shri Narayana Guru's Birthday.
+msgid "Shri Narayana Guru's Jayanti"
+msgstr "শ্ৰী নাৰায়ণ গুৰু জয়ন্তী"
+
+#. Vijayadashami.
+msgid "Vijayadashami"
+msgstr "বিজয়া দশমী"
+
+#. Chhatrapati Shivaji Maharaj's Birthday.
+msgid "Chhatrapati Shivaji Maharaj's Jayanti"
+msgstr "ছত্ৰপতি শিৱাজী মহাৰাজৰ জয়ন্তী"
+
+#. Maharashtra Day.
+msgid "Maharashtra Day"
+msgstr "মহাৰাষ্ট্ৰ দিৱস"
+
+#. Diwali (Bali Pratipada).
+msgid "Diwali (Bali Pratipada)"
+msgstr "দীপাৱলী (বলি প্ৰতিপদা)"
+
+#. U Tirot Sing's Death Anniversary.
+msgid "U Tirot Sing's Death Anniversary"
+msgstr "ইউ টিৰট সিঙৰ মৃত্যু বাৰ্ষিকী"
+
+#. Seng Kut Snem.
+msgid "Seng Kut Snem"
+msgstr "চেং কুট স্নেম"
+
+#. Pa Togan Nengminja Sangma's Death Anniversary.
+msgid "Pa Togan Nengminja Sangma's Death Anniversary"
+msgstr "পা টগান নেংমিনজা চাংমাৰ মৃত্যু বাৰ্ষিকী"
+
+#. U Soso Thama's Death Anniversary.
+msgid "U Soso Thama's Death Anniversary"
+msgstr "ইউ ছ'ছ' থামাৰ মৃত্যু বাৰ্ষিকী"
+
+#. Christmas Festival.
+msgid "Christmas Festival"
+msgstr "বৰদিনৰ উৎসৱ"
+
+#. U Kiang Nongbah's Death Anniversary.
+msgid "U Kiang Nongbah's Death Anniversary"
+msgstr "ইউ কিয়াং নংবাহৰ মৃত্যু বাৰ্ষিকী"
+
+#. Maharaja Gambhir Singh's Death Anniversary.
+msgid "Maharaja Gambhir Singh's Death Anniversary"
+msgstr "মহাৰাজা গম্ভীৰ সিঙৰ মৃত্যু বাৰ্ষিকী"
+
+#. Lui Ngai Ni.
+msgid "Lui Ngai Ni"
+msgstr "লুই ঙাই নি"
+
+#. Khongjom Day.
+msgid "Khongjom Day"
+msgstr "খংজম দিৱস"
+
+#. Patriot's Day.
+msgid "Patriot's Day"
+msgstr "দেশপ্ৰেমিক দিৱস"
+
+#. Nupi-Lal.
+msgid "Nupi-Lal"
+msgstr "নুপি-লাল"
+
+#. Gaan-Ngai.
+msgid "Gaan-Ngai"
+msgstr "গান-ঙাই"
+
+#. Mera Chaoren Houba.
+msgid "Mera Chaoren Houba"
+msgstr "মেৰা চাওৰেন হৌবা"
+
+#. Players' Day.
+msgid "Players' Day"
+msgstr "খেলুৱৈ দিৱস"
+
+#. Post Christmas.
+msgid "Post Christmas"
+msgstr "বৰদিনৰ পিছৰ দিন"
+
+#. Tribal Pride Day.
+msgid "Janjatiya Gaurav Divas"
+msgstr "জনজাতীয় গৌৰৱ দিৱস"
+
+#. Hemu Kalani's Martyrdom Day.
+msgid "Hemu Kalani's Shaheedi Diwas"
+msgstr "হেমু কালানীৰ শ্বহীদ দিৱস"
+
+#. Mahatma Jyotiba Phule's Birthday.
+msgid "Mahatma Jyotiba Phule's Jayanti"
+msgstr "মহাত্মা জ্যোতিবা ফুলেৰ জয়ন্তী"
+
+#. Durgadas Rathore's Birthday.
+msgid "Durgadas Rathore's Jayanti"
+msgstr "দুৰ্গাদাস ৰাথোৰৰ জয়ন্তী"
+
+#. International Day of Persons with Disabilities.
+msgid "Vishva Divyang Divas"
+msgstr "বিশ্ব দিব্যাংগ দিৱস"
+
+#. Maharishi Guru Gokuldas's Birthday.
+msgid "Maharshi Guru Gokuldas's Jayanti"
+msgstr "মহৰ্ষি গুৰু গোকুলদাসৰ জয়ন্তী"
+
+#. Lord Meenesh's Birthday.
+msgid "Bhagvan Meenesh's Jayanti"
+msgstr "ভগৱান মীনেশৰ জয়ন্তী"
+
+#. Guru Purnima.
+msgid "Guru Purnima"
+msgstr "গুৰু পূৰ্ণিমা"
+
+#. Tulsidas's Birthday.
+msgid "Tulsidas's Jayanti"
+msgstr "তুলসীদাসৰ জয়ন্তী"
+
+#. Dol Gyaras.
+msgid "Dol Gyaras"
+msgstr "দৌল গ্যাৰস"
+
+#. Post New Year.
+msgid "Post New Year"
+msgstr "নৱবৰ্ষৰ পিছৰ দিন"
+
+#. Missionary Day.
+msgid "Missionary Day"
+msgstr "মিছনেৰী দিৱস"
+
+#. Chapchar Kut.
+msgid "Chapchar Kut"
+msgstr "চাপচাৰ কুট"
+
+#. Young Mizo Association's Day.
+msgid "Young Mizo Association's Day"
+msgstr "য়ং মিজো এছ'চিয়েচন দিৱস"
+
+#. Peace Accord Day.
+msgid "Remna Ni"
+msgstr "ৰেমনা নি"
+
+#. Mizo Hmeichhe Insuihkhawm Pawl's Day.
+msgid "Mizo Hmeichhe Insuihkhawm Pawl's Day"
+msgstr "মিজো হ্মেইছে ইনছুইখাৱম পাৱল দিৱস"
+
+#. Zomi Namni.
+msgid "Zomi Namni"
+msgstr "জ'মি নামনি"
+
+#. Post Christmas (Day 3).
+msgid "Post Christmas (Day 3)"
+msgstr "বৰদিনৰ পিছৰ দিন (তৃতীয় দিন)"
+
+#. Post Christmas (Day 4).
+msgid "Post Christmas (Day 4)"
+msgstr "বৰদিনৰ পিছৰ দিন (চতুৰ্থ দিন)"
+
+#. Dola Purnima.
+msgid "Dola Purnima"
+msgstr "দৌল পূৰ্ণিমা"
+
+#. Utkal Day.
+msgid "Utkal Divas"
+msgstr "উৎকল দিৱস"
+
+#. Maha Visuva Sankranti.
+msgid "Maha Visuva Sankranti"
+msgstr "মহাবিষুৱ সংক্ৰান্তি"
+
+#. Mahalaya.
+msgid "Mahalaya"
+msgstr "মহালয়া"
+
+#. Puducherry De Jure Transfer Day.
+msgid "Puducherry De Jure Transfer Day"
+msgstr "পুডুচেৰীৰ আইনী হস্তান্তৰ দিৱস"
+
+#. Puducherry Liberation Day.
+msgid "Puducherry Liberation Day"
+msgstr "পুডুচেৰী মুক্তি দিৱস"
+
+#. Thiruvalluvar Day.
+msgid "Thiruvalluvar Day"
+msgstr "তিৰুৱল্লুভৰ দিৱস"
+
+#. Vishu (Day 2).
+msgid "Vishu (Day 2)"
+msgstr "বিষু (দ্বিতীয় দিন)"
+
+#. Tamil New Year.
+msgid "Puthandu"
+msgstr "পুথাণ্ডু"
+
+#. Ayudha Puja.
+msgid "Ayudha Puja"
+msgstr "আয়ুধ পূজা"
+
+#. Guru Nabha Dass's Birthday.
+msgid "Guru Nabha Dass's Jayanti"
+msgstr "গুৰু নাভা দাসৰ জয়ন্তী"
+
+#. Kartar Singh Sarabha's Martyrdom Day.
+msgid "Kartar Singh Sarabha's Shaheedi Diwas"
+msgstr "কৰতাৰ সিং সৰাভাৰ শ্বহীদ দিৱস"
+
+#. International Women's Day.
+msgid "International Women's Day"
+msgstr "আন্তঃৰাষ্ট্ৰীয় নাৰী দিৱস"
+
+#. Maharaja Ranjit Singh's Death Anniversary.
+msgid "Maharaja Ranjit Singh's Death Anniversary"
+msgstr "মহাৰাজা ৰঞ্জিত সিঙৰ মৃত্যু বাৰ্ষিকী"
+
+#. Bhagat Singh's Birthday.
+msgid "Bhagat Singh's Jayanti"
+msgstr "ভগত সিঙৰ জয়ন্তী"
+
+#. Baba Banda Singh Bahadur's Birthday.
+msgid "Baba Banda Singh Bahadur's Jayanti"
+msgstr "বাবা বন্দা সিং বাহাদুৰৰ জয়ন্তী"
+
+#. New Punjab Day.
+msgid "New Punjab Day"
+msgstr "নতুন পঞ্জাব দিৱস"
+
+#. Saragarhi Day.
+msgid "Saragarhi Day"
+msgstr "সাৰাগড়ী দিৱস"
+
+#. Satguru Ram Singh's Birthday.
+msgid "Satguru Ram Singh's Jayanti"
+msgstr "সৎগুৰু ৰাম সিঙৰ জয়ন্তী"
+
+#. Hola Mohalla.
+msgid "Hola Mohalla"
+msgstr "হোলা মহল্লা"
+
+#. Nirjala Ekadashi.
+msgid "Nirjala Ekadashi"
+msgstr "নিৰ্জলা একাদশী"
+
+#. Khejarli's Martyrdom Day.
+msgid "Khejarli's Shaheedi Diwas"
+msgstr "খেজৰলী শ্বহীদ দিৱস"
+
+#. Sharad Navratri.
+msgid "Sharad Navratri"
+msgstr "শৰদ নৱৰাত্ৰি"
+
+#. Gadge Maharaj's Birthday.
+msgid "Gadge Maharaj's Jayanti"
+msgstr "গাদগে মহাৰাজৰ জয়ন্তী"
+
+#. Akhil Sikkim Khas Chettri Bahun Kalyan Sangh's Foundation Day
+msgid "Akhil Sikkim Khas Chettri Bahun Kalyan Sangh's Foundation Day"
+msgstr "অখিল ছিকিম খছ ক্ষেত্ৰী বাহুন কল্যাণ সংঘৰ প্ৰতিষ্ঠা দিৱস"
+
+#. Sikkim State Day.
+msgid "Sikkim State Day"
+msgstr "ছিকিম ৰাজ্য দিৱস"
+
+#. Bhanu's Birthday.
+msgid "Bhanu's Jayanti"
+msgstr "ভানু জয়ন্তী"
+
+#. Nepali Bhasa Manyata Day.
+msgid "Nepali Bhasa Manyata Diwas"
+msgstr "নেপালী ভাষা স্বীকৃতি দিৱস"
+
+#. Late Nar Bahadur Bhandari's Birthday.
+msgid "Late Nar Bahadur Bhandari's Jayanti"
+msgstr "প্ৰয়াত নৰ বাহাদুৰ ভাণ্ডাৰীৰ জয়ন্তী"
+
+#. Sonam Lochhar.
+msgid "Sonam Lochhar"
+msgstr "ছোনাম লোছাৰ"
+
+#. Tamu Lochhar.
+msgid "Tamu Lochhar"
+msgstr "তামু লোছাৰ"
+
+#. Late Tenzing Norgay Sherpa's Birthday.
+msgid "Late Tenzing Norgay Sherpa's Jayanti"
+msgstr "প্ৰয়াত তেনজিং নৰ্গে শ্বেৰ্পাৰ জয়ন্তী"
+
+#. The Dalai Lama's Birthday.
+msgid "The Dalai Lama's Jayanti"
+msgstr "দালাই লামাৰ জয়ন্তী"
+
+#. Drivers' Day.
+msgid "Sarathi Diwas"
+msgstr "সাৰথি দিৱস"
+
+#. Satya Sai Baba of Puttaparthi's Birthday.
+msgid "Satya Sai Baba of Puttaparthi's Jayanti"
+msgstr "পুট্টাপৰ্থীৰ সত্য সাই বাবাৰ জয়ন্তী"
+
+#. Uzhavar Thirunal.
+msgid "Uzhavar Thirunal"
+msgstr "উঝাৱৰ তিৰুনাল"
+
+#. Bonalu.
+msgid "Bonalu"
+msgstr "বোনালু"
+
+#. Bathukamma.
+msgid "Bathukamma"
+msgstr "বথুকাম্মা"
+
+#. Maharaja Bir Bikram Kishore Manikya Bahadur's Birthday.
+msgid "Maharaja Bir Bikram Kishore Manikya Bahadur's Jayanti"
+msgstr "মহাৰাজা বীৰ বিক্ৰম কিশোৰ মাণিক্য বাহাদুৰৰ জয়ন্তী"
+
+#. Bengali New Year.
+msgid "Pohela Boishakh"
+msgstr "পহিলা ব'হাগ"
+
+#. Garia Puja.
+msgid "Garia Puja"
+msgstr "গৰিয়া পূজা"
+
+#. Kharchi Puja.
+msgid "Kharchi Puja"
+msgstr "খাৰ্চি পূজা"
+
+#. Ker Puja.
+msgid "Ker Puja"
+msgstr "কেৰ পূজা"
+
+#. Harela.
+msgid "Harela"
+msgstr "হাৰেলা"
+
+#. Easter Monday.
+msgid "Easter Monday"
+msgstr "ইষ্টাৰ সোমবাৰ"
+
+#. Veer Kesari Chand's Martyrdom Day.
+msgid "Veer Kesari Chand's Shaheedi Diwas"
+msgstr "বীৰ কেশৰী চান্দৰ শ্বহীদ দিৱস"
+
+#. Chitragupt's Birthday.
+msgid "Chitragupt's Jayanti"
+msgstr "চিত্ৰগুপ্ত জয়ন্তী"
+
+#. Maharishi Kashyap and Maharaj Nishad Raj's Graha Birthday.
+msgid "Maharshi Kashyap and Maharaj Nishad Raj's Graha Jayanti"
+msgstr "মহৰ্ষি কশ্যপ আৰু মহাৰাজ নিষাদ ৰাজৰ গ্ৰহ জয়ন্তী"
+
+#. Chandrashekhar's Birthday.
+msgid "Chandrashekhar's Jayanti"
+msgstr "চন্দ্ৰশেখৰৰ জয়ন্তী"
+
+#. Acharya Narendra Dev's Birthday.
+msgid "Acharya Narendra Dev's Jayanti"
+msgstr "আচাৰ্য নৰেন্দ্ৰ দেৱৰ জয়ন্তী"
+
+#. Veerangana Uda Devi's Martyrdom Day.
+msgid "Veerangana Uda Devi's Shaheedi Diwas"
+msgstr "বীৰাংগনা উদা দেৱীৰ শ্বহীদ দিৱস"
+
+#. Chaudhary Charan Singh's Birthday.
+msgid "Chaudhary Charan Singh's Jayanti"
+msgstr "চৌধুৰী চৰণ সিঙৰ জয়ন্তী"
+
+#. Swami Vivekananda's Birthday.
+msgid "Swami Vivekananda's Jayanti"
+msgstr "স্বামী বিবেকানন্দৰ জয়ন্তী"
+
+#. Rabindranath Tagore's Birthday.
+msgid "Rabindranath Tagore's Jayanti"
+msgstr "ৰবীন্দ্ৰনাথ ঠাকুৰৰ জয়ন্তী"
+
+#. Birsa Munda's Birthday.
+msgid "Birsa Munda's Jayanti"
+msgstr "বিৰছা মুণ্ডাৰ জয়ন্তী"
+
+#. Kali Puja.
+msgid "Kali Puja"
+msgstr "কালী পূজা"
+
+#. Basant Panchami.
+msgid "Basant Panchami"
+msgstr "বসন্ত পঞ্চমী"
+
+#. Shri Panchami.
+msgid "Shri Panchami"
+msgstr "শ্ৰী পঞ্চমী"
+
+#. Janmashtami (Smarta).
+msgid "Janmashtami (Smarta)"
+msgstr "জন্মাষ্টমী (স্মাৰ্ত)"
+
+#. Kerala Assembly Election Day.
+msgid "Kerala Assembly Election Day"
+msgstr "কেৰালা বিধানসভা নিৰ্বাচন দিৱস"
+
+#. Ram Mandir Pran Pratishtha.
+msgid "Ram Mandir Pran Pratishtha"
+msgstr "ৰাম মন্দিৰ প্ৰাণ প্ৰতিষ্ঠা"

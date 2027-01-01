@@ -32,6 +32,7 @@ function holidayDownloads() {
                     this.manifest = await localResponse.json();
                     this.fetchMode = 'local';
                 } catch (e) {
+                    // Local assets may be unavailable; fall back to the hosted manifest.
                     const remoteResponse = await fetch(this.remoteBaseUrl + 'ics/index.json');
                     this.manifest = await remoteResponse.json();
                     this.fetchMode = 'remote';
@@ -44,7 +45,7 @@ function holidayDownloads() {
         },
 
         // Formatting Helper Functions
-        formatLabel: (str) => str.charAt(0).toUpperCase() + str.slice(1).replace(/_/g, ' '),
+        formatLabel: (str) => str.charAt(0).toUpperCase() + str.slice(1).replaceAll('_', ' '),
         _getPath: function(cat, ext) {
             return `ics/${this.type}/${this.selectedEntity}/${this.selectedSubdiv}_${this.selectedLang}_${cat}.${ext}`;
         },
@@ -89,7 +90,7 @@ function holidayDownloads() {
         get filename() {
             if (!this.selectedEntity) return '';
 
-            const name = (this.activeData?.name || this.selectedEntity).replace(/ /g, '-');
+            const name = (this.activeData?.name || this.selectedEntity).replaceAll(' ', '-');
             const sub = this.selectedSubdiv !== 'ALL' ? this.selectedSubdiv : '';
             const cat = this.selectedCategory === 'ALL' ? 'all' : this.selectedCategory;
             const years = this.startYear !== this.endYear ? `${this.startYear}-${this.endYear}` : this.startYear;
@@ -143,7 +144,10 @@ function holidayDownloads() {
 
         // Update Preview Data
         async updatePreview() {
-            if (!this.selectedEntity) return (this.previewYears = []);
+            if (!this.selectedEntity) {
+                this.previewYears = [];
+                return this.previewYears;
+            }
 
             // Abort previous requests if a new one is triggered
             if (this.abortController) {
@@ -206,8 +210,8 @@ function holidayDownloads() {
             const results = await Promise.all(fetches);
 
             const dynamicHeader = results
-                .find(text => text)
-                .match(/^[\s\S]*?CALSCALE:GREGORIAN/m)[0];
+                .find(Boolean)
+                .match(/^[\s\S]*?CALSCALE:GREGORIAN/)[0];
 
             // Combine events from all fetched files
             const combinedEvents = results

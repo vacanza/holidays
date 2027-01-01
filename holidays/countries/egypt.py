@@ -52,7 +52,7 @@ class Egypt(
     # Republic of Egypt was declared on 18 June 1953.
     start_year = 1954
     supported_categories = (GOVERNMENT, PUBLIC, SCHOOL)
-    supported_languages = ("ar_EG", "en_US", "fr", "hi")
+    supported_languages = ("ar_EG", "en_US", "fr", "hi", "ur_PK")
     weekend = {FRI, SAT}
 
     def __init__(self, *args, islamic_show_estimated: bool = True, **kwargs):

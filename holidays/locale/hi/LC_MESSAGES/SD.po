@@ -1,0 +1,65 @@
+#  holidays
+#  --------
+#  A fast, efficient Python library for generating country, province and state
+#  specific sets of holidays on the fly. It aims to make determining whether a
+#  specific date is a holiday as fast and flexible as possible.
+#
+#  Authors: Vacanza Team and individual contributors (see CONTRIBUTORS file)
+#           dr-prodigy <dr.prodigy.github@gmail.com> (c) 2017-2023
+#           ryanss <ryanssdev@icloud.com> (c) 2014-2017
+#  Website: https://github.com/vacanza/holidays
+#  License: MIT (see LICENSE file)
+#
+# Sudan holidays hi localization.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Holidays 0.111\n"
+"Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
+"POT-Creation-Date: 2026-12-05 19:30+0530\n"
+"PO-Revision-Date: 2026-12-05 19:30+0530\n"
+"Last-Translator: Yash Goyal <yg364550@gmail.com>\n"
+"Language-Team: Holidays Localization Team\n"
+"Language: hi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Lingva 5.0.7\n"
+"X-Source-Language: ar_SD\n"
+
+#. %s (estimated).
+#, c-format
+msgid "%s (تقديري)"
+msgstr "%s (अनुमानित)"
+
+#. Independence Day.
+msgid "عيد الاستقلال"
+msgstr "स्वतंत्रता दिवस"
+
+#. Coptic Christmas Day.
+msgid "عيد الميلاد المجيد"
+msgstr "कॉप्टिक क्रिसमस"
+
+#. Coptic Easter.
+msgid "عيد الفصح القبطي"
+msgstr "कॉप्टिक ईस्टर"
+
+#. Christmas Day.
+msgid "عيد الميلاد"
+msgstr "क्रिसमस"
+
+#. Islamic New Year.
+msgid "رأس السنة الهجرية"
+msgstr "इस्लामी नव वर्ष"
+
+#. Prophet's Birthday.
+msgid "المولد النبوي الشريف"
+msgstr "मिलाद-उन-नबी"
+
+#. Eid al-Fitr.
+msgid "عيد الفطر المبارك"
+msgstr "ईद-उल-फितर"
+
+#. Eid al-Adha.
+msgid "عيد الأضحى المبارك"
+msgstr "ईद-उल-ज़ुहा"

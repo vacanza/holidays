@@ -1,0 +1,137 @@
+#  holidays
+#  --------
+#  A fast, efficient Python library for generating country, province and state
+#  specific sets of holidays on the fly. It aims to make determining whether a
+#  specific date is a holiday as fast and flexible as possible.
+#
+#  Authors: Vacanza Team and individual contributors (see CONTRIBUTORS file)
+#           dr-prodigy <dr.prodigy.github@gmail.com> (c) 2017-2023
+#           ryanss <ryanssdev@icloud.com> (c) 2014-2017
+#  Website: https://github.com/vacanza/holidays
+#  License: MIT (see LICENSE file)
+#
+# Guernsey holidays ur_PK localization.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Holidays 0.111\n"
+"Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
+"POT-Creation-Date: 2026-12-04 17:25+0500\n"
+"PO-Revision-Date: 2026-12-04 17:25+0500\n"
+"Last-Translator: Syed Ahmer Shah <syedahmershahofficial@gmail.com>\n"
+"Language-Team: Holidays Localization Team\n"
+"Language: ur_PK\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Lingva 5.0.7\n"
+"X-Source-Language: en_GG\n"
+
+#. %s (substitute day).
+#, c-format
+msgid "%s (substitute day)"
+msgstr "%s (متبادل دن)"
+
+#. New Year's Day.
+msgid "New Year's Day"
+msgstr "نئے سال کا دن"
+
+#. Good Friday.
+msgid "Good Friday"
+msgstr "گڈ فرائیڈے"
+
+#. Easter Monday.
+msgid "Easter Monday"
+msgstr "ایسٹر پیر"
+
+#. May Day Bank Holiday.
+msgid "May Day Bank Holiday"
+msgstr "یوم مئی کی بینک تعطیل"
+
+#. Spring Bank Holiday.
+msgid "Spring Bank Holiday"
+msgstr "موسم بہار کی بینک تعطیل"
+
+#. Pentecost Monday.
+msgid "Whit Monday"
+msgstr "وائٹ پیر"
+
+#. His Majesty's Birthday.
+msgid "His Majesty's Birthday"
+msgstr "بادشاہ معظم کی سالگرہ"
+
+#. Summer Bank Holiday.
+msgid "Summer Bank Holiday"
+msgstr "موسم گرما کی بینک تعطیل"
+
+#. Christmas Day.
+msgid "Christmas Day"
+msgstr "کرسمس کا دن"
+
+#. Boxing Day.
+msgid "Boxing Day"
+msgstr "باکسنگ ڈے"
+
+#. Liberation Day.
+msgid "Liberation Day"
+msgstr "یوم نجات"
+
+#. Special Day Off.
+msgid "Special Day Off"
+msgstr "خصوصی چھٹی"
+
+#. The visit of Her Majesty Queen Elizabeth II.
+msgid "The visit of Her Majesty Queen Elizabeth II"
+msgstr "ملکہ معظمہ الزبتھ دوم کا دورہ"
+
+#. Millennium Celebrations.
+msgid "Millennium Celebrations"
+msgstr "ہزاریہ کی تقریبات"
+
+#. Silver Jubilee of King George V.
+msgid "Silver Jubilee of King George V"
+msgstr "بادشاہ جارج پنجم کی سلور جوبلی"
+
+#. The Coronation of King George VI and Queen Elizabeth.
+msgid "The Coronation of King George VI and Queen Elizabeth"
+msgstr "بادشاہ جارج ششم اور ملکہ الزبتھ کی تاج پوشی"
+
+#. The Coronation of Queen Elizabeth II.
+msgid "The Coronation of Queen Elizabeth II"
+msgstr "ملکہ الزبتھ دوم کی تاج پوشی"
+
+#. Silver Jubilee of Elizabeth II.
+msgid "Silver Jubilee of Elizabeth II"
+msgstr "الزبتھ دوم کی سلور جوبلی"
+
+#. Wedding of Charles and Diana.
+msgid "Wedding of Charles and Diana"
+msgstr "چارلس اور ڈیانا کی شادی"
+
+#. Golden Jubilee of Elizabeth II.
+msgid "Golden Jubilee of Elizabeth II"
+msgstr "الزبتھ دوم کی گولڈن جوبلی"
+
+#. Wedding of William and Catherine.
+msgid "Wedding of William and Catherine"
+msgstr "ولیم اور کیتھرین کی شادی"
+
+#. Diamond Jubilee of Elizabeth II.
+msgid "Diamond Jubilee of Elizabeth II"
+msgstr "الزبتھ دوم کی ڈائمنڈ جوبلی"
+
+#. Queen's Platinum Jubilee Bank Holiday.
+msgid "Queen's Platinum Jubilee Bank Holiday"
+msgstr "ملکہ کی پلاٹینم جوبلی کی بینک تعطیل"
+
+#. State Funeral of Queen Elizabeth II.
+msgid "State Funeral of Queen Elizabeth II"
+msgstr "ملکہ الزبتھ دوم کی سرکاری آخری رسومات"
+
+#. Extra Public Holiday for the Coronation of King Charles III.
+msgid "Extra Public Holiday for the Coronation of King Charles III"
+msgstr "بادشاہ چارلس سوم کی تاج پوشی کے لیے اضافی سرکاری تعطیل"
+
+#. The visit of His Majesty King Charles III and Queen Camilla.
+msgid "The visit of His Majesty King Charles III and Queen Camilla"
+msgstr "شاہ معظم بادشاہ چارلس سوم اور ملکہ کمیلا کا دورہ"

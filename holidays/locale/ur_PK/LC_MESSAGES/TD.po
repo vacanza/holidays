@@ -1,0 +1,95 @@
+#  holidays
+#  --------
+#  A fast, efficient Python library for generating country, province and state
+#  specific sets of holidays on the fly. It aims to make determining whether a
+#  specific date is a holiday as fast and flexible as possible.
+#
+#  Authors: Vacanza Team and individual contributors (see CONTRIBUTORS file)
+#           dr-prodigy <dr.prodigy.github@gmail.com> (c) 2017-2023
+#           ryanss <ryanssdev@icloud.com> (c) 2014-2017
+#  Website: https://github.com/vacanza/holidays
+#  License: MIT (see LICENSE file)
+#
+# Chad holidays ur_PK localization.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Holidays 0.111\n"
+"Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
+"POT-Creation-Date: 2026-12-09 15:46+0500\n"
+"PO-Revision-Date: 2026-12-12 03:20+0500\n"
+"Last-Translator: Syed Ahmer Shah <syedahmershahofficial@gmail.com>\n"
+"Language-Team: Holidays Localization Team\n"
+"Language: ur_PK\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Lingva 5.0.7\n"
+"X-Source-Language: fr\n"
+
+#. %s (estimated).
+#, c-format
+msgid "%s (estimé)"
+msgstr "%s (اندازاً)"
+
+#. %s (observed, estimated).
+#, c-format
+msgid "%s (observé, estimé)"
+msgstr "%s (منایا گیا، اندازاً)"
+
+#. %s (observed).
+#, c-format
+msgid "%s (observé)"
+msgstr "%s (منایا گیا)"
+
+#. New Year's Day.
+msgid "Jour de l'An"
+msgstr "نئے سال کا دن"
+
+#. International Women's Day.
+msgid "Journée internationale de la femme"
+msgstr "خواتین کا عالمی دن"
+
+#. Easter Monday.
+msgid "Lundi de Pâques"
+msgstr "ایسٹر پیر"
+
+#. Labor Day.
+msgid "Fête du Travail"
+msgstr "یوم مزدور"
+
+#. Independence Day.
+msgid "Anniversaire de la Proclamation de l'Indépendance"
+msgstr "یوم آزادی"
+
+#. All Saints' Day.
+msgid "Fête de la Toussaint"
+msgstr "تمام مقدسین کا دن"
+
+#. Republic Day.
+msgid "Anniversaire de la Proclamation de la République"
+msgstr "یوم جمہوریہ"
+
+#. Freedom and Democracy Day.
+msgid "Journée de la Liberté et de la Démocratie"
+msgstr "یوم آزادی و جمہوریت"
+
+#. Christmas Day.
+msgid "Fête de Noël"
+msgstr "کرسمس کا دن"
+
+#. Eid al-Fitr.
+msgid "Aïd El Fitir"
+msgstr "عید الفطر"
+
+#. Eid al-Adha.
+msgid "Aïd El Adha"
+msgstr "عید الاضحی"
+
+#. Prophet's Birthday.
+msgid "Maouloud El Nebi"
+msgstr "عید میلاد النبی"
+
+#. Funeral of Idriss Déby Itno.
+msgid "Funérailles d'Idriss Déby Itno"
+msgstr "ادریس دیبی اتنو کی آخری رسومات"

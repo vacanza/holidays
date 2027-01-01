@@ -27,6 +27,9 @@ class EuropeanCentralBank(HolidayBase, ChristianHolidays, InternationalHolidays,
         * <https://web.archive.org/web/20261019194314/https://www.ecb.europa.eu/ecb/contacts/working-hours/html/index.es.html>
         * <https://web.archive.org/web/20260929201317/https://www.ecb.europa.eu/ecb/contacts/working-hours/html/index.fr.html>
         * <https://web.archive.org/web/20260814041112/https://www.ecb.europa.eu/ecb/contacts/working-hours/html/index.it.html>
+        * <https://web.archive.org/web/20260819010101/https://www.ecb.europa.eu/ecb/contacts/working-hours/html/index.nl.html>
+        * <https://web.archive.org/web/20260902074257/https://www.ecb.europa.eu/ecb/contacts/working-hours/html/index.pl.html>
+        * <https://web.archive.org/web/20261023101756/https://www.ecb.europa.eu/ecb/contacts/working-hours/html/index.pt.html>
         * <https://web.archive.org/web/20241109145056/https://www.ecb.europa.eu/press/pr/date/1999/html/pr990715_1.en.html>
         * <https://web.archive.org/web/20241202213944/https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html>
         * <https://web.archive.org/web/20251216040542/https://www.ecb.europa.eu/press/pr/date/2000/html/pr000525_2.en.html>
@@ -34,7 +37,19 @@ class EuropeanCentralBank(HolidayBase, ChristianHolidays, InternationalHolidays,
 
     market = "XECB"
     default_language = "en_GB"
-    supported_languages = ("de", "en_GB", "en_US", "es", "fr", "it", "uk")
+    supported_languages = (
+        "de",
+        "en_GB",
+        "en_US",
+        "es",
+        "fr",
+        "it",
+        "nl",
+        "pl",
+        "pt_PT",
+        "uk",
+        "zh_CN",
+    )
     start_year = 1999
 
     def __init__(self, *args, **kwargs):

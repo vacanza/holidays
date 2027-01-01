@@ -13,6 +13,7 @@
 from holidays.calendars.gregorian import FEB, MAR, APR, JUL, AUG, SEP, DEC, SUN
 from holidays.constants import HALF_DAY, PUBLIC, WORKDAY
 from holidays.groups import ChristianHolidays, InternationalHolidays, StaticHolidays
+from holidays.helpers import tr
 from holidays.observed_holiday_base import ObservedHolidayBase, SUN_TO_NEXT_MON, SUN_TO_NEXT_TUE
 
 
@@ -44,12 +45,14 @@ class SaintKittsAndNevis(
     """
 
     country = "KN"
+    default_language = "en_KN"
     supported_categories = (HALF_DAY, PUBLIC, WORKDAY)
     # %s (observed).
-    observed_label = "%s (observed)"
+    observed_label = tr("%s (observed)")
     weekend = {SUN}
     # Public Holidays Act, Act 7 of 1983 Amendment.
     start_year = 1983
+    supported_languages = ("en_KN", "en_US", "ur_PK")
 
     def __init__(self, *args, **kwargs):
         ChristianHolidays.__init__(self)
@@ -60,49 +63,49 @@ class SaintKittsAndNevis(
 
     def _populate_public_holidays(self):
         # Carnival Day.
-        self._add_observed(self._add_new_years_day("Carnival Day"), rule=SUN_TO_NEXT_TUE)
+        self._add_observed(self._add_new_years_day(tr("Carnival Day")), rule=SUN_TO_NEXT_TUE)
 
         # Carnival Day - Last Lap.
-        self._add_observed(self._add_new_years_day_two("Carnival Day - Last Lap"))
+        self._add_observed(self._add_new_years_day_two(tr("Carnival Day - Last Lap")))
 
         # Good Friday.
-        self._add_good_friday("Good Friday")
+        self._add_good_friday(tr("Good Friday"))
 
         # Easter Monday.
-        self._add_easter_monday("Easter Monday")
+        self._add_easter_monday(tr("Easter Monday"))
 
-        # Labour Day.
-        self._add_holiday_1st_mon_of_may("Labour Day")
+        # Labor Day.
+        self._add_holiday_1st_mon_of_may(tr("Labour Day"))
 
         # While Sovereign's Birthday is officially listed in the Public Holidays Act,
         # this was de facto never included in any released calendar since at least 2015.
 
         # Pentecost Monday.
-        self._add_pentecost_monday("Whit Monday")
+        self._add_pentecost_monday(tr("Whit Monday"))
 
         self._add_holiday_1st_mon_of_aug(
             # Emancipation Day.
-            "Emancipation Day"
+            tr("Emancipation Day")
             if self._year >= 1998
             # First Monday of August.
-            else "First Monday of August"
+            else tr("First Monday of August")
         )
 
         # Culturama Day - Last Lap.
-        self._add_holiday_1_day_past_1st_mon_of_aug("Culturama Day - Last Lap")
+        self._add_holiday_1_day_past_1st_mon_of_aug(tr("Culturama Day - Last Lap"))
 
         if self._year >= 1998:
             # National Heroes Day.
-            self._add_observed(self._add_holiday_sep_16("National Heroes Day"))
+            self._add_observed(self._add_holiday_sep_16(tr("National Heroes Day")))
 
         # Independence Day.
-        self._add_observed(self._add_holiday_sep_19("Independence Day"))
+        self._add_observed(self._add_holiday_sep_19(tr("Independence Day")))
 
         # Christmas Day.
-        self._add_observed(self._add_christmas_day("Christmas Day"), rule=SUN_TO_NEXT_TUE)
+        self._add_observed(self._add_christmas_day(tr("Christmas Day")), rule=SUN_TO_NEXT_TUE)
 
         # Boxing Day.
-        self._add_observed(self._add_christmas_day_two("Boxing Day"))
+        self._add_observed(self._add_christmas_day_two(tr("Boxing Day")))
 
     def _populate_workday_holidays(self):
         # August 25 was declared Kim Collins Day by the government of St. Kitts and Nevis
@@ -110,7 +113,7 @@ class SaintKittsAndNevis(
         # at the World Championships in Paris, France in 2003.
         if self._year >= 2003:
             # Kim Collins Day.
-            self._add_holiday_aug_25("Kim Collins Day")
+            self._add_holiday_aug_25(tr("Kim Collins Day"))
 
 
 class KN(SaintKittsAndNevis):
@@ -141,43 +144,43 @@ class SaintKittsAndNevisStaticHolidays:
     """
 
     # Federal Election Victory Day.
-    federal_election_victory_day_name = "Federal Election Victory Day"
+    federal_election_victory_day_name = tr("Federal Election Victory Day")
 
     # Children's Carnival Day.
-    childrens_carnival_day_name = "Children's Carnival Day"
+    childrens_carnival_day_name = tr("Children's Carnival Day")
 
     special_public_holidays = {
         2015: (FEB, 18, federal_election_victory_day_name),
         2017: (
             # National Clean Up Day.
-            (SEP, 20, "National Clean Up Day"),
+            (SEP, 20, tr("National Clean Up Day")),
             # Local Election Victory Day.
-            (DEC, 19, "Local Election Victory Day"),
+            (DEC, 19, tr("Local Election Victory Day")),
         ),
         2022: (AUG, 8, federal_election_victory_day_name),
-        # 50th Anniversary of the Establishment of the Caribbean Community (CARICOM).
         2023: (
             JUL,
             4,
-            "50th Anniversary of the Establishment of the Caribbean Community (CARICOM)",
+            # 50th Anniversary of the Establishment of the Caribbean Community (CARICOM).
+            tr("50th Anniversary of the Establishment of the Caribbean Community (CARICOM)"),
         ),
     }
     special_half_day_holidays = {
         2017: (
             # The Passing of His Excellency Sir Probyn Inniss.
-            (MAR, 23, "The Passing of His Excellency Sir Probyn Inniss"),
+            (MAR, 23, tr("The Passing of His Excellency Sir Probyn Inniss")),
             # The Passing of His Excellency Sir Cuthbert Sebastian.
-            (APR, 10, "The Passing of His Excellency Sir Cuthbert Sebastian"),
+            (APR, 10, tr("The Passing of His Excellency Sir Cuthbert Sebastian")),
         ),
         2018: (DEC, 31, childrens_carnival_day_name),
         2019: (DEC, 31, childrens_carnival_day_name),
         # 2022 Gulf Insurance Inter-Primary Schools Championship.
-        2022: (APR, 27, "2022 Gulf Insurance Inter-Primary Schools Championship"),
+        2022: (APR, 27, tr("2022 Gulf Insurance Inter-Primary Schools Championship")),
         2023: (
             # The Passing of His Excellency Sir Tapley Seaton.
-            (JUL, 20, "The Passing of His Excellency Sir Tapley Seaton"),
+            (JUL, 20, tr("The Passing of His Excellency Sir Tapley Seaton")),
             (DEC, 30, childrens_carnival_day_name),
         ),
         # Junior Cultural Street Parade.
-        2024: (AUG, 1, "Junior Cultural Street Parade"),
+        2024: (AUG, 1, tr("Junior Cultural Street Parade")),
     }

@@ -10,8 +10,10 @@
 #  Website: https://github.com/vacanza/holidays
 #  License: MIT (see LICENSE file)
 
+from datetime import date
+
 from holidays.calendars import _CustomIslamicHolidays, _CustomHinduHolidays
-from holidays.calendars.gregorian import JAN, FEB, MAR, APR, MAY, AUG, SEP, OCT, NOV
+from holidays.calendars.gregorian import JAN, FEB, MAR, APR, MAY, JUN, AUG, SEP, OCT, NOV, SAT, SUN
 from holidays.constants import PUBLIC, WORKDAY
 from holidays.groups import (
     ChristianHolidays,
@@ -45,6 +47,9 @@ class Nepal(
         * <https://web.archive.org/web/20250322000610/https://www.ashesh.com.np/nepali-calendar/>
         * <https://web.archive.org/web/20250117021312/https://www.bolpatra.gov.np/egp/openDateConverter>
         * <https://web.archive.org/web/20241013164133/https://www.moha.gov.np/en/page/holidays>
+        * Weekend changes:
+            * <https://web.archive.org/web/20220606142018/https://kathmandupost.com/national/2022/06/06/government-rolls-back-sunday-holiday-rule>
+            * <https://web.archive.org/web/20261218120731/https://kathmandupost.com/national/2026/04/05/government-announces-two-day-weekend-amid-fuel-crisis>
         * 2026:
             * [Eid al-Fitr](https://web.archive.org/web/20261121113331/https://english.ratopati.com/story/54693/eid-ul-fitr-on-saturday-ministry-of-home-affairs-issues-notice)
             * [Eid al-Adha](https://web.archive.org/web/20261121113133/https://www.sharesansar.com/newsdetail/government-announces-public-holiday-for-bakra-eid-on-jestha-14-triggering-a-4-day-long-weekend-2026-05-22)
@@ -56,7 +61,7 @@ class Nepal(
     estimated_label = tr("%s (अनुमानित)")
     start_year = 2010
     supported_categories = (PUBLIC, WORKDAY)
-    supported_languages = ("en_US", "hi", "kn", "mr", "ne")
+    supported_languages = ("bn", "en_US", "gu", "hi", "kn", "mr", "ne")
 
     def __init__(self, *args, islamic_show_estimated: bool = True, **kwargs):
         """
@@ -190,6 +195,13 @@ class Nepal(
 
             # Duwadashi (Dashain).
             self._add_papankusha_duwadashi(tr("दुवादशी (दशैं)"))
+
+    def _get_weekend(self, dt: date) -> set[int]:
+        # Nepal observed a two-day weekend during a trial in 2022 and again from Apr 6, 2026.
+        # Nepal Gazette, Vol. 75, No. 47, Part 5 (Apr 5, 2026).
+        if date(2022, MAY, 15) <= dt <= date(2022, JUN, 14) or dt >= date(2026, APR, 6):
+            return {SAT, SUN}
+        return {SAT}
 
     def _populate_public_holidays(self):
         if self._year >= 2023:

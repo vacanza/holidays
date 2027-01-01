@@ -13,6 +13,29 @@ with the tests.
 
 Thanks a lot for your support.
 
+## Issue assignment
+
+Every PR must be linked to an issue that is assigned to the PR author. PRs from code owners and bots
+are exempt. Before you start working:
+
+1. Find an existing [issue](https://github.com/vacanza/holidays/issues) or open a new one.
+2. Ask in the issue comments to be assigned to it, and wait for a maintainer to assign you.
+3. Link the issue in your PR description using a closing keyword, e.g. `Closes #1234`.
+
+PRs are checked automatically when they are opened, reopened, edited, or updated with new commits. A
+PR is closed with a comment explaining the reason if:
+
+- it has no linked issue
+- the linked issue has no assignee
+- the linked issue is assigned to someone other than the PR author
+
+If your PR was closed, get the issue assigned to you, make sure the PR description links to it, and
+then ask a maintainer to reopen the PR. It is not reopened automatically.
+
+Maintainers can accept a PR that doesn't meet these requirements (a typo or other small fix, for
+example) by assigning the PR itself to a code owner. If the PR is already closed, assign it first and
+then reopen it.
+
 ## Running tests
 
 First step is setting up the development environment and installing all the required dependencies.
@@ -175,20 +198,39 @@ def setUpClass(cls):
     super().setUpClass(Argentina)
 ```
 
-## Build ProperDocs documentation
+## Build MkDocs NG documentation
 
-The project provides ProperDocs documentation under `./docs`, published online on
+The project provides MkDocs NG documentation under `./docs`, published online on
 [readthedocs.io](https://holidays.readthedocs.io/).
 
-Great documentation is absolutely key in any project. ProperDocs is a fork of MkDocs,
-so if you are not familiar with writing Markdown for ProperDocs, here you can read a
-[ProperDocs Primer](https://properdocs.org/user-guide/writing-your-docs/).
+Great documentation is absolutely key in any project. MkDocs NG is a fork of MkDocs,
+so if you are not familiar with writing Markdown for MkDocs NG, here you can read a
+[MkDocs NG Primer](https://mkdocs-ng.org/user-guide/writing-your-docs/).
 
 ## GitHub Actions
 
-In a trusted `vacanza/holidays` environment, workflows use [Blacksmith](https://www.blacksmith.sh/) runners when the Actions variable `RUNNERS` is `blacksmith`, and GitHub-hosted runners when it is not. A trusted environment is a push, a merge-queue run, a manual dispatch, or a pull request opened from a branch in `vacanza/holidays`.
+CI chooses runners in `.github/workflows/resolve-runners.yml` via the
+`platform` input (`blacksmith` or `github`; default `blacksmith`).
+[Blacksmith](https://www.blacksmith.sh/) is used only when
+`github.repository` is `vacanza/holidays`.
 
-A fork uses GitHub-hosted runners. Workflows that run in the fork's own repository never see this variable. A pull request opened from a fork runs under `vacanza/holidays`, but GitHub does not pass that repository's Actions variables to the run, so `RUNNERS` stays unset and the jobs stay on GitHub-hosted runners.
+- **Fork repositories** (testing before opening a PR into main): always
+  GitHub-hosted. Your fork is not `vacanza/holidays`, so Blacksmith is
+  never selected.
+- **Pull requests into `vacanza/holidays`**: after maintainers approve
+  workflow runs, jobs use Blacksmith when `platform` defaults to
+  `blacksmith`. The same applies to pushes and other workflows on the
+  main repository.
+
+To force GitHub-hosted runners for all `vacanza/holidays` runs (including
+PRs from forks), set the `platform` default in `resolve-runners.yml` to
+`github`. Repository Actions variables are unavailable to fork PRs, so
+the platform toggle lives in YAML rather than a variable.
+
+Entry workflows (`ci.yml`, `ci-previous-os.yml`, `publish-release.yml`,
+etc.) call `resolve-runners` once and pass `platform` / runs-on labels
+into reusable workflows. Reusable `run-*.yml` workflows require those
+inputs and never resolve runners themselves.
 
 All new GitHub actions must use commit SHAs instead of version tags. When updating an action,
 contributors should explicitly use the commit SHA from the latest release, with the version

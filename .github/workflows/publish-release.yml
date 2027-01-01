@@ -25,8 +25,15 @@ concurrency:
 permissions: {}
 
 jobs:
+  resolve-runners:
+    name: Resolve runners
+    if: github.repository == 'vacanza/holidays'
+    permissions: {}
+    uses: ./.github/workflows/resolve-runners.yml
+
   check-pre-release:
     name: Check pre-release
+    needs: resolve-runners
     if: |
       github.event_name == 'workflow_run' &&
       github.repository == 'vacanza/holidays' &&
@@ -38,18 +45,19 @@ jobs:
       publish: ${{ steps.decide.outputs.publish }}
     permissions:
       contents: read
-    runs-on: ${{ github.repository == 'vacanza/holidays' && vars.RUNNERS == 'blacksmith' && 'blacksmith-2vcpu-ubuntu-2604-arm' || 'ubuntu-26.04-arm' }}
+    runs-on: ${{ needs.resolve-runners.outputs.ubuntu_arm }}
     steps:
-      - name: Check out repository
-        if: ${{ github.repository == 'vacanza/holidays' && vars.RUNNERS == 'blacksmith' }}
-        uses: useblacksmith/checkout@75c49b6ed30ce59336e9252425796cfcfac155f8  # v1.8.3
+      - name: Check out repository (Blacksmith)
+        # Same-repo dev SHA only; the job if requires head_repository to match.
+        if: needs.resolve-runners.outputs.platform == 'blacksmith'
+        uses: useblacksmith/checkout@75c49b6ed30ce59336e9252425796cfcfac155f8  # v1.8.3 NOSONAR(S7631)
         with:
           persist-credentials: false
           ref: ${{ github.event.workflow_run.head_sha }}
 
-      - name: Check out repository
-        if: ${{ github.repository != 'vacanza/holidays' || vars.RUNNERS != 'blacksmith' }}
+      - name: Check out repository (GitHub)
         # Same-repo dev SHA only; the job if requires head_repository to match.
+        if: needs.resolve-runners.outputs.platform != 'blacksmith'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1 NOSONAR(S7631)
         with:
           persist-credentials: false
@@ -108,6 +116,7 @@ jobs:
 
   check-release:
     name: Check release
+    needs: resolve-runners
     if: |
       github.event_name == 'release' &&
       github.repository == 'vacanza/holidays' &&
@@ -116,19 +125,20 @@ jobs:
       tag_commit: ${{ steps.verify.outputs.tag_commit }}
     permissions:
       contents: read
-    runs-on: ${{ github.repository == 'vacanza/holidays' && vars.RUNNERS == 'blacksmith' && 'blacksmith-2vcpu-ubuntu-2604-arm' || 'ubuntu-26.04-arm' }}
+    runs-on: ${{ needs.resolve-runners.outputs.ubuntu_arm }}
     steps:
-      - name: Check out repository
-        if: ${{ github.repository == 'vacanza/holidays' && vars.RUNNERS == 'blacksmith' }}
-        uses: useblacksmith/checkout@75c49b6ed30ce59336e9252425796cfcfac155f8  # v1.8.3
+      - name: Check out repository (Blacksmith)
+        # Tag on this repo; the next step requires it to be an ancestor of main.
+        if: needs.resolve-runners.outputs.platform == 'blacksmith'
+        uses: useblacksmith/checkout@75c49b6ed30ce59336e9252425796cfcfac155f8  # v1.8.3 NOSONAR(S7631)
         with:
           fetch-depth: 0
           persist-credentials: false
           ref: ${{ github.event.release.tag_name }}
 
-      - name: Check out repository
-        if: ${{ github.repository != 'vacanza/holidays' || vars.RUNNERS != 'blacksmith' }}
+      - name: Check out repository (GitHub)
         # Tag on this repo; the next step requires it to be an ancestor of main.
+        if: needs.resolve-runners.outputs.platform != 'blacksmith'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1 NOSONAR(S7631)
         with:
           fetch-depth: 0
@@ -156,11 +166,13 @@ jobs:
   build:
     name: Build and test
     needs:
+      - resolve-runners
       - check-pre-release
       - check-release
     if: |
       always() &&
       !cancelled() &&
+      needs.resolve-runners.result == 'success' &&
       (
         needs.check-pre-release.outputs.publish == 'true' ||
         needs.check-release.result == 'success'
@@ -170,12 +182,15 @@ jobs:
     uses: ./.github/workflows/run-build-tests.yml
     with:
       environment: ${{ github.event_name == 'release' && 'release' || 'pre-release' }}
+      platform: ${{ needs.resolve-runners.outputs.platform }}
       ref: ${{ github.event_name == 'release' && needs.check-release.outputs.tag_commit || github.event.workflow_run.head_sha }}
       release_tag: ${{ github.event_name == 'release' && github.event.release.tag_name || '' }}
+      ubuntu_arm: ${{ needs.resolve-runners.outputs.ubuntu_arm }}
 
   publish:
     name: Publish to PyPI
     needs:
+      - resolve-runners
       - build
     if: always() && needs.build.result == 'success'
     environment: ${{ github.event_name == 'release' && 'release' || 'pre-release' }}
@@ -184,7 +199,7 @@ jobs:
       id-token: write
     # gh-action-pypi-publish ships an amd64-only image.
     # https://github.com/pypa/gh-action-pypi-publish/issues/356
-    runs-on: ${{ github.repository == 'vacanza/holidays' && vars.RUNNERS == 'blacksmith' && 'blacksmith-2vcpu-ubuntu-2604' || 'ubuntu-26.04' }}
+    runs-on: ${{ needs.resolve-runners.outputs.ubuntu }}
     steps:
       - name: Download package artifacts
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
@@ -198,12 +213,13 @@ jobs:
   upload-release-metadata:
     name: Upload release-metadata
     needs:
+      - resolve-runners
       - check-release
       - publish
     if: always() && !cancelled() && needs.publish.result == 'success'
     permissions:
       contents: read
-    runs-on: ${{ github.repository == 'vacanza/holidays' && vars.RUNNERS == 'blacksmith' && 'blacksmith-2vcpu-ubuntu-2604-arm' || 'ubuntu-26.04-arm' }}
+    runs-on: ${{ needs.resolve-runners.outputs.ubuntu_arm }}
     steps:
       - name: Download package artifacts
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
@@ -243,12 +259,13 @@ jobs:
   sign-artifacts:
     name: Create SHA256 checksums and Sigstore signatures
     needs:
+      - resolve-runners
       - publish
     if: always() && github.event_name == 'release' && needs.publish.result == 'success'
     permissions:
       contents: write
       id-token: write
-    runs-on: ${{ github.repository == 'vacanza/holidays' && vars.RUNNERS == 'blacksmith' && 'blacksmith-2vcpu-ubuntu-2604-arm' || 'ubuntu-26.04-arm' }}
+    runs-on: ${{ needs.resolve-runners.outputs.ubuntu_arm }}
     steps:
       - name: Download package artifacts
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
@@ -279,11 +296,12 @@ jobs:
   update-github-release:
     name: Update GitHub release with SBOM and signed artifacts
     needs:
+      - resolve-runners
       - sign-artifacts
     if: always() && github.event_name == 'release' && needs.sign-artifacts.result == 'success'
     permissions:
       contents: write
-    runs-on: ${{ github.repository == 'vacanza/holidays' && vars.RUNNERS == 'blacksmith' && 'blacksmith-2vcpu-ubuntu-2604-arm' || 'ubuntu-26.04-arm' }}
+    runs-on: ${{ needs.resolve-runners.outputs.ubuntu_arm }}
     steps:
       - name: Download SBOM
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2

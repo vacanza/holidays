@@ -82,12 +82,28 @@ class TestIceFuturesEurope(CommonFinancialTests, TestCase):
             ("2023-12-25", "Christmas Day"),
         )
 
+    def test_l10n_hi(self):
+        self.assertLocalizedHolidays(
+            "hi",
+            ("2023-01-02", "नव वर्ष दिवस"),
+            ("2023-04-07", "गुड फ्राइडे"),
+            ("2023-12-25", "क्रिसमस दिवस"),
+        )
+
     def test_l10n_th(self):
         self.assertLocalizedHolidays(
             "th",
             ("2023-01-02", "วันขึ้นปีใหม่"),
             ("2023-04-07", "วันศุกร์ประเสริฐ"),
             ("2023-12-25", "วันคริสต์มาส"),
+        )
+
+    def test_l10n_uk(self):
+        self.assertLocalizedHolidays(
+            "uk",
+            ("2023-01-02", "Новий рік"),
+            ("2023-04-07", "Страсна пʼятниця"),
+            ("2023-12-25", "Різдво Христове"),
         )
 
     def test_l10n_ur_pk(self):

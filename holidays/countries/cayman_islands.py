@@ -33,6 +33,7 @@ class CaymanIslands(ObservedHolidayBase, ChristianHolidays, InternationalHoliday
         * [2022](http://archive.today/2025.07.09-033515/https://www.gov.ky/news/press-release-details/public-holidays-2022)
         * [2024](http://archive.today/2025.01.06-110234/https://www.gov.ky/calendar/public-holidays)
         * [2025](http://archive.today/2025.07.09-033853/https://www.gov.ky/calendar/public-holidays)
+        * [2026](https://web.archive.org/web/20261029081922/https://gov.ky/public-holidays)
     """
 
     country = "KY"
@@ -73,23 +74,29 @@ class CaymanIslands(ObservedHolidayBase, ChristianHolidays, InternationalHoliday
         # Discovery Day.
         self._add_holiday_3rd_mon_of_may(tr("Discovery Day"))
 
-        if self._year <= 2022:
-            queens_birthday_dates = {
-                2007: (JUN, 18),
-                2012: (JUN, 18),
-                2013: (JUN, 17),
-                2017: (JUN, 19),
-                2022: (JUN, 6),
-            }
-            # Queen's Birthday.
-            name = tr("Queen's Birthday")
-            if dt := queens_birthday_dates.get(self._year):
-                self._add_holiday(name, dt)
-            else:
-                self._add_holiday_2_days_past_2nd_sat_of_jun(name)
-        else:
+        # The Monday following the Saturday appointed in the United Kingdom as the official
+        # birthday of the reigning sovereign, usually the 2nd Saturday in June.
+        name = (
             # King's Birthday.
-            self._add_holiday_2_days_past_3rd_sat_of_jun(tr("King's Birthday"))
+            tr("King's Birthday")
+            if self._year >= 2023
+            # Queen's Birthday.
+            else tr("Queen's Birthday")
+        )
+        sovereign_birthday_dates = {
+            2007: (JUN, 18),
+            2012: (JUN, 18),
+            2013: (JUN, 17),
+            2017: (JUN, 19),
+            2022: (JUN, 6),
+            2023: (JUN, 19),
+            2024: (JUN, 17),
+            2025: (JUN, 23),
+        }
+        if dt := sovereign_birthday_dates.get(self._year):
+            self._add_holiday(name, dt)
+        else:
+            self._add_holiday_2_days_past_2nd_sat_of_jun(name)
 
         # Constitution Day.
         self._add_holiday_1st_mon_of_jul(tr("Constitution Day"))

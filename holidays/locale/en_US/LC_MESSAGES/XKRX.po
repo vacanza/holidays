@@ -34,3 +34,7 @@ msgstr "Workers' Day"
 #. End of Year Holiday.
 msgid "연말휴장일"
 msgstr "End of Year Holiday"
+
+#. Start of Year Holiday.
+msgid "연초휴장일"
+msgstr "Start of Year Holiday"

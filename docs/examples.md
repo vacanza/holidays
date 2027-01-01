@@ -173,6 +173,13 @@ True
 True
 ```
 
+> [!note]
+>
+> If a date string is incomplete, `dateutil.parser.parse()` fills in the missing components
+> from the current local date. For example, `"2024"` is parsed as today's month and day in
+> 2024, and `"December"` as today's day of the month in December of the current year. Use
+> complete dates to get consistent results.
+
 Show the holiday's name:
 
 ```pycon
@@ -883,6 +890,24 @@ Prepend "HOLIDAYS_" to the default file name:
 
 ```shell
 holidays-ics US --years 2021-2030 --categories unofficial --subdiv TX --language th --output-template "HOLIDAYS_{all}.ics"
+```
+
+Include `LANGUAGE` attribute in `SUMMARY` fields (requires an explicit `--language`):
+
+```shell
+holidays-ics US --language en_US --show-language
+```
+
+Set a suggested refresh interval of 4 weeks (`REFRESH-INTERVAL` and `X-PUBLISHED-TTL`):
+
+```shell
+holidays-ics US --refresh-interval-weeks 4
+```
+
+Exclude observed holidays:
+
+```shell
+holidays-ics US --no-observed
 ```
 
 The tool can also display the supported subdivisions, categories, and languages for a selected

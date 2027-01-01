@@ -123,6 +123,7 @@ class TestSolomonIslands(CommonCountryTests, TestCase):
             "2023-06-16",
             "2024-06-15",
             "2025-06-13",
+            "2026-06-12",
         )
         self.assertHolidayName(name_king, range(2023, self.end_year))
         self.assertNoHolidayName(name_king, range(self.start_year, 2023))
@@ -241,14 +242,23 @@ class TestSolomonIslands(CommonCountryTests, TestCase):
         self._test_province_day_helper("MK", "Makira-Ulawa Province Day", AUG, 3, obs_dts)
 
     def test_malaita_province_day(self):
+        name = "Malaita Province Day"
         obs_dts = (
             "2010-08-16",
             "2015-08-14",
             "2020-08-14",
             "2021-08-16",
-            "2026-08-14",
         )
-        self._test_province_day_helper("ML", "Malaita Province Day", AUG, 15, obs_dts)
+        for subdiv, holidays in self.subdiv_holidays.items():
+            if subdiv == "ML":
+                self.assertHolidayName(
+                    name, holidays, (f"{year}-08-15" for year in self.full_range if year != 2026)
+                )
+                self.assertHolidayName(name, holidays, "2026-11-18")
+                self.assertHolidayName(f"{name} (observed)", holidays, obs_dts)
+                self.assertNoNonObservedHoliday(self.subdiv_holidays_non_observed[subdiv], obs_dts)
+            else:
+                self.assertNoHolidayName(name, holidays, self.full_range)
 
     def test_rennell_and_bellona_province_day(self):
         obs_dts = (
@@ -292,4 +302,102 @@ class TestSolomonIslands(CommonCountryTests, TestCase):
             ("2025-07-07", "Independence Day"),
             ("2025-12-25", "Christmas Day"),
             ("2025-12-26", "National Day of Thanksgiving"),
+        )
+
+    def test_l10n_default(self):
+        self.assertLocalizedHolidays(
+            ("2024-01-01", "New Year's Day"),
+            ("2024-02-25", "Choiseul Province Day"),
+            ("2024-02-26", "Choiseul Province Day (observed)"),
+            ("2024-03-29", "Good Friday"),
+            ("2024-03-30", "Holy Saturday"),
+            ("2024-04-01", "Easter Monday"),
+            ("2024-04-17", "Public Holiday"),
+            ("2024-05-20", "Whit Monday"),
+            ("2024-06-02", "Isabel Province Day"),
+            ("2024-06-03", "Isabel Province Day (observed)"),
+            ("2024-06-07", "Temotu Province Day (observed)"),
+            ("2024-06-08", "Temotu Province Day"),
+            ("2024-06-14", "King's Birthday (observed)"),
+            ("2024-06-15", "King's Birthday"),
+            ("2024-06-28", "Central Province Day (observed)"),
+            ("2024-06-29", "Central Province Day"),
+            ("2024-07-07", "Independence Day"),
+            ("2024-07-08", "Independence Day (observed)"),
+            ("2024-07-19", "Rennell and Bellona Province Day (observed)"),
+            ("2024-07-20", "Rennell and Bellona Province Day"),
+            ("2024-08-01", "Guadalcanal Province Day"),
+            ("2024-08-02", "Makira-Ulawa Province Day (observed)"),
+            ("2024-08-03", "Makira-Ulawa Province Day"),
+            ("2024-08-15", "Malaita Province Day"),
+            ("2024-12-06", "Western Province Day (observed)"),
+            ("2024-12-07", "Western Province Day"),
+            ("2024-12-25", "Christmas Day"),
+            ("2024-12-26", "National Day of Thanksgiving"),
+        )
+
+    def test_l10n_en_us(self):
+        self.assertLocalizedHolidays(
+            "en_US",
+            ("2024-01-01", "New Year's Day"),
+            ("2024-02-25", "Choiseul Province Day"),
+            ("2024-02-26", "Choiseul Province Day (observed)"),
+            ("2024-03-29", "Good Friday"),
+            ("2024-03-30", "Holy Saturday"),
+            ("2024-04-01", "Easter Monday"),
+            ("2024-04-17", "Public Holiday"),
+            ("2024-05-20", "Pentecost Monday"),
+            ("2024-06-02", "Isabel Province Day"),
+            ("2024-06-03", "Isabel Province Day (observed)"),
+            ("2024-06-07", "Temotu Province Day (observed)"),
+            ("2024-06-08", "Temotu Province Day"),
+            ("2024-06-14", "King's Birthday (observed)"),
+            ("2024-06-15", "King's Birthday"),
+            ("2024-06-28", "Central Province Day (observed)"),
+            ("2024-06-29", "Central Province Day"),
+            ("2024-07-07", "Independence Day"),
+            ("2024-07-08", "Independence Day (observed)"),
+            ("2024-07-19", "Rennell and Bellona Province Day (observed)"),
+            ("2024-07-20", "Rennell and Bellona Province Day"),
+            ("2024-08-01", "Guadalcanal Province Day"),
+            ("2024-08-02", "Makira-Ulawa Province Day (observed)"),
+            ("2024-08-03", "Makira-Ulawa Province Day"),
+            ("2024-08-15", "Malaita Province Day"),
+            ("2024-12-06", "Western Province Day (observed)"),
+            ("2024-12-07", "Western Province Day"),
+            ("2024-12-25", "Christmas Day"),
+            ("2024-12-26", "National Day of Thanksgiving"),
+        )
+
+    def test_l10n_ur_pk(self):
+        self.assertLocalizedHolidays(
+            "ur_PK",
+            ("2024-01-01", "نئے سال کا دن"),
+            ("2024-02-25", "شوازل صوبے کا دن"),
+            ("2024-02-26", "شوازل صوبے کا دن (منایا گیا)"),
+            ("2024-03-29", "گڈ فرائیڈے"),
+            ("2024-03-30", "مقدس ہفتہ"),
+            ("2024-04-01", "ایسٹر پیر"),
+            ("2024-04-17", "سرکاری تعطیل"),
+            ("2024-05-20", "وائٹ پیر"),
+            ("2024-06-02", "ازابیل صوبے کا دن"),
+            ("2024-06-03", "ازابیل صوبے کا دن (منایا گیا)"),
+            ("2024-06-07", "تیموتو صوبے کا دن (منایا گیا)"),
+            ("2024-06-08", "تیموتو صوبے کا دن"),
+            ("2024-06-14", "بادشاہ کی سالگرہ (منایا گیا)"),
+            ("2024-06-15", "بادشاہ کی سالگرہ"),
+            ("2024-06-28", "سینٹرل صوبے کا دن (منایا گیا)"),
+            ("2024-06-29", "سینٹرل صوبے کا دن"),
+            ("2024-07-07", "یوم آزادی"),
+            ("2024-07-08", "یوم آزادی (منایا گیا)"),
+            ("2024-07-19", "رینل اور بیلونا صوبے کا دن (منایا گیا)"),
+            ("2024-07-20", "رینل اور بیلونا صوبے کا دن"),
+            ("2024-08-01", "گواڈل کینال صوبے کا دن"),
+            ("2024-08-02", "ماکیرا-اولاوا صوبے کا دن (منایا گیا)"),
+            ("2024-08-03", "ماکیرا-اولاوا صوبے کا دن"),
+            ("2024-08-15", "مالائیتا صوبے کا دن"),
+            ("2024-12-06", "ویسٹرن صوبے کا دن (منایا گیا)"),
+            ("2024-12-07", "ویسٹرن صوبے کا دن"),
+            ("2024-12-25", "کرسمس کا دن"),
+            ("2024-12-26", "قومی یوم تشکر"),
         )

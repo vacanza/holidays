@@ -32,7 +32,7 @@ class Tajikistan(HolidayBase, InternationalHolidays, IslamicHolidays):
     # %s (estimated).
     estimated_label = tr("%s (таҳминан)")
     start_year = 1992
-    supported_languages = ("en_US", "ru", "tg")
+    supported_languages = ("en_US", "ru", "tg", "uk")
 
     def __init__(self, *args, islamic_show_estimated: bool = True, **kwargs):
         """

@@ -34,3 +34,7 @@ msgstr "วันกรรมกร"
 #. End of Year Holiday.
 msgid "연말휴장일"
 msgstr "วันหยุดสิ้นปี"
+
+#. Start of Year Holiday.
+msgid "연초휴장일"
+msgstr "วันหยุดต้นปี"

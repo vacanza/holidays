@@ -30,6 +30,7 @@ class Bahrain(HolidayBase, InternationalHolidays, IslamicHolidays):
             * [2024](https://web.archive.org/web/20260615200243/https://www.crownprince.bh/en/news/79125/)
             * [2025](https://web.archive.org/web/20261104213801/https://www.pmo.gov.bh/en/article/hrh-the-crown-prince-and-prime-minister-issues-ashura-holiday-circular-1447)
             * [2026](https://web.archive.org/web/20261101110613/https://www.crownprince.bh/en/news/100053/)
+        * [Day of Pledge and Loyalty](https://web.archive.org/web/20261228004410/https://www.lloc.gov.bh/Legislation/HTM/D5426)
         * 2026:
             * [Eid al-Fitr](https://web.archive.org/web/20260315194357/https://www.pmo.gov.bh/en/article/hrh-the-crown-prince-and-prime-minister-issues-circular-on-the-eid-al-fitr-holidays-1447)
             * [Eid al-Adha](https://web.archive.org/web/20261101110839/https://www.pmo.gov.bh/en/article/hrh-the-crown-prince-and-prime-minister-issues-circular-on-the-eid-al-adha-holiday-2026)
@@ -43,7 +44,7 @@ class Bahrain(HolidayBase, InternationalHolidays, IslamicHolidays):
     estimated_label = tr("%s (تقديري)")
     # Independence declared on August 15, 1971.
     start_year = 1972
-    supported_languages = ("ar", "en_US", "hi", "ur_PK")
+    supported_languages = ("ar", "bn", "en_US", "hi", "kn", "ml", "ur_PK")
     weekend = {FRI, SAT}
 
     def __init__(self, *args, islamic_show_estimated: bool = True, **kwargs):
@@ -65,6 +66,10 @@ class Bahrain(HolidayBase, InternationalHolidays, IslamicHolidays):
 
         # Labor Day.
         self._add_labor_day(tr("عيد العمال"))
+
+        if self._year >= 2027:
+            # Day of Pledge and Loyalty.
+            self._add_holiday_jun_1(tr("يوم العهد والولاء"))
 
         # National Day.
         national_day = tr("العيد الوطني")
