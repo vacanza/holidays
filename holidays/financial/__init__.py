@@ -38,6 +38,7 @@ if TYPE_CHECKING:  # Static analysis only. Runtime names are loaded lazily below
     from holidays.financial.bombay_stock_exchange import BombayStockExchange, XBOM, BSE
     from holidays.financial.borsa_istanbul import BorsaIstanbul, XIST, BIST
     from holidays.financial.brasil_bolsa_balcao import BrasilBolsaBalcao, BVMF, B3
+    from holidays.financial.bratislava_stock_exchange import BratislavaStockExchange, XBRA, BSSE
     from holidays.financial.budapest_stock_exchange import BudapestStockExchange, XBUD, BET
     from holidays.financial.bursa_malaysia import BursaMalaysia, XKLS, MYX
     from holidays.financial.chicago_mercantile_exchange import ChicagoMercantileExchange, XCME, CME
@@ -96,6 +97,11 @@ if TYPE_CHECKING:  # Static analysis only. Runtime names are loaded lazily below
     from holidays.financial.prague_stock_exchange import PragueStockExchange, XPRA, BCPP
     from holidays.financial.qatar_stock_exchange import QatarStockExchange, DSMD, QSE
     from holidays.financial.saudi_exchange import SaudiExchange, XSAU
+    from holidays.financial.shanghai_futures_exchange import (
+        ShanghaiFuturesExchange,
+        XSGE,
+        SHFE,
+    )
     from holidays.financial.shanghai_stock_exchange import ShanghaiStockExchange, XSHG, SSE
     from holidays.financial.shenzhen_stock_exchange import ShenzhenStockExchange, XSHE, SZSE
     from holidays.financial.sifma import SIFMA, XSIF, USGS

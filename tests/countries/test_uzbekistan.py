@@ -54,6 +54,10 @@ class TestUzbekistan(CommonCountryTests, WorkingDayTests, TestCase):
             "2026-05-28",
             "2026-05-29",
             "2026-08-31",
+            "2027-03-10",
+            "2027-05-18",
+            "2027-09-03",
+            "2027-12-31",
         )
 
     def test_substituted_holidays(self):
@@ -86,6 +90,8 @@ class TestUzbekistan(CommonCountryTests, WorkingDayTests, TestCase):
             "2024-12-30",
             "2025-01-02",
             "2026-12-31",
+            "2027-05-19",
+            "2027-09-02",
         )
 
     def test_workdays(self):
@@ -118,6 +124,8 @@ class TestUzbekistan(CommonCountryTests, WorkingDayTests, TestCase):
             "2024-12-14",
             "2025-01-04",
             "2026-12-12",
+            "2027-05-22",
+            "2027-08-28",
         )
 
     def test_new_years_day(self):

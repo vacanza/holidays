@@ -195,6 +195,8 @@ class TestNationalStockExchangeOfIndia(CommonFinancialTests, TestCase):
             "2023-04-04",
             "2024-04-21",
             "2025-04-10",
+            "2026-03-31",
+            "2027-04-19",
         )
         self.assertNonObservedHolidayName(name, range(2006, 2036))
         self.assertNoNonObservedHolidayName(name, range(self.start_year, 2006))
@@ -353,6 +355,8 @@ class TestNationalStockExchangeOfIndia(CommonFinancialTests, TestCase):
             "2023-07-29",
             "2024-07-17",
             "2025-07-06",
+            "2026-06-26",
+            "2027-06-16",
         )
         self.assertIslamicNoEstimatedNonObservedHolidayName(name, self.full_range)
         self.assertNoHoliday(
@@ -392,6 +396,7 @@ class TestNationalStockExchangeOfIndia(CommonFinancialTests, TestCase):
             "2024-04-11",
             "2025-03-31",
             "2026-03-21",
+            "2027-03-10",
         )
         self.assertIslamicNoEstimatedNonObservedHolidayName(name, self.full_range)
         self.assertNoHoliday(
@@ -412,6 +417,8 @@ class TestNationalStockExchangeOfIndia(CommonFinancialTests, TestCase):
             "2023-06-29",
             "2024-06-17",
             "2025-06-07",
+            "2026-05-28",
+            "2027-05-17",
         )
         self.assertIslamicNoEstimatedNonObservedHolidayName(name, self.full_range)
         self.assertNoHoliday(

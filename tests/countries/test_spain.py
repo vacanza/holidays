@@ -689,7 +689,7 @@ class TestSpain(CommonCountryTests, TestCase):
             (MAY, 2): {"MD"},
             (MAY, 30): {"CN"},
             (JUN, 1): {"Barcelona"},
-            (JUN, 4): {"CM"},
+            (JUN, 4): {"CM", "MD"},
             (JUN, 9): {"MC", "RI"},
             (JUN, 13): {"CE"},
             (JUN, 24): {"CT", "Barcelona"},

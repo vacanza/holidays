@@ -29,6 +29,11 @@ class TestBahrain(CommonCountryTests, TestCase):
         name = "عيد العمال"
         self.assertHolidayName(name, (f"{year}-05-01" for year in self.full_range))
 
+    def test_day_of_pledge_and_loyalty(self):
+        name = "يوم العهد والولاء"
+        self.assertHolidayName(name, (f"{year}-06-01" for year in range(2027, self.end_year)))
+        self.assertNoHolidayName(name, range(self.start_year, 2027))
+
     def test_islamic_new_year(self):
         name = "رأس السنة الهجرية"
         self.assertHolidayName(

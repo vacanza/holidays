@@ -1449,7 +1449,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>RO</td>
 <td></td>
 <td>en_US, <strong>ro</strong>, uk</td>
-<td></td>
+<td>GOVERNMENT</td>
 </tr>
 <tr>
 <td>Russia</td>
@@ -1574,7 +1574,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Singapore</td>
 <td>SG</td>
 <td></td>
-<td><strong>en_SG</strong>, en_US, hi, kn, ml, mr, ms, ta, th, vi, zh_CN</td>
+<td><strong>en_SG</strong>, en_US, hi, kn, ml, mr, ms, ta, te, th, vi, zh_CN</td>
 <td></td>
 </tr>
 <tr>
@@ -2011,6 +2011,13 @@ code when available. The following financial markets are available:
 <td></td>
 </tr>
 <tr>
+<td>Bratislava Stock Exchange</td>
+<td>XBRA</td>
+<td>Bratislava Stock Exchange (BSSE) holidays</td>
+<td>en_US, <strong>sk</strong>, uk</td>
+<td></td>
+</tr>
+<tr>
 <td>Budapest Stock Exchange</td>
 <td>XBUD</td>
 <td>Budapest Stock Exchange (BÉT) holidays</td>
@@ -2256,6 +2263,13 @@ code when available. The following financial markets are available:
 <td></td>
 </tr>
 <tr>
+<td>Shanghai Futures Exchange</td>
+<td>XSGE</td>
+<td>Shanghai Futures Exchange (SHFE) market holidays</td>
+<td>en_US, ko, th, <strong>zh_CN</strong>, zh_TW</td>
+<td></td>
+</tr>
+<tr>
 <td>Shanghai Stock Exchange</td>
 <td>XSHG</td>
 <td>Shanghai Stock Exchange (SSE) market holidays</td>
@@ -2280,7 +2294,7 @@ code when available. The following financial markets are available:
 <td>Singapore Exchange</td>
 <td>XSES</td>
 <td>Singapore Exchange (SGX) market holidays</td>
-<td><strong>en_SG</strong>, en_US, hi, kn, ml, mr, ms, ta, th, vi, zh_CN</td>
+<td><strong>en_SG</strong>, en_US, hi, kn, ml, mr, ms, ta, te, th, vi, zh_CN</td>
 <td>HALF_DAY</td>
 </tr>
 <tr>
