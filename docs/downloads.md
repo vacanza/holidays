@@ -11,6 +11,10 @@ hide:
 
 # Download Holiday Calendars
 
+If JavaScript is disabled, browse the
+[static calendar index](https://vacanza.github.io/holidays/downloads/ics/)
+instead. It lists every pre-generated calendar with ICS, JSON, and Webcal links.
+
 <div class="portal-wrapper" x-data="holidayDownloads()" x-init="init()">
 
   <div class="portal-sidebar" x-show="!isLoading" style="display: none;">
