@@ -417,12 +417,15 @@ class TestIndia(CommonCountryTests, TestCase):
         self.assertNoHolidayName(name)
         self.assertOptionalHolidayName(name, (f"{year}-01-01" for year in self.full_range))
         for subdiv, holidays in self.subdiv_holidays.items():
-            if subdiv == "MZ":
-                self.assertHolidayName(
-                    name, holidays, (f"{year}-01-01" for year in self.full_range)
-                )
-            else:
-                self.assertNoHolidayName(name, holidays)
+            match subdiv:
+                case "MN":
+                    self.assertHolidayName(name, holidays, ("2026-01-01", "2027-01-01"))
+                case "MZ":
+                    self.assertHolidayName(
+                        name, holidays, (f"{year}-01-01" for year in self.full_range)
+                    )
+                case _:
+                    self.assertNoHolidayName(name, holidays)
         self.assertSubdivMnGovernmentHolidayName(
             name, (f"{year}-01-01" for year in self.full_range)
         )
@@ -1483,6 +1486,7 @@ class TestIndia(CommonCountryTests, TestCase):
             "2027-01-20",
         )
         self.assertSubdivMnGovernmentHolidayName(name, dts)
+        self.assertSubdivMnHolidayName(name, ("2026-01-01", "2027-01-20"))
 
     def test_lui_ngai_ni(self):
         name = "Lui Ngai Ni"
@@ -1491,6 +1495,50 @@ class TestIndia(CommonCountryTests, TestCase):
             name, (f"{year}-02-15" for year in range(1988, self.end_year))
         )
         self.assertNoSubdivMnGovernmentHolidayName(name, range(self.start_year, 1988))
+
+    def test_manipur_public_holidays_2026_2027(self):
+        self.assertSubdivMnHolidayName("New Year's Day", ("2026-01-01", "2027-01-01"))
+        self.assertSubdivMnHolidayName("Gaan-Ngai", ("2026-01-01", "2027-01-20"))
+        self.assertSubdivMnHolidayName("Lui Ngai Ni", ("2026-02-15", "2027-02-15"))
+        self.assertSubdivMnHolidayName("May Day", ("2026-05-01", "2027-05-01"))
+        self.assertSubdivMnHolidayName("Kang (Rathajatra)", ("2026-07-16", "2027-07-05"))
+        self.assertSubdivMnHolidayName("Patriot's Day", ("2026-08-13", "2027-08-13"))
+        self.assertSubdivMnHolidayName("Kut", ("2026-11-01", "2027-11-01"))
+        self.assertSubdivMnHolidayName("Yaosang 2nd Day", ("2026-03-04", "2027-03-23"))
+        self.assertSubdivMnHolidayName(
+            "Yearly Closing of Banks Account", ("2026-04-01", "2027-04-01")
+        )
+        self.assertSubdivMnHolidayName(
+            "Sajibu Nongmapanba (Cheiraoba)", ("2026-03-19", "2027-04-07")
+        )
+        self.assertSubdivMnHolidayName("Cheiraoba", ("2026-04-14", "2027-04-14"))
+        self.assertSubdivMnHolidayName("Imoinu", ("2027-01-19",))
+        self.assertSubdivMnHolidayName("Durga Ashtami", ("2026-10-19", "2027-10-08"))
+        self.assertSubdivMnHolidayName("Ningol Chakkouba", ("2026-11-11", "2027-10-31"))
+        self.assertSubdivMnHolidayName("Diwali (Deepavali)", ("2026-11-09", "2027-10-29"))
+
+    def test_manipur_government_holidays_2026_2027(self):
+        self.assertSubdivMnGovernmentHolidayName("Yaosang 2nd Day", ("2026-03-04", "2027-03-23"))
+        self.assertSubdivMnGovernmentHolidayName(
+            "Yearly Closing of Banks Account", ("2026-04-01", "2027-04-01")
+        )
+        self.assertSubdivMnGovernmentHolidayName(
+            "Jananeta Irawat Birth Day", ("2026-09-30", "2027-09-30")
+        )
+        self.assertSubdivMnGovernmentHolidayName("Mera Houchongba", ("2026-10-26", "2027-10-15"))
+        self.assertSubdivMnGovernmentHolidayName(
+            "Mera Chaoren Houba", ("2026-10-11", "2027-10-01")
+        )
+        self.assertSubdivMnGovernmentHolidayName(
+            "Sajibu Nongmapanba (Cheiraoba)", ("2026-03-19", "2027-04-07")
+        )
+        self.assertSubdivMnGovernmentHolidayName("Cheiraoba", ("2026-04-14", "2027-04-14"))
+        self.assertSubdivMnGovernmentHolidayName("Imoinu", ("2027-01-19",))
+        self.assertSubdivMnGovernmentHolidayName("Durga Ashtami", ("2026-10-19", "2027-10-08"))
+        self.assertSubdivMnGovernmentHolidayName("Ningol Chakkouba", ("2026-11-11", "2027-10-31"))
+        self.assertSubdivMnGovernmentHolidayName(
+            "Diwali (Deepavali)", ("2026-11-09", "2027-10-29")
+        )
 
     def test_zomi_namni(self):
         name = "Zomi Namni"
@@ -1838,6 +1886,8 @@ class TestIndia(CommonCountryTests, TestCase):
                     self.assertHolidayName(
                         name_maharashtra, holidays, (f"{year}-05-01" for year in self.full_range)
                     )
+                case "MN":
+                    self.assertHolidayName(name, holidays, ("2026-05-01", "2027-05-01"))
                 case _:
                     self.assertNoHolidayName(name, holidays)
                     self.assertNoHolidayName(name_maharashtra, holidays)
