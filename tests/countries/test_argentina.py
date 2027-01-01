@@ -790,10 +790,6 @@ class TestArgentina(CommonCountryTests, TestCase):
             "2030-04-29",
             "2031-04-28",
         )
-        orig_moved_dts = (
-            "2030-04-30",
-            "2031-04-30",
-        )
         for subdiv, holidays in self.subdiv_holidays.items():
             if subdiv == "U":
                 self.assertHolidayName(
@@ -809,7 +805,15 @@ class TestArgentina(CommonCountryTests, TestCase):
                     "2032-04-30",
                     "2037-04-30",
                 )
-                self.assertNoHolidayName(name, holidays, orig_moved_dts)
+                self.assertNoHolidayName(
+                    name,
+                    holidays,
+                    "2027-05-03",
+                    "2030-04-30",
+                    "2031-04-30",
+                    "2032-05-03",
+                    "2037-05-04",
+                )
                 self.assertHolidayName(name, holidays, range(1984, self.end_year))
                 self.assertNoHolidayName(name, holidays, range(self.start_year, 1984))
             else:
@@ -848,12 +852,6 @@ class TestArgentina(CommonCountryTests, TestCase):
             "2030-12-16",
             "2033-12-12",
         )
-        orig_moved_dts = (
-            "2028-12-13",
-            "2029-12-13",
-            "2030-12-13",
-            "2033-12-13",
-        )
         for subdiv, holidays in self.subdiv_holidays.items():
             if subdiv == "U":
                 self.assertHolidayName(
@@ -868,7 +866,9 @@ class TestArgentina(CommonCountryTests, TestCase):
                     "2031-12-13",
                     "2032-12-13",
                 )
-                self.assertNoHolidayName(name, holidays, orig_moved_dts)
+                self.assertNoHolidayName(
+                    name, holidays, "2028-12-13", "2029-12-13", "2030-12-13", "2033-12-13"
+                )
                 self.assertHolidayName(name, holidays, range(1984, self.end_year))
                 self.assertNoHolidayName(name, holidays, range(self.start_year, 1984))
             else:
@@ -889,14 +889,6 @@ class TestArgentina(CommonCountryTests, TestCase):
             "2033-11-07",
             "2034-11-06",
         )
-        orig_moved_dts = (
-            "2026-11-03",
-            "2027-11-03",
-            "2028-11-03",
-            "2032-11-03",
-            "2033-11-03",
-            "2034-11-03",
-        )
         for subdiv, holidays in self.subdiv_holidays.items():
             if subdiv == "U":
                 self.assertHolidayName(
@@ -910,7 +902,16 @@ class TestArgentina(CommonCountryTests, TestCase):
                     "2030-11-03",
                     "2031-11-03",
                 )
-                self.assertNoHolidayName(name, holidays, orig_moved_dts)
+                self.assertNoHolidayName(
+                    name,
+                    holidays,
+                    "2026-11-03",
+                    "2027-11-03",
+                    "2028-11-03",
+                    "2032-11-03",
+                    "2033-11-03",
+                    "2034-11-03",
+                )
                 self.assertHolidayName(name, holidays, range(2015, self.end_year))
                 self.assertNoHolidayName(name, holidays, range(self.start_year, 2015))
             else:
