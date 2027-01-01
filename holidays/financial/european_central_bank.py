@@ -48,6 +48,7 @@ class EuropeanCentralBank(HolidayBase, ChristianHolidays, InternationalHolidays,
         "pl",
         "pt_PT",
         "uk",
+        "ur_PK",
         "zh_CN",
     )
     start_year = 1999
