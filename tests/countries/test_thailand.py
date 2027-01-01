@@ -446,11 +446,12 @@ class TestThailand(CommonCountryTests, TestCase):
             "2010-10-25",
             "2011-10-24",
             "2016-10-24",
-            "2021-10-25",
+            "2021-10-22",
             "2022-10-24",
             "2027-10-25",
         )
         self.assertHolidayName(f"ชดเชย{name_1946}", obs_dts)
+        self.assertNoHoliday("2021-10-25")
         self.assertNoNonObservedHoliday(obs_dts)
 
     def test_united_nations_day(self):

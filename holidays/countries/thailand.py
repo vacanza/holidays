@@ -120,6 +120,7 @@ class Thailand(ObservedHolidayBase, InternationalHolidays, StaticHolidays, ThaiC
         * HM King Chulalongkorn Memorial Day:
             * <https://th.wikipedia.org/wiki/วันปิยมหาราช>
             * <https://web.archive.org/web/20231024220855/https://www.sanook.com/news/9072518/>
+            * [2021 in-lieu moved to October 22](https://web.archive.org/web/20260809080932/https://www.bot.or.th/th/news-and-media/news/news-20210106-1.html)
         * HM King Bhumibol Adulyadej's Birthday
             * [Ministry of Culture](https://web.archive.org/web/20091106202525/http://www.culture.go.th/study.php?&YY=2548&MM=11&DD=2)
             * <https://web.archive.org/web/20250126073943/https://hilight.kapook.com/view/148862>
@@ -222,6 +223,8 @@ class Thailand(ObservedHolidayBase, InternationalHolidays, StaticHolidays, ThaiC
         return weekend
 
     def _populate_observed(self, dts: set[date], *, multiple: bool = False) -> None:
+        # 2021 Chulalongkorn Day in-lieu was moved to October 22, 2021 (see static holidays).
+        dts.discard(date(2021, OCT, 23))
         super()._populate_observed(dts, multiple=multiple)
 
         # วันหยุดชดเชยวันสงกรานต์
@@ -1178,4 +1181,6 @@ class ThailandStaticHolidays:
             (SEP, 4, songkran_festival),
             (SEP, 7, songkran_festival),
         ),
+        # HM King Chulalongkorn Memorial Day.
+        2021: (OCT, 22, tr("วันปิยมหาราช")),
     }
