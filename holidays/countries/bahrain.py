@@ -44,7 +44,7 @@ class Bahrain(HolidayBase, InternationalHolidays, IslamicHolidays):
     estimated_label = tr("%s (تقديري)")
     # Independence declared on August 15, 1971.
     start_year = 1972
-    supported_languages = ("ar", "bn", "en_US", "hi", "kn", "ml", "ur_PK")
+    supported_languages = ("ar", "bn", "en_US", "hi", "kn", "ml", "te", "ur_PK")
     weekend = {FRI, SAT}
 
     def __init__(self, *args, islamic_show_estimated: bool = True, **kwargs):
