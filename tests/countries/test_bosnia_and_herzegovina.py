@@ -33,9 +33,13 @@ class TestBosniaAndHerzegovina(CommonCountryTests, TestCase):
 
         obs_dts = {
             "BIH": (
+                "2000-01-03",
+                "2005-01-03",
                 "2006-01-03",
+                "2011-01-03",
                 "2012-01-03",
                 "2017-01-03",
+                "2022-01-03",
                 "2023-01-03",
             ),
             "BRC": (
@@ -245,7 +249,12 @@ class TestBosniaAndHerzegovina(CommonCountryTests, TestCase):
 
         obs_dts = {
             "BIH": (
+                "2004-05-03",
+                "2005-05-03",
+                "2010-05-03",
                 "2011-05-03",
+                "2016-05-03",
+                "2021-05-03",
                 "2022-05-03",
             ),
             "BRC": (
@@ -265,6 +274,18 @@ class TestBosniaAndHerzegovina(CommonCountryTests, TestCase):
         }
         for subdiv, holidays in self.subdiv_holidays.items():
             self.assertHolidayName(name_observed, holidays, obs_dts[subdiv])
+
+    def test_bih_labor_day_overlaps_orthodox_easter(self):
+        observed = "Međunarodni praznik rada (slobodan dan)"
+        easter_monday = "Uskrsni ponedjeljak (Pravoslavni)"
+        bih = self.subdiv_holidays["BIH"]
+        for dt in ("2005-05-03", "2016-05-03"):
+            self.assertEqual(bih.get_list(dt), [observed])
+        for dt in ("2021-05-03", "2027-05-03"):
+            self.assertEqual(bih.get_list(dt), [observed, easter_monday])
+            self.assertEqual(
+                self.subdiv_holidays_non_observed["BIH"].get_list(dt), [easter_monday]
+            )
 
     def test_victory_day(self):
         name = "Dan pobjede nad fašizmom"
@@ -407,7 +428,10 @@ class TestBosniaAndHerzegovina(CommonCountryTests, TestCase):
             ("2021-04-30", "Veliki petak (Pravoslavni)"),
             ("2021-05-01", "Međunarodni praznik rada"),
             ("2021-05-02", "Međunarodni praznik rada; Vaskrs (Pravoslavni)"),
-            ("2021-05-03", "Uskrsni ponedjeljak (Pravoslavni)"),
+            (
+                "2021-05-03",
+                "Međunarodni praznik rada (slobodan dan); Uskrsni ponedjeljak (Pravoslavni)",
+            ),
             ("2021-05-09", "Dan pobjede nad fašizmom"),
             ("2021-05-13", "Ramazanski Bajram"),
             ("2021-05-14", "Ramazanski Bajram"),
