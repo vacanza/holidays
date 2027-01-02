@@ -51,6 +51,14 @@ you notice room for improvement there (code review, localization, or anything el
 to share your feedback in the relevant pull request or in a new
 [issue](https://github.com/vacanza/holidays/issues).
 
+### AI code review
+
+Pull requests on GitHub are reviewed by AI-based tools, currently
+[CodeRabbit](https://www.coderabbit.ai/) and [cubic](https://www.cubic.dev/). Address every review
+comment they leave, but addressing a comment does not mean implementing the suggestion. As the pull
+request author, use your own judgment: apply the suggestions that improve your change, and reply
+with a short reason when you decide not to apply one. If you are unsure, ask the maintainers.
+
 ## Enforcement
 
 Maintainers may ask you to explain your changes, or close an issue or a pull request that does not
