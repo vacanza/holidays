@@ -10,14 +10,22 @@
 #  Website: https://github.com/vacanza/holidays
 #  License: MIT (see LICENSE file)
 
-from holidays.calendars.gregorian import MAY, SEP, _get_nth_week_of_month, _timedelta
+from holidays.calendars.gregorian import (
+    FEB,
+    JUL,
+    MAR,
+    MAY,
+    SEP,
+    _get_nth_week_of_month,
+    _timedelta,
+)
 from holidays.constants import PUBLIC, WORKDAY
-from holidays.groups import InternationalHolidays, MongolianCalendarHolidays
+from holidays.groups import InternationalHolidays, MongolianCalendarHolidays, StaticHolidays
 from holidays.helpers import tr
 from holidays.holiday_base import HolidayBase
 
 
-class Mongolia(HolidayBase, InternationalHolidays, MongolianCalendarHolidays):
+class Mongolia(HolidayBase, InternationalHolidays, MongolianCalendarHolidays, StaticHolidays):
     """Mongolia holidays.
 
     References:
@@ -40,6 +48,7 @@ class Mongolia(HolidayBase, InternationalHolidays, MongolianCalendarHolidays):
     def __init__(self, *args, **kwargs):
         InternationalHolidays.__init__(self)
         MongolianCalendarHolidays.__init__(self)
+        StaticHolidays.__init__(self, MongoliaStaticHolidays)
         super().__init__(*args, **kwargs)
 
     def _populate_public_holidays(self):
@@ -200,3 +209,36 @@ class MN(Mongolia):
 
 class MNG(Mongolia):
     pass
+
+
+class MongoliaStaticHolidays:
+    """Mongolia special holidays.
+
+    References:
+        * [2025 Tsagaan Sar](https://mrt.gov.mn/i/4420)
+        * [2025 Naadam](https://mlsp.gov.mn/content/detail/3743)
+        * [2026 Tsagaan Sar Eve](https://mlsp.gov.mn/content/detail/3927)
+        * [2026 Naadam](https://www.gov.mn/news/n/afd7)
+    """
+
+    # Substituted date format.
+    substituted_date_format = tr("%Y.%m.%d")
+    # Day off (substituted from %s).
+    substituted_label = tr("Шилжүүлсэн амралтын өдөр (нөхөж ажиллах өдөр: %s)")
+
+    # Additional day off by Government decision.
+    additional_day_off = tr("Засгийн газрын шийдвэрээр нэмэлт амралтын өдөр")
+
+    special_public_holidays = {
+        2025: (
+            (MAR, 4, additional_day_off),
+            (MAR, 5, additional_day_off),
+            (JUL, 16, additional_day_off),
+            (JUL, 17, additional_day_off),
+        ),
+        2026: (
+            (FEB, 17, FEB, 28),
+            (JUL, 16, additional_day_off),
+            (JUL, 17, additional_day_off),
+        ),
+    }
