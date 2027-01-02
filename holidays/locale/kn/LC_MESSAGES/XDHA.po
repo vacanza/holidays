@@ -1,0 +1,48 @@
+#  holidays
+#  --------
+#  A fast, efficient Python library for generating country, province and state
+#  specific sets of holidays on the fly. It aims to make determining whether a
+#  specific date is a holiday as fast and flexible as possible.
+#
+#  Authors: Vacanza Team and individual contributors (see CONTRIBUTORS file)
+#           dr-prodigy <dr.prodigy.github@gmail.com> (c) 2017-2023
+#           ryanss <ryanssdev@icloud.com> (c) 2014-2017
+#  Website: https://github.com/vacanza/holidays
+#  License: MIT (see LICENSE file)
+#
+# Dhaka Stock Exchange (DSE) holidays kn localization.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Holidays 0.112\n"
+"Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
+"POT-Creation-Date: 2026-12-28 10:59+0530\n"
+"PO-Revision-Date: 2026-12-29 18:28+0530\n"
+"Last-Translator: Vansh Wadhwa <vanshreads@gmail.com>\n"
+"Language-Team: Holidays Localization Team\n"
+"Language: kn\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Lingva 5.0.7\n"
+"X-Source-Language: bn\n"
+
+#. Election and Referendum.
+msgid "নির্বাচন ও গণভোট"
+msgstr "ಚುನಾವಣೆ ಮತ್ತು ಜನಮತ ಸಂಗ್ರಹ"
+
+#. Exchange Holiday.
+msgid "এক্সচেঞ্জ হলিডে"
+msgstr "ಎಕ್ಸ್‌ಚೇಂಜ್ ರಜೆ"
+
+#. Eid al-Fitr.
+msgid "ঈদুল ফিতর"
+msgstr "ಈದ್ ಅಲ್-ಫಿತರ್"
+
+#. Eid al-Adha.
+msgid "ঈদুল আজহা"
+msgstr "ಈದ್ ಅಲ್-ಅಧಾ"
+
+#. Durga Puja.
+msgid "দূর্গাপূজা"
+msgstr "ದುರ್ಗಾ ಪೂಜೆ"

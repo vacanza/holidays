@@ -2046,6 +2046,13 @@ code when available. The following financial markets are available:
 <td>HALF_DAY</td>
 </tr>
 <tr>
+<td>Dhaka Stock Exchange</td>
+<td>XDHA</td>
+<td>Dhaka Stock Exchange (DSE) holidays</td>
+<td>ar, <strong>bn</strong>, en_BD, en_US, hi, kn, ur_PK</td>
+<td></td>
+</tr>
+<tr>
 <td>Dubai Financial Market</td>
 <td>XDFM</td>
 <td>Dubai Financial Market (DFM) holidays</td>
