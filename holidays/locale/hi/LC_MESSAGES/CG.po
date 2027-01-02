@@ -1,0 +1,68 @@
+#  holidays
+#  --------
+#  A fast, efficient Python library for generating country, province and state
+#  specific sets of holidays on the fly. It aims to make determining whether a
+#  specific date is a holiday as fast and flexible as possible.
+#
+#  Authors: Vacanza Team and individual contributors (see CONTRIBUTORS file)
+#           dr-prodigy <dr.prodigy.github@gmail.com> (c) 2017-2023
+#           ryanss <ryanssdev@icloud.com> (c) 2014-2017
+#  Website: https://github.com/vacanza/holidays
+#  License: MIT (see LICENSE file)
+#
+# Congo holidays hi localization.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Holidays 0.112\n"
+"Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
+"POT-Creation-Date: 2024-10-04 18:14+0700\n"
+"PO-Revision-Date: 2026-12-25 21:25+0530\n"
+"Last-Translator: Gaurav Kumar Chaudhary <gauravkr11311@gmail.com>\n"
+"Language-Team: Holidays Localization Team\n"
+"Language: hi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Lingva 5.0.3\n"
+"X-Source-Language: fr\n"
+
+#. New Year's Day.
+msgid "Jour de l'An"
+msgstr "नए साल का दिन"
+
+#. Easter Monday.
+msgid "Lundi de Pâques"
+msgstr "ईस्टर सोमवार"
+
+#. Labor Day.
+msgid "Fête du Travail"
+msgstr "मजदूर दिवस"
+
+#. Ascension Day.
+msgid "Ascension"
+msgstr "प्रभु का स्वर्गारोहण"
+
+#. Pentecost Monday.
+msgid "Lundi de Pentecôte"
+msgstr "पेंतेकोस्त सोमवार"
+
+#. Reconciliation Day.
+msgid "Fête de la Réconciliation"
+msgstr "मेल-मिलाप दिवस"
+
+#. National Day.
+msgid "Fête Nationale"
+msgstr "राष्ट्रीय दिवस"
+
+#. All Saints' Day.
+msgid "Toussaint"
+msgstr "सर्व संत दिवस"
+
+#. Republic Day.
+msgid "Jour de la République"
+msgstr "गणतंत्र दिवस"
+
+#. Christmas Day.
+msgid "Noël"
+msgstr "क्रिसमस"
