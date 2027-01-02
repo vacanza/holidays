@@ -46,9 +46,37 @@ class Philippines(
         * [Republic Act No. 10966](https://web.archive.org/web/20250419183417/http://www.officialgazette.gov.ph/2017/12/28/republic-act-no-10966/)
         * [Republic Act No. 11370](https://web.archive.org/web/20230915093809/https://www.officialgazette.gov.ph/2019/08/08/republic-act-no-11370/)
         * [Republic Act No. 12228](https://archive.org/details/20250709-ra-12228)
+        * [Proclamation No. 1462/2008](https://web.archive.org/web/20250525144045/https://lawphil.net/executive/proc/proc2008/proc_1462_2008.html)
+        * [Proclamation No. 1471/2008](https://web.archive.org/web/20250525153525/https://lawphil.net/executive/proc/proc2008/proc_1471_2008.html)
+        * [Proclamation No. 1695/2008](https://web.archive.org/web/20250525145156/https://lawphil.net/executive/proc/proc2008/proc_1695_2008.html)
+        * [Proclamation No. 1752/2009](https://web.archive.org/web/20250525144858/https://lawphil.net/executive/proc/proc2009/proc_1752_2009.html)
+        * [Proclamation No. 1851/2009](https://web.archive.org/web/20250525151707/https://lawphil.net/executive/proc/proc2009/proc_1851_2009.html)
+        * [Proclamation No. 1874-B/2009](https://web.archive.org/web/20260211071711/https://legaldex.com/laws/declaring-september-7-2009-the-day-of-interment-of-ka-1)
+        * [Proclamation No. 2020/2010](https://web.archive.org/web/20220104135423/https://www.officialgazette.gov.ph/2010/03/01/proclamation-no-2020-s-2010/)
+        * [Proclamation No. 2029/2010](https://web.archive.org/web/20250525151530/https://lawphil.net/executive/proc/proc2010/proc_2029_2010.html)
+        * [Proclamation No. 2043/2010](https://web.archive.org/web/20250525150115/https://lawphil.net/executive/proc/proc2010/proc_2043_2010.html)
+        * [Proclamation No. 2085/2010](https://web.archive.org/web/20250525144411/https://lawphil.net/executive/proc/proc2010/proc_2085_2010.html)
+        * [Proclamation No. 13/2010](https://web.archive.org/web/20250525152811/https://lawphil.net/executive/proc/proc2010/proc_13_2010.html)
+        * [Proclamation No. 48/2010](https://web.archive.org/web/20250525151840/https://lawphil.net/executive/proc/proc2010/proc_48_2010.html)
+        * [Proclamation No. 60/2010](https://web.archive.org/web/20180811222523/http://www.officialgazette.gov.ph/2010/11/09/proclamation-no-60-s-2010/)
+        * [Proclamation No. 150/2011](https://web.archive.org/web/20170707175542/http://www.officialgazette.gov.ph/2011/04/18/proclamation-no-150-s-2011/)
+        * [Proclamation No. 154/2011](https://web.archive.org/web/20230915093802/https://www.officialgazette.gov.ph/2011/04/26/proclamation-no-154-s-2011/)
+        * [Proclamation No. 265/2011](https://web.archive.org/web/20170724020811/http://www.officialgazette.gov.ph/2011/10/10/proclamation-no-265-s-2011/)
+        * [Proclamation No. 360/2012](https://web.archive.org/web/20220625173349/https://www.officialgazette.gov.ph/2012/03/29/proclamation-no-360-s-2012/)
+        * [Proclamation No. 361/2012](https://web.archive.org/web/20220625161137/https://www.officialgazette.gov.ph/2012/03/29/proclamation-no-361-s-2012/)
+        * [Proclamation No. 459/2012](https://web.archive.org/web/20230302044640/https://www.officialgazette.gov.ph/2012/08/16/proclamation-no-459-s-2012/)
+        * [Proclamation No. 571/2013](https://web.archive.org/web/20170929074535/http://www.officialgazette.gov.ph/2013/04/23/proclamation-no-571-s-2013/)
+        * [Proclamation No. 656/2013](https://web.archive.org/web/20170929074128/http://www.officialgazette.gov.ph/2013/09/25/proclamation-no-656-s-2013/)
+        * [Proclamation No. 1254/2016](https://web.archive.org/web/20180915150714/http://www.officialgazette.gov.ph/2016/04/25/proclamation-no-1254-s-2016/)
+        * [Proclamation No. 6/2016](https://web.archive.org/web/20170708064549/http://www.officialgazette.gov.ph/2016/07/04/proclamation-no-6-s-2016/)
+        * [Proclamation No. 50/2016](https://web.archive.org/web/20230902111237/https://www.officialgazette.gov.ph/2016/08/16/proclamation-no-50-s-2016/)
+        * [Proclamation No. 56/2016](https://web.archive.org/web/20181212100545/http://www.officialgazette.gov.ph/2016/09/05/proclamation-no-56-s-2016/)
+        * [Proclamation No. 117/2016](https://web.archive.org/web/20210911142920/https://www.officialgazette.gov.ph/2016/12/13/proclamation-no-117-s-2016/)
+        * [Proclamation No. 297/2017](https://web.archive.org/web/20180814200556/http://www.officialgazette.gov.ph/2017/08/29/proclamation-no-297-s-2017/)
         * [Proclamation No. 944/2020](https://web.archive.org/web/20250428055016/https://www.officialgazette.gov.ph/2020/05/19/proclamation-no-944-s-2020/)
         * [Proclamation No. 985/2020](https://web.archive.org/web/20230901112559/https://www.officialgazette.gov.ph/2020/07/29/proclamation-no-985-s-2020/)
         * [Proclamation No. 90/2022](https://web.archive.org/web/20231026052921/https://www.officialgazette.gov.ph/2022/11/09/proclamation-no-90-s-2022/)
+        * [Proclamation No. 115/2022](https://web.archive.org/web/20230323173335/https://www.officialgazette.gov.ph/2022/12/22/proclamation-no-115-s-2022/)
         * [Proclamation No. 665/2024](https://archive.org/details/20241015-proc-665-frm)
         * [Proclamation No. 727/2024](https://archive.org/details/20241030-proc-727)
         * [Proclamation No. 729/2024](https://archive.org/details/20241030-proc-729-frm)
@@ -89,11 +117,11 @@ class Philippines(
         # New Year's Day.
         self._add_new_years_day(tr("New Year's Day"))
 
-        if self._year >= 2012 and self._year != 2023:
+        if self._year >= 2012 and self._year not in {2013, 2023}:
             # Chinese New Year.
             self._add_chinese_new_years_day(tr("Chinese New Year"))
 
-        if 2016 <= self._year <= 2023 and self._year != 2017:
+        if self._year == 2008 or 2016 <= self._year <= 2023:
             dates_obs = {
                 2023: (FEB, 24),
             }
@@ -109,7 +137,7 @@ class Philippines(
         # Good Friday.
         self._add_good_friday(tr("Good Friday"))
 
-        if self._year >= 2013:
+        if self._year >= 2008:
             # Black Saturday.
             self._add_holy_saturday(tr("Black Saturday"))
 
@@ -121,8 +149,11 @@ class Philippines(
         # Day of Valor.
         self._add_holiday(tr("Araw ng Kagitingan"), dates_obs.get(self._year, (APR, 9)))
 
+        dates_obs = {
+            2010: (MAY, 3),
+        }
         # Labor Day.
-        self._add_labor_day(tr("Labor Day"))
+        self._add_holiday(tr("Labor Day"), dates_obs.get(self._year, (MAY, 1)))
 
         dates_obs = {
             2007: (JUN, 11),
@@ -136,7 +167,6 @@ class Philippines(
             dates_obs = {
                 2007: (AUG, 20),
                 2008: (AUG, 18),
-                2010: (AUG, 23),
                 2024: (AUG, 23),
             }
             # Ninoy Aquino Day.
@@ -160,7 +190,7 @@ class Philippines(
         # Bonifacio Day.
         self._add_holiday(tr("Bonifacio Day"), dates_obs.get(self._year, (NOV, 30)))
 
-        if self._year >= 2019:
+        if self._year >= 2018:
             # Immaculate Conception.
             self._add_immaculate_conception_day(tr("Feast of the Immaculate Conception of Mary"))
 
@@ -223,12 +253,10 @@ class PhilippinesChineseHolidays(_CustomChineseHolidays):
 class PhilippinesIslamicHolidays(_CustomIslamicHolidays):
     EID_AL_ADHA_DATES_CONFIRMED_YEARS = (2010, 2026)
     EID_AL_ADHA_DATES = {
-        2010: (NOV, 17),
         2011: (NOV, 7),
         2014: (OCT, 6),
         2015: (SEP, 25),
-        2016: (SEP, 10),
-        2017: (SEP, 2),
+        2016: (SEP, 12),
         2019: (AUG, 12),
         2024: (JUN, 17),
     }
@@ -244,7 +272,6 @@ class PhilippinesIslamicHolidays(_CustomIslamicHolidays):
         2012: (AUG, 20),
         2013: (AUG, 9),
         2014: (JUL, 29),
-        2016: (JUL, 7),
         2017: (JUN, 26),
         2019: (JUN, 5),
         2020: (MAY, 25),
@@ -272,12 +299,29 @@ class PhilippinesStaticHolidays:
             (DEC, 29, additional_special),
         ),
         2009: (
+            (JAN, 2, additional_special),
+            (AUG, 5, additional_special),
+            (SEP, 7, additional_special),
             (NOV, 2, additional_special),
             (DEC, 24, additional_special),
         ),
-        2010: (DEC, 24, additional_special),
-        2012: (NOV, 2, additional_special),
+        2010: (
+            (MAY, 10, election_special),
+            (JUN, 30, additional_special),
+            (OCT, 25, election_special),
+            (DEC, 24, additional_special),
+        ),
+        2011: (
+            (JUN, 20, additional_special),
+            (OCT, 31, additional_special),
+        ),
+        2012: (
+            (NOV, 2, additional_special),
+            (DEC, 24, additional_special),
+        ),
         2013: (
+            (MAY, 13, election_special),
+            (OCT, 28, election_special),
             (NOV, 2, additional_special),
             (DEC, 24, additional_special),
         ),
@@ -291,8 +335,10 @@ class PhilippinesStaticHolidays:
         ),
         2016: (
             (JAN, 2, additional_special),
+            (MAY, 9, election_special),
             (OCT, 31, additional_special),
             (DEC, 24, additional_special),
+            (DEC, 26, additional_special),
         ),
         2017: (
             (JAN, 2, additional_special),
@@ -315,6 +361,7 @@ class PhilippinesStaticHolidays:
         2022: (
             (MAY, 9, election_special),
             (OCT, 31, additional_special),
+            (DEC, 26, additional_special),
         ),
         2023: (
             (JAN, 2, additional_special),

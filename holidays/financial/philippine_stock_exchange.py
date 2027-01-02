@@ -27,6 +27,7 @@ class PhilippineStockExchange(Philippines):
     References:
         * [Proclamation No. 1006/2025](https://archive.org/details/20250903-proc-1006-frm)
         * [Proclamation No. 1427/2026](https://archive.org/details/20260908-proc-1427)
+        * [PSE Memorandum CN-No. 2022-0050](https://web.archive.org/web/20250614031309/https://documents.pse.com.ph/CircularOPSPDF/CN-2022-0050.pdf)
         * [PSE Memorandum CN-No. 2026-0034](https://web.archive.org/web/20261207052445/https://documents.pse.com.ph/CircularOPSPDF/CN-2026-0034.pdf)
         * [PSE Memorandum CN-No. 2026-0052](https://web.archive.org/web/20261207052445/https://documents.pse.com.ph/CircularOPSPDF/CN-2026-0052.pdf)
         * [PSE Memorandum CN-No. 2026-0059](https://web.archive.org/web/20261207052448/https://documents.pse.com.ph/CircularOPSPDF/CN-2026-0059.pdf)
