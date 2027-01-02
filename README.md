@@ -468,7 +468,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Cayman Islands</td>
 <td>KY</td>
 <td></td>
-<td><strong>en_GB</strong>, en_US</td>
+<td><strong>en_GB</strong>, en_US, hi</td>
 <td></td>
 </tr>
 <tr>
