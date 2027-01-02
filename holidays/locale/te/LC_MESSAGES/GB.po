@@ -1,0 +1,130 @@
+#  holidays
+#  --------
+#  A fast, efficient Python library for generating country, province and state
+#  specific sets of holidays on the fly. It aims to make determining whether a
+#  specific date is a holiday as fast and flexible as possible.
+#
+#  Authors: Vacanza Team and individual contributors (see CONTRIBUTORS file)
+#           dr-prodigy <dr.prodigy.github@gmail.com> (c) 2017-2023
+#           ryanss <ryanssdev@icloud.com> (c) 2014-2017
+#  Website: https://github.com/vacanza/holidays
+#  License: MIT (see LICENSE file)
+#
+# United Kingdom holidays te localization.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Holidays 0.91\n"
+"Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
+"POT-Creation-Date: 2025-01-29 14:18+0700\n"
+"PO-Revision-Date: 2027-01-01 22:38+0530\n"
+"Last-Translator: M Jodeep Sai Bhargav <jodeepsai.cs26@bmsce.ac.in>\n"
+"Language-Team: Holidays Localization Team\n"
+"Language: te\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Lingva 5.0.3\n"
+"X-Generator: Poedit 3.5\n"
+"X-Source-Language: en_GB\n"
+
+#. %s (observed).
+#, c-format
+msgid "%s (observed)"
+msgstr "%s (ప్రత్యామ్నాయ సెలవు)"
+
+#. Good Friday.
+msgid "Good Friday"
+msgstr "గుడ్ ఫ్రైడే"
+
+#. May Day.
+msgid "May Day"
+msgstr "మే దినోత్సవం"
+
+#. Spring Bank Holiday.
+msgid "Spring Bank Holiday"
+msgstr "వసంత బ్యాంక్ సెలవు"
+
+#. Easter Monday.
+msgid "Easter Monday"
+msgstr "ఈస్టర్ సోమవారం"
+
+#. Late Summer Bank Holiday.
+msgid "Late Summer Bank Holiday"
+msgstr "వేసవి ముగింపు బ్యాంక్ సెలవు"
+
+#. Pentecost Monday.
+msgid "Whit Monday"
+msgstr "విట్ సోమవారం"
+
+#. New Year's Day.
+msgid "New Year's Day"
+msgstr "కొత్త సంవత్సరం రోజు"
+
+#. Christmas Day.
+msgid "Christmas Day"
+msgstr "క్రిస్మస్ దినం"
+
+#. Boxing Day.
+msgid "Boxing Day"
+msgstr "బాక్సింగ్ డే"
+
+#. Saint Patrick's Day.
+msgid "Saint Patrick's Day"
+msgstr "సెయింట్ పాట్రిక్ దినోత్సవం"
+
+#. Battle of the Boyne.
+msgid "Battle of the Boyne"
+msgstr "బాయిన్ యుద్ధం"
+
+#. New Year Holiday.
+msgid "New Year Holiday"
+msgstr "కొత్త సంవత్సరం సెలవు"
+
+#. Summer Bank Holiday.
+msgid "Summer Bank Holiday"
+msgstr "వేసవి బ్యాంక్ సెలవు"
+
+#. Saint Andrew's Day.
+msgid "Saint Andrew's Day"
+msgstr "సెయింట్ ఆండ్రూ దినోత్సవం"
+
+#. Silver Jubilee of Elizabeth II.
+msgid "Silver Jubilee of Elizabeth II"
+msgstr "రెండవ ఎలిజబెత్ రజతోత్సవం"
+
+#. Wedding of Charles and Diana.
+msgid "Wedding of Charles and Diana"
+msgstr "చార్లెస్ మరియు డయానా వివాహం"
+
+#. Millennium Celebrations.
+msgid "Millennium Celebrations"
+msgstr "సహస్రాబ్ది వేడుకలు"
+
+#. Golden Jubilee of Elizabeth II.
+msgid "Golden Jubilee of Elizabeth II"
+msgstr "రెండవ ఎలిజబెత్ స్వర్ణోత్సవం"
+
+#. Wedding of William and Catherine.
+msgid "Wedding of William and Catherine"
+msgstr "విలియం మరియు కేథరీన్ వివాహం"
+
+#. Diamond Jubilee of Elizabeth II.
+msgid "Diamond Jubilee of Elizabeth II"
+msgstr "రెండవ ఎలిజబెత్ వజ్రోత్సవం"
+
+#. Platinum Jubilee of Elizabeth II.
+msgid "Platinum Jubilee of Elizabeth II"
+msgstr "రెండవ ఎలిజబెత్ ప్లాటినోత్సవం"
+
+#. State Funeral of Queen Elizabeth II.
+msgid "State Funeral of Queen Elizabeth II"
+msgstr "రాణి రెండవ ఎలిజబెత్ ప్రభుత్వ అంత్యక్రియలు"
+
+#. Coronation of Charles III.
+msgid "Coronation of Charles III"
+msgstr "మూడవ చార్లెస్ పట్టాభిషేకం"
+
+#. Scotland's participation in the FIFA World Cup final.
+msgid "Scotland's participation in the FIFA World Cup final"
+msgstr "ఫిఫా ప్రపంచ కప్ ఫైనల్‌లో స్కాట్లాండ్ భాగస్వామ్యం"

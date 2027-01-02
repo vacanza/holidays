@@ -53,7 +53,7 @@ class UnitedKingdom(ObservedHolidayBase, ChristianHolidays, InternationalHoliday
         "Scotland": "SCT",
         "Wales": "WLS",
     }
-    supported_languages = ("en_GB", "en_US", "hi", "th", "ur_PK")
+    supported_languages = ("en_GB", "en_US", "hi", "te", "th", "ur_PK")
     # Bank Holidays Act 1871.
     start_year = 1872
     _deprecated_subdivisions = ("UK",)
@@ -161,8 +161,8 @@ class UnitedKingdom(ObservedHolidayBase, ChristianHolidays, InternationalHoliday
         )
 
         if self._year >= 1974:
+            # Boxing Day.
             self._add_observed(
-                # Boxing Day.
                 self._add_christmas_day_two(tr("Boxing Day")),
                 rule=SAT_SUN_TO_NEXT_MON_TUE,
             )
