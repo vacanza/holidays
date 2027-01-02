@@ -1,0 +1,129 @@
+#  holidays
+#  --------
+#  A fast, efficient Python library for generating country, province and state
+#  specific sets of holidays on the fly. It aims to make determining whether a
+#  specific date is a holiday as fast and flexible as possible.
+#
+#  Authors: Vacanza Team and individual contributors (see CONTRIBUTORS file)
+#           dr-prodigy <dr.prodigy.github@gmail.com> (c) 2017-2023
+#           ryanss <ryanssdev@icloud.com> (c) 2014-2017
+#  Website: https://github.com/vacanza/holidays
+#  License: MIT (see LICENSE file)
+#
+# United Kingdom holidays kn localization.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Holidays 0.112\n"
+"Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
+"POT-Creation-Date: 2026-12-22 13:27+0530\n"
+"PO-Revision-Date: 2026-12-23 04:00+0530\n"
+"Last-Translator: Sahaj Alatage <219713024+Sahaj1207@users.noreply.github.com>\n"
+"Language-Team: Holidays Localization Team\n"
+"Language: kn\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Lingva 5.0.7\n"
+"X-Source-Language: en_GB\n"
+
+#. %s (observed).
+#, c-format
+msgid "%s (observed)"
+msgstr "%s (ಆಚರಿಸಲಾಗಿದೆ)"
+
+#. Good Friday.
+msgid "Good Friday"
+msgstr "ಗುಡ್ ಫ್ರೈಡೆ"
+
+#. May Day.
+msgid "May Day"
+msgstr "ಮೇ ದಿನ"
+
+#. Spring Bank Holiday.
+msgid "Spring Bank Holiday"
+msgstr "ವಸಂತ ಋತುವಿನ ಬ್ಯಾಂಕ್ ರಜಾ ದಿನ"
+
+#. Easter Monday.
+msgid "Easter Monday"
+msgstr "ಈಸ್ಟರ್ ಸೋಮವಾರ"
+
+#. Late Summer Bank Holiday.
+msgid "Late Summer Bank Holiday"
+msgstr "ಬೇಸಿಗೆಯ ಕೊನೆಯ ಬ್ಯಾಂಕ್ ರಜಾ ದಿನ"
+
+#. Pentecost Monday.
+msgid "Whit Monday"
+msgstr "ಪೆಂಟೆಕೋಸ್ಟ್ ಸೋಮವಾರ"
+
+#. New Year's Day.
+msgid "New Year's Day"
+msgstr "ಹೊಸ ವರ್ಷದ ದಿನ"
+
+#. Christmas Day.
+msgid "Christmas Day"
+msgstr "ಕ್ರಿಸ್ಮಸ್ ದಿನ"
+
+#. Boxing Day.
+msgid "Boxing Day"
+msgstr "ಬಾಕ್ಸಿಂಗ್ ಡೇ"
+
+#. Saint Patrick's Day.
+msgid "Saint Patrick's Day"
+msgstr "ಸಂತ ಪ್ಯಾಟ್ರಿಕ್ ದಿನ"
+
+#. Battle of the Boyne.
+msgid "Battle of the Boyne"
+msgstr "ಬಾಯ್ನ್ ಕದನ"
+
+#. New Year Holiday.
+msgid "New Year Holiday"
+msgstr "ಹೊಸ ವರ್ಷದ ರಜೆ"
+
+#. Summer Bank Holiday.
+msgid "Summer Bank Holiday"
+msgstr "ಬೇಸಿಗೆಯ ಬ್ಯಾಂಕ್ ರಜಾ ದಿನ"
+
+#. Saint Andrew's Day.
+msgid "Saint Andrew's Day"
+msgstr "ಸಂತ ಆಂಡ್ರ್ಯೂ ದಿನ"
+
+#. Silver Jubilee of Elizabeth II.
+msgid "Silver Jubilee of Elizabeth II"
+msgstr "ಎರಡನೇ ಎಲಿಜಬೆತ್ ಅವರ ಬೆಳ್ಳಿ ಮಹೋತ್ಸವ"
+
+#. Wedding of Charles and Diana.
+msgid "Wedding of Charles and Diana"
+msgstr "ಚಾರ್ಲ್ಸ್ ಮತ್ತು ಡಯಾನಾ ಅವರ ವಿವಾಹ"
+
+#. Millennium Celebrations.
+msgid "Millennium Celebrations"
+msgstr "ಸಹಸ್ರಮಾನದ ಆಚರಣೆಗಳು"
+
+#. Golden Jubilee of Elizabeth II.
+msgid "Golden Jubilee of Elizabeth II"
+msgstr "ಎರಡನೇ ಎಲಿಜಬೆತ್ ಅವರ ಸುವರ್ಣ ಮಹೋತ್ಸವ"
+
+#. Wedding of William and Catherine.
+msgid "Wedding of William and Catherine"
+msgstr "ವಿಲಿಯಂ ಮತ್ತು ಕ್ಯಾಥರೀನ್ ಅವರ ವಿವಾಹ"
+
+#. Diamond Jubilee of Elizabeth II.
+msgid "Diamond Jubilee of Elizabeth II"
+msgstr "ಎರಡನೇ ಎಲಿಜಬೆತ್ ಅವರ ವಜ್ರ ಮಹೋತ್ಸವ"
+
+#. Platinum Jubilee of Elizabeth II.
+msgid "Platinum Jubilee of Elizabeth II"
+msgstr "ಎರಡನೇ ಎಲಿಜಬೆತ್ ಅವರ ಪ್ಲಾಟಿನಂ ಮಹೋತ್ಸವ"
+
+#. State Funeral of Queen Elizabeth II.
+msgid "State Funeral of Queen Elizabeth II"
+msgstr "ರಾಣಿ ಎರಡನೇ ಎಲಿಜಬೆತ್ ಅವರ ಸರ್ಕಾರಿ ಗೌರವದ ಅಂತ್ಯಕ್ರಿಯೆ"
+
+#. Coronation of Charles III.
+msgid "Coronation of Charles III"
+msgstr "ಮೂರನೇ ಚಾರ್ಲ್ಸ್ ಅವರ ಪಟ್ಟಾಭಿಷೇಕ"
+
+#. Scotland's participation in the FIFA World Cup final.
+msgid "Scotland's participation in the FIFA World Cup final"
+msgstr "ಫಿಫಾ ವಿಶ್ವಕಪ್‌ನಲ್ಲಿ ಸ್ಕಾಟ್ಲೆಂಡ್‌ನ ಭಾಗವಹಿಸುವಿಕೆ"
