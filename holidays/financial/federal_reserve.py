@@ -33,7 +33,7 @@ class FederalReserve(ObservedHolidayBase, ChristianHolidays, InternationalHolida
     default_language = "en_US"
     # %s (observed).
     observed_label = tr("%s (observed)")
-    supported_languages = ("en_US", "th", "uk")
+    supported_languages = ("en_US", "es_US", "hi", "th", "uk", "ur_PK")
     start_year = 1999
 
     def __init__(self, *args, **kwargs):

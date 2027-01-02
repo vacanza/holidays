@@ -13,6 +13,29 @@ with the tests.
 
 Thanks a lot for your support.
 
+## Issue assignment
+
+Every PR must be linked to an issue that is assigned to the PR author. PRs from code owners and bots
+are exempt. Before you start working:
+
+1. Find an existing [issue](https://github.com/vacanza/holidays/issues) or open a new one.
+2. Ask in the issue comments to be assigned to it, and wait for a maintainer to assign you.
+3. Link the issue in your PR description using a closing keyword, e.g. `Closes #1234`.
+
+PRs are checked automatically when they are opened, reopened, edited, or updated with new commits. A
+PR is closed with a comment explaining the reason if:
+
+- it has no linked issue
+- the linked issue has no assignee
+- the linked issue is assigned to someone other than the PR author
+
+If your PR was closed, get the issue assigned to you, make sure the PR description links to it, and
+then ask a maintainer to reopen the PR. It is not reopened automatically.
+
+Maintainers can accept a PR that doesn't meet these requirements (a typo or other small fix, for
+example) by assigning the PR itself to a code owner. If the PR is already closed, assign it first and
+then reopen it.
+
 ## Running tests
 
 First step is setting up the development environment and installing all the required dependencies.

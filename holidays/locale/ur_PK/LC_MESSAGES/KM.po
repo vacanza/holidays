@@ -14,7 +14,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.111\n"
+"Project-Id-Version: Holidays 0.112\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2026-12-09 15:46+0500\n"
 "PO-Revision-Date: 2026-12-12 02:55+0500\n"
@@ -87,7 +87,3 @@ msgstr "عید الاضحی"
 #. National Holiday.
 msgid "Jour férié national"
 msgstr "قومی تعطیل"
-
-#. Election Partial Day Holiday.
-msgid "Journée chômée partielle d'élection"
-msgstr "انتخابات کی جزوی تعطیل"

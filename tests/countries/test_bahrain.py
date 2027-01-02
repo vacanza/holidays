@@ -29,6 +29,11 @@ class TestBahrain(CommonCountryTests, TestCase):
         name = "عيد العمال"
         self.assertHolidayName(name, (f"{year}-05-01" for year in self.full_range))
 
+    def test_day_of_pledge_and_loyalty(self):
+        name = "يوم العهد والولاء"
+        self.assertHolidayName(name, (f"{year}-06-01" for year in range(2027, self.end_year)))
+        self.assertNoHolidayName(name, range(self.start_year, 2027))
+
     def test_islamic_new_year(self):
         name = "رأس السنة الهجرية"
         self.assertHolidayName(
@@ -259,6 +264,25 @@ class TestBahrain(CommonCountryTests, TestCase):
             ("2023-09-27", "ಈದ್ ಮಿಲಾದ್-ಉನ್-ನಬಿ"),
             ("2023-12-16", "ರಾಷ್ಟ್ರೀಯ ದಿನ"),
             ("2023-12-17", "ರಾಷ್ಟ್ರೀಯ ದಿನ"),
+        )
+
+    def test_l10n_ml(self):
+        self.assertLocalizedHolidays(
+            "ml",
+            ("2023-01-01", "പുതുവത്സര ദിനം"),
+            ("2023-04-21", "ചെറിയ പെരുന്നാൾ"),
+            ("2023-04-22", "ചെറിയ പെരുന്നാൾ"),
+            ("2023-04-23", "ചെറിയ പെരുന്നാൾ"),
+            ("2023-05-01", "തൊഴിലാളി ദിനം"),
+            ("2023-06-28", "ബലിപെരുന്നാൾ"),
+            ("2023-06-29", "ബലിപെരുന്നാൾ"),
+            ("2023-06-30", "ബലിപെരുന്നാൾ"),
+            ("2023-07-19", "ഇസ്‌ലാമിക പുതുവർഷം"),
+            ("2023-07-28", "ആശൂറാഅ്"),
+            ("2023-07-29", "ആശൂറാഅ്"),
+            ("2023-09-27", "നബിദിനം"),
+            ("2023-12-16", "ദേശീയ ദിനം"),
+            ("2023-12-17", "ദേശീയ ദിനം"),
         )
 
     def test_l10n_ur_pk(self):

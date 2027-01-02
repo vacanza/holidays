@@ -349,6 +349,8 @@ class TestKazakhstan(CommonCountryTests, WorkingDayTests, TestCase):
             "2023-06-28",
             "2024-06-16",
             "2025-06-06",
+            "2026-05-27",
+            "2027-05-16",
         )
         self.assertIslamicNoEstimatedHolidayName(name, range(2006, self.end_year))
         self.assertNoIslamicNoEstimatedHolidayName(name, range(self.start_year, 2006))

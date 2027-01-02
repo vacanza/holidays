@@ -10,12 +10,13 @@
 #  Website: https://github.com/vacanza/holidays
 #  License: MIT (see LICENSE file)
 
-from holidays.groups import ChristianHolidays, InternationalHolidays
+from holidays.calendars.gregorian import JUL, NOV
+from holidays.groups import ChristianHolidays, InternationalHolidays, StaticHolidays
 from holidays.helpers import tr
 from holidays.holiday_base import HolidayBase
 
 
-class Liberia(HolidayBase, ChristianHolidays, InternationalHolidays):
+class Liberia(HolidayBase, ChristianHolidays, InternationalHolidays, StaticHolidays):
     """Liberia holidays.
 
     References:
@@ -33,6 +34,7 @@ class Liberia(HolidayBase, ChristianHolidays, InternationalHolidays):
     def __init__(self, *args, **kwargs):
         ChristianHolidays.__init__(self)
         InternationalHolidays.__init__(self)
+        StaticHolidays.__init__(self, LiberiaStaticHolidays)
         super().__init__(*args, **kwargs)
 
     def _populate_public_holidays(self):
@@ -81,3 +83,22 @@ class LR(Liberia):
 
 class LBR(Liberia):
     pass
+
+
+class LiberiaStaticHolidays:
+    """Liberia special holidays.
+
+    References:
+        * [2026 Independence Day observance](https://mofa.gov.lr/media/press-releases/president-boakai-declares-sunday-july-26-2026-179-independence-day)
+        * [2026 Tubman birthday observance](https://mofa.gov.lr/media/press-releases/president-boakai-declares-november-29-2026-former-president-tubman-131st-birth)
+    """
+
+    # National Holiday.
+    national_holiday = tr("National Holiday")
+
+    special_public_holidays = {
+        2026: (
+            (JUL, 27, national_holiday),
+            (NOV, 30, national_holiday),
+        ),
+    }

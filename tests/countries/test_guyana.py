@@ -176,6 +176,7 @@ class TestGuyana(CommonCountryTests, TestCase):
             "2023-03-07",
             "2024-03-25",
             "2025-03-14",
+            "2027-03-22",
         )
         self.assertHolidayName(name, range(2001, 2036))
         dt = (
@@ -198,6 +199,8 @@ class TestGuyana(CommonCountryTests, TestCase):
             "2023-11-12",
             "2024-10-31",
             "2025-10-20",
+            "2026-11-08",
+            "2027-10-28",
         )
         self.assertHolidayName(name, range(2001, 2036))
         dt = (
@@ -219,6 +222,7 @@ class TestGuyana(CommonCountryTests, TestCase):
             "2023-09-28",
             "2024-09-16",
             "2025-09-05",
+            "2026-08-25",
         )
         self.assertIslamicNoEstimatedHolidayName(name, self.full_range)
         dt = (
@@ -240,6 +244,7 @@ class TestGuyana(CommonCountryTests, TestCase):
             "2023-06-29",
             "2024-06-17",
             "2025-06-07",
+            "2026-05-27",
         )
         self.assertIslamicNoEstimatedHolidayName(name, self.full_range)
         dt = (

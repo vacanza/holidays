@@ -24,6 +24,7 @@ class Turkey(HolidayBase, InternationalHolidays, IslamicHolidays, StaticHolidays
     References:
         * <https://en.wikipedia.org/wiki/Public_holidays_in_Turkey>
         * [Law 2739 of May 27, 1935](https://web.archive.org/web/20250102114014/https://www5.tbmm.gov.tr/tutanaklar/KANUNLAR_KARARLAR/kanuntbmmc015/kanuntbmmc015/kanuntbmmc01502739.pdf)
+        * [Law 3466 of June 20, 1938](https://web.archive.org/web/20260906160819/https://www5.tbmm.gov.tr/tutanaklar/KANUNLAR_KARARLAR/kanuntbmmc018/kanuntbmmc018/kanuntbmmc01803466.pdf)
         * [Law 221 of April 9, 1963](https://web.archive.org/web/20220531104238/http://www.resmigazete.gov.tr/arsiv/11381.pdf)
         * [Law 1907 of June 10, 1975](https://web.archive.org/web/20261118191028/https://www5.tbmm.gov.tr/tutanaklar/KANUNLAR_KARARLAR/kanuntbmmc058/kanuntbmmc058/kanuntbmmc05801907.pdf)
         * [Law 2429 of March 19, 1981](https://web.archive.org/web/20250121111504/http://www.mevzuat.gov.tr/MevzuatMetin/1.5.2429.pdf)
@@ -35,7 +36,7 @@ class Turkey(HolidayBase, InternationalHolidays, IslamicHolidays, StaticHolidays
     # %s (estimated).
     estimated_label = tr("%s (tahmini)")
     supported_categories = (HALF_DAY, PUBLIC)
-    supported_languages = ("en_US", "tr", "uk", "ur_PK")
+    supported_languages = ("ar", "en_US", "tr", "uk", "ur_PK")
     # Law 2739 of May 27, 1935.
     start_year = 1936
 
@@ -74,13 +75,15 @@ class Turkey(HolidayBase, InternationalHolidays, IslamicHolidays, StaticHolidays
             # Labor and Solidarity Day.
             self._add_labor_day(tr("Emek ve Dayanışma Günü"))
 
-        self._add_holiday_may_19(
-            # Commemoration of Atatürk, Youth and Sports Day.
-            tr("Atatürk'ü Anma, Gençlik ve Spor Bayramı")
-            if self._year >= 1981
-            # Youth and Sports Day.
-            else tr("Gençlik ve Spor Bayramı")
-        )
+        # Law 3466 of June 20, 1938.
+        if self._year >= 1939:
+            self._add_holiday_may_19(
+                # Commemoration of Atatürk, Youth and Sports Day.
+                tr("Atatürk'ü Anma, Gençlik ve Spor Bayramı")
+                if self._year >= 1981
+                # Youth and Sports Day.
+                else tr("Gençlik ve Spor Bayramı")
+            )
 
         if 1963 <= self._year <= 1980:
             # Freedom and Constitution Day.
@@ -136,8 +139,11 @@ class Turkey(HolidayBase, InternationalHolidays, IslamicHolidays, StaticHolidays
                 )
 
         self._add_holiday_oct_28(
-            # Republic Day.
-            self._format_holiday_name(begin_1pm_label, tr("Cumhuriyet Bayramı"))
+            self._format_holiday_name(
+                begin_1pm_label if self._year >= 1981 else begin_afternoon_label,
+                # Republic Day.
+                tr("Cumhuriyet Bayramı"),
+            )
         )
 
         if self._year <= 1980:

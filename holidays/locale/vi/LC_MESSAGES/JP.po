@@ -1,0 +1,128 @@
+#  holidays
+#  --------
+#  A fast, efficient Python library for generating country, province and state
+#  specific sets of holidays on the fly. It aims to make determining whether a
+#  specific date is a holiday as fast and flexible as possible.
+#
+#  Authors: Vacanza Team and individual contributors (see CONTRIBUTORS file)
+#           dr-prodigy <dr.prodigy.github@gmail.com> (c) 2017-2023
+#           ryanss <ryanssdev@icloud.com> (c) 2014-2017
+#  Website: https://github.com/vacanza/holidays
+#  License: MIT (see LICENSE file)
+#
+# Japan holidays vi localization.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Holidays 0.112\n"
+"Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
+"POT-Creation-Date: 2026-12-22 23:21+0700\n"
+"PO-Revision-Date: 2026-12-22 23:21+0700\n"
+"Last-Translator: Hieu Vu <lion021103@gmail.com>\n"
+"Language-Team: Holidays Localization Team\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Lingva 5.0.7\n"
+"X-Source-Language: ja\n"
+
+#. Substitute Holiday.
+msgid "振替休日"
+msgstr "Ngày nghỉ bù"
+
+#. National Holiday.
+msgid "国民の休日"
+msgstr "Ngày lễ quốc gia"
+
+#. New Year's Day.
+msgid "元日"
+msgstr "Tết Dương lịch"
+
+#. Coming of Age Day.
+msgid "成人の日"
+msgstr "Ngày Thành nhân"
+
+#. Foundation Day.
+msgid "建国記念の日"
+msgstr "Ngày Kỷ niệm thành lập đất nước"
+
+#. Emperor's Birthday.
+msgid "天皇誕生日"
+msgstr "Sinh nhật Nhật hoàng"
+
+#. Vernal Equinox Day.
+msgid "春分の日"
+msgstr "Ngày Xuân phân"
+
+#. Showa Day.
+msgid "昭和の日"
+msgstr "Ngày Showa"
+
+#. Constitution Day.
+msgid "憲法記念日"
+msgstr "Ngày Hiến pháp"
+
+#. Greenery Day.
+msgid "みどりの日"
+msgstr "Ngày Xanh"
+
+#. Children's Day.
+msgid "こどもの日"
+msgstr "Ngày Thiếu nhi"
+
+#. Marine Day.
+msgid "海の日"
+msgstr "Ngày của Biển"
+
+#. Mountain Day.
+msgid "山の日"
+msgstr "Ngày của Núi"
+
+#. Respect for the Aged Day.
+msgid "敬老の日"
+msgstr "Ngày Kính lão"
+
+#. Autumnal Equinox Day.
+msgid "秋分の日"
+msgstr "Ngày Thu phân"
+
+#. Sports Day.
+msgid "スポーツの日"
+msgstr "Ngày Thể thao"
+
+#. Physical Education Day.
+msgid "体育の日"
+msgstr "Ngày Thể dục"
+
+#. Culture Day.
+msgid "文化の日"
+msgstr "Ngày Văn hóa"
+
+#. Labor Thanksgiving Day.
+msgid "勤労感謝の日"
+msgstr "Ngày Cảm tạ Lao động"
+
+#. Bank Holiday.
+msgid "銀行休業日"
+msgstr "Ngày nghỉ ngân hàng"
+
+#. The Crown Prince marriage ceremony.
+msgid "結婚の儀"
+msgstr "Lễ thành hôn của Hoàng thái tử"
+
+#. State Funeral of Emperor Shōwa.
+msgid "大喪の礼"
+msgstr "Quốc tang Nhật hoàng Showa"
+
+#. Enthronement ceremony.
+msgid "即位礼正殿の儀"
+msgstr "Lễ đăng cơ của Nhật hoàng"
+
+#. Enthronement day.
+msgid "天皇の即位の日"
+msgstr "Ngày Nhật hoàng đăng cơ"
+
+#. Enthronement ceremony.
+msgid "即位礼正殿の儀が行われる日"
+msgstr "Ngày cử hành Lễ đăng cơ của Nhật hoàng"

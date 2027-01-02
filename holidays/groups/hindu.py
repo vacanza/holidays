@@ -422,7 +422,7 @@ class HinduCalendarHolidays(EasternCalendarHolidays):
         of the Krishna Paksha in the Hindu month of Bhadrapada
         (August/September).
 
-        https://en.wikipedia.org/wiki/Hal_Shashthi
+        https://en.wikipedia.org/wiki/Lalahi_Chhath
         """
         return self._add_hindu_calendar_holiday(
             name,
@@ -469,7 +469,7 @@ class HinduCalendarHolidays(EasternCalendarHolidays):
         the third day (Tritiya) of the bright fortnight of the Hindu
         month of Bhadrapada (August/September).
 
-        https://en.wikipedia.org/wiki/Hartalika_Teej
+        https://en.wikipedia.org/wiki/Teej#Hartalika_Teej
         """
         return self._add_hindu_calendar_holiday(
             name, self._hindu_calendar.hartalika_teej_date(self._year)
@@ -638,7 +638,7 @@ class HinduCalendarHolidays(EasternCalendarHolidays):
         observed on the eighth day (Ashtami) of the bright fortnight
         of the Hindu month of Ashadha (June/July).
 
-        https://en.wikipedia.org/wiki/Kharchi_Puja
+        https://en.wikipedia.org/wiki/Kharchi_puja
         """
         return self._add_hindu_calendar_holiday(
             name, self._hindu_calendar.kharchi_puja_date(self._year)
@@ -711,7 +711,7 @@ class HinduCalendarHolidays(EasternCalendarHolidays):
         Add Maha Visuva Sankranti.
 
         Maha Visuva Sankranti is the solar (Mesha) new year.
-        https://en.wikipedia.org/wiki/Maha_Visuva_Sankranti
+        https://en.wikipedia.org/wiki/Maha_Bishuba_Sankranti
         """
         return self._add_holiday(name, date(self._year, APR, 13 if isleap(self._year) else 14))
 
