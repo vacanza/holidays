@@ -1413,7 +1413,7 @@ any) in brackets, available languages and additional holiday categories. All cou
 <td>Poland</td>
 <td>PL</td>
 <td>Voivodeships: 02 (Dolnośląskie), 04 (Kujawsko-pomorskie), 06 (Lubelskie), 08 (Lubuskie), 10 (Łódzkie), 12 (Małopolskie), 14 (Mazowieckie), 16 (Opolskie), 18 (Podkarpackie), 20 (Podlaskie), 22 (Pomorskie), 24 (Śląskie), 26 (Świętokrzyskie), 28 (Warmińsko-mazurskie), 30 (Wielkopolskie), 32 (Zachodniopomorskie)</td>
-<td>de, en_US, <strong>pl</strong>, uk</td>
+<td>de, en_US, hi, <strong>pl</strong>, uk</td>
 <td>SCHOOL</td>
 </tr>
 <tr>
@@ -2343,7 +2343,7 @@ code when available. The following financial markets are available:
 <td>Warsaw Stock Exchange</td>
 <td>XWAR</td>
 <td>Warsaw Stock Exchange (GPW) market holidays</td>
-<td>de, en_US, <strong>pl</strong>, uk</td>
+<td>de, en_US, hi, <strong>pl</strong>, uk</td>
 <td></td>
 </tr>
 <tr>

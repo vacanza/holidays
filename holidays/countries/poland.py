@@ -97,7 +97,7 @@ class Poland(HolidayBase, ChristianHolidays, InternationalHolidays, StaticHolida
         "Zachodniopomorskie": "32",
     }
     supported_categories = (PUBLIC, SCHOOL)
-    supported_languages = ("de", "en_US", "pl", "uk")
+    supported_languages = ("de", "en_US", "hi", "pl", "uk")
     start_year = 1925
 
     # ISO week each voivodeship's two-week winter break opens in, ordered by `subdivisions`.
