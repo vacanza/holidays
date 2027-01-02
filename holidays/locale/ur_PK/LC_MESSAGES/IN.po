@@ -14,11 +14,11 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.111\n"
+"Project-Id-Version: Holidays 0.112\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2026-12-03 01:31+0530\n"
-"PO-Revision-Date: 2026-12-03 01:32+0530\n"
-"Last-Translator: Nayan Sharma <nayansharma8123@gmail.com>\n"
+"PO-Revision-Date: 2026-12-20 15:44+0530\n"
+"Last-Translator: Sweksha Kakkar <swekshakakkar09@gmail.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: ur_PK\n"
 "MIME-Version: 1.0\n"
@@ -1003,6 +1003,10 @@ msgstr "پوٹاپرتی کے ستیہ سائیں بابا کی جینتی"
 #. Uzhavar Thirunal.
 msgid "Uzhavar Thirunal"
 msgstr "اوزہاور تھرونال"
+
+#. Thaipusam.
+msgid "Thai Poosam"
+msgstr "تھائی پوسم"
 
 #. Bonalu.
 msgid "Bonalu"
