@@ -32,7 +32,7 @@ class PitcairnIslands(HolidayBase, ChristianHolidays, InternationalHolidays):
     supported_categories = (GOVERNMENT, PUBLIC, WORKDAY)
     # First available online source.
     start_year = 2016
-    supported_languages = ("en_PN", "en_US")
+    supported_languages = ("en_PN", "en_US", "hi")
 
     def __init__(self, *args, **kwargs):
         ChristianHolidays.__init__(self)
