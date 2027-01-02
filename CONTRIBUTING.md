@@ -13,6 +13,12 @@ with the tests.
 
 Thanks a lot for your support.
 
+## AI policy
+
+AI tools are welcome, but you are responsible for everything you submit. Please read the
+[AI policy](https://github.com/vacanza/holidays/blob/dev/AI_POLICY.md) before using them to
+contribute.
+
 ## Issue assignment
 
 Every PR must be linked to an issue that is assigned to the PR author. PRs from code owners and bots

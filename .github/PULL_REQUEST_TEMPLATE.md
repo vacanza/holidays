@@ -40,6 +40,7 @@ Your PR description goes here.
 -->
 
 - [ ] I've read and followed the [contributing guidelines](https://github.com/vacanza/holidays/blob/dev/CONTRIBUTING.md).
+- [ ] I've read and followed the [AI policy](https://github.com/vacanza/holidays/blob/dev/AI_POLICY.md).
 - [ ] I've run `make check` locally; all checks and tests passed.
 
 <!--
