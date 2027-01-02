@@ -1,0 +1,84 @@
+#  holidays
+#  --------
+#  A fast, efficient Python library for generating country, province and state
+#  specific sets of holidays on the fly. It aims to make determining whether a
+#  specific date is a holiday as fast and flexible as possible.
+#
+#  Authors: Vacanza Team and individual contributors (see CONTRIBUTORS file)
+#           dr-prodigy <dr.prodigy.github@gmail.com> (c) 2017-2023
+#           ryanss <ryanssdev@icloud.com> (c) 2014-2017
+#  Website: https://github.com/vacanza/holidays
+#  License: MIT (see LICENSE file)
+#
+# Malta holidays hi localization.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Holidays 0.112\n"
+"Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
+"POT-Creation-Date: 2023-06-27 19:10+0700\n"
+"PO-Revision-Date: 2026-12-03 18:00+0000\n"
+"Last-Translator: Shekhar Sadafule <sadafuleshekhar4@gmail.com>\n"
+"Language-Team: Holidays Localization Team\n"
+"Language: hi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 3.4\n"
+"X-Source-Language: mt\n"
+
+#. New Year's Day.
+msgid "L-Ewwel tas-Sena"
+msgstr "नव वर्ष का दिन"
+
+#. Feast of Saint Paul's Shipwreck.
+msgid "Il-Festa tan-Nawfraġju ta' San Pawl"
+msgstr "संत पॉल के जहाज के दुर्घटनाग्रस्त होने का पर्व"
+
+#. Feast of Saint Joseph.
+msgid "Il-Festa ta' San Ġużepp"
+msgstr "संत जोसेफ का पर्व"
+
+#. Freedom Day.
+msgid "Jum il-Ħelsien"
+msgstr "मुक्ति दिवस"
+
+#. Good Friday.
+msgid "Il-Ġimgħa l-Kbira"
+msgstr "गुड फ्राइडे"
+
+#. Worker's Day.
+msgid "Jum il-Ħaddiem"
+msgstr "श्रमिक दिवस"
+
+#. Sette Giugno.
+msgid "Sette Giugno"
+msgstr "सेट्टे जुन्यो"
+
+#. Feast of Saint Peter and Saint Paul.
+msgid "Il-Festa ta' San Pietru u San Pawl"
+msgstr "संत पीटर और संत पॉल का पर्व"
+
+#. Feast of the Assumption.
+msgid "Il-Festa ta' Santa Marija"
+msgstr "मरियम के स्वर्गारोहण का पर्व"
+
+#. Victory Day.
+msgid "Jum il-Vitorja"
+msgstr "विजय दिवस"
+
+#. Independence Day.
+msgid "Jum l-Indipendenza"
+msgstr "स्वतंत्रता दिवस"
+
+#. Feast of the Immaculate Conception
+msgid "Il-Festa tal-Immakulata Kunċizzjoni"
+msgstr "निष्कलंक गर्भाधान का पर्व"
+
+#. Republic Day.
+msgid "Jum ir-Repubblika"
+msgstr "गणतंत्र दिवस"
+
+#. Christmas Day.
+msgid "Il-Milied"
+msgstr "क्रिसमस का दिन"
