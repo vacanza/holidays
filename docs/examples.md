@@ -666,6 +666,15 @@ True
 Each calendar is named after its holidays object (`X-WR-CALNAME`), and every event gets a UID
 derived from the entity, subdivision, language, categories, holiday name, start date and length,
 so re-generating a calendar yields the same UIDs and subscribed clients update events in place.
+
+> [!note]
+>
+> If you publish a combined country and financial market calendar, check its name before
+> upgrading. Earlier exports omitted the market code from both the name and the event UIDs.
+> Switching to the corrected export changes those UIDs once. Clients may treat the events
+> as new on the first refresh. Save the previous feed for rollback and test a refresh with
+> an existing subscription before publishing. Country-only and market-only feeds keep their UIDs.
+
 For calendars published for subscription, `refresh_interval_weeks` adds the `REFRESH-INTERVAL` and
 `X-PUBLISHED-TTL` hints.
 
