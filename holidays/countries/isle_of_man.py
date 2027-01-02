@@ -21,7 +21,7 @@ class IsleOfMan(UnitedKingdom):
     """Isle Of Man holidays.
 
     References:
-        * [Bank holidays](https://web.archive.org/web/20261224110344/https://www.gov.im/categories/home-and-neighbourhood/bank-holidays)
+- [Bank holidays](https://web.archive.org/web/20261224110344/https://www.gov.im/categories/home-and-neighbourhood/bank-holidays)
     """
 
     country = "IM"
@@ -32,6 +32,7 @@ class IsleOfMan(UnitedKingdom):
     parent_entity = UnitedKingdom
     subdivisions = ()  # Override UnitedKingdom subdivisions.
     subdivisions_aliases = {}  # Override UnitedKingdom subdivisions aliases.
+    supported_languages = ("en_GB", "en_US", "hi", "th", "ur_PK")
 
     def __init__(self, *args, **kwargs):
         ChristianHolidays.__init__(self)
