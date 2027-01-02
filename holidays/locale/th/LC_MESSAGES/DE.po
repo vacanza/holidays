@@ -14,11 +14,11 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.96\n"
+"Project-Id-Version: Holidays 0.112\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2024-09-05 23:21+0700\n"
-"PO-Revision-Date: 2026-04-24 00:00+0000\n"
-"Last-Translator: Dmitry Tretyakov <dtretyakov@gmail.com>\n"
+"PO-Revision-Date: 2026-12-25 11:32+0530\n"
+"Last-Translator: Janaki Abhaya Kumar <Jakmaroli@users.noreply.github.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: th\n"
 "MIME-Version: 1.0\n"
@@ -92,6 +92,14 @@ msgstr "วันคริสต์มาสวันแรก"
 msgid "Zweiter Weihnachtstag"
 msgstr "วันคริสต์มาสวันที่สอง"
 
+#. Christmas Eve.
+msgid "Heiligabend"
+msgstr "วันคริสต์มาสอีฟ"
+
+#. New Year's Eve.
+msgid "Silvester"
+msgstr "วันสิ้นปี"
+
 #. Easter Sunday.
 msgid "Ostersonntag"
 msgstr "วันอาทิตย์อีสเตอร์"
@@ -123,6 +131,10 @@ msgstr "วันสมโภชนักบุญทั้งหลาย"
 #. Assumption Day.
 msgid "Mariä Himmelfahrt"
 msgstr "วันสมโภชแม่พระรับเกียรติยกขึ้นสวรรค์"
+
+#. Carnival Monday.
+msgid "Rosenmontag"
+msgstr "วันจันทร์คาร์นิวัล"
 
 #. World Children's Day.
 msgid "Weltkindertag"
