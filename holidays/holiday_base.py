@@ -1260,7 +1260,38 @@ class HolidayBase(dict[date, str]):
         if dt1 > dt2:
             dt1, dt2 = dt2, dt1
         days = (dt2 - dt1).days + 1
-        return sum(self.is_working_day(_timedelta(dt1, n)) for n in range(days))
+        # Keep the daily walk for short ranges, custom rules and lazy year expansion.
+        cls = type(self)
+        if (
+            days < 7
+            or days < len(self) + len(self.weekend_workdays)
+            or cls._get_weekend is not HolidayBase._get_weekend
+            or cls._is_weekend is not HolidayBase._is_weekend
+            or cls.is_working_day is not HolidayBase.is_working_day
+            or cls.__contains__ is not HolidayBase.__contains__
+            or not self.__dict__.keys().isdisjoint(
+                ("is_working_day", "_is_weekend", "_get_weekend", "__keytransform__")
+            )
+            or cls.__keytransform__ is not HolidayBase.__keytransform__
+            or (
+                self.expand
+                and any(year not in self.years for year in range(dt1.year, dt2.year + 1))
+            )
+        ):
+            return sum(self.is_working_day(_timedelta(dt1, n)) for n in range(days))
+
+        # Count complete weeks and the remaining days, then apply only the exceptions.
+        weekend = self.weekend
+        weeks, remainder = divmod(days, 7)
+        first = dt1.weekday()
+        count = sum(weeks + (n < remainder) for n in range(7) if (first + n) % 7 not in weekend)
+        count -= sum(
+            1 for dt in dict.keys(self) if dt1 <= dt <= dt2 and dt.weekday() not in weekend
+        )
+        count += sum(
+            1 for dt in self.weekend_workdays if dt1 <= dt <= dt2 and dt.weekday() in weekend
+        )
+        return count
 
     def is_weekend(self, key: DateLike) -> bool:
         """Check if the given date's week day is a weekend day.

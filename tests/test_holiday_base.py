@@ -2400,6 +2400,39 @@ class TestWorkdays(TestCase):
         self.assertEqual(self.hb.get_working_days_count("2024-04-29", "2024-05-05"), 3)
         self.assertEqual(self.hb.get_working_days_count("2024-04-29", "2024-05-06"), 4)
 
+    def test_working_days_count_with_exceptions(self):
+        hb = HolidayBase(expand=False)
+        hb.weekend = {TUE, SAT}
+        hb[date(2024, 1, 1)] = "Closed"
+        hb[date(2024, 1, 2)] = "Already a weekend"
+        hb[date(2024, 1, 12)] = "Outside the range"
+        hb.weekend_workdays = {date(2024, 1, 6), date(2024, 1, 13)}
+        # Jan 1-10 has three weekend days, one weekday holiday and one makeup Saturday.
+        self.assertEqual(hb.get_working_days_count("2024-01-10", "2024-01-01"), 7)
+        self.assertEqual(hb.years, set())
+
+    def test_working_days_count_populates_intermediate_years(self):
+        hb = CountryStub1()
+        start, end = date(2023, 12, 31), date(2025, 1, 1)
+        count = hb.get_working_days_count(start, end)
+        self.assertEqual(hb.years, {2023, 2024, 2025})
+        self.assertEqual(count, 257)
+        self.assertEqual(hb.get_working_days_count(start, end), count)
+
+    def test_working_days_count_with_changing_weekend(self):
+        # Saudi Arabia moved from Thu/Fri to Fri/Sat in June 2013.
+        hb = SA()
+        start, end = date(2013, 6, 2), date(2013, 6, 30)
+        expected = sum(hb.is_working_day(start + timedelta(days=n)) for n in range(29))
+        self.assertEqual(hb.get_working_days_count(start, end), expected)
+
+    def test_working_days_count_with_custom_rule(self):
+        class MondaysOnly(HolidayBase):
+            def is_working_day(self, key):
+                return key.weekday() == MON
+
+        self.assertEqual(MondaysOnly().get_working_days_count("2024-01-01", "2024-01-14"), 2)
+
 
 class TestClosestHoliday(TestCase):
     def setUp(self):
