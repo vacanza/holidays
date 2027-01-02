@@ -160,6 +160,7 @@ class India(
             * <https://web.archive.org/web/20260704120047/https://spiderimg.amarujala.com/assets/applications/2025/12/24/holidays-list-2026_694beebe1007a.pdf>
         * West Bengal:
             * <https://web.archive.org/web/20260825190250/https://only30sec.com/wp-content/uploads/2025/12/West-Bengal-state-Govt.-2026-holidays-list-pdf-Bank-General-Public-Restricted-holidays.pdf>
+            * <https://archive.org/details/west-bengal-government-holidays-2027-notification-4418-f-p2>
     """
 
     country = "IN"
@@ -2250,6 +2251,7 @@ class India(
 
         mahanavami_dates = {
             2026: (OCT, 20),
+            2027: (OCT, 9),
         }
         # Mahanavami.
         name = tr("Mahanavami")
@@ -2420,4 +2422,9 @@ class IndiaStaticHolidays:
     special_uk_public_holidays = {
         2002: (DEC, 8, name_guru_tegh_bahadur_martyrdom_day),
         2003: (NOV, 28, name_guru_tegh_bahadur_martyrdom_day),
+    }
+
+    special_wb_public_holidays = {
+        # Mahanavami.
+        2027: (OCT, 8, tr("Mahanavami")),
     }
