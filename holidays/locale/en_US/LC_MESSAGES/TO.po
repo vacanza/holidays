@@ -88,3 +88,7 @@ msgstr "Tonga Rugby Public Holiday"
 #. State Funeral of Akilisi Pohiva.
 msgid "Meʻafakaʻeiki ʻo e Siteiti ʻAkilisi Pōhiva"
 msgstr "State Funeral of Akilisi Pohiva"
+
+#. Queen Salote College Centennial.
+msgid "ʻAho malolo fakamanatu ʻo e taʻu 100 ʻo e Kolisi Kuini Salote"
+msgstr "Queen Salote College Centennial"

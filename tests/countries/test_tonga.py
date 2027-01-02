@@ -26,6 +26,7 @@ class TestTonga(CommonCountryTests, TestCase):
             "2017-11-29",
             "2019-09-19",
             "2019-11-15",
+            "2026-03-12",
         )
         self.assertNoNonObservedHoliday(
             # 2021 Boxing Day
