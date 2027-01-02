@@ -64,6 +64,7 @@ class India(
         * <https://web.archive.org/web/20261129164506/https://utilities.cept.gov.in/dop/pdfbind.ashx?id=15435>
         * <https://web.archive.org/web/20220517110319/https://www.referencer.in/HolidayList.aspx>
         * <https://web.archive.org/web/20260618194243/https://www.scribd.com/document/921146658/Govt-Holiday-List-07>
+        * [2027](https://web.archive.org/web/20261206090237/https://utilities.cept.gov.in/dop/pdfbind.ashx?id=15435)
         * <https://web.archive.org/web/20260620201925/https://www.sci.gov.in/calendar>
         * <https://web.archive.org/web/20260620202110/https://bombayhighcourt.nic.in/hccalender.php>
         * <https://web.archive.org/web/20260620202127/https://www.allahabadhighcourt.in/Calendar>
@@ -304,6 +305,7 @@ class India(
         2023,
         2024,
         2026,
+        2027,
     }
 
     def __init__(self, *args, islamic_show_estimated: bool = True, **kwargs):
@@ -442,7 +444,14 @@ class India(
 
         if self._year >= 2021 and self._year != 2023:
             # Magh Bihu.
-            self._add_pongal(tr("Magh Bihu"))
+            name = tr("Magh Bihu")
+            dates = {
+                2027: (JAN, 14),
+            }
+            if dt := dates.get(self._year):
+                self._add_holiday(name, dt)
+            else:
+                self._add_pongal(name)
 
         # Pongal.
         self._add_pongal(tr("Pongal"))
@@ -504,7 +513,14 @@ class India(
         self._add_vaisakhi(tr("Vaisakhi"))
 
         # Vishu.
-        self._add_vishu(tr("Vishu"))
+        name = tr("Vishu")
+        dates = {
+            2027: (APR, 14),
+        }
+        if dt := dates.get(self._year):
+            self._add_holiday(name, dt)
+        else:
+            self._add_vishu(name)
 
         if self._year >= 2008:
             # Guru Rabindranath's Birthday.
@@ -2287,6 +2303,10 @@ class IND(India):
 class IndiaHinduHolidays(_CustomHinduHolidays):
     HOLI_DATES = {
         2027: (MAR, 23),
+    }
+
+    MAKAR_SANKRANTI_DATES = {
+        2027: (JAN, 14),
     }
 
     MAHAVIR_JAYANTI_DATES = {
