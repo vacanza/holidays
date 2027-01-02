@@ -24,6 +24,7 @@ class NorthernMarianaIslands(ChildEntity, UnitedStates):
 
     country = "MP"
     parent_entity = UnitedStates
+    supported_languages = ("en_US", "th")
     # UNSC Resolution 21 on April 2nd, 1947.
     start_year = 1948
     supported_categories = (PUBLIC, UNOFFICIAL)

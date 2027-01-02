@@ -1,0 +1,548 @@
+#  holidays
+#  --------
+#  A fast, efficient Python library for generating country, province and state
+#  specific sets of holidays on the fly. It aims to make determining whether a
+#  specific date is a holiday as fast and flexible as possible.
+#
+#  Authors: Vacanza Team and individual contributors (see CONTRIBUTORS file)
+#           dr-prodigy <dr.prodigy.github@gmail.com> (c) 2017-2023
+#           ryanss <ryanssdev@icloud.com> (c) 2014-2017
+#  Website: https://github.com/vacanza/holidays
+#  License: MIT (see LICENSE file)
+#
+# United States holidays kn localization.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Holidays 0.112\n"
+"Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
+"POT-Creation-Date: 2027-01-01 10:10+0530\n"
+"PO-Revision-Date: 2027-01-01 10:10+0530\n"
+"Last-Translator: Sai Pavani D S <dssaipavani07@gmail.com>\n"
+"Language-Team: Holidays Localization Team\n"
+"Language: kn\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Source-Language: en_US\n"
+
+#. %s (observed).
+#, c-format
+msgid "%s (observed)"
+msgstr "%s (ಆಚರಿಸಲಾಗಿದೆ)"
+
+#. %s (estimated).
+#, c-format
+msgid "%s (estimated)"
+msgstr "%s (ಅಂದಾಜು)"
+
+#. %s (observed, estimated).
+#, c-format
+msgid "%s (observed, estimated)"
+msgstr "%s (ಆಚರಿಸಲಾಗಿದೆ, ಅಂದಾಜು)"
+
+#. New Year's Day.
+msgid "New Year's Day"
+msgstr "ಹೊಸ ವರ್ಷದ ದಿನ"
+
+#. Birthday of Martin Luther King, Jr..
+msgid "Birthday of Martin Luther King, Jr."
+msgstr "ಮಾರ್ಟಿನ್ ಲೂಥರ್ ಕಿಂಗ್ ಜೂನಿಯರ್ ಅವರ ಜನ್ಮದಿನ"
+
+#. Washington's Birthday.
+msgid "Washington's Birthday"
+msgstr "ವಾಷಿಂಗ್ಟನ್ ಅವರ ಜನ್ಮದಿನ"
+
+#. Veterans Day.
+msgid "Veterans Day"
+msgstr "ಸೈನಿಕರ ಸ್ಮರಣಾ ದಿನ"
+
+#. Armistice Day.
+msgid "Armistice Day"
+msgstr "ಕದನವಿರಾಮ ದಿನ"
+
+#. Memorial Day.
+msgid "Memorial Day"
+msgstr "ಸ್ಮರಣಾರ್ಥ ದಿನ"
+
+#. Juneteenth National Independence Day.
+msgid "Juneteenth National Independence Day"
+msgstr "ಜೂನ್ಟೀಂತ್ ರಾಷ್ಟ್ರೀಯ ಸ್ವಾತಂತ್ರ್ಯ ದಿನ"
+
+#. Independence Day.
+msgid "Independence Day"
+msgstr "ಸ್ವಾತಂತ್ರ್ಯ ದಿನಾಚರಣೆ"
+
+#. Labor Day.
+msgid "Labor Day"
+msgstr "ಕಾರ್ಮಿಕ ದಿನಾಚರಣೆ"
+
+#. Columbus Day.
+msgid "Columbus Day"
+msgstr "ಕೊಲಂಬಸ್ ದಿನ"
+
+#. Thanksgiving Day.
+msgid "Thanksgiving Day"
+msgstr "ಕೃತಜ್ಞತಾ ಅರ್ಪಣೆಯ ದಿನ"
+
+#. Christmas Day.
+msgid "Christmas Day"
+msgstr "ಕ್ರಿಸ್ಮಸ್ ದಿನ"
+
+#. Christmas Eve.
+msgid "Christmas Eve"
+msgstr "ಕ್ರಿಸ್ಮಸ್ ಈವ್"
+
+#. Martin Luther King Jr. Day.
+msgid "Martin Luther King Jr. Day"
+msgstr "ಮಾರ್ಟಿನ್ ಲೂಥರ್ ಕಿಂಗ್ ಜೂನಿಯರ್ ದಿನ"
+
+#. Martin Luther King Jr.'s Birthday.
+msgid "Martin Luther King Jr.'s Birthday"
+msgstr "ಮಾರ್ಟಿನ್ ಲೂಥರ್ ಕಿಂಗ್ ಜೂನಿಯರ್ ಅವರ ಜನ್ಮದಿನ"
+
+#. Lincoln's Birthday.
+msgid "Lincoln's Birthday"
+msgstr "ಅಬ್ರಹಾಂ ಲಿಂಕನ್ ಅವರ ಜನ್ಮದಿನ"
+
+#. Presidents' Day.
+msgid "Presidents' Day"
+msgstr "ಅಧ್ಯಕ್ಷರ ದಿನ"
+
+#. Seward's Day.
+msgid "Seward's Day"
+msgstr "ಸಿವಾರ್ಡ್ ದಿನ"
+
+#. Indigenous Peoples' Day.
+msgid "Indigenous Peoples' Day"
+msgstr "ಮೂಲ ನಿವಾಸಿಗಳ ದಿನ"
+
+#. Alaska Day.
+msgid "Alaska Day"
+msgstr "ಅಲಾಸ್ಕಾ ದಿನ"
+
+#. Martin Luther King, Jr & Robert E. Lee's Birthday.
+msgid "Martin Luther King, Jr & Robert E. Lee's Birthday"
+msgstr "ಮಾರ್ಟಿನ್ ಲೂಥರ್ ಕಿಂಗ್ ಜೂನಿಯರ್ ಮತ್ತು ರಾಬರ್ಟ್ ಇ. ಲೀ ಅವರ ಜನ್ಮದಿನ"
+
+#. George Washington & Thomas Jefferson's Birthday.
+msgid "George Washington & Thomas Jefferson's Birthday"
+msgstr "ಜಾರ್ಜ್ ವಾಷಿಂಗ್ಟನ್ ಮತ್ತು ಥಾಮಸ್ ಜೆಫರ್ಸನ್ ಅವರ ಜನ್ಮದಿನ"
+
+#. Confederate Memorial Day.
+msgid "Confederate Memorial Day"
+msgstr "ಕಾನ್ಫೆಡರೇಟ್ ಸ್ಮರಣಾರ್ಥ ದಿನ"
+
+#. Jefferson Davis Birthday.
+msgid "Jefferson Davis Birthday"
+msgstr "ಜೆಫರ್ಸನ್ ಡೇವಿಸ್ ಅವರ ಜನ್ಮದಿನ"
+
+#. Columbus Day / American Indian Heritage Day / Fraternal Day.
+msgid "Columbus Day / American Indian Heritage Day / Fraternal Day"
+msgstr "ಕೊಲಂಬಸ್ ದಿನ / ಅಮೆರಿಕನ್ ಮೂಲನಿವಾಸಿಗಳ ಪರಂಪರೆಯ ದಿನ / ಭ್ರಾತೃತ್ವ ದಿನ"
+
+#. Columbus Day / Fraternal Day.
+msgid "Columbus Day / Fraternal Day"
+msgstr "ಕೊಲಂಬಸ್ ದಿನ / ಭ್ರಾತೃತ್ವ ದಿನ"
+
+#. Dr. Martin Luther King Jr. and Robert E. Lee's Birthdays.
+msgid "Dr. Martin Luther King Jr. and Robert E. Lee's Birthdays"
+msgstr "ಡಾ. ಮಾರ್ಟಿನ್ ಲೂಥರ್ ಕಿಂಗ್ ಜೂನಿಯರ್ ಮತ್ತು ರಾಬರ್ಟ್ ಇ. ಲೀ ಅವರ ಜನ್ಮದಿನಗಳು"
+
+#. George Washington's Birthday and Daisy Gatson Bates Day.
+msgid "George Washington's Birthday and Daisy Gatson Bates Day"
+msgstr "ಜಾರ್ಜ್ ವಾಷಿಂಗ್ಟನ್ ಅವರ ಜನ್ಮದಿನ ಮತ್ತು ಡೈಸಿ ಗ್ಯಾಟ್ಸನ್ ಬೇಟ್ಸ್ ದಿನ"
+
+#. American Samoa Flag Day.
+msgid "American Samoa Flag Day"
+msgstr "ಅಮೆರಿಕನ್ ಸಮೋವಾ ಧ್ವಜ ದಿನ"
+
+#. Manu'a Islands Cession Day.
+msgid "Manu'a Islands Cession Day"
+msgstr "ಮನುಆ ದ್ವೀಪಗಳ ಹಸ್ತಾಂತರ ದಿನ"
+
+#. White Sunday.
+msgid "White Sunday"
+msgstr "ವೈಟ್ ಸಂಡೇ"
+
+#. Dr. Martin Luther King Jr. / Civil Rights Day.
+msgid "Dr. Martin Luther King Jr. / Civil Rights Day"
+msgstr "ಡಾ. ಮಾರ್ಟಿನ್ ಲೂಥರ್ ಕಿಂಗ್ ಜೂನಿಯರ್ ದಿನ / ನಾಗರಿಕ ಹಕ್ಕುಗಳ ದಿನ"
+
+#. Lincoln/Washington Presidents' Day.
+msgid "Lincoln/Washington Presidents' Day"
+msgstr "ಲಿಂಕನ್ ಮತ್ತು ವಾಷಿಂಗ್ಟನ್ ಅಧ್ಯಕ್ಷರ ದಿನ"
+
+#. Susan B. Anthony Day.
+msgid "Susan B. Anthony Day"
+msgstr "ಸೂಸನ್ ಬಿ. ಆಂಥನಿ ದಿನ"
+
+#. Cesar Chavez Day.
+msgid "Cesar Chavez Day"
+msgstr "ಸೀಸರ್ ಚಾವೆಜ್ ದಿನ"
+
+#. Day After Thanksgiving.
+msgid "Day After Thanksgiving"
+msgstr "ಥ್ಯಾಂಕ್ಸ್‌ಗಿವಿಂಗ್ ನಂತರದ ದಿನ"
+
+#. Diwali.
+msgid "Diwali"
+msgstr "ದೀಪಾವಳಿ"
+
+#. Washington-Lincoln Day.
+msgid "Washington-Lincoln Day"
+msgstr "ವಾಷಿಂಗ್ಟನ್-ಲಿಂಕನ್ ದಿನ"
+
+#. Frances Xavier Cabrini Day.
+msgid "Frances Xavier Cabrini Day"
+msgstr "ಫ್ರಾನ್ಸಿಸ್ ಕ್ಸೇವಿಯರ್ ಕ್ಯಾಬ್ರಿನಿ ದಿನ"
+
+#. Good Friday.
+msgid "Good Friday"
+msgstr "ಗುಡ್ ಫ್ರೈಡೆ"
+
+#. Inauguration Day.
+msgid "Inauguration Day"
+msgstr "ಪ್ರಮಾಣವಚನ ಸ್ವೀಕಾರ ದಿನ"
+
+#. Emancipation Day.
+msgid "Emancipation Day"
+msgstr "ವಿಮೋಚನಾ ದಿನ"
+
+#. Election Day.
+msgid "Election Day"
+msgstr "ಚುನಾವಣಾ ದಿನ"
+
+#. Friday After Thanksgiving.
+msgid "Friday After Thanksgiving"
+msgstr "ಥ್ಯಾಂಕ್ಸ್‌ಗಿವಿಂಗ್ ನಂತರದ ಶುಕ್ರವಾರ"
+
+#. Robert E. Lee's Birthday.
+msgid "Robert E. Lee's Birthday"
+msgstr "ರಾಬರ್ಟ್ ಇ. ಲೀ ಅವರ ಜನ್ಮದಿನ"
+
+#. State Holiday.
+msgid "State Holiday"
+msgstr "ರಾಜ್ಯ ರಜೆ"
+
+#. Guam Discovery Day.
+msgid "Guam Discovery Day"
+msgstr "ಗುವಾಮ್ ಅನ್ವೇಷಣಾ ದಿನ"
+
+#. Liberation Day (Guam).
+msgid "Liberation Day (Guam)"
+msgstr "ಗುವಾಮ್ ವಿಮೋಚನಾ ದಿನ"
+
+#. All Souls' Day.
+msgid "All Souls' Day"
+msgstr "ಎಲ್ಲಾ ಆತ್ಮಗಳ ದಿನ"
+
+#. Lady of Camarin Day.
+msgid "Lady of Camarin Day"
+msgstr "ಅವರ್ ಲೇಡಿ ಆಫ್ ಕ್ಯಾಮರಿನ್ ದಿನ"
+
+#. Prince Jonah Kuhio Kalanianaole Day.
+msgid "Prince Jonah Kuhio Kalanianaole Day"
+msgstr "ಪ್ರಿನ್ಸ್ ಜೊನಾಹ್ ಕುಹಿಯೋ ಕಲಾನಿಯಾನೋಲೆ ದಿನ"
+
+#. Kamehameha Day.
+msgid "Kamehameha Day"
+msgstr "ಕಮೆಹಮೆಹಾ ದಿನ"
+
+#. Statehood Day.
+msgid "Statehood Day"
+msgstr "ರಾಜ್ಯತ್ವ ದಿನ"
+
+#. Martin Luther King Jr. / Idaho Human Rights Day.
+msgid "Martin Luther King Jr. / Idaho Human Rights Day"
+msgstr "ಮಾರ್ಟಿನ್ ಲೂಥರ್ ಕಿಂಗ್ ಜೂನಿಯರ್ ದಿನ / ಐಡಹೋ ಮಾನವ ಹಕ್ಕುಗಳ ದಿನ"
+
+#. Casimir Pulaski Day.
+msgid "Casimir Pulaski Day"
+msgstr "ಕ್ಯಾಸಿಮಿರ್ ಪುಲಾಸ್ಕಿ ದಿನ"
+
+#. Primary Election Day.
+msgid "Primary Election Day"
+msgstr "ಪ್ರಾಥಮಿಕ ಚುನಾವಣೆ ದಿನ"
+
+#. New Year's Eve.
+msgid "New Year's Eve"
+msgstr "ಹೊಸ ವರ್ಷದ ಈವ್"
+
+#. Mardi Gras.
+msgid "Mardi Gras"
+msgstr "ಮಾರ್ಡಿ ಗ್ರಾಸ್"
+
+#. Patriots' Day.
+msgid "Patriots' Day"
+msgstr "ದೇಶಭಕ್ತರ ಸ್ಮರಣಾ ದಿನ"
+
+#. American Indian Heritage Day.
+msgid "American Indian Heritage Day"
+msgstr "ಅಮೆರಿಕನ್ ಮೂಲನಿವಾಸಿಗಳ ಪರಂಪರೆಯ ದಿನ"
+
+#. Washington's and Lincoln's Birthday.
+msgid "Washington's and Lincoln's Birthday"
+msgstr "ವಾಷಿಂಗ್ಟನ್ ಮತ್ತು ಲಿಂಕನ್ ಅವರ ಜನ್ಮದಿನ"
+
+#. Truman Day.
+msgid "Truman Day"
+msgstr "ಟ್ರೂಮನ್ ದಿನ"
+
+#. Commonwealth Covenant Day.
+msgid "Commonwealth Covenant Day"
+msgstr "ಕಾಮನ್‌ವೆಲ್ತ್ ಒಪ್ಪಂದದ ದಿನ"
+
+#. Commonwealth Cultural Day.
+msgid "Commonwealth Cultural Day"
+msgstr "ಕಾಮನ್‌ವೆಲ್ತ್ ಸಾಂಸ್ಕೃತಿಕ ದಿನ"
+
+#. Citizenship Day.
+msgid "Citizenship Day"
+msgstr "ಪೌರತ್ವ ದಿನ"
+
+#. Constitution Day.
+msgid "Constitution Day"
+msgstr "ಸಂವಿಧಾನ ದಿನ"
+
+#. Lincoln's and Washington's Birthdays.
+msgid "Lincoln's and Washington's Birthdays"
+msgstr "ಲಿಂಕನ್ ಮತ್ತು ವಾಷಿಂಗ್ಟನ್ ಅವರ ಜನ್ಮದಿನಗಳು"
+
+#. Day After Christmas.
+msgid "Day After Christmas"
+msgstr "ಕ್ರಿಸ್ಮಸ್ ನಂತರದ ದಿನ"
+
+#. Arbor Day.
+msgid "Arbor Day"
+msgstr "ವೃಕ್ಷಾರೋಪಣ ದಿನ"
+
+#. Presidents Day.
+msgid "Presidents Day"
+msgstr "ಅಧ್ಯಕ್ಷರ ದಿನ"
+
+#. Nevada Day.
+msgid "Nevada Day"
+msgstr "ನೆವಾಡಾ ದಿನ"
+
+#. Family Day.
+msgid "Family Day"
+msgstr "ಕುಟುಂಬ ದಿನ"
+
+#. Epiphany.
+msgid "Epiphany"
+msgstr "ಎಪಿಫನಿ ಹಬ್ಬ"
+
+#. Birthday of Eugenio María de Hostos.
+msgid "Birthday of Eugenio María de Hostos"
+msgstr "ಯುಜೀನಿಯೊ ಮರಿಯಾ ಡೆ ಓಸ್ಟೋಸ್ ಅವರ ಜನ್ಮದಿನ"
+
+#. George Washington Day, Presidents' Day, and the Day of the Women and Men Heroes of Puerto Rico.
+msgid ""
+"George Washington Day, Presidents' Day, and the Day of the Women and Men Heroes of Puerto Rico"
+msgstr "ಜಾರ್ಜ್ ವಾಷಿಂಗ್ಟನ್ ದಿನ, ಅಧ್ಯಕ್ಷರ ದಿನ ಮತ್ತು ಪೋರ್ಟೊ ರಿಕೋದ ಮಹಿಳಾ ಮತ್ತು ಪುರುಷ ವೀರರ ದಿನ"
+
+#. George Washington Day, Presidents' Day, and the Day of the Hero and the Illustrious Woman of
+#. Puerto Rico.
+msgid ""
+"George Washington Day, Presidents' Day, and the Day of the Hero and the Illustrious Woman of "
+"Puerto Rico"
+msgstr "ಜಾರ್ಜ್ ವಾಷಿಂಗ್ಟನ್ ದಿನ, ಅಧ್ಯಕ್ಷರ ದಿನ ಮತ್ತು ಪೋರ್ಟೊ ರಿಕೋದ ವೀರ ಪುರುಷ ಮತ್ತು ಪ್ರಸಿದ್ಧ ಮಹಿಳೆಯ ದಿನ"
+
+#. George Washington Day, Presidents' Day, and the Puerto Rican Heroes Day.
+msgid "George Washington Day, Presidents' Day, and the Puerto Rican Heroes Day"
+msgstr "ಜಾರ್ಜ್ ವಾಷಿಂಗ್ಟನ್ ದಿನ, ಅಧ್ಯಕ್ಷರ ದಿನ ಮತ್ತು ಪೋರ್ಟೊ ರಿಕೋ ವೀರರ ದಿನ"
+
+#. George Washington Day.
+msgid "George Washington Day"
+msgstr "ಜಾರ್ಜ್ ವಾಷಿಂಗ್ಟನ್ ದಿನ"
+
+#. José de Diego Day.
+msgid "José de Diego Day"
+msgstr "ಹೊಸೇ ಡೆ ಡಿಯೆಗೊ ದಿನ"
+
+#. Luis Muñoz Rivera Day.
+msgid "Luis Muñoz Rivera Day"
+msgstr "ಲೂಯಿಸ್ ಮುನೋಸ್ ರಿವೇರಾ ದಿನ"
+
+#. Puerto Rico Constitution Day.
+msgid "Puerto Rico Constitution Day"
+msgstr "ಪೋರ್ಟೊ ರಿಕೋ ಸಂವಿಧಾನ ದಿನ"
+
+#. Occupation Day.
+msgid "Occupation Day"
+msgstr "ಆಕ್ರಮಣ ದಿನ"
+
+#. José Celso Barbosa Day.
+msgid "José Celso Barbosa Day"
+msgstr "ಹೊಸೇ ಸೆಲ್ಸೊ ಬಾರ್ಬೋಸಾ ದಿನ"
+
+#. Puerto Rican Identity Day.
+msgid "Puerto Rican Identity Day"
+msgstr "ಪೋರ್ಟೊ ರಿಕೋ ಗುರುತಿನ ದಿನ"
+
+#. Puerto Rican Culture and Discovery of Puerto Rico Day.
+msgid "Puerto Rican Culture and Discovery of Puerto Rico Day"
+msgstr "ಪೋರ್ಟೊ ರಿಕೋ ಸಂಸ್ಕೃತಿ ಮತ್ತು ಪೋರ್ಟೊ ರಿಕೋ ಅನ್ವೇಷಣಾ ದಿನ"
+
+#. Discovery of Puerto Rico Day.
+msgid "Discovery of Puerto Rico Day"
+msgstr "ಪೋರ್ಟೊ ರಿಕೋ ಅನ್ವೇಷಣಾ ದಿನ"
+
+#. American Citizenship Day.
+msgid "American Citizenship Day"
+msgstr "ಅಮೆರಿಕನ್ ಪೌರತ್ವ ದಿನ"
+
+#. %s (from 12pm).
+#, c-format
+msgid "%s (from 12pm)"
+msgstr "%s (ಮಧ್ಯಾಹ್ನ 12ರಿಂದ)"
+
+#. Victory Day.
+msgid "Victory Day"
+msgstr "ವಿಜಯ ದಿನ"
+
+#. Indigenous Peoples' Day / Columbus Day.
+msgid "Indigenous Peoples' Day / Columbus Day"
+msgstr "ಮೂಲ ನಿವಾಸಿಗಳ ದಿನ / ಕೊಲಂಬಸ್ ದಿನ"
+
+#. President's Day.
+msgid "President's Day"
+msgstr "ಅಧ್ಯಕ್ಷರ ದಿನ"
+
+#. Native Americans' Day.
+msgid "Native Americans' Day"
+msgstr "ಅಮೆರಿಕನ್ ಮೂಲನಿವಾಸಿಗಳ ದಿನ"
+
+#. Texas Independence Day.
+msgid "Texas Independence Day"
+msgstr "ಟೆಕ್ಸಾಸ್ ಸ್ವಾತಂತ್ರ್ಯ ದಿನ"
+
+#. San Jacinto Day.
+msgid "San Jacinto Day"
+msgstr "ಸ್ಯಾನ್ ಹಸಿಂಟೊ ದಿನ"
+
+#. Emancipation Day In Texas.
+msgid "Emancipation Day In Texas"
+msgstr "ಟೆಕ್ಸಾಸ್ ವಿಮೋಚನಾ ದಿನ"
+
+#. Lyndon Baines Johnson Day.
+msgid "Lyndon Baines Johnson Day"
+msgstr "ಲಿಂಡನ್ ಬೈನ್ಸ್ ಜಾನ್ಸನ್ ದಿನ"
+
+#. Washington and Lincoln Day.
+msgid "Washington and Lincoln Day"
+msgstr "ವಾಷಿಂಗ್ಟನ್ ಮತ್ತು ಲಿಂಕನ್ ದಿನ"
+
+#. Pioneer Day.
+msgid "Pioneer Day"
+msgstr "ಪ್ರವರ್ತಕರ ದಿನ"
+
+#. Lee Jackson Day.
+msgid "Lee Jackson Day"
+msgstr "ಲೀ ಜಾಕ್ಸನ್ ದಿನ"
+
+#. Three Kings Day.
+msgid "Three Kings Day"
+msgstr "ಮೂರು ರಾಜರ ದಿನ"
+
+#. Transfer Day.
+msgid "Transfer Day"
+msgstr "ಹಸ್ತಾಂತರ ದಿನ"
+
+#. Holy Thursday.
+msgid "Holy Thursday"
+msgstr "ಪವಿತ್ರ ಗುರುವಾರ"
+
+#. Easter Monday.
+msgid "Easter Monday"
+msgstr "ಈಸ್ಟರ್ ಸೋಮವಾರ"
+
+#. Columbus Day and Puerto Rico Friendship Day.
+msgid "Columbus Day and Puerto Rico Friendship Day"
+msgstr "ಕೊಲಂಬಸ್ ದಿನ ಮತ್ತು ಪೋರ್ಟೊ ರಿಕೋ ಸ್ನೇಹ ದಿನ"
+
+#. Liberty Day.
+msgid "Liberty Day"
+msgstr "ಸ್ವಾತಂತ್ರ್ಯ ದಿನ"
+
+#. Christmas Second Day.
+msgid "Christmas Second Day"
+msgstr "ಕ್ರಿಸ್ಮಸ್ ಎರಡನೇ ದಿನ"
+
+#. Town Meeting Day.
+msgid "Town Meeting Day"
+msgstr "ಪಟ್ಟಣ ಸಭೆಯ ದಿನ"
+
+#. Bennington Battle Day.
+msgid "Bennington Battle Day"
+msgstr "ಬೆನ್ನಿಂಗ್ಟನ್ ಕದನ ದಿನ"
+
+#. Native American Heritage Day.
+msgid "Native American Heritage Day"
+msgstr "ಅಮೆರಿಕನ್ ಮೂಲನಿವಾಸಿಗಳ ಪರಂಪರೆಯ ದಿನ"
+
+#. West Virginia Day.
+msgid "West Virginia Day"
+msgstr "ವೆಸ್ಟ್ ವರ್ಜೀನಿಯಾ ದಿನ"
+
+#. Valentine's Day.
+msgid "Valentine's Day"
+msgstr "ಪ್ರೇಮಿಗಳ ದಿನ"
+
+#. Saint Patrick's Day.
+msgid "Saint Patrick's Day"
+msgstr "ಸೇಂಟ್ ಪ್ಯಾಟ್ರಿಕ್ ದಿನ"
+
+#. Easter Sunday.
+msgid "Easter Sunday"
+msgstr "ಈಸ್ಟರ್ ಭಾನುವಾರ"
+
+#. Mother's Day.
+msgid "Mother's Day"
+msgstr "ತಾಯಂದಿರ ದಿನ"
+
+#. Father's Day.
+msgid "Father's Day"
+msgstr "ತಂದೆಯರ ದಿನ"
+
+#. Halloween.
+msgid "Halloween"
+msgstr "ಹ್ಯಾಲೋವೀನ್"
+
+#. Groundhog Day.
+msgid "Groundhog Day"
+msgstr "ಗ್ರೌಂಡ್‌ಹಾಗ್ ದಿನ"
+
+#. Fasting and Humiliation Day.
+msgid "Fasting and Humiliation Day"
+msgstr "ಉಪವಾಸ ಮತ್ತು ಪಶ್ಚಾತ್ತಾಪದ ದಿನ"
+
+#. Public Humiliation and Prayer Day.
+msgid "Public Humiliation and Prayer Day"
+msgstr "ಸಾರ್ವಜನಿಕ ಪಶ್ಚಾತ್ತಾಪ ಮತ್ತು ಪ್ರಾರ್ಥನಾ ದಿನ"
+
+#. Public Thanksgiving and Prayer Day.
+msgid "Public Thanksgiving and Prayer Day"
+msgstr "ಸಾರ್ವಜನಿಕ ಕೃತಜ್ಞತೆ ಮತ್ತು ಪ್ರಾರ್ಥನಾ ದಿನ"
+
+#. %s (half-day closing).
+#, c-format
+msgid "%s (half-day closing)"
+msgstr "%s (ಅರ್ಧ ದಿನದ ಮುಕ್ತಾಯ)"
+
+#. National Day of Mourning for former President Ronald Reagan.
+msgid "National Day of Mourning for former President Ronald Reagan"
+msgstr "ಮಾಜಿ ಅಧ್ಯಕ್ಷ ರೊನಾಲ್ಡ್ ರೇಗನ್ ಅವರಿಗಾಗಿ ರಾಷ್ಟ್ರೀಯ ಶೋಕಾಚರಣೆಯ ದಿನ"
+
+#. National Day of Mourning for former President Gerald R. Ford.
+msgid "National Day of Mourning for former President Gerald R. Ford"
+msgstr "ಮಾಜಿ ಅಧ್ಯಕ್ಷ ಜೆರಾಲ್ಡ್ ಆರ್. ಫೋರ್ಡ್ ಅವರಿಗಾಗಿ ರಾಷ್ಟ್ರೀಯ ಶೋಕಾಚರಣೆಯ ದಿನ"
+
+#. National Day of Mourning for former President George H. W. Bush.
+msgid "National Day of Mourning for former President George H. W. Bush"
+msgstr "ಮಾಜಿ ಅಧ್ಯಕ್ಷ ಜಾರ್ಜ್ ಎಚ್. ಡಬ್ಲ್ಯೂ. ಬುಷ್ ಅವರಿಗಾಗಿ ರಾಷ್ಟ್ರೀಯ ಶೋಕಾಚರಣೆಯ ದಿನ"
+
+#. National Day of Mourning for former President Jimmy Carter.
+msgid "National Day of Mourning for former President Jimmy Carter"
+msgstr "ಮಾಜಿ ಅಧ್ಯಕ್ಷ ಜಿಮ್ಮಿ ಕಾರ್ಟರ್ ಅವರಿಗಾಗಿ ರಾಷ್ಟ್ರೀಯ ಶೋಕಾಚರಣೆಯ ದಿನ"
