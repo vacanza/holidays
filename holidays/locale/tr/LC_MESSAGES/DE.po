@@ -1,0 +1,148 @@
+#  holidays
+#  --------
+#  A fast, efficient Python library for generating country, province and state
+#  specific sets of holidays on the fly. It aims to make determining whether a
+#  specific date is a holiday as fast and flexible as possible.
+#
+#  Authors: Vacanza Team and individual contributors (see CONTRIBUTORS file)
+#           dr-prodigy <dr.prodigy.github@gmail.com> (c) 2017-2023
+#           ryanss <ryanssdev@icloud.com> (c) 2014-2017
+#  Website: https://github.com/vacanza/holidays
+#  License: MIT (see LICENSE file)
+#
+# Germany holidays tr localization.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Holidays 0.112\n"
+"Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
+"POT-Creation-Date: 2026-12-21 00:30+0300\n"
+"PO-Revision-Date: 2026-12-21 00:30+0300\n"
+"Last-Translator: ssyunuss <199373491+ssyunuss@users.noreply.github.com>\n"
+"Language-Team: Holidays Localization Team\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Lingva 5.0.7\n"
+"X-Source-Language: de\n"
+
+#. Autumn Break.
+msgid "Herbstferien"
+msgstr "Sonbahar Tatili"
+
+#. Christmas Break.
+msgid "Weihnachtsferien"
+msgstr "Noel Tatili"
+
+#. Winter Break.
+msgid "Winterferien"
+msgstr "Kış Tatili"
+
+#. Easter/Spring Break.
+msgid "Oster-/Frühjahrsferien"
+msgstr "Paskalya/Bahar Tatili"
+
+#. Ascension/Whit Break.
+msgid "Himmelfahrts-/Pfingstferien"
+msgstr "İsa'nın Göğe Yükselişi/Pentekost Tatili"
+
+#. Summer Break.
+msgid "Sommerferien"
+msgstr "Yaz Tatili"
+
+#. New Year's Day.
+msgid "Neujahr"
+msgstr "Yılbaşı"
+
+#. Good Friday.
+msgid "Karfreitag"
+msgstr "Kutsal Cuma"
+
+#. Easter Monday.
+msgid "Ostermontag"
+msgstr "Paskalya Pazartesisi"
+
+#. Labor Day.
+msgid "Erster Mai"
+msgstr "İşçi Bayramı"
+
+#. Ascension Day.
+msgid "Christi Himmelfahrt"
+msgstr "İsa'nın Göğe Yükselişi"
+
+#. Pentecost Monday.
+msgid "Pfingstmontag"
+msgstr "Pentekost Pazartesisi"
+
+#. German Unity Day.
+msgid "Tag der Deutschen Einheit"
+msgstr "Alman Birliği Günü"
+
+#. Repentance and Prayer Day.
+msgid "Buß- und Bettag"
+msgstr "Tövbe ve Dua Günü"
+
+#. Christmas Day.
+msgid "Erster Weihnachtstag"
+msgstr "Noel'in İlk Günü"
+
+#. Second Day of Christmas.
+msgid "Zweiter Weihnachtstag"
+msgstr "Noel'in İkinci Günü"
+
+#. Easter Sunday.
+msgid "Ostersonntag"
+msgstr "Paskalya Pazarı"
+
+#. Pentecost.
+msgid "Pfingstsonntag"
+msgstr "Pentekost Pazarı"
+
+#. Reformation Day.
+msgid "Reformationstag"
+msgstr "Reformasyon Günü"
+
+#. Women's Day.
+msgid "Frauentag"
+msgstr "Dünya Kadınlar Günü"
+
+#. Epiphany.
+msgid "Heilige Drei Könige"
+msgstr "Üç Kral Bayramı"
+
+#. Corpus Christi.
+msgid "Fronleichnam"
+msgstr "İsa'nın Bedeni ve Kanı Bayramı"
+
+#. All Saints' Day.
+msgid "Allerheiligen"
+msgstr "Tüm Azizler Günü"
+
+#. Assumption Day.
+msgid "Mariä Himmelfahrt"
+msgstr "Meryem Ana'nın Göğe Alınması"
+
+#. World Children's Day.
+msgid "Weltkindertag"
+msgstr "Dünya Çocuk Günü"
+
+#. Augsburg Peace Festival.
+msgid "Augsburger Hohes Friedensfest"
+msgstr "Augsburg Barış Bayramı"
+
+#. 75th anniversary of the liberation from Nazism and the end of the Second World War in Europe.
+msgid ""
+"75. Jahrestag der Befreiung vom Nationalsozialismus und der Beendigung des Zweiten Weltkriegs in "
+"Europa"
+msgstr "Nazizmden Kurtuluşun ve Avrupa'da İkinci Dünya Savaşı'nın Sona Erişinin 75. Yıl Dönümü"
+
+#. 80th anniversary of the liberation from Nazism and the end of the Second World War in Europe.
+msgid ""
+"80. Jahrestag der Befreiung vom Nationalsozialismus und der Beendigung des Zweiten Weltkriegs in "
+"Europa"
+msgstr "Nazizmden Kurtuluşun ve Avrupa'da İkinci Dünya Savaşı'nın Sona Erişinin 80. Yıl Dönümü"
+
+#. 75th anniversary of the East German uprising of 1953.
+msgid "75. Jahrestag des Aufstandes vom 17. Juni 1953"
+msgstr "Doğu Almanya'daki 17 Haziran 1953 Ayaklanması'nın 75. Yıl Dönümü"
