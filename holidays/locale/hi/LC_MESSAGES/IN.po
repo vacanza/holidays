@@ -14,11 +14,11 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.111\n"
+"Project-Id-Version: Holidays 0.112\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2025-02-28 01:24+0530\n"
-"PO-Revision-Date: 2026-12-04 19:09+0530\n"
-"Last-Translator: Khushnuma Bano <b.khushnuma.6497@gmail.com>\n"
+"PO-Revision-Date: 2026-12-30 22:53+0530\n"
+"Last-Translator: Thella Hemanth Chowdary <thella0manthooochowdary@gmail.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: hi\n"
 "MIME-Version: 1.0\n"
@@ -1104,3 +1104,11 @@ msgstr "केरल विधानसभा चुनाव दिवस"
 #. Ram Mandir Pran Pratishtha.
 msgid "Ram Mandir Pran Pratishtha"
 msgstr "राम मंदिर प्राण प्रतिष्ठा"
+
+#. Sri Rama Navami.
+msgid "Sri Rama Navami"
+msgstr "रामनवमी"
+
+#. Sri Krishna Astami.
+msgid "Sri Krishna Astami"
+msgstr "श्रीकृष्ण जन्माष्टमी"

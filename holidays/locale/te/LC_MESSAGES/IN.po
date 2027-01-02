@@ -14,11 +14,11 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.110\n"
+"Project-Id-Version: Holidays 0.112\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2026-02-09 12:14+0530\n"
-"PO-Revision-Date: 2026-11-26 16:23+0000\n"
-"Last-Translator: Shikha Bhadoria <shikhabhadoria9@gmail.com>\n"
+"PO-Revision-Date: 2026-12-29 21:48+0530\n"
+"Last-Translator: Thella Hemanth Chowdary <thella0hemanthooochowdary@gmail.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: te\n"
 "MIME-Version: 1.0\n"
@@ -297,6 +297,7 @@ msgid "Bhogi"
 msgstr "భోగి"
 
 #. Kanuma.
+#. Hindu holidays.
 msgid "Kanuma"
 msgstr "కనుమ"
 
@@ -313,6 +314,7 @@ msgid "Boxing Day"
 msgstr "బాక్సింగ్ డే"
 
 #. Isra' and Mi'raj.
+#. Islamic holidays.
 msgid "Shab-I-Miraj"
 msgstr "షబ్-ఎ-మిరాజ్"
 
@@ -1004,7 +1006,7 @@ msgstr "పుట్టపర్తి సత్యసాయి బాబా జ
 msgid "Uzhavar Thirunal"
 msgstr "రైతుల పండుగ"
 
-#. Bonalu.
+#. Hindu holidays.
 msgid "Bonalu"
 msgstr "బోనాలు"
 
@@ -1103,3 +1105,107 @@ msgstr "కేరళ శాసనసభ ఎన్నికల రోజు"
 #. Ram Mandir Pran Pratishtha.
 msgid "Ram Mandir Pran Pratishtha"
 msgstr "రామ మందిర ప్రాణ ప్రతిష్ఠ"
+
+#. Sankranti.
+msgid "Sankranti"
+msgstr "సంక్రాంతి"
+
+#. Eid al-Fitr.
+msgid "Eidul Fitr (Ramzan)"
+msgstr "ఈద్-ఉల్-ఫితర్"
+
+#. Day following Eid al-Fitr.
+msgid "Following Day of Ramzan"
+msgstr "రంజాన్ అనంతర దినం"
+
+#. Babu Jagjivan Ram Birthday.
+msgid "Babu Jagjivan Ram's Birthday"
+msgstr "బాబు జగ్జీవన్ రామ్ జయంతి"
+
+#. Dr. B. R. Ambedkar Birthday.
+msgid "Dr.B.R. Ambedkar's Birthday"
+msgstr "డా. బి.ఆర్. అంబేద్కర్ జయంతి"
+
+#. Sri Rama Navami.
+msgid "Sri Rama Navami"
+msgstr "శ్రీరామనవమి"
+
+#. Eid al-Adha.
+msgid "Eidul Azha (Bakrid)"
+msgstr "ఈద్-ఉల్-జుహా (బక్రీద్)"
+
+#. Martyrdom of Imam Hussain (Ashura).
+msgid "Shahadat Imam Hussain (R.A) 10th Moharam"
+msgstr "ఇమామ్ హుస్సేన్ (ర.అ.) షహాదత్ (10వ మొహర్రం)"
+
+#. Prophet Muhammad Birthday.
+msgid "Eid Miladun Nabi"
+msgstr "మిలాద్-ఉన్-నబీ"
+
+#. Krishna Janmashtami.
+msgid "Sri Krishna Astami"
+msgstr "శ్రీకృష్ణాష్టమి"
+
+#. Vinayaka Chavithi (Ganesh Chaturthi).
+msgid "Vinayaka Chavithi"
+msgstr "వినాయక చవితి"
+
+#. Mahatma Gandhi Jayanti.
+msgid "Mahatma Gandhi Jayanthi"
+msgstr "మహాత్మా గాంధీ జయంతి"
+
+#. Saddula Bathukamma festival.
+msgid "Saddula Bathukamma (Durgashtami)"
+msgstr "సద్దుల బతుకమ్మ (దుర్గాష్టమి)"
+
+#. Vijayadashami (Dussehra).
+msgid "Vijaya Dasami/Dushera"
+msgstr "విజయదశమి"
+
+#. Day following Vijayadashami.
+msgid "Following Day of Vijaya Dasami"
+msgstr "విజయదశమి మరుసటి రోజు"
+
+#. Deepavali (Diwali).
+msgid "Deepavali"
+msgstr "దీపావళి"
+
+#. Kartika Purnima and Guru Nanak Jayanti.
+msgid "Kartika Purnima/Guru Nanak's Jayanthi"
+msgstr "కార్తీక పౌర్ణమి/గురునానక్ జయంతి"
+
+#. Boxing Day.
+msgid "Following Day of Christmas (Boxing Day)"
+msgstr "క్రిస్మస్ మరుసటి రోజు (బాక్సింగ్ డే)"
+
+#. Shab-e-Barat observance.
+msgid "Shab-e-Barat"
+msgstr "షబ్-ఎ-బరాత్"
+
+#. Martyrdom of Hazrat Ali.
+msgid "Shahadat Hzt Ali"
+msgstr "హజ్రత్ అలీ షహాదత్"
+
+#. Laylat al-Qadr (Night of Decree).
+msgid "Shab-e-Qader"
+msgstr "షబ్-ఎ-ఖదర్"
+
+#. Basava Jayanti.
+msgid "Basava Jayanthi"
+msgstr "బసవ జయంతి"
+
+#. 9th day of Muharram.
+msgid "9th Moharram"
+msgstr "9వ మొహర్రం"
+
+#. Arbaeen, the 40th-day observance after Ashura.
+msgid "Arbaeen"
+msgstr "అర్బయిన్"
+
+#. Yaz Dahum Shareef observance.
+msgid "Yaz Dahum Shareef"
+msgstr "యాజ్ దహుం షరీఫ్"
+
+#. Birthday of Syed Mohammed Juvanpuri Mahdi Maud.
+msgid "Birthday of Hzt. Syed Mohammed Juvanpuri Mahdi Ma'ud (A.S.)"
+msgstr "హజ్రత్ సయ్యద్ మొహమ్మద్ జువాన్‌పురి మహ్దీ మౌద్ (అ.స.) జన్మదినం"

@@ -17,7 +17,7 @@ from calendar import isleap
 from collections.abc import Iterable
 from unittest import TestCase
 
-from holidays.constants import OPTIONAL, PUBLIC
+from holidays.constants import GOVERNMENT, OPTIONAL, PUBLIC
 from holidays.countries.india import India
 from tests.common import CommonCountryTests
 
@@ -48,6 +48,24 @@ class TestIndia(CommonCountryTests, TestCase):
                 India(subdiv=subdiv1, years=2023).keys(),
                 India(subdiv=subdiv2, years=2023).keys(),
             )
+
+    def test_telangana_2027_telugu_translations(self):
+        holidays = India(
+            years=2027,
+            subdiv="TS",
+            categories=GOVERNMENT,
+            language="te",
+        )
+        self.assertEqual(
+            holidays["2027-04-05"],
+            "\u0c2c\u0c3e\u0c2c\u0c41 \u0c1c\u0c17\u0c4d\u0c1c\u0c40\u0c35\u0c28\u0c4d "
+            "\u0c30\u0c3e\u0c2e\u0c4d \u0c1c\u0c2f\u0c02\u0c24\u0c3f",
+        )
+        self.assertEqual(
+            holidays["2027-10-02"],
+            "\u0c2e\u0c39\u0c3e\u0c24\u0c4d\u0c2e\u0c3e "
+            "\u0c17\u0c3e\u0c02\u0c27\u0c40 \u0c1c\u0c2f\u0c02\u0c24\u0c3f",
+        )
 
     def test_hindu_calendar_out_of_range_warning(self):
         with warnings.catch_warnings():
@@ -1630,9 +1648,16 @@ class TestIndia(CommonCountryTests, TestCase):
         self.assertNoHolidayName(name)
         for subdiv, holidays in self.subdiv_government_holidays.items():
             if subdiv in {"AP", "TS"}:
-                self.assertHolidayName(
-                    name, holidays, (f"{year}-04-05" for year in self.full_range)
+                dates = (
+                    f"{year}-04-05"
+                    for year in self.full_range
+                    if not (subdiv == "TS" and year == 2027)
                 )
+                self.assertHolidayName(name, holidays, dates)
+                if subdiv == "TS":
+                    self.assertHolidayName(
+                        "Babu Jagjivan Ram's Birthday", holidays, ("2027-04-05",)
+                    )
             else:
                 self.assertNoHolidayName(name, holidays)
 
@@ -2351,6 +2376,70 @@ class TestIndia(CommonCountryTests, TestCase):
         )
         self.assertSubdivTsGovernmentHolidayName("Bathukamma", dts)
 
+    def test_ts_2027_government_and_optional_holiday_corrections(self):
+        government = India(years=2027, subdiv="TS", categories={"government"})
+        optional = India(years=2027, subdiv="TS", categories={"optional"})
+
+        for name, day in (
+            ("Sankranti", "2027-01-15"),
+            ("Holi", "2027-03-22"),
+            ("Ugadi", "2027-04-07"),
+            ("Sri Krishna Astami", "2027-08-26"),
+            ("Saddula Bathukamma (Durgashtami)", "2027-10-07"),
+            ("Shahadat Imam Hussain (R.A) 10th Moharam", "2027-06-15"),
+        ):
+            self.assertHolidayName(name, government, (day,))
+
+        for name, day in (
+            ("Mahavir Jayanti", "2027-04-19"),
+            ("Buddha Purnima", "2027-05-20"),
+        ):
+            self.assertHolidayName(name, optional, (day,))
+            self.assertNoHolidayName(name, government)
+
+        self.assertNoHolidayName("Makar Sankranti", optional)
+        self.assertNoHolidayName("Ugadi", optional)
+        self.assertHolidayName("Basava Jayanthi", optional, ("2027-05-09",))
+        self.assertHolidayName(
+            "Birthday of Hzt. Syed Mohammed Juvanpuri Mahdi Ma'ud (A.S.)",
+            optional,
+            ("2027-10-15",),
+        )
+        self.assertNotIn("2027-03-23", government)
+
+        # PUBLIC remains India's common public-holiday calendar; the Telangana
+        # government notification is represented by the GOVERNMENT category.
+        public = India(years=2027, subdiv="TS", categories=PUBLIC)
+        self.assertHolidayName("Holi", public, ("2027-03-23",))
+        self.assertHolidayName("Muharram", public, ("2027-06-16",))
+        self.assertHolidayName("Janmashtami (Vaishnava)", public, ("2027-08-25",))
+        self.assertHolidayName("Mahavir Jayanti", public, ("2027-04-19",))
+        self.assertHolidayName("Buddha Purnima", public, ("2027-05-20",))
+
+        # GOVERNMENT uses Telangana's notified dates; the common PUBLIC dates
+        # remain available only when PUBLIC is also selected.
+        self.assertHolidayName("Holi", government, ("2027-03-22",))
+        self.assertHolidayName(
+            "Shahadat Imam Hussain (R.A) 10th Moharam", government, ("2027-06-15",)
+        )
+        self.assertHolidayName("Sri Krishna Astami", government, ("2027-08-26",))
+        self.assertNotIn("2027-03-23", government)
+        self.assertNotIn("2027-06-16", government)
+        self.assertNotIn("2027-08-25", government)
+
+        # Selecting multiple categories combines their independent calendars.
+        combined = India(years=2027, subdiv="TS", categories=(PUBLIC, GOVERNMENT))
+        self.assertHolidayName("Holi", combined, ("2027-03-22", "2027-03-23"))
+
+        # Category changes for Telangana must not affect other subdivisions.
+        ap_optional = India(years=2027, subdiv="AP", categories=OPTIONAL)
+        self.assertHolidayName("Makar Sankranti", ap_optional, ("2027-01-15",))
+        self.assertHolidayName("Ugadi", ap_optional, ("2027-04-07",))
+        ap_government = India(years=2027, subdiv="AP", categories=GOVERNMENT)
+        self.assertHolidayName("Holi", ap_government, ("2027-03-23",))
+        self.assertHolidayName("Mahavir Jayanti", ap_government, ("2027-04-19",))
+        self.assertHolidayName("Buddha Purnima", ap_government, ("2027-05-20",))
+
     def test_late_nar_bahadur_bhandari_jayanti(self):
         name = "Late Nar Bahadur Bhandari's Jayanti"
         self.assertNoHolidayName(name)
@@ -2717,7 +2806,10 @@ class TestIndia(CommonCountryTests, TestCase):
             name_boxing_day, (f"{year}-12-26" for year in self.full_range)
         )
         self.assertSubdivTsGovernmentHolidayName(
-            name_boxing_day, (f"{year}-12-26" for year in self.full_range)
+            name_boxing_day, (f"{year}-12-26" for year in self.full_range if year != 2027)
+        )
+        self.assertSubdivTsGovernmentHolidayName(
+            "Following Day of Christmas (Boxing Day)", ("2027-12-26",)
         )
         self.assertSubdivArOptionalHolidayName(
             name_lingri_niki_sii_donyi_polo_yullo, (f"{year}-12-26" for year in self.full_range)
