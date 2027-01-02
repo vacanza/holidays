@@ -172,16 +172,31 @@ class TestCaymanIslands(CommonCountryTests, TestCase):
         )
         self.assertHolidayName(name, self.full_range)
 
+    def test_national_day_of_wellness(self):
+        name = "National Day of Wellness"
+        self.assertHolidayName(
+            name,
+            "2027-10-11",
+            "2028-10-09",
+            "2029-10-08",
+            "2030-10-14",
+        )
+        self.assertHolidayName(name, range(2027, self.end_year))
+        self.assertNoHolidayName(name, range(self.start_year, 2027))
+
     def test_remembrance_day(self):
         name = "Remembrance Day"
         self.assertHolidayName(
             name,
+            "2010-11-15",
             "2020-11-09",
-            "2021-11-08",
+            "2021-11-15",
             "2022-11-14",
             "2023-11-13",
             "2024-11-11",
             "2025-11-10",
+            "2026-11-09",
+            "2027-11-15",
         )
         self.assertHolidayName(name, self.full_range)
 
