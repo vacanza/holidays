@@ -299,6 +299,7 @@ FINANCIAL: RegistryDict = {
     "brasil_bolsa_balcao": ("BrasilBolsaBalcao", "BVMF", "B3"),
     "bratislava_stock_exchange": ("BratislavaStockExchange", "XBRA", "BSSE"),
     "budapest_stock_exchange": ("BudapestStockExchange", "XBUD", "BET"),
+    "bulgarian_stock_exchange": ("BulgarianStockExchange", "XBUL"),
     "bursa_malaysia": ("BursaMalaysia", "XKLS", "MYX"),
     "chicago_mercantile_exchange": ("ChicagoMercantileExchange", "XCME", "CME"),
     "dubai_financial_market": ("DubaiFinancialMarket", "XDFM", "DFM"),
