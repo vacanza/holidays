@@ -14,11 +14,11 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.96\n"
+"Project-Id-Version: Holidays 0.112\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2025-11-28 20:26+0530\n"
-"PO-Revision-Date: 2026-04-23 11:08+0545\n"
-"Last-Translator: Ritik Karn <karnritik0@gmail.com>\n"
+"PO-Revision-Date: 2026-12-31 07:45+0545\n"
+"Last-Translator: Prabin Ghimire <twodan033@gmail.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: en_US\n"
 "MIME-Version: 1.0\n"
@@ -160,6 +160,14 @@ msgstr "Bhai Tika"
 msgid "छठ पर्व"
 msgstr "Chhath Parva"
 
+#. Udhauli Parva.
+msgid "उधौली पर्व"
+msgstr "Udhauli Parva"
+
+#. Yomari Punhi.
+msgid "योमरी पुन्हि"
+msgstr "Yomari Punhi"
+
 #. Tamu Lhochhar.
 msgid "तमु ल्हाेसार"
 msgstr "Tamu Lhochhar"
@@ -171,6 +179,10 @@ msgstr "Eid al-Fitr"
 #. Eid al-Adha.
 msgid "बकर ईद (ईद उल अजहा)"
 msgstr "Eid al-Adha"
+
+#. Dashain Holiday.
+msgid "दशैं बिदा"
+msgstr "Dashain Holiday"
 
 #. Day of National Mourning.
 msgid "राष्ट्रिय शोक दिवस"

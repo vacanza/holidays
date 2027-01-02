@@ -13,7 +13,21 @@
 from datetime import date
 
 from holidays.calendars import _CustomIslamicHolidays, _CustomHinduHolidays
-from holidays.calendars.gregorian import JAN, FEB, MAR, APR, MAY, JUN, AUG, SEP, OCT, NOV, SAT, SUN
+from holidays.calendars.gregorian import (
+    JAN,
+    FEB,
+    MAR,
+    APR,
+    MAY,
+    JUN,
+    AUG,
+    SEP,
+    OCT,
+    NOV,
+    DEC,
+    SAT,
+    SUN,
+)
 from holidays.constants import PUBLIC, WORKDAY
 from holidays.groups import (
     ChristianHolidays,
@@ -53,6 +67,8 @@ class Nepal(
         * 2026:
             * [Eid al-Fitr](https://web.archive.org/web/20261121113331/https://english.ratopati.com/story/54693/eid-ul-fitr-on-saturday-ministry-of-home-affairs-issues-notice)
             * [Eid al-Adha](https://web.archive.org/web/20261121113133/https://www.sharesansar.com/newsdetail/government-announces-public-holiday-for-bakra-eid-on-jestha-14-triggering-a-4-day-long-weekend-2026-05-22)
+        * 2083 BS (2026-2027) Nepal Gazette (Vol. 75, No. 67):
+            * <https://github.com/dantwoashim/Project_Parva/blob/main/data/source_archive/moha/2083_public_holidays.pdf>
     """
 
     country = "NP"
@@ -105,8 +121,8 @@ class Nepal(
                 2023: (JAN, 30),
                 2024: (JAN, 30),
                 2025: (JAN, 29),
-                2026: (JAN, 29),
-                2027: (JAN, 29),
+                2026: (JAN, 30),
+                2027: (JAN, 30),
                 2028: (JAN, 29),
                 2029: (JAN, 29),
                 2030: (JAN, 29),
@@ -299,6 +315,13 @@ class Nepal(
         # Chhath Parva.
         self._add_chhath_puja(tr("छठ पर्व"))
 
+        if self._year >= 2022:
+            # Udhauli Parva.
+            self._add_dattatreya_jayanti(tr("उधौली पर्व"))
+
+            # Yomari Punhi.
+            self._add_dattatreya_jayanti(tr("योमरी पुन्हि"))
+
         # Tamu Lhochhar.
         self._add_tamu_losar(tr("तमु ल्हाेसार"))
 
@@ -334,6 +357,11 @@ class NepalHinduHolidays(_CustomHinduHolidays):
         2026: (JAN, 15),
     }
 
+    # Gyalpo Lhosar.
+    GYALPO_LOSAR_DATES = {
+        2027: (MAR, 9),
+    }
+
     # Fagu Poornima (Terai).
     HOLI_DATES = {
         2023: (MAR, 7),
@@ -364,16 +392,19 @@ class NepalHinduHolidays(_CustomHinduHolidays):
     # Maha Ashtami.
     MAHA_ASHTAMI_DATES = {
         2020: (OCT, 24),
+        2026: (OCT, 18),
     }
 
     # Maha Navami.
     MAHA_NAVAMI_DATES = {
         2020: (OCT, 25),
+        2026: (OCT, 20),
     }
 
     # Bijaya Dashami.
     DUSSEHRA_DATES = {
         2020: (OCT, 26),
+        2026: (OCT, 21),
     }
 
     # Gobardhan Pooja.
@@ -386,6 +417,13 @@ class NepalHinduHolidays(_CustomHinduHolidays):
     # Chhath Parva.
     CHHATH_PUJA_DATES = {
         2025: (OCT, 27),
+    }
+
+    # Udhauli Parva / Yomari Punhi.
+    DATTATREYA_JAYANTI_DATES = {
+        2022: (DEC, 8),
+        2024: (DEC, 15),
+        2026: (DEC, 24),
     }
 
 
@@ -416,6 +454,9 @@ class NepalStaticHolidays:
         * [Death of Subas Chandra Nembang](https://web.archive.org/web/20241214193305/https://en.nepalkhabar.com/news/detail/6023/)
     """
 
+    # Dashain Holiday.
+    name_dashain_holiday = tr("दशैं बिदा")
+
     # Day of National Mourning.
     name_day_of_national_mourning = tr("राष्ट्रिय शोक दिवस")
 
@@ -436,4 +477,8 @@ class NepalStaticHolidays:
         ),
         2024: (NOV, 4, name_tihar_holiday),
         2025: (OCT, 24, name_tihar_holiday),
+        2026: (
+            (OCT, 19, name_dashain_holiday),
+            (NOV, 12, name_tihar_holiday),
+        ),
     }
