@@ -117,12 +117,16 @@ class TestMalaysia(CommonCountryTests, TestCase):
                 "2022-05-04",
             )
 
+        self.assertSubdiv01Holiday("2026-05-25", "2026-07-13")
+
         self.assertSubdiv02Holiday("2022-01-18")
 
         for subdiv in ("04", "05", "06", "07", "08", "09", "10", "14", "15", "16"):
             self.assertHoliday(self.subdiv_holidays[subdiv], "2018-05-10", "2018-05-11")
 
         self.assertSubdiv04Holiday("2024-08-26")
+
+        self.assertSubdiv05Holiday("2026-08-03")
 
         for subdiv in ("04", "05", "06", "07", "08", "09", "10", "11", "12", "14", "15", "16"):
             self.assertHoliday(self.subdiv_holidays[subdiv], "2007-01-02")
@@ -139,6 +143,14 @@ class TestMalaysia(CommonCountryTests, TestCase):
 
         for subdiv in ("14", "15", "16"):
             self.assertHoliday(self.subdiv_holidays[subdiv], "2021-12-03")
+
+        # State-only holidays must not appear nationally or in other states.
+        self.assertNoHoliday("2026-05-25", "2026-07-13", "2026-08-03")
+        for subdiv, holidays in self.subdiv_holidays.items():
+            if subdiv != "01":
+                self.assertNoHoliday(holidays, "2026-05-25", "2026-07-13")
+            if subdiv != "05":
+                self.assertNoHoliday(holidays, "2026-08-03")
 
     def test_new_years_day(self):
         name = "Tahun Baharu"
