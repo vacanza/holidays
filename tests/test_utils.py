@@ -444,10 +444,12 @@ class TestListLongBreaks(TestCase):
         self.assertEqual(
             list_long_breaks(financial_holidays("XNSE", years=2024)),
             [
+                [date(2024, 1, 20), date(2024, 1, 21), date(2024, 1, 22)],
                 [date(2024, 1, 26), date(2024, 1, 27), date(2024, 1, 28)],
                 [date(2024, 3, 8), date(2024, 3, 9), date(2024, 3, 10)],
                 [date(2024, 3, 23), date(2024, 3, 24), date(2024, 3, 25)],
                 [date(2024, 3, 29), date(2024, 3, 30), date(2024, 3, 31)],
+                [date(2024, 5, 18), date(2024, 5, 19), date(2024, 5, 20)],
                 [date(2024, 6, 15), date(2024, 6, 16), date(2024, 6, 17)],
                 [date(2024, 11, 1), date(2024, 11, 2), date(2024, 11, 3)],
                 [date(2024, 11, 15), date(2024, 11, 16), date(2024, 11, 17)],
