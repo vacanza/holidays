@@ -14,7 +14,7 @@ import warnings
 from unittest import TestCase
 
 from holidays.calendars.germany_school import GERMANY_SCHOOL_HOLIDAYS
-from holidays.constants import CATHOLIC, PUBLIC, SCHOOL
+from holidays.constants import CATHOLIC, OPTIONAL, PUBLIC, SCHOOL
 from holidays.countries.germany import Germany
 from tests.common import CommonCountryTests
 
@@ -44,6 +44,9 @@ class TestGermany(CommonCountryTests, TestCase):
             self.assertNoHolidays(Germany(years=self.start_year - 1, subdiv=subdiv))
             self.assertNoHolidays(
                 Germany(subdiv=subdiv, years=self.start_year - 1, categories=SCHOOL)
+            )
+            self.assertNoHolidays(
+                Germany(subdiv=subdiv, years=self.start_year - 1, categories=OPTIONAL)
             )
             if subdiv in {"BY", "SN", "TH"}:
                 self.assertNoHolidays(
@@ -339,6 +342,48 @@ class TestGermany(CommonCountryTests, TestCase):
             "Zweiter Weihnachtstag", (f"{year}-12-26" for year in self.full_range)
         )
 
+    def test_christmas_eve(self):
+        name = "Heiligabend"
+        self.assertNoHolidayName(name)
+        self.assertOptionalHolidayName(name, (f"{year}-12-24" for year in self.full_range))
+
+    def test_new_years_eve(self):
+        name = "Silvester"
+        self.assertNoHolidayName(name)
+        self.assertOptionalHolidayName(name, (f"{year}-12-31" for year in self.full_range))
+
+    def test_carnival_monday(self):
+        name = "Rosenmontag"
+        self.assertNoHolidayName(name)
+        self.assertNoOptionalHolidayName(name)
+        for subdiv in Germany.subdivisions:
+            self.assertNoHolidayName(name, self.subdiv_holidays[subdiv])
+            if subdiv != "NW":
+                self.assertNoHolidayName(
+                    name, Germany(subdiv=subdiv, years=self.full_range, categories=OPTIONAL)
+                )
+
+        # Nordrhein-Westfalen.
+        self.assertSubdivNwOptionalHolidayName(
+            name,
+            "2020-02-24",
+            "2021-02-15",
+            "2022-02-28",
+            "2023-02-20",
+            "2024-02-12",
+            "2025-03-03",
+            "2026-02-16",
+            "2027-02-08",
+            "2028-02-28",
+        )
+        self.assertSubdivNwOptionalHolidayName(name, self.full_range)
+
+    def test_optional_holidays_subdivisions(self):
+        for subdiv in Germany.subdivisions:
+            holidays = Germany(subdiv=subdiv, years=2027, categories=OPTIONAL)
+            self.assertHolidayName("Heiligabend", holidays, "2027-12-24")
+            self.assertHolidayName("Silvester", holidays, "2027-12-31")
+
     def test_all_states_present_for_all_dataset_years(self):
         expected_subdivs = set(Germany.subdivisions) - {"Augsburg"}
         for year, year_data in GERMANY_SCHOOL_HOLIDAYS.items():
@@ -506,6 +551,7 @@ class TestGermany(CommonCountryTests, TestCase):
         self.assertLocalizedHolidays(
             ("2022-01-01", "Neujahr"),
             ("2022-01-06", "Heilige Drei Könige"),
+            ("2022-02-28", "Rosenmontag"),
             ("2022-03-08", "Frauentag"),
             ("2022-04-15", "Karfreitag"),
             ("2022-04-17", "Ostersonntag"),
@@ -522,9 +568,11 @@ class TestGermany(CommonCountryTests, TestCase):
             ("2022-10-31", "Reformationstag"),
             ("2022-11-01", "Allerheiligen"),
             ("2022-11-16", "Buß- und Bettag"),
+            ("2022-12-24", "Heiligabend"),
             ("2022-12-25", "Erster Weihnachtstag"),
             ("2022-12-26", "Zweiter Weihnachtstag"),
-            categories=(CATHOLIC, PUBLIC),
+            ("2022-12-31", "Silvester"),
+            categories=(CATHOLIC, OPTIONAL, PUBLIC),
         )
 
     def test_l10n_en_us(self):
@@ -532,6 +580,7 @@ class TestGermany(CommonCountryTests, TestCase):
             "en_US",
             ("2022-01-01", "New Year's Day"),
             ("2022-01-06", "Epiphany"),
+            ("2022-02-28", "Carnival Monday"),
             ("2022-03-08", "Women's Day"),
             ("2022-04-15", "Good Friday"),
             ("2022-04-17", "Easter Sunday"),
@@ -548,9 +597,11 @@ class TestGermany(CommonCountryTests, TestCase):
             ("2022-10-31", "Reformation Day"),
             ("2022-11-01", "All Saints' Day"),
             ("2022-11-16", "Repentance and Prayer Day"),
+            ("2022-12-24", "Christmas Eve"),
             ("2022-12-25", "Christmas Day"),
             ("2022-12-26", "Second Day of Christmas"),
-            categories=(CATHOLIC, PUBLIC),
+            ("2022-12-31", "New Year's Eve"),
+            categories=(CATHOLIC, OPTIONAL, PUBLIC),
         )
 
     def test_l10n_th(self):
@@ -558,6 +609,7 @@ class TestGermany(CommonCountryTests, TestCase):
             "th",
             ("2022-01-01", "วันขึ้นปีใหม่"),
             ("2022-01-06", "วันสมโภชพระคริสต์แสดงองค์"),
+            ("2022-02-28", "วันจันทร์คาร์นิวัล"),
             ("2022-03-08", "วันสตรี"),
             ("2022-04-15", "วันศุกร์ประเสริฐ"),
             ("2022-04-17", "วันอาทิตย์อีสเตอร์"),
@@ -574,9 +626,11 @@ class TestGermany(CommonCountryTests, TestCase):
             ("2022-10-31", "วันแห่งการปฏิรูป"),
             ("2022-11-01", "วันสมโภชนักบุญทั้งหลาย"),
             ("2022-11-16", "วันแห่งการอธิษฐานและการกลับใจ"),
+            ("2022-12-24", "วันคริสต์มาสอีฟ"),
             ("2022-12-25", "วันคริสต์มาสวันแรก"),
             ("2022-12-26", "วันคริสต์มาสวันที่สอง"),
-            categories=(CATHOLIC, PUBLIC),
+            ("2022-12-31", "วันสิ้นปี"),
+            categories=(CATHOLIC, OPTIONAL, PUBLIC),
         )
 
     def test_l10n_uk(self):
@@ -584,6 +638,7 @@ class TestGermany(CommonCountryTests, TestCase):
             "uk",
             ("2022-01-01", "Новий рік"),
             ("2022-01-06", "Богоявлення"),
+            ("2022-02-28", "Карнавальний понеділок"),
             ("2022-03-08", "День жінок"),
             ("2022-04-15", "Страсна пʼятниця"),
             ("2022-04-17", "Великдень"),
@@ -600,9 +655,11 @@ class TestGermany(CommonCountryTests, TestCase):
             ("2022-10-31", "День Реформації"),
             ("2022-11-01", "День усіх святих"),
             ("2022-11-16", "День молитви та покаяння"),
+            ("2022-12-24", "Святий вечір"),
             ("2022-12-25", "Перший день Різдва"),
             ("2022-12-26", "Другий день Різдва"),
-            categories=(CATHOLIC, PUBLIC),
+            ("2022-12-31", "Переддень Нового року"),
+            categories=(CATHOLIC, OPTIONAL, PUBLIC),
         )
 
     def test_l10n_default_school(self):

@@ -14,11 +14,11 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.96\n"
+"Project-Id-Version: Holidays 0.112\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2023-04-04 16:13+0300\n"
-"PO-Revision-Date: 2026-04-24 00:00+0000\n"
-"Last-Translator: Dmitry Tretyakov <dtretyakov@gmail.com>\n"
+"PO-Revision-Date: 2026-12-25 11:32+0530\n"
+"Last-Translator: Janaki Abhaya Kumar <Jakmaroli@users.noreply.github.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
@@ -92,6 +92,14 @@ msgstr ""
 msgid "Zweiter Weihnachtstag"
 msgstr ""
 
+#. Christmas Eve.
+msgid "Heiligabend"
+msgstr ""
+
+#. New Year's Eve.
+msgid "Silvester"
+msgstr ""
+
 #. Easter Sunday.
 msgid "Ostersonntag"
 msgstr ""
@@ -122,6 +130,10 @@ msgstr ""
 
 #. Assumption Day.
 msgid "Mariä Himmelfahrt"
+msgstr ""
+
+#. Carnival Monday.
+msgid "Rosenmontag"
 msgstr ""
 
 #. World Children's Day.

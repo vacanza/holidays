@@ -22,7 +22,7 @@ from holidays.calendars.germany_school import (
     WINTER_BREAK,
 )
 from holidays.calendars.gregorian import JAN, MAY, JUN, OCT, DEC
-from holidays.constants import CATHOLIC, PUBLIC, SCHOOL
+from holidays.constants import CATHOLIC, OPTIONAL, PUBLIC, SCHOOL
 from holidays.groups import ChristianHolidays, InternationalHolidays, StaticHolidays
 from holidays.helpers import tr
 from holidays.holiday_base import HolidayBase
@@ -36,6 +36,9 @@ class Germany(HolidayBase, ChristianHolidays, InternationalHolidays, StaticHolid
         * <https://en.wikipedia.org/wiki/Public_holidays_in_Germany>
         * [German Unity Day](https://web.archive.org/web/20251011161644/https://www.gesetze-im-internet.de/einigvtr/art_2.html)
         * [KMK school holidays](https://web.archive.org/web/20260426091657/https://www.kmk.org/service/ferienregelung/ferienkalender.html)
+        * [Christmas Eve and New Year's Eve](https://www.tagesspiegel.de/wirtschaft/alle-jahre-wieder-3533062.html)
+        * [Carnival Monday (Nordrhein-Westfalen state authorities)](https://www.im.nrw/rosenmontag-2021-kein-dienstfrei-fuer-landesbehoerden-nrw)
+        * [Carnival Monday (Rhineland employers)](https://www.hensche.de/Freistellung_am_Rosenmontag_Moeglichkeiten_der_Freistellung_am_Rosenmontag.html)
 
     Subdivisions Holidays References:
         * [Brandenburg](https://web.archive.org/web/20251002092001/https://bravors.brandenburg.de/gesetze/ftg_2015)
@@ -59,6 +62,11 @@ class Germany(HolidayBase, ChristianHolidays, InternationalHolidays, StaticHolid
         "Mariä Himmelfahrt" is only a holiday in Bavaria (BY) and "Fronleichnam"
         in Saxony (SN) and Thuringia (TH) if municipality is mostly catholic which
         in term depends on census data. It's listed in "CATHOLIC" category for these provinces.
+
+    !!! note "Optional holidays"
+        "Heiligabend", "Silvester" and "Rosenmontag" (in North Rhine-Westphalia, NW) are not
+        public holidays, but many employers give these days off. They are listed in the
+        "OPTIONAL" category.
 
     !!! note "School holidays"
         German school holidays are subdivision-specific.
@@ -107,7 +115,7 @@ class Germany(HolidayBase, ChristianHolidays, InternationalHolidays, StaticHolid
         "Sachsen-Anhalt": "ST",
         "Thüringen": "TH",
     }
-    supported_categories = (CATHOLIC, PUBLIC, SCHOOL)
+    supported_categories = (CATHOLIC, OPTIONAL, PUBLIC, SCHOOL)
     supported_languages = ("de", "en_US", "th", "uk")
     _deprecated_subdivisions = ("BYP",)
 
@@ -168,6 +176,13 @@ class Germany(HolidayBase, ChristianHolidays, InternationalHolidays, StaticHolid
 
         if self.subdiv == "BYP":
             self._populate_subdiv_by_public_holidays()
+
+    def _populate_optional_holidays(self):
+        # Christmas Eve.
+        self._add_christmas_eve(tr("Heiligabend"))
+
+        # New Year's Eve.
+        self._add_new_years_eve(tr("Silvester"))
 
     def _populate_school_holidays(self):
         if self.subdiv is None:
@@ -267,6 +282,10 @@ class Germany(HolidayBase, ChristianHolidays, InternationalHolidays, StaticHolid
 
         # All Saints' Day.
         self._add_all_saints_day(tr("Allerheiligen"))
+
+    def _populate_subdiv_nw_optional_holidays(self):
+        # Carnival Monday.
+        self._add_carnival_monday(tr("Rosenmontag"))
 
     def _populate_subdiv_rp_public_holidays(self):
         # Corpus Christi.
