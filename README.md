@@ -2312,6 +2312,13 @@ code when available. The following financial markets are available:
 <td></td>
 </tr>
 <tr>
+<td>Stock Exchange of Mauritius</td>
+<td>XMAU</td>
+<td>Stock Exchange of Mauritius (SEM) market holidays</td>
+<td><strong>en_MU</strong>, en_US, hi, kn, ta</td>
+<td>HALF_DAY</td>
+</tr>
+<tr>
 <td>Stock Exchange of Thailand</td>
 <td>XBKK</td>
 <td>Stock Exchange of Thailand (SET) market holidays</td>
