@@ -227,6 +227,24 @@ class TestDjibouti(CommonCountryTests, TestCase):
             ("2022-12-25", "क्रिसमस"),
         )
 
+    def test_l10n_so(self):
+        self.assertLocalizedHolidays(
+            "so",
+            ("2022-01-01", "Maalinta Sannadka Cusub"),
+            ("2022-02-28", "Isra iyo Micraaj (la qiyaasay)"),
+            ("2022-05-01", "Maalinta Shaqaalaha"),
+            ("2022-05-02", "Ciidul Fitri (la qiyaasay)"),
+            ("2022-05-03", "Fasaxa Ciidul Fitriga (la qiyaasay)"),
+            ("2022-06-27", "Maalinta Xorriyadda"),
+            ("2022-06-28", "Fasaxa Maalinta Xorriyadda"),
+            ("2022-07-08", "Maalinta Carafada (la qiyaasay)"),
+            ("2022-07-09", "Ciidul Adxa (la qiyaasay)"),
+            ("2022-07-10", "Fasaxa Ciidul Adxa (la qiyaasay)"),
+            ("2022-07-30", "Sannadka Cusub ee Hijriga (la qiyaasay)"),
+            ("2022-10-08", "Mowliidka Nebiga (la qiyaasay)"),
+            ("2022-12-25", "Maalinta Kirismaska"),
+        )
+
     def test_l10n_ur_pk(self):
         self.assertLocalizedHolidays(
             "ur_PK",

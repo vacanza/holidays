@@ -1,0 +1,85 @@
+#  holidays
+#  --------
+#  A fast, efficient Python library for generating country, province and state
+#  specific sets of holidays on the fly. It aims to make determining whether a
+#  specific date is a holiday as fast and flexible as possible.
+#
+#  Authors: Vacanza Team and individual contributors (see CONTRIBUTORS file)
+#           dr-prodigy <dr.prodigy.github@gmail.com> (c) 2017-2023
+#           ryanss <ryanssdev@icloud.com> (c) 2014-2017
+#  Website: https://github.com/vacanza/holidays
+#  License: MIT (see LICENSE file)
+#
+# Djibouti holidays so localization.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Holidays 0.112\n"
+"Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
+"POT-Creation-Date: 2023-07-15 20:58+0300\n"
+"PO-Revision-Date: 2027-01-02 14:30+0300\n"
+"Last-Translator: Nuur Cali Saqawe <218965221+Engsaqawe@users.noreply.github.com>\n"
+"Language-Team: Holidays Localization Team\n"
+"Language: so\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Lingua 4.15.0\n"
+"X-Source-Language: fr\n"
+
+#. %s (estimated).
+#, c-format
+msgid "%s (estimé)"
+msgstr "%s (la qiyaasay)"
+
+#. New Year's Day.
+msgid "Nouvel an"
+msgstr "Maalinta Sannadka Cusub"
+
+#. Labor Day.
+msgid "Fête du travail"
+msgstr "Maalinta Shaqaalaha"
+
+#. Independence Day.
+msgid "Fête de l'indépendance"
+msgstr "Maalinta Xorriyadda"
+
+#. Independence Day Holiday.
+msgid "Fête de l'indépendance deuxième jour"
+msgstr "Fasaxa Maalinta Xorriyadda"
+
+#. Christmas Day.
+msgid "Noël"
+msgstr "Maalinta Kirismaska"
+
+#. Isra' and Mi'raj.
+msgid "Al Isra et Al Mirague"
+msgstr "Isra iyo Micraaj"
+
+#. Eid al-Fitr.
+msgid "Eid al-Fitr"
+msgstr "Ciidul Fitri"
+
+#. Eid al-Fitr Holiday.
+msgid "Eid al-Fitr deuxième jour"
+msgstr "Fasaxa Ciidul Fitriga"
+
+#. Day of Arafah.
+msgid "Arafat"
+msgstr "Maalinta Carafada"
+
+#. Eid al-Adha.
+msgid "Eid al-Adha"
+msgstr "Ciidul Adxa"
+
+#. Eid al-Adha Holiday.
+msgid "Eid al-Adha deuxième jour"
+msgstr "Fasaxa Ciidul Adxa"
+
+#. Islamic New Year.
+msgid "Nouvel an musulman"
+msgstr "Sannadka Cusub ee Hijriga"
+
+#. Prophet Muhammad's Birthday.
+msgid "Anniversaire du prophète Muhammad"
+msgstr "Mowliidka Nebiga"
