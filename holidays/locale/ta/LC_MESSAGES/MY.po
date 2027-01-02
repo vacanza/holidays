@@ -17,7 +17,7 @@ msgstr ""
 "Project-Id-Version: Holidays 0.112\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2024-04-28 21:03+0300\n"
-"PO-Revision-Date: 2026-12-17 10:50+0530\n"
+"PO-Revision-Date: 2027-01-02 05:20+0000\n"
 "Last-Translator: AHMAD ANAS P S <ahmadanas10504@gmail.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: ta\n"
@@ -245,6 +245,10 @@ msgstr "மலேசியக் கோப்பை விடுமுறை"
 #. Eid al-Fitr (additional holiday).
 msgid "Hari Raya Puasa (pergantian hari)"
 msgstr "நோன்புப் பெருநாள் (கூடுதல் விடுமுறை)"
+
+#. Silver Jubilee of the Sultan of Selangor.
+msgid "Sambutan Jubli Perak Pemerintahan Sultan Selangor"
+msgstr "சிலாங்கூர் சுல்தானின் ஆட்சி வெள்ளி விழா"
 
 #. Day of Installation of the 15th Yang di-Pertuan Agong.
 msgid "Hari Pertabalan Yang di-Pertuan Agong ke-15"

@@ -17,7 +17,7 @@ msgstr ""
 "Project-Id-Version: Holidays 0.112\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2026-12-17 10:41+0530\n"
-"PO-Revision-Date: 2026-12-17 11:19+0530\n"
+"PO-Revision-Date: 2027-01-02 05:20+0000\n"
 "Last-Translator: AHMAD ANAS P S <ahmadanas10504@gmail.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: ta\n"
@@ -26,10 +26,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Lingva 5.0.7\n"
 "X-Source-Language: ms_MY\n"
-
-#. Islamic New Year.
-msgid "Awal Muharam"
-msgstr "இஸ்லாமியப் புத்தாண்டு"
 
 #. Day of Installation of the 13th Yang di-Pertuan Agong.
 msgid "Hari Pertabalan Yang di-Pertuan Agong ke-13"
