@@ -88,9 +88,11 @@ class TestSaintHelenaAscensionAndTristanDaCunha(CommonCountryTests, TestCase):
         name = "King's Birthday"
         self.assertHolidayName(
             name,
-            "2023-06-19",
+            "2023-11-17",
             "2024-11-15",
             "2025-11-14",
+            "2026-11-13",
+            "2027-11-12",
         )
         self.assertHolidayName(name, range(2023, self.end_year))
         self.assertNoHolidayName(name, range(self.start_year, 2023))
@@ -100,8 +102,9 @@ class TestSaintHelenaAscensionAndTristanDaCunha(CommonCountryTests, TestCase):
         self.assertHolidayName(name, (f"{year}-12-25" for year in self.full_range))
         obs_dts = (
             "2016-12-27",
-            "2021-12-27",
+            "2021-12-28",
             "2022-12-27",
+            "2027-12-28",
         )
         self.assertHolidayName(f"{name} (observed)", obs_dts)
         self.assertNoNonObservedHoliday(obs_dts)
@@ -112,7 +115,9 @@ class TestSaintHelenaAscensionAndTristanDaCunha(CommonCountryTests, TestCase):
         obs_dts = (
             "2015-12-28",
             "2020-12-28",
-            "2021-12-28",
+            "2021-12-27",
+            "2026-12-28",
+            "2027-12-27",
         )
         self.assertHolidayName(f"{name} (observed)", obs_dts)
         self.assertNoNonObservedHoliday(obs_dts)
