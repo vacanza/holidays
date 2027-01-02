@@ -338,23 +338,10 @@ class _ThaiLunisolar:
     # `self` would be part of the key, which retains instances and grows the cache unboundedly.
     @staticmethod
     @cache
-    def buddhist_sabbath_dates(year: int) -> set[date]:
-        """Return all Buddhist Sabbath (Uposatha) days in a given Gregorian year.
-
-        This function works independently of the calendar system in use,
-        whether `THAI_CALENDAR` or `KHMER_CALENDAR`.
-
-        Args:
-            year:
-                The Gregorian year.
-
-        Returns:
-            A set of `date` objects representing all Buddhist Sabbath days in the specified
-            Gregorian year. Returns an empty set if the year is outside the supported range.
-        """
+    def _buddhist_sabbath_dates(year: int) -> frozenset[date]:
         start_date = _ThaiLunisolar._get_start_date(year)
         if not start_date:
-            return set()
+            return frozenset()
 
         # Initializes Thai lunar month lengths.
         months = [29, 30] * 6
@@ -379,7 +366,24 @@ class _ThaiLunisolar:
                     break
             day_cursor = _timedelta(day_cursor, month_days)
 
-        return buddhist_sabbaths
+        return frozenset(buddhist_sabbaths)
+
+    @staticmethod
+    def buddhist_sabbath_dates(year: int) -> set[date]:
+        """Return all Buddhist Sabbath (Uposatha) days in a given Gregorian year.
+
+        This function works independently of the calendar system in use,
+        whether `THAI_CALENDAR` or `KHMER_CALENDAR`.
+
+        Args:
+            year:
+                The Gregorian year.
+
+        Returns:
+            A set of `date` objects representing all Buddhist Sabbath days in the specified
+            Gregorian year. Returns an empty set if the year is outside the supported range.
+        """
+        return set(_ThaiLunisolar._buddhist_sabbath_dates(year))
 
     def makha_bucha_date(self, year: int, calendar=None) -> date | None:
         """Calculate the estimated Gregorian date of Makha Bucha.

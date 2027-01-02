@@ -263,6 +263,19 @@ class TestListLocalizedEntities(TestCase):
             list_localized_financial(), list_supported_financial(include_aliases=False)
         )
 
+    def test_localized_entities_immutable_cache(self):
+        for func, entity_code in (
+            (list_localized_countries, "US"),
+            (list_localized_financial, "XNYS"),
+        ):
+            first = func()
+            first["XX"] = ["xx"]
+            first[entity_code].append("xx")
+
+            second = func()
+            self.assertNotIn("XX", second)
+            self.assertNotIn("xx", second[entity_code])
+
 
 class TestListSupportedEntities(TestCase):
     def test_list_supported_countries(self):
@@ -293,6 +306,19 @@ class TestListSupportedEntities(TestCase):
             1 for path in Path("holidays/financial").glob("*.py") if path.stem != "__init__"
         )
         self.assertEqual(financial_count, len(supported_financial))
+
+    def test_supported_entities_immutable_cache(self):
+        for func, entity_code in (
+            (list_supported_countries, "US"),
+            (list_supported_financial, "XNYS"),
+        ):
+            first = func()
+            first["XX"] = ["XX"]
+            first[entity_code].append("XX")
+
+            second = func()
+            self.assertNotIn("XX", second)
+            self.assertNotIn("XX", second[entity_code])
 
 
 class CountryStub1(HolidayBase):
