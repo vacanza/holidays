@@ -19,7 +19,7 @@ from holidays.observed_holiday_base import (
     SAT_TO_PREV_FRI,
     SUN_TO_NEXT_MON,
     SAT_SUN_TO_NEXT_MON,
-    SAT_SUN_TO_NEXT_MON_TUE,
+    SAT_SUN_TO_NEXT_TUE,
 )
 
 
@@ -39,9 +39,11 @@ class SaintHelenaAscensionAndTristanDaCunha(
         * [2021](https://web.archive.org/web/20240626101426/https://www.sainthelena.gov.sh/wp-content/uploads/2020/08/200824_Public-Holidays-2021.pdf)
         * [2022](https://web.archive.org/web/20230922215102/https://www.sainthelena.gov.sh/wp-content/uploads/2021/11/PUBLIC-HOLIDAYS-2022.pdf)
         * [Saint Helena Day 2023](https://web.archive.org/web/20250519085755/https://www.sainthelena.gov.sh/wp-content/uploads/2022/09/EX-GAZ-100-Proclamation-St-Helena-Day-2023.pdf)
+        * [King's Birthday 2023](https://web.archive.org/web/20251118045015/https://www.sainthelena.gov.sh/2023/news/governor-declares-public-holiday-to-mark-the-birthday-of-his-majesty-king-charles-iii/)
         * [2024](https://web.archive.org/web/20250614201000/https://www.sainthelena.gov.sh/2023/news/public-and-government-holidays-2024/)
         * [2025](https://web.archive.org/web/20241005191212/https://www.sainthelena.gov.sh/wp-content/uploads/2024/08/Public-Notice-Public-Holidays-2025.pdf)
         * [2026](https://web.archive.org/web/20250831200128/https://www.sainthelena.gov.sh/wp-content/uploads/2025/08/Public-Notice-Public-Holidays-2026.pdf)
+        * [2027](https://www.sainthelena.gov.sh/app/uploads/2026/08/PN-Public-Holidays-2027.pdf)
 
     Ascension:
         * [Public Holidays Ordinance](https://web.archive.org/web/20240610184146/https://www.sainthelena.gov.sh/wp-content/uploads/2017/12/Public-Holidays-Asc-Ordinance.pdf)
@@ -92,23 +94,16 @@ class SaintHelenaAscensionAndTristanDaCunha(
                 self._add_holiday_2nd_mon_of_jun(name)
         else:
             # King's Birthday.
-            name = tr("King's Birthday")
-            if self._year == 2023:
-                self._add_holiday_jun_19(name)
-            else:
-                self._add_holiday_1st_fri_from_nov_11(name)
+            self._add_holiday_1st_fri_from_nov_11(tr("King's Birthday"))
 
         self._add_observed(
             # Christmas Day.
             self._add_christmas_day(tr("Christmas Day")),
-            rule=SAT_SUN_TO_NEXT_MON_TUE,
+            rule=SAT_SUN_TO_NEXT_TUE,
         )
 
-        self._add_observed(
-            # Boxing Day.
-            self._add_christmas_day_two(tr("Boxing Day")),
-            rule=SAT_SUN_TO_NEXT_MON_TUE,
-        )
+        # Boxing Day.
+        self._add_observed(self._add_christmas_day_two(tr("Boxing Day")))
 
     def _populate_subdiv_ac_public_holidays(self):
         # Ascension Day.
